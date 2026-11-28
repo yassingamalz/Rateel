@@ -17,7 +17,7 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
 ## App-wide
 - [ ] **Light theme for the whole app** (owner, 2026-11-28): dedicated branch `flutter/light-theme`; study what is dark-only
   today (`LIGHT-THEME.md`), then convert every screen. Covers the light side rail, light background A1 of 31 and 23's «light theme
-  changes only 08».
+  changes only 08». **Study done** (2026-11-28): `LIGHT-THEME.md`, waiting for the owner's answers Q1–Q8.
 - [ ] **Future direction** (owner, 2026-11-28): after the app is built, (1) an **AI model that recognises the recitation
   automatically** (09), (2) **building the lessons**, the fundamental thing: real content for every lesson type.
 - [ ] **Screen 28, help / tips overlay**: **v1 built on `flutter/28-help-overlay`** (2026-11-28, reading lesson 08, dark + light,
