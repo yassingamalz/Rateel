@@ -13,7 +13,7 @@ One branch per screen (`flutter/<nn>-<slug>`), owner approval before the next on
 | 06 | Lessons of the unit | `06-lezioni-dell-unita.webp` | done, approved, in `master` |
 | 07 | Video lesson | `07-lezione-video.webp` (not available); playing: full screen as Simply Piano (owner) | **approved** (APK 1.0.366), merged into `master`; sections are mock |
 | 08 | Reading lesson (dark / light) | `07-lezione-video-{dark,light}.webp` (they show the reading lesson, owner 2026-11-24) | **approved** (v12, APK 1.0.393), merged into `master` (PR #49) |
-| 09 | Practice lesson, recitation (dark / light) | `09-lezione-pratica-recitazione-*.webp` | **postponed** (owner 2026-11-25): one of the hardest, done later, maybe last |
+| 09 | Practice lesson, recitation (dark / light) | `09-lezione-pratica-recitazione-*.webp` (copies in `screens/09-recitation/`) | **v1 built** on `flutter/09-recitation` (2026-11-28, plan approved in advance): microphone, replay, reciter and compare, no automatic evaluation (🟡), end card 24; mock lesson `practical-lesson-1` = سورة الناس 1–6; owner's phone test pending |
 | 10, 10b | Test lesson, and answer feedback | `10-lezione-test.webp`, `10b-…-risposta.webp` | **approved** (v13, 2026-11-26), merged into `master`: dark + light, feedback A, partly correct answers, streak, results, CC0 sounds; a failed test keeps the next lesson locked |
 | 11 | Leaderboard (classifica) | `11-classifica.webp` | **approved** (APK 1.0.346), merged into `master`; runs on mock data |
 | 12 | Daily challenges | `12-sfide-giornaliere.webp` | **approved** (2026-11-26), merged into `master`; opened from the streak chip D2 of 03; mock data; leftovers in `BACKLOG.md` |
@@ -44,6 +44,7 @@ Remember to connect these to real data (backend or app progress) before release.
 | 12 Daily challenges | the 7 challenges (Angular list), completed count and streak live in memory only; completion only by the review long press; no midnight reset; the 03 streak chip shows the same mock streak. To wire: completion on return from the activity, reset, saving (plan Q3) | `app_flutter/lib/challenges/challenge_data.dart` |
 | 22 Listening lesson | two mock lessons: the rule lesson «الاستماع: الغنة» (سورة الناس 1–6 + الكوثر 1, then 3 questions) and the quiz «اختبار الاستماع» (الكوثر, 5 questions); Husary, 9 ayat bundled, word times by hand, placed in the unit «النون المشددة» (no lessons in the data) | `app_flutter/assets/data/listening/`, `lib/lessons/lesson_data.dart` (`_mockLessons`) |
 | 27 Badges | the 12 badges (names, requirements, rewards chosen by Claude), their progress (4 earned, M05 34/50…) live in memory only; the celebration is played by `badgeEarned` (review aid `?earn=5`) | `app_flutter/lib/badges/badge_data.dart` |
+| 09 Recitation | the only recitation content: `practical-lesson-1` «تطبيقات عملية» reads سورة الناس 1–6 (ayat, Husary audio, word times, ghunna letters from the 22 data); the other practice lessons (مخارج الحروف…) still open the placeholder lesson; points not saved | `app_flutter/assets/data/recitation/`, `lib/lessons/recitation_data.dart` |
 | 04 Side nav | the counts in the rail/menu (30, 114, 2, 15, 5, 3) are the reference's demo values | `app_flutter/lib/nav/nav_items.dart` |
 
 ## Data problems found (fix in the lesson data before release)

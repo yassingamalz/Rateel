@@ -173,3 +173,14 @@ Measured on `screens/31-daily-practice/reference-*.webp`; tokens `prac*` / `prac
 | H2 | Title banner | top 5.6u | top 2.6u, same size | keeps the lesson title of 08 readable under it |
 | H3 | Step dots | first dot on the left, 7 dots | first dot on the right (RTL, as the 08 lesson dots), one per page (3) | app convention; the reference's 7 dots are a copy of the lesson dots |
 | H4 | Lesson under the veil | 08 drawn lower and smaller | 08 unchanged | the outlines must sit on the real controls |
+
+## Screen 09, recitation (2026-11-28; owner: «bring the reference close to the approved app style»)
+Measured on `screens/09-recitation/reference-dark.webp`; built with the **app standards**, as the owner asked; the owner decides at
+the end of the project.
+| # | Element | Reference | Built | Why |
+|---|---|---|---|---|
+| 09-1 | Verse card | double gold frame with lobed corners, darker fill | 08/22 gold card (`GoldCardPainter`, single rim) | app standard (owner's brief) |
+| 09-2 | Instruction cards | thin green rim #3F7558-like, no glow | 28 help card: gold rim #F2CD5A 0.3u, gold glow 32 % | owner: «the help of 28 for the instruction cards» |
+| 09-3 | «ابدأ القراءة» pill and moon | thicker bright gold rim ≈ 0.45u with a strong glow | `LessonPill` / `LessonRoundButton` (lesson standard, thinner rim) | app standard |
+| 09-4 | Header | no title, card at 25u | 08/22 header with the title and the line, card at 27.6u | lesson standard (title) |
+| 09-5 | Badge digits | Arabic-Indic «١» | Latin «1» as 08/10/22 | app standard |

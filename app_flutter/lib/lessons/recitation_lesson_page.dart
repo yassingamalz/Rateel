@@ -73,9 +73,10 @@ class ReciteMetrics {
   static const cardBottom = 58.4;
   static const cardRadius = 3.6;
   static const bandTop = 17.0; // lattice band, from the card top
-  static const badgeRight = 12.0; // card right edge → badge centre
-  static const badgeCy = 9.2; // from the card top
-  static const badgeH = 9.8;
+  // Badge: reference lobed star 140×121 px around (1579, 300).
+  static const badgeRight = 11.4; // card right edge → badge centre
+  static const badgeCy = 10.0; // from the card top
+  static const badgeH = 12.4;
   static const verseCy = 12.6; // from the card top
   static const verseSize = 9.6;
   static const verseSide = 17.0;
@@ -113,6 +114,8 @@ class ReciteMetrics {
   static const moonCx = 10.4;
   static const moonCy = 86.4;
   static const moonD = 9.6;
+  // «التالي» of the help (28), bottom right: clear of the main pill.
+  static const helpNextRight = 7.0;
 }
 
 Route<bool> recitationLessonRoute(
@@ -709,6 +712,8 @@ class _RecitationLessonPageState extends State<RecitationLessonPage>
                   pages: recitationHelpPages,
                   light: light,
                   startPage: _helpOpens > 0 ? 0 : HelpStore.startPage,
+                  // The centre of the bottom row is «ابدأ القراءة».
+                  nextRight: ReciteMetrics.helpNextRight,
                   onClose: _closeHelp,
                 ),
               ),
@@ -841,7 +846,7 @@ class _RecitationLessonPageState extends State<RecitationLessonPage>
                   u: u,
                   gap: pill.width / 2 + u * ReciteMetrics.lineGap,
                   colour: p.c(
-                    RateelColors.readCardRim,
+                    RateelColors.goldHighlight,
                     RateelColors.readLCopper,
                   ),
                 ),
@@ -1457,17 +1462,35 @@ class _AudioCardState extends State<_AudioCard> {
                       textDirection: TextDirection.rtl,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(
-                          widget.title,
-                          textDirection: TextDirection.rtl,
-                          maxLines: widget.sub == null ? 2 : 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: readex(
-                            u * ReciteMetrics.text,
-                            weight: widget.sub == null ? 420 : 600,
-                            color: ink,
-                          ).copyWith(height: 1.45),
-                        ),
+                        // A title with a line under it stays on one line and
+                        // shrinks to fit (e.g. the refused microphone).
+                        if (widget.sub == null)
+                          Text(
+                            widget.title,
+                            textDirection: TextDirection.rtl,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: readex(
+                              u * ReciteMetrics.text,
+                              weight: 420,
+                              color: ink,
+                            ).copyWith(height: 1.45),
+                          )
+                        else
+                          FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerRight,
+                            child: Text(
+                              widget.title,
+                              textDirection: TextDirection.rtl,
+                              maxLines: 1,
+                              style: readex(
+                                u * ReciteMetrics.text,
+                                weight: 600,
+                                color: ink,
+                              ).copyWith(height: 1.45),
+                            ),
+                          ),
                         if (widget.sub != null) ...[
                           SizedBox(height: u * 0.4),
                           Text(
@@ -1658,15 +1681,17 @@ class _SideLinesPainter extends CustomPainter {
     final cx = size.width / 2;
     final y = size.height / 2;
     final len = u * ReciteMetrics.lineLen;
-    final t = math.max(1.0, u * 0.22);
-    final dd = u * 0.95; // half diagonal of the diamond
+    // Reference: ≈ 3 px bright gold, solid up to the outer third.
+    final t = math.max(1.0, u * 0.34);
+    final dd = u * 1.05; // half diagonal of the diamond
     for (final s in const [-1.0, 1.0]) {
       final inner = cx + s * gap;
       final outer = inner + s * len;
       final paint = Paint()
         ..strokeWidth = t
         ..shader = LinearGradient(
-          colors: [colour, colour.withValues(alpha: 0)],
+          colors: [colour, colour, colour.withValues(alpha: 0)],
+          stops: const [0.0, 0.62, 1.0],
         ).createShader(Rect.fromPoints(Offset(inner, y), Offset(outer, y + 1)));
       final dx = inner + s * u * ReciteMetrics.lineDiamond;
       canvas.drawLine(Offset(inner, y), Offset(dx - s * dd, y), paint);

@@ -90,7 +90,13 @@ class LessonHelpOverlay extends StatefulWidget {
     required this.onClose,
     this.light = 0,
     this.startPage = 0,
+    this.nextRight,
   });
+
+  /// «التالي» and the step dots at the bottom right, this many u from the
+  /// right edge, instead of centred (screen 09: the centre holds the lesson's
+  /// own main button, which a tip points at).
+  final double? nextRight;
 
   final HelpPages pages;
   final VoidCallback onClose;
@@ -167,6 +173,10 @@ class _LessonHelpOverlayState extends State<LessonHelpOverlay>
           // ✕ between the 02 capsule's outline and the banner.
           final capsuleRight = pages.first.first.target.right;
           final closeCx = (capsuleRight + bannerLeft) / 2;
+          final nr = widget.nextRight;
+          final nextCx = nr == null
+              ? w / 2
+              : w - u * (nr + HelpMetrics.nextW / 2);
           return FadeTransition(
             opacity: CurvedAnimation(parent: _entry, curve: Curves.easeOut),
             child: Stack(
@@ -243,7 +253,7 @@ class _LessonHelpOverlayState extends State<LessonHelpOverlay>
                   ),
                 ),
                 Positioned(
-                  left: w / 2 - u * HelpMetrics.nextW / 2,
+                  left: nextCx - u * HelpMetrics.nextW / 2,
                   top: u * HelpMetrics.nextTop,
                   width: u * HelpMetrics.nextW,
                   height: u * HelpMetrics.nextH,
@@ -271,8 +281,8 @@ class _LessonHelpOverlayState extends State<LessonHelpOverlay>
                   ),
                 ),
                 Positioned(
-                  left: 0,
-                  right: 0,
+                  left: nextCx - u * HelpMetrics.nextW / 2,
+                  width: u * HelpMetrics.nextW,
                   top: u * (HelpMetrics.dotsY - HelpMetrics.dot),
                   height: u * HelpMetrics.dot * 2,
                   child: _Dots(u: u, p: p, count: pages.length, on: _page),
