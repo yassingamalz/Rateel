@@ -4,7 +4,26 @@
 **Screen 09 (recitation) v2** is on **`flutter/09-recitation`** (4 commits from `8feeb31`, APK 1.0.696), **PR #78 open, not
 merged** (owner's phone test pending; merge only at the owner's request). Owner's verdict still pending on 30, 31, 24/29, 28, 09.
 
-**Next steps (owner, 2026-11-28): easy wins first, then the rest.**
+**Next session (owner, 2026-11-28, later the same day): screen 13 achievements + light side rail.** The easy wins below stay
+in the list and can be done after (or alongside, if small).
+- **A. Screen 13, achievements** (`SCREENS.md` row 13, `BACKLOG.md` «Screen 13»): levels, tabs, the tab «النقاط» = points
+  history 26, the tab «الأوسمة» = badges 27. Start from the v1 on `claude/flutter-13-achievements-xa7myj` (check what it holds,
+  merge `master` into it or restart from `master`); missing the card emblems **C1–C5** (ChatGPT prompts in the chat, one code
+  block each, with the reference images to attach). Write / update the plan `screens/13-achievements.md`, measured on
+  `13-traguardi.webp`, and **ask the owner's yes before code**. Dark + light.
+- **B. Light side rail** (`BACKLOG.md`, owner 2026-11-28): when the theme is light the side rail (04, rail + open menu) becomes
+  light too, as in the light reference of 31-A; colours from the confirmed light tokens (`DESIGN-SYSTEM.md`), conflicts to the
+  owner (`STYLE-CONFLICTS.md`). Show the visual plan first. The rail redesign with the owner's white icons is a separate item.
+- Critic only if the owner says yes; APK for the phone; merge into `master` only at the owner's request.
+
+**Future direction (owner, 2026-11-28).** Once the app itself is built (the screens above and the easy wins), the work moves to:
+1. **An AI model that recognises the recitation automatically** (the automatic evaluation of 09: speech recognition of the
+   user's voice, on the device or on a server, and feedback on the tajweed rules). Study first, then build.
+2. **Building the lessons is the fundamental thing**: real content for every lesson type (reading 08, video 07, test 10,
+   listening 22, recitation 09, daily practice 31), on branch `lesson-production` and its rules
+   (`docs/production/RULES-AND-LESSONS-LEARNED.md`).
+
+**Steps**
 1. Check the GitHub mode (`CLAUDE.md`).
 2. **Easy wins** (owner: «so we win them right away»): small, code only, no new asset, each on its own branch from `master`
    (or one branch `flutter/easy-wins`), one APK for all of them, merge only at the owner's request. Tick them in `BACKLOG.md`.
@@ -46,9 +65,12 @@ merged** (owner's phone test pending; merge only at the owner's request). Owner'
 ## Prompt to start the next session
 ```
 Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel), da master. Leggi CLAUDE.md e i file che indica, poi
-docs/flutter/NEXT-SESSION.md (prima sezione) e seguilo. Controlla la modalità GitHub (A o B). Comincia dagli easy win E1–E5
-(E5 solo dopo il merge della PR #78 della schermata 09): fammi vedere il piano, poi costruiscili, un APK per provarli tutti.
-Ti dico anche il verdetto sugli APK (30, 31, 24/29, 28, 09). Parlami in italiano, documenti in inglese.
+docs/flutter/NEXT-SESSION.md (prima sezione) e seguilo. Controlla la modalità GitHub (A o B). In questa sessione facciamo
+due cose: A) la schermata 13 Traguardi (livelli, schede, punti 26, badge 27): parti dalla v1 sul branch
+claude/flutter-13-achievements-xa7myj, guarda il riferimento 13-traguardi.webp, scrivi il piano e mostramelo, e dammi i
+prompt ChatGPT per gli emblemi C1–C5 (un blocco di codice ciascuno, con le immagini da allegare); B) la barra laterale con
+il tema chiaro (quando il tema è chiaro anche la barra e il menu aperto diventano chiari, come nel riferimento chiaro della
+31). Niente codice senza il mio sì sul piano. Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
 ```
 
 ---
