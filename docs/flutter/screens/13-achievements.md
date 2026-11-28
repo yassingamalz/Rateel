@@ -114,3 +114,36 @@ progress «1089 / 1500», divider, reward box «10K»), **right panel with 3 tab
 - **The level medal is the empty gold medal already in the library** (`ui/badges/blank_gold.webp`, rosette + laurel + green ribbon): number drawn in code. So **P2 (eight-pointed star) is dropped** if the owner prefers this one medal for the header of 13 too (one style).
 - **Row emblems** (scalloped octagon with a Quran / letter ن / م / arrows / dots): code frame + letters in text + existing glyphs; no new asset for now.
 - **Open points:** (a) «1089 / 1500» again uses the Angular numbers that do not match its own level formula (Q2); (b) in Angular a level is only a points range, it has no lessons: here a level is a **stage with lessons**, so which lessons, from which course (level N = course N?); (c) tabs الإنجازات (of the level) and ترتيب المستوى (level ranking) have no data: «coming soon» (screen 14) in the first version; (d) the reference is almost square: in landscape 1844×853 the list **scrolls** and shows ~3 rows (header and left panel fixed).
+
+## 10. Plan v2 (2026-11-28, session from `master` 74c107b; waiting for the owner's yes)
+Starting point: v1 on `claude/flutter-13-achievements-xa7myj` (base a20159c, 79 commits behind `master`). GitHub mode B this
+session: work on the local branch `flutter/13-achievements`, delivered as patch files.
+
+**Differences of v1 from the reference** (seen on `compare-13-v1.jpg`, `compare-level-v1.jpg`; to be measured with numbers at build):
+| # | Element | Reference | v1 | Proposed action |
+|---|---|---|---|---|
+| D1 | Card emblems | gold arch frame + picture (C1 seedling + book, C2 Quran on rehal + mosque) | placeholders = medals of 27 inside a code arch tinted by tier | assets **C1–C5** (prompts below); the frame comes with the asset, the code arch is removed; tier tint = later prompt variants (BACKLOG) |
+| D2 | Header arch | stepped arch, mosque skyline (dome + minarets) with crescent, lighter green | arch too wide and flat, single mosque too dark | code: reshape the arch on the reference; mosque: reuse `mosque.webp` of 03 brighter, or a new skyline asset (owner decides, Q-B) |
+| D3 | Points medal | gold ring + laurel + small star disc (P1) | `blank_gold` (rosette + green ribbon), approved 2026-11-27 for the level only | Q-A |
+| D4 | Level emblem | eight-pointed star (P2) | `blank_gold` (P2 dropped, ✅ 2026-11-27) | none (decided) |
+| D5 | Card emblem size | ≈ 19u | smaller | resize to the reference with the real assets |
+| D6 | Arrows | both bright | the arrow at the end is dimmed | Q-C |
+| D7 | Tab icons | filled cream glyphs (book, coins, medal, trophy) | outlined book, stacked lines | reuse library glyphs closest to the reference; missing ones as prompts (only if the owner wants) |
+| D8 | Level page rows | description line + letter emblem (ن, م…) | unit title + «3 دروس», code icons | keep v1 (units have no description/letter in the data, approved: real units); BACKLOG |
+
+**Steps (after the yes)**
+1. Merge `master` into the branch: conflicts in `main.dart` (rail routes: 13 + the newer 29/30/31/28 hooks, keep both) and the
+   docs (appended rows: keep every row, older first). `flutter analyze`, `flutter test` (27, 13, points, the rest).
+2. Code fixes D2, D5, D6, D7 on the reference, number checks at 1844×853 and 915×412, text size 110 %.
+3. C1–C5 when the owner sends them: key magenta (`scripts/assets/key-magenta.py`), trim, `assets/ui/achievements/`, `ASSETS.md`;
+   in-progress state dimmed in code (0.35 / 0.6 as 27).
+4. **Light theme** of 13 (and of its level page) from the confirmed light tokens (as 29 / 31), only if the owner says yes (Q-D).
+5. Rail count «الإنجازات» = earned achievements (easy win E1, same number source).
+6. Captures, then **ask the owner before the critic** (phone 915×412), APK on request; patches to the owner.
+
+**Questions for the owner**
+- Q-A Points medal: keep `blank_gold` for points and level (one style, built), or generate **P1** (ring + laurel, as the reference)?
+- Q-B Header mosque: brighter `mosque.webp` of 03, or a new skyline asset (prompt)?
+- Q-C Arrows at the ends: dimmed (v1) or always bright (reference)?
+- Q-D Light theme of 13 now, or in the `flutter/light-theme` branch with the rest of the app (27 is still dark only)?
+- Q-E Profile 29 shows «مستوى مبتدئ» (starting level of 30), 13 shows level 3 from the points: align 29 on the numeric level, or keep both?
