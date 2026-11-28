@@ -165,3 +165,11 @@ Measured on `screens/31-daily-practice/reference-*.webp`; tokens `prac*` / `prac
 | P31-7 | «لاحقاً» | none (10 green button is filled) | dark fill #013720, rim #3B7E5A; light cream #FDF0DE, rim #EECA9D, brown text | reference (`pracLater*`) |
 | P31-8 | Header (arch, mosque, crescent, title) | 03/12: arch 102.8 × 26.4u, mosque 49u at 10.5u / 8u, crescent right 25.5u, title 7.4u at 22.4u | arch flatter (97.6 × 22u), mosque 38.8u at 191 px / 5.6u, crescent right 30.3u, title 9.6u at 17.5u | reference (owner Q1) |
 | P31-9 | Flame and tile glyph colours | `flame_inner` as drawn; white icons as drawn | flame gradient #F8D05D → #F0BE45 (light #FDC540 → #C2800C, pale inner); glyphs #EEE8C7 / #5E3A17 | reference (owner 2026-11-28) |
+
+## Screen 28, help overlay (2026-11-28; Claude's choices, owner to decide)
+| # | What | Reference | Built | Why |
+|---|---|---|---|---|
+| H1 | ✕ close | top-left corner (78, 54) | between the 02 capsule and the banner, on the banner's line | the reference's corner spot is the real 02 capsule (ChatGPT drew the lesson lower) |
+| H2 | Title banner | top 5.6u | top 2.6u, same size | keeps the lesson title of 08 readable under it |
+| H3 | Step dots | first dot on the left, 7 dots | first dot on the right (RTL, as the 08 lesson dots), one per page (3) | app convention; the reference's 7 dots are a copy of the lesson dots |
+| H4 | Lesson under the veil | 08 drawn lower and smaller | 08 unchanged | the outlines must sit on the real controls |

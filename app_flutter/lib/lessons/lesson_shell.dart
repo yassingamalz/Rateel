@@ -40,7 +40,17 @@ class LessonShell extends StatefulWidget {
     this.onPlay,
     this.light = 0,
     this.stillBlur = true,
+    this.onHelp,
+    this.onSystemBack,
   });
+
+  /// Screen 28: third item «؟ كيف تستخدم الدرس» of the pause menu (owner,
+  /// 2026-11-27); absent when null.
+  final VoidCallback? onHelp;
+
+  /// Android back goes here first; true = handled (e.g. the help overlay
+  /// closes), the pause menu does not open.
+  final bool Function()? onSystemBack;
 
   /// While the pause menu is open, show a still, blurred picture of the
   /// lesson baked once, instead of blurring the live lesson on every frame
@@ -326,6 +336,7 @@ class LessonShellState extends State<LessonShell>
         // Android back toggles the pause menu; nothing while the controls are
         // hidden or the completion plays (critic v1 #7, #6).
         if (didPop) return;
+        if (widget.onSystemBack?.call() ?? false) return;
         // Screen 24: Android back = «متابعة».
         if (_end != null) {
           _onEndChoice(LessonEndChoice.next);
@@ -452,6 +463,12 @@ class LessonShellState extends State<LessonShell>
                       setPaused(false);
                       widget.onRestart();
                     },
+                    onHelp: widget.onHelp == null
+                        ? null
+                        : () {
+                            setPaused(false);
+                            widget.onHelp!();
+                          },
                   ),
                 ),
               ),
@@ -501,9 +518,11 @@ class LessonTopBar extends StatelessWidget {
     required this.onToggle,
     required this.onBack,
     required this.onRestart,
+    this.onHelp,
     this.light = 0,
   });
 
+  final VoidCallback? onHelp;
   final double u;
   final double light;
   final int step;
@@ -535,7 +554,9 @@ class LessonTopBar extends StatelessWidget {
           // Simply Piano (owner, 2026-11-24): the buttons slide out from
           // under the pause button, the farther one a little later, while
           // their icons turn into place (restart: half a turn).
-          final raw = ((menu.value - (k - 1) * 0.12) / 0.88).clamp(0.0, 1.0);
+          // The third item (28 «؟») starts last and still lands at 1.
+          final span = k == 3 ? 0.76 : 0.88;
+          final raw = ((menu.value - (k - 1) * 0.12) / span).clamp(0.0, 1.0);
           final t = Curves.easeOutCubic.transform(raw);
           final x = m + (b + LessonBarMetrics.gap) * k * t;
           final turn =
@@ -604,6 +625,7 @@ class LessonTopBar extends StatelessWidget {
             ),
           ),
         ),
+        if (onHelp != null) item(3, 'كيف تستخدم الدرس', _Glyph.help, onHelp!),
         item(2, 'من البداية', _Glyph.restart, onRestart),
         item(1, 'رجوع', _Glyph.back, onBack),
         Positioned(
@@ -840,7 +862,7 @@ class _CapsulePainter extends CustomPainter {
       o.light != light;
 }
 
-enum _Glyph { pause, play, restart, back }
+enum _Glyph { pause, play, restart, back, help }
 
 /// Glass circle (the glass button token of screens 04/06); gold when the
 /// lesson is paused, with a static halo and Angular's pulse.
@@ -1144,6 +1166,16 @@ class _GlyphPainter extends CustomPainter {
             ..lineTo(15.3, 7.9),
           stroke,
         );
+      case _Glyph.help:
+        // «؟» (screen 28), drawn as the other glyphs: cream stroke.
+        final tp = TextPainter(
+          text: TextSpan(
+            text: '؟',
+            style: readex(19, weight: 640, color: stroke.color),
+          ),
+          textDirection: TextDirection.rtl,
+        )..layout();
+        tp.paint(canvas, Offset(12 - tp.width / 2, 12.6 - tp.height / 2));
       case _Glyph.back:
         // → : back in RTL (as the 06 header).
         canvas.drawLine(const Offset(4, 12), const Offset(20, 12), stroke);

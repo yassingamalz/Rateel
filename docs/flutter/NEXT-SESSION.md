@@ -1,4 +1,31 @@
-# Next session (from 2026-11-28 night, everything merged)
+# Next session (from 2026-11-28, after screen 28 v1)
+
+**State.** `master` (b975efb) holds every screen up to 30, 31 and the 24/29 fixes; APK 1.0.694 of it was sent to the owner
+(verdict on 30, 31, 24/29 still pending). **Screen 28 (help overlay) v1** is built on **`flutter/28-help-overlay`** (from
+b975efb). This session had no GitHub access (mode B): the branch reached the owner as **patch files**; check whether it is on
+GitHub (`git ls-remote origin flutter/28-help-overlay`); if not, ask the owner for the patches and apply them with `git am`
+on a new `flutter/28-help-overlay` from b975efb.
+
+**Next steps**
+1. Check the GitHub mode (`CLAUDE.md`).
+2. Owner's verdict on the APKs: 30, 31, 24/29 (APK 1.0.694) and 28 (its own APK, `DECISIONS.md`). Record approvals in
+   `DECISIONS.md` / `SCREENS.md` / `BACKLOG.md`; fixes on the right branch.
+3. Screen 28 open points (`screens/28-help-overlay.md` «Still open»): texts of pages 2–3, conflicts H1–H4, pages for the
+   other lesson types, critic only if the owner asks. Merge into `master` only at the owner's request.
+4. Then the next screen (proposal of 2026-11-28: **13 achievements**, v1 on `claude/flutter-13-achievements-xa7myj`, missing
+   the card emblems C1–C5 from ChatGPT).
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione) e seguilo. Controlla la modalità GitHub (A o B). La schermata 28 è sul branch
+flutter/28-help-overlay (se non è su GitHub ti do le patch). Ti dico il verdetto sugli APK (30, 31, correzioni 24/29 e 28):
+registra le approvazioni e correggi quello che ti chiedo. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: hand-off of 2026-11-28 night (everything merged, before 28)
 
 **State.** `master` holds every screen built so far: the last merges are **30 onboarding (PR #72)**, **31 daily practice
 (PR #74)** and the **24/29 fixes** (PR #76: end card 24 only after practice 10/22; the rail icon leaves the profile 29 and the

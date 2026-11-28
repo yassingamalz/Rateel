@@ -12,6 +12,7 @@ import 'core/user_profile.dart';
 import 'practice/practice_screen.dart';
 import 'practice/practice_session.dart';
 import 'practice/practice_store.dart';
+import 'help/help_store.dart';
 import 'onboarding/onboarding_screen.dart';
 import 'courses/course_data.dart';
 import 'courses/courses_screen.dart';
@@ -150,6 +151,10 @@ Future<void> main() async {
   onboardingCorner = q['corner'] ?? onboardingCorner;
   onboardingLightDecor = q['lightDecor'] ?? onboardingLightDecor;
   practiceStartPart = int.tryParse(q['practicePart'] ?? '') ?? 0;
+  // Review aids (screen 28): `?help=1` opens the help of the lesson every
+  // time (nothing saved), `?helpPage=n` on page n.
+  HelpStore.force = q['help'] == '1';
+  HelpStore.startPage = int.tryParse(q['helpPage'] ?? '') ?? 0;
   final earn = int.tryParse(q['earn'] ?? '');
   if (earn != null) badgeEarned.value = earn;
   badgeMedalSet = q['medals'] ?? badgeMedalSet;
@@ -180,6 +185,7 @@ Future<void> _initialize(BuildContext context) async {
   // onboarding opens after the splash.
   await UserProfile.load();
   await PracticeStore.load();
+  await HelpStore.load();
   // Review aid (screen 23): `?textScale=1.2` tries the text size setting.
   final ts = double.tryParse(Uri.base.queryParameters['textScale'] ?? '');
   if (ts != null) AppSettings.textScale.value = ts;
