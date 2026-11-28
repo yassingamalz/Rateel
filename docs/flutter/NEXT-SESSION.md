@@ -1,7 +1,7 @@
 # Next session (from 2026-11-28, after screen 09 v2)
 
 **State.** `master` 8feeb31 holds every screen up to 31 and 28. **Screen 09 (recitation practice) v2** is on the local branch
-**`flutter/09-recitation`** (from 8feeb31), handed to the owner as patch zips (mode B). APK 1.0.696/1.0.697 of that branch sent.
+**`flutter/09-recitation`** (from 8feeb31), handed to the owner as patch zips (mode B). APK 1.0.696 of that branch sent.
 Check whether the branch is on GitHub (`git ls-remote origin flutter/09-recitation`); if not, ask the owner for the patches and
 apply them with `git am` on a new `flutter/09-recitation` from 8feeb31. Do **not** merge into `master` without the owner's request.
 
