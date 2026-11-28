@@ -83,8 +83,23 @@ None new. Reused: mic glyph `coming_soon/glyph_microphone.webp` (tinted), headph
 The reference's ↔ glyph is not used (the swipe tip is in the help overlay).
 
 ## Check against the reference (Claude, 2026-11-28)
-Sheets `09-recitation/compare-v1.jpg` (1844×853, dark + light) and `compare-v1-phone.jpg` (915×412). Gold boxes measured on
+Sheets `09-recitation/compare-v2.jpg` (1844×853, dark + light), `compare-v2-phone.jpg` (915×412) and `states-v2.jpg` (recording, take, playing, refused microphone, last ayah, lit word, light, help pages). Gold boxes measured on
 both (px at 1844×853, reference → build): verse card x 189–1675 → 190–1674; side tab 0–124 × 243–481 → 0–122 × 244–482; main
 pill 722–1107 × 698–793 → 731–1112 × 699–790; moon 47–130 → 48–128; badge 140×121 → 12.4u (v2, was 80 px). Differences kept on
 purpose: title in the header (card 2.5u lower), 08 card and badge (single rim, Latin digits), 28 card look, pill and moon of the
-lesson standard (thinner rim than the reference): `STYLE-CONFLICTS.md` 09-1…09-5. Critic: see «Critic v1» below.
+lesson standard (thinner rim than the reference): `STYLE-CONFLICTS.md` 09-1…09-11. Critic: see «Critic v1» below.
+
+## Critic v1 (2026-11-28, owner's OK in the brief: one run, cheaper model)
+Report `09-recitation/critic-v1.md` (on the v3 captures): desktop dark 6.5, light 4.5; phone dark 6.5, light 4.5 (phone values
+estimated). What was done with the high / medium items:
+| Critic # | Item | Outcome |
+|---|---|---|
+| 7 | open book too small (93×40 vs 165×82 px) | **fixed**: the 08 book (13.8 × 6.6u); a larger book would touch the title (the reference has none) |
+| 12 | dots too low (0.83 of the card vs 0.68) | **fixed**: verse 0.8u higher and 9.2u, dots at 24.2u (0.79; clear of the underlines) |
+| 1 | light «ابدأ القراءة» beige, reference dark green | **conflict 09-6**: `LessonPill` light is the approved lesson standard (08/22/28) |
+| 2 | light side tab cream, reference dark green | **conflict 09-7**: the tab uses the 08 light card |
+| 3, 4, 5 | dark background, card and instruction-card fills lighter than the reference | **conflicts 09-8, 09-1, 09-2**: `LessonBackground`, 08 card and 28 card are confirmed / approved values (same family as C1, R1, R3) |
+| 6 | light lattice faint | **conflict 09-9**: 08 light decor |
+| 8 | crescent 35–40 px lower, 45 px right | **conflict 09-10**: standard place of the header decor (08/22; rule of 12 v2) |
+Low items: pill centred on the screen (the reference's is 8 px left), cards aligned to the verse card, moon and light title as
+the 08 standard (09-11): kept.

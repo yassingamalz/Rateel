@@ -184,3 +184,9 @@ the end of the project.
 | 09-3 | «ابدأ القراءة» pill and moon | thicker bright gold rim ≈ 0.45u with a strong glow | `LessonPill` / `LessonRoundButton` (lesson standard, thinner rim) | app standard |
 | 09-4 | Header | no title, card at 25u | 08/22 header with the title and the line, card at 27.6u | lesson standard (title) |
 | 09-5 | Badge digits | Arabic-Indic «١» | Latin «1» as 08/10/22 | app standard |
+| 09-6 | «ابدأ القراءة», light | dark green fill #47553A, gold rim (critic v1 #1) | `LessonPill` light (beige, tan rim), as 08/22/28 | lesson standard |
+| 09-7 | Side tab, light | dark green #3C4B30 → #4B5840, cream badge | 08 light card (cream, tan rim) | lesson standard |
+| 09-8 | Background, dark | #00291F, flatter | `LessonBackground` of 08 (#043E2C → #002D22 sampled) | same family as C1 / R1 |
+| 09-9 | Background, light | tan #E7D2B4 near the bottom, gold lattice visible | 08 light background and lattice (#FAF1E4) | lesson standard |
+| 09-10 | Crescent and star, mosque | crescent ≈ 40 px higher and 45 px left; mosque taller | standard place of 08/22 | rule of 12 v2 (standard place) |
+| 09-11 | Moon fill and title, light | moon #FBF8EB, title dark brown | 08 light moon button, `readLTitle` copper title | lesson standard |

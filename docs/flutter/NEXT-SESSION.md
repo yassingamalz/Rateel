@@ -1,4 +1,37 @@
-# Next session (from 2026-11-28, after screen 28 v1)
+# Next session (from 2026-11-28, after screen 09 v2)
+
+**State.** `master` 8feeb31 holds every screen up to 31 and 28. **Screen 09 (recitation practice) v2** is on the local branch
+**`flutter/09-recitation`** (from 8feeb31), handed to the owner as patch zips (mode B). APK 1.0.696/1.0.697 of that branch sent.
+Check whether the branch is on GitHub (`git ls-remote origin flutter/09-recitation`); if not, ask the owner for the patches and
+apply them with `git am` on a new `flutter/09-recitation` from 8feeb31. Do **not** merge into `master` without the owner's request.
+
+**Next steps**
+1. Check the GitHub mode (`CLAUDE.md`).
+2. Owner's verdict on 09 (phone test: microphone permission, recording, replay, compare, end card 24) and on the proposals
+   Q1–Q10 of `screens/09-recitation.md` (all 🟡). Record approvals in `DECISIONS.md` / `SCREENS.md` / `BACKLOG.md`.
+3. Conflicts 09-1…09-11 stay for the end of the project. Open items in `BACKLOG.md` «Screen 09».
+
+**Gradle mirror (container only, when Maven Central answers 429)**: `~/.gradle/init.d/central-mirror.gradle`
+```
+def MIRROR = 'https://maven-central.storage-download.googleapis.com/maven2/'
+def rewrite = { repos -> repos.withType(MavenArtifactRepository).configureEach { r ->
+  def u = r.url?.toString() ?: ''
+  if (u.contains('repo.maven.apache.org') || u.contains('repo1.maven.org')) { r.url = MIRROR } } }
+settingsEvaluated { s -> rewrite(s.pluginManagement.repositories); rewrite(s.dependencyResolutionManagement.repositories) }
+allprojects { p -> rewrite(p.buildscript.repositories); rewrite(p.repositories) }
+```
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione) e seguilo. Controlla la modalità GitHub (A o B). La schermata 09 è sul branch
+flutter/09-recitation (se non è su GitHub ti do le patch). Ti dico il verdetto sull'APK della 09 e sulle proposte Q1–Q10:
+registra le approvazioni e correggi quello che ti chiedo. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: hand-off of 2026-11-28 (after screen 28 v1)
 
 **State.** `master` (b975efb) holds every screen up to 30, 31 and the 24/29 fixes; APK 1.0.694 of it was sent to the owner
 (verdict on 30, 31, 24/29 still pending). **Screen 28 (help overlay) v1** is built on **`flutter/28-help-overlay`** (from

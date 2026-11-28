@@ -61,9 +61,10 @@ class ReciteMetrics {
     dividerW: 56.0,
     dividerDiamond: 1.3,
     book: true,
-    bookW: 11.4,
-    bookH: 5.5,
-    bookTop: 5.6,
+    // 08 book (critic v1: the 11.4u book read too small next to the reference).
+    bookW: ReadMetrics.bookW,
+    bookH: ReadMetrics.bookH,
+    bookTop: ReadMetrics.bookTop,
   );
 
   // Verse card: reference x 190–1673 px (left 22.2u, right 19.8u).
@@ -77,10 +78,10 @@ class ReciteMetrics {
   static const badgeRight = 11.4; // card right edge → badge centre
   static const badgeCy = 10.0; // from the card top
   static const badgeH = 12.4;
-  static const verseCy = 12.6; // from the card top
-  static const verseSize = 9.6;
+  static const verseCy = 11.0; // from the card top
+  static const verseSize = 9.2;
   static const verseSide = 17.0;
-  static const dotsCy = 25.2; // from the card top
+  static const dotsCy = 24.2; // from the card top (reference 0.75 of the card; clear of the underlines)
   static const dot = 2.8;
   static const dotPitch = 5.4;
 
