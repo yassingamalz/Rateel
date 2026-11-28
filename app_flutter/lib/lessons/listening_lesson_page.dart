@@ -10,9 +10,12 @@ import '../core/sounds.dart';
 import '../theme/rateel_theme.dart';
 import 'lesson_data.dart';
 import 'lesson_decor.dart';
+import 'lesson_end.dart';
 import 'lesson_shell.dart';
 import 'lesson_widgets.dart';
 import 'listening_data.dart';
+import 'practice_part.dart';
+import '../practice/practice_reminder.dart' show practiceReminderOpen;
 import 'reading_data.dart' show readingLight, TajweedColors;
 import 'reading_lesson_page.dart' show readingStartLight, ReadMetrics;
 
@@ -43,7 +46,8 @@ bool get _playBelow => listenPlayPos == 'below';
 bool listenLitAll = false;
 
 /// Header variant under review (`?headerV=`, see [ListenMetrics.header]).
-String listenHeaderV = 'c'; // owner's choice (2026-11-27): no line under the title
+String listenHeaderV =
+    'g'; // owner's choice (2026-11-27): line with the diamond under the title
 
 /// How the recited word lights up (owner, 2026-11-26, to compare): `box` a
 /// soft gold box around the word, `glow` the letters themselves light up
@@ -70,8 +74,12 @@ class ListenMetrics {
   /// b without the arch; c without the line under the title; d arch closer
   /// to the title, no headphones, line under the title fixed; e line under
   /// the title fixed (lower and shorter, clear of the title), headphones
-  /// kept; f only the headphones and the title, with a small diamond.
+  /// kept; f only the headphones and the title, with a small diamond;
+  /// g (owner, 2026-11-27, with the H1 headphones) the line with its diamond
+  /// back under the title, clear of the title's ink (ع) and of the card:
+  /// headphones and title 0.3–0.4u higher.
   static HeaderSpec _header(String v) {
+    final g = v == 'g';
     final noArch = v == 'b' || v == 'f';
     final fixedLine = v == 'd' || v == 'e';
     return HeaderSpec(
@@ -88,17 +96,23 @@ class ListenMetrics {
       starDx: ReadMetrics.starDx,
       starTop: ReadMetrics.starTop,
       starH: ReadMetrics.starH,
-      titleCentre: v == 'd' ? 15.6 : (v == 'f' ? 17.8 : titleCentre),
+      titleCentre: v == 'd'
+          ? 15.6
+          : (v == 'f' ? 17.8 : (g ? 16.9 : titleCentre)),
       titleSize: titleSize,
-      dividerTop: fixedLine ? 25.4 : (v == 'f' ? 24.6 : ReadMetrics.dividerTop),
+      dividerTop: g
+          ? 25.0
+          : (fixedLine ? 25.4 : (v == 'f' ? 24.6 : ReadMetrics.dividerTop)),
       dividerW: v == 'c'
           ? 0
-          : (fixedLine ? 52.0 : (v == 'f' ? 9.0 : ReadMetrics.dividerW)),
-      dividerDiamond: v == 'f' ? 1.2 : ReadMetrics.dividerDiamond,
+          : (g
+                ? 56.0
+                : (fixedLine ? 52.0 : (v == 'f' ? 9.0 : ReadMetrics.dividerW))),
+      dividerDiamond: v == 'f' ? 1.2 : (g ? 1.3 : ReadMetrics.dividerDiamond),
       book: v != 'd',
       bookW: headW,
       bookH: headH,
-      bookTop: v == 'f' ? 4.4 : headTop,
+      bookTop: v == 'f' ? 4.4 : (g ? 4.9 : headTop),
       emblem: 'assets/ui/listening/headphones.webp',
     );
   }
@@ -107,8 +121,8 @@ class ListenMetrics {
   static const titleCentre = 17.3;
   static const titleSize = 7.0;
   static const headW = 9.0;
-  static const headH = 7.4;
-  static const headTop = 5.6;
+  static const headH = 7.9; // owner's H1 (2026-11-27): almost square, so a little taller than the reference box
+  static const headTop = 5.2;
   // Card.
   static const cardTop = 27.55;
   static double get cardBottom => _playBelow ? 66.7 : 79.0;
@@ -170,10 +184,15 @@ class ListeningLessonPage extends StatefulWidget {
     super.key,
     required this.lesson,
     this.completed = false,
+    this.practice,
   });
 
   final Lesson lesson;
   final bool completed;
+
+  /// Part of the daily practice session (screen 31): injected content, the
+  /// session's progress, no end card.
+  final PracticePart? practice;
 
   @override
   State<ListeningLessonPage> createState() => _ListeningLessonPageState();
@@ -241,6 +260,9 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
   int _fEarned = 0;
   int _points = 0;
   int _answered = 0;
+  // Right answers, for the end card (screen 24): a «find» page counts when
+  // both the word and its letter are right.
+  int _right = 0;
   bool _finishing = false;
   bool _left = false;
 
@@ -329,7 +351,11 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
           if (a != null) _pos.value = a.durationMs;
         }),
       );
-    ListenContent.load(widget.lesson.id).then((c) {
+    final injected = widget.practice?.listen;
+    (injected != null
+            ? Future<ListenContent?>.value(injected)
+            : ListenContent.load(widget.lesson.id))
+        .then((c) {
       if (!mounted) return;
       setState(() {
         _content = c;
@@ -339,6 +365,10 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
       if (c != null && listenStartAt == null && listenStartState == null) {
         // The guide speaks, then the verse plays by itself.
         Future<void>.delayed(const Duration(milliseconds: 700), () async {
+          // Screen 31-B: wait while the practice reminder is open.
+          while (mounted && practiceReminderOpen.value) {
+            await Future<void>.delayed(const Duration(milliseconds: 200));
+          }
           if (!mounted || _shell.currentState?.paused == true) return;
           await _say(c.narration['intro']);
           if (mounted && _index == 0 && _shell.currentState?.paused != true) {
@@ -373,7 +403,10 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
         final right = _fRightLetter;
         _fLetter = s == 'ok' ? right : (right + 1) % _fClusters.length;
         _fLetterOk = s == 'ok';
-        if (_fLetterOk!) _fEarned += c.points;
+        if (_fLetterOk!) {
+          _fEarned += c.points;
+          _right++;
+        }
         _answered++;
         _fb.value = 1;
       }
@@ -389,7 +422,10 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
           ? q.options.indexOf(q.correct)
           : q.options.indexWhere((o) => o != q.correct);
       _ok = q.options[_pick!] == q.correct;
-      if (_ok!) _points += c.points;
+      if (_ok!) {
+        _points += c.points;
+        _right++;
+      }
       _answered++;
       _fb.value = 1;
     }
@@ -618,6 +654,7 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
       _fLetterOk = ok;
       _answered++;
       if (ok) _fEarned += c.points;
+      if (ok && _fWordOk == true) _right++;
       _points += _fEarned;
     });
     _answerFeedback(ok);
@@ -649,7 +686,10 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
     setState(() {
       _ok = ok;
       _answered++;
-      if (ok) _points += c.points;
+      if (ok) {
+        _points += c.points;
+        _right++;
+      }
     });
     if (ok) {
       Sounds.correct();
@@ -716,6 +756,7 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
       _index = 0;
       _answered = 0;
       _points = 0;
+      _right = 0;
       _pick = null;
       _ok = null;
       _resetFind();
@@ -745,6 +786,16 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
     _finishing = true;
     _player.stop();
     _stopVoice();
+    final part = widget.practice;
+    if (part != null) {
+      // Practice session: the session plays the end (celebration, card 24).
+      part
+        ..right = _right
+        ..count = _nFinds + (_content?.questions.length ?? 0)
+        ..points = _points;
+      _leave(true);
+      return;
+    }
     Sounds.passed();
     _logAudio('sfx test_passed');
     Haptics.lessonDone();
@@ -756,6 +807,24 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
       ),
       _shell.currentState?.celebrate() ?? Future<void>.value(),
     ]);
+    // Screen 24: points and right answers (the «passed» sound has played).
+    final c = _content;
+    final choice =
+        await _shell.currentState?.finish(
+          LessonEndResult.answers(
+            right: _right,
+            total: _nFinds + (c?.questions.length ?? 0),
+            points: _points,
+            sound: false,
+          ),
+        ) ??
+        LessonEndChoice.next;
+    if (!mounted) return;
+    if (choice == LessonEndChoice.again) {
+      _finishing = false;
+      _restart();
+      return;
+    }
     _leave(true);
   }
 
@@ -800,8 +869,8 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
         final light = Curves.easeInOut.transform(_theme.value);
         return LessonShell(
           key: _shell,
-          step: _answered,
-          total: math.max(1, _total),
+          step: (widget.practice?.offset ?? 0) + _answered,
+          total: widget.practice?.total ?? math.max(1, _total),
           light: light,
           onBack: () => _leave(false),
           onRestart: _restart,
@@ -880,7 +949,9 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
               u: u,
               cx: cx,
               s: ListenMetrics.header,
-              title: _content?.title ?? widget.lesson.title,
+              title: widget.practice?.title ??
+                  _content?.title ??
+                  widget.lesson.title,
             ),
           ),
         ),

@@ -1,10 +1,14 @@
+import 'dart:async';
 import 'dart:math' as math;
+import 'dart:ui' as ui show Image, PictureRecorder;
 import 'dart:ui' show ImageFilter, lerpDouble;
 
+import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:material_ui/material_ui.dart';
 
 import '../core/haptics.dart';
 import '../theme/rateel_theme.dart';
+import 'lesson_end.dart';
 
 /// Screen 02: the frame shared by every kind of lesson (video, reading,
 /// practice, listening, test, guided). Same structure and behaviour as the
@@ -35,7 +39,24 @@ class LessonShell extends StatefulWidget {
     this.waiting = false,
     this.onPlay,
     this.light = 0,
+    this.stillBlur = true,
+    this.onHelp,
+    this.onSystemBack,
   });
+
+  /// Screen 28: third item «؟ كيف تستخدم الدرس» of the pause menu (owner,
+  /// 2026-11-27); absent when null.
+  final VoidCallback? onHelp;
+
+  /// Android back goes here first; true = handled (e.g. the help overlay
+  /// closes), the pause menu does not open.
+  final bool Function()? onSystemBack;
+
+  /// While the pause menu is open, show a still, blurred picture of the
+  /// lesson baked once, instead of blurring the live lesson on every frame
+  /// of the button's pulse (PERFORMANCE.md, cause 5). Same look. Off for
+  /// lessons with a platform view (the video WebView cannot be captured).
+  final bool stillBlur;
 
   /// 0 = dark (every lesson), 1 = light (screen 08's light reading, owner
   /// 2026-11-25); values in between while the theme cross-fades.
@@ -94,12 +115,6 @@ class LessonShellState extends State<LessonShell>
   );
 
   @override
-  void initState() {
-    super.initState();
-    if (widget.waiting) _pulse.repeat();
-  }
-
-  @override
   void didUpdateWidget(LessonShell oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.waiting == widget.waiting) return;
@@ -113,6 +128,96 @@ class LessonShellState extends State<LessonShell>
         _pulse.value = 0;
       }
     }
+  }
+
+  /// The lesson content, captured for the still blur.
+  final _contentKey = GlobalKey();
+
+  /// Baked still of the blurred, dimmed, pulled-back lesson (menu fully
+  /// open), or null.
+  ui.Image? _still;
+  int _stillToken = 0;
+
+  void _onMenuStatus(AnimationStatus s) {
+    if (s == AnimationStatus.completed) {
+      if (widget.stillBlur) {
+        WidgetsBinding.instance.addPostFrameCallback((_) => _bakeStill());
+      }
+    } else if (_still != null || s == AnimationStatus.reverse) {
+      _dropStill();
+    }
+  }
+
+  void _dropStill() {
+    _stillToken++;
+    final old = _still;
+    if (old == null) return;
+    setState(() => _still = null);
+    WidgetsBinding.instance.addPostFrameCallback((_) => old.dispose());
+  }
+
+  /// Captures the lesson once and bakes the menu look into a picture: the
+  /// same blur (σ 0.55u), brightness (80%) and scale (98%) as the live
+  /// filters below.
+  Future<void> _bakeStill() async {
+    final token = ++_stillToken;
+    final boundary =
+        _contentKey.currentContext?.findRenderObject()
+            as RenderRepaintBoundary?;
+    if (!mounted || boundary == null || !boundary.attached) return;
+    final dpr = MediaQuery.devicePixelRatioOf(context);
+    final size = boundary.size;
+    final u = size.height / 100;
+    final ui.Image shot;
+    try {
+      shot = await boundary.toImage(pixelRatio: dpr);
+    } catch (_) {
+      return; // Keep the live blur.
+    }
+    if (!mounted || token != _stillToken || !paused) {
+      shot.dispose();
+      return;
+    }
+    final w = (size.width * dpr).round();
+    final h = (size.height * dpr).round();
+    const b = 0.8;
+    final rec = ui.PictureRecorder();
+    final canvas = Canvas(rec);
+    canvas.saveLayer(
+      Offset.zero & Size(w.toDouble(), h.toDouble()),
+      Paint()
+        ..imageFilter = ImageFilter.blur(
+          sigmaX: u * 0.55 * dpr,
+          sigmaY: u * 0.55 * dpr,
+          tileMode: TileMode.clamp,
+        ),
+    );
+    canvas.translate(w / 2, h / 2);
+    canvas.scale(0.98);
+    canvas.translate(-w / 2, -h / 2);
+    canvas.drawImageRect(
+      shot,
+      Offset.zero & Size(shot.width.toDouble(), shot.height.toDouble()),
+      Offset.zero & Size(w.toDouble(), h.toDouble()),
+      Paint()
+        ..filterQuality = FilterQuality.medium
+        ..colorFilter = const ColorFilter.matrix([
+          b, 0, 0, 0, 0, //
+          0, b, 0, 0, 0, //
+          0, 0, b, 0, 0, //
+          0, 0, 0, 1, 0, //
+        ]),
+    );
+    canvas.restore();
+    final picture = rec.endRecording();
+    final baked = await picture.toImage(w, h);
+    picture.dispose();
+    shot.dispose();
+    if (!mounted || token != _stillToken || !paused) {
+      baked.dispose();
+      return;
+    }
+    setState(() => _still = baked);
   }
 
   // True while the completion plays: controls and back are blocked
@@ -153,8 +258,69 @@ class LessonShellState extends State<LessonShell>
     await _sweep.forward(from: 0);
   }
 
+  // Screen 24, end of lesson: the card shown over the finished lesson.
+  LessonEndResult? _end;
+  Completer<LessonEndChoice>? _endDone;
+
+  /// Screen 24: shows the end card over the finished lesson (after
+  /// [celebrate]) and completes with the learner's choice. «متابعة» keeps the
+  /// card until the page leaves; «إعادة الدرس» removes it and unlocks the
+  /// controls, the page then restarts its lesson.
+  Future<LessonEndChoice> finish(LessonEndResult result) {
+    _endDone?.complete(LessonEndChoice.next);
+    final done = _endDone = Completer<LessonEndChoice>();
+    setPaused(false);
+    setState(() {
+      _locked = true;
+      _end = result;
+    });
+    return done.future;
+  }
+
+  void _onEndChoice(LessonEndChoice c) {
+    final done = _endDone;
+    if (done == null) return;
+    _endDone = null;
+    if (c == LessonEndChoice.again) {
+      _sweep.value = 0;
+      setState(() {
+        _end = null;
+        _locked = false;
+      });
+    }
+    done.complete(c);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    _menu.addStatusListener(_onMenuStatus);
+    if (widget.waiting) _pulse.repeat();
+    // Review aid (screen 24): `?end=3|2|1` opens the end card at once.
+    final review = lessonEndReview;
+    if (review != null) {
+      Future<void>.delayed(const Duration(milliseconds: 700), () async {
+        if (!mounted) return;
+        final c = await finish(
+          LessonEndResult(
+            stars: review.clamp(1, 3),
+            points: 40,
+            right: 4,
+            total: 5,
+            sound: false,
+          ),
+        );
+        if (mounted && c == LessonEndChoice.next) {
+          Navigator.of(context).pop(true);
+        }
+      });
+    }
+  }
+
   @override
   void dispose() {
+    _stillToken++;
+    _still?.dispose();
     _menu.dispose();
     _wait.dispose();
     _pulse.dispose();
@@ -169,7 +335,14 @@ class LessonShellState extends State<LessonShell>
       onPopInvokedWithResult: (didPop, _) {
         // Android back toggles the pause menu; nothing while the controls are
         // hidden or the completion plays (critic v1 #7, #6).
-        if (didPop || _locked || !widget.controlsVisible) return;
+        if (didPop) return;
+        if (widget.onSystemBack?.call() ?? false) return;
+        // Screen 24: Android back = «متابعة».
+        if (_end != null) {
+          _onEndChoice(LessonEndChoice.next);
+          return;
+        }
+        if (_locked || !widget.controlsVisible) return;
         setPaused(!paused);
       },
       child: LayoutBuilder(
@@ -193,26 +366,47 @@ class LessonShellState extends State<LessonShell>
               AnimatedBuilder(
                 key: const ValueKey('content'),
                 animation: _menu,
-                child: widget.child,
+                // The keyed boundary keeps the lesson's state when the
+                // filters are added or removed around it, and is what the
+                // still blur captures.
+                child: RepaintBoundary(key: _contentKey, child: widget.child),
                 builder: (context, child) {
                   final t = Curves.easeOut.transform(_menu.value);
                   if (t == 0) return child!;
                   final b = 1 - 0.2 * t;
-                  return ImageFiltered(
-                    imageFilter: ImageFilter.blur(
-                      sigmaX: u * 0.55 * t,
-                      sigmaY: u * 0.55 * t,
-                      tileMode: TileMode.clamp,
-                    ),
-                    child: ColorFiltered(
-                      colorFilter: ColorFilter.matrix([
-                        b, 0, 0, 0, 0, //
-                        0, b, 0, 0, 0, //
-                        0, 0, b, 0, 0, //
-                        0, 0, 0, 1, 0, //
-                      ]),
-                      child: Transform.scale(scale: 1 - 0.02 * t, child: child),
-                    ),
+                  final still = _still;
+                  return Stack(
+                    fit: StackFit.expand,
+                    children: [
+                      // The live lesson stays mounted; while the baked still
+                      // is shown it is not painted (opacity 0 skips it).
+                      Opacity(
+                        opacity: still == null ? 1 : 0,
+                        child: ImageFiltered(
+                          imageFilter: ImageFilter.blur(
+                            sigmaX: u * 0.55 * t,
+                            sigmaY: u * 0.55 * t,
+                            tileMode: TileMode.clamp,
+                          ),
+                          child: ColorFiltered(
+                            colorFilter: ColorFilter.matrix([
+                              b, 0, 0, 0, 0, //
+                              0, b, 0, 0, 0, //
+                              0, 0, b, 0, 0, //
+                              0, 0, 0, 1, 0, //
+                            ]),
+                            child: Transform.scale(
+                              scale: 1 - 0.02 * t,
+                              child: child,
+                            ),
+                          ),
+                        ),
+                      ),
+                      if (still != null)
+                        RepaintBoundary(
+                          child: RawImage(image: still, fit: BoxFit.fill),
+                        ),
+                    ],
                   );
                 },
               ),
@@ -246,7 +440,8 @@ class LessonShellState extends State<LessonShell>
                   ignoring: !widget.controlsVisible || _locked,
                   child: LessonTopBar(
                     u: u,
-                    step: widget.step,
+                    // The end card (24) shows the lesson complete.
+                    step: _end != null ? widget.total : widget.step,
                     total: widget.total,
                     menu: _menu,
                     wait: _wait,
@@ -268,9 +463,24 @@ class LessonShellState extends State<LessonShell>
                       setPaused(false);
                       widget.onRestart();
                     },
+                    onHelp: widget.onHelp == null
+                        ? null
+                        : () {
+                            setPaused(false);
+                            widget.onHelp!();
+                          },
                   ),
                 ),
               ),
+              if (_end case final end?)
+                Positioned.fill(
+                  key: const ValueKey('end'),
+                  child: LessonEndOverlay(
+                    result: end,
+                    light: widget.light,
+                    onChoice: _onEndChoice,
+                  ),
+                ),
             ],
           );
         },
@@ -308,9 +518,11 @@ class LessonTopBar extends StatelessWidget {
     required this.onToggle,
     required this.onBack,
     required this.onRestart,
+    this.onHelp,
     this.light = 0,
   });
 
+  final VoidCallback? onHelp;
   final double u;
   final double light;
   final int step;
@@ -342,7 +554,9 @@ class LessonTopBar extends StatelessWidget {
           // Simply Piano (owner, 2026-11-24): the buttons slide out from
           // under the pause button, the farther one a little later, while
           // their icons turn into place (restart: half a turn).
-          final raw = ((menu.value - (k - 1) * 0.12) / 0.88).clamp(0.0, 1.0);
+          // The third item (28 «؟») starts last and still lands at 1.
+          final span = k == 3 ? 0.76 : 0.88;
+          final raw = ((menu.value - (k - 1) * 0.12) / span).clamp(0.0, 1.0);
           final t = Curves.easeOutCubic.transform(raw);
           final x = m + (b + LessonBarMetrics.gap) * k * t;
           final turn =
@@ -411,6 +625,7 @@ class LessonTopBar extends StatelessWidget {
             ),
           ),
         ),
+        if (onHelp != null) item(3, 'كيف تستخدم الدرس', _Glyph.help, onHelp!),
         item(2, 'من البداية', _Glyph.restart, onRestart),
         item(1, 'رجوع', _Glyph.back, onBack),
         Positioned(
@@ -647,7 +862,7 @@ class _CapsulePainter extends CustomPainter {
       o.light != light;
 }
 
-enum _Glyph { pause, play, restart, back }
+enum _Glyph { pause, play, restart, back, help }
 
 /// Glass circle (the glass button token of screens 04/06); gold when the
 /// lesson is paused, with a static halo and Angular's pulse.
@@ -951,6 +1166,16 @@ class _GlyphPainter extends CustomPainter {
             ..lineTo(15.3, 7.9),
           stroke,
         );
+      case _Glyph.help:
+        // «؟» (screen 28), drawn as the other glyphs: cream stroke.
+        final tp = TextPainter(
+          text: TextSpan(
+            text: '؟',
+            style: readex(19, weight: 640, color: stroke.color),
+          ),
+          textDirection: TextDirection.rtl,
+        )..layout();
+        tp.paint(canvas, Offset(12 - tp.width / 2, 12.6 - tp.height / 2));
       case _Glyph.back:
         // → : back in RTL (as the 06 header).
         canvas.drawLine(const Offset(4, 12), const Offset(20, 12), stroke);

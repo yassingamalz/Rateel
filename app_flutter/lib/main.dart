@@ -10,6 +10,13 @@ import 'gamification/points.dart';
 import 'challenges/challenge_data.dart';
 import 'coming_soon/coming_soon_screen.dart';
 import 'core/app_settings.dart';
+import 'core/progress_store.dart';
+import 'core/user_profile.dart';
+import 'practice/practice_screen.dart';
+import 'practice/practice_session.dart';
+import 'practice/practice_store.dart';
+import 'help/help_store.dart';
+import 'onboarding/onboarding_screen.dart';
 import 'courses/course_data.dart';
 import 'courses/courses_screen.dart';
 import 'core/learn_flow.dart';
@@ -20,6 +27,7 @@ import 'splash/startup_screen.dart';
 import 'leaderboard/leaderboard_screen.dart';
 import 'screens/section_placeholder.dart';
 import 'theme/rateel_theme.dart';
+import 'lessons/lesson_end.dart';
 import 'lessons/lesson_data.dart';
 import 'lessons/lesson_page.dart';
 import 'lessons/listening_lesson_page.dart';
@@ -119,6 +127,9 @@ Future<void> main() async {
   listenLitAll = q['litAll'] == '1';
   listenWordLight = q['wordLight'] ?? listenWordLight;
   listenHeaderV = q['headerV'] ?? listenHeaderV;
+  // Review aid (screen 24): `?end=3|2|1` opens the end-of-lesson card with
+  // that many stars as soon as a lesson opens (with `?lessons=…&openLesson=…`).
+  lessonEndReview = int.tryParse(q['end'] ?? '');
   // Review aids (screen 12): `?challenges=1` opens the daily challenges,
   // `?chalDone=3` marks 3 challenges done, `?streak=4` sets the streak.
   LearnFlow.startChallenges = q['challenges'] == '1';
@@ -140,6 +151,22 @@ Future<void> main() async {
   // Review aids (screen 27): `?section=4&achTab=badges` opens the badges, `?earn=5` plays
   // the celebration of badge 5 once the screen is open, `?medals=green` tries
   // the dark-green engraving of the medals.
+  // Review aid (screen 29): `?profile=1` opens the profile (settings section).
+  if (q['profile'] == '1') {
+    SideNavScaffold.startSection = settingsSection;
+    SettingsScreen.showProfile.value = true;
+  }
+  // Review aids (screen 30): `?onboarding=1` opens the first start,
+  // `?step=b|c`, `?emblemL=none|green|dark` (light emblem fill).
+  onboardingStartStep = q['step'];
+  onboardingEmblemLight = q['emblemL'] ?? onboardingEmblemLight;
+  onboardingCorner = q['corner'] ?? onboardingCorner;
+  onboardingLightDecor = q['lightDecor'] ?? onboardingLightDecor;
+  practiceStartPart = int.tryParse(q['practicePart'] ?? '') ?? 0;
+  // Review aids (screen 28): `?help=1` opens the help of the lesson every
+  // time (nothing saved), `?helpPage=n` on page n.
+  HelpStore.force = q['help'] == '1';
+  HelpStore.startPage = int.tryParse(q['helpPage'] ?? '') ?? 0;
   final earn = int.tryParse(q['earn'] ?? '');
   if (earn != null) badgeEarned.value = earn;
   badgeMedalSet = q['medals'] ?? badgeMedalSet;
@@ -160,6 +187,17 @@ Future<void> _initialize(BuildContext context) async {
       _loadHeaderImage(context, 'assets/ui/decor/$name.webp'),
   ]);
   await AppSettings.load();
+  // Review aid: `?theme=light` starts in the light theme.
+  if (Uri.base.queryParameters['theme'] == 'light') {
+    AppSettings.light.value = true;
+  }
+  // The learner's progress saved on the device (before the courses screen).
+  await ProgressStore.load();
+  // The profile of the first start (screen 30): decides whether the
+  // onboarding opens after the splash.
+  await UserProfile.load();
+  await PracticeStore.load();
+  await HelpStore.load();
   // Review aid (screen 23): `?textScale=1.2` tries the text size setting.
   final ts = double.tryParse(Uri.base.queryParameters['textScale'] ?? '');
   if (ts != null) AppSettings.textScale.value = ts;
@@ -207,14 +245,37 @@ class RateelApp extends StatelessWidget {
             ),
           ),
         ),
-        home: StartupScreen(initialize: initialize, child: const _Home()),
+        home: StartupScreen(initialize: initialize, child: const _Root()),
       ),
     );
   }
 }
 
+/// First start (screen 30) until it is completed, then the app.
+class _Root extends StatefulWidget {
+  const _Root();
+
+  @override
+  State<_Root> createState() => _RootState();
+}
+
+class _RootState extends State<_Root> {
+  late bool _onboarding = UserProfile.review || !UserProfile.onboarded.value;
+
+  @override
+  Widget build(BuildContext context) => AnimatedSwitcher(
+    duration: const Duration(milliseconds: 450),
+    child: _onboarding
+        ? OnboardingScreen(
+            key: const ValueKey('onboarding'),
+            onDone: () => setState(() => _onboarding = false),
+          )
+        : const _Home(key: ValueKey('home')),
+  );
+}
+
 class _Home extends StatelessWidget {
-  const _Home();
+  const _Home({super.key});
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -223,8 +284,9 @@ class _Home extends StatelessWidget {
         0 => const LearnFlow(),
         3 => const LeaderboardScreen(),
         4 => const AchievementsFlow(),
+        practiceSection => const PracticeScreen(),
         // Sections not built yet: coming soon (screen 14, as Angular).
-        1 || 2 || 5 => const ComingSoonScreen(),
+        1 || 5 => const ComingSoonScreen(),
         settingsSection => const SettingsScreen(),
         _ => SectionPlaceholder(index: selected),
       },

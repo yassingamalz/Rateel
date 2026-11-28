@@ -5,6 +5,9 @@ import 'dart:ui' show ImageFilter;
 import 'package:material_ui/material_ui.dart';
 
 import '../core/haptics.dart';
+import '../help/help_store.dart';
+import '../help/lesson_help.dart';
+import '../help/reading_help.dart';
 import '../core/screen_decor.dart';
 import '../theme/rateel_theme.dart';
 import 'lesson_data.dart';
@@ -217,6 +220,9 @@ class _ReadingLessonPageState extends State<ReadingLessonPage>
   bool _left = false;
   double _drag = 0;
 
+  /// Screen 28: the help overlay is open (the lesson waits under it).
+  bool _help = false;
+
   int get _n => _content?.verses.length ?? 1;
 
   @override
@@ -239,6 +245,15 @@ class _ReadingLessonPageState extends State<ReadingLessonPage>
       });
       if (readingStartRules) _panel.value = 1;
       if (readingStartFontMenu) _menu.value = 1;
+      // Screen 28: first reading lesson → the help opens once the entry
+      // animation has settled.
+      if (HelpStore.shouldShow('reading')) {
+        Future<void>.delayed(const Duration(milliseconds: 900), () {
+          if (!mounted || _left || _finishing || _help) return;
+          _autoFinish?.cancel();
+          setState(() => _help = true);
+        });
+      }
       _scheduleAutoFinish();
     });
   }
@@ -292,7 +307,7 @@ class _ReadingLessonPageState extends State<ReadingLessonPage>
   /// 1.5 s later. Cancelled while paused or when the learner goes back.
   void _scheduleAutoFinish() {
     _autoFinish?.cancel();
-    if (_content == null || _paused || _index < _n - 1) return;
+    if (_content == null || _paused || _help || _index < _n - 1) return;
     _autoFinish = Timer(const Duration(milliseconds: 1500), _finish);
   }
 
@@ -305,6 +320,9 @@ class _ReadingLessonPageState extends State<ReadingLessonPage>
     setState(() => _index = _n - 1);
     await Future<void>.delayed(const Duration(milliseconds: 320));
     await _shell.currentState?.celebrate();
+    // No end card (screen 24) after an explanation: it follows only the
+    // practice lessons, test 10 and listening 22 (owner, 2026-11-28).
+    if (!mounted) return;
     _leave(true);
   }
 
@@ -342,6 +360,24 @@ class _ReadingLessonPageState extends State<ReadingLessonPage>
     if (_menu.value > 0) _menu.reverse();
     if (_panel.value > 0) _panel.reverse();
   }
+
+  void _openHelp() {
+    _closeOverlays();
+    _autoFinish?.cancel();
+    setState(() {
+      _help = true;
+      _helpOpens++;
+    });
+  }
+
+  void _closeHelp() {
+    HelpStore.markSeen('reading');
+    setState(() => _help = false);
+    _scheduleAutoFinish();
+  }
+
+  /// Opened from the pause menu (0 = only the automatic first open).
+  int _helpOpens = 0;
 
   void _toggleTheme() {
     readingLight.value = !readingLight.value;
@@ -383,7 +419,7 @@ class _ReadingLessonPageState extends State<ReadingLessonPage>
       animation: _theme,
       builder: (context, _) {
         final light = Curves.easeInOut.transform(_theme.value);
-        return LessonShell(
+        final shell = LessonShell(
           key: _shell,
           step: _content == null ? 0 : _index + 1,
           total: _content == null ? 1 : _n,
@@ -394,10 +430,29 @@ class _ReadingLessonPageState extends State<ReadingLessonPage>
             _paused = p;
             p ? _autoFinish?.cancel() : _scheduleAutoFinish();
           },
+          onHelp: _openHelp,
+          // Android back with the help open: the overlay closes itself.
+          onSystemBack: () => _help,
           child: LayoutBuilder(
             builder: (context, box) =>
                 _page(box, LessonPal(light), box.maxHeight / 100),
           ),
+        );
+        return Stack(
+          fit: StackFit.expand,
+          children: [
+            shell,
+            if (_help)
+              Positioned.fill(
+                child: LessonHelpOverlay(
+                  key: ValueKey(_helpOpens),
+                  pages: readingHelpPages,
+                  light: light,
+                  startPage: _helpOpens > 0 ? 0 : HelpStore.startPage,
+                  onClose: _closeHelp,
+                ),
+              ),
+          ],
         );
       },
     );
@@ -543,7 +598,12 @@ class _ReadingLessonPageState extends State<ReadingLessonPage>
           right: right,
           top: u * (ReadMetrics.dotsY - 2.5),
           height: u * 5,
-          child: _enter(3, _dots(p, u)),
+          // Under the help (28) its own step dots take their place.
+          child: AnimatedOpacity(
+            opacity: _help ? 0 : 1,
+            duration: const Duration(milliseconds: 250),
+            child: _enter(3, _dots(p, u)),
+          ),
         ),
     ];
   }

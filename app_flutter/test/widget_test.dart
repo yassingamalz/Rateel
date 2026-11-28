@@ -1,11 +1,14 @@
+import 'package:rateel/core/user_profile.dart';
 import 'package:rateel/lessons/test_lesson_page.dart';
 import 'package:rateel/lessons/test_data.dart';
 import 'package:rateel/lessons/lesson_shell.dart';
+import 'package:rateel/lessons/lesson_end.dart';
 import 'package:rateel/lessons/video_lesson_page.dart';
 import 'package:rateel/lessons/reading_lesson_page.dart';
 import 'package:rateel/lessons/reading_data.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rateel/nav/side_nav.dart';
+import 'package:rateel/nav/nav_items.dart';
 import 'package:rateel/challenges/challenge_data.dart';
 import 'package:rateel/challenges/daily_challenges_screen.dart';
 import 'package:material_ui/material_ui.dart';
@@ -23,7 +26,9 @@ Future<void> settle(WidgetTester tester) async {
   }
 }
 
-Future<void> openApp(WidgetTester tester) async {
+/// [onboarded] false: the first start (screen 30) opens after the splash.
+Future<void> openApp(WidgetTester tester, {bool onboarded = true}) async {
+  UserProfile.onboarded.value = onboarded;
   await tester.pumpWidget(RateelApp(initialize: (_) async {}));
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 1350));
@@ -32,6 +37,10 @@ Future<void> openApp(WidgetTester tester) async {
 }
 
 void main() {
+  // Progress is shared by the whole app (and saved): every test starts
+  // from a new learner.
+  setUp(AppSettings.resetProgress);
+
   testWidgets('side nav opens and closes', (tester) async {
     tester.view.physicalSize = const Size(1844, 853);
     tester.view.devicePixelRatio = 1;
@@ -174,7 +183,8 @@ void main() {
       }
       expect(find.text('الفيديو غير متاح'), findsOneWidget);
       await tester.tap(find.text('تخطي'));
-      for (var i = 0; i < 8; i++) {
+      // No end card (24) after an explanation (owner, 2026-11-28).
+      for (var i = 0; i < 11; i++) {
         await settle(tester);
       }
     }
@@ -338,14 +348,44 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 400));
       expect(find.text('إدغام'), findsNothing);
-      // «تخطي» completes the lesson: the page leaves with true.
+      // «تخطي» completes the lesson: no end card (24) after an explanation
+      // (owner, 2026-11-28), the page leaves with true.
       await tester.tap(find.text('تخطي'));
-      for (var i = 0; i < 10; i++) {
+      for (var i = 0; i < 14; i++) {
         await tester.pump(const Duration(milliseconds: 300));
       }
+      expect(find.text('أحسنت، أكملت الدرس'), findsNothing);
       expect(result, isTrue);
     },
   );
+
+  testWidgets('settings: the rail icon closes the profile (screen 29)', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1844, 853);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: Scaffold(
+          body: Directionality(
+            textDirection: TextDirection.rtl,
+            child: SettingsScreen(),
+          ),
+        ),
+      ),
+    );
+    SettingsScreen.showProfile.value = true;
+    await tester.pump(const Duration(milliseconds: 400));
+    SideNavScaffold.reselected.value = null;
+    SideNavScaffold.reselected.value = settingsSection;
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(SettingsScreen.showProfile.value, isFalse);
+    expect(find.text('الإعدادات'), findsOneWidget);
+    SideNavScaffold.reselected.value = null;
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(milliseconds: 50));
+  });
 
   testWidgets('settings: theme, switches, text size, reset (screen 23)', (
     tester,
@@ -413,7 +453,9 @@ void main() {
         await tester.pump(const Duration(milliseconds: 400));
       }
       expect(challengesDone.value, 1);
-      expect(dailyStreak.value, 1);
+      // One streak for the whole app = the practice streak (owner,
+      // 2026-11-28, screen 31 Q10): a challenge does not change it.
+      expect(dailyStreak.value, 0);
       await settle(tester);
       // Back without a button: drag the finger to the right (owner, 2026-11-26).
       await tester.drag(
@@ -551,5 +593,55 @@ void main() {
       find.text('ما هو حكم التجويد عند قراءة القرآن الكريم؟'),
       findsOneWidget,
     );
+  });
+
+  testWidgets('end of lesson (24): stars, tiles, continue and restart', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1844, 853);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    expect(LessonEndResult.starsFor(5, 5), 3);
+    expect(LessonEndResult.starsFor(4, 5), 2);
+    expect(LessonEndResult.starsFor(3, 5), 1);
+    expect(LessonEndResult.starsForScore(95), 3);
+    expect(LessonEndResult.starsForScore(75), 2);
+    final shell = GlobalKey<LessonShellState>();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: LessonShell(
+          key: shell,
+          step: 3,
+          total: 8,
+          onBack: () {},
+          onRestart: () {},
+          child: const SizedBox.expand(),
+        ),
+      ),
+    );
+    // A lesson without questions: no «إجابات صحيحة» tile.
+    var choice = shell.currentState!.finish(const LessonEndResult.done());
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 1800));
+    expect(find.text('أحسنت، أكملت الدرس'), findsOneWidget);
+    expect(find.text('إجابات صحيحة'), findsNothing);
+    expect(find.text('+10'), findsOneWidget);
+    // The capsule shows the lesson complete.
+    expect(find.bySemanticsLabel('الخطوة 8 من 8'), findsOneWidget);
+    await tester.tap(find.text('إعادة الدرس'));
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(await choice, LessonEndChoice.again);
+    expect(find.text('أحسنت، أكملت الدرس'), findsNothing);
+    // With questions: the answers tile; «متابعة» completes with next.
+    choice = shell.currentState!.finish(
+      LessonEndResult.answers(right: 4, total: 5, points: 40),
+    );
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 1800));
+    expect(find.text('إجابات صحيحة'), findsOneWidget);
+    expect(find.text('+40'), findsOneWidget);
+    await tester.tap(find.text('متابعة'));
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(await choice, LessonEndChoice.next);
   });
 }

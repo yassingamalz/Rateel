@@ -1,4 +1,338 @@
-# Next session: timeline from 2026-11-26 (proposal, the owner confirms the order)
+# Next session (from 2026-11-28, after the merge of 28 and the PR of 09)
+
+**State.** `master` = `8feeb31`: every screen up to 31, the 24/29 fixes and **screen 28 v1** (PR #77, merged 2026-11-28).
+**Screen 09 (recitation) v2** is on **`flutter/09-recitation`** (4 commits from `8feeb31`, APK 1.0.696), **PR #78 open, not
+merged** (owner's phone test pending; merge only at the owner's request). Owner's verdict still pending on 30, 31, 24/29, 28, 09.
+
+**Next session (owner, 2026-11-28): screen 13 achievements only.** The easy wins below stay in the list and can be done after
+(or alongside, if small).
+- **Screen 13, achievements** (`SCREENS.md` row 13, `BACKLOG.md` «Screen 13»): levels, tabs, the tab «النقاط» = points
+  history 26, the tab «الأوسمة» = badges 27. Start from the v1 on `claude/flutter-13-achievements-xa7myj` (check what it holds,
+  merge `master` into it or restart from `master`); missing the card emblems **C1–C5** (ChatGPT prompts in the chat, one code
+  block each, with the reference images to attach). Write / update the plan `screens/13-achievements.md`, measured on
+  `13-traguardi.webp`, and **ask the owner's yes before code**. Dark + light (light from the confirmed light tokens).
+
+**Then: light theme for the whole app, on its own branch `flutter/light-theme`** (owner, 2026-11-28: not only the side rail).
+1. **Study first**: list every screen and shared piece that today exists **only in the dark theme** (side rail and open menu 04,
+   courses 03, units 05, lessons 06, video 07, test 10, leaderboard 11, challenges 12, coming soon 14, listening 22, settings 23,
+   end of lesson 24, badges 27, profile 29 rail, onboarding 30, daily practice 31 background A1, top bar 02, splash 01…) and
+   what each needs (colours from the confirmed light tokens, light backgrounds / assets as ChatGPT prompts, conflicts).
+   Write it in `docs/flutter/LIGHT-THEME.md` and show it to the owner.
+2. Then convert everything on that one branch, screen by screen, with the owner's yes on the plan; one APK; merge only at the
+   owner's request. Replaces the backlog items «Light side rail», «Light background A1» and «Light theme changes only lesson 08».
+
+- Critic only if the owner says yes; APK for the phone; merge into `master` only at the owner's request.
+
+**Future direction (owner, 2026-11-28).** Once the app itself is built (the screens above and the easy wins), the work moves to:
+1. **An AI model that recognises the recitation automatically** (the automatic evaluation of 09: speech recognition of the
+   user's voice, on the device or on a server, and feedback on the tajweed rules). Study first, then build.
+2. **Building the lessons is the fundamental thing**: real content for every lesson type (reading 08, video 07, test 10,
+   listening 22, recitation 09, daily practice 31), on branch `lesson-production` and its rules
+   (`docs/production/RULES-AND-LESSONS-LEARNED.md`).
+
+**Steps**
+1. Check the GitHub mode (`CLAUDE.md`).
+2. **Easy wins** (owner: «so we win them right away»): small, code only, no new asset, each on its own branch from `master`
+   (or one branch `flutter/easy-wins`), one APK for all of them, merge only at the owner's request. Tick them in `BACKLOG.md`.
+   - **E1. Badge count in the rail**: «الإنجازات» shows the number of earned badges instead of the demo `5`
+     (`lib/nav/nav_items.dart`, `lib/badges/badge_data.dart`).
+   - **E2. Save points, streak and daily challenges on the device**: extend `ProgressStore` (`lib/core/progress_store.dart`,
+     shared_preferences, already saves courses / units / lessons) with the lesson points (22, 24, 10, 09), the streak and the
+     challenges of 12, with their midnight reset. Unlocks the badge rewards (27) added to the points.
+   - **E3. Review aids hidden in the release APK**: `?earn=`, `?medals=`, `?section=`, `?textScale=`, the long press that
+     completes a course / unit / lesson / challenge: active only in debug or review builds (e.g. `kDebugMode` or a
+     `--dart-define=REVIEW=true` used by `tools/flutter-review/build-apk.sh`). Ask the owner whether the review APKs keep them.
+   - **E4. Text size 110%**: course cards (03) and screen 14 follow the text size of 23; check every screen at
+     `?textScale=1.1`, including the 27 detail panel.
+   - **E5. Challenges «practice / recitation» of 12 open screen 09** instead of 14, **after PR #78 is merged**.
+   - **E6. Owner-only quick items** (no code): rotate the API keys pasted in the chat on 2026-11-26 (Gemini, YouTube,
+     Plainsight); supply the **stable signing key** for the APKs (then wire it in the build script, outside the repo); give the
+     new YouTube links for `intro-lesson-2` / `intro-lesson-3` (dead, `SCREENS.md`) and the link of `rateel-lezione1-v2.mp4` (07).
+3. Owner's verdict on the APKs (30, 31, 24/29, 28 = 1.0.695, 09 = 1.0.696); record approvals in `DECISIONS.md` / `SCREENS.md`
+   / `BACKLOG.md`. Merge PR #78 when the owner asks.
+4. **What is missing** (from `BACKLOG.md` / `SCREENS.md`, 2026-11-28), after the easy wins:
+   - **Screens**: **13 achievements** (levels, tabs, points history 26 as the tab «النقاط», link to 27; v1 on
+     `claude/flutter-13-achievements-xa7myj`, missing the card emblems C1–C5): proposed as the next screen. **15–21** guided
+     lesson: postponed by the owner. 28 open points: texts of pages 2–3, conflicts H1–H4, pages for the other lesson types.
+   - **Mock data to wire**: leaderboard (11), video sections (07), challenges (12), badges and rewards (27), rail counts (04),
+     profile (29: name, avatar, city, rank, level).
+   - **Notifications**: one branch for the daily reminder (23), the practice reminder (31) and the challenges (12).
+   - **Audio and content**: reciter of 23 used by 22 / 09 with streaming (everyayah.com or other host); real recitation lessons
+     (09: today only سورة الناس 1–6) and real listening lessons (22: one mock); rule lessons for qalqala, madd, ikhfa…; tajweed
+     colours and rule audio in 08; loudness normalisation of the recitations; «tap the word» question type (22).
+   - **09 leftovers**: automatic evaluation of the recitation (study), keep or drop the recordings (privacy), conflicts 09-1…09-11.
+   - **Design**: light side rail and light theme on every screen; rail redesign with the owner's white icons; light background
+     A1 of 31; more variety between the badges (27); header asset standardisation; weight study of full-screen backgrounds;
+     style conflicts and 30 values (O1–O5) decided at the end (`STYLE-CONFLICTS.md`).
+   - **Critics** (always ask the owner first): 08, final 06, 23 (owner launches it), 29 (and its v1 code items), 31.
+   - **Release**: accounts and sync (server, later); content fixes in the reading JSON (38 of 45 tajweed marks with wrong
+     indexes, rules without definition); weak "app policy" questions and short narrations 58–70 (`docs/content/`); longer
+     «heartbeat» splash (01); frame times of the performance plan.
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel), da master. Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione) e seguilo. Controlla la modalità GitHub (A o B). In questa sessione facciamo
+la schermata 13 Traguardi (livelli, schede, punti 26, badge 27): parti dalla v1 sul branch
+claude/flutter-13-achievements-xa7myj, guarda il riferimento 13-traguardi.webp, scrivi il piano e mostramelo, e dammi i
+prompt ChatGPT per gli emblemi C1–C5 (un blocco di codice ciascuno, con le immagini da allegare). Niente codice senza il
+mio sì sul piano. Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
+```
+
+## Prompt for the light-theme session (after 13)
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel), da master. Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (parte «light theme for the whole app») e seguilo. Controlla la modalità GitHub (A o B).
+Crea il branch flutter/light-theme. Prima studia l'app: fammi la lista di tutte le schermate e i pezzi condivisi che oggi
+esistono solo in tema scuro (barra laterale e menu compresi) e cosa serve a ciascuno per il tema chiaro (colori dai token
+chiari confermati, sfondi o asset nuovi come prompt ChatGPT, conflitti di stile). Scrivila in docs/flutter/LIGHT-THEME.md
+e mostramela. Niente codice senza il mio sì. Poi convertiamo tutto su quel branch. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: hand-off of 2026-11-28 (after screen 28 v1)
+
+**State.** `master` (b975efb) holds every screen up to 30, 31 and the 24/29 fixes; APK 1.0.694 of it was sent to the owner
+(verdict on 30, 31, 24/29 still pending). **Screen 28 (help overlay) v1** is built on **`flutter/28-help-overlay`** (from
+b975efb). This session had no GitHub access (mode B): the branch reached the owner as **patch files**; check whether it is on
+GitHub (`git ls-remote origin flutter/28-help-overlay`); if not, ask the owner for the patches and apply them with `git am`
+on a new `flutter/28-help-overlay` from b975efb.
+
+**Next steps**
+1. Check the GitHub mode (`CLAUDE.md`).
+2. Owner's verdict on the APKs: 30, 31, 24/29 (APK 1.0.694) and 28 (its own APK, `DECISIONS.md`). Record approvals in
+   `DECISIONS.md` / `SCREENS.md` / `BACKLOG.md`; fixes on the right branch.
+3. Screen 28 open points (`screens/28-help-overlay.md` «Still open»): texts of pages 2–3, conflicts H1–H4, pages for the
+   other lesson types, critic only if the owner asks. Merge into `master` only at the owner's request.
+4. Then the next screen (proposal of 2026-11-28: **13 achievements**, v1 on `claude/flutter-13-achievements-xa7myj`, missing
+   the card emblems C1–C5 from ChatGPT).
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione) e seguilo. Controlla la modalità GitHub (A o B). La schermata 28 è sul branch
+flutter/28-help-overlay (se non è su GitHub ti do le patch). Ti dico il verdetto sugli APK (30, 31, correzioni 24/29 e 28):
+registra le approvazioni e correggi quello che ti chiedo. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: hand-off of 2026-11-28 night (everything merged, before 28)
+
+**State.** `master` holds every screen built so far: the last merges are **30 onboarding (PR #72)**, **31 daily practice
+(PR #74)** and the **24/29 fixes** (PR #76: end card 24 only after practice 10/22; the rail icon leaves the profile 29 and the
+learning sub-screens). Not yet tested on the phone by the owner: **30**, **31** and the **24/29 fixes**.
+
+**Next steps (owner, 2026-11-28): one APK from `master`, the owner's verdict, then what is missing.**
+1. Check the GitHub mode (`CLAUDE.md`). The work of this session does not need a push: build from `master`.
+2. Install Flutter 3.50.1, run `flutter analyze` and `flutter test`, then `tools/flutter-review/build-apk.sh`. If Maven Central
+   answers 429, use the container-only Gradle mirror noted in `DECISIONS.md` (APK 1.0.647 row). Send the APK to the owner as a file.
+3. Ask the owner, screen by screen, the verdict on 30, 31 and the 24/29 fixes. Corrections: on a new branch (mode A) or as patch
+   files (mode B); record approvals in `DECISIONS.md` / `SCREENS.md` / `BACKLOG.md` the same way.
+4. Tell the owner **what is missing**: screens still to build (`SCREENS.md`: 13, 09, 28, 15–21…) and the open activities of
+   `BACKLOG.md`, grouped (mock data, saved progress, content, critics, release items), with a proposal for the next screen.
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel), da master. Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione). Non devi lavorare su nessun branch: installa Flutter 3.50.1, lancia flutter
+analyze e flutter test, poi costruisci l'APK di master con tools/flutter-review/build-apk.sh (se Maven Central risponde 429
+usa il mirror Gradle descritto in DECISIONS.md, riga dell'APK 1.0.647) e mandami l'APK come file. Io lo provo e ti dico
+schermata per schermata cosa approvo: 30 (primo avvio), 31 (pratica quotidiana) e le correzioni 24/29 (card di fine lezione
+solo dopo test e ascolto; l'icona del menu riporta fuori dal profilo e dalle sottoschermate). Poi dimmi cosa manca:
+schermate ancora da fare e attività aperte di BACKLOG.md, raggruppate, con una proposta per la prossima schermata.
+Parlami in italiano.
+```
+
+---
+
+## Archive: hand-off of 2026-11-28 evening (after the merge of 31)
+
+**State.** `master` holds every screen built so far, the last ones **30 onboarding (PR #72)** and **31 daily practice (PR #74)**.
+Not yet approved on the phone by the owner: **30**, **31**, and the fixes on **`flutter/24-29-fixes`** (end card 24 only after
+practice 10/22; the rail icon leaves the profile 29 and the learning sub-screens; APK 1.0.648 sent, not tested). GitHub push / PR
+work (mode A of `CLAUDE.md`; check it at the start).
+
+**Next steps (owner, 2026-11-28): one APK to test everything, then what is missing.**
+1. Merge `master` into `flutter/24-29-fixes` (conflicts only by appended rows in the docs: keep every row) and push.
+2. Install Flutter 3.50.1, run `flutter analyze` and `flutter test` on that branch, then `tools/flutter-review/build-apk.sh`.
+   If Maven Central answers 429, use the container-only Gradle mirror noted in `DECISIONS.md` (APK 1.0.647 row). Log the APK in
+   `DECISIONS.md` and send it to the owner as a file.
+3. Ask the owner, screen by screen, the verdict on what is not approved yet (30, 31, the 24/29 fixes). Fix what they ask on the
+   right branch, new APK. Record every approval in `DECISIONS.md` / `SCREENS.md` / `BACKLOG.md`.
+4. When the owner approves, merge `flutter/24-29-fixes` into `master` (PR, only at the owner's request).
+5. Tell the owner **what is missing**: screens still to build (`SCREENS.md`: 13, 09, 28, 15–21…) and the open activities of
+   `BACKLOG.md`, grouped (mock data, saved progress, content, critics, release items), with a proposal for the next screen.
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e tutti i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione) e seguilo. Controlla subito se push e PR funzionano (modalità A o B di
+CLAUDE.md). Unisci master nel branch flutter/24-29-fixes, poi installa Flutter, lancia analyze e test e fammi l'APK di quel
+branch (contiene tutto master più le correzioni 24/29): mandamelo come file. Io lo provo e ti dico schermata per schermata
+cosa approvo (30, 31 e le correzioni 24/29) e cosa correggere; registra le approvazioni nei documenti e, quando approvo,
+unisci flutter/24-29-fixes in master con una PR. Alla fine dimmi cosa manca: schermate ancora da fare e attività aperte del
+BACKLOG, raggruppate, con una proposta per la prossima schermata. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: hand-off of 2026-11-28 evening (after the merge of 30)
+
+**State.** `master` holds 24, the decisions of 2026-11-27, 29 v1 and **30 onboarding (PR #72)**. GitHub push / PR work (mode A
+of `CLAUDE.md`; check it at the start).
+
+**Next step: screen 31, daily practice** (owner, 2026-11-28), on its branch **`flutter/31-daily-practice`** (already holds the
+reference prompts and the owner's references 31-A practice screen and 31-B reminder popup, dark + light, plus a light 31-B
+variant with a calendar; `master` merged in). What the owner decided (`DECISIONS.md`, 2026-11-27): own screen of the rail item
+«التدريب» (today it opens 14); short daily session mixing what was learnt (the listening quiz of 22 is one exercise); reminder as
+the daily phone notification (23) and as an in-app popup: after **1 day** without the practice, opening any lesson shows the
+popup first, skippable («go to the practice» / «later»).
+1. Read `CLAUDE.md` and the files it lists, then `SCREENS.md` (row 31), `BACKLOG.md` («Daily practice (screen 31)») and the
+   references in `screens/31-daily-practice/`.
+2. Write the plan `docs/flutter/screens/31-daily-practice.md` (layout measured on the references, content of a session, week
+   panel, popup rules, conflicts with confirmed tokens, assets needed as ChatGPT prompts) and **ask the owner's yes** before code.
+3. Build, critic (ask first), APK for the owner's phone. Merge into `master` only when the owner asks.
+
+**Also waiting:** `flutter/24-29-fixes` (end card only after practice 10/22; rail icon leaves the profile and the learning
+sub-screens), APK 1.0.648 sent, owner's phone test pending; merge it when the owner approves.
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e tutti i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione). Controlla all'inizio se push e PR funzionano (modalità A o B di CLAUDE.md).
+Lavoriamo sulla schermata 31 (pratica quotidiana) sul branch flutter/31-daily-practice: riferimenti già pronti in
+docs/flutter/screens/31-daily-practice/. Prima scrivi il piano e mostramelo, niente codice senza il mio sì. Chiedimi anche
+com'è andata la prova dell'APK 1.0.648 (branch flutter/24-29-fixes). Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: hand-off of 2026-11-28 (after the merges of 24, decisions, 29)
+
+**State.** `master` holds screen 24 (PR #68), the decisions of 2026-11-27 (PR #69) and screen 29 v1 (PR #70), plus the merge log.
+**APK 1.0.647** (that `master`) sent to the owner: verdict pending on 24, 29 and the new sounds. GitHub push / PR worked in this
+session: check the mode at the start (`CLAUDE.md`, "GitHub access: two modes"). Open items: `BACKLOG.md` (24 leftovers,
+29 critic code items, 13, 31). No new screen without the owner's go.
+
+---
+
+## Archive: hand-off of 2026-11-27 night (before the merges)
+
+**State.** `master` = `c2dec63` (APK 1.0.635). Two branches wait to be merged, **both only after the owner's approval**:
+- **`flutter/24-end-of-lesson`** (7 commits on `c2dec63`, on GitHub): screen 24 v1, **APK 1.0.640 not yet tested** on the phone by
+  the owner (2026-11-27). Details in the archived hand-off below and in `screens/24-end-of-lesson.md`.
+- **`docs/decisions-2026-11-27`** (7 commits on `c2dec63`, handed over as patches; the owner applies and pushes them): the
+  decisions session, all ✅ in `DECISIONS.md`: 26 = tab «النقاط» of 13; 28 «؟» = third item of the 02 pause menu; 30 onboarding
+  without a required account (local data primary, optional account and sync later); 31 daily practice = own screen of the rail
+  item «التدريب», phone reminder + skippable in-app popup after 1 day; 12 connector lit up to the open tile; **new test sounds**
+  C8 plinkfx checkpoint (correct) and P7 plinkfx level-complete (passed, also used by 24 and 27), not yet heard in an APK.
+
+**GitHub (temporary): no push from the cloud** (`CLAUDE.md`; the proxy answers 403 and adding the repository with push access is
+denied). Clone the public repo, `git fetch` the branches above, check the commits are there, work on a local branch and hand the
+commits as `git format-patch` files (one dedicated folder per group, PowerShell commands for `git am` and the push).
+
+**Next steps:**
+1. Check on GitHub that `docs/decisions-2026-11-27` exists with its 7 commits (if not, ask the owner to apply the patches).
+2. Ask the owner the verdict on **APK 1.0.640** (screen 24). Corrections → on `flutter/24-end-of-lesson`, new APK.
+3. **When the owner approves 24, and only after asking:** merge into `master`. Order: `flutter/24-end-of-lesson` first (fast-forward
+   from `c2dec63`), then `docs/decisions-2026-11-27` rebased on it. Expected conflicts only in `DECISIONS.md` and `BACKLOG.md`
+   (both branches append: keep every row, 24's first) and `NEXT-SESSION.md` (keep this version, updated). Hand the result as
+   patches; log the merge in `DECISIONS.md` and tick 24 in `BACKLOG.md` / `SCREENS.md`.
+4. APK from the merged `master` so the owner hears the new sounds (C8, P7) in the app, also at the end of a lesson (24).
+5. Then 13 (and 29 after it), or the plan of 31: **only with the owner's go**. No new screen without it.
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel, pubblico), da master. Il connettore GitHub è bloccato:
+segui la sezione "GitHub access without the connector" di CLAUDE.md (clone in sola lettura, niente push né PR dal cloud,
+lavori su un branch locale e mi mandi spesso i commit come file .patch con git format-patch; io li applico con git am e
+faccio il push; dammi i comandi PowerShell, una cartella dedicata per ogni gruppo di patch). Leggi CLAUDE.md e tutti i file
+che indica (DECISIONS.md, README.md, PROCESS.md, LESSONS-LEARNED.md, PERFORMANCE.md, BACKLOG.md), poi
+docs/flutter/NEXT-SESSION.md (prima sezione) dal branch docs/decisions-2026-11-27, SCREENS.md e
+docs/flutter/screens/24-end-of-lesson.md. Primo: controlla che i branch flutter/24-end-of-lesson e docs/decisions-2026-11-27
+siano su GitHub e chiedimi com'è andata la prova dell'APK 1.0.640. Se approvo la 24, chiedimi conferma e preparami l'unione in
+master di tutti e due (prima la 24, poi le decisioni), come patch, poi l'APK da master per sentire i nuovi suoni. Non
+iniziare nessuna schermata nuova senza il mio via. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: hand-off of 2026-11-27 evening (after screen 24 v1)
+
+**State.** `master` = `c2dec63`: everything of the previous hand-off plus the **22 header variant g** (line with the diamond under
+the title, owner-approved) and the GitHub patch workflow (`CLAUDE.md`). APK 1.0.635 = that `master`.
+**Screen 24 (end of lesson) v1 built** on `flutter/24-end-of-lesson` (owner's go, Q1–Q7 and follow-up answers in `DECISIONS.md`,
+plan `screens/24-end-of-lesson.md`, comparison `screens/24-end-of-lesson/compare-v1.jpg`), **APK 1.0.640**, waiting for the
+owner's phone test and approval; the owner pushes the branch from the patches. Critic not run (ask first).
+Open on 24: «passed» sound at the card only for video / reading (🟡), colours E1–E4 decided at the end of the project.
+Screen 13 v1 waits on `claude/flutter-13-achievements-xa7myj`; 29, 28, 15–21 as before (archive below).
+
+**GitHub (temporary): no push from the cloud.** Clone the public repo, work on a local branch, hand the commits to the owner as
+`git format-patch origin/master` files (sent with the file tool, often); the owner applies them in PowerShell with
+`git am (Get-ChildItem <folder>\*.patch | Sort-Object Name | ForEach-Object FullName)` from a dedicated folder, then pushes.
+Before building on a branch the owner pushed, `git fetch` and check the commits are there. Procedure: `CLAUDE.md`.
+
+**Next steps (proposal):**
+1. Check that `flutter/24-end-of-lesson` is on GitHub with the 24 commits; owner's verdict on APK 1.0.640; corrections; when
+   approved, merge into `master` (owner applies/pushes) and log it.
+2. **Decisions session, remaining points** (interactive questions, one topic at a time): 26 points history inside 13,
+   28 «؟» button place, 30 onboarding (account or not), 31 daily practice (own screen or inside 12), 12 connector (lit up to
+   the open tile or all), **test sounds** (numbered candidates for «correct» and «passed», owner listens and picks; the
+   badges' celebration and 24 reuse «passed»). Each answer in `DECISIONS.md` + `BACKLOG.md` in the same commit.
+3. Then 13 (and 29 after it), only with the owner's go.
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel, pubblico), da master. Il connettore GitHub è bloccato:
+segui la sezione "GitHub access without the connector" di CLAUDE.md (clone in sola lettura, niente push né PR dal cloud,
+lavori su un branch locale e mi mandi spesso i commit come file .patch con git format-patch; io li applico con git am e
+faccio il push; dammi i comandi PowerShell, una cartella dedicata per ogni gruppo di patch). Leggi CLAUDE.md e tutti i file
+che indica (DECISIONS.md, README.md, PROCESS.md, LESSONS-LEARNED.md, PERFORMANCE.md, BACKLOG.md), poi
+docs/flutter/NEXT-SESSION.md (prima sezione), SCREENS.md, STYLE-CONFLICTS.md e docs/flutter/screens/24-end-of-lesson.md.
+Primo: controlla che il branch flutter/24-end-of-lesson sia su GitHub con i commit della schermata 24 e chiedimi com'è
+andata la prova dell'APK 1.0.640; se la approvo, preparami l'unione in master (patch, chiedimi prima). Secondo: sessione
+delle decisioni sui punti rimasti (26, 28, 30, 31, connettore della 12, suoni dei test): domande interattive, una alla
+volta, con il problema, le opzioni e la tua raccomandazione; scrivi ogni risposta in DECISIONS.md e BACKLOG.md nello
+stesso commit. Per i suoni dei test preparami campioni numerati da ascoltare. Non iniziare nessuna schermata nuova senza
+il mio via. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: hand-off of 2026-11-27 (after the performance fix and the saved progress)
+
+**State.** In `master`: 01, 02, 03, 04, 05, 06, 07, 08, 10/10b (+25), 11, 12, 14, 22 (with the owner's H1 headphones),
+23, 27, plus **#66 performance fix** (same look) and **#67 progress saved on the device** (merged 2026-11-27, owner).
+Screen **13** v1 waits on `claude/flutter-13-achievements-xa7myj` («a particular screen, we come back to it»). **15–21**
+postponed to the future. Built outside the process, waiting for the owner: `flutter/29-profile-approved` (APK 1.0.490),
+`flutter/28-help` (reading help overlay), `flutter/15-21-guided-lesson` (APK 1.0.445). Splash checked on the phone: OK
+(heartbeat for later, `BACKLOG.md`). No APK yet with #66/#67/H1.
+
+**Next steps (proposal):**
+1. APK from `master` for the phone test (lighter animations, progress kept after closing the app, 22 headphones).
+2. **Decisions session** (owner, 2026-11-27: «another session»): 24 end of lesson (keep or drop; the +10 points of 22),
+   26 points history inside 13, 28 «؟» button place, 30 onboarding (account or not), 31 daily practice (own screen or
+   inside 12), 12 connector (lit up to the open tile or all), **test sounds** (new candidates for «correct» and
+   «passed», owner listens and picks by number; the badges' celebration reuses «passed»).
+3. Then: back to 13 (and 29 after it), or what the owner chooses.
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel, da master. Leggi CLAUDE.md e tutti i file che indica (DECISIONS.md, README.md, PROCESS.md,
+LESSONS-LEARNED.md, PERFORMANCE.md, BACKLOG.md), poi docs/flutter/NEXT-SESSION.md (prima sezione), SCREENS.md e
+STYLE-CONFLICTS.md. Per prima cosa fammi l'APK da master (tools/flutter-review/build-apk.sh): contiene il fix delle
+prestazioni, i progressi salvati e le cuffie della 22, lo provo sul telefono. Poi facciamo la sessione delle decisioni:
+per ogni punto aperto della lista in NEXT-SESSION.md (24, 26, 28, 30, 31, connettore della 12, suoni dei test) spiegami
+in breve il problema e le opzioni con la tua raccomandazione, una domanda alla volta, e scrivi ogni mia risposta in
+DECISIONS.md e BACKLOG.md nello stesso commit. Per i suoni dei test preparami dei campioni numerati da ascoltare. Non
+iniziare nessuna schermata nuova senza il mio via. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: timeline from 2026-11-26 (confirmed by the owner)
 
 ## Hand-off after screen 13 v1 (2026-11-27): **come back to this screen**
 **Screen 13 (achievements) is a particular one (owner, 2026-11-27): we will return to it later.** It is built (v1) but not

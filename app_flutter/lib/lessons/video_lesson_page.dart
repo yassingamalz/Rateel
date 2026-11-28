@@ -331,6 +331,9 @@ class _VideoLessonPageState extends State<VideoLessonPage>
     setState(() {});
     await Future<void>.delayed(const Duration(milliseconds: 320));
     await _shell.currentState?.celebrate();
+    // No end card (screen 24) after an explanation: it follows only the
+    // practice lessons, test 10 and listening 22 (owner, 2026-11-28).
+    if (!mounted) return;
     _leave(true);
   }
 
@@ -395,6 +398,8 @@ class _VideoLessonPageState extends State<VideoLessonPage>
       key: _shell,
       step: _step,
       total: _sections,
+      // The YouTube WebView cannot be captured: keep the live blur.
+      stillBlur: false,
       waiting: _sectionEnd && !_finishing,
       onPlay: () => _playFrom(_section + 1),
       onBack: () => _leave(false),

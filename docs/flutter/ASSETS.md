@@ -240,7 +240,7 @@ Comparison of the reference's header assets with the library (owner, 2026-11-26)
 |---|---|---|---|
 | Husary recitation, سورة الكوثر 108:1–3 and سورة الناس 114:1–6 | everyayah.com `Husary_128kbps` (owner, Q1 A) | `assets/audio/quran/husary/10800{1,2,3}.mp3`, `11400{1..6}.mp3` | mock lesson; release: stream with the reciter of the settings (`BACKLOG.md`) |
 | Font Amiri Quran (verses) | `@fontsource/amiri-quran` 5.3.0 (OFL), arabic subset, woff → ttf | `assets/fonts/AmiriQuran.ttf`, `OFL-AmiriQuran.txt` | first Quran verse of the app (DECISIONS 2026-11-20 🟡 → ✅) |
-| Headphones emblem (H1) | **placeholder**: copy of `ui/lessons/listen.webp` | `assets/ui/listening/headphones.webp` | to replace with the owner's H1 (`prompts/22-listening-lesson/images-v1.txt`) |
+| Headphones emblem (H1) | owner's H1 v2 (ChatGPT, 2026-11-27): `docs/design-assets/listening-lesson/h1-headphones.png` | `assets/ui/listening/headphones.webp` | magenta keyed (`tools/assets/key-magenta.py`; pinkish spill between the two band lines set to the key first), trimmed, 600 px; header of 22, box 9×7.9u at 5.2u (matches the reference top/bottom, 67 vs 73 px wide at 853) |
 Reused: `ui/reading/{arch,badge_fill,badge_line,lattice_tile}.webp`, `reading/{crescent,star}.svg`, `decor/mosque.webp`.
 | Guided voice, 8 lines | Gemini TTS `gemini-3.1-flash-tts-preview`, voice Orus, calm style (owner's F) | `assets/audio/narration/orus/*.mp3` + `manifest.json` | `tools/flutter-review/gen_listening_narration.py`; texts with full tashkīl, each take transcribed |
 
@@ -261,3 +261,106 @@ Progress-fill kit from the owner (2026-11-27, ChatGPT, 1254 px, on magenta): sou
 dark olive; the open one overlays the closed one exactly). **Used by screen 27:** the two padlocks (position on the medal measured from `l1`).
 Spare: `blank_olive`, `blank_gold`, `l1`.
 
+
+## Screen 24, end of lesson: stars (owner, 2026-11-27)
+Sources: `docs/design-assets/end-of-lesson/` (owner's ChatGPT images on magenta, 2000×667). Processing:
+`tools/assets/end_of_lesson_assets.py` (magenta key of `key-magenta.py`; the earned row's warm glow, blended by the generator with
+the magenta, is re-keyed as gold over magenta so it does not turn pink), trimmed, longest side 1024 px, WebP. Common library: any
+screen that rates something with stars (results of 10, 12, 13…) can reuse them.
+| Asset | Source | App copy | Note |
+|---|---|---|---|
+| Three earned stars on a gold arc, with sparkles | `end-of-lesson/s1_stars_row_earned.webp` | `ui/end_of_lesson/stars_row_earned.webp` | as in `screens/24-end-of-lesson/reference-dark.webp` |
+| Three empty (cream) stars on the gold arc | `end-of-lesson/s3_stars_row_empty.webp` | `ui/end_of_lesson/stars_row_empty.webp` | base for 1–2 stars: single stars drawn over it |
+| One earned star, one empty star | `end-of-lesson/s2_star_earned_and_empty.webp` (split in halves) | `ui/end_of_lesson/star_earned.webp`, `star_empty.webp` | single stars, to compose 1/3 and 2/3 |
+**Used by screen 24** (`lib/lessons/lesson_end.dart`): `stars_row_earned` (3 stars, cut in three slices that pop), `stars_row_empty` + `star_earned` (1–2 stars); `star_empty` spare. Also reused: `ui/test/star_coin_gold.webp`, `ui/test/flame.webp`, `ui/reading/lattice_tile.webp`.
+References of the screen (not assets): `screens/24-end-of-lesson/reference-dark.webp` (24-A), `reference-light.webp` (24-B), owner 2026-11-27.
+A second empty row (cream stars with a stronger gold rim) was shown in the chat but not received as a file: to add when the owner sends it.
+
+## Screen 29, profile (2026-11-27)
+| File | Source | Used for | Notes |
+|---|---|---|---|
+| reused | `decor/header_arch.svg` (with a blurred glow copy), `decor/header_book.svg` (header emblem and the «الدروس» glyph), `decor/mosque.webp`, `decor/crescent_star.svg`, `decor/corner_glow_*`, `video/bottom_band.webp` (lattice), `glyphs/star.svg`, `icons/flame_gold_01.webp`, `leaderboard/avatar_5.webp` | screen 29 | light theme: tinted with `profL*` |
+| (was placeholder) | `courses/course_01.webp` | Quran on the stand until 2026-11-28 | replaced by `decor/quran_mihrab_*` |
+
+### Common library additions from screen 29 (owner, 2026-11-28: «metti tutto nella libreria comune»)
+Sources in `docs/design-assets/profile/` (owner's `Rateel_Assets_Complete.zip` + 4 images); processed by
+`tools/assets/profile_assets.py` (magenta key as `badge_assets.py`). Any screen may reuse them.
+| File | Source | Used for | Notes |
+|---|---|---|---|
+| `ui/decor/quran_mihrab_dark.webp` | `04_quran_mihrab_dark.png` (A1) | 29 identity card, dark | full-bleed art on #00271A (arch, glow, floor light baked); edges faded in code |
+| `ui/decor/quran_mihrab_light.webp` | `03_quran_mihrab_light.png` (A1b) | 29 identity card, light | full-bleed on cream, green book |
+| `ui/icons/quran_rehal_gold.webp` | `01_quran_rehal.png` | spare (any screen) | gold book on the wooden rehal, keyed |
+| `ui/icons/quran_rehal_gold_glow.webp` | `02_quran_rehal_glow.png` | spare | same with its glow |
+| `ui/glyphs/rank_rosette.webp` | `05_award_rosette.png` (A2) | 29 tile «الترتيب» | gold rosette, brown star |
+| `ui/glyphs/open_book.webp` | `06_open_book_white.png` (A3) | 29 tile «الدروس» | white, tinted in code |
+| `ui/glyphs/layers.webp` | `07_stacked_layers_gold.png` (A4) | 29 level bar | |
+| `ui/decor/lattice_star_tile.webp` | `08_islamic_lattice.png` (A5) | 29 avatar arch, level bar | seamless, 2×2 cells, white lines (tinted), not trimmed |
+| `ui/decor/mosque_light.webp` | `09_mosque_skyline_light.png` (A6) | 29 header, light theme | beige skyline |
+| `ui/icons/flame_gold_04.webp` | `10_streak_flame.png` (A7) | 29 tile «أيام متتالية» | the reference's flame (12 keeps `flame_gold_01`) |
+| `ui/decor/mosque_v2_dark.webp`, `mosque_v2_light.webp` | `12_…`, `13_mosque_light_magenta.png` | spare | new mosque drawing, green / beige (`11_mosque_dark_original.png` on black: source only) |
+| `ui/decor/avatar_ring_gold.webp` | `16_avatar_ring_magenta.png` | spare (29 draws the reference's thin ring in code, owner 2026-11-28) | glow keyed from the green channel (no magenta spill); solid ring 95.1% of the width, 5.5% thick |
+| — | `14_…`, `15_quran_mihrab_*_checker.png`, `17_avatar_ring_checker.png` | not used | the checkerboard is painted into the image (RGB, no alpha): cannot be keyed cleanly |
+| `ui/leaderboard/avatar_1…10.webp` | (edited) | every avatar of the app | yellow background darkened #FCC300 → #E7AF03 (owner, 2026-11-28: all avatars, critic v1 of 29) |
+
+## Screen 30 onboarding: references (owner, 2026-11-28)
+Generated by the owner with ChatGPT from `prompts/30-onboarding/reference-v1.txt` (zip `Rateel_Onboarding_Daily_Practice.zip`,
+PNG 1843–1844×853). Owner: «questi riferimenti devono fare parte della libreria comune». Saved as webp q90 in the common
+library and, per `PROCESS.md`, in `docs/flutter/screens/30-onboarding/` (same files).
+
+| File (`docs/design-assets/…`) | Source PNG | Content |
+|---|---|---|
+| `onboarding/reference-a-welcome-{dark,light}.webp` | `01_welcome` | 30-A: emblem, «أهلاً بك في رتّل», name field, six avatars, «التالي», step dots |
+| `onboarding/reference-b-level-{dark,light}.webp` | `02_tajweed_level` | 30-B: three level cards (مبتدئ selected), back button |
+| `onboarding/reference-c-goal-{dark,light}.webp` | `03_daily_goal` | 30-C: four daily-goal cards (10 دقائق selected), «ابدأ التعلّم» |
+
+Note seen on the images (to check in the plan): the light 30-A title reads «رتل» without the shadda (dark has «رتّل»).
+
+## Owner's white icon set (2026-11-28, screen 30)
+Zip `rateel_white_icons` (ChatGPT, 1024 px, cream #FCF1D0-like line icons, each on magenta and transparent; numbered and
+unnumbered files are two framings of the same drawing). Common library: sources (lossless webp) in
+`docs/design-assets/icons-white/{transparent,magenta}/` + `preview.webp`; app copies from the transparent PNGs, trimmed,
+512 px, in `app_flutter/assets/ui/icons_white/` (`tools/assets/white_icons.py`).
+
+| App file | Used in | Notes |
+|---|---|---|
+| `icons_white/stopwatch.webp` | 30-C goal cards; 23 row «الهدف اليومي» | G1 of `prompts/30-onboarding/images-v1.txt` |
+| `icons_white/open_book.webp` | 30-B «مبتدئ» | |
+| `icons_white/checkmark.webp` | 30 check disc of the selected card | |
+| `icons_white/chevron_right.webp` | 30 round back button | |
+| all the others (`chevron_left`, `headphones`, `question_circle`, `hamburger`, `trophy`, `medal`, `document_search`, `settings_gear`, `13_open_book_sidebar`, numbered copies) | library | not used yet |
+
+| App file | Source | Used in | Notes |
+|---|---|---|---|
+| `splash/emblem_inner.webp` | derived from `splash/emblem.webp` (2026-11-28) | 30 light emblem fill (Q7) | the emblem's inner area: gold outline closed (9 px), flood fill from the centre, grown 2 px under the gold; white + alpha, tinted in code |
+| `icons_white/rosette_cream.webp`, `rosette_brown.webp` | owner 2026-11-28 (two images on magenta), sources `docs/design-assets/icons-white/extra/` | 30-B «متقدم» (cream dark, brown light) | magenta keyed as `icon_collection.py`, trimmed, 512 px |
+| `decor/lattice_star_tile.webp` (reused) | A5 of screen 29 | 30 top corners, tinted gold / tan | cell 5.3u |
+| `icons_white/star_{cream,brown}.webp`, `open_book_{cream,brown}.webp` | owner 2026-11-28 (magenta), sources `docs/design-assets/onboarding/assets/` | 30-B «متوسط» / «مبتدئ» (cream dark, brown light) | magenta keyed, trimmed, 512 px |
+| `decor/corner_lattice_gold_left.webp`, `_right.webp` | owner 2026-11-28 `corner_lattice_gold_left` (magenta, 1346×1168) | 30 top corners (42% dark, tinted tan in light) | keyed, magenta-fade fringe recoloured gold (#E9B54A), 894×771; right = mirror (owner's right file not received yet) |
+| `splash/background_light.webp` | owner 2026-11-28 (ChatGPT, prompt `prompts/30-onboarding/images-v2.txt`), source `docs/design-assets/onboarding/assets/background_light.webp` | 30 background, light (dark uses `splash/background.webp` of 01) | light version of the splash background, 1844×853 WebP q88 (31 KB) |
+| `icons/flame_inner.webp` | owner 2026-11-28 (magenta), source `docs/design-assets/onboarding/assets/flame_inner.webp` | 30-C flame of the selected goal (amber srcIn in light) | flame with a flame-shaped hole, as the reference; magenta keyed, 314×384 |
+
+## Screen 31 daily practice: references (owner, 2026-11-28)
+Generated by the owner with ChatGPT from `prompts/31-daily-practice/reference-v1.txt` (zip `Rateel_Onboarding_Daily_Practice.zip`,
+PNG 1843×853). Owner: «questi riferimenti devono fare parte della libreria comune». Saved as webp q90 in the common library
+and, per `PROCESS.md`, in `docs/flutter/screens/31-daily-practice/` (same files).
+
+| File (`docs/design-assets/…`) | Source PNG | Content |
+|---|---|---|
+| `daily-practice/reference-a-practice-{dark,light}.webp` | `04_daily_practice` | 31-A: rail, header «التدريب اليومي», session card with three tiles, week panel |
+| `daily-practice/reference-b-reminder-{dark,light}.webp` | `05_practice_reminder_flame` | 31-B: reminder popup with the flame over the listening lesson 22 |
+| `daily-practice/reference-b-reminder-calendar-light.webp` | `06_practice_reminder_calendar` | 31-B variant with a calendar icon, light only; dark blotches in the dimmed background (generation artefact) |
+
+Notes seen on the images (to check in the plan, not decided): in 31-A the active rail tile shows headphones; the popup 31-B
+is drawn over lesson 22, not over 08 as the prompt said.
+
+## Screen 31 daily practice: assets (owner, 2026-11-28)
+Sources in `docs/design-assets/daily-practice/assets/` (lossless), processed by `tools/assets/practice_assets.py` (magenta key
+as `icon_collection.py`), 512 px webp. Common library.
+| App file | Source | Used in | Notes |
+|---|---|---|---|
+| `icons/calendar_cream.webp` | `a2_calendar_magenta.webp` (A2, owner) | 31-B reminder popup | cream line calendar, tinted gold `pracCalendar` in code; light: page filled `pracLCalendarPage` behind it |
+| `icons_white/headphones_cream.webp`, `headphones_brown.webp` | `headphones_cream_brown_magenta.webp` (pair split in halves) | 31-A tile «استماع» | tinted with the tile glyph colour (`pracGlyph` / `pracLGlyph`) like the other two glyphs (owner) |
+| `icons/flame_inner_hole.webp` | derived from `icons/flame_inner.webp` (2026-11-28) | 31-A flame, light theme | the flame's inner hole (flood fill from the edges, grown 3 px), white + alpha, filled pale `pracLFlameInner` as the reference |
+Reused: `coming_soon/background.webp` (dark background), `splash/background_light.webp` (light, until A1), `decor/header_arch.svg`,
+`decor/mosque(_light).webp`, `decor/crescent_star.svg`, `splash/emblem(_inner).webp`, `decor/card_pattern.svg`,
+`icons/flame_inner.webp` (coloured with the reference's gradient), `icons_white/question_circle`, `open_book(_brown)`, `checkmark`.

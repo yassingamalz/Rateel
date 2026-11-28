@@ -5,6 +5,11 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/haptics.dart';
+import '../nav/nav_items.dart';
+import '../nav/side_nav.dart';
+import '../practice/practice_reminder.dart';
+import '../practice/practice_store.dart';
+import '../core/progress_store.dart';
 import '../core/screen_decor.dart';
 import '../core/sounds.dart';
 import '../theme/rateel_theme.dart';
@@ -204,6 +209,7 @@ class _LessonsScreenState extends State<LessonsScreen>
     // The unit share moves on screen 05 when we go back. The last lesson
     // leaves the ring to the unit completion (it fills it to 100%).
     setLessonsDone(_unit.id, k + 1);
+    ProgressStore.save();
     if (last) {
       Haptics.success();
       await Future<void>.delayed(const Duration(milliseconds: 700));
@@ -235,15 +241,29 @@ class _LessonsScreenState extends State<LessonsScreen>
 
   Future<void> _openLesson(int k) async {
     // Root navigator: the lesson covers the side rail (screen 02, owner).
-    final finished = await Navigator.of(context, rootNavigator: true)
-        .push<bool>(
-          lessonPageRoute(
-            _lessons[k],
-            k + 1,
-            _lessons.length,
-            completed: k < _done,
-          ),
-        );
+    final nav = Navigator.of(context, rootNavigator: true);
+    // Screen 31-B (owner, 2026-11-27 / plan Q7): a day without practice →
+    // the reminder over the lesson, which waits under it.
+    final remind = PracticeStore.shouldRemind;
+    if (remind) practiceReminderOpen.value = true;
+    final opened = nav.push<bool>(
+      lessonPageRoute(
+        _lessons[k],
+        k + 1,
+        _lessons.length,
+        completed: k < _done,
+      ),
+    );
+    if (remind) {
+      PracticeStore.markReminded();
+      await Future<void>.delayed(const Duration(milliseconds: 520));
+      final go = nav.mounted && await showPracticeReminder(nav.context);
+      if (go && nav.mounted) {
+        nav.pop(false);
+        SideNavScaffold.goTo.value = practiceSection;
+      }
+    }
+    final finished = await opened;
     if (!mounted) return;
     if (finished == true && k == _current) await _complete(k);
   }
@@ -331,9 +351,11 @@ class _LessonsScreenState extends State<LessonsScreen>
             ],
           ).createShader(r),
           child: AnimatedBuilder(
+            // No _ambient here: the 4 s loop drives only the glow of the
+            // lesson in progress (LessonCard), not the whole path
+            // (PERFORMANCE.md, cause 1).
             animation: Listenable.merge([
               _entry,
-              _ambient,
               _shake,
               _border,
               _flash,
@@ -422,26 +444,31 @@ class _LessonsScreenState extends State<LessonsScreen>
         opacity: appear,
         child: Transform.scale(
           scale: lerpDouble(0.95, 1, pop)!,
-          child: LessonCard(
-            key: ValueKey('lesson-$i'),
-            lesson: _lessons[i],
-            u: g.cu,
-            step: i + 1,
-            total: _lessons.length,
-            unlock: unlock,
-            done: done,
-            active:
-                i == _current || (_completing != null && i == _completing! + 1),
-            border: i == _completing ? _border.value : 0,
-            flash: i == _completing ? _flash.value : 0,
-            ambient: _ambient.value,
-            lockShake: shake,
-            onTap: () => _tapLesson(i),
-            // Demo until the lesson screens exist: long press on the lesson
-            // in progress plays its completion.
-            onLongPress: () {
-              if (i == _current) _complete(i);
-            },
+          // Each card paints in its own layer: a drag of the path only moves
+          // the layers (PERFORMANCE.md, cause 4).
+          child: RepaintBoundary(
+            child: LessonCard(
+              key: ValueKey('lesson-$i'),
+              lesson: _lessons[i],
+              u: g.cu,
+              step: i + 1,
+              total: _lessons.length,
+              unlock: unlock,
+              done: done,
+              active:
+                  i == _current ||
+                  (_completing != null && i == _completing! + 1),
+              border: i == _completing ? _border.value : 0,
+              flash: i == _completing ? _flash.value : 0,
+              ambient: _ambient,
+              lockShake: shake,
+              onTap: () => _tapLesson(i),
+              // Demo until the lesson screens exist: long press on the lesson
+              // in progress plays its completion.
+              onLongPress: () {
+                if (i == _current) _complete(i);
+              },
+            ),
           ),
         ),
       ),

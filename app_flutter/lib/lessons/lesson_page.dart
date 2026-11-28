@@ -84,6 +84,9 @@ class _LessonPageState extends State<LessonPage> {
     // the page leaves (Angular: 100 ms, exit).
     await Future<void>.delayed(const Duration(milliseconds: 320));
     await _shell.currentState?.celebrate();
+    // No end card (screen 24) after an explanation: it follows only the
+    // practice lessons, test 10 and listening 22 (owner, 2026-11-28).
+    if (!mounted) return;
     _leave(true);
   }
 

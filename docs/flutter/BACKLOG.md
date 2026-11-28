@@ -9,26 +9,53 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
 - [ ] **Wire the challenges to real progress** (plan Q3): complete a challenge when the user comes back having done
       its activity (lesson, practice, recitation); reset the path at midnight; save challenges and streak; streak +1
       per day with at least one challenge, 0 after a missed day. Today: mock, in memory, completion by long press.
-- [ ] Connector between the tiles: lit only up to the open tile (as 03/05) or all six links lit as the reference?
-      Asked to the owner, not answered yet.
+- [x] Connector between the tiles: **lit only up to the open tile** (as 03/05, as built), decided by the owner 2026-11-27.
 - [ ] Practice / recitation challenges open screen 14 «coming soon» until screen 09 exists.
-- [ ] Courses icon of the rail tapped inside the learning section goes back to the courses only from 12: decide if
-      units (05) and lessons (06) should do the same.
+- [x] Courses icon of the rail tapped inside the learning section goes back to the courses from 05, 06 and 12 too
+      (owner 2026-11-28, `flutter/24-29-fixes`).
 
 ## App-wide
-- [ ] **Screen 28, help / tips overlay** (owner 2026-11-27: future improvement). Reference `screens/28-help-overlay/reference.webp`,
+- [ ] **Light theme for the whole app** (owner, 2026-11-28): dedicated branch `flutter/light-theme`; study what is dark-only
+  today (`LIGHT-THEME.md`), then convert every screen. Covers the light side rail, light background A1 of 31 and 23's «light theme
+  changes only 08».
+- [ ] **Future direction** (owner, 2026-11-28): after the app is built, (1) an **AI model that recognises the recitation
+  automatically** (09), (2) **building the lessons**, the fundamental thing: real content for every lesson type.
+- [ ] **Screen 28, help / tips overlay**: **v1 built on `flutter/28-help-overlay`** (2026-11-28, reading lesson 08, dark + light,
+      «؟» in the 02 pause menu; `screens/28-help-overlay.md` «Build v1»). Still open: owner's phone check, texts of pages 2–3,
+      conflicts H1–H4, pages for 07 / 10 / 22 / 31, critic (ask first). Earlier notes (owner 2026-11-27: future improvement). Reference `screens/28-help-overlay/reference.webp`,
       notes `screens/28-help-overlay.md`. Owner's answers: shown the **first time** each lesson type opens, then remembered
-      (saved); reopened by a small **«؟» button** (place to decide: maybe the 02 pause menu); which lesson first: later
+      (saved); reopened by a small **«؟» button**, a third item «؟ كيف تستخدم الدرس» in the **02 pause menu** next to back / restart (owner 2026-11-27); which lesson first: later
       (it serves every lesson type). Fix of the reference: each tip must describe the control it points at.
-- [ ] **Screen 24, end of lesson** (postponed by the owner 2026-11-27: «probably not needed»): plan v1, questions Q1–Q7
-      and reference prompts in `screens/24-end-of-lesson.md`, `prompts/24-end-of-lesson/reference-v1.txt`. Decide whether to
-      drop it; the +10 points of 22 are still shown nowhere at the end.
+- [x] **Screen 24, end of lesson** (owner 2026-11-27: kept, full version): built on `flutter/24-end-of-lesson`, **merged into
+      `master` 2026-11-28** (PR #68, owner's request).
+- [x] Screen 24 only after practice (test 10, listening 22), not after explanations (owner 2026-11-28).
+- [ ] Screen 24 leftovers: points are counted per lesson but **not saved** (no total yet: 13 / 26);
+      the streak tile reads the mock streak of 12 (always shown, at least 1, owner); light buttons vs the reference
+      (`STYLE-CONFLICTS.md` E1–E4, decided at the end of the project with the other conflicts); critic not run (ask the owner).
+- [ ] **Screens 15–21, guided lesson** (owner 2026-11-27: future, not now): a mixed lesson, video in sections with other
+      activities between them (Angular prototype `guided-lesson`, references `15…21-lezione-guidata-*.webp`); today covered by
+      07 + 08 + 10 + 22. Owner's preview on `flutter/15-21-guided-lesson` (APK 1.0.445, from an old `master`, outside the
+      process: no plan, verification or critic).
 - [ ] **Asset standardisation** (owner, 2026-11-26): the references' header assets (mosque, crescent + star, calendar,
       arch, divider) are candidates to regenerate once for the whole app: `ASSET-STYLE-COMPARISON.md`, `ASSETS.md`.
 - [ ] **Style conflicts** to decide at the end of the project, one choice for the whole app: `STYLE-CONFLICTS.md`.
+- [ ] **Full-screen PNG / WebP backgrounds: weight study** (owner, 2026-11-28, screen 30): screens that use a whole painted
+      background (01 splash, 14 coming soon, 30 onboarding dark + light, 1844×853, 30–110 KB each, decoded ≈ 6 MB of RAM
+      per image) instead of code decor. Study whether they make the app heavy (APK size, decode time, memory on low-end
+      phones, `PERFORMANCE.md`) and decide: keep, resize per screen density, or replace with code / tiles.
+- [ ] **Screen 30 values «as the reference»** (STYLE-CONFLICTS O1–O5): review at the end of the project with the other
+      conflicts (owner, 2026-11-28).
 - [ ] **Mock data** to connect before release (leaderboard, video sections, rail counts, daily challenges):
       `SCREENS.md`, «Screens running on mock data»; data problems in the same file.
-- [ ] **Performance fix** (`PERFORMANCE.md`, branch `flutter/perf`), waiting for the owner's yes.
+- [x] **Performance fix** (`PERFORMANCE.md`, branch `flutter/perf`): done 2026-11-27 (same look). Still to do: frame times
+      measured on the owner's phone (APK).
+- [x] **Screen 30, onboarding**: built (v5) and **merged into `master` 2026-11-28** (PR #72): no account, first start asks name,
+      level and goal, saved on the device.
+- [ ] **Accounts and sync** (from 30, later): optional accounts (e.g. Google / Apple) and sync need a server; they also make the
+      leaderboard (11) real and keep progress across phones.
+      Plan v1 approved 2026-11-28; **v1 built** (`screens/30-onboarding.md`). Light emblem B chosen (2026-11-28). Still open: phone check
+      of the keyboard lift, critic v2 (ask first). Daily goal is stored only: use it
+      with 12 / 31 (daily practice) when they have real rules; level is stored only: suggest the starting course from it.
 - [ ] **Stable signing key** for the APKs, kept outside the repo (owner to supply).
 - [ ] Critic of screen 08 and final critic of screen 06 (phone only, ask first).
 - [ ] Screen 07: YouTube link of `rateel-lezione1-v2.mp4` and the real section times.
@@ -36,18 +63,35 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
 - [x] **Refresh the app screenshots** used as ChatGPT references (`app-references/`): done 2026-11-27 (12, 22, 23, 10 and
       light added; refresh again after each approved screen).
 - [x] **Order of the remaining screens**: timeline of `NEXT-SESSION.md` confirmed by the owner (2026-11-26).
-- [ ] **Daily practice (screen 31)**: forgotten in the lists until 2026-11-26 (owner); define it (own screen or inside 12)
-      and design it; it reuses the listening quiz of 22.
+- [ ] **Daily practice (screen 31)** (owner, 2026-11-27): an **own screen, opened by the rail item «التدريب»** (today 14 «coming
+      soon»); a short daily session mixing what was learnt (the listening quiz of 22 is one exercise). **Reminder, both ways:**
+      the daily phone notification of 23 also invites to the practice, and an **in-app popup**: if the practice was not done
+      for **1 day**, the popup appears as soon as the user opens any lesson, **skippable** («go to the practice» / «later»,
+      which opens the lesson). Still to define: content and look (plan + reference), and whether 12's practice challenges open it.
+      References generated by the owner 2026-11-28 on `flutter/31-daily-practice` (library `docs/design-assets/daily-practice/`): plan next, with the owner's go.
 - [ ] **Screens still to build**, numbers in `SCREENS.md`: 09 (postponed, maybe last), 13, 15–21, 22, and the ones
-      added on 2026-11-26 in the agreed order: 24 end of lesson, 25 test results, 26 points history,
+      added on 2026-11-26 in the agreed order: 24 end of lesson, 25 test results, 26 points history (= tab «النقاط» of 13, owner 2026-11-27),
       27 badges / achievement detail, 28 help overlay, 29 profile, 30 onboarding.
+
+## Screen 31, daily practice (plan 2026-11-28)
+- [ ] **Session size variable** (owner, 2026-11-28, Q4): v1 is fixed (3 listening + 4 rule questions + 2 ayat, about 5 min);
+      later the number and kind of exercises follow the user's progress and use of the app (and the daily goal of 30).
+- [ ] **One branch for all the notifications** (owner, 2026-11-28, Q8): daily reminder of 23, practice reminder of 31, 12's
+      challenges; notifications package, Android permission, time from 23.
+- [ ] **Light side rail** (owner, 2026-11-28): when the theme is light the side rail (04) must become light too (31-A light
+      reference: cream tiles, brown icons, gold active disc); today it stays dark on every screen.
+- [ ] Rail redesign with the owner's white icons, headphones for «التدريب», no count bubbles (31 reference; owner
+      2026-11-28 Q2: rail 04 kept for now).
+- [ ] **Light background A1** of 31 (light version of the 14 background): today the light theme uses the light background of
+      30 (`splash/background_light.webp`, other arc); prompt in `prompts/31-daily-practice/images-v1.txt`, owner to decide.
+- [ ] 31 critic not run (ask the owner); phone check of the popup and of the session (APK).
 
 ## Screen 10/10b, test lesson (approved 2026-11-26)
 - [ ] **Long press completes** a course / unit / lesson at once (review aid for testing; owner 2026-11-26: fine for
       now, **remove before release**): `courses_screen.dart` (onLongPress ≈ l. 384), `units_screen.dart` (≈ l. 452),
       `lessons_screen.dart` (≈ l. 442), and the same on the challenges of 12.
-- [ ] **Test sounds to improve** (owner, 2026-11-26), above all the **completion (passed)** and the **correct answer**
-      (now plinkfx level-up / gem, CC0): `assets/sounds/test_*.mp3`, sampler in `docs/design-assets/test-lesson/sounds/`.
+- [x] **Test sounds to improve**: done 2026-11-27, owner picked **C8 plinkfx checkpoint** (correct) and **P7 plinkfx
+      level-complete** (passed) from `docs/design-assets/test-lesson/sounds/sampler-2026-11-27.mp4`.
 - [ ] **End-of-test popup** (score, points, pass/fail, countdown) removed from 10 (owner: the results show the same);
       designs A/B in `screens/10-test-lesson/end-popup-variants-v6.jpg` if it comes back.
 - [ ] Lightbulb (recommendations) and ↻ (not passed) are still Material icons in the lesson gold: drawn ones if wanted.
@@ -62,13 +106,14 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       exists.
 - [ ] **Text size** 90–110%: course cards and screen 14 do not scale; every new screen must be checked at 110%
       (`?textScale=1.1`) and opt out the same way if a fixed art layout breaks.
-- [ ] **Reset progress** clears the in-memory progress only: when progress is saved for real, the reset must clear
-      the saved data too.
+- [x] **Reset progress** clears the saved progress too: done 2026-11-27 (`flutter/saved-progress`, `ProgressStore.clear`).
+- [ ] **Saved progress, still in memory only** (Claude, 2026-11-27): daily challenges and streak (12, with their midnight
+      reset), points (22 +10, 13 ledger), badges (27). Save them with `ProgressStore` when their real rules exist.
 - [ ] **Critic of 23**: the owner launches it himself when he wants.
 - [ ] Side rail with 7 items scrolls: check on small / tall phones that the gear is easy to find.
 
 ## Screen 22, listening lesson (approved 2026-11-27)
-- [ ] **Headphones asset H1** from the owner (placeholder today: the 06 «listen» icon).
+- [x] **Headphones asset H1**: done 2026-11-27 (owner's H1 v2 in the 22 header, `ASSETS.md`).
 - [ ] **Audio for the release** (owner, Q1): stream the ayat from everyayah.com (or another host) with the **reciter of
       the settings** (23), cached; the word times per reciter come with the data (today: Husary only, times by hand).
 - [ ] **«Tap the word where you heard the ghunna»** question type (owner, Q4: later).
@@ -89,8 +134,10 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       `rule.colour`).
 
 ## Screen 01, splash (merged into `master` 2026-11-26)
-- [ ] Owner review on a physical phone, including the native launch handoff. Browser capture:
-      [startup-phone.mp4](screens/01-splash/startup-phone.mp4).
+- [x] Owner review on a physical phone, including the native launch handoff: **OK** (owner, 2026-11-27).
+- [ ] **Longer splash, heartbeat** (owner, 2026-11-27, future): today it is a little fast. Let the «رتل» logo light up
+      (glow pulse) **at least twice**, like a heartbeat, before the fade into the courses, so the start feels calm and
+      deliberate. Motion only (`lib/splash/startup_screen.dart`, `_glow`), same look.
 - [ ] Small differences from `01-avvio.webp` seen at the merge check (Claude, 2026-11-26): the gold divider is
       wider than the reference (x ≈ 660–1180 vs 693–1150); the status reads «جارٍ» with tanween, the reference «جار».
       Owner to decide whether to align them. The critic was not run on screen 01.
@@ -100,11 +147,21 @@ Placeholders to replace before release:
 - [ ] **Mock data**: the 12 badges, their requirements, rewards and progress (4 earned, M05 34/50…) are invented (`lib/badges/badge_data.dart`) and live in memory only. Wire them to real progress (lessons, units, tests, streak, recordings): set `badgeEarned.value = id` when a requirement is reached; save progress; M09 needs screen 09 (recordings).
 - [ ] **Rewards** («5K», «100»…) are display only: add the coins to the points when real data exists.
 - [ ] **Rail count bubble** of «الإنجازات» (5) is a demo value: use the number of earned badges.
-- [ ] **Celebration sound and haptics** reuse the test «passed» sound (`Sounds.passed`): choose a dedicated sound with the other test sounds.
+- [x] **Celebration sound** of 27: keeps `Sounds.passed`, now P7 plinkfx level-complete (owner, 2026-11-27, with the test sounds).
 - [ ] **Review aids** to remove or keep hidden at release: `?earn=`, `?medals=`, `?section=`.
 - [ ] **Unused kit** in the library: `blank_olive`, `blank_gold`, `l1` (locked medal) are spare.
 - [ ] Phone checks at text size 110% (`?textScale=1.1`): the detail panel text.
 - [ ] **More variety between the badges** (owner, 2026-11-27): today every medal is the same rosette with a different icon. Generate **other badges in other styles** (other shapes, metals, ribbons, frames), so that the user is curious to see what the next ones look like and wants to earn them. Needs: a plan of the style families (e.g. by level or theme), ChatGPT prompts (pasted in the chat, with the app screenshots and the current medals as style references), the progress-fill kit (empty medal + filled one + padlock) for each style, and a choice of which badge gets which style.
+
+## Screen 29, profile (v1 on `flutter/29-profile-v2`, 2026-11-27; merged into `master` 2026-11-28, PR #70)
+- [x] **Quran on the wooden stand** and glyphs (A1–A7, ring): owner's assets wired 2026-11-28 (`ASSETS.md`).
+- [ ] **Code items of critic v1** (`screens/29-profile/critic-v1.md`) not solved by the assets: radii, phone width, dividers,
+      pill text, light-theme header arch and shadows, conflicts with tokens (owner to decide). Waiting for the owner's go.
+- [ ] **Mock data**: name, avatar, city, points, lessons, rank (leaderboard user), streak (12), starting level «مبتدئ»
+      (30 onboarding). Wire to the saved profile (30) and real progress; points and level with 13.
+- [ ] Light theme of the side rail (the profile content follows the light setting, the rail stays dark).
+- [ ] Edit name / avatar (not in the reference): decide with screen 30.
+- [ ] Critic of 29 (phone only, ask the owner first).
 
 ## Screen 13, achievements (v1 built; **a particular screen: we come back to it**, owner 2026-11-27)
 Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on branch `claude/flutter-13-achievements-xa7myj` (not merged). Hand-off and prompt to resume: `NEXT-SESSION.md`.
@@ -122,6 +179,8 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] **11 and 27 redesigned by ChatGPT** (2026-11-28, `redesign-2026-11-28-{dark,light}.webp`): use them for the light theme of
       the whole app (`flutter/light-theme`); 11 shows «هذا الأسبوع / هذا الشهر» instead of the approved «الأصدقاء / المنطقة».
 - [ ] Points: one shared ledger (`userPoints`) so that 11, 22 (+10), 27 rewards and 13 read the same number; real data and saving later.
+- [ ] **26 points history lives in 13** (owner, 2026-11-27): the tab «النقاط» (v1 on `claude/flutter-13-achievements-xa7myj`, mock
+      ledger) is screen 26; save the points with `ProgressStore` when real points exist.
 
 ## Lesson content (`docs/content/`, branch of the content review)
 - [x] **Check the content against the book PDFs** «التجويد المصور» page by page (Claude, 2026-11-27): transcribe each
