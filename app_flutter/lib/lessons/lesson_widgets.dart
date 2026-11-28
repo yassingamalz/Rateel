@@ -64,8 +64,12 @@ class LessonPill extends StatefulWidget {
     this.height = SkipMetrics.height,
     this.fontSize = 4.6,
     this.leading,
+    this.leadingGap = 1.6,
     this.dim = false,
   });
+
+  /// Space between [leading] and the label, in u.
+  final double leadingGap;
 
   final double u;
   final String label;
@@ -201,7 +205,7 @@ class _LessonPillState extends State<LessonPill> {
                         // ⓘ-like marks sit before the label (right of it in RTL).
                         if (widget.leading != null) ...[
                           widget.leading!,
-                          SizedBox(width: u * 1.6),
+                          SizedBox(width: u * widget.leadingGap),
                         ],
                         Text(
                           widget.label,
