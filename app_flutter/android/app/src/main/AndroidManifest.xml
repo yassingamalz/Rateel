@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Video lessons (screen 07): YouTube player in a WebView. -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Recitation lessons (screen 09): the student records their reading. -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <application
         android:label="rateel"
         android:name="${applicationName}"

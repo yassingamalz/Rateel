@@ -1,0 +1,9 @@
+{
+  "id": "practical-lesson-1",
+  "title": "تلاوة: سورة الناس",
+  "surah": "سورة الناس",
+  "source": "listen-ghunna",
+  "ayat": ["114001", "114002", "114003", "114004", "114005", "114006"],
+  "pointsPerAyah": 10,
+  "maxSeconds": 60
+}

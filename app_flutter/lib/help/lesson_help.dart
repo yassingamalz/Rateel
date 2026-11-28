@@ -340,6 +340,41 @@ class _TipsLayer extends StatelessWidget {
   }
 }
 
+/// Look of the tip cards of screen 28 (gold rim and glow on dark green glass;
+/// light: cream card, deeper gold rim, soft brown shadow). Public so lesson
+/// screens can show their instruction cards in the same style (screen 09).
+BoxDecoration helpCardDecoration(LessonPal p, double u) => BoxDecoration(
+  borderRadius: BorderRadius.circular(u * HelpMetrics.cardRadius),
+  gradient: LinearGradient(
+    begin: Alignment.topCenter,
+    end: Alignment.bottomCenter,
+    colors: [
+      p.c(_Help.cardTop, RateelColors.readLCardTop),
+      p.c(_Help.cardBottom, RateelColors.readLCardBottom),
+    ],
+  ),
+  border: Border.all(
+    color: p.c(_Help.cardRim, RateelColors.testLPartRim),
+    width: math.max(1.0, u * 0.3),
+  ),
+  boxShadow: [
+    BoxShadow(
+      color: p.c(
+        _Help.gold.withValues(alpha: 0.32),
+        const Color(0xFF6B4A2A).withValues(alpha: 0.22),
+      ),
+      blurRadius: u * p.d(2.0, 1.4),
+      offset: Offset(0, u * p.d(0, 0.5)),
+    ),
+  ],
+);
+
+/// Ink of the help cards (screen 28).
+Color helpCardInk(LessonPal p) => p.c(_Help.text, RateelColors.readLInk);
+
+/// Gold of the help outlines and arrows (screen 28).
+Color helpGold(LessonPal p) => p.c(_Help.gold, _Help.goldLight);
+
 class _TipCard extends StatelessWidget {
   const _TipCard({
     required this.u,
@@ -357,31 +392,7 @@ class _TipCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final ink = p.c(_Help.text, RateelColors.readLInk);
     return DecoratedBox(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(u * HelpMetrics.cardRadius),
-        gradient: LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [
-            p.c(_Help.cardTop, RateelColors.readLCardTop),
-            p.c(_Help.cardBottom, RateelColors.readLCardBottom),
-          ],
-        ),
-        border: Border.all(
-          color: p.c(_Help.cardRim, RateelColors.testLPartRim),
-          width: math.max(1.0, u * 0.3),
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: p.c(
-              _Help.gold.withValues(alpha: 0.32),
-              const Color(0xFF6B4A2A).withValues(alpha: 0.22),
-            ),
-            blurRadius: u * p.d(2.0, 1.4),
-            offset: Offset(0, u * p.d(0, 0.5)),
-          ),
-        ],
-      ),
+      decoration: helpCardDecoration(p, u),
       child: Padding(
         padding: EdgeInsets.symmetric(horizontal: u * 2.6, vertical: u * 1.6),
         child: Center(
