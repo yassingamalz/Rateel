@@ -4,16 +4,23 @@
 **Screen 09 (recitation) v2** is on **`flutter/09-recitation`** (4 commits from `8feeb31`, APK 1.0.696), **PR #78 open, not
 merged** (owner's phone test pending; merge only at the owner's request). Owner's verdict still pending on 30, 31, 24/29, 28, 09.
 
-**Next session (owner, 2026-11-28, later the same day): screen 13 achievements + light side rail.** The easy wins below stay
-in the list and can be done after (or alongside, if small).
-- **A. Screen 13, achievements** (`SCREENS.md` row 13, `BACKLOG.md` «Screen 13»): levels, tabs, the tab «النقاط» = points
+**Next session (owner, 2026-11-28): screen 13 achievements only.** The easy wins below stay in the list and can be done after
+(or alongside, if small).
+- **Screen 13, achievements** (`SCREENS.md` row 13, `BACKLOG.md` «Screen 13»): levels, tabs, the tab «النقاط» = points
   history 26, the tab «الأوسمة» = badges 27. Start from the v1 on `claude/flutter-13-achievements-xa7myj` (check what it holds,
   merge `master` into it or restart from `master`); missing the card emblems **C1–C5** (ChatGPT prompts in the chat, one code
   block each, with the reference images to attach). Write / update the plan `screens/13-achievements.md`, measured on
-  `13-traguardi.webp`, and **ask the owner's yes before code**. Dark + light.
-- **B. Light side rail** (`BACKLOG.md`, owner 2026-11-28): when the theme is light the side rail (04, rail + open menu) becomes
-  light too, as in the light reference of 31-A; colours from the confirmed light tokens (`DESIGN-SYSTEM.md`), conflicts to the
-  owner (`STYLE-CONFLICTS.md`). Show the visual plan first. The rail redesign with the owner's white icons is a separate item.
+  `13-traguardi.webp`, and **ask the owner's yes before code**. Dark + light (light from the confirmed light tokens).
+
+**Then: light theme for the whole app, on its own branch `flutter/light-theme`** (owner, 2026-11-28: not only the side rail).
+1. **Study first**: list every screen and shared piece that today exists **only in the dark theme** (side rail and open menu 04,
+   courses 03, units 05, lessons 06, video 07, test 10, leaderboard 11, challenges 12, coming soon 14, listening 22, settings 23,
+   end of lesson 24, badges 27, profile 29 rail, onboarding 30, daily practice 31 background A1, top bar 02, splash 01…) and
+   what each needs (colours from the confirmed light tokens, light backgrounds / assets as ChatGPT prompts, conflicts).
+   Write it in `docs/flutter/LIGHT-THEME.md` and show it to the owner.
+2. Then convert everything on that one branch, screen by screen, with the owner's yes on the plan; one APK; merge only at the
+   owner's request. Replaces the backlog items «Light side rail», «Light background A1» and «Light theme changes only lesson 08».
+
 - Critic only if the owner says yes; APK for the phone; merge into `master` only at the owner's request.
 
 **Future direction (owner, 2026-11-28).** Once the app itself is built (the screens above and the easy wins), the work moves to:
@@ -66,11 +73,20 @@ in the list and can be done after (or alongside, if small).
 ```
 Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel), da master. Leggi CLAUDE.md e i file che indica, poi
 docs/flutter/NEXT-SESSION.md (prima sezione) e seguilo. Controlla la modalità GitHub (A o B). In questa sessione facciamo
-due cose: A) la schermata 13 Traguardi (livelli, schede, punti 26, badge 27): parti dalla v1 sul branch
+la schermata 13 Traguardi (livelli, schede, punti 26, badge 27): parti dalla v1 sul branch
 claude/flutter-13-achievements-xa7myj, guarda il riferimento 13-traguardi.webp, scrivi il piano e mostramelo, e dammi i
-prompt ChatGPT per gli emblemi C1–C5 (un blocco di codice ciascuno, con le immagini da allegare); B) la barra laterale con
-il tema chiaro (quando il tema è chiaro anche la barra e il menu aperto diventano chiari, come nel riferimento chiaro della
-31). Niente codice senza il mio sì sul piano. Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
+prompt ChatGPT per gli emblemi C1–C5 (un blocco di codice ciascuno, con le immagini da allegare). Niente codice senza il
+mio sì sul piano. Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
+```
+
+## Prompt for the light-theme session (after 13)
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel), da master. Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (parte «light theme for the whole app») e seguilo. Controlla la modalità GitHub (A o B).
+Crea il branch flutter/light-theme. Prima studia l'app: fammi la lista di tutte le schermate e i pezzi condivisi che oggi
+esistono solo in tema scuro (barra laterale e menu compresi) e cosa serve a ciascuno per il tema chiaro (colori dai token
+chiari confermati, sfondi o asset nuovi come prompt ChatGPT, conflitti di stile). Scrivila in docs/flutter/LIGHT-THEME.md
+e mostramela. Niente codice senza il mio sì. Poi convertiamo tutto su quel branch. Parlami in italiano, documenti in inglese.
 ```
 
 ---
