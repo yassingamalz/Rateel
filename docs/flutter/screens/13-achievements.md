@@ -147,3 +147,28 @@ session: work on the local branch `flutter/13-achievements`, delivered as patch 
 - Q-C Arrows at the ends: dimmed (v1) or always bright (reference)?
 - Q-D Light theme of 13 now, or in the `flutter/light-theme` branch with the rest of the app (27 is still dark only)?
 - Q-E Profile 29 shows «مستوى مبتدئ» (starting level of 30), 13 shows level 3 from the points: align 29 on the numeric level, or keep both?
+
+## 11. Redesign (2026-11-28): replaces the layout of §2 and the open questions of §10
+References (visual only; texts and numbers from the app): `13-achievements/redesign-a-achievements-{dark,light}.webp` (tab
+الإنجازات), `redesign-b-points-*` (tab النقاط = 26), `redesign-c-collection-*` (tab المجموعة), `redesign-d-level-*` (level page).
+1844×853 except `redesign-a-achievements-light` (1870×841: measure in u on its own height). **Follow the app's own visual
+language; keep only the skeleton and organisation of the references** (owner): no 3D illustrations, glossy effects from the tokens.
+
+| Part | Decision |
+|---|---|
+| Background | as 30 / 31 (big gold oval arc, lattice corners, bottom wave, mosque silhouette): reuse their pieces |
+| Header (every tab) | as `redesign-b/c`: panel with arch bump + mosque, points medal (511) left, level medal (3) + «المستوى» + «389 للتالي» right, level bar between; same on every tab; no title / logo, no «التالي» button or dots (owner: «decidi tu», Claude's choice) |
+| Tabs | glass bar, 4 tabs with dividers, active = gold pill (as v1) |
+| Tab الإنجازات | **5 cards in one row** (owner): arch top, emblem, title, divider, state (earned: green rim + «مكتمل ✓»; in progress: bar + «n%»; locked: grey, padlock emblem, 0%), points pill «★ n». No carousel |
+| Emblems | the medals of 27 inside the arch (as `redesign-c`), locked = the locked medal; no new asset now (owner) |
+| Tab النقاط | 3 summary cards (earned green, bonus gold, spent red), «آخر النشاطات» divider, activity cards carousel with arrows and dots |
+| Tab المجموعة | «المجموعة n / 14», grid 6 × 2 of medals with rarity pills |
+| Tab الأوسمة | opens 27 (unchanged) |
+| Level page | as `redesign-d` (ribbon, subtitle, left panel medal + progress + reward, right panel 3 tabs + rows): v1 already close; restyle background |
+| Light theme | from the `*-light` references and the confirmed light tokens of 29 / 30 / 31; the toggle of 23 switches it |
+
+Conflicts to note in `STYLE-CONFLICTS.md` at build: rarity pill colours, red of «spent», green rim of earned cards (N3).
+
+**Steps (after the owner's yes):** merge `master` (conflicts `main.dart` + docs rows) → tests → header + background → tab
+الإنجازات (5 cards) → النقاط → المجموعة → level page → light theme of all of them → number checks 1844×853 and 915×412, text 110 %
+→ ask before the critic → APK on request → patches to the owner.

@@ -113,6 +113,14 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] Screen 13: **v1 built 2026-11-27**, owner review and critic (phone 915×412, ask first) pending. Open: card emblems C1–C5 (placeholders are the medals of 27), tier-tinted frame prompts after C1, level page row emblems/descriptions (units have no description or letter in the data), unit rows do not open the unit yet, reward of a level and points are mock. Earlier note: plan v1 written 2026-11-27 (`screens/13-achievements.md`, 11 questions waiting for the owner; assets P1, P2, C1–C5 to be generated: `prompts/13-achievements/`).
 - [x] Rail item «الإنجازات» opens 13; 27 opens from the tab «الأوسمة» (done 2026-11-27). Still to do: the rail count bubble (5) = earned achievements.
 - [ ] Share button of the achievement detail (Angular `achievement-details-modal`): needs a share plugin, not in the first version of 13.
+- [ ] **Screen 13 redesign** (owner 2026-11-28): build on the references `screens/13-achievements/redesign-*-{dark,light}.webp`
+      (plan §11 of `13-achievements.md`), dark + light, app's visual language, ChatGPT skeleton only.
+- [ ] **Many emblems of different natures** (owner 2026-11-28): generate a large, varied set of achievement / badge emblems
+      (not only C1–C5) so the app feels alive; prompts in the chat when we start it. Today 13 uses the medals of 27.
+- [ ] Style conflicts of the 13 redesign: rarity pills colours (blue «نادر», purple «ملحمي», gold «أسطوري») and the red «-20»
+      of the points tab have no token: owner decides (`STYLE-CONFLICTS.md`).
+- [ ] **11 and 27 redesigned by ChatGPT** (2026-11-28, `redesign-2026-11-28-{dark,light}.webp`): use them for the light theme of
+      the whole app (`flutter/light-theme`); 11 shows «هذا الأسبوع / هذا الشهر» instead of the approved «الأصدقاء / المنطقة».
 - [ ] Points: one shared ledger (`userPoints`) so that 11, 22 (+10), 27 rewards and 13 read the same number; real data and saving later.
 
 ## Lesson content (`docs/content/`, branch of the content review)
