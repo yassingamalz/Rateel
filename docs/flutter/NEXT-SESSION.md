@@ -1,4 +1,59 @@
-# Next session (from 2026-11-28, after screen 28 v1)
+# Next session (from 2026-11-28, after the merge of 28 and the PR of 09)
+
+**State.** `master` = `8feeb31`: every screen up to 31, the 24/29 fixes and **screen 28 v1** (PR #77, merged 2026-11-28).
+**Screen 09 (recitation) v2** is on **`flutter/09-recitation`** (4 commits from `8feeb31`, APK 1.0.696), **PR #78 open, not
+merged** (owner's phone test pending; merge only at the owner's request). Owner's verdict still pending on 30, 31, 24/29, 28, 09.
+
+**Next steps (owner, 2026-11-28): easy wins first, then the rest.**
+1. Check the GitHub mode (`CLAUDE.md`).
+2. **Easy wins** (owner: «so we win them right away»): small, code only, no new asset, each on its own branch from `master`
+   (or one branch `flutter/easy-wins`), one APK for all of them, merge only at the owner's request. Tick them in `BACKLOG.md`.
+   - **E1. Badge count in the rail**: «الإنجازات» shows the number of earned badges instead of the demo `5`
+     (`lib/nav/nav_items.dart`, `lib/badges/badge_data.dart`).
+   - **E2. Save points, streak and daily challenges on the device**: extend `ProgressStore` (`lib/core/progress_store.dart`,
+     shared_preferences, already saves courses / units / lessons) with the lesson points (22, 24, 10, 09), the streak and the
+     challenges of 12, with their midnight reset. Unlocks the badge rewards (27) added to the points.
+   - **E3. Review aids hidden in the release APK**: `?earn=`, `?medals=`, `?section=`, `?textScale=`, the long press that
+     completes a course / unit / lesson / challenge: active only in debug or review builds (e.g. `kDebugMode` or a
+     `--dart-define=REVIEW=true` used by `tools/flutter-review/build-apk.sh`). Ask the owner whether the review APKs keep them.
+   - **E4. Text size 110%**: course cards (03) and screen 14 follow the text size of 23; check every screen at
+     `?textScale=1.1`, including the 27 detail panel.
+   - **E5. Challenges «practice / recitation» of 12 open screen 09** instead of 14, **after PR #78 is merged**.
+   - **E6. Owner-only quick items** (no code): rotate the API keys pasted in the chat on 2026-11-26 (Gemini, YouTube,
+     Plainsight); supply the **stable signing key** for the APKs (then wire it in the build script, outside the repo); give the
+     new YouTube links for `intro-lesson-2` / `intro-lesson-3` (dead, `SCREENS.md`) and the link of `rateel-lezione1-v2.mp4` (07).
+3. Owner's verdict on the APKs (30, 31, 24/29, 28 = 1.0.695, 09 = 1.0.696); record approvals in `DECISIONS.md` / `SCREENS.md`
+   / `BACKLOG.md`. Merge PR #78 when the owner asks.
+4. **What is missing** (from `BACKLOG.md` / `SCREENS.md`, 2026-11-28), after the easy wins:
+   - **Screens**: **13 achievements** (levels, tabs, points history 26 as the tab «النقاط», link to 27; v1 on
+     `claude/flutter-13-achievements-xa7myj`, missing the card emblems C1–C5): proposed as the next screen. **15–21** guided
+     lesson: postponed by the owner. 28 open points: texts of pages 2–3, conflicts H1–H4, pages for the other lesson types.
+   - **Mock data to wire**: leaderboard (11), video sections (07), challenges (12), badges and rewards (27), rail counts (04),
+     profile (29: name, avatar, city, rank, level).
+   - **Notifications**: one branch for the daily reminder (23), the practice reminder (31) and the challenges (12).
+   - **Audio and content**: reciter of 23 used by 22 / 09 with streaming (everyayah.com or other host); real recitation lessons
+     (09: today only سورة الناس 1–6) and real listening lessons (22: one mock); rule lessons for qalqala, madd, ikhfa…; tajweed
+     colours and rule audio in 08; loudness normalisation of the recitations; «tap the word» question type (22).
+   - **09 leftovers**: automatic evaluation of the recitation (study), keep or drop the recordings (privacy), conflicts 09-1…09-11.
+   - **Design**: light side rail and light theme on every screen; rail redesign with the owner's white icons; light background
+     A1 of 31; more variety between the badges (27); header asset standardisation; weight study of full-screen backgrounds;
+     style conflicts and 30 values (O1–O5) decided at the end (`STYLE-CONFLICTS.md`).
+   - **Critics** (always ask the owner first): 08, final 06, 23 (owner launches it), 29 (and its v1 code items), 31.
+   - **Release**: accounts and sync (server, later); content fixes in the reading JSON (38 of 45 tajweed marks with wrong
+     indexes, rules without definition); weak "app policy" questions and short narrations 58–70 (`docs/content/`); longer
+     «heartbeat» splash (01); frame times of the performance plan.
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel), da master. Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione) e seguilo. Controlla la modalità GitHub (A o B). Comincia dagli easy win E1–E5
+(E5 solo dopo il merge della PR #78 della schermata 09): fammi vedere il piano, poi costruiscili, un APK per provarli tutti.
+Ti dico anche il verdetto sugli APK (30, 31, 24/29, 28, 09). Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: hand-off of 2026-11-28 (after screen 28 v1)
 
 **State.** `master` (b975efb) holds every screen up to 30, 31 and the 24/29 fixes; APK 1.0.694 of it was sent to the owner
 (verdict on 30, 31, 24/29 still pending). **Screen 28 (help overlay) v1** is built on **`flutter/28-help-overlay`** (from
