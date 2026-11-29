@@ -563,15 +563,16 @@ class GoldSubtitle extends StatelessWidget {
                 child: Text(
                   text,
                   maxLines: 1,
-                  style: readex(
-                    u * 3.15,
-                    weight: 380,
-                    color: color ?? ck.leaderText.withValues(alpha: 0.92),
-                  ).copyWith(
-                    shadows: color == null && !appPal(context).light
-                        ? titleShadows(u)
-                        : null,
-                  ),
+                  style:
+                      readex(
+                        u * 3.15,
+                        weight: 380,
+                        color: color ?? ck.leaderText.withValues(alpha: 0.92),
+                      ).copyWith(
+                        shadows: color == null && !appPal(context).light
+                            ? titleShadows(u)
+                            : null,
+                      ),
                 ),
               ),
             ),
@@ -1153,7 +1154,7 @@ class ArchPanelPainter extends CustomPainter {
   /// Theme of the default colours (LIGHT-THEME.md); 13 passes its own
   /// [fill] / [rim] in light.
   final AppPal pal;
-  _BadgePal get k => _BadgePal(pal);
+  _BadgePal get _k => _BadgePal(pal);
   final double u;
 
   /// Screen 13 redesign: ogee with a flared base and a pointed top.
@@ -1261,7 +1262,7 @@ class ArchPanelPainter extends CustomPainter {
         ..color = Color.lerp(
           Colors.black.withValues(alpha: shadowAlpha),
           RateelLight.railShade.withValues(alpha: 0.14),
-          k.p.t,
+          _k.p.t,
         )!
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, u * 1.1),
     );
@@ -1278,7 +1279,7 @@ class ArchPanelPainter extends CustomPainter {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors:
-              fill ?? [k.badgePanelTop, k.badgePanelMid, k.badgePanelBottom],
+              fill ?? [_k.badgePanelTop, _k.badgePanelMid, _k.badgePanelBottom],
           stops: const [0, 0.5, 1],
         ).createShader(bounds),
     );
@@ -1325,7 +1326,7 @@ class ArchPanelPainter extends CustomPainter {
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = math.max(1.0, u * 0.14)
-          ..color = k.badgeArchLine.withValues(alpha: 0.28),
+          ..color = _k.badgeArchLine.withValues(alpha: 0.28),
       );
     }
     // Gold rim: the three strokes of GoldRimPainter (K1) along the outline.
@@ -1335,7 +1336,7 @@ class ArchPanelPainter extends CustomPainter {
       ..strokeWidth = width
       ..strokeJoin = StrokeJoin.round
       ..color = c;
-    final rc = rim ?? [k.leaderRimEdge, k.leaderRimCore, k.leaderRimLight];
+    final rc = rim ?? [_k.leaderRimEdge, _k.leaderRimCore, _k.leaderRimLight];
     canvas.drawPath(path, stroke(w, rc[0]));
     canvas.drawPath(path, stroke(w * 0.62, rc[1]));
     canvas.drawPath(path, stroke(w * 0.25, rc[2]));
@@ -1642,7 +1643,11 @@ class RewardBox extends StatelessWidget {
             child: Center(
               child: Text(
                 label,
-                style: readex(u * 2.9, weight: 520, color: ink ?? ck.leaderText),
+                style: readex(
+                  u * 2.9,
+                  weight: 520,
+                  color: ink ?? ck.leaderText,
+                ),
               ),
             ),
           ),
