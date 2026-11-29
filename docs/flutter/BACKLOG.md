@@ -19,6 +19,9 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
   today (`LIGHT-THEME.md`), then convert every screen. Covers the light side rail, light background A1 of 31 and 23's «light theme
   changes only 08». **Study done** (2026-11-28, merged 2026-11-29): `LIGHT-THEME.md`. **Conversion started 2026-11-29** (owner:
   «partiamo») with Claude's suggested answers as provisional (DECISIONS): done rail + menu, 03, 05, 06, 12, 23, 14, 11, 27, 07 (+ placeholder lesson); open: 01 (Q6), 13 after its merge, the light assets (L2–L4, L6–L8, A1).
+  - [ ] (owner 2026-11-29) Light variants kept for the future (visual references, `screens/light-theme/owner-choices/`):
+    tan panel rims (`?lightRim=tan`), course lock C cream + gold rim + brown padlock (`?courseLock=c`), green padlocks of 05 / 06
+    (`?lightLock=green`).
   - [ ] (owner 2026-11-29) **Title ribbon text as on 27** (curved along the ribbon, centred): standardize it on every screen with
     a ribbon title (11, 13, …).
   - [ ] (owner 2026-11-29) **Splash 01 in light** (Q6): later, not now.

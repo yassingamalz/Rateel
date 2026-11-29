@@ -722,11 +722,11 @@ class _BadgeTile extends StatelessWidget {
           borderRadius: BorderRadius.circular(radius),
           // `?earnedTint=1` (owner comparing): earned tiles pale green with a
           // green rim, as the 27 light redesign (13 light «done» colours).
-          color: ck.p.light && earned && reviewParam('earnedTint', '0') == '1'
+          color: ck.p.light && earned && reviewParam('earnedTint', '1') == '1'
               ? const Color(0xFFF3F9E7)
               : ck.badgeTileFill,
           border: Border.all(
-            color: ck.p.light && earned && reviewParam('earnedTint', '0') == '1'
+            color: ck.p.light && earned && reviewParam('earnedTint', '1') == '1'
                 ? const Color(0xFF86B85D)
                 : ck.tileRim,
             width: math.max(1.0, u * 0.24),

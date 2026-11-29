@@ -1696,7 +1696,7 @@ class _StreakChipState extends State<StreakChip> {
                 alignment: Alignment.center,
                 child: SizedBox(
                   height: u * 3.7,
-                  child: const Image(image: AssetImage(_flame)),
+                  child: _k.flameImage(),
                 ),
               ),
               SizedBox(width: u * 1.6),
@@ -1840,11 +1840,13 @@ class _Chal {
   // gold disc gave 1.3:1).
   /// Flame disc in light, variants (owner comparing, `?flame=a|b|c`): a brown
   /// disc, b pale gold disc + orange flame, c cream disc + orange flame.
-  static String get flame => reviewParam('flame', 'a');
+  static String get flame => reviewParam('flame', 'b'); // owner: B
+  // d: pale gold disc with the yellow flame (owner comparing).
   Color get chalDiscEdge => p.c(
     RateelColors.chalDiscEdge,
     switch (flame) {
-      'b' => const Color(0xFFF6DFA5),
+      'b' || 'd' || 'f' => const Color(0xFFF6DFA5),
+      'e' => const Color(0xFF023823), // app dark green (owner)
       'c' => RateelColors.pracLDay,
       _ => const Color(0xFF5E3A17),
     },
@@ -1852,7 +1854,8 @@ class _Chal {
   Color get chalDisc => p.c(
     RateelColors.chalDisc,
     switch (flame) {
-      'b' => const Color(0xFFFFF1D2),
+      'b' || 'd' || 'f' => const Color(0xFFFFF1D2),
+      'e' => const Color(0xFF08472A),
       'c' => RateelLight.pillFill,
       _ => const Color(0xFF6B4416),
     },
@@ -1861,7 +1864,14 @@ class _Chal {
   /// The gold flame, turned orange in light for the b / c discs.
   Widget flameImage() {
     const img = Image(image: AssetImage(_flame));
-    if (!p.light || flame == 'a') return img;
+    if (!p.light || flame == 'a' || flame == 'd' || flame == 'e') return img;
+    if (flame == 'f') {
+      // Dark green flame of the app (owner comparing).
+      return const ColorFiltered(
+        colorFilter: ColorFilter.mode(Color(0xFF0E5A3A), BlendMode.srcIn),
+        child: img,
+      );
+    }
     return const ColorFiltered(
       colorFilter: ColorFilter.matrix([
         0.95, 0, 0, 0, 0, //

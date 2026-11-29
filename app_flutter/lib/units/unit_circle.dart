@@ -465,7 +465,7 @@ class _UnitCircleState extends State<UnitCircle> with TickerProviderStateMixin {
             scale: pop,
             // `?lightLock=gold` (owner comparing): the gold padlock in light.
             child: SvgPicture.asset(
-              _p.light && reviewParam('lightLock', 'green') == 'gold'
+              _p.light && reviewParam('lightLock', 'gold') == 'gold'
                   ? 'assets/ui/units/padlock_gold.svg'
                   : 'assets/ui/units/padlock_green.svg',
             ),

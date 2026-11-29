@@ -65,7 +65,7 @@ class CourseCard extends StatefulWidget {
 
 /// Light lock disc variant of the course cards: `a` cream + gold padlock,
 /// `b` gold disc + brown padlock (review: `?courseLock=a|b`).
-String courseLockLight = 'a';
+String courseLockLight = 'b'; // owner 2026-11-29: B
 
 class _CourseCardState extends State<CourseCard> {
   bool _down = false;

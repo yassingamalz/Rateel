@@ -534,7 +534,7 @@ class _LessonCardState extends State<LessonCard>
               scale: pop,
               child: onIcon
                   ? SvgPicture.asset(
-                      'assets/ui/units/padlock_${_p.light && reviewParam('lightLock', 'green') == 'gold' ? 'gold' : lessonLockColor}.svg',
+                      'assets/ui/units/padlock_${_p.light && reviewParam('lightLock', 'gold') == 'gold' ? 'gold' : lessonLockColor}.svg',
                     )
                   : DecoratedBox(
                       decoration: BoxDecoration(
@@ -560,7 +560,7 @@ class _LessonCardState extends State<LessonCard>
                       child: Padding(
                         padding: EdgeInsets.all(s * 0.2),
                         child: SvgPicture.asset(
-                          'assets/ui/units/padlock_${_p.light && reviewParam('lightLock', 'green') == 'gold' ? 'gold' : lessonLockColor}.svg',
+                          'assets/ui/units/padlock_${_p.light && reviewParam('lightLock', 'gold') == 'gold' ? 'gold' : lessonLockColor}.svg',
                         ),
                       ),
                     ),
