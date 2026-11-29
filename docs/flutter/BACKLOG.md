@@ -182,7 +182,7 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] Screen 13 redesign leftovers: **gift icon** for «المكافآت» / daily bonus (`redesign-b`, today the trophy; ChatGPT prompt when
       we do the emblems); **light ribbon** for the level page title (the dark ribbon asset is used in the light theme too);
       the **detail sheet** of a card and screen **27** (opened from «الأوسمة») are still dark only; the side rail stays dark (light-theme branch).
-- [ ] **Screen 13 assets from critic v1** (owner generates them; prompts `prompts/13-achievements/images-v2.txt`): A1 gift, A2 coin
+- [x] **Screen 13 assets from critic v1**: A1–A6 received and wired 2026-11-29 (A7, A8 optional, not generated). Earlier note (owner generates them; prompts `prompts/13-achievements/images-v2.txt`): A1 gift, A2 coin
       stack, A3 clipboard with check, A4 light ribbon, A5 light locked medal, A6 star frame dark + light, A7 arch (optional),
       A8 header mosque (optional). Then wire them (`ASSETS.md`) and re-run the critic (ask first).
 - [ ] Critic v1 of 13, still open: light side rail (high, `flutter/light-theme` or before if the owner asks); hard-coded colours

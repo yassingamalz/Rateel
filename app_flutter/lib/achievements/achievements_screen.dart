@@ -1198,11 +1198,25 @@ ColorFilter _dimFilter() {
 /// Locked medal as screen 27: the brown engraving dimmed and desaturated,
 /// the padlock over its centre (same fractions as 27's `_BadgeMedal`).
 class _LockedMedal extends StatelessWidget {
-  const _LockedMedal({required this.asset});
+  const _LockedMedal({required this.asset, this.alwaysDark = false});
   final String asset;
+
+  /// The detail sheet is dark in both themes (BACKLOG): keep the dark medal.
+  final bool alwaysDark;
 
   @override
   Widget build(BuildContext context) {
+    // Light theme: the owner's light locked medal (A5), padlock included.
+    if (!alwaysDark && _p.t > 0.5) {
+      return AspectRatio(
+        aspectRatio: 487 / 512,
+        child: Image.asset(
+          '$achAsset/locked_medal_light.webp',
+          fit: BoxFit.contain,
+          filterQuality: FilterQuality.medium,
+        ),
+      );
+    }
     return AspectRatio(
       aspectRatio: 487 / 512,
       child: LayoutBuilder(
@@ -1826,11 +1840,17 @@ Color _kindColor(PointsKind k) => switch (k) {
   PointsKind.spent => _p.c(RateelColors.achSpent, RateelColors.achLSpent),
 };
 
+/// Owner's assets of 2026-11-29 (critic v1, A1–A6): `assets/ui/achievements/`.
+const achAsset = 'assets/ui/achievements';
 const _kindIcon = {
   PointsKind.earned: 'assets/ui/leaderboard/coins_gold.webp',
-  PointsKind.bonus: 'assets/ui/icons/trophy_gold_01.webp',
-  PointsKind.spent: 'assets/ui/icons/coin_gold.webp',
+  PointsKind.bonus: '$achAsset/gift.webp',
+  PointsKind.spent: '$achAsset/coin_stack.webp',
 };
+
+/// Twelve-point star frame (A6), dark or light.
+String get starFrameAsset =>
+    '$achAsset/star_frame_${_p.t > 0.5 ? 'light' : 'dark'}.webp';
 
 class _SummaryTile extends StatelessWidget {
   const _SummaryTile({
@@ -1899,12 +1919,6 @@ class _SummaryTile extends StatelessWidget {
               height: u * 11,
               child: _StarFrame(
                 u: u,
-                color: spent
-                    ? color
-                    : p.c(
-                        RateelColors.achArchGold,
-                        RateelColors.pracLSeparator,
-                      ),
                 child: Image.asset(_kindIcon[kind]!, fit: BoxFit.contain),
               ),
             ),
@@ -1940,9 +1954,8 @@ class _SummaryTile extends StatelessWidget {
 /// Eight-pointed star frame (two rotated squares, thin line) with an icon:
 /// the emblem frame of the points tab (`redesign-b`).
 class _StarFrame extends StatelessWidget {
-  const _StarFrame({required this.u, required this.color, required this.child});
+  const _StarFrame({required this.u, required this.child});
   final double u;
-  final Color color;
   final Widget child;
 
   @override
@@ -1950,51 +1963,15 @@ class _StarFrame extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
-        CustomPaint(
-          painter: _StarFramePainter(u: u, color: color),
+        Image.asset(
+          starFrameAsset,
+          fit: BoxFit.contain,
+          filterQuality: FilterQuality.medium,
         ),
-        Padding(padding: EdgeInsets.all(u * 2.6), child: child),
+        Padding(padding: EdgeInsets.all(u * 2.5), child: child),
       ],
     );
   }
-}
-
-class _StarFramePainter extends CustomPainter {
-  _StarFramePainter({required this.u, required this.color});
-  final double u;
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final c = size.center(Offset.zero);
-    final r = size.shortestSide / 2 * 0.86;
-    final path = Path();
-    for (var i = 0; i < 16; i++) {
-      final a = -math.pi / 2 + i * math.pi / 8;
-      final rr = i.isEven ? r : r * 0.86;
-      final pt = c + Offset(math.cos(a), math.sin(a)) * rr;
-      i == 0 ? path.moveTo(pt.dx, pt.dy) : path.lineTo(pt.dx, pt.dy);
-    }
-    path.close();
-    canvas.drawPath(
-      path,
-      Paint()
-        ..color = _p.t > 0.5
-            ? const Color(0x33FFFFFF)
-            : const Color(0x33000000),
-    );
-    canvas.drawPath(
-      path,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = math.max(1.0, u * 0.22)
-        ..strokeJoin = StrokeJoin.round
-        ..color = color,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_StarFramePainter old) => old.u != u || old.color != color;
 }
 
 class _ActivityCard extends StatelessWidget {
@@ -2016,15 +1993,15 @@ class _ActivityCard extends StatelessWidget {
         : a.daysAgo == 2
         ? 'منذ يومين'
         : 'منذ ${a.daysAgo} أيام';
-    // By source (critic v1). Test = document until the clipboard (A3),
-    // bonus = trophy until the gift (A1) arrive.
+    // By source (critic v1): lesson / course = Quran on its stand, test =
+    // clipboard (A3), challenge = flame, bonus = gift (A1), spent = coins (A2).
     final icon = switch (a.from) {
       ActivitySource.lesson ||
       ActivitySource.course => 'assets/ui/icons/quran_rehal_gold.webp',
-      ActivitySource.test => 'assets/ui/icons/document_01.webp',
+      ActivitySource.test => '$achAsset/clipboard.webp',
       ActivitySource.challenge => 'assets/ui/icons/flame_gold_01.webp',
-      ActivitySource.bonus => 'assets/ui/icons/trophy_gold_01.webp',
-      ActivitySource.spent => 'assets/ui/leaderboard/coins_gold.webp',
+      ActivitySource.bonus => '$achAsset/gift.webp',
+      ActivitySource.spent => '$achAsset/coin_stack.webp',
     };
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -2439,7 +2416,10 @@ class _DetailDialog extends StatelessWidget {
                     ? img
                     : SizedBox(
                         height: u * 25.4,
-                        child: _LockedMedal(asset: item.startImage),
+                        child: _LockedMedal(
+                          asset: item.startImage,
+                          alwaysDark: true,
+                        ),
                       ),
               ),
             ),

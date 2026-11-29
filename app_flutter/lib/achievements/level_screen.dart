@@ -191,10 +191,12 @@ class _LevelScreenState extends State<LevelScreen>
                 child: Opacity(
                   opacity: _iv(0, 0.2),
                   child: RepaintBoundary(
-                    child: LeaderRibbon(
-                      u: u * 0.85,
-                      title: levelName(widget.level),
-                    ),
+                    child: p.t > 0.5
+                        ? _LightRibbon(u: u, title: levelName(widget.level))
+                        : LeaderRibbon(
+                            u: u * 0.85,
+                            title: levelName(widget.level),
+                          ),
                   ),
                 ),
               ),
@@ -1098,15 +1100,22 @@ class _UnitEmblem extends StatelessWidget {
       color: locked ? const Color(0x99FFFFFF) : null,
       colorBlendMode: locked ? BlendMode.modulate : null,
     );
+    // The owner's star frame (A6, critic v1), dimmed when locked.
     return SizedBox(
       width: u * 9.8,
       height: u * 9.8,
       child: Stack(
         alignment: Alignment.center,
         children: [
-          CustomPaint(
-            size: Size.square(u * 9.8),
-            painter: _OctagonPainter(u: u, locked: locked),
+          Opacity(
+            opacity: locked ? 0.7 : 1,
+            child: Image.asset(
+              'assets/ui/achievements/star_frame_${_p.t > 0.5 ? 'light' : 'dark'}.webp',
+              width: u * 9.8,
+              height: u * 9.8,
+              fit: BoxFit.contain,
+              filterQuality: FilterQuality.medium,
+            ),
           ),
           icon,
         ],
@@ -1115,55 +1124,40 @@ class _UnitEmblem extends StatelessWidget {
   }
 }
 
-class _OctagonPainter extends CustomPainter {
-  _OctagonPainter({required this.u, required this.locked});
+/// Light theme title ribbon: the owner's ivory ribbon (A4, critic v1) with the
+/// title in the light ink.
+class _LightRibbon extends StatelessWidget {
+  const _LightRibbon({required this.u, required this.title});
   final double u;
-  final bool locked;
+  final String title;
 
   @override
-  void paint(Canvas canvas, Size size) {
-    final c = size.center(Offset.zero);
-    final r = size.width / 2 - u * 0.3;
-    Path square(double a) {
-      final p = Path();
-      for (var i = 0; i < 4; i++) {
-        final ang = a + i * math.pi / 2;
-        final pt = c + Offset(math.cos(ang), math.sin(ang)) * r * 1.0;
-        if (i == 0) {
-          p.moveTo(pt.dx, pt.dy);
-        } else {
-          p.lineTo(pt.dx, pt.dy);
-        }
-      }
-      return p..close();
-    }
-
-    final path = Path.combine(
-      PathOperation.union,
-      square(math.pi / 4),
-      square(0),
-    );
-    final color = locked ? const Color(0xFF8E9A55) : RateelColors.setGoldTop;
-    canvas.drawPath(
-      path,
-      Paint()
-        ..shader = RadialGradient(
-          colors: [
-            color.withValues(alpha: locked ? 0.08 : 0.18),
-            const Color(0x00000000),
-          ],
-        ).createShader(Offset.zero & size),
-    );
-    canvas.drawPath(
-      path,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = math.max(1.0, u * 0.3)
-        ..strokeJoin = StrokeJoin.round
-        ..color = color.withValues(alpha: locked ? 0.7 : 0.95),
+  Widget build(BuildContext context) {
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        Image.asset(
+          'assets/ui/achievements/ribbon_light.webp',
+          fit: BoxFit.fill,
+          filterQuality: FilterQuality.medium,
+        ),
+        Align(
+          alignment: const Alignment(0, -0.05),
+          child: Transform.translate(
+            offset: Offset(0, -u * 0.5),
+            child: Text(
+              title,
+              maxLines: 1,
+              textDirection: TextDirection.rtl,
+              style: readex(
+                u * 5.0,
+                weight: 700,
+                color: RateelColors.pracLTitle,
+              ),
+            ),
+          ),
+        ),
+      ],
     );
   }
-
-  @override
-  bool shouldRepaint(_OctagonPainter old) => old.u != u || old.locked != locked;
 }
