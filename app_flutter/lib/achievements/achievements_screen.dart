@@ -1826,7 +1826,7 @@ String _pointsIcon(String name) {
 }
 
 String _kindIconOf(PointsKind k) => switch (k) {
-  PointsKind.earned => _pointsIcon('coins'),
+  PointsKind.earned => _pointsIcon('coins2'), // owner P14: two stacks
   PointsKind.bonus => _pointsIcon('gift'),
   PointsKind.spent => _pointsIcon('coins'),
 };

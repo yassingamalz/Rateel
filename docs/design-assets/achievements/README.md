@@ -38,3 +38,4 @@ colori»); `icon_coins_light` = the dark coins in light gold with a brown outlin
 | `seal_frame` | thin scalloped seal line (totals); tinted gold in code |
 | `arch_line` | thin tall arch line (activities, dark); tinted gold in code |
 | `icon_{quran,gift,coins,clipboard}_{dark,light}` | flat icons: dark = flat gold / cream, light = gold with brown outline |
+| `icon_coins2_{dark,light}` | two coin stacks (P14, «المكتسبة»), from `p14_coins2.png`: light = gold + brown outline, dark = gold + dark green outline; `p14_coins2_cream_bg.png` kept (cream background, not keyable) |
