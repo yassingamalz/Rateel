@@ -17,6 +17,7 @@ import 'practice/practice_session.dart';
 import 'practice/practice_store.dart';
 import 'help/help_store.dart';
 import 'onboarding/onboarding_screen.dart';
+import 'courses/course_card.dart' show courseLockLight;
 import 'courses/course_data.dart';
 import 'courses/courses_screen.dart';
 import 'core/learn_flow.dart';
@@ -96,6 +97,7 @@ Future<void> main() async {
   videoStartAt =
       double.tryParse(Uri.base.queryParameters['videoAt'] ?? '') ?? 0;
   lessonLockPos = Uri.base.queryParameters['lessonLock'] ?? lessonLockPos;
+  courseLockLight = Uri.base.queryParameters['courseLock'] ?? courseLockLight;
   lessonLockColor =
       Uri.base.queryParameters['lessonLockColor'] ?? lessonLockColor;
   origScale =
@@ -225,7 +227,7 @@ class RateelApp extends StatelessWidget {
       builder: (context, mode, _) => MaterialApp(
         title: 'رتّل',
         debugShowCheckedModeBanner: false,
-        theme: rateelDarkTheme(), // light theme: not designed yet
+        theme: rateelLightTheme(),
         darkTheme: rateelDarkTheme(),
         themeMode: mode,
         locale: const Locale('ar'),

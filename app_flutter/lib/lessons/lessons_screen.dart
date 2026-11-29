@@ -500,10 +500,12 @@ class _LessonsScreenState extends State<LessonsScreen>
 
   Widget _title(_Geo g, double size) {
     final text = _unit.title;
+    // Light theme (LIGHT-THEME.md): copper title, no shadow, as 03 / 05.
+    final p = appPal(context);
     final style = readex(
       size,
       weight: 560,
-      color: Colors.white,
+      color: appPal(context).c(Colors.white, RateelLight.titleGrad[1]),
     ).copyWith(height: 1.35);
     return Stack(
       children: [
@@ -513,15 +515,18 @@ class _LessonsScreenState extends State<LessonsScreen>
           maxLines: 1,
           style: style.copyWith(
             color: Colors.transparent,
-            shadows: titleShadows(g.u),
+            shadows: p.light ? null : titleShadows(g.u),
           ),
         ),
         ShaderMask(
           blendMode: BlendMode.srcIn,
-          shaderCallback: (r) => const LinearGradient(
+          shaderCallback: (r) => LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [titleTop, titleBottom],
+            colors: [
+              p.c(titleTop, RateelLight.titleGrad[0]),
+              p.c(titleBottom, RateelLight.titleGrad[1]),
+            ],
           ).createShader(r),
           child: Text(
             text,
@@ -537,17 +542,19 @@ class _LessonsScreenState extends State<LessonsScreen>
   Widget _divider(double w, double h) => IgnorePointer(
     child: ShaderMask(
       blendMode: BlendMode.srcIn,
-      shaderCallback: (r) => const LinearGradient(
-        stops: [0, .12, .33, .5, .67, .88, 1],
-        colors: [
-          RateelColors.dividerEndClear,
-          RateelColors.dividerEnd,
-          RateelColors.dividerMid,
-          RateelColors.dividerPeak,
-          RateelColors.dividerMid,
-          RateelColors.dividerEnd,
-          RateelColors.dividerEndClear,
-        ],
+      shaderCallback: (r) => LinearGradient(
+        stops: const [0, .12, .33, .5, .67, .88, 1],
+        colors: appPal(context).light
+            ? RateelLight.dividerStops
+            : const [
+                RateelColors.dividerEndClear,
+                RateelColors.dividerEnd,
+                RateelColors.dividerMid,
+                RateelColors.dividerPeak,
+                RateelColors.dividerMid,
+                RateelColors.dividerEnd,
+                RateelColors.dividerEndClear,
+              ],
       ).createShader(r),
       child: SvgPicture.asset(
         'assets/ui/decor/title_divider.svg',
@@ -603,14 +610,22 @@ class _LessonsScreenState extends State<LessonsScreen>
         child: Container(
           padding: EdgeInsets.symmetric(horizontal: g.u * 5, vertical: g.u * 2),
           decoration: BoxDecoration(
-            color: RateelColors.cardMid,
+            color: appPal(context).c(RateelColors.cardMid, RateelLight.cardMid),
             borderRadius: BorderRadius.circular(g.u * 4),
-            border: Border.all(color: RateelColors.cardRim, width: g.u * 0.23),
+            border: Border.all(
+              color: appPal(context)
+                  .c(RateelColors.cardRim, RateelLight.cardRim),
+              width: g.u * 0.23,
+            ),
           ),
           child: Text(
             'دروس هذه الوحدة: قريبًا',
             textDirection: TextDirection.rtl,
-            style: readex(g.u * 4, weight: 450, color: titleCream),
+            style: readex(
+              g.u * 4,
+              weight: 450,
+              color: appPal(context).c(titleCream, RateelLight.ink),
+            ),
           ),
         ),
       ),
@@ -639,10 +654,14 @@ class _LessonsScreenState extends State<LessonsScreen>
                       vertical: g.u * 1.4,
                     ),
                     decoration: BoxDecoration(
-                      color: RateelColors.cardMid.withValues(alpha: 0.95),
+                      color: appPal(context).c(
+                        RateelColors.cardMid.withValues(alpha: 0.95),
+                        RateelLight.cardMid,
+                      ),
                       borderRadius: BorderRadius.circular(g.u * 3),
                       border: Border.all(
-                        color: RateelColors.cardRim,
+                        color: appPal(context)
+                            .c(RateelColors.cardRim, RateelLight.cardRim),
                         width: g.u * 0.23,
                       ),
                     ),
@@ -652,7 +671,8 @@ class _LessonsScreenState extends State<LessonsScreen>
                       style: readex(
                         g.u * 3,
                         weight: 400,
-                        color: RateelColors.label,
+                        color: appPal(context)
+                            .c(RateelColors.label, RateelLight.ink),
                       ),
                     ),
                   ),
@@ -702,19 +722,36 @@ class _BackButtonState extends State<_BackButton> {
             shape: BoxShape.circle,
             gradient: RadialGradient(
               colors: [
-                RateelColors.gold.withValues(alpha: 0.08),
-                RateelColors.gold.withValues(alpha: 0.24),
+                appPal(context).c(
+                  RateelColors.gold.withValues(alpha: 0.08),
+                  RateelLight.railActiveCentre,
+                ),
+                appPal(context).c(
+                  RateelColors.gold.withValues(alpha: 0.24),
+                  RateelLight.railActiveEdge,
+                ),
               ],
             ),
-            border: Border.all(color: RateelColors.ringLine, width: u * 0.2),
+            border: Border.all(
+              color: appPal(context)
+                  .c(RateelColors.ringLine, RateelLight.railActiveRim),
+              width: u * 0.2,
+            ),
             boxShadow: [
               BoxShadow(
-                color: RateelColors.gold.withValues(alpha: 0.22),
+                color: RateelColors.gold.withValues(
+                  alpha: appPal(context).d(0.22, 0.35),
+                ),
                 blurRadius: u * 2,
               ),
             ],
           ),
-          child: CustomPaint(painter: _ArrowPainter(u)),
+          child: CustomPaint(
+            painter: _ArrowPainter(
+              u,
+              appPal(context).c(RateelColors.closeWhite, RateelLight.railIcon),
+            ),
+          ),
         ),
       ),
     );
@@ -723,9 +760,10 @@ class _BackButtonState extends State<_BackButton> {
 
 /// → arrow (RTL back), drawn like the ☰ / ✕ of the side nav.
 class _ArrowPainter extends CustomPainter {
-  _ArrowPainter(this.u);
+  _ArrowPainter(this.u, this.color);
 
   final double u;
+  final Color color;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -733,7 +771,7 @@ class _ArrowPainter extends CustomPainter {
     // Reference: 3.2×2.8u arrow, 0.35u stroke (critic v1 A7).
     final s = u * 1.6;
     final p = Paint()
-      ..color = RateelColors.closeWhite
+      ..color = color
       ..style = PaintingStyle.stroke
       ..strokeWidth = u * 0.35
       ..strokeCap = StrokeCap.round
@@ -749,7 +787,7 @@ class _ArrowPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_ArrowPainter o) => o.u != u;
+  bool shouldRepaint(_ArrowPainter o) => o.u != u || o.color != color;
 }
 
 /// The Angular decoration of the lessons page: islamic-pattern-2 (gold),

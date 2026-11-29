@@ -8,6 +8,7 @@ import '../core/sounds.dart';
 import '../leaderboard/leaderboard_screen.dart'
     show
         GoldRimPainter,
+        LeaderPal,
         LeaderLattice,
         LeaderRibbon,
         coinAssets,
@@ -59,6 +60,8 @@ class _M {
 
 class _BadgesScreenState extends State<BadgesScreen>
     with TickerProviderStateMixin {
+  _BadgePal get _k => _BadgePal.of(context);
+
   late final AnimationController _entry = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1500),
@@ -188,7 +191,7 @@ class _BadgesScreenState extends State<BadgesScreen>
     _fx.forward(from: 0);
     // The padlock opens at 45–65% of the effect: the badge counts as earned
     // (sound, haptics) at 50%.
-    await Future<void>.delayed(const Duration(milliseconds: 1000));
+    await Future<void>.delayed(Duration(milliseconds: 1000));
     if (!mounted) return;
     badgeProgress[id] = b.total;
     Sounds.passed();
@@ -206,11 +209,11 @@ class _BadgesScreenState extends State<BadgesScreen>
         final m = _M(box.biggest);
         final u = m.u;
         return DecoratedBox(
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             gradient: RadialGradient(
               center: Alignment(0, -0.4),
               radius: 1.2,
-              colors: [RateelColors.leaderBgCentre, RateelColors.leaderBg],
+              colors: [_k.leaderBgCentre, _k.leaderBg],
             ),
           ),
           child: AnimatedBuilder(
@@ -289,7 +292,7 @@ class _BadgesScreenState extends State<BadgesScreen>
     final earned = isEarned(b);
     return RepaintBoundary(
       child: CustomPaint(
-        painter: ArchPanelPainter(u: u),
+        painter: ArchPanelPainter(pal: appPal(context), u: u),
         child: AnimatedSwitcher(
           duration: const Duration(milliseconds: 280),
           switchInCurve: Curves.easeOut,
@@ -323,18 +326,25 @@ class _BadgesScreenState extends State<BadgesScreen>
               blurRadius: u * 2,
             ),
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.4),
+              color: appPal(context).c(
+                Colors.black.withValues(alpha: 0.4),
+                RateelLight.railShade.withValues(alpha: 0.14),
+              ),
               blurRadius: u * 2.2,
               offset: Offset(0, u * 0.6),
             ),
           ],
         ),
         child: CustomPaint(
-          foregroundPainter: GoldRimPainter(u: u, radius: u * 5.3),
+          foregroundPainter: GoldRimPainter(
+            k: LeaderPal.of(context),
+            u: u,
+            radius: u * 5.3,
+          ),
           child: ClipRRect(
             borderRadius: radius,
             child: ColoredBox(
-              color: RateelColors.leaderBg,
+              color: _k.leaderBg,
               child: LayoutBuilder(
                 builder: (context, box) {
                   return Stack(
@@ -509,13 +519,14 @@ class GoldSubtitle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ck = _BadgePal.of(context);
     Widget line(bool fadeLeft) => SizedBox(
       width: u * 11.5,
       height: math.max(1.0, u * 0.16),
       child: DecoratedBox(
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            colors: [RateelColors.dividerEndClear, RateelColors.dividerMid],
+            colors: [ck.dividerEndClear, ck.dividerMid],
             begin: fadeLeft ? Alignment.centerLeft : Alignment.centerRight,
             end: fadeLeft ? Alignment.centerRight : Alignment.centerLeft,
           ),
@@ -529,7 +540,7 @@ class GoldSubtitle extends StatelessWidget {
         height: u * 1.05,
         decoration: BoxDecoration(
           border: Border.all(
-            color: RateelColors.dividerPeak,
+            color: ck.dividerPeak,
             width: math.max(1.0, u * 0.18),
           ),
         ),
@@ -555,10 +566,12 @@ class GoldSubtitle extends StatelessWidget {
                   style: readex(
                     u * 3.15,
                     weight: 380,
-                    color:
-                        color ??
-                        RateelColors.leaderText.withValues(alpha: 0.92),
-                  ).copyWith(shadows: color == null ? titleShadows(u) : null),
+                    color: color ?? ck.leaderText.withValues(alpha: 0.92),
+                  ).copyWith(
+                    shadows: color == null && !appPal(context).light
+                        ? titleShadows(u)
+                        : null,
+                  ),
                 ),
               ),
             ),
@@ -592,6 +605,7 @@ class _FilterTabs extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ck = _BadgePal.of(context);
     final lefts = <double>[]; // from the right edge, RTL order
     var x = 0.0;
     for (final w in _widths) {
@@ -613,7 +627,7 @@ class _FilterTabs extends StatelessWidget {
             child: DecoratedBox(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(h / 2),
-                border: Border.all(color: RateelColors.rowRim, width: lineW),
+                border: Border.all(color: ck.rowRim, width: lineW),
               ),
             ),
           ),
@@ -628,10 +642,16 @@ class _FilterTabs extends StatelessWidget {
           child: DecoratedBox(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(h / 2),
-              gradient: const LinearGradient(
+              gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [RateelColors.setGoldTop, RateelColors.setGoldBottom],
+                // Light (critic v1-a, 27 redesign light): brighter gold.
+                colors: appPal(context).light
+                    ? const [Color(0xFFFFE65A), Color(0xFFFFCD21)]
+                    : const [
+                        RateelColors.setGoldTop,
+                        RateelColors.setGoldBottom,
+                      ],
               ),
               boxShadow: [
                 BoxShadow(
@@ -660,9 +680,7 @@ class _FilterTabs extends StatelessWidget {
                     style: readex(
                       u * 3.0,
                       weight: i == sel ? 560 : 420,
-                      color: i == sel
-                          ? RateelColors.countText
-                          : RateelColors.leaderText,
+                      color: i == sel ? RateelColors.countText : ck.leaderText,
                     ),
                     child: Text(_labels[i]),
                   ),
@@ -699,6 +717,7 @@ class _BadgeTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ck = _BadgePal.of(context);
     final fxv = fx;
     final earned = isEarned(badge);
     final medalH = u * 16.4;
@@ -711,9 +730,15 @@ class _BadgeTile extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(radius),
-          color: RateelColors.badgeTileFill,
+          // `?earnedTint=1` (owner comparing): earned tiles pale green with a
+          // green rim, as the 27 light redesign (13 light «done» colours).
+          color: ck.p.light && earned && reviewParam('earnedTint', '1') == '1'
+              ? const Color(0xFFF3F9E7)
+              : ck.badgeTileFill,
           border: Border.all(
-            color: RateelColors.tileRim,
+            color: ck.p.light && earned && reviewParam('earnedTint', '1') == '1'
+                ? const Color(0xFF86B85D)
+                : ck.tileRim,
             width: math.max(1.0, u * 0.24),
           ),
         ),
@@ -750,11 +775,12 @@ class _BadgeTile extends StatelessWidget {
                   child: Text(
                     badge.name,
                     maxLines: 1,
-                    style: readex(
-                      u * 2.9,
-                      weight: 500,
-                      color: RateelColors.leaderText,
-                    ).copyWith(shadows: titleShadows(u)),
+                    style: readex(u * 2.9, weight: 500, color: ck.leaderText)
+                        .copyWith(
+                          shadows: appPal(context).light
+                              ? null
+                              : titleShadows(u),
+                        ),
                   ),
                 ),
               ),
@@ -770,7 +796,9 @@ class _BadgeTile extends StatelessWidget {
                 scale: checkK,
                 child: Opacity(
                   opacity: checkK.clamp(0.0, 1.0),
-                  child: CustomPaint(painter: _CheckRingPainter(u: u)),
+                  child: CustomPaint(
+                    painter: _CheckRingPainter(k: _BadgePal.of(context), u: u),
+                  ),
                 ),
               ),
             ),
@@ -779,6 +807,7 @@ class _BadgeTile extends StatelessWidget {
                 child: IgnorePointer(
                   child: CustomPaint(
                     painter: _BurstPainter(
+                      k: _BadgePal.of(context),
                       u: u,
                       t: ((fxv - 0.5) / 0.5).clamp(0.0, 1.0),
                       centre: Offset(0, u * 2.1 + medalH * 0.45),
@@ -882,7 +911,7 @@ class _BadgeMedal extends StatelessWidget {
               shaderCallback: (r) => LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: const [
+                colors: [
                   Color(0x00FFFFFF),
                   Color(0x00FFFFFF),
                   Color(0xFFFFFFFF),
@@ -926,7 +955,10 @@ class _BadgeMedal extends StatelessWidget {
 
 /// Thin gold ring with a check, as the reference (dark inside, light check).
 class _CheckRingPainter extends CustomPainter {
-  _CheckRingPainter({required this.u});
+  /// Colours of the theme (LIGHT-THEME.md).
+  final _BadgePal k;
+
+  _CheckRingPainter({this.k = const _BadgePal(AppPal(0)), required this.u});
   final double u;
 
   @override
@@ -939,7 +971,11 @@ class _CheckRingPainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = u * 0.28
-        ..color = RateelColors.leaderRing,
+        ..color = Color.lerp(
+          RateelColors.leaderRing,
+          RateelLight.doneInk,
+          k.p.t,
+        )!,
     );
     final p = Path()
       ..moveTo(c.dx - u * 1.55, c.dy + u * 0.05)
@@ -952,7 +988,7 @@ class _CheckRingPainter extends CustomPainter {
         ..strokeWidth = u * 0.42
         ..strokeCap = StrokeCap.round
         ..strokeJoin = StrokeJoin.round
-        ..color = RateelColors.leaderRimCore,
+        ..color = Color.lerp(k.leaderRimCore, RateelLight.doneInk, k.p.t)!,
     );
   }
 
@@ -963,7 +999,15 @@ class _CheckRingPainter extends CustomPainter {
 /// One expanding gold ring and eight sparks that fly out and fade (t 0…1).
 /// [centre].dx is ignored: the burst is centred horizontally in the tile.
 class _BurstPainter extends CustomPainter {
-  _BurstPainter({required this.u, required this.t, required this.centre});
+  /// Colours of the theme (LIGHT-THEME.md).
+  final _BadgePal k;
+
+  _BurstPainter({
+    this.k = const _BadgePal(AppPal(0)),
+    required this.u,
+    required this.t,
+    required this.centre,
+  });
   final double u;
   final double t;
   final Offset centre;
@@ -993,7 +1037,7 @@ class _BurstPainter extends CustomPainter {
           ..lineTo(p.dx, p.dy + s * 1.6)
           ..lineTo(p.dx - s, p.dy)
           ..close(),
-        Paint()..color = RateelColors.leaderRimCore.withValues(alpha: fade),
+        Paint()..color = k.leaderRimCore.withValues(alpha: fade),
       );
     }
   }
@@ -1006,7 +1050,14 @@ class _BurstPainter extends CustomPainter {
 /// the rim (reference: #3F561C at the rim, fading to the tile fill by ≈ 2.5u).
 /// Clipped, so the tile's own fill is never covered.
 class _SelectionGlowPainter extends CustomPainter {
-  _SelectionGlowPainter({required this.u, required this.radius});
+  /// Colours of the theme (LIGHT-THEME.md).
+  final _BadgePal k;
+
+  _SelectionGlowPainter({
+    this.k = const _BadgePal(AppPal(0)),
+    required this.u,
+    required this.radius,
+  });
   final double u;
   final double radius;
 
@@ -1043,7 +1094,7 @@ class _SelectionGlowPainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = u * 1.6
-        ..color = RateelColors.badgeTileGlow.withValues(alpha: 0.85)
+        ..color = k.badgeTileGlow.withValues(alpha: 0.85)
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, u * 1.2),
     );
     canvas.restore();
@@ -1064,8 +1115,17 @@ class _SelectionRim extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return CustomPaint(
-      painter: _SelectionGlowPainter(u: u, radius: radius),
-      foregroundPainter: GoldRimPainter(u: u, radius: radius, bright: true),
+      painter: _SelectionGlowPainter(
+        k: _BadgePal.of(context),
+        u: u,
+        radius: radius,
+      ),
+      foregroundPainter: GoldRimPainter(
+        k: LeaderPal.of(context),
+        u: u,
+        radius: radius,
+        bright: true,
+      ),
     );
   }
 }
@@ -1077,6 +1137,7 @@ class _SelectionRim extends StatelessWidget {
 class ArchPanelPainter extends CustomPainter {
   ArchPanelPainter({
     required this.u,
+    this.pal = const AppPal(0),
     this.radiusU = 5.3,
     this.archHalfU = 6.6,
     this.archRiseU = 3.5,
@@ -1088,6 +1149,11 @@ class ArchPanelPainter extends CustomPainter {
     this.glowAlpha = 0.15,
     this.shadowAlpha = 0.4,
   });
+
+  /// Theme of the default colours (LIGHT-THEME.md); 13 passes its own
+  /// [fill] / [rim] in light.
+  final AppPal pal;
+  _BadgePal get k => _BadgePal(pal);
   final double u;
 
   /// Screen 13 redesign: ogee with a flared base and a pointed top.
@@ -1192,7 +1258,11 @@ class ArchPanelPainter extends CustomPainter {
     canvas.drawPath(
       path.shift(Offset(0, u * 0.6)),
       Paint()
-        ..color = Colors.black.withValues(alpha: shadowAlpha)
+        ..color = Color.lerp(
+          Colors.black.withValues(alpha: shadowAlpha),
+          RateelLight.railShade.withValues(alpha: 0.14),
+          k.p.t,
+        )!
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, u * 1.1),
     );
     final bounds = Rect.fromLTWH(
@@ -1208,12 +1278,7 @@ class ArchPanelPainter extends CustomPainter {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors:
-              fill ??
-              const [
-                RateelColors.badgePanelTop,
-                RateelColors.badgePanelMid,
-                RateelColors.badgePanelBottom,
-              ],
+              fill ?? [k.badgePanelTop, k.badgePanelMid, k.badgePanelBottom],
           stops: const [0, 0.5, 1],
         ).createShader(bounds),
     );
@@ -1260,7 +1325,7 @@ class ArchPanelPainter extends CustomPainter {
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = math.max(1.0, u * 0.14)
-          ..color = RateelColors.badgeArchLine.withValues(alpha: 0.28),
+          ..color = k.badgeArchLine.withValues(alpha: 0.28),
       );
     }
     // Gold rim: the three strokes of GoldRimPainter (K1) along the outline.
@@ -1270,13 +1335,7 @@ class ArchPanelPainter extends CustomPainter {
       ..strokeWidth = width
       ..strokeJoin = StrokeJoin.round
       ..color = c;
-    final rc =
-        rim ??
-        const [
-          RateelColors.leaderRimEdge,
-          RateelColors.leaderRimCore,
-          RateelColors.leaderRimLight,
-        ];
+    final rc = rim ?? [k.leaderRimEdge, k.leaderRimCore, k.leaderRimLight];
     canvas.drawPath(path, stroke(w, rc[0]));
     canvas.drawPath(path, stroke(w * 0.62, rc[1]));
     canvas.drawPath(path, stroke(w * 0.25, rc[2]));
@@ -1292,7 +1351,8 @@ class ArchPanelPainter extends CustomPainter {
       old.dome != dome ||
       old.onion != onion ||
       old.fill != fill ||
-      old.rim != rim;
+      old.rim != rim ||
+      old.pal.t != pal.t;
 }
 
 class _Detail extends StatelessWidget {
@@ -1314,6 +1374,7 @@ class _Detail extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ck = _BadgePal.of(context);
     final current = (badgeProgress[badge.id] ?? 0).clamp(0, badge.total);
     final share = current / badge.total;
     const inset = 4.6; // reference: bar and reward box 4.6u from the sides
@@ -1365,11 +1426,10 @@ class _Detail extends StatelessWidget {
               child: Text(
                 badge.name,
                 maxLines: 1,
-                style: readex(
-                  u * 5.2,
-                  weight: 600,
-                  color: RateelColors.leaderText,
-                ).copyWith(shadows: titleShadows(u)),
+                style: readex(u * 5.2, weight: 600, color: ck.leaderText)
+                    .copyWith(
+                      shadows: appPal(context).light ? null : titleShadows(u),
+                    ),
               ),
             ),
           ),
@@ -1386,7 +1446,7 @@ class _Detail extends StatelessWidget {
               style: readex(
                 u * 3.0,
                 weight: 380,
-                color: RateelColors.leaderText.withValues(alpha: 0.92),
+                color: ck.leaderText.withValues(alpha: 0.92),
               ).copyWith(height: 1.35),
             ),
           ),
@@ -1401,11 +1461,7 @@ class _Detail extends StatelessWidget {
               textDirection: TextDirection.ltr,
               child: Text(
                 '$current\u2009/\u2009${badge.total}',
-                style: readex(
-                  u * 3.4,
-                  weight: 600,
-                  color: RateelColors.leaderText,
-                ),
+                style: readex(u * 3.4, weight: 600, color: ck.leaderText),
               ),
             ),
           ),
@@ -1453,13 +1509,14 @@ class BadgeProgressBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ck = _BadgePal.of(context);
     final rimW = math.max(1.0, u * 0.14);
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(u * 1.75),
-        color: track ?? RateelColors.badgeBarTrack,
+        color: track ?? ck.badgeBarTrack,
         border: Border.all(
-          color: rim ?? RateelColors.badgeBarRim.withValues(alpha: 0.7),
+          color: rim ?? ck.badgeBarRim.withValues(alpha: 0.7),
           width: rimW,
         ),
       ),
@@ -1476,13 +1533,15 @@ class BadgeProgressBar extends StatelessWidget {
                 width: box.maxWidth * v,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(u * 1.4),
-                  gradient: const LinearGradient(
+                  gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [
-                      RateelColors.setGoldTop,
-                      RateelColors.setGoldBottom,
-                    ],
+                    colors: appPal(context).light
+                        ? const [Color(0xFFFFDF46), Color(0xFFF7C21E)]
+                        : const [
+                            RateelColors.setGoldTop,
+                            RateelColors.setGoldBottom,
+                          ],
                   ),
                 ),
               ),
@@ -1500,6 +1559,7 @@ class GoldDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ck = _BadgePal.of(context);
     final t = math.max(1.0, u * 0.16);
     Widget line(bool toRight) => Expanded(
       child: Container(
@@ -1508,7 +1568,7 @@ class GoldDivider extends StatelessWidget {
           gradient: LinearGradient(
             begin: toRight ? Alignment.centerLeft : Alignment.centerRight,
             end: toRight ? Alignment.centerRight : Alignment.centerLeft,
-            colors: [RateelColors.dividerEndClear, RateelColors.dividerMid],
+            colors: [ck.dividerEndClear, ck.dividerMid],
           ),
         ),
       ),
@@ -1525,7 +1585,7 @@ class GoldDivider extends StatelessWidget {
               width: u * 1.05,
               height: u * 1.05,
               decoration: BoxDecoration(
-                border: Border.all(color: RateelColors.dividerPeak, width: t),
+                border: Border.all(color: ck.dividerPeak, width: t),
               ),
             ),
           ),
@@ -1558,21 +1618,17 @@ class RewardBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ck = _BadgePal.of(context);
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(u * 3.3),
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors:
-              fill ??
-              const [
-                RateelColors.badgeRewardTop,
-                RateelColors.badgeRewardBottom,
-              ],
+          colors: fill ?? [ck.badgeRewardTop, ck.badgeRewardBottom],
         ),
         border: Border.all(
-          color: rim ?? RateelColors.badgeRewardRim.withValues(alpha: 0.75),
+          color: rim ?? ck.badgeRewardRim.withValues(alpha: 0.75),
           width: math.max(1.0, u * 0.16),
         ),
       ),
@@ -1586,11 +1642,7 @@ class RewardBox extends StatelessWidget {
             child: Center(
               child: Text(
                 label,
-                style: readex(
-                  u * 2.9,
-                  weight: 520,
-                  color: ink ?? RateelColors.leaderText,
-                ),
+                style: readex(u * 2.9, weight: 520, color: ink ?? ck.leaderText),
               ),
             ),
           ),
@@ -1609,11 +1661,16 @@ class RewardBox extends StatelessWidget {
                     SizedBox(width: u * 1.0),
                     Text(
                       reward,
-                      style: readex(
-                        u * 4.2,
-                        weight: 700,
-                        color: ink ?? RateelColors.leaderText,
-                      ).copyWith(shadows: ink == null ? titleShadows(u) : null),
+                      style:
+                          readex(
+                            u * 4.2,
+                            weight: 700,
+                            color: ink ?? ck.leaderText,
+                          ).copyWith(
+                            shadows: ink == null && !appPal(context).light
+                                ? titleShadows(u)
+                                : null,
+                          ),
                     ),
                   ],
                 ),
@@ -1624,4 +1681,57 @@ class RewardBox extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Colours of this screen in the two themes (LIGHT-THEME.md).
+class _BadgePal {
+  const _BadgePal(this.p);
+
+  factory _BadgePal.of(BuildContext context) => _BadgePal(appPal(context));
+
+  final AppPal p;
+
+  Color get leaderText => p.c(RateelColors.leaderText, RateelLight.ink);
+  Color get leaderRimCore => p.c(
+    RateelColors.leaderRimCore,
+    RateelLight.tanRims ? RateelLight.cardRim : RateelLight.rimGoldCore,
+  );
+  Color get leaderRimLight => p.c(
+    RateelColors.leaderRimLight,
+    RateelLight.tanRims ? RateelLight.cardRim : RateelLight.rimGoldLight,
+  );
+  Color get leaderRimEdge => p.c(
+    RateelColors.leaderRimEdge,
+    RateelLight.tanRims ? RateelLight.cardRim : RateelLight.rimGoldEdge,
+  );
+  Color get leaderBg => p.c(RateelColors.leaderBg, RateelLight.railPanel);
+  Color get leaderBgCentre =>
+      p.c(RateelColors.leaderBgCentre, RateelLight.bgEdge);
+  Color get dividerPeak => p.c(RateelColors.dividerPeak, RateelLight.title);
+  Color get dividerMid => p.c(RateelColors.dividerMid, RateelLight.copper);
+  Color get dividerEndClear =>
+      p.c(RateelColors.dividerEndClear, const Color(0x00C99561));
+  Color get tileRim => p.c(RateelColors.tileRim, RateelLight.cardRim);
+  Color get rowRim => p.c(RateelColors.rowRim, RateelLight.cardRim);
+  Color get badgeTileGlow =>
+      p.c(RateelColors.badgeTileGlow, RateelLight.railActiveEdge);
+  Color get badgeTileFill =>
+      p.c(RateelColors.badgeTileFill, const Color(0xFFFFF8EF));
+  Color get badgeRewardTop =>
+      p.c(RateelColors.badgeRewardTop, RateelLight.cardTop);
+  Color get badgeRewardBottom =>
+      p.c(RateelColors.badgeRewardBottom, RateelLight.cardBottom);
+  Color get badgeRewardRim =>
+      p.c(RateelColors.badgeRewardRim, RateelLight.cardRim);
+  Color get badgePanelTop =>
+      p.c(RateelColors.badgePanelTop, const Color(0xFFFFFBF5));
+  Color get badgePanelMid =>
+      p.c(RateelColors.badgePanelMid, const Color(0xFFFEF7EE));
+  Color get badgePanelBottom =>
+      p.c(RateelColors.badgePanelBottom, const Color(0xFFFDF3E6));
+  Color get badgeBarTrack =>
+      p.c(RateelColors.badgeBarTrack, const Color(0xFFFEF5E6));
+  Color get badgeBarRim => p.c(RateelColors.badgeBarRim, RateelLight.cardRim);
+  Color get badgeArchLine =>
+      p.c(RateelColors.badgeArchLine, RateelLight.copper);
 }

@@ -83,3 +83,7 @@ commit whenever the owner corrects the way of working. Newest at the bottom of e
 - **Generated assets are vectors (SVG) from 2026-11-29** (owner). Ask ChatGPT for a clean SVG: flat shapes and linear/radial
   gradients only, no embedded raster, no filters / blur / masks (flutter_svg ignores them), transparent background. For an
   element of a reference, crop it from the reference and attach the crop with «recreate exactly» (works better than describing it).
+- **Critic captures go into the repo as JPG (quality 85), not PNG** (2026-11-29): phone captures at ×2.625 are ~1.5 MB each as PNG and
+  made the mode-B patch zip 60 MB (limit 30 MB per file).
+- **Files sent to the owner stay under 30 MB each** (owner, 2026-11-29): a larger zip / APK / bundle is split into parts
+  (`split -b 28M`) with a LEGGIMI on how to join them (`cat` / `copy /b`).

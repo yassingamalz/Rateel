@@ -495,6 +495,7 @@ class _UnitsScreenState extends State<UnitsScreen>
             half1: half1,
             half2: half2,
             nodePop: nodePop,
+            light: appPal(context).t,
           ),
         ),
       ),
@@ -551,6 +552,9 @@ class _UnitsScreenState extends State<UnitsScreen>
 
   List<Widget> _header(_Geo g) {
     final cx = g.titleCenterX;
+    // Light theme (LIGHT-THEME.md): as 03 (tinted mosque, copper title and
+    // divider, no title shadow).
+    final p = appPal(context);
     return [
       // Mosque silhouette (CR-03), faint, as in the reference.
       Positioned(
@@ -575,8 +579,10 @@ class _UnitsScreenState extends State<UnitsScreen>
                   'assets/ui/decor/mosque.webp',
                   fit: BoxFit.contain,
                   // Olive tint, as in the reference (critic v1).
-                  color: RateelColors.unitMosqueTint,
-                  colorBlendMode: BlendMode.srcATop,
+                  color: p.light
+                      ? RateelLight.mosque
+                      : RateelColors.unitMosqueTint,
+                  colorBlendMode: p.light ? BlendMode.srcIn : BlendMode.srcATop,
                 ),
               ),
             ),
@@ -593,10 +599,17 @@ class _UnitsScreenState extends State<UnitsScreen>
           g,
           IgnorePointer(
             child: Opacity(
-              opacity: 0.18,
+              opacity: p.d(0.18, 0.45),
               child: SvgPicture.asset(
                 'assets/ui/decor/crescent_star.svg',
                 fit: BoxFit.fill,
+                // Light: the 08 light header colours (critic v1-b).
+                colorFilter: p.light
+                    ? const ColorFilter.mode(
+                        RateelColors.readLCrescent,
+                        BlendMode.srcIn,
+                      )
+                    : null,
               ),
             ),
           ),
@@ -622,21 +635,38 @@ class _UnitsScreenState extends State<UnitsScreen>
               // Gold along the stroke: darker ends, bright apex (critic v3).
               child: ShaderMask(
                 blendMode: BlendMode.srcIn,
-                shaderCallback: (r) => const LinearGradient(
-                  stops: [0, 0.15, 0.32, 0.5, 0.68, 0.85, 1],
-                  colors: [
-                    RateelColors.archEnd,
-                    RateelColors.archTail,
-                    RateelColors.archShoulder,
-                    RateelColors.archApex,
-                    RateelColors.archShoulder,
-                    RateelColors.archTail,
-                    RateelColors.archEnd,
-                  ],
+                shaderCallback: (r) => LinearGradient(
+                  stops: const [0, 0.15, 0.32, 0.5, 0.68, 0.85, 1],
+                  colors: p.light
+                      ? const [
+                          RateelColors.readLCopper,
+                          RateelColors.readLCopper,
+                          RateelLight.title,
+                          RateelLight.title,
+                          RateelLight.title,
+                          RateelColors.readLCopper,
+                          RateelColors.readLCopper,
+                        ]
+                      : const [
+                          RateelColors.archEnd,
+                          RateelColors.archTail,
+                          RateelColors.archShoulder,
+                          RateelColors.archApex,
+                          RateelColors.archShoulder,
+                          RateelColors.archTail,
+                          RateelColors.archEnd,
+                        ],
                 ).createShader(r),
                 child: SvgPicture.asset(
                   'assets/ui/decor/header_arch.svg',
                   fit: BoxFit.fill,
+                  // Light: the 08 light header colours (critic v1-b).
+                  colorFilter: p.light
+                      ? const ColorFilter.mode(
+                          RateelColors.readLCopper,
+                          BlendMode.srcIn,
+                        )
+                      : null,
                 ),
               ),
             ),
@@ -657,18 +687,25 @@ class _UnitsScreenState extends State<UnitsScreen>
                 Text(
                   'وحدات المقرر',
                   textDirection: TextDirection.rtl,
-                  style: readex(
-                    g.u * 7.5,
-                    weight: 560,
-                    color: Colors.transparent,
-                  ).copyWith(height: 1.35, shadows: titleShadows(g.u)),
+                  style:
+                      readex(
+                        g.u * 7.5,
+                        weight: 560,
+                        color: Colors.transparent,
+                      ).copyWith(
+                        height: 1.35,
+                        shadows: p.light ? null : titleShadows(g.u),
+                      ),
                 ),
                 ShaderMask(
                   blendMode: BlendMode.srcIn,
-                  shaderCallback: (r) => const LinearGradient(
+                  shaderCallback: (r) => LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [titleTop, titleBottom],
+                    colors: [
+                      p.c(titleTop, RateelLight.titleGrad[0]),
+                      p.c(titleBottom, RateelLight.titleGrad[1]),
+                    ],
                   ).createShader(r),
                   child: Text(
                     'وحدات المقرر',
@@ -676,7 +713,7 @@ class _UnitsScreenState extends State<UnitsScreen>
                     style: readex(
                       g.u * 7.5,
                       weight: 560,
-                      color: Colors.white,
+                      color: p.c(Colors.white, RateelLight.titleGrad[1]),
                     ).copyWith(height: 1.35),
                   ),
                 ),
@@ -696,17 +733,19 @@ class _UnitsScreenState extends State<UnitsScreen>
           IgnorePointer(
             child: ShaderMask(
               blendMode: BlendMode.srcIn,
-              shaderCallback: (r) => const LinearGradient(
-                stops: [0, .12, .33, .5, .67, .88, 1],
-                colors: [
-                  RateelColors.dividerEndClear,
-                  RateelColors.dividerEnd,
-                  RateelColors.dividerMid,
-                  RateelColors.dividerPeak,
-                  RateelColors.dividerMid,
-                  RateelColors.dividerEnd,
-                  RateelColors.dividerEndClear,
-                ],
+              shaderCallback: (r) => LinearGradient(
+                stops: const [0, .12, .33, .5, .67, .88, 1],
+                colors: p.light
+                    ? RateelLight.dividerStops
+                    : const [
+                        RateelColors.dividerEndClear,
+                        RateelColors.dividerEnd,
+                        RateelColors.dividerMid,
+                        RateelColors.dividerPeak,
+                        RateelColors.dividerMid,
+                        RateelColors.dividerEnd,
+                        RateelColors.dividerEndClear,
+                      ],
               ).createShader(r),
               child: SvgPicture.asset(
                 'assets/ui/decor/title_divider.svg',
@@ -737,14 +776,22 @@ class _UnitsScreenState extends State<UnitsScreen>
         child: Container(
           padding: EdgeInsets.symmetric(horizontal: g.u * 5, vertical: g.u * 2),
           decoration: BoxDecoration(
-            color: RateelColors.cardMid,
+            color: appPal(context).c(RateelColors.cardMid, RateelLight.cardMid),
             borderRadius: BorderRadius.circular(g.u * 4),
-            border: Border.all(color: RateelColors.cardRim, width: g.u * 0.23),
+            border: Border.all(
+              color: appPal(context)
+                  .c(RateelColors.cardRim, RateelLight.cardRim),
+              width: g.u * 0.23,
+            ),
           ),
           child: Text(
             'وحدات هذا المسار: قريبًا',
             textDirection: TextDirection.rtl,
-            style: readex(g.u * 4, weight: 450, color: titleCream),
+            style: readex(
+              g.u * 4,
+              weight: 450,
+              color: appPal(context).c(titleCream, RateelLight.ink),
+            ),
           ),
         ),
       ),
@@ -773,15 +820,22 @@ class _UnitsScreenState extends State<UnitsScreen>
                       vertical: g.u * 1.4,
                     ),
                     decoration: BoxDecoration(
-                      color: RateelColors.cardMid.withValues(alpha: 0.95),
+                      color: appPal(context).c(
+                        RateelColors.cardMid.withValues(alpha: 0.95),
+                        RateelLight.cardMid,
+                      ),
                       borderRadius: BorderRadius.circular(g.u * 3),
                       border: Border.all(
-                        color: RateelColors.cardRim,
+                        color: appPal(context)
+                            .c(RateelColors.cardRim, RateelLight.cardRim),
                         width: g.u * 0.23,
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.35),
+                          color: appPal(context).c(
+                            Colors.black.withValues(alpha: 0.35),
+                            RateelLight.railShade.withValues(alpha: 0.15),
+                          ),
                           blurRadius: g.u * 2,
                           offset: Offset(0, g.u * 0.5),
                         ),
@@ -793,7 +847,8 @@ class _UnitsScreenState extends State<UnitsScreen>
                       style: readex(
                         g.u * 3,
                         weight: 400,
-                        color: RateelColors.label,
+                        color: appPal(context)
+                            .c(RateelColors.label, RateelLight.ink),
                       ),
                     ),
                   ),
@@ -823,6 +878,7 @@ class _ChangeCourseButtonState extends State<_ChangeCourseButton> {
   @override
   Widget build(BuildContext context) {
     final u = widget.u;
+    final p = appPal(context);
     return GestureDetector(
       onTapDown: (_) => setState(() => _down = true),
       onTapCancel: () => setState(() => _down = false),
@@ -837,9 +893,15 @@ class _ChangeCourseButtonState extends State<_ChangeCourseButton> {
         child: Container(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(u * 3.9),
-            color: RateelColors.pillFill.withValues(alpha: 0.6),
+            color: p.c(
+              RateelColors.pillFill.withValues(alpha: 0.6),
+              RateelLight.pillFill,
+            ),
             border: Border.all(
-              color: RateelColors.unitRingLocked.withValues(alpha: 0.8),
+              color: p.c(
+                RateelColors.unitRingLocked.withValues(alpha: 0.8),
+                RateelLight.cardRim,
+              ),
               width: u * 0.22,
             ),
           ),
@@ -854,7 +916,9 @@ class _ChangeCourseButtonState extends State<_ChangeCourseButton> {
                   'assets/ui/glyphs/swap.svg',
                   width: u * 3.5,
                   height: u * 3.4,
-                  theme: const SvgTheme(currentColor: RateelColors.cream),
+                  theme: SvgTheme(
+                    currentColor: p.c(RateelColors.cream, RateelLight.ink),
+                  ),
                 ),
                 SizedBox(width: u * 3.1),
                 Padding(
@@ -865,7 +929,7 @@ class _ChangeCourseButtonState extends State<_ChangeCourseButton> {
                     style: readex(
                       u * 2.9,
                       weight: 420,
-                      color: RateelColors.cream,
+                      color: p.c(RateelColors.cream, RateelLight.ink),
                     ).copyWith(height: 1),
                   ),
                 ),
@@ -888,9 +952,13 @@ class _ConnectorPainter extends CustomPainter {
     required this.half1,
     required this.half2,
     required this.nodePop,
+    this.light = 0,
   });
 
   final double u;
+
+  /// Theme position: the unlit line becomes tan / copper on cream.
+  final double light;
   final double draw;
   final double half1;
   final double half2;
@@ -943,14 +1011,18 @@ class _ConnectorPainter extends CustomPainter {
       Offset(left, y),
       Offset(right, y),
       Paint()
-        ..color = RateelColors.unitLineEdge
+        ..color = Color.lerp(
+          RateelColors.unitLineEdge,
+          RateelLight.track,
+          light,
+        )!
         ..strokeWidth = u * 0.45,
     );
     canvas.drawLine(
       Offset(left, y),
       Offset(right, y),
       Paint()
-        ..color = RateelColors.unitLine
+        ..color = Color.lerp(RateelColors.unitLine, RateelLight.copper, light)!
         ..strokeWidth = u * 0.25,
     );
     if (half1 > 0) _light(canvas, right, right - mid * half1, y, half1 < 1);
@@ -1016,6 +1088,7 @@ class _ConnectorPainter extends CustomPainter {
       old.half1 != half1 ||
       old.half2 != half2 ||
       old.nodePop != nodePop ||
+      old.light != light ||
       old.u != u;
 }
 

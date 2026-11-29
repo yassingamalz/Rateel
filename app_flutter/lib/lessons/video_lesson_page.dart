@@ -394,8 +394,12 @@ class _VideoLessonPageState extends State<VideoLessonPage>
 
   @override
   Widget build(BuildContext context) {
+    // Light theme of the app (LIGHT-THEME.md): the shared bar and the page
+    // follow it; the video player itself stays dark (Q5).
+    final p = appPal(context);
     return LessonShell(
       key: _shell,
+      light: p.t,
       step: _step,
       total: _sections,
       // The YouTube WebView cannot be captured: keep the live blur.
@@ -623,7 +627,12 @@ class _VideoLessonPageState extends State<VideoLessonPage>
                 height: u * SkipMetrics.height,
                 child: _enter(
                   4,
-                  SkipButton(u: u, completed: widget.completed, onTap: _finish),
+                  SkipButton(
+                    u: u,
+                    completed: widget.completed,
+                    light: appPal(context).t,
+                    onTap: _finish,
+                  ),
                 ),
               ),
             ],
@@ -680,7 +689,12 @@ class _VideoLessonPageState extends State<VideoLessonPage>
                 colors: [Color(0xFF000000), Color(0x00000000)],
               ).createShader(r),
               child: ColorFiltered(
-                colorFilter: _mosqueTone,
+                colorFilter: appPal(context).light
+                    ? const ColorFilter.mode(
+                        RateelLight.mosque,
+                        BlendMode.srcIn,
+                      )
+                    : _mosqueTone,
                 child: Image.asset('assets/ui/decor/mosque.webp'),
               ),
             ),
@@ -718,8 +732,8 @@ class _VideoLessonPageState extends State<VideoLessonPage>
             style: readex(
               u * VideoMetrics.titleSize,
               weight: 600,
-              color: titleCream,
-            ).copyWith(shadows: titleShadows(u)),
+              color: appPal(context).c(titleCream, RateelLight.titleInk),
+            ).copyWith(shadows: appPal(context).light ? null : titleShadows(u)),
           ),
         ),
       ),
@@ -729,7 +743,7 @@ class _VideoLessonPageState extends State<VideoLessonPage>
         top: u * VideoMetrics.dividerTop,
         width: u * VideoMetrics.dividerW,
         height: u * VideoMetrics.dividerH,
-        child: _enter(3, GoldDivider(u: u)),
+        child: _enter(3, GoldDivider(u: u, copperInLight: true)),
       ),
       Positioned(
         key: const ValueKey('naText'),
@@ -745,7 +759,10 @@ class _VideoLessonPageState extends State<VideoLessonPage>
             style: readex(
               u * VideoMetrics.textSize,
               weight: 340,
-              color: RateelColors.cream.withValues(alpha: 0.82),
+              color: appPal(context).c(
+                RateelColors.cream.withValues(alpha: 0.82),
+                RateelLight.inkSoft,
+              ),
             ),
           ),
         ),
@@ -795,11 +812,14 @@ class _VideoLessonPageState extends State<VideoLessonPage>
               textDirection: TextDirection.rtl,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: readex(
-                u * VideoMetrics.playTitleSize,
-                weight: 560,
-                color: titleCream,
-              ).copyWith(shadows: titleShadows(u)),
+              style:
+                  readex(
+                    u * VideoMetrics.playTitleSize,
+                    weight: 560,
+                    color: appPal(context).c(titleCream, RateelLight.ink),
+                  ).copyWith(
+                    shadows: appPal(context).light ? null : titleShadows(u),
+                  ),
             ),
           ),
         ),
@@ -898,11 +918,14 @@ class _VideoBackground extends StatelessWidget {
   const _VideoBackground({super.key});
 
   @override
-  Widget build(BuildContext context) => const DecoratedBox(
+  Widget build(BuildContext context) => DecoratedBox(
     decoration: BoxDecoration(
       gradient: RadialGradient(
         radius: 0.9,
-        colors: [RateelColors.videoBgCentre, RateelColors.videoBgEdge],
+        colors: [
+          appPal(context).c(RateelColors.videoBgCentre, RateelLight.bgCentre),
+          appPal(context).c(RateelColors.videoBgEdge, RateelLight.bgEdge),
+        ],
       ),
     ),
   );

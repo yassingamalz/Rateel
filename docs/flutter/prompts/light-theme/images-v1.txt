@@ -1,0 +1,77 @@
+Light theme (whole app): ChatGPT prompts for the assets whose dark fill is baked into the art (LIGHT-THEME.md, 2026-11-28).
+Rules (LESSONS-LEARNED.md, README.md): one subject per image, flat magenta #FF00FF background (keyed out with
+scripts/assets/key-magenta.py); glows and shadows are drawn in code. Attach the app's light screenshot first (style),
+then the dark asset (the shape to keep). Generated only after the owner's yes (LIGHT-THEME.md Q7).
+A1 (light background for 14, 23, 31) is already in prompts/31-daily-practice/images-v1.txt.
+
+=== L2, side-menu selected-row end caps, light (pair: left and right) ===
+Attach, in this order:
+ 1. docs/flutter/app-references/app-08-reading-light.webp   (the app's light style: do not invent a new style)
+ 2. app_flutter/assets/ui/decor/cap_left.png                (shape to keep exactly)
+ 3. app_flutter/assets/ui/decor/cap_right.png               (shape to keep exactly)
+Prompt:
+Create ONE image, 1200x900 pixels, with the two ornamental end caps of images 2 and 3 side by side (left cap on the left,
+right cap on the right, a wide gap between them). Keep EXACTLY the same outline, proportions and inner leaf motif as images
+2 and 3. Light theme colours as image 1: the inner fill warm cream #FBF2E5, the leaf motif and the rim in warm gold
+#D9A441 to #B9852E with a thin brighter gold highlight. Same polished, slightly 3D style as the app. Background: flat pure
+magenta #FF00FF everywhere, no shadow, no glow, no text. Clean sharp edges.
+
+=== L3, padlock disc of the locked course card, light ===
+Attach, in this order:
+ 1. docs/flutter/app-references/app-08-reading-light.webp   (the app's light style)
+ 2. app_flutter/assets/ui/glyphs/lock_badge.webp            (shape to keep exactly)
+Prompt:
+Create ONE image, 1024x1024 pixels, of the same round padlock badge as image 2: a disc with a thin ring and a padlock in
+the centre, same proportions. Light theme colours as image 1: disc warm cream #F6EDE0 with a soft inner shade at the
+bottom, ring tan #CBAC93, padlock body warm brown #6E4A26 with a cream keyhole. The badge fills 90% of the image, centred.
+Background: flat pure magenta #FF00FF, no shadow, no glow, no text. Clean sharp edges.
+
+=== L4, arch frame of the video lesson, light ===
+Attach, in this order:
+ 1. docs/flutter/app-references/app-08-reading-light.webp   (the app's light style)
+ 2. app_flutter/assets/ui/video/arch_frame.webp             (shape to keep exactly: the thin arch line on top)
+ 3. docs/flutter/screens/light-theme/study-dark-vs-light-1.jpg (row «07-video», left: where the arch sits on screen)
+Prompt:
+Create ONE image with the same size and aspect ratio as image 2, with the same thin ogee arch line in exactly the same
+place and thickness. Light theme: the line in warm copper-gold #C99561; inside the arch, instead of the dark green
+gradient of image 2, a very soft warm cream glow #FBF2E5 fading to fully transparent towards the bottom. No mosque, no
+text. Background outside the arch: flat pure magenta #FF00FF.
+
+=== L5, title ribbon of the leaderboard and of the badges, light ===
+Attach, in this order:
+ 1. docs/flutter/app-references/app-08-reading-light.webp   (the app's light style)
+ 2. app_flutter/assets/ui/leaderboard/ribbon.webp           (shape to keep exactly)
+Prompt:
+Create ONE image with the same size and aspect ratio as image 2, of the same folded ribbon banner: same outline, same
+folded tails, same proportions, no text on it. Light theme colours as image 1: the band warm cream #FCF4E8 with a soft
+shade at the bottom, the rim and the folds in warm gold #D9A441 to #A9772A, the inner fold shadows light brown #C9A27A.
+Same polished, slightly 3D style. Background: flat pure magenta #FF00FF, no shadow, no glow, no text. Clean sharp edges.
+
+=== L6, badge frame of the coming-soon screen, light ===
+Attach, in this order:
+ 1. docs/flutter/app-references/app-08-reading-light.webp   (the app's light style)
+ 2. app_flutter/assets/ui/coming_soon/badge_frame.webp      (shape to keep exactly)
+Prompt:
+Create ONE image with the same size as image 2, of the same ogee badge frame: same outline, same rim thickness. Light
+theme: the inside warm cream #FBF2E5 with a soft shade towards the bottom, the rim warm gold #D9A441 with a thin brighter
+highlight. Empty inside (no icon, no text). Background: flat pure magenta #FF00FF, no shadow, no glow. Clean sharp edges.
+
+=== L7, Quran emblem of the coming-soon screen, light ===
+Attach, in this order:
+ 1. docs/flutter/app-references/app-08-reading-light.webp   (the app's light style)
+ 2. app_flutter/assets/ui/coming_soon/quran_emblem.webp     (subject to keep exactly)
+Prompt:
+Create ONE image with the same size as image 2, of the same emblem: same ogee frame, same crescent and star, same open
+Quran on its stand, same positions and sizes. Light theme: the inside of the frame warm cream #FBF2E5 instead of dark
+green; the frame, crescent, star, book and stand in the same warm golds as image 2, slightly deeper (#D9A441 to #A9772A)
+so they read on cream. Background: flat pure magenta #FF00FF, no shadow, no glow, no text. Clean sharp edges.
+
+=== L8, splash wordmark, light ===
+Attach, in this order:
+ 1. docs/flutter/screens/30-onboarding/reference-a-welcome-light.webp (the app's light style: brown texts, gold)
+ 2. app_flutter/assets/ui/splash/wordmark.webp              (lettering to keep exactly)
+Prompt:
+Create ONE image with the same size as image 2, with exactly the same lettering, layout and letter shapes as image 2
+(«رتل» on top, «تعلّم أحكام التجويد» below). Do not change or re-spell any letter. Light theme colours: the big «رتل» in
+deep warm brown #643E12, the line below in warm gold #C98F1E. Background: flat pure magenta #FF00FF, no shadow, no glow.
+Clean sharp edges.

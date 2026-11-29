@@ -1,6 +1,34 @@
-# Next session (from 2026-11-29 afternoon, after screen 13 redesign, critics v1–v5)
+# Next session (from 2026-11-29 night: light theme merged into `master`, PR #84)
 
-**State.** `master` = `74c107b` (unchanged). **Screen 13 achievements** (redesign, dark + light) is complete on
+**State.** `master` = `047819c`: the **light theme of the whole app is merged** (PR #84, owner-approved; `LIGHT-THEME.md` §0;
+DECISIONS rows of 2026-11-29). **Screen 13** is complete on `flutter/13-achievements` (`2ab6ae0`, NOT in `master`); APK 1.0.738 was
+sent for the owner's phone test; the commit that logs it (`docs(flutter): log APK 1.0.738`) was sent as a patch
+(`patch-13-apk-log.zip`) and is **not on GitHub yet**: apply it on `flutter/13-achievements` before anything else on 13.
+
+**Next (in this order, owner decides)**
+1. Owner's verdict on 13 → merge `master` into `flutter/13-achievements` (docs conflict only by appended rows: keep every row,
+   the older first; code: 13 touches `leaderboard_screen.dart`, `badges_screen.dart`, `main.dart`, `rateel_theme.dart`, which the
+   light theme changed too: keep both, the light theme's `LeaderPal` / `_BadgePal` palettes and 13's changes), then PR into `master`
+   when asked.
+2. Light parts of 13 (after 1): its detail sheet light; 11 / 27 ribbon → `achievements/ribbon_light.webp`; check 13's light
+   against the app's light (dark-brown flat titles `titleInk`, gold rims, `appPal`).
+3. APK of `master` (light theme) for the phone test.
+4. Light-theme leftovers in `BACKLOG.md` («App-wide»): ribbon title as on 27 everywhere, splash light (Q6), 07 arch, flames to
+   redesign (new SVG art), light SVG assets when needed, kept variants; open choice: dividers copper (today) or gold.
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione) e docs/flutter/LIGHT-THEME.md (§0). Controlla la modalità GitHub (A o B).
+Il tema chiaro è in master. Ti dico il verdetto sulla 13; poi facciamo il merge della 13, le sue parti chiare e l'APK. Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: hand-off of 2026-11-29 afternoon (13 done on its branch, before the light theme)
+
+**State.** `master` = `74c107b` + this hand-off (copied from `flutter/13-achievements` at the owner's request, 2026-11-29; the full
+screen 13 hand-off history is in `NEXT-SESSION.md` on that branch, PR #82). **Screen 13 achievements** (redesign, dark + light) is complete on
 **`flutter/13-achievements`** (`dd72aa2`, pushed by the owner from bundles; NOT merged into `master`). Critic history: v1 6.1 →
 v2 7.4 → v3 7.1 (owner's points) → v4 7.7 → v5 points tab 8.2 / 7.8 (all fixes applied after v5). Owner's ChatGPT assets are
 in the shared library `docs/design-assets/achievements/` (README there), reference crops in `prompts/13-achievements/ref-parts/`.
@@ -52,7 +80,6 @@ chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
 ```
 
 ---
-
 ## Archive: hand-off of 2026-11-28 (before the screen 13 redesign)
 
 **State.** `master` = `8feeb31`: every screen up to 31, the 24/29 fixes and **screen 28 v1** (PR #77, merged 2026-11-28).
@@ -388,40 +415,6 @@ iniziare nessuna schermata nuova senza il mio via. Parlami in italiano, document
 ---
 
 ## Archive: timeline from 2026-11-26 (confirmed by the owner)
-
-## Hand-off after screen 13 v1 (2026-11-27): **come back to this screen**
-**Screen 13 (achievements) is a particular one (owner, 2026-11-27): we will return to it later.** It is built (v1) but not
-finished and not merged into `master`.
-- **Session that built it:** https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ (`session_017kS8iV5j47ogdjc7VLvvLQ`).
-  Resume it from the Claude app if we need exactly that conversation.
-- **Branch:** `claude/flutter-13-achievements-xa7myj` (from `master` a20159c; `flutter/13-achievements` was not created).
-  Code: `app_flutter/lib/achievements/`, `lib/gamification/points.dart`; tests `test/achievements_test.dart`, `test/points_test.dart`.
-- **Where everything is written:** plan `screens/13-achievements.md` (§7 owner's answers, §9 level page), decisions in `DECISIONS.md`
-  (2026-11-27 rows), leftovers in `BACKLOG.md` («Screen 13»), conflicts N1–N4 in `STYLE-CONFLICTS.md`, captures and comparison
-  sheets (Angular / reference / Flutter) `screens/13-achievements/compare-13-v1.jpg`, `compare-level-v1.jpg`.
-- **What is missing** (also in `BACKLOG.md`): owner review of v1 and the critic (phone 915×412, ask first); the card emblems
-  C1–C5 from ChatGPT (`prompts/13-achievements/images-v1.txt`; placeholders are the medals of 27) and then the tier-tinted frame
-  prompts; header arch (too wide and flat) and mosque (too dark) to refine; level page rows (no description or letter in the data,
-  rows do not open the unit yet); points, level reward, ledger and progress are mock; rail count bubble = earned achievements;
-  share button of the detail; phone check at text size 110%; APK on request.
-
-## Prompt to start the next session (see which screens are missing, then choose)
-```
-Lavora sul repo Rateel, da master (la 13 e' sul branch claude/flutter-13-achievements-xa7myj, non ancora in master; sessione https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ). Leggi CLAUDE.md e tutti i file che indica (DECISIONS.md, README.md, PROCESS.md, LESSONS-LEARNED.md, PERFORMANCE.md, BACKLOG.md), poi docs/flutter/NEXT-SESSION.md, SCREENS.md, STYLE-CONFLICTS.md. Non iniziare nessuna schermata. Fammi il quadro: quali schermate sono fatte e approvate, quali sono costruite ma da rifinire (la 13 e' particolare, ci torniamo), quali mancano del tutto (09, 15-21, 24, 26, 29, 30, 31, 28...) e che cosa blocca ciascuna (asset, decisioni, dati). Poi proponi 2 o 3 schermate su cui lavorare adesso, con la tua raccomandazione e il perche', e aspetta che scelga io. Parlami in italiano, documenti in inglese.
-```
-
-## Prompt to start the next session (see what is missing on 13, then continue)
-```
-Lavora sul repo Rateel. Riparti dal branch claude/flutter-13-achievements-xa7myj (la schermata 13 v1 non e' ancora in master;
-la sessione che l'ha costruita e' https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ). Leggi CLAUDE.md e tutti i file che
-indica (DECISIONS.md, README.md, PROCESS.md, LESSONS-LEARNED.md, PERFORMANCE.md, BACKLOG.md), poi docs/flutter/NEXT-SESSION.md
-(sezione «Hand-off after screen 13 v1»), docs/flutter/screens/13-achievements.md e STYLE-CONFLICTS.md. Fai un elenco corto di
-cosa manca alla 13 (codice, asset, decisioni aperte, differenze dal riferimento e da Angular) guardando il codice in
-app_flutter/lib/achievements/ e i confronti in docs/flutter/screens/13-achievements/, e dimmi da cosa conviene ripartire.
-Aspetta il mio via prima di toccare il visivo. Asset mancanti: prompt ChatGPT incollati in chat, un blocco copiabile
-ciascuno, con le immagini da allegare. Il critic solo quando te lo dico (formato telefono 915x412). Tutto cio' che resta per
-dopo in BACKLOG.md, ogni decisione in DECISIONS.md nello stesso commit. Parlami in italiano, documenti in inglese.
-```
 
 State on `master` (2026-11-27): approved and merged **01 splash, 02 lesson bar, 03 courses, 04 side nav, 05 units,
 06 lessons, 07 video, 08 reading, 10/10b test (with 25 results inside), 11 leaderboard, 12 daily challenges,
