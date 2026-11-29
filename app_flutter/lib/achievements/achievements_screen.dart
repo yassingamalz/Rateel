@@ -2037,10 +2037,12 @@ class _ActivityCard extends StatelessWidget {
         textDirection: TextDirection.rtl,
         child: Row(
           children: [
-            SizedBox(width: u * 2.4),
+            // Owner review 8: as `redesign-b` (light frame smaller and further
+            // from the edge; icons bigger and lower in the arch).
+            SizedBox(width: u * (light ? 3.2 : 3.0)),
             SizedBox(
-              width: u * 11.3,
-              height: u * 12.8,
+              width: u * (light ? 10.0 : 11.0),
+              height: u * (light ? 11.2 : 12.8),
               child: Stack(
                 fit: StackFit.expand,
                 children: [
@@ -2061,10 +2063,10 @@ class _ActivityCard extends StatelessWidget {
                         ),
                   Padding(
                     padding: EdgeInsets.fromLTRB(
-                      u * 2.2,
-                      u * 4.4,
-                      u * 2.2,
-                      u * 2.6,
+                      u * (light ? 1.6 : 1.5),
+                      u * (light ? 2.6 : 4.6),
+                      u * (light ? 1.6 : 1.5),
+                      u * (light ? 2.2 : 1.7),
                     ),
                     child: Image.asset(icon, fit: BoxFit.contain),
                   ),
