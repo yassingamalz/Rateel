@@ -1479,6 +1479,7 @@ class LeaderRibbon extends StatelessWidget {
     this.titleScale = 1,
     this.sagScale = 1,
     this.centre,
+    this.stretchX = 1,
   });
   final double u;
 
@@ -1493,6 +1494,9 @@ class LeaderRibbon extends StatelessWidget {
   final double titleScale;
   final double sagScale;
   final double? centre;
+
+  /// Horizontal stretch of the title (screen 13 level page; default 1).
+  final double stretchX;
 
   @override
   Widget build(BuildContext context) {
@@ -1519,6 +1523,7 @@ class LeaderRibbon extends StatelessWidget {
             scale: titleScale,
             sagScale: sagScale,
             centre: centre ?? titleCenter,
+            stretchX: stretchX,
           ),
         ),
       ],
@@ -1540,6 +1545,7 @@ class _RibbonTitle extends CustomPainter {
     required this.scale,
     required this.sagScale,
     required this.centre,
+    this.stretchX = 1,
   });
   final String title;
   final double u;
@@ -1549,6 +1555,7 @@ class _RibbonTitle extends CustomPainter {
   final double scale;
   final double sagScale;
   final double centre;
+  final double stretchX;
 
   static ui.Image? _image;
   static String _imageTitle = '';
@@ -1592,7 +1599,7 @@ class _RibbonTitle extends CustomPainter {
       _imageTitle = title;
     }
     final image = _image!;
-    final half = tp.width / 2;
+    final half = tp.width * stretchX / 2;
     final sag = u * 1.05 * sagScale;
     final cx = size.width / 2;
     final cy = size.height * centre;
@@ -1602,14 +1609,14 @@ class _RibbonTitle extends CustomPainter {
         tt = <Offset>[],
         tb = <Offset>[];
     for (var i = 0; i <= n; i++) {
-      final x = -w / 2 + w * i / n;
+      final x = (-w / 2 + w * i / n) * stretchX;
       final dy = sag * (x / half) * (x / half);
       final ang = math.atan(2 * sag * x / (half * half));
       final nrm = Offset(-math.sin(ang), math.cos(ang));
       final p = Offset(cx + x, cy + dy);
       tops.add(p - nrm * (h / 2));
       bots.add(p + nrm * (h / 2));
-      final tx = (x + w / 2) * dpr;
+      final tx = (x / stretchX + w / 2) * dpr;
       tt.add(Offset(tx, 0));
       tb.add(Offset(tx, h * dpr));
     }
@@ -1647,6 +1654,7 @@ class _RibbonTitle extends CustomPainter {
       old.scale != scale ||
       old.sagScale != sagScale ||
       old.centre != centre ||
+      old.stretchX != stretchX ||
       old.shadow != shadow ||
       old.colors != colors;
 }

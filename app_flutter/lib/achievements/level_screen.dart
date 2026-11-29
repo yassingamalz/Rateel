@@ -4,13 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../badges/badges_screen.dart'
-    show
-        ArchPanelPainter,
-        BadgeProgressBar,
-        DragScroll,
-        GoldDivider,
-        GoldSubtitle,
-        RewardBox;
+    show BadgeProgressBar, DragScroll, GoldDivider, GoldSubtitle;
 import '../core/app_settings.dart';
 import '../core/haptics.dart';
 import '../courses/course_data.dart';
@@ -120,7 +114,7 @@ class _LevelScreenState extends State<LevelScreen>
         final w = box.maxWidth;
         final left = u * 4.2;
         const leftW = 57.6;
-        final panelTop = u * 23.4;
+        final panelTop = u * 22.7;
         final panelBottom = box.maxHeight - u * 5.3;
         final rightLeft = left + u * leftW + u * 3.4;
         final rightRight = w - u * 3.6;
@@ -185,7 +179,7 @@ class _LevelScreenState extends State<LevelScreen>
               Positioned(
                 key: const ValueKey('ribbon'),
                 left: (w - u * 76) / 2,
-                top: u * 1.7 - u * 2 * (1 - _iv(0, 0.3, Curves.easeOutBack)),
+                top: u * 2.5 - u * 2 * (1 - _iv(0, 0.3, Curves.easeOutBack)),
                 width: u * 76,
                 height: u * 12.0,
                 child: Opacity(
@@ -196,8 +190,11 @@ class _LevelScreenState extends State<LevelScreen>
                     child: LeaderRibbon(
                       u: u * 0.85,
                       title: levelName(widget.level),
-                      titleScale: 1.08,
-                      sagScale: 1.0, // the approved curve of 11 / 27
+                      // Critic v3: the reference's ends sit 0.3–0.4u lower
+                      // (sag ×1.4) and the title is wider.
+                      titleScale: 1.12,
+                      sagScale: 1.4,
+                      stretchX: p.t > 0.5 ? 1.10 : 1.06,
                       asset: p.t > 0.5
                           ? 'assets/ui/achievements/ribbon_light.webp'
                           : ribbonAsset,
@@ -297,37 +294,17 @@ class _LeftPanel extends StatelessWidget {
     const inset = 4.6;
     final light = _p.t > 0.5;
     return CustomPaint(
-      // Owner 2026-11-29: the arch spans the whole top of the panel and rises
-      // to a point, as `redesign-d`.
-      painter: ArchPanelPainter(
-        u: u,
-        archHalfU: 22.5,
-        archRiseU: 7.0,
-        glowAlpha: light ? 0.1 : 0.3,
-        shadowAlpha: light ? 0.08 : 0.4,
-        fill: light
-            ? const [
-                RateelColors.achLPanelTop,
-                RateelColors.achLPanelBottom,
-                RateelColors.achLPanelBottom,
-              ]
-            : null,
-        rim: light
-            ? const [
-                RateelColors.achLRimEdge,
-                RateelColors.achLRimCore,
-                RateelColors.achLRimLight,
-              ]
-            : null,
-      ),
+      // Owner review 2 + critic v3: a concave «tent» arch, neon rim with an
+      // inner glow, inner mihrab line (`redesign-d`).
+      painter: _LevelPanelPainter(u: u, light: light),
       child: Stack(
         clipBehavior: Clip.none,
         children: [
           Positioned(
             left: 0,
             right: 0,
-            top: u * 2.9,
-            height: u * 25.4,
+            top: u * 2.4,
+            height: u * 22.7,
             child: Center(
               child: AspectRatio(
                 aspectRatio: 487 / 512,
@@ -375,7 +352,7 @@ class _LeftPanel extends StatelessWidget {
           Positioned(
             left: u * 2,
             right: u * 2,
-            top: u * 28.8,
+            top: u * 25.8,
             height: u * 6,
             child: Center(
               child: FittedBox(
@@ -395,7 +372,7 @@ class _LeftPanel extends StatelessWidget {
           Positioned(
             left: u * inset,
             right: u * inset,
-            top: u * 34.0,
+            top: u * 31.7,
             height: u * 9.4,
             child: Center(
               child: Text(
@@ -411,7 +388,7 @@ class _LeftPanel extends StatelessWidget {
           ),
           Positioned(
             left: u * 4.9,
-            top: u * 45.2,
+            top: u * 43.6,
             height: u * 3.5,
             child: Center(
               child: Directionality(
@@ -425,8 +402,8 @@ class _LeftPanel extends StatelessWidget {
           ),
           Positioned(
             right: u * inset,
-            top: u * 45.2,
-            width: u * 27,
+            top: u * 43.6,
+            width: u * 28.2,
             height: u * 3.5,
             child: BadgeProgressBar(
               u: u,
@@ -438,28 +415,16 @@ class _LeftPanel extends StatelessWidget {
           Positioned(
             left: u * inset,
             right: u * inset,
-            top: u * 52.3,
+            top: u * 50.2,
             height: u * 1.2,
             child: GoldDivider(u: u),
           ),
           Positioned(
             left: u * inset,
             right: u * inset,
-            top: u * 56.0,
-            height: u * 11.7,
-            child: RewardBox(
-              u: u,
-              reward: reward,
-              label: 'مكافأة إتمام المستوى',
-              fill: light
-                  ? const [
-                      RateelColors.pracLTileTop,
-                      RateelColors.pracLTileBottom,
-                    ]
-                  : null,
-              rim: light ? RateelColors.pracLSeparator : null,
-              ink: light ? RateelColors.pracLInk : null,
-            ),
+            top: u * 54.1,
+            height: u * 13.0,
+            child: _LevelReward(u: u, reward: reward, light: light),
           ),
         ],
       ),
@@ -1131,6 +1096,244 @@ class _UnitEmblem extends StatelessWidget {
             ),
           ),
           icon,
+        ],
+      ),
+    );
+  }
+}
+
+/// Left panel of the level page (owner review 2, critic v3): a concave «tent»
+/// arch meeting the top edge at ±14u and rising 6.1u to a sharp point; neon
+/// rim with an outer and an inner glow; inner mihrab line; lit fill.
+class _LevelPanelPainter extends CustomPainter {
+  _LevelPanelPainter({required this.u, required this.light});
+  final double u;
+  final bool light;
+
+  Path _outline(Size size, {double inset = 0}) {
+    final r = u * 5.3 - inset;
+    final w = size.width;
+    final h = size.height;
+    final cx = w / 2;
+    final top = inset;
+    final a = u * 14 - inset;
+    final rise = u * 6.1 - inset * 0.6;
+    return Path()
+      ..moveTo(inset + r, top)
+      ..lineTo(cx - a, top)
+      ..cubicTo(
+        cx - a * 0.786,
+        top,
+        cx - a * 0.268,
+        top - u * 1.1,
+        cx,
+        top - rise,
+      )
+      ..cubicTo(cx + a * 0.268, top - u * 1.1, cx + a * 0.786, top, cx + a, top)
+      ..lineTo(w - inset - r, top)
+      ..arcToPoint(Offset(w - inset, top + r), radius: Radius.circular(r))
+      ..lineTo(w - inset, h - inset - r)
+      ..arcToPoint(Offset(w - inset - r, h - inset), radius: Radius.circular(r))
+      ..lineTo(inset + r, h - inset)
+      ..arcToPoint(Offset(inset, h - inset - r), radius: Radius.circular(r))
+      ..lineTo(inset, top + r)
+      ..arcToPoint(Offset(inset + r, top), radius: Radius.circular(r))
+      ..close();
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final path = _outline(size);
+    final bounds = Rect.fromLTWH(
+      0,
+      -u * 6.1,
+      size.width,
+      size.height + u * 6.1,
+    );
+    final core = light ? const Color(0xFFE8B53C) : const Color(0xFFFCE249);
+    // Outer glow and shadow.
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = RateelColors.gold.withValues(alpha: light ? 0.15 : 0.25)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, u * 1.0),
+    );
+    canvas.drawPath(
+      path.shift(Offset(0, u * 0.6)),
+      Paint()
+        ..color = Colors.black.withValues(alpha: light ? 0.08 : 0.4)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, u * 1.1),
+    );
+    // Fill + halo behind the medal.
+    canvas.drawPath(
+      path,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: light
+              ? const [RateelColors.achLPanelTop, RateelColors.achLPanelBottom]
+              : const [Color(0xFF0B4A2C), Color(0xFF002D20)],
+        ).createShader(bounds),
+    );
+    canvas.save();
+    canvas.clipPath(path);
+    canvas.drawCircle(
+      Offset(size.width / 2, u * 13),
+      u * 20,
+      Paint()
+        ..shader =
+            RadialGradient(
+              colors: light
+                  ? const [Color(0x33FFFFFF), Color(0x00FFFFFF)]
+                  : const [Color(0x4D1C6B3E), Color(0x001C6B3E)],
+            ).createShader(
+              Rect.fromCircle(
+                center: Offset(size.width / 2, u * 13),
+                radius: u * 20,
+              ),
+            ),
+    );
+    // Inner glow along the rim.
+    canvas.drawPath(
+      path,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = u * 1.6
+        ..color = (light ? const Color(0xFFF3D79A) : const Color(0xFFB8C040))
+            .withValues(alpha: light ? 0.35 : 0.28)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, u * 1.0),
+    );
+    // Inner mihrab line (`redesign-d`): from 2.4u under the outer apex it
+    // falls as a wide dome, close to the sides at the medal's height.
+    final cx = size.width / 2;
+    final side = size.width / 2 - u * 2.4;
+    Path innerHalf(double k) => Path()
+      ..moveTo(cx, -u * 3.7)
+      ..cubicTo(
+        cx - k * u * 3,
+        -u * 2.4,
+        cx - k * u * 9,
+        -u * 0.2,
+        cx - k * u * 13,
+        u * 2.6,
+      )
+      ..cubicTo(
+        cx - k * (side - u * 1.0),
+        u * 5.4,
+        cx - k * side,
+        u * 9,
+        cx - k * side,
+        u * 17,
+      );
+    final innerPaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = math.max(1.0, u * 0.22)
+      ..color = light ? const Color(0xFFE5D2B5) : const Color(0xFF3A8C4E);
+    canvas.drawPath(innerHalf(1), innerPaint);
+    canvas.drawPath(innerHalf(-1), innerPaint);
+    canvas.restore();
+    // Rim.
+    canvas.drawPath(
+      path,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = u * 0.45
+        ..strokeJoin = StrokeJoin.round
+        ..color = core,
+    );
+    if (light) {
+      canvas.drawPath(
+        _outline(size, inset: u * 0.35),
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = u * 0.3
+          ..color = const Color(0xCCFFFFFF),
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_LevelPanelPainter old) =>
+      old.u != u || old.light != light;
+}
+
+/// Reward box of the level page (critic v3): neon rim + glow, bigger coins
+/// and «nK».
+class _LevelReward extends StatelessWidget {
+  const _LevelReward({
+    required this.u,
+    required this.reward,
+    required this.light,
+  });
+  final double u;
+  final String reward;
+  final bool light;
+
+  @override
+  Widget build(BuildContext context) {
+    final rim = light ? const Color(0xFFE8B53C) : const Color(0xFFF3DD55);
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(u * 3.3),
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: light
+              ? const [RateelColors.pracLTileTop, RateelColors.pracLTileBottom]
+              : const [Color(0xFF0A4A2B), Color(0xFF033520)],
+        ),
+        border: Border.all(color: rim, width: math.max(1.0, u * 0.3)),
+        boxShadow: [
+          BoxShadow(
+            color: RateelColors.gold.withValues(alpha: light ? 0.15 : 0.25),
+            blurRadius: u * 1.0,
+          ),
+        ],
+      ),
+      child: Stack(
+        children: [
+          Positioned(
+            left: 0,
+            right: 0,
+            top: u * 1.6,
+            height: u * 3.8,
+            child: Center(
+              child: Text(
+                'مكافأة إتمام المستوى',
+                style: readex(u * 3.1, weight: 560, color: _ink),
+              ),
+            ),
+          ),
+          Positioned(
+            left: 0,
+            right: 0,
+            top: u * 5.4,
+            height: u * 7,
+            child: Center(
+              child: Directionality(
+                textDirection: TextDirection.ltr,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Image.asset(coinAssetOf, height: u * 6.0),
+                    SizedBox(width: u * 2.4),
+                    Transform.translate(
+                      offset: Offset(0, -u * 0.3),
+                      child: Text(
+                        reward,
+                        style: readex(
+                          u * 6.2,
+                          weight: 700,
+                          color: _ink,
+                        ).copyWith(shadows: light ? null : titleShadows(u)),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
         ],
       ),
     );
