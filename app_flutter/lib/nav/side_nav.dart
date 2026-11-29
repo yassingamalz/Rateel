@@ -452,7 +452,10 @@ class _SideNavScaffoldState extends State<SideNavScaffold>
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(radius - 1.2),
                 border: Border.all(
-                  color: _p.c(RateelColors.goldHighlight, const Color(0xFFFFF3D2)),
+                  color: _p.c(
+                    RateelColors.goldHighlight,
+                    const Color(0xFFFFF3D2),
+                  ),
                   width: 1,
                 ),
               ),
@@ -504,8 +507,12 @@ class _SideNavScaffoldState extends State<SideNavScaffold>
                     ],
                   ),
                   border: Border.all(
-                    color: _p.c(RateelColors.ringLine, RateelLight.railActiveRim),
-                    width: 1.7,
+                    color: _p.c(
+                      RateelColors.ringLine,
+                      RateelLight.railActiveRim,
+                    ),
+                    // Light: thinner rim, in u (critic v1-a ≈ 2 px at 853).
+                    width: _p.d(1.7, g.u * 0.2),
                   ),
                   boxShadow: [
                     BoxShadow(
@@ -524,7 +531,8 @@ class _SideNavScaffoldState extends State<SideNavScaffold>
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 color: Color.lerp(
-                  _p.c(RateelColors.amber, RateelLight.railActiveCentre)
+                  _p
+                      .c(RateelColors.amber, RateelLight.railActiveCentre)
                       .withValues(alpha: 1 - _p.t * (1 - t)),
                   _p.c(RateelColors.iconDisc, RateelLight.railActiveCentre),
                   t,
@@ -535,8 +543,10 @@ class _SideNavScaffoldState extends State<SideNavScaffold>
                 ),
                 boxShadow: [
                   BoxShadow(
+                    // No inner ring in light (critic v1-a): the inner disc is
+                    // transparent there, its glow would draw a ring.
                     color: RateelColors.gold.withValues(
-                      alpha: lerpDouble(0.15, 0.0, t)!,
+                      alpha: lerpDouble(0.15, 0.0, t)! * (1 - _p.t * (1 - t)),
                     ),
                     blurRadius: g.u * 1.2,
                   ),
@@ -622,14 +632,28 @@ class _SideNavScaffoldState extends State<SideNavScaffold>
           alignment: Alignment.center,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(h / 2),
-            color: Color.lerp(RateelColors.amber, RateelColors.amberPill, t),
+            color: _p.light
+                ? null
+                : Color.lerp(RateelColors.amber, RateelColors.amberPill, t),
+            // Light (critic v1-a, 29 / 11 light references): brighter gold
+            // gradient with brown digits.
+            gradient: _p.light
+                ? const LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      RateelLight.goldBrightTop,
+                      RateelLight.goldBrightBottom,
+                    ],
+                  )
+                : null,
           ),
           child: Text(
             '$count',
             style: readex(
               lerpDouble(g.u * 2.75, g.u * 2.85, t)!,
               weight: 700,
-              color: RateelColors.countText,
+              color: _p.c(RateelColors.countText, RateelLight.ink),
             ).copyWith(height: 1),
           ),
         ),

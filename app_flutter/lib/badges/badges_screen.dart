@@ -632,10 +632,16 @@ class _FilterTabs extends StatelessWidget {
           child: DecoratedBox(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(h / 2),
-              gradient: const LinearGradient(
+              gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [RateelColors.setGoldTop, RateelColors.setGoldBottom],
+                // Light (critic v1-a, 27 redesign light): brighter gold.
+                colors: appPal(context).light
+                    ? const [Color(0xFFFFE65A), Color(0xFFFFCD21)]
+                    : const [
+                        RateelColors.setGoldTop,
+                        RateelColors.setGoldBottom,
+                      ],
               ),
               boxShadow: [
                 BoxShadow(
@@ -1389,13 +1395,15 @@ class _ProgressBar extends StatelessWidget {
                 width: box.maxWidth * v,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(u * 1.4),
-                  gradient: const LinearGradient(
+                  gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [
-                      RateelColors.setGoldTop,
-                      RateelColors.setGoldBottom,
-                    ],
+                    colors: appPal(context).light
+                        ? const [Color(0xFFFFDF46), Color(0xFFF7C21E)]
+                        : const [
+                            RateelColors.setGoldTop,
+                            RateelColors.setGoldBottom,
+                          ],
                   ),
                 ),
               ),
@@ -1559,7 +1567,8 @@ class _BadgePal {
       p.c(RateelColors.badgePanelMid, const Color(0xFFFEF7EE));
   Color get badgePanelBottom =>
       p.c(RateelColors.badgePanelBottom, const Color(0xFFFDF3E6));
-  Color get badgeBarTrack => p.c(RateelColors.badgeBarTrack, RateelLight.track);
+  Color get badgeBarTrack =>
+      p.c(RateelColors.badgeBarTrack, const Color(0xFFFEF5E6));
   Color get badgeBarRim => p.c(RateelColors.badgeBarRim, RateelLight.cardRim);
   Color get badgeArchLine =>
       p.c(RateelColors.badgeArchLine, RateelLight.copper);

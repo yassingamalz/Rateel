@@ -1260,11 +1260,14 @@ class _GoldRank extends StatelessWidget {
         shape: BoxShape.circle,
         // Reference (K6, owner 2026-11-24): warm gold, lighter at the bottom,
         // pale rim lit at the top.
-        gradient: const LinearGradient(
+        // Light (critic v1-a, 11 redesign light): brighter gold, brown digit.
+        gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: RateelColors.leaderDisc,
-          stops: [0, 0.55, 1],
+          colors: appPal(context).light
+              ? RateelLight.goldBright3
+              : RateelColors.leaderDisc,
+          stops: const [0, 0.55, 1],
         ),
         border: Border.all(color: RateelColors.leaderDiscRim, width: u * 0.3),
         boxShadow: [
@@ -1280,7 +1283,11 @@ class _GoldRank extends StatelessWidget {
       ),
       child: Text(
         '$rank',
-        style: readex(u * 4.0, weight: 700, color: RateelColors.countText),
+        style: readex(
+          u * 4.0,
+          weight: 700,
+          color: appPal(context).c(RateelColors.countText, RateelLight.ink),
+        ),
       ),
     );
   }
@@ -1295,13 +1302,19 @@ class _Chevron extends StatelessWidget {
   Widget build(BuildContext context) => SizedBox(
     width: u * 8.9,
     height: u * 8.9,
-    child: CustomPaint(painter: _ChevronPainter(u: u)),
+    child: CustomPaint(
+      painter: _ChevronPainter(u: u, light: appPal(context).t),
+    ),
   );
 }
 
 class _ChevronPainter extends CustomPainter {
-  _ChevronPainter({required this.u});
+  _ChevronPainter({required this.u, this.light = 0});
   final double u;
+
+  /// Theme position. Light (critic v1-a, 11 redesign light): olive ring and
+  /// a dark brown arrow, no gold glow (the cream arrow vanished on the row).
+  final double light;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -1317,7 +1330,7 @@ class _ChevronPainter extends CustomPainter {
       c,
       r,
       Paint()
-        ..color = RateelColors.gold.withValues(alpha: 0.22)
+        ..color = RateelColors.gold.withValues(alpha: 0.22 * (1 - light))
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, u),
     );
     canvas.restore();
@@ -1328,7 +1341,11 @@ class _ChevronPainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = u * 0.3
-        ..color = RateelColors.leaderRing,
+        ..color = Color.lerp(
+          RateelColors.leaderRing,
+          const Color(0xFF8FA145),
+          light,
+        )!,
     );
     final w = u * 1.7;
     final p = Path()
@@ -1342,12 +1359,12 @@ class _ChevronPainter extends CustomPainter {
         ..strokeWidth = u * 0.5
         ..strokeCap = StrokeCap.round
         ..strokeJoin = StrokeJoin.round
-        ..color = RateelColors.label,
+        ..color = Color.lerp(RateelColors.label, RateelLight.ink, light)!,
     );
   }
 
   @override
-  bool shouldRepaint(_ChevronPainter old) => old.u != u;
+  bool shouldRepaint(_ChevronPainter old) => old.u != u || old.light != light;
 }
 
 /// Vertical filter tabs (Angular `vertical-tabs`): الكل / الأصدقاء / المنطقة.
@@ -1386,9 +1403,10 @@ class _Tabs extends StatelessWidget {
                 topRight: Radius.circular(radius),
                 bottomRight: Radius.circular(radius),
               ),
+              // Light (critic v1-a, 11 redesign light): a cream strip.
               color: LeaderPal.of(context).p.c(
                 Colors.black.withValues(alpha: 0.45),
-                RateelLight.railShade.withValues(alpha: 0.14),
+                const Color(0xFFFEF3E4),
               ),
             ),
             child: CustomPaint(
@@ -1419,11 +1437,13 @@ class _Tabs extends StatelessWidget {
                       decoration: BoxDecoration(
                         // Reference gold tab: darker at the top, lit at the
                         // bottom (K3, owner 2026-11-24).
-                        gradient: const LinearGradient(
+                        gradient: LinearGradient(
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
-                          colors: RateelColors.leaderTab,
-                          stops: [0, 0.3, 0.42, 0.95, 1],
+                          colors: LeaderPal.of(context).p.light
+                              ? RateelLight.goldTab5
+                              : RateelColors.leaderTab,
+                          stops: const [0, 0.3, 0.42, 0.95, 1],
                         ),
                         borderRadius: BorderRadius.only(
                           topRight: Radius.circular(radius * 1.4),
