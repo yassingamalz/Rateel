@@ -1,4 +1,34 @@
-# Next session (from 2026-11-29, after the screen 13 redesign v2)
+# Next session (from 2026-11-29 afternoon, after screen 13 redesign, critics v1–v5)
+
+**State.** `master` = `74c107b` (unchanged). **Screen 13 achievements** (redesign, dark + light) is complete on
+**`flutter/13-achievements`** (`dd72aa2`, pushed by the owner from bundles; NOT merged into `master`). Critic history: v1 6.1 →
+v2 7.4 → v3 7.1 (owner's points) → v4 7.7 → v5 points tab 8.2 / 7.8 (all fixes applied after v5). Owner's ChatGPT assets are
+in the shared library `docs/design-assets/achievements/` (README there), reference crops in `prompts/13-achievements/ref-parts/`.
+**From now on generated assets are vectors (SVG)** (owner, `LESSONS-LEARNED.md`).
+
+**Still open on 13** (`BACKLOG.md` «Screen 13»): APK for the phone test and the owner's verdict; the detail sheet of a card
+and screen 27 are dark only; light side rail → `flutter/light-theme`; «earned» = green to be confirmed later by the owner;
+optional: many emblems of different natures (vectors). Merge `flutter/13-achievements` into `master` only when the owner asks
+(merge `master` into it first if `master` moved; docs conflict only by appended rows).
+
+**Next (owner's plan of 2026-11-28): the light theme for the whole app** on `flutter/light-theme` (study first,
+`docs/flutter/LIGHT-THEME.md`, owner's yes before code). The 11 / 27 redesigns in light are saved as references
+(`screens/11-leaderboard/redesign-2026-11-28-*`, `screens/27-badges/redesign-2026-11-28-*`).
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione). Controlla la modalità GitHub (A o B). La schermata 13 è finita sul branch
+flutter/13-achievements (non ancora in master): prima fammi l'APK di quel branch con tools/flutter-review/build-apk.sh e
+mandamelo, io la provo sul telefono e ti dico se approvarla e unirla in master. Poi iniziamo il tema chiaro di tutta l'app
+sul branch flutter/light-theme: prima studia e scrivi docs/flutter/LIGHT-THEME.md (schermate e pezzi solo scuri, cosa serve,
+asset come vettori SVG con i prompt ChatGPT), mostramelo e aspetta il mio sì prima del codice. Chiedimi prima di lanciare il
+critic. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: hand-off of 2026-11-29 morning (screen 13 redesign v2)
 
 **State.** Screen 13 **redesign v2** (dark + light) is built on **`flutter/13-achievements`** (from `master` 74c107b + the v1 of
 `claude/flutter-13-achievements-xa7myj`; `master` merged in). This session had **no GitHub push (mode B)**: the commits reached the
