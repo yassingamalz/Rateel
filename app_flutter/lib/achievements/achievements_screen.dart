@@ -2144,7 +2144,7 @@ class _CollectionTab extends StatelessWidget {
             Positioned(
               left: padL + u * 30,
               right: padR + u * 4.8,
-              top: -u * 0.9,
+              top: u * 0.4, // owner review 7: lower, not stuck to the tabs
               height: u * 4.4,
               child: Directionality(
                 textDirection: TextDirection.rtl,
@@ -2166,7 +2166,7 @@ class _CollectionTab extends StatelessWidget {
             Positioned(
               left: 0,
               right: 0,
-              top: u * 5.0, // owner review 6: room under «المجموعة»; the grid scrolls
+              top: u * 5.8, // owner review 6/7: room under «المجموعة»; the grid scrolls
               bottom: 0,
               // Critic v1: the next row fades out at the bottom (scrollable).
               child: ShaderMask(
@@ -2185,7 +2185,12 @@ class _CollectionTab extends StatelessWidget {
                   behavior: const DragScroll(),
                   child: GridView.builder(
                     physics: const BouncingScrollPhysics(),
-                    padding: EdgeInsets.fromLTRB(padL, u * 0.6, padR, u * 4), // cusp visible
+                    padding: EdgeInsets.fromLTRB(
+                      padL,
+                      u * 0.6,
+                      padR,
+                      u * 4,
+                    ), // cusp visible
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: cols,
                       crossAxisSpacing: gap,

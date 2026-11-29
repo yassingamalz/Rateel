@@ -205,7 +205,7 @@ class _LevelScreenState extends State<LevelScreen>
                           ? const [Color(0xFF6A3E12), Color(0xFF4A2A0C)]
                           : null,
                       titleShadow: p.t < 0.5,
-                      centre: p.t > 0.5 ? 0.39 : 0.345, // owner review 6: text in the middle of the band
+                      centre: p.t > 0.5 ? 0.424 : 0.427, // owner review 7: measured, text centre ≈ band centre + 2px as the reference
                     ),
                   ),
                 ),
