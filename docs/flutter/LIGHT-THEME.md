@@ -1,8 +1,9 @@
-# Light theme for the whole app: study (2026-11-28)
+# Light theme for the whole app: study (2026-11-28, merged 2026-11-29)
 
 Branch `flutter/light-theme` from `master` `74c107b`. Owner's request (2026-11-28, `NEXT-SESSION.md`): list every screen and
 shared piece that exists **only in the dark theme**, and what each needs for the light theme. **No code before the owner's
-yes.** Replaces the backlog items «Light side rail», «Light background A1» and «Light theme changes only lesson 08».
+yes.** (2026-11-29: merged with a second study made in another session, which added the state of screen 13, the 11 / 27
+light redesigns, the SVG rule for new assets and the token count.) Replaces the backlog items «Light side rail», «Light background A1» and «Light theme changes only lesson 08».
 
 How this was checked: `master` built for the web, every screen captured dark and with `?theme=light` at 1844×853
 (`tools/flutter-review/light-theme-capture.js`), pixel difference dark vs light, plus a read of the code.
@@ -33,7 +34,10 @@ Sheets: `screens/light-theme/study-dark-vs-light-{0..3}.jpg` (left dark, right l
 | 31 daily practice, **content only**; 31-B reminder popup; practice session | references 31 light; background = 30's light background until A1 |
 
 Not on `master`, so outside this list: **09 recitation** (PR #78, has its own dark/light references) and **13 achievements**
-(in progress on `claude/flutter-13-achievements-xa7myj`, planned dark + light). They join the branch once merged.
+(**complete on `flutter/13-achievements`**, `2ab6ae0`, dark + light, waiting for the owner's phone test and merge). They join
+the branch once merged (merge `master` into `flutter/light-theme`). 13 brings light pieces this branch reuses: the `achL*`
+tokens, `achievements/ribbon_light.webp` (replaces **L5**), `locked_medal_light.webp`, `star_frame_light.webp`,
+`arch_card_light.webp`. Still dark on 13: the **detail sheet** of a card (item 17 below) and the 27 it opens.
 
 ## 3. Dark only today (the light setting changes nothing, checked on the captures)
 Colours: from the light families of section 4 once the owner picks the base (Q1). «Asset» = a new image is needed (prompt in
@@ -47,23 +51,24 @@ Colours: from the light families of section 4 once the owner picks the base (Q1)
 | 4 | **05 units** | `units/units_screen.dart`, `unit_circle.dart` | dark green glass discs, gold rings (bright golds fade on cream), girih U6 tint, mosque, line + diamond, «تغيير المقرر» chip, padlock, completion sequence (flash, sparkles), toasts | none (`corner_units_*.webp` gold, `units/book.webp` OK on cream) |
 | 5 | **06 lessons** | `lessons/lessons_screen.dart`, `lesson_card.dart` | background, `angular_pattern_2.webp` (gold, OK; maybe lower opacity), dark cards, gold active card (variant B), duration texts, locked veil + padlock, toasts | none (lesson type icons are gold, OK) |
 | 6 | **07 video lesson** | `lessons/video_lesson_page.dart` | passes no `light:` to `LessonShell` → bar and skip stay dark; background `videoBg*`, skip pill `videoSkip*`, «not available» texts, mosque. The full-screen player can stay dark (suggestion, ask). | **L4** arch frame `video/arch_frame.webp` (dark gradient inside); `bottom_band`, corners, `unavailable_icon` OK |
-| 7 | **11 leaderboard** | `leaderboard/leaderboard_screen.dart` | background + lattice (gold, OK), rows, current-user green bar (K2), tabs, rank discs, very bright gold rims (`leaderRim*` #FFF878: invisible on cream), texts `leaderText` | **L5** ribbon `leaderboard/ribbon.webp` (dark band baked in; also used by 27). Avatars, medals, coins, book OK |
+| 7 | **11 leaderboard** (light redesign reference `screens/11-leaderboard/redesign-2026-11-28-light.webp`, branch 13: colours only, its tabs differ from the approved ones) | `leaderboard/leaderboard_screen.dart` | background + lattice (gold, OK), rows, current-user green bar (K2), tabs, rank discs, very bright gold rims (`leaderRim*` #FFF878: invisible on cream), texts `leaderText` | **L5** ribbon `leaderboard/ribbon.webp` (dark band baked in; also used by 27). Avatars, medals, coins, book OK |
 | 8 | **12 daily challenges** | `challenges/daily_challenges_screen.dart` | dark tiles, open tile, pills, connector (lemon #FFE451 on cream), streak capsule, bottom band, header | none (calendar, coin, flame gold OK) |
 | 9 | **14 coming soon** | `coming_soon/coming_soon_screen.dart` | background, cards (`soonCard*`), texts (Cairo, S4), gold title line | **A1** light background (prompt already in `prompts/31-daily-practice/images-v1.txt`); **L6** badge frame `coming_soon/badge_frame.webp`; **L7** emblem `coming_soon/quran_emblem.webp` (both with a dark green inside). Cream glyphs `glyph_*.webp`: tint brown |
 | 10 | **23 settings** (only the switch changes) | `settings/settings_screen.dart` | background (same as 14 → A1), card rim/fill, separators, labels, pills, switches, reciter dropdown, theme switch, Material icons | A1 (shared) |
-| 11 | **27 badges** | `badges/badges_screen.dart` | left panel, tiles, tabs, reward panel, progress bar, detail, celebration overlay, gold rims of 11 | L5 ribbon (shared); medals, padlocks OK |
+| 11 | **27 badges** (light redesign reference `screens/27-badges/redesign-2026-11-28-light.webp`, branch 13) | `badges/badges_screen.dart` | left panel, tiles, tabs, reward panel, progress bar, detail, celebration overlay, gold rims of 11 | L5 ribbon (shared); medals, padlocks OK |
 | 12 | **01 splash** | `splash/startup_screen.dart` | background → `splash/background_light.webp` (exists), emblem → light emblem B `emblem_inner.webp` (exists, 30). **Timing**: the setting is read in `_initialize` while the splash is already on screen → read it before the first frame, or keep the splash dark (Q6) | **L8** wordmark `splash/wordmark.webp` (cream «رتل» is pale on cream) |
 | 13 | **29 profile / 31 practice: rail** | — | come with item 1 | — |
 | 14 | **31 background A1** | `practice/practice_screen.dart` | today 30's light background (other arc); A1 when generated | A1 |
 | 15 | Placeholder lesson page (types without a page yet) | `lessons/lesson_page.dart` | `LessonShell` without `light:` | none |
 | 16 | Shared decor | `core/screen_decor.dart` (`ScreenBackground`, `ScreenGirih`, `GoldCorner`, `GoldDivider`), `title_divider.svg`, title styles (`titleCream`), `railShadows`, card shadows, toasts | one light version each, used by every screen above | none |
+| 17 | **13 detail sheet** of an achievement card (branch 13) | `achievements/achievements_screen.dart` | from the `achL*` tokens of 13 | none |
 
 Light assets already in the library: `decor/mosque_light.webp`, `mosque_v2_light.webp`, `quran_mihrab_light.webp`,
 `splash/background_light.webp`, `splash/emblem_inner.webp`, `icons_white/*_brown.webp`.
 
 ## 4. Light colours: what exists and the conflicts
-There is **no light table in `DESIGN-SYSTEM.md`**: the light values live per screen in `rateel_theme.dart`. Four families,
-not equal:
+There is **no light table in `DESIGN-SYSTEM.md`**: the light values live per screen in `rateel_theme.dart`. Four families on
+`master`, five with 13 (`achL*`: panel #FFFBF5 → #FDF3E6, gold rim #C9A35A / #EBC56A, ink and title from 31), not equal:
 
 | Role | 08 family (`readL*`, `lessonL*`, `testL*`; 08, 10, 22, 24, 28) | 29 (`profL*`) | 30 (`onbL*`) | 31 (`pracL*`) |
 |---|---|---|---|---|
@@ -83,7 +88,8 @@ Conflicts to decide (new IDs, to add to `STYLE-CONFLICTS.md` with the owner's an
 - **LT6 Bright golds** of 05 rings, 11 rims, 12 tiles/connector, 27 panels: designed for dark green, they fade on cream;
   the light theme needs deeper golds (e.g. the 10 light golds `testLGold*`, `testLScoreGold`).
 - **LT7 Shadows**: black 30–45% shadows (rail, cards) are heavy on cream; the light screens use soft warm shadows.
-- **LT8 Rail**: two light rails in the references: 29 (today's rail with counts) and 31-A (redesign: no counts,
+- **LT8 Rail**: three light rails in the references: 29 (today's rail with counts), the 11 redesign light (today's rail
+  with counts, cream panel, brown outline icons, gold active disc, coloured count bubbles) and 31-A (redesign: no counts,
   headphones). The redesign is a separate backlog item.
 
 ## 5. Questions for the owner
@@ -97,12 +103,14 @@ Conflicts to decide (new IDs, to add to `STYLE-CONFLICTS.md` with the owner's an
 - **Q4 Rail**: the 29 light rail (today's rail with counts), the redesign stays in the backlog. OK?
 - **Q5 Video**: the full-screen player stays dark in the light theme? (suggestion: yes, as video players do)
 - **Q6 Splash**: light splash (read the setting before the first frame) or always dark?
-- **Q7 Assets** A1 and L2–L8 (prompts in the chat and in `prompts/light-theme/images-v1.txt`): generate them, or try a
-  code tint first where possible (lock disc L3 and wordmark L8 could be tinted; ribbon, caps, frames, emblem cannot: dark
-  fill baked into the art).
+- **Q7 Assets** A1, L2–L4, L6–L8 (prompts in the chat and in `prompts/light-theme/images-v2.txt`, **SVG** since the owner's
+  rule of 2026-11-29): generate them, or try a code tint first where possible (lock disc L3 and wordmark L8 could be tinted;
+  caps, frames, emblem cannot: dark fill baked into the art). **L5 ribbon is not needed**: 13 has `ribbon_light.webp`.
 - **Q8 Critic**: at the end only, if you want (it consumes a lot).
+- **Q9 11 / 27 light redesigns**: take only their colours (layout and tabs of the approved 11 / 27 stay), right?
 
 ## 6. Order of work on the branch (suggestion, after the yes)
+0. When 13 is approved and merged into `master`: merge `master` into this branch (13's light tokens and assets).
 1. Base: «Light» table in `DESIGN-SYSTEM.md`, shared light palette in `rateel_theme.dart`, `ScreenBackground` / header /
    divider / toasts / shadows in light (item 16).
 2. Rail and open menu (1, 2) — they appear on almost every screen.

@@ -1,0 +1,56 @@
+Light theme (whole app): ChatGPT prompts v2 (2026-11-29). Same assets as images-v1.txt (2026-11-28), now as SVG vectors
+(owner 2026-11-29, LESSONS-LEARNED.md): flat shapes, linear/radial gradients only, no embedded raster, no filters / blur /
+masks / CSS, transparent background, viewBox trimmed to the shape. Glows and shadows are drawn in code.
+L5 (light ribbon) is not needed: branch 13 has achievements/ribbon_light.webp. Generate only after the owner's yes (Q7).
+
+=== A1, light background of 14, 23 and 31 (SVG) ===
+Attach, in this order:
+ 1. app_flutter/assets/ui/coming_soon/background.webp            (composition to keep exactly)
+ 2. app_flutter/assets/ui/splash/background_light.webp           (the app's light style)
+ 3. docs/flutter/screens/31-daily-practice/reference-a-practice-light.webp (how it must look behind the content)
+Prompt:
+Recreate image 1 as a clean SVG in the LIGHT theme, viewBox 0 0 1844 853, landscape, no text, no UI, no cards, no icons. Keep EXACTLY the composition of image 1: the same big thin gold arc that starts at the left edge, rises over the top and comes down on the right side; the same fine geometric lattice in the top-left and top-right corners, fading towards the centre; the same soft swoosh bands and thin gold line at the bottom; the same faint mosque skyline at the bottom right. Same positions, sizes and line thickness. Colours from image 2: warm cream background #FBF3E5 to #F7EBDA, soft beige lattice lines, gold #D8A240 for the arc and thin lines, very soft tan swoosh bands, the mosque in pale beige. Image 3 shows the target look behind the cards. Flat shapes and linear/radial gradients only, no embedded raster, no filters, no blur, no masks, no CSS.
+
+=== L2, side-menu selected-row end caps, light (two SVG files: left and right) ===
+Attach, in this order:
+ 1. docs/flutter/app-references/app-08-reading-light.webp   (the app's light style)
+ 2. app_flutter/assets/ui/decor/cap_left.png                (shape to keep exactly)
+ 3. app_flutter/assets/ui/decor/cap_right.png               (shape to keep exactly)
+Prompt:
+Recreate exactly the two ornamental end caps of images 2 and 3 (same outline, proportions and inner leaf motif) as two separate clean SVG files, left and right. Light theme colours as image 1: inner fill warm cream #FBF2E5, leaf motif and rim in warm gold #D9A441 to #B9852E with a thin brighter gold highlight. Flat shapes and linear/radial gradients only, no embedded raster, no filters, no blur, no masks, no CSS, transparent background, viewBox trimmed to the shape.
+
+=== L3, padlock disc of the locked course card, light (SVG) ===
+Attach, in this order:
+ 1. docs/flutter/app-references/app-08-reading-light.webp   (the app's light style)
+ 2. app_flutter/assets/ui/glyphs/lock_badge.webp            (shape to keep exactly)
+Prompt:
+Recreate exactly the round padlock badge of image 2 (disc, thin ring, padlock in the centre, same proportions) as a clean SVG. Light theme colours as image 1: disc warm cream #F6EDE0 with a soft inner shade at the bottom, ring tan #CBAC93, padlock body warm brown #6E4A26 with a cream keyhole. Flat shapes and linear/radial gradients only, no embedded raster, no filters, no blur, no masks, no CSS, transparent background, viewBox trimmed to the shape.
+
+=== L4, arch frame of the video lesson, light (SVG) ===
+Attach, in this order:
+ 1. docs/flutter/app-references/app-08-reading-light.webp   (the app's light style)
+ 2. app_flutter/assets/ui/video/arch_frame.webp             (shape to keep exactly: the thin arch line on top)
+ 3. docs/flutter/screens/light-theme/study-dark-vs-light-1.jpg (row «07-video», left: where the arch sits on screen)
+Prompt:
+Recreate as a clean SVG, with the same aspect ratio as image 2, the same thin ogee arch line in exactly the same place and thickness. Light theme: the line in warm copper-gold #C99561; inside the arch, instead of the dark green gradient of image 2, a very soft warm cream #FBF2E5 linear gradient fading to fully transparent towards the bottom. No mosque, no text. Flat shapes and linear/radial gradients only, no embedded raster, no filters, no blur, no masks, no CSS, transparent background outside the arch.
+
+=== L6, badge frame of the coming-soon screen, light (SVG) ===
+Attach, in this order:
+ 1. docs/flutter/app-references/app-08-reading-light.webp   (the app's light style)
+ 2. app_flutter/assets/ui/coming_soon/badge_frame.webp      (shape to keep exactly)
+Prompt:
+Recreate exactly the ogee badge frame of image 2 (same outline, same rim thickness) as a clean SVG. Light theme: the inside warm cream #FBF2E5 with a soft shade towards the bottom, the rim warm gold #D9A441 with a thin brighter highlight. Empty inside (no icon, no text). Flat shapes and linear/radial gradients only, no embedded raster, no filters, no blur, no masks, no CSS, transparent background, viewBox trimmed to the shape.
+
+=== L7, Quran emblem of the coming-soon screen, light (SVG) ===
+Attach, in this order:
+ 1. docs/flutter/app-references/app-08-reading-light.webp   (the app's light style)
+ 2. app_flutter/assets/ui/coming_soon/quran_emblem.webp     (subject to keep exactly)
+Prompt:
+Recreate exactly the emblem of image 2 (same ogee frame, crescent and star, open Quran on its stand, same positions and sizes) as a clean SVG. Light theme: the inside of the frame warm cream #FBF2E5 instead of dark green; frame, crescent, star, book and stand in the warm golds of image 2, slightly deeper (#D9A441 to #A9772A) so they read on cream. Flat shapes and linear/radial gradients only, no embedded raster, no filters, no blur, no masks, no CSS, transparent background, viewBox trimmed to the shape.
+
+=== L8, splash wordmark, light (SVG) ===
+Attach, in this order:
+ 1. docs/flutter/screens/30-onboarding/reference-a-welcome-light.webp (the app's light style: brown texts, gold)
+ 2. app_flutter/assets/ui/splash/wordmark.webp              (lettering to keep exactly)
+Prompt:
+Recreate exactly the lettering of image 2 as a clean SVG (vector outlines of the letters, not a font): «رتل» on top, «تعلّم أحكام التجويد» below, same layout and letter shapes; do not change or re-spell any letter. Light theme colours: the big «رتل» in deep warm brown #643E12, the line below in warm gold #C98F1E. Flat shapes only, no embedded raster, no filters, no blur, no masks, no CSS, transparent background, viewBox trimmed to the lettering.
