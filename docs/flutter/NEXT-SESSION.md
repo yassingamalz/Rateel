@@ -1,25 +1,26 @@
-# Next session (from 2026-11-29 night: light theme complete on `flutter/light-theme`)
+# Next session (from 2026-11-29 night: light theme merged into `master`, PR #84)
 
-**State.** `master` = `f01e446`. **`flutter/light-theme`** (from `f01e446`; mode B: the owner pushes the patches) holds the
-**light theme of the whole app, complete and approved by the owner** (`LIGHT-THEME.md` §0; DECISIONS rows of 2026-11-29). Not in
-`master` yet: merge it when the owner asks. **Screen 13** is complete on `flutter/13-achievements` (`2ab6ae0`); APK 1.0.738 was sent
-for the owner's phone test (log patch for 13's DECISIONS sent too); verdict pending.
+**State.** `master` = `047819c`: the **light theme of the whole app is merged** (PR #84, owner-approved; `LIGHT-THEME.md` §0;
+DECISIONS rows of 2026-11-29). **Screen 13** is complete on `flutter/13-achievements` (`2ab6ae0`, NOT in `master`); APK 1.0.738 was
+sent for the owner's phone test; the commit that logs it (`docs(flutter): log APK 1.0.738`) was sent as a patch
+(`patch-13-apk-log.zip`) and is **not on GitHub yet**: apply it on `flutter/13-achievements` before anything else on 13.
 
 **Next (in this order, owner decides)**
-1. Owner's verdict on 13 → merge `flutter/13-achievements` into `master` (merge `master` into it first; docs conflict only by
-   appended rows), then merge `master` into `flutter/light-theme` and finish the light parts of 13: its detail sheet, 11 / 27
-   ribbon → `achievements/ribbon_light.webp`, check 13's light against the app's light (dark-brown flat titles, gold rims).
-2. APK of `flutter/light-theme` for the phone test; then PR / merge into `master` when the owner asks.
-3. Light-theme leftovers in `BACKLOG.md` («App-wide»): ribbon title as on 27 everywhere, splash light (Q6), 07 arch, flames to
-   redesign (new SVG art), light SVG assets when needed (`prompts/light-theme/images-v2.txt`), kept variants.
-4. Open owner choice: dividers copper (today) or gold (`?lightDivider=gold`).
+1. Owner's verdict on 13 → merge `master` into `flutter/13-achievements` (docs conflict only by appended rows: keep every row,
+   the older first; code: 13 touches `leaderboard_screen.dart`, `badges_screen.dart`, `main.dart`, `rateel_theme.dart`, which the
+   light theme changed too: keep both, the light theme's `LeaderPal` / `_BadgePal` palettes and 13's changes), then PR into `master`
+   when asked.
+2. Light parts of 13 (after 1): its detail sheet light; 11 / 27 ribbon → `achievements/ribbon_light.webp`; check 13's light
+   against the app's light (dark-brown flat titles `titleInk`, gold rims, `appPal`).
+3. APK of `master` (light theme) for the phone test.
+4. Light-theme leftovers in `BACKLOG.md` («App-wide»): ribbon title as on 27 everywhere, splash light (Q6), 07 arch, flames to
+   redesign (new SVG art), light SVG assets when needed, kept variants; open choice: dividers copper (today) or gold.
 
 ## Prompt to start the next session
 ```
 Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
 docs/flutter/NEXT-SESSION.md (prima sezione) e docs/flutter/LIGHT-THEME.md (§0). Controlla la modalità GitHub (A o B).
-Il tema chiaro è finito sul branch flutter/light-theme. Ti dico il verdetto sulla 13; poi facciamo l'APK del tema chiaro e i
-merge che ti chiedo. Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
+Il tema chiaro è in master. Ti dico il verdetto sulla 13; poi facciamo il merge della 13, le sue parti chiare e l'APK. Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
 ```
 
 ---
