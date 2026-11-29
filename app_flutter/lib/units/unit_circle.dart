@@ -65,6 +65,9 @@ class UnitCircle extends StatefulWidget {
 }
 
 class _UnitCircleState extends State<UnitCircle> with TickerProviderStateMixin {
+  /// Theme position (0 dark, 1 light), set at every build (LIGHT-THEME.md).
+  AppPal _p = const AppPal(0);
+
   /// Press-down scale (Angular: hover scale 1.05).
   late final AnimationController _press = AnimationController(
     vsync: this,
@@ -90,6 +93,7 @@ class _UnitCircleState extends State<UnitCircle> with TickerProviderStateMixin {
 
   @override
   Widget build(BuildContext context) {
+    _p = appPal(context);
     final u = widget.u;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
@@ -141,6 +145,7 @@ class _UnitCircleState extends State<UnitCircle> with TickerProviderStateMixin {
                                         ? widget.ambient
                                         : null,
                                     head: widget.filling,
+                                    light: _p.t,
                                   ),
                                 ),
                               ),
@@ -175,16 +180,16 @@ class _UnitCircleState extends State<UnitCircle> with TickerProviderStateMixin {
         child: Stack(
           fit: StackFit.expand,
           children: [
-            const DecoratedBox(
+            DecoratedBox(
               decoration: BoxDecoration(
                 gradient: RadialGradient(
-                  center: Alignment(0, -1),
+                  center: const Alignment(0, -1),
                   radius: 0.85,
-                  stops: [0, 0.45, 1],
+                  stops: const [0, 0.45, 1],
                   colors: [
-                    RateelColors.unitDiscTop,
-                    RateelColors.unitDiscMid,
-                    RateelColors.unitDiscBottom,
+                    _p.c(RateelColors.unitDiscTop, RateelLight.cardBottom),
+                    _p.c(RateelColors.unitDiscMid, RateelLight.cardMid),
+                    _p.c(RateelColors.unitDiscBottom, RateelLight.discBottom),
                   ],
                 ),
               ),
@@ -205,8 +210,11 @@ class _UnitCircleState extends State<UnitCircle> with TickerProviderStateMixin {
                 child: SvgPicture.asset(
                   'assets/ui/decor/card_pattern.svg',
                   fit: BoxFit.fill,
-                  colorFilter: const ColorFilter.mode(
-                    RateelColors.cardPattern,
+                  colorFilter: ColorFilter.mode(
+                    _p.c(
+                      RateelColors.cardPattern,
+                      RateelLight.lattice.withValues(alpha: 0.7),
+                    ),
                     BlendMode.srcIn,
                   ),
                 ),
@@ -217,13 +225,19 @@ class _UnitCircleState extends State<UnitCircle> with TickerProviderStateMixin {
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: RateelColors.unitDiscRim,
+                  color: _p.c(RateelColors.unitDiscRim, RateelLight.cardRim),
                   width: u * 0.22,
                   strokeAlign: BorderSide.strokeAlignInside,
                 ),
-                gradient: const RadialGradient(
-                  stops: [0.80, 0.985],
-                  colors: [Color(0x000B422A), RateelColors.unitDiscEdge],
+                gradient: RadialGradient(
+                  stops: const [0.80, 0.985],
+                  colors: [
+                    _p.c(const Color(0x000B422A), const Color(0x00E6D6C2)),
+                    _p.c(
+                      RateelColors.unitDiscEdge,
+                      RateelLight.cardRim.withValues(alpha: 0.6),
+                    ),
+                  ],
                 ),
               ),
             ),
@@ -243,7 +257,8 @@ class _UnitCircleState extends State<UnitCircle> with TickerProviderStateMixin {
   Widget _lockedLook(double u, Widget child) {
     final l = _locked;
     if (l == 0) return child;
-    final k = 1 - 0.45 * l;
+    // Light theme: a softer veil (a 45 % darkening turns cream grey).
+    final k = 1 - _p.d(0.45, 0.10) * l;
     return ColorFiltered(
       colorFilter: ColorFilter.matrix([
         k,
@@ -330,8 +345,11 @@ class _UnitCircleState extends State<UnitCircle> with TickerProviderStateMixin {
             style: readex(
               u * lerpDouble(4.6, 4.9, 1 - _locked)!,
               weight: 560,
-              color: titleCream,
-            ).copyWith(height: 1.22, shadows: titleShadows(u)),
+              color: _p.c(titleCream, RateelLight.ink),
+            ).copyWith(
+              height: 1.22,
+              shadows: _p.light ? null : titleShadows(u),
+            ),
           ),
         ),
       ),
@@ -354,7 +372,10 @@ class _UnitCircleState extends State<UnitCircle> with TickerProviderStateMixin {
         ),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.35),
+            color: _p.c(
+              Colors.black.withValues(alpha: 0.35),
+              RateelLight.railShade.withValues(alpha: 0.18),
+            ),
             blurRadius: u * 1.2,
             offset: Offset(0, u * 0.4),
           ),
@@ -675,7 +696,11 @@ class _RingPainter extends CustomPainter {
     required this.flash,
     required this.breath,
     required this.head,
+    this.light = 0,
   }) : super(repaint: breath);
+
+  /// Theme position: hairlines and the locked shadow turn warm on cream.
+  final double light;
 
   final double u;
   final double progress;
@@ -717,7 +742,11 @@ class _RingPainter extends CustomPainter {
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = u * 0.5
-          ..color = Colors.black.withValues(alpha: 0.35 * (1 - k))
+          ..color = Color.lerp(
+            Colors.black.withValues(alpha: 0.35 * (1 - k)),
+            RateelLight.railShade.withValues(alpha: 0.18 * (1 - k)),
+            light,
+          )!
           ..maskFilter = MaskFilter.blur(BlurStyle.normal, u * 0.6),
       );
     }
@@ -729,7 +758,11 @@ class _RingPainter extends CustomPainter {
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = u * 0.11
-          ..color = RateelColors.unitRingEdge.withValues(alpha: 0.7),
+          ..color = Color.lerp(
+            RateelColors.unitRingEdge.withValues(alpha: 0.7),
+            RateelLight.ringEdge.withValues(alpha: 0.7),
+            light,
+          )!,
       );
     }
     // Rim lit at the top and bottom, deeper on the sides (sweep from 3 o'clock).
@@ -839,5 +872,6 @@ class _RingPainter extends CustomPainter {
       old.flash != flash ||
       old.breath != breath ||
       old.head != head ||
+      old.light != light ||
       old.u != u;
 }

@@ -53,8 +53,11 @@ class ScreenGirih extends StatelessWidget {
                                 'assets/ui/decor/girih_tile.svg',
                                 width: tile,
                                 height: tile,
-                                theme: const SvgTheme(
-                                  currentColor: RateelColors.girihLine,
+                                theme: SvgTheme(
+                                  currentColor: appPal(context).c(
+                                    RateelColors.girihLine,
+                                    RateelLight.copper,
+                                  ),
                                 ),
                               ),
                           ],
@@ -88,8 +91,11 @@ class GoldCorner extends StatelessWidget {
         Transform.translate(
           offset: Offset(u * 0.15, u * 0.25),
           child: ColorFiltered(
-            colorFilter: const ColorFilter.mode(
-              Color(0x73000000),
+            colorFilter: ColorFilter.mode(
+              appPal(context).c(
+                const Color(0x73000000),
+                RateelLight.railShade.withValues(alpha: 0.18),
+              ),
               BlendMode.srcIn,
             ),
             child: image,

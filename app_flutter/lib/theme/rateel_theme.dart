@@ -798,6 +798,8 @@ class RateelLight {
   static const ink = RateelColors.readLInk; // #341E06
   static const inkSoft = Color(0xFF5E3C1B); // descriptions (= 31 `pracLInk`)
   static const pillFill = RateelColors.readLBadgeFill; // #FCF4E8
+  static const discBottom = RateelColors.readLToolFill; // #F6EDE0, disc base
+  static const ringEdge = Color(0xFFB08A4A); // hairlines of the gold rings
   static const title = RateelColors.readLTitle; // copper #A17550
   static const titleDeep = Color(0xFF8A5F3C); // bottom of big title gradients
   static const copper = RateelColors.readLCopper; // #C99561
@@ -805,6 +807,16 @@ class RateelLight {
   static const lattice = RateelColors.readLLattice;
   static const gold = Color(0xFFD9A441); // deeper gold that reads on cream
   static const track = RateelColors.readLDotOff; // unlit path / progress track
+  /// Title divider gradient (7 stops, as the dark `divider*` ones): copper.
+  static const dividerStops = [
+    Color(0x00C99561),
+    copper,
+    title,
+    title,
+    title,
+    copper,
+    Color(0x00C99561),
+  ];
   // Side rail and open menu.
   static const railPanel = Color(0xFFFEF4E8);
   static const railEdge = Color(0xFFC19C78); // thin line on the content side
