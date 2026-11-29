@@ -95,7 +95,7 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       the card (`03-courses-dark.jpg`, card of the course in progress).
 - [ ] **12 daily challenges, light: the selector at the bottom** (the week / day selector of the streak capsule) in colours that
       match the rest of the light theme (today dark-theme colours).
-- [ ] **Visual review page for the owner** (owner's request): one artifact with every screen captured (dark + light, phone
+- [x] **Visual review page for the owner** (owner's request; **built 2026-11-29**: https://claude.ai/artifact/TFtHCL7w9mUf1xs7wZ1E99, 29 screens × dark/light from `tools/flutter-review/capture-review.js`; the owner's marks are in its db collections `marks` (shot, kind, x/y/w/h 0–1, note) and `verdicts` (shot → ok / fix); read them with the artifact data tool, re-capture and republish after fixes): one artifact with every screen captured (dark + light, phone
       size, from the web build with the review links), where the owner circles / boxes what to change and writes a note;
       Claude reads the marks back and fixes. Makes the full check of step 1 of `NEXT-SESSION.md` fast. Owner said yes (2026-11-29): the captures must look
       exactly like the phone APK (see `LESSONS-LEARNED.md`).
