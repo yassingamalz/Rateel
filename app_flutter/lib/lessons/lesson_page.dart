@@ -161,7 +161,7 @@ class _LessonPageState extends State<LessonPage> {
                         style: readex(
                           u * 6,
                           weight: 600,
-                          color: p.c(titleCream, RateelLight.title),
+                          color: p.c(titleCream, RateelLight.titleInk),
                         ).copyWith(shadows: p.light ? null : titleShadows(u)),
                       ),
                       SizedBox(height: u * 1.5),

@@ -177,7 +177,8 @@ class GoldDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ColorFiltered(
-    colorFilter: copperInLight && appPal(context).light
+    colorFilter:
+        copperInLight && appPal(context).light && !RateelLight.goldDividers
         ? const ColorFilter.mode(RateelLight.copper, BlendMode.srcIn)
         : const ColorFilter.mode(Color(0x00000000), BlendMode.dst),
     child: CustomPaint(painter: _GoldDividerPainter(u, diamond)),

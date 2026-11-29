@@ -734,6 +734,11 @@ TextStyle cairo(
   );
 }
 
+/// Review aid of the light-theme variants (owner's comparisons, 2026-11-29):
+/// `?<key>=<value>` in the web build; on the phone the default applies.
+String reviewParam(String key, String fallback) =>
+    Uri.base.queryParameters[key] ?? fallback;
+
 /// Theme of the whole app (LIGHT-THEME.md, 2026-11-29): follows
 /// `AppSettings.light` (settings 23, onboarding 30, the lessons' moon).
 final themeMode = ValueNotifier<ThemeMode>(ThemeMode.dark);
@@ -839,15 +844,47 @@ class RateelLight {
   ];
   static const title = RateelColors.readLTitle; // copper #A17550
   static const titleDeep = Color(0xFF8A5F3C); // bottom of big title gradients
+  // Screen titles in dark brown, as 29 / 31 (owner 2026-11-29, Q «titles»).
+  static const titleInk = Color(0xFF603A17);
+  static const titleInkDeep = Color(0xFF4B2A0C);
+
+  /// Title gradient: flat (default) or `?lightTitle=grad` (owner comparing).
+  static List<Color> get titleGrad =>
+      reviewParam('lightTitle', 'flat') == 'grad'
+      ? const [Color(0xFF7A4E24), titleInkDeep]
+      : const [titleInk, titleInk];
+
+  /// Dividers: copper (default) or `?lightDivider=gold` (owner comparing).
+  static bool get goldDividers =>
+      reviewParam('lightDivider', 'copper') == 'gold';
+
+  /// Panel rims: gold (today) or `?lightRim=tan` (owner comparing).
+  static bool get tanRims => reviewParam('lightRim', 'gold') == 'tan';
   static const copper = RateelColors.readLCopper; // #C99561
   static const mosque = RateelColors.readLMosque;
   static const lattice = RateelColors.readLLattice;
   static const gold = Color(0xFFD9A441); // deeper gold that reads on cream
-  static const goldDeep = Color(0xFFAE7A22); // gold text / glyphs on cream (≥ 3:1)
-  static const lockedInk = Color(0xFF6F5A45); // titles of locked units / lessons
+  static const goldDeep = Color(
+    0xFFAE7A22,
+  ); // gold text / glyphs on cream (≥ 3:1)
+  static const lockedInk = Color(
+    0xFF6F5A45,
+  ); // titles of locked units / lessons
   static const track = RateelColors.readLDotOff; // unlit path / progress track
-  /// Title divider gradient (7 stops, as the dark `divider*` ones): copper.
-  static const dividerStops = [
+  /// Title divider gradient (7 stops, as the dark `divider*` ones): copper,
+  /// or gold with `?lightDivider=gold`.
+  static List<Color> get dividerStops =>
+      goldDividers ? _dividerGold : _dividerCopper;
+  static const _dividerGold = [
+    Color(0x00D8A028),
+    Color(0xFFC9922A),
+    Color(0xFFD8A028),
+    Color(0xFFE3B03A),
+    Color(0xFFD8A028),
+    Color(0xFFC9922A),
+    Color(0x00D8A028),
+  ];
+  static const _dividerCopper = [
     Color(0x00C99561),
     copper,
     title,

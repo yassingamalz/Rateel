@@ -400,7 +400,7 @@ class _SoonPal {
 
   final AppPal p;
 
-  Color get soonTitle => p.c(RateelColors.soonTitle, RateelLight.title);
+  Color get soonTitle => p.c(RateelColors.soonTitle, RateelLight.titleInk);
   Color get soonTitleGold =>
       p.c(RateelColors.soonTitleGold, const Color(0xFFAE7A22));
   Color get soonText => p.c(RateelColors.soonText, RateelLight.inkSoft);

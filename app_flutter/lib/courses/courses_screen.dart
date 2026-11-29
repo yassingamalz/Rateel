@@ -663,8 +663,8 @@ class _CoursesScreenState extends State<CoursesScreen>
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
-                      p.c(titleTop, RateelLight.title),
-                      p.c(titleBottom, RateelLight.titleDeep),
+                      p.c(titleTop, RateelLight.titleGrad[0]),
+                      p.c(titleBottom, RateelLight.titleGrad[1]),
                     ],
                   ).createShader(r),
                   child: Text(
@@ -675,7 +675,7 @@ class _CoursesScreenState extends State<CoursesScreen>
                       weight: 530,
                       // Base of the gradient mask: the dots outside the
                       // mask keep it (critic v1-b: white blobs in light).
-                      color: p.c(Colors.white, RateelLight.titleDeep),
+                      color: p.c(Colors.white, RateelLight.titleGrad[1]),
                     ).copyWith(height: 1),
                   ),
                 ),
@@ -698,15 +698,7 @@ class _CoursesScreenState extends State<CoursesScreen>
               shaderCallback: (r) => LinearGradient(
                 stops: const [0, .12, .33, .5, .67, .88, 1],
                 colors: p.light
-                    ? const [
-                        Color(0x00C99561),
-                        RateelLight.copper,
-                        RateelLight.title,
-                        RateelLight.title,
-                        RateelLight.title,
-                        RateelLight.copper,
-                        Color(0x00C99561),
-                      ]
+                    ? RateelLight.dividerStops
                     : const [
                         Color(0x00B2983A),
                         Color(0xFFB2983A),

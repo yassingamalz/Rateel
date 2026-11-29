@@ -703,8 +703,8 @@ class _UnitsScreenState extends State<UnitsScreen>
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     colors: [
-                      p.c(titleTop, RateelLight.title),
-                      p.c(titleBottom, RateelLight.titleDeep),
+                      p.c(titleTop, RateelLight.titleGrad[0]),
+                      p.c(titleBottom, RateelLight.titleGrad[1]),
                     ],
                   ).createShader(r),
                   child: Text(
@@ -713,7 +713,7 @@ class _UnitsScreenState extends State<UnitsScreen>
                     style: readex(
                       g.u * 7.5,
                       weight: 560,
-                      color: p.c(Colors.white, RateelLight.titleDeep),
+                      color: p.c(Colors.white, RateelLight.titleGrad[1]),
                     ).copyWith(height: 1.35),
                   ),
                 ),

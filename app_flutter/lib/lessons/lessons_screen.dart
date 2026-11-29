@@ -505,7 +505,7 @@ class _LessonsScreenState extends State<LessonsScreen>
     final style = readex(
       size,
       weight: 560,
-      color: appPal(context).c(Colors.white, RateelLight.titleDeep),
+      color: appPal(context).c(Colors.white, RateelLight.titleGrad[1]),
     ).copyWith(height: 1.35);
     return Stack(
       children: [
@@ -524,8 +524,8 @@ class _LessonsScreenState extends State<LessonsScreen>
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              p.c(titleTop, RateelLight.title),
-              p.c(titleBottom, RateelLight.titleDeep),
+              p.c(titleTop, RateelLight.titleGrad[0]),
+              p.c(titleBottom, RateelLight.titleGrad[1]),
             ],
           ).createShader(r),
           child: Text(
@@ -613,7 +613,8 @@ class _LessonsScreenState extends State<LessonsScreen>
             color: appPal(context).c(RateelColors.cardMid, RateelLight.cardMid),
             borderRadius: BorderRadius.circular(g.u * 4),
             border: Border.all(
-              color: appPal(context).c(RateelColors.cardRim, RateelLight.cardRim),
+              color: appPal(context)
+                  .c(RateelColors.cardRim, RateelLight.cardRim),
               width: g.u * 0.23,
             ),
           ),
@@ -659,10 +660,8 @@ class _LessonsScreenState extends State<LessonsScreen>
                       ),
                       borderRadius: BorderRadius.circular(g.u * 3),
                       border: Border.all(
-                        color: appPal(context).c(
-                          RateelColors.cardRim,
-                          RateelLight.cardRim,
-                        ),
+                        color: appPal(context)
+                            .c(RateelColors.cardRim, RateelLight.cardRim),
                         width: g.u * 0.23,
                       ),
                     ),
@@ -672,10 +671,8 @@ class _LessonsScreenState extends State<LessonsScreen>
                       style: readex(
                         g.u * 3,
                         weight: 400,
-                        color: appPal(context).c(
-                          RateelColors.label,
-                          RateelLight.ink,
-                        ),
+                        color: appPal(context)
+                            .c(RateelColors.label, RateelLight.ink),
                       ),
                     ),
                   ),
@@ -736,10 +733,8 @@ class _BackButtonState extends State<_BackButton> {
               ],
             ),
             border: Border.all(
-              color: appPal(context).c(
-                RateelColors.ringLine,
-                RateelLight.railActiveRim,
-              ),
+              color: appPal(context)
+                  .c(RateelColors.ringLine, RateelLight.railActiveRim),
               width: u * 0.2,
             ),
             boxShadow: [

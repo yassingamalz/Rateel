@@ -720,8 +720,17 @@ class _BadgeTile extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(radius),
-          color: ck.badgeTileFill,
-          border: Border.all(color: ck.tileRim, width: math.max(1.0, u * 0.24)),
+          // `?earnedTint=1` (owner comparing): earned tiles pale green with a
+          // green rim, as the 27 light redesign (13 light «done» colours).
+          color: ck.p.light && earned && reviewParam('earnedTint', '0') == '1'
+              ? const Color(0xFFF3F9E7)
+              : ck.badgeTileFill,
+          border: Border.all(
+            color: ck.p.light && earned && reviewParam('earnedTint', '0') == '1'
+                ? const Color(0xFF86B85D)
+                : ck.tileRim,
+            width: math.max(1.0, u * 0.24),
+          ),
         ),
         child: Stack(
           clipBehavior: Clip.none,
@@ -1536,12 +1545,18 @@ class _BadgePal {
   final AppPal p;
 
   Color get leaderText => p.c(RateelColors.leaderText, RateelLight.ink);
-  Color get leaderRimCore =>
-      p.c(RateelColors.leaderRimCore, RateelLight.rimGoldCore);
-  Color get leaderRimLight =>
-      p.c(RateelColors.leaderRimLight, RateelLight.rimGoldLight);
-  Color get leaderRimEdge =>
-      p.c(RateelColors.leaderRimEdge, RateelLight.rimGoldEdge);
+  Color get leaderRimCore => p.c(
+    RateelColors.leaderRimCore,
+    RateelLight.tanRims ? RateelLight.cardRim : RateelLight.rimGoldCore,
+  );
+  Color get leaderRimLight => p.c(
+    RateelColors.leaderRimLight,
+    RateelLight.tanRims ? RateelLight.cardRim : RateelLight.rimGoldLight,
+  );
+  Color get leaderRimEdge => p.c(
+    RateelColors.leaderRimEdge,
+    RateelLight.tanRims ? RateelLight.cardRim : RateelLight.rimGoldEdge,
+  );
   Color get leaderBg => p.c(RateelColors.leaderBg, RateelLight.railPanel);
   Color get leaderBgCentre =>
       p.c(RateelColors.leaderBgCentre, RateelLight.bgEdge);

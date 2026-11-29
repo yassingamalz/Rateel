@@ -463,7 +463,12 @@ class _UnitCircleState extends State<UnitCircle> with TickerProviderStateMixin {
           angle: widget.lockShake * 0.18 - t * 0.6,
           child: Transform.scale(
             scale: pop,
-            child: SvgPicture.asset('assets/ui/units/padlock_green.svg'),
+            // `?lightLock=gold` (owner comparing): the gold padlock in light.
+            child: SvgPicture.asset(
+              _p.light && reviewParam('lightLock', 'green') == 'gold'
+                  ? 'assets/ui/units/padlock_gold.svg'
+                  : 'assets/ui/units/padlock_green.svg',
+            ),
           ),
         ),
       ),

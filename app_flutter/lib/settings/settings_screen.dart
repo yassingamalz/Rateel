@@ -811,12 +811,11 @@ class _Chevron extends StatelessWidget {
   final double u;
 
   @override
-  Widget build(BuildContext context) =>
-      Icon(
-        Icons.chevron_right_rounded,
-        size: u * 7,
-        color: _SetPal.cur.p.c(RateelColors.gold, RateelLight.goldDeep),
-      );
+  Widget build(BuildContext context) => Icon(
+    Icons.chevron_right_rounded,
+    size: u * 7,
+    color: _SetPal.cur.p.c(RateelColors.gold, RateelLight.goldDeep),
+  );
 }
 
 /// «إعادة الضبط»: the reference's muted-red pill (2–3 px #E17A6F rim).
@@ -1197,10 +1196,16 @@ class _SetPal {
   Color get setCardBottom =>
       p.c(RateelColors.setCardBottom, RateelLight.cardBottom);
   Color get iconCream => p.c(RateelColors.iconCream, RateelLight.railIcon);
-  Color get soonTitle => p.c(RateelColors.soonTitle, RateelLight.title);
+  Color get soonTitle => p.c(RateelColors.soonTitle, RateelLight.titleInk);
   Color get soonText => p.c(RateelColors.soonText, RateelLight.inkSoft);
-  Color get setRimTop => p.c(RateelColors.setRimTop, RateelLight.rimGoldCore);
-  Color get setRimSide => p.c(RateelColors.setRimSide, RateelLight.rimGoldEdge);
+  Color get setRimTop => p.c(
+    RateelColors.setRimTop,
+    RateelLight.tanRims ? RateelLight.cardRim : RateelLight.rimGoldCore,
+  );
+  Color get setRimSide => p.c(
+    RateelColors.setRimSide,
+    RateelLight.tanRims ? RateelLight.cardRim : RateelLight.rimGoldEdge,
+  );
   Color get setRimGlow => p.c(RateelColors.setRimGlow, RateelLight.rimGoldCore);
   Color get setPillFill => p.c(RateelColors.setPillFill, RateelLight.pillFill);
   Color get soonBgTone => p.c(RateelColors.soonBgTone, const Color(0xFFFFFFFF));

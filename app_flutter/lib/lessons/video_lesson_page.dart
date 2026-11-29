@@ -732,7 +732,7 @@ class _VideoLessonPageState extends State<VideoLessonPage>
             style: readex(
               u * VideoMetrics.titleSize,
               weight: 600,
-              color: appPal(context).c(titleCream, RateelLight.title),
+              color: appPal(context).c(titleCream, RateelLight.titleInk),
             ).copyWith(shadows: appPal(context).light ? null : titleShadows(u)),
           ),
         ),

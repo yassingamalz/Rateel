@@ -574,6 +574,8 @@ class _CourseCardState extends State<CourseCard> {
   /// padlock, or b gold disc (the count bubbles' gold) with a brown padlock.
   Widget _lightLock(double u) {
     final gold = courseLockLight == 'b';
+    // c: cream disc, gold rim, brown padlock (owner comparing).
+    final brown = courseLockLight == 'c';
     return DecoratedBox(
       decoration: BoxDecoration(
         shape: BoxShape.circle,
@@ -597,8 +599,8 @@ class _CourseCardState extends State<CourseCard> {
         ],
       ),
       child: Padding(
-        padding: EdgeInsets.all(u * (gold ? 1.7 : 1.4)),
-        child: gold
+        padding: EdgeInsets.all(u * (gold || brown ? 1.7 : 1.4)),
+        child: gold || brown
             ? SvgPicture.asset(
                 'assets/ui/glyphs/lock.svg',
                 theme: const SvgTheme(currentColor: RateelLight.railIcon),

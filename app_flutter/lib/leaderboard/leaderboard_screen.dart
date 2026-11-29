@@ -1745,16 +1745,32 @@ class LeaderPal {
   Color get meRowBottom =>
       p.c(RateelColors.meRowBottom, const Color(0xFFE6EDC6));
   Color get leaderText => p.c(RateelColors.leaderText, RateelLight.ink);
-  Color get leaderRimEdge =>
-      p.c(RateelColors.leaderRimEdge, RateelLight.rimGoldEdge);
-  Color get leaderRimCore =>
-      p.c(RateelColors.leaderRimCore, RateelLight.rimGoldCore);
-  Color get leaderRimLight =>
-      p.c(RateelColors.leaderRimLight, RateelLight.rimGoldLight);
-  Color get leaderRimCoreBright =>
-      p.c(RateelColors.leaderRimCoreBright, RateelLight.rimGoldCore);
-  Color get leaderRimLightBright =>
-      p.c(RateelColors.leaderRimLightBright, RateelLight.rimGoldLight);
+  Color get leaderRimEdge => p.c(
+    RateelColors.leaderRimEdge,
+    RateelLight.tanRims ? RateelLight.cardRim : RateelLight.rimGoldEdge,
+  );
+  Color get leaderRimCore => p.c(
+    RateelColors.leaderRimCore,
+    RateelLight.tanRims ? RateelLight.cardRim : RateelLight.rimGoldCore,
+  );
+  Color get leaderRimLight => p.c(
+    RateelColors.leaderRimLight,
+    RateelLight.tanRims ? RateelLight.cardRim : RateelLight.rimGoldLight,
+  );
+  Color get leaderRimCoreBright => p.c(
+    RateelColors.leaderRimCoreBright,
+    // `?meRim=lemon`: the lemon gold of the 11 light redesign (owner
+    // comparing); default the softer 13 light gold.
+    reviewParam('meRim', 'soft') == 'lemon'
+        ? const Color(0xFFEFC03C)
+        : RateelLight.rimGoldCore,
+  );
+  Color get leaderRimLightBright => p.c(
+    RateelColors.leaderRimLightBright,
+    reviewParam('meRim', 'soft') == 'lemon'
+        ? const Color(0xFFFFF07D)
+        : RateelLight.rimGoldLight,
+  );
   Color get leaderBg => p.c(RateelColors.leaderBg, RateelLight.railPanel);
   Color get leaderBgCentre =>
       p.c(RateelColors.leaderBgCentre, RateelLight.bgEdge);

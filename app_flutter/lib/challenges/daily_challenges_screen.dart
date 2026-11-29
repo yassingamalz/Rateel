@@ -1115,8 +1115,8 @@ class _Header extends StatelessWidget {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    ck.p.c(titleTop, RateelLight.title),
-                    ck.p.c(titleBottom, RateelLight.titleDeep),
+                    ck.p.c(titleTop, RateelLight.titleGrad[0]),
+                    ck.p.c(titleBottom, RateelLight.titleGrad[1]),
                   ],
                 ).createShader(r),
                 child: Text(
@@ -1249,7 +1249,7 @@ class _Streak extends StatelessWidget {
             child: Center(
               child: SizedBox(
                 height: u * ChalMetrics.flameH,
-                child: Image(image: AssetImage(_flame)),
+                child: ck.flameImage(),
               ),
             ),
           ),
@@ -1546,7 +1546,7 @@ class _StreakChipState extends State<StreakChip> {
     alignment: Alignment.center,
     child: SizedBox(
       height: d * 0.58,
-      child: Image(image: AssetImage(_flame)),
+      child: _k.flameImage(),
     ),
   );
 
@@ -1829,15 +1829,49 @@ class _Chal {
 
   final AppPal p;
 
-  Color get chalRim => p.c(RateelColors.chalRim, RateelLight.gold);
+  Color get chalRim => p.c(
+    RateelColors.chalRim,
+    RateelLight.tanRims ? RateelLight.cardRim : RateelLight.gold,
+  );
   Color get chalText => p.c(RateelColors.chalText, RateelLight.ink);
   Color get chalLabel => p.c(RateelColors.chalLabel, RateelLight.inkSoft);
   Color get chalDiscRim => p.c(RateelColors.chalDiscRim, RateelLight.gold);
   // Flame disc: brown in light so the gold flame reads (critic v1-b, the pale
   // gold disc gave 1.3:1).
-  Color get chalDiscEdge =>
-      p.c(RateelColors.chalDiscEdge, const Color(0xFF5E3A17));
-  Color get chalDisc => p.c(RateelColors.chalDisc, const Color(0xFF6B4416));
+  /// Flame disc in light, variants (owner comparing, `?flame=a|b|c`): a brown
+  /// disc, b pale gold disc + orange flame, c cream disc + orange flame.
+  static String get flame => reviewParam('flame', 'a');
+  Color get chalDiscEdge => p.c(
+    RateelColors.chalDiscEdge,
+    switch (flame) {
+      'b' => const Color(0xFFF6DFA5),
+      'c' => RateelColors.pracLDay,
+      _ => const Color(0xFF5E3A17),
+    },
+  );
+  Color get chalDisc => p.c(
+    RateelColors.chalDisc,
+    switch (flame) {
+      'b' => const Color(0xFFFFF1D2),
+      'c' => RateelLight.pillFill,
+      _ => const Color(0xFF6B4416),
+    },
+  );
+
+  /// The gold flame, turned orange in light for the b / c discs.
+  Widget flameImage() {
+    const img = Image(image: AssetImage(_flame));
+    if (!p.light || flame == 'a') return img;
+    return const ColorFiltered(
+      colorFilter: ColorFilter.matrix([
+        0.95, 0, 0, 0, 0, //
+        0, 0.62, 0, 0, 0, //
+        0, 0, 0.3, 0, 0, //
+        0, 0, 0, 1, 0, //
+      ]),
+      child: img,
+    );
+  }
   Color get chalCapsuleTop =>
       p.c(RateelColors.chalCapsuleTop, RateelColors.pracLLaterFill);
   Color get chalCapsuleBottom =>
