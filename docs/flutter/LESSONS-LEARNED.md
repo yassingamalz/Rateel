@@ -85,5 +85,17 @@ commit whenever the owner corrects the way of working. Newest at the bottom of e
   element of a reference, crop it from the reference and attach the crop with «recreate exactly» (works better than describing it).
 - **Critic captures go into the repo as JPG (quality 85), not PNG** (2026-11-29): phone captures at ×2.625 are ~1.5 MB each as PNG and
   made the mode-B patch zip 60 MB (limit 30 MB per file).
-- **Files sent to the owner stay under 30 MB each** (owner, 2026-11-29): a larger zip / APK / bundle is split into parts
-  (`split -b 28M`) with a LEGGIMI on how to join them (`cat` / `copy /b`).
+- **Files sent to the owner stay under 30 MB each** (owner, 2026-11-29): a larger zip / bundle is split into parts
+  (`split -b 28M`) with a LEGGIMI on how to join them (`cat` / `copy /b`). **Exception: the APK is always sent as ONE file,
+  never split** (owner, 2026-11-29: «dammelo unico»; APK 1.0.739 was 35 MB and went through as one file).
+- **APK build when Maven Central fails through the proxy** (2026-11-29, APK 1.0.739): Central answered 404 (earlier 429), and the
+  plugin portal redirects there too. Run `tools/flutter-review/build-apk.sh` once (it installs the SDKs and writes the version in
+  `android/local.properties`), then in `app_flutter/android`: `./gradlew assembleRelease --init-script
+  ../../tools/flutter-review/central-mirror.gradle -Ptarget-platform=android-arm64 -Pdart-defines=<base64 of RATEEL_VERSION=1.0.N>`.
+  The init script puts Google's mirror **first** in `pluginManagement` (the plugin portal stays, after it), adds it to
+  `dependencyResolutionManagement` and only **rewrites** Central URLs in project repositories (adding a project repository breaks
+  «prefer settings repositories»). Pass it per build; do not write it into `~/.gradle` (refused by the session's permissions).
+  Check the result with `aapt dump badging` (versionName).
+- **Screenshots for the owner must look like the phone APK** (owner, 2026-11-29). No Android emulator in the cloud container (no
+  KVM): capture the web build at the owner's phone size (915×412 logical, ×2.19 → 2000×900, as the owner's screenshots), same
+  fonts and assets, and say what can still differ (native splash, video player, system bars / camera cut-out, sounds).
