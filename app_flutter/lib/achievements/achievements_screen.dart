@@ -61,7 +61,7 @@ abstract final class AchMetrics {
   static const panelH = 17.2, panelRadius = 6.6;
   static const archHalf = 36.3, archRise = 14.4;
   // Mosque in the arch, x 765–945, base faded at ≈ 158 px.
-  static const mosqueW = 33.0, mosqueTop = 4.7; // light: 40u, 2.5u
+  static const mosqueW = 33.0, mosqueTop = 3.4; // light: 42u, 1.0u (critic v4)
   // Points medal: disc centre (253, 150), 17u wide; label centre y 243.
   static const pointsCx = 29.7, pointsW = 15.1, pointsDiscCy = 17.2;
   static const pointsLabelCy = 29.0;
@@ -365,20 +365,20 @@ class _AchievementsScreenState extends State<AchievementsScreen>
         Positioned(
           // Critic v3: composition 1.6u (light 3.6u) right of the apex, base
           // clipped at the bar top (19.9u) so it rests on the bar.
-          left: cx + u * p.d(1.6, 3.6) - u * p.d(AchMetrics.mosqueW, 40) / 2,
-          top: u * p.d(AchMetrics.mosqueTop, 2.5),
-          width: u * p.d(AchMetrics.mosqueW, 40),
-          height: u * (19.9 - p.d(AchMetrics.mosqueTop, 2.5)),
+          left: cx + u * p.d(1.6, 3.6) - u * p.d(AchMetrics.mosqueW, 42) / 2,
+          top: u * p.d(AchMetrics.mosqueTop, 1.0),
+          width: u * p.d(AchMetrics.mosqueW, 42),
+          height: u * (19.9 - p.d(AchMetrics.mosqueTop, 1.0)),
           child: Opacity(
             opacity: k,
             child: IgnorePointer(
               child: ShaderMask(
                 blendMode: BlendMode.dstIn,
-                shaderCallback: (r) => const LinearGradient(
+                shaderCallback: (r) => LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  stops: [0.55, 1.0],
-                  colors: [Color(0xFF000000), Color(0x00000000)],
+                  stops: p.t > 0.5 ? const [0.70, 1.0] : const [0.55, 1.0],
+                  colors: const [Color(0xFF000000), Color(0x00000000)],
                 ).createShader(r),
                 // Owner 2026-11-29: the reference's mosque (one minaret, one
                 // big dome) from the library, larger and resting on the bar.
@@ -1407,6 +1407,23 @@ class _AchievementCardState extends State<_AchievementCard> {
                     ),
                   ),
                 ),
+                // Critic v4: the light card outline swells into a cusp (2u).
+                if (light)
+                  Positioned(
+                    left: cw / 2 - u * 6.2,
+                    width: u * 12.4,
+                    top: -u * 2.1,
+                    height: u * 2.7,
+                    child: CustomPaint(
+                      painter: _CuspPainter(
+                        u: u,
+                        fill: fill.first,
+                        rim: rim.withValues(
+                          alpha: state == _CardState.locked ? 0.8 : 1,
+                        ),
+                      ),
+                    ),
+                  ),
                 // Inner light line of the rim (critic v1: two-line rim).
                 if (state != _CardState.locked)
                   Positioned.fill(
@@ -1441,10 +1458,10 @@ class _AchievementCardState extends State<_AchievementCard> {
                 // Owner's arch (ChatGPT P1/P2 from the reference, 2026-11-29):
                 // filled mihrab dome; locked = desaturated.
                 Positioned(
-                  left: cw / 2 - u * 7.6,
-                  width: u * 15.2,
-                  top: u * 0.9,
-                  height: u * 13.6,
+                  left: cw / 2 - u * (light ? 8.1 : 8.4),
+                  width: u * (light ? 16.2 : 16.8),
+                  top: u * (light ? 1.3 : 1.7),
+                  height: u * 12.0,
                   child: _ArchImage(
                     asset: light
                         ? '$achAsset/arch_card_light.webp'
@@ -1549,18 +1566,25 @@ class _Pill extends StatelessWidget {
             RateelColors.achLDoneRim,
           )
         : p.c(RateelColors.leaderRowEdge, RateelColors.pracLLaterRim);
-    return Container(
-      width: u * width,
-      height: u * height,
-      alignment: Alignment.center,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(u * height / 2),
-        color: done
-            ? p.c(RateelColors.achPillFill, const Color(0xFFE6F4DA))
-            : p.c(RateelColors.achPillFill, RateelColors.pracLLaterFill),
-        border: Border.all(color: rim, width: math.max(1.0, u * 0.2)),
+    // Critic v4: dark points pill with a lit gold top rim.
+    final litRim = !done && p.t < 0.5;
+    return CustomPaint(
+      foregroundPainter: litRim ? _PillRimPainter(u: u) : null,
+      child: Container(
+        width: u * width,
+        height: u * height,
+        alignment: Alignment.center,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(u * height / 2),
+          color: done
+              ? p.c(RateelColors.achPillFill, const Color(0xFFE6F4DA))
+              : p.c(const Color(0xFF033422), RateelColors.pracLLaterFill),
+          border: litRim
+              ? null
+              : Border.all(color: rim, width: math.max(1.0, u * 0.2)),
+        ),
+        child: child,
       ),
-      child: child,
     );
   }
 }
@@ -1741,15 +1765,15 @@ class _PointsTab extends StatelessWidget {
               child: Row(
                 children: [
                   Expanded(child: _SideLine(u: u, towardRight: false)),
-                  SizedBox(width: u * 2.4),
+                  SizedBox(width: u * 6.6),
                   Transform.translate(
                     offset: Offset(0, -u * 0.35),
                     child: Text(
                       'آخر النشاطات',
-                      style: readex(u * 4.0, weight: 620, color: _ink),
+                      style: readex(u * 4.3, weight: 620, color: _ink),
                     ),
                   ),
-                  SizedBox(width: u * 2.4),
+                  SizedBox(width: u * 6.6),
                   Expanded(child: _SideLine(u: u, towardRight: true)),
                 ],
               ),
@@ -1879,7 +1903,7 @@ class _SummaryTile extends StatelessWidget {
         textDirection: TextDirection.rtl,
         child: Row(
           children: [
-            SizedBox(width: u * 3.6),
+            SizedBox(width: u * 9.0),
             SizedBox(
               width: u * 11,
               height: u * 11,
@@ -1896,11 +1920,11 @@ class _SummaryTile extends StatelessWidget {
                     textDirection: TextDirection.ltr,
                     child: Text(
                       '${spent ? '-' : '+'}$value',
-                      style: readex(u * 5.2, weight: 680, color: color),
+                      style: readex(u * 4.8, weight: 680, color: color),
                     ),
                   ),
                   Transform.translate(
-                    offset: Offset(0, -u * 0.6),
+                    offset: Offset(0, -u * 0.1),
                     child: Text(
                       _labels[kind]!,
                       style: readex(u * 3.4, weight: 540, color: _ink),
@@ -1909,7 +1933,7 @@ class _SummaryTile extends StatelessWidget {
                 ],
               ),
             ),
-            SizedBox(width: u * 6),
+            SizedBox(width: u * 4.0),
           ],
         ),
       ),
@@ -2005,8 +2029,8 @@ class _ActivityCard extends StatelessWidget {
           children: [
             SizedBox(width: u * 2.4),
             SizedBox(
-              width: u * 11.0,
-              height: u * 13.4,
+              width: u * 11.3,
+              height: u * 12.8,
               child: Stack(
                 fit: StackFit.expand,
                 children: [
@@ -2015,7 +2039,7 @@ class _ActivityCard extends StatelessWidget {
                     light
                         ? '$achAsset/arch_activity_light.webp'
                         : '$achAsset/arch_activity_dark.webp',
-                    fit: BoxFit.contain,
+                    fit: BoxFit.fill,
                     filterQuality: FilterQuality.medium,
                   ),
                   Padding(
@@ -2045,8 +2069,8 @@ class _ActivityCard extends StatelessWidget {
                         children: [
                           SvgPicture.asset(
                             'assets/ui/glyphs/star.svg',
-                            width: u * 3.2,
-                            height: u * 3.2,
+                            width: u * 3.8,
+                            height: u * 3.8,
                             theme: SvgTheme(
                               currentColor: RateelColors.leaderStar[0],
                             ),
@@ -2054,22 +2078,23 @@ class _ActivityCard extends StatelessWidget {
                           SizedBox(width: u * 0.8),
                           Text(
                             '${spent ? '' : '+'}${a.points}',
-                            style: readex(u * 4.0, weight: 640, color: color),
+                            style: readex(u * 4.4, weight: 640, color: color),
                           ),
                         ],
                       ),
                     ),
                   ),
+                  SizedBox(height: u * 0.6),
                   FittedBox(
                     fit: BoxFit.scaleDown,
                     alignment: Alignment.centerRight,
                     child: Text(
                       a.title,
                       maxLines: 1,
-                      style: readex(u * 3.4, weight: 540, color: _ink),
+                      style: readex(u * 2.95, weight: 540, color: _ink),
                     ),
                   ),
-                  SizedBox(height: u * 0.4),
+                  SizedBox(height: u * 1.0),
                   Text(
                     when,
                     style: readex(
@@ -2084,7 +2109,7 @@ class _ActivityCard extends StatelessWidget {
                 ],
               ),
             ),
-            SizedBox(width: u * 2.4),
+            SizedBox(width: u * 3.7),
           ],
         ),
       ),
@@ -2117,8 +2142,8 @@ class _CollectionTab extends StatelessWidget {
             // (`redesign-c`, y 370 px).
             Positioned(
               left: padL + u * 30,
-              right: padR + u * 1,
-              top: -u * 0.5,
+              right: padR + u * 4.8,
+              top: -u * 0.9,
               height: u * 4.4,
               child: Directionality(
                 textDirection: TextDirection.rtl,
@@ -2128,7 +2153,7 @@ class _CollectionTab extends StatelessWidget {
                       offset: Offset(0, -u * 0.3),
                       child: Text(
                         'المجموعة  \u2066$earned\u2009/\u2009${items.length}\u2069',
-                        style: readex(u * 3.6, weight: 680, color: _ink),
+                        style: readex(u * 3.45, weight: 680, color: _ink),
                       ),
                     ),
                     SizedBox(width: u * 3),
@@ -2140,7 +2165,7 @@ class _CollectionTab extends StatelessWidget {
             Positioned(
               left: 0,
               right: 0,
-              top: u * 4.6, // owner: «المجموعة» must not touch the tiles
+              top: u * 3.2, // critic v4: row 2 fully visible
               bottom: 0,
               // Critic v1: the next row fades out at the bottom (scrollable).
               child: ShaderMask(
@@ -2159,12 +2184,12 @@ class _CollectionTab extends StatelessWidget {
                   behavior: const DragScroll(),
                   child: GridView.builder(
                     physics: const BouncingScrollPhysics(),
-                    padding: EdgeInsets.fromLTRB(padL, u * 0.6, padR, u * 4),
+                    padding: EdgeInsets.fromLTRB(padL, 0, padR, u * 4),
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: cols,
                       crossAxisSpacing: gap,
-                      mainAxisSpacing: gap,
-                      childAspectRatio: tileW / (u * 25.25),
+                      mainAxisSpacing: u * 1.05,
+                      childAspectRatio: tileW / (u * 23.45),
                     ),
                     itemCount: items.length,
                     itemBuilder: (context, i) => RepaintBoundary(
@@ -2257,16 +2282,16 @@ class _CollectionTile extends StatelessWidget {
               Positioned(
                 // Critic v3: dark 9.4u inside the arch, light 12.2u under
                 // the cusp.
-                left: b.maxWidth / 2 - u * (light ? 6.1 : 4.7),
-                width: u * (light ? 12.2 : 9.4),
-                top: u * (light ? 1.85 : 4.25),
-                height: u * (light ? 12.2 : 9.4),
+                left: b.maxWidth / 2 - u * (light ? 5.5 : 4.5),
+                width: u * (light ? 11.0 : 9.0),
+                top: u * (light ? 1.5 : 3.75),
+                height: u * (light ? 11.0 : 9.0),
                 child: item.earned ? img : _LockedMedal(asset: item.startImage),
               ),
               Positioned(
                 left: u * 1.2,
                 right: u * 1.2,
-                top: u * 13.85,
+                top: u * 12.6,
                 height: u * 4.6,
                 child: Center(
                   child: FittedBox(
@@ -2282,8 +2307,8 @@ class _CollectionTile extends StatelessWidget {
               Positioned(
                 left: 0,
                 right: 0,
-                top: u * 19.5,
-                height: u * 4.1,
+                top: u * 18.0,
+                height: u * 3.9,
                 child: Center(
                   child: Container(
                     padding: EdgeInsets.symmetric(horizontal: u * 3.0),
@@ -2473,15 +2498,15 @@ class _SideLinePainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final cy = size.height / 2;
-    final d = u * 0.6; // half diagonal of the diamond
+    final d = u * 1.1; // half diagonal of the diamond (critic v4)
     final inner = right ? size.width - d : d;
     final len = math.min(size.width - d * 2, u * 29);
     final outer = right ? inner - len : inner + len;
     final line = Rect.fromLTRB(
       math.min(inner, outer),
-      cy - u * 0.15,
+      cy - u * 0.22,
       math.max(inner, outer),
-      cy + u * 0.15,
+      cy + u * 0.22,
     );
     canvas.drawRect(
       line,
@@ -2691,7 +2716,7 @@ class _ArchImage extends StatelessWidget {
   Widget build(BuildContext context) {
     final img = Image.asset(
       asset,
-      fit: BoxFit.contain,
+      fit: BoxFit.fill, // critic v4
       filterQuality: FilterQuality.medium,
     );
     if (!dim) return img;
@@ -2708,4 +2733,78 @@ class _ArchImage extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Critic v4: the cusp on the top edge of a light card (apex 2u above the
+/// rim, base 12u), filled with the card colour, the rim continuing over it.
+class _CuspPainter extends CustomPainter {
+  _CuspPainter({required this.u, required this.fill, required this.rim});
+  final double u;
+  final Color fill;
+  final Color rim;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final cx = size.width / 2;
+    final t = u * 2.1; // the card's top edge inside this box
+    final curve = Path()
+      ..moveTo(cx - u * 6.0, t)
+      ..cubicTo(
+        cx - u * 3.6,
+        t,
+        cx - u * 1.6,
+        t - u * 0.9,
+        cx - u * 0.4,
+        t - u * 1.8,
+      )
+      ..quadraticBezierTo(cx, t - u * 2.1, cx + u * 0.4, t - u * 1.8)
+      ..cubicTo(cx + u * 1.6, t - u * 0.9, cx + u * 3.6, t, cx + u * 6.0, t);
+    final body = Path.from(curve)
+      ..lineTo(cx + u * 6.0, t + u * 0.5)
+      ..lineTo(cx - u * 6.0, t + u * 0.5)
+      ..close();
+    canvas.drawPath(body, Paint()..color = fill);
+    canvas.drawPath(
+      curve,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = math.max(1.0, u * 0.3)
+        ..strokeJoin = StrokeJoin.round
+        ..color = rim,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_CuspPainter old) =>
+      old.u != u || old.fill != fill || old.rim != rim;
+}
+
+/// Critic v4: rim of the dark points pill, lit gold at the top.
+class _PillRimPainter extends CustomPainter {
+  _PillRimPainter({required this.u});
+  final double u;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = math.max(1.0, u * 0.2);
+    final r = RRect.fromRectAndRadius(
+      (Offset.zero & size).deflate(w / 2),
+      Radius.circular(size.height / 2),
+    );
+    canvas.drawRRect(
+      r,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = w
+        ..shader = const LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [Color(0xFFD9BE57), Color(0xFF4A5A30)],
+          stops: [0, 0.6],
+        ).createShader(Offset.zero & size),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_PillRimPainter old) => old.u != u;
 }

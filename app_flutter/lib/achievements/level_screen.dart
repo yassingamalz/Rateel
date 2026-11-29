@@ -112,8 +112,8 @@ class _LevelScreenState extends State<LevelScreen>
       builder: (context, box) {
         final u = box.maxHeight / 100;
         final w = box.maxWidth;
-        final left = u * 4.2;
-        const leftW = 57.6;
+        final left = u * 7.0;
+        const leftW = 56.4;
         final panelTop = u * 22.7;
         final panelBottom = box.maxHeight - u * 5.3;
         final rightLeft = left + u * leftW + u * 3.4;
@@ -150,10 +150,10 @@ class _LevelScreenState extends State<LevelScreen>
               // Mosque x 380–530 px, y 15–150 (redesign-d).
               Positioned(
                 key: const ValueKey('mosque'),
-                left: u * 43.0,
-                top: u * 1.2,
-                width: u * 21,
-                height: u * 21 * 542 / 900,
+                left: u * 40.6,
+                top: u * 1.4,
+                width: u * 26,
+                height: u * 26 * 542 / 900,
                 child: Opacity(
                   opacity: _iv(0, 0.35),
                   child: ShaderMask(
@@ -161,7 +161,7 @@ class _LevelScreenState extends State<LevelScreen>
                     shaderCallback: (r) => const LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
-                      stops: [0.66, 0.9],
+                      stops: [0.72, 0.95],
                       colors: [Color(0xFF000000), Color(0x00000000)],
                     ).createShader(r),
                     child: Image.asset(
@@ -178,7 +178,9 @@ class _LevelScreenState extends State<LevelScreen>
               ),
               Positioned(
                 key: const ValueKey('ribbon'),
-                left: (w - u * 76) / 2,
+                left:
+                    (w - u * 76) / 2 +
+                    u * 7.5, // critic v4: clear of the mosque
                 top: u * 2.5 - u * 2 * (1 - _iv(0, 0.3, Curves.easeOutBack)),
                 width: u * 76,
                 height: u * 12.0,
@@ -192,11 +194,10 @@ class _LevelScreenState extends State<LevelScreen>
                       title: levelName(widget.level),
                       // Critic v3: the reference's ends sit 0.3–0.4u lower
                       // (sag ×1.4) and the title is wider.
-                      titleScale:
-                          0.98, // owner: room above and below in the band
+                      titleScale: p.t > 0.5 ? 1.03 : 1.06, // critic v4
                       sagScale:
                           1.75, // follows the band's centre line (measured)
-                      stretchX: p.t > 0.5 ? 1.10 : 1.06,
+                      stretchX: p.t > 0.5 ? 1.15 : 1.06,
                       asset: p.t > 0.5
                           ? 'assets/ui/achievements/ribbon_light.webp'
                           : ribbonAsset,
@@ -204,16 +205,16 @@ class _LevelScreenState extends State<LevelScreen>
                           ? const [Color(0xFF6A3E12), Color(0xFF4A2A0C)]
                           : null,
                       titleShadow: p.t < 0.5,
-                      centre: p.t > 0.5 ? 0.385 : 0.35,
+                      centre: p.t > 0.5 ? 0.355 : 0.30,
                     ),
                   ),
                 ),
               ),
               Positioned(
                 key: const ValueKey('subtitle'),
-                left: 0,
+                left: u * 15,
                 right: 0,
-                top: u * 15.6,
+                top: u * 14.8,
                 height: u * 4.4,
                 child: Opacity(
                   opacity: _iv(0.05, 0.35),
@@ -456,7 +457,7 @@ class _RightPanel extends StatelessWidget {
     'assets/ui/nav/leaderboard.svg',
     'assets/ui/nav/training.svg',
   ];
-  static const _widths = [25.5, 28.5, 33.5];
+  static const _widths = [30.1, 29.9, 34.2];
 
   @override
   Widget build(BuildContext context) {
@@ -532,7 +533,7 @@ class _RightPanel extends StatelessWidget {
     var x = 0.0;
     for (final w in _widths) {
       rights.add(x);
-      x += (w + 2.4) * u;
+      x += (w + 2.8) * u;
     }
     return SizedBox(
       width: x,
@@ -615,8 +616,8 @@ class _RightPanel extends StatelessWidget {
                           child: AnimatedDefaultTextStyle(
                             duration: const Duration(milliseconds: 300),
                             style: readex(
-                              u * 3.0,
-                              weight: i == tab ? 560 : 420,
+                              u * 3.2,
+                              weight: i == tab ? 620 : 560,
                               color: i == tab ? RateelColors.countText : _ink,
                             ),
                             child: Text(_labels[i]),
@@ -683,7 +684,7 @@ class _UnitList extends StatelessWidget {
       behavior: const DragScroll(),
       child: ListView.builder(
         physics: const BouncingScrollPhysics(),
-        padding: EdgeInsets.fromLTRB(u * 3.8, u * 1.0, u * 3.8, u * 4),
+        padding: EdgeInsets.fromLTRB(u * 3.8, u * 2.4, u * 3.8, u * 4),
         itemCount: units.length,
         itemBuilder: (context, i) {
           final unit = units[i];
@@ -697,7 +698,7 @@ class _UnitList extends StatelessWidget {
           final n = lessonsOf(unit.id).length;
           final done = state == _RowState.done ? n : lessonsDone(unit.id);
           return Padding(
-            padding: EdgeInsets.only(bottom: u * 1.6),
+            padding: EdgeInsets.only(bottom: u * 1.3), // pitch 13.7u
             child: RepaintBoundary(
               child: _UnitRow(
                 u: u,
@@ -779,12 +780,12 @@ class _UnitRow extends StatelessWidget {
                   : null,
             ),
             child: Padding(
-              padding: EdgeInsets.symmetric(horizontal: u * 2.4),
+              padding: EdgeInsets.symmetric(horizontal: u * 3.2),
               child: Row(
                 children: [
                   // RTL: emblem at the right, then the texts, status at the left.
                   _UnitEmblem(u: u, type: unit.type, locked: isLocked),
-                  SizedBox(width: u * 2.4),
+                  SizedBox(width: u * 3.4),
                   Expanded(
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -795,7 +796,7 @@ class _UnitRow extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: readex(
-                            u * 3.9,
+                            u * 3.6,
                             weight: 580,
                             color: _ink,
                           ).copyWith(shadows: light ? null : titleShadows(u)),
