@@ -238,16 +238,16 @@ class _TestLessonPageState extends State<TestLessonPage>
             ? Future<TestContent?>.value(injected)
             : TestContent.load(widget.lesson.id))
         .then((c) {
-      if (!mounted) return;
-      setState(() {
-        _content = c;
-        _loaded = true;
-        if (c != null) {
-          _run = TestRun(c);
-          _applyReviewAids();
-        }
-      });
-    });
+          if (!mounted) return;
+          setState(() {
+            _content = c;
+            _loaded = true;
+            if (c != null) {
+              _run = TestRun(c);
+              _applyReviewAids();
+            }
+          });
+        });
   }
 
   void _applyReviewAids() {
@@ -653,7 +653,8 @@ class _TestLessonPageState extends State<TestLessonPage>
               u: u,
               cx: cx,
               s: TestMetrics.header,
-              title: widget.practice?.title ??
+              title:
+                  widget.practice?.title ??
                   _content?.title ??
                   widget.lesson.title,
               subtitle: _content?.description ?? widget.lesson.description,

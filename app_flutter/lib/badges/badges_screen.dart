@@ -253,7 +253,7 @@ class _BadgesScreenState extends State<BadgesScreen>
                   height: u * 4.4,
                   child: Opacity(
                     opacity: _iv(0.05, 0.35),
-                    child: _Subtitle(u: u),
+                    child: GoldSubtitle(u: u),
                   ),
                 ),
                 Positioned.fromRect(
@@ -292,7 +292,7 @@ class _BadgesScreenState extends State<BadgesScreen>
     final earned = isEarned(b);
     return RepaintBoundary(
       child: CustomPaint(
-        painter: _DetailPanelPainter(k: _BadgePal.of(context), u: u),
+        painter: ArchPanelPainter(pal: appPal(context), u: u),
         child: AnimatedSwitcher(
           duration: const Duration(milliseconds: 280),
           switchInCurve: Curves.easeOut,
@@ -475,7 +475,7 @@ class _BadgesScreenState extends State<BadgesScreen>
       ),
     );
     return ScrollConfiguration(
-      behavior: const _DragScroll(),
+      behavior: const DragScroll(),
       child: SingleChildScrollView(
         controller: _scroll,
         physics: const BouncingScrollPhysics(),
@@ -488,8 +488,8 @@ class _BadgesScreenState extends State<BadgesScreen>
   }
 }
 
-class _DragScroll extends ScrollBehavior {
-  const _DragScroll();
+class DragScroll extends ScrollBehavior {
+  const DragScroll();
 
   @override
   Set<PointerDeviceKind> get dragDevices => {
@@ -504,9 +504,18 @@ class _DragScroll extends ScrollBehavior {
 
 // ---------------------------------------------------------------- subtitle
 
-class _Subtitle extends StatelessWidget {
-  const _Subtitle({required this.u});
+class GoldSubtitle extends StatelessWidget {
+  const GoldSubtitle({
+    super.key,
+    required this.u,
+    this.text = 'مجموعة الأوسمة التي تحصل عليها في رحلتك في تعلم التجويد',
+    this.color,
+  });
   final double u;
+  final String text;
+
+  /// Optional text colour (screen 13 light theme); null = the 27 cream.
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -552,15 +561,17 @@ class _Subtitle extends StatelessWidget {
               child: Directionality(
                 textDirection: TextDirection.rtl,
                 child: Text(
-                  'مجموعة الأوسمة التي تحصل عليها في رحلتك في تعلم التجويد',
+                  text,
                   maxLines: 1,
                   style:
                       readex(
                         u * 3.15,
                         weight: 380,
-                        color: ck.leaderText.withValues(alpha: 0.92),
+                        color: color ?? ck.leaderText.withValues(alpha: 0.92),
                       ).copyWith(
-                        shadows: appPal(context).light ? null : titleShadows(u),
+                        shadows: color == null && !appPal(context).light
+                            ? titleShadows(u)
+                            : null,
                       ),
                 ),
               ),
@@ -1124,23 +1135,103 @@ class _SelectionRim extends StatelessWidget {
 
 /// Arch-topped panel of the reference: gold rim all around, the top edge
 /// rises in a pointed ogee at the centre, and a faint second arch runs inside.
-class _DetailPanelPainter extends CustomPainter {
-  /// Colours of the theme (LIGHT-THEME.md).
-  final _BadgePal k;
+class ArchPanelPainter extends CustomPainter {
+  ArchPanelPainter({
+    required this.u,
+    this.pal = const AppPal(0),
+    this.radiusU = 5.3,
+    this.archHalfU = 6.6,
+    this.archRiseU = 3.5,
+    this.innerArch = true,
+    this.dome = false,
+    this.onion = false,
+    this.fill,
+    this.rim,
+    this.glowAlpha = 0.15,
+    this.shadowAlpha = 0.4,
+  });
 
-  _DetailPanelPainter({this.k = const _BadgePal(AppPal(0)), required this.u});
+  /// Theme of the default colours (LIGHT-THEME.md); 13 passes its own
+  /// [fill] / [rim] in light.
+  final AppPal pal;
+  _BadgePal get _k => _BadgePal(pal);
   final double u;
 
+  /// Screen 13 redesign: ogee with a flared base and a pointed top.
+  final bool onion;
+
+  /// Optional colours (screen 13 light theme): fill top / mid / bottom and the
+  /// three rim strokes (edge, core, light). Null = the 27 / 11 tokens.
+  final List<Color>? fill;
+  final List<Color>? rim;
+  final double glowAlpha;
+  final double shadowAlpha;
+
+  /// Corner radius, half width and rise of the apex, in u (screen 13 reuses
+  /// the painter with a wide, low arch for its header).
+  final double radiusU;
+  final double archHalfU;
+  final double archRiseU;
+  final bool innerArch;
+
+  /// Rounded mihrab dome instead of the pointed ogee (screen 13 header).
+  final bool dome;
+
   Path _outline(Size size) {
-    final r = u * 5.3;
+    final r = u * radiusU;
     final cx = size.width / 2;
-    final a = u * 6.6; // half width of the arch at the rim
-    final h = u * 3.5; // rise of the apex above the rim
-    return Path()
+    final a = u * archHalfU; // half width of the arch at the rim
+    final h = u * archRiseU; // rise of the apex above the rim
+    final top = Path()
       ..moveTo(r, 0)
-      ..lineTo(cx - a, 0)
-      ..cubicTo(cx - a * 0.5, 0, cx - a * 0.22, -h * 0.5, cx, -h)
-      ..cubicTo(cx + a * 0.22, -h * 0.5, cx + a * 0.5, 0, cx + a, 0)
+      ..lineTo(cx - a, 0);
+    if (onion) {
+      top
+        ..cubicTo(
+          cx - a * 0.9,
+          0,
+          cx - a * 0.86,
+          -h * 0.34,
+          cx - a * 0.74,
+          -h * 0.5,
+        )
+        ..cubicTo(cx - a * 0.58, -h * 0.72, cx - a * 0.16, -h * 0.74, cx, -h)
+        ..cubicTo(
+          cx + a * 0.16,
+          -h * 0.74,
+          cx + a * 0.58,
+          -h * 0.72,
+          cx + a * 0.74,
+          -h * 0.5,
+        )
+        ..cubicTo(cx + a * 0.86, -h * 0.34, cx + a * 0.9, 0, cx + a, 0);
+      return _rest(top, size, r);
+    }
+    return _rest(
+      top
+        ..cubicTo(
+          cx - a * (dome ? 0.98 : 0.5),
+          dome ? -h * 0.75 : 0,
+          cx - a * (dome ? 0.55 : 0.22),
+          -h * (dome ? 1.0 : 0.5),
+          cx,
+          -h,
+        )
+        ..cubicTo(
+          cx + a * (dome ? 0.55 : 0.22),
+          -h * (dome ? 1.0 : 0.5),
+          cx + a * (dome ? 0.98 : 0.5),
+          dome ? -h * 0.75 : 0,
+          cx + a,
+          0,
+        ),
+      size,
+      r,
+    );
+  }
+
+  Path _rest(Path p, Size size, double r) {
+    return p
       ..lineTo(size.width - r, 0)
       ..arcToPoint(Offset(size.width, r), radius: Radius.circular(r))
       ..lineTo(size.width, size.height - r)
@@ -1162,24 +1253,24 @@ class _DetailPanelPainter extends CustomPainter {
     canvas.drawPath(
       path,
       Paint()
-        ..color = RateelColors.gold.withValues(alpha: 0.15)
+        ..color = RateelColors.gold.withValues(alpha: glowAlpha)
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, u * 1.0),
     );
     canvas.drawPath(
       path.shift(Offset(0, u * 0.6)),
       Paint()
         ..color = Color.lerp(
-          Colors.black.withValues(alpha: 0.4),
+          Colors.black.withValues(alpha: shadowAlpha),
           RateelLight.railShade.withValues(alpha: 0.14),
-          k.p.t,
+          _k.p.t,
         )!
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, u * 1.1),
     );
     final bounds = Rect.fromLTWH(
       0,
-      -u * 3.5,
+      -u * archRiseU,
       size.width,
-      size.height + u * 3.5,
+      size.height + u * archRiseU,
     );
     canvas.drawPath(
       path,
@@ -1187,10 +1278,26 @@ class _DetailPanelPainter extends CustomPainter {
         ..shader = LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [k.badgePanelTop, k.badgePanelMid, k.badgePanelBottom],
-          stops: [0, 0.5, 1],
+          colors:
+              fill ?? [_k.badgePanelTop, _k.badgePanelMid, _k.badgePanelBottom],
+          stops: const [0, 0.5, 1],
         ).createShader(bounds),
     );
+    // Screen 13 (owner review 5): dark shading inside the onion arch, deepest
+    // along its rim (`redesign-b` dark). Not on 27.
+    if (onion && fill == null) {
+      canvas.save();
+      canvas.clipPath(path);
+      canvas.drawPath(
+        path,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = u * 3.2
+          ..color = Colors.black.withValues(alpha: 0.38)
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, u * 1.6),
+      );
+      canvas.restore();
+    }
     // Faint inner arch (the mihrab line of the reference).
     final cx = size.width / 2;
     final inner = Path()
@@ -1213,13 +1320,15 @@ class _DetailPanelPainter extends CustomPainter {
         size.width - u * 0.9,
         u * 17.5,
       );
-    canvas.drawPath(
-      inner,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = math.max(1.0, u * 0.14)
-        ..color = k.badgeArchLine.withValues(alpha: 0.28),
-    );
+    if (innerArch) {
+      canvas.drawPath(
+        inner,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = math.max(1.0, u * 0.14)
+          ..color = _k.badgeArchLine.withValues(alpha: 0.28),
+      );
+    }
     // Gold rim: the three strokes of GoldRimPainter (K1) along the outline.
     final w = u * 0.45;
     Paint stroke(double width, Color c) => Paint()
@@ -1227,13 +1336,24 @@ class _DetailPanelPainter extends CustomPainter {
       ..strokeWidth = width
       ..strokeJoin = StrokeJoin.round
       ..color = c;
-    canvas.drawPath(path, stroke(w, k.leaderRimEdge));
-    canvas.drawPath(path, stroke(w * 0.62, k.leaderRimCore));
-    canvas.drawPath(path, stroke(w * 0.25, k.leaderRimLight));
+    final rc = rim ?? [_k.leaderRimEdge, _k.leaderRimCore, _k.leaderRimLight];
+    canvas.drawPath(path, stroke(w, rc[0]));
+    canvas.drawPath(path, stroke(w * 0.62, rc[1]));
+    canvas.drawPath(path, stroke(w * 0.25, rc[2]));
   }
 
   @override
-  bool shouldRepaint(_DetailPanelPainter old) => old.u != u;
+  bool shouldRepaint(ArchPanelPainter old) =>
+      old.u != u ||
+      old.radiusU != radiusU ||
+      old.archHalfU != archHalfU ||
+      old.archRiseU != archRiseU ||
+      old.innerArch != innerArch ||
+      old.dome != dome ||
+      old.onion != onion ||
+      old.fill != fill ||
+      old.rim != rim ||
+      old.pal.t != pal.t;
 }
 
 class _Detail extends StatelessWidget {
@@ -1352,43 +1472,53 @@ class _Detail extends StatelessWidget {
           top: u * 45.2,
           width: u * 35.4,
           height: u * 3.5,
-          child: _ProgressBar(u: u, share: share),
+          child: BadgeProgressBar(u: u, share: share),
         ),
         Positioned(
           left: u * inset,
           right: u * inset,
           top: u * 52.3,
           height: u * 1.2,
-          child: _Divider(u: u),
+          child: GoldDivider(u: u),
         ),
         Positioned(
           left: u * inset,
           right: u * inset,
           top: u * 56.0,
           height: u * 11.7,
-          child: _RewardBox(u: u, reward: badge.reward),
+          child: RewardBox(u: u, reward: badge.reward),
         ),
       ],
     );
   }
 }
 
-class _ProgressBar extends StatelessWidget {
-  const _ProgressBar({required this.u, required this.share});
+class BadgeProgressBar extends StatelessWidget {
+  const BadgeProgressBar({
+    super.key,
+    required this.u,
+    required this.share,
+    this.track,
+    this.rim,
+  });
   final double u;
   final double share;
+
+  /// Optional colours (screen 13 light theme); null = the 27 tokens.
+  final Color? track;
+  final Color? rim;
 
   @override
   Widget build(BuildContext context) {
     final ck = _BadgePal.of(context);
-    final rim = math.max(1.0, u * 0.14);
+    final rimW = math.max(1.0, u * 0.14);
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(u * 1.75),
-        color: ck.badgeBarTrack,
+        color: track ?? ck.badgeBarTrack,
         border: Border.all(
-          color: ck.badgeBarRim.withValues(alpha: 0.7),
-          width: rim,
+          color: rim ?? ck.badgeBarRim.withValues(alpha: 0.7),
+          width: rimW,
         ),
       ),
       child: Padding(
@@ -1424,8 +1554,8 @@ class _ProgressBar extends StatelessWidget {
   }
 }
 
-class _Divider extends StatelessWidget {
-  const _Divider({required this.u});
+class GoldDivider extends StatelessWidget {
+  const GoldDivider({super.key, required this.u});
   final double u;
 
   @override
@@ -1468,10 +1598,24 @@ class _Divider extends StatelessWidget {
   }
 }
 
-class _RewardBox extends StatelessWidget {
-  const _RewardBox({required this.u, required this.reward});
+class RewardBox extends StatelessWidget {
+  const RewardBox({
+    super.key,
+    required this.u,
+    required this.reward,
+    this.label = 'المكافأة',
+    this.fill,
+    this.rim,
+    this.ink,
+  });
   final double u;
   final String reward;
+  final String label;
+
+  /// Optional colours (screen 13 light theme); null = the 27 tokens.
+  final List<Color>? fill;
+  final Color? rim;
+  final Color? ink;
 
   @override
   Widget build(BuildContext context) {
@@ -1482,10 +1626,10 @@ class _RewardBox extends StatelessWidget {
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [ck.badgeRewardTop, ck.badgeRewardBottom],
+          colors: fill ?? [ck.badgeRewardTop, ck.badgeRewardBottom],
         ),
         border: Border.all(
-          color: ck.badgeRewardRim.withValues(alpha: 0.75),
+          color: rim ?? ck.badgeRewardRim.withValues(alpha: 0.75),
           width: math.max(1.0, u * 0.16),
         ),
       ),
@@ -1498,8 +1642,12 @@ class _RewardBox extends StatelessWidget {
             height: u * 3.4,
             child: Center(
               child: Text(
-                'المكافأة',
-                style: readex(u * 2.9, weight: 520, color: ck.leaderText),
+                label,
+                style: readex(
+                  u * 2.9,
+                  weight: 520,
+                  color: ink ?? ck.leaderText,
+                ),
               ),
             ),
           ),
@@ -1518,11 +1666,15 @@ class _RewardBox extends StatelessWidget {
                     SizedBox(width: u * 1.0),
                     Text(
                       reward,
-                      style: readex(u * 4.2, weight: 700, color: ck.leaderText)
-                          .copyWith(
-                            shadows: appPal(context).light
-                                ? null
-                                : titleShadows(u),
+                      style:
+                          readex(
+                            u * 4.2,
+                            weight: 700,
+                            color: ink ?? ck.leaderText,
+                          ).copyWith(
+                            shadows: ink == null && !appPal(context).light
+                                ? titleShadows(u)
+                                : null,
                           ),
                     ),
                   ],

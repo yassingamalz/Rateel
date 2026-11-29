@@ -261,6 +261,60 @@ class RateelColors {
     0xFFD9C455,
   ); // faint inner arch, drawn at 28%
 
+  // Screen 13, achievements (sampled from 13-achievements/reference.webp).
+  // «Earned» green: new token, 10's «correct» green is not as bright (conflict N3).
+  static const achDoneGreen = Color(0xFF2FCB6A);
+  static const achDoneStrip = Color(0xFF22B25A);
+  static const achPillFill = Color(0xFF04291D);
+  static const achTabBar = Color(0xFF03281C);
+  // Screen 13 redesign (2026-11-28, `screens/13-achievements/redesign-*`):
+  // values sampled on the references; the rest reuses 03 / 27 / 31 tokens.
+  // Conflicts in STYLE-CONFLICTS.md (N5–N8).
+  static const achArchGold = Color(0xFFF2C24E); // arch line over the emblem
+  static const achLockedFill = Color(0xFF1C3424); // locked card, greyer green
+  static const achLockedRim = Color(0xFF6E7D70);
+  static const achLockedArch = Color(0xFF8E9A8F);
+  static const achSpent = Color(0xFFE8624E); // «-20» of the points tab
+  static const achMosque = Color(0xFF2B6A49); // header mosque, brighter green
+  // Light theme (references `*-light.webp`, with the 31 light tokens).
+  static const achLPanelTop = Color(0xFFFFFBF5);
+  static const achLPanelBottom = Color(0xFFFDF3E6);
+  static const achLRimEdge = Color(0xFFC9A35A); // critic v1: darker rim
+  static const achLRimCore = Color(0xFFEBC56A);
+  static const achLRimLight = Color(0xFFFFF1CC);
+  static const achLTabBar = Color(0xFFFDF4E8);
+  static const achLTabRim = Color(0xFFE8D3BC);
+  static const achLDoneFill = Color(0xFFF3F9E7);
+  static const achLDoneRim = Color(0xFF86B85D); // critic v1
+  static const achLDoneInk = Color(0xFF2F9A4A);
+  static const achLLockedFill = Color(0xFFF5EFE9);
+  static const achLLockedRim = Color(0xFFD8CEC4);
+  static const achLLockedArch = Color(0xFFBDB2A6);
+  static const achLBarTrack = Color(0xFFEFE5DA);
+  static const achLBonusFill = Color(0xFFFFF2D8);
+  static const achLSpentFill = Color(0xFFFFEAE2);
+  static const achLSpentRim = Color(0xFFF0AE9F);
+  static const achLSpent = Color(0xFFD9473A);
+  static const achLInkSoft = Color(0xFF8A6B4E); // dates, «المجموعة n / 14»
+  // Critic v1 (2026-11-28), «adjusted target»: the reference's finish moved
+  // slightly toward the flatter app style (2–3 stops, one soft glow).
+  static const achCardTop = Color(0xFF08472A); // edge-lit card fill
+  static const achCardMid = Color(0xFF023823);
+  static const achCardBottom = Color(0xFF08442A);
+  static const achDoneRimOuter = Color(0xFF5E9A48);
+  static const achDoneRimInner = Color(0xFFA6D27C);
+  static const achDoneText = Color(0xFF2EC85C);
+  static const achDoneStripBright = Color(0xFF35D95E);
+  static const achPillTop = Color(0xFFF9D03A); // active tab pill
+  static const achPillBottom = Color(0xFFEDA613);
+  static const achLPillTop = Color(0xFFFFF3B0);
+  static const achLPillBottom = Color(0xFFFCC63E);
+  static const achLPillInk = Color(0xFF4A2A0C);
+  static const achLProgRim = Color(0xFFB98E35);
+  static const achLProgRimLight = Color(0xFFFFEEC8);
+  static const achLLockedTileRim = Color(0xFFE3CBA4);
+  static const achLCardShadow = Color(0x1F8A5A22); // 12 %
+
   // Screen 14, coming soon (measured on 14-in-arrivo.webp).
   /// Darkens the owner's background (#02331F-ish) to the reference (#062A21).
   static const soonBgTone = Color(0xFFE0D8D8);
