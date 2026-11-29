@@ -743,7 +743,7 @@ class _VideoLessonPageState extends State<VideoLessonPage>
         top: u * VideoMetrics.dividerTop,
         width: u * VideoMetrics.dividerW,
         height: u * VideoMetrics.dividerH,
-        child: _enter(3, GoldDivider(u: u)),
+        child: _enter(3, GoldDivider(u: u, copperInLight: true)),
       ),
       Positioned(
         key: const ValueKey('naText'),

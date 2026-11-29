@@ -258,29 +258,16 @@ class _UnitCircleState extends State<UnitCircle> with TickerProviderStateMixin {
     final l = _locked;
     if (l == 0) return child;
     // Light theme: a softer veil (a 45 % darkening turns cream grey).
-    final k = 1 - _p.d(0.45, 0.10) * l;
+    final k = 1 - _p.d(0.45, 0.12) * l;
+    // Light (critic v1-b): a warm veil (toward tan #C9A27A) instead of a
+    // neutral darkening, which turned the cream grey.
+    final w = _p.t * (1 - k);
     return ColorFiltered(
       colorFilter: ColorFilter.matrix([
-        k,
-        0,
-        0,
-        0,
-        0,
-        0,
-        k,
-        0,
-        0,
-        0,
-        0,
-        0,
-        k,
-        0,
-        0,
-        0,
-        0,
-        0,
-        1,
-        0,
+        k, 0, 0, 0, 201 * w, //
+        0, k, 0, 0, 162 * w, //
+        0, 0, k, 0, 122 * w, //
+        0, 0, 0, 1, 0, //
       ]),
       child: child,
     );
@@ -342,14 +329,22 @@ class _UnitCircleState extends State<UnitCircle> with TickerProviderStateMixin {
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             // Locked titles 4.6u, open ones 4.9u (reference).
-            style: readex(
-              u * lerpDouble(4.6, 4.9, 1 - _locked)!,
-              weight: 560,
-              color: _p.c(titleCream, RateelLight.ink),
-            ).copyWith(
-              height: 1.22,
-              shadows: _p.light ? null : titleShadows(u),
-            ),
+            style:
+                readex(
+                  u * lerpDouble(4.6, 4.9, 1 - _locked)!,
+                  weight: 560,
+                  color: _p.c(
+                    titleCream,
+                    Color.lerp(
+                      RateelLight.ink,
+                      RateelLight.lockedInk,
+                      _locked,
+                    )!,
+                  ),
+                ).copyWith(
+                  height: 1.22,
+                  shadows: _p.light ? null : titleShadows(u),
+                ),
           ),
         ),
       ),

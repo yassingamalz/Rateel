@@ -713,7 +713,23 @@ class _Tile extends StatelessWidget {
                     child: SizedBox(
                       width: u * ChalMetrics.iconW * k,
                       height: u * ChalMetrics.iconH * k,
-                      child: Image.asset(challenge.icon, fit: BoxFit.contain),
+                      child: ck.p.light
+                          // Light (critic v1-b): the cream glyphs vanish on
+                          // the cream tile; until brown glyphs exist, cream
+                          // → brown #5E3A17 and the green lines → cream.
+                          ? ColorFiltered(
+                              colorFilter: const ColorFilter.matrix([
+                                -0.668, 0, 0, 0, 263, //
+                                0, -1.175, 0, 0, 339, //
+                                0, 0, -1.595, 0, 304, //
+                                0, 0, 0, 1, 0, //
+                              ]),
+                              child: Image.asset(
+                                challenge.icon,
+                                fit: BoxFit.contain,
+                              ),
+                            )
+                          : Image.asset(challenge.icon, fit: BoxFit.contain),
                     ),
                   ),
                 ),
@@ -1023,6 +1039,13 @@ class _Header extends StatelessWidget {
               child: SvgPicture.asset(
                 'assets/ui/decor/header_arch.svg',
                 fit: BoxFit.fill,
+                // Light: the 08 light header colours (critic v1-b).
+                colorFilter: ck.p.light
+                    ? const ColorFilter.mode(
+                        RateelColors.readLCopper,
+                        BlendMode.srcIn,
+                      )
+                    : null,
               ),
             ),
           ),
@@ -1061,6 +1084,13 @@ class _Header extends StatelessWidget {
             child: SvgPicture.asset(
               'assets/ui/decor/crescent_star.svg',
               fit: BoxFit.fill,
+              // Light: the 08 light header colours (critic v1-b).
+              colorFilter: ck.p.light
+                  ? const ColorFilter.mode(
+                      RateelColors.readLCrescent,
+                      BlendMode.srcIn,
+                    )
+                  : null,
             ),
           ),
           Positioned(
@@ -1803,9 +1833,11 @@ class _Chal {
   Color get chalText => p.c(RateelColors.chalText, RateelLight.ink);
   Color get chalLabel => p.c(RateelColors.chalLabel, RateelLight.inkSoft);
   Color get chalDiscRim => p.c(RateelColors.chalDiscRim, RateelLight.gold);
+  // Flame disc: brown in light so the gold flame reads (critic v1-b, the pale
+  // gold disc gave 1.3:1).
   Color get chalDiscEdge =>
-      p.c(RateelColors.chalDiscEdge, RateelLight.railActiveEdge);
-  Color get chalDisc => p.c(RateelColors.chalDisc, RateelLight.railRowFill);
+      p.c(RateelColors.chalDiscEdge, const Color(0xFF5E3A17));
+  Color get chalDisc => p.c(RateelColors.chalDisc, const Color(0xFF6B4416));
   Color get chalCapsuleTop =>
       p.c(RateelColors.chalCapsuleTop, RateelColors.pracLLaterFill);
   Color get chalCapsuleBottom =>

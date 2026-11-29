@@ -208,7 +208,7 @@ class _ComingSoonScreenState extends State<ComingSoonScreen>
         top: u * 62.6,
         height: u * 5.2,
         // The reference's ornament is 44 px tall: the shared divider at 1.2×.
-        child: rise(GoldDivider(u: u * 1.2)),
+        child: rise(GoldDivider(u: u * 1.2, copperInLight: true)),
       ),
       Positioned(
         left: cx - half,
@@ -351,7 +351,8 @@ class _FeatureCard extends StatelessWidget {
               style: cairo(
                 u * 4.9,
                 weight: 700,
-                color: ck.soonTitle,
+                // Card titles: ink in light (critic v1-b).
+                color: ck.p.c(RateelColors.soonTitle, RateelLight.ink),
               ).copyWith(height: 1.2),
             ),
           ),
@@ -400,7 +401,8 @@ class _SoonPal {
   final AppPal p;
 
   Color get soonTitle => p.c(RateelColors.soonTitle, RateelLight.title);
-  Color get soonTitleGold => p.c(RateelColors.soonTitleGold, RateelLight.gold);
+  Color get soonTitleGold =>
+      p.c(RateelColors.soonTitleGold, const Color(0xFFAE7A22));
   Color get soonText => p.c(RateelColors.soonText, RateelLight.inkSoft);
   Color get soonSubtitle => p.c(RateelColors.soonSubtitle, RateelLight.inkSoft);
   Color get soonRule => p.c(RateelColors.soonRule, RateelLight.gold);

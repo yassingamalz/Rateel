@@ -245,12 +245,7 @@ class _CourseCardState extends State<CourseCard> {
 
   Widget _rim(double u, BorderRadius radius, double t) => IgnorePointer(
     child: CustomPaint(
-      painter: _RimPainter(
-        radius: radius.topLeft.x,
-        t: t,
-        u: u,
-        light: _p.t,
-      ),
+      painter: _RimPainter(radius: radius.topLeft.x, t: t, u: u, light: _p.t),
     ),
   );
 
@@ -309,14 +304,15 @@ class _CourseCardState extends State<CourseCard> {
               textAlign: TextAlign.right,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
-              style: readex(
-                u * 4.4,
-                weight: 560,
-                color: _p.c(titleCream, RateelLight.ink),
-              ).copyWith(
-                height: 1.15,
-                shadows: _p.light ? null : titleShadows(u),
-              ),
+              style:
+                  readex(
+                    u * 4.4,
+                    weight: 560,
+                    color: _p.c(titleCream, RateelLight.ink),
+                  ).copyWith(
+                    height: 1.15,
+                    shadows: _p.light ? null : titleShadows(u),
+                  ),
             ),
             Padding(
               padding: EdgeInsetsDirectional.only(
@@ -449,7 +445,7 @@ class _CourseCardState extends State<CourseCard> {
                       style: readex(
                         u * 3.0,
                         weight: 400,
-                        color: _p.c(RateelColors.gold, RateelLight.title),
+                        color: _p.c(RateelColors.gold, RateelLight.ink),
                       ).copyWith(height: 1),
                     ),
                   ),

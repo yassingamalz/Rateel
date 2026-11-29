@@ -582,9 +582,7 @@ class _UnitsScreenState extends State<UnitsScreen>
                   color: p.light
                       ? RateelLight.mosque
                       : RateelColors.unitMosqueTint,
-                  colorBlendMode: p.light
-                      ? BlendMode.srcIn
-                      : BlendMode.srcATop,
+                  colorBlendMode: p.light ? BlendMode.srcIn : BlendMode.srcATop,
                 ),
               ),
             ),
@@ -605,6 +603,13 @@ class _UnitsScreenState extends State<UnitsScreen>
               child: SvgPicture.asset(
                 'assets/ui/decor/crescent_star.svg',
                 fit: BoxFit.fill,
+                // Light: the 08 light header colours (critic v1-b).
+                colorFilter: p.light
+                    ? const ColorFilter.mode(
+                        RateelColors.readLCrescent,
+                        BlendMode.srcIn,
+                      )
+                    : null,
               ),
             ),
           ),
@@ -630,21 +635,38 @@ class _UnitsScreenState extends State<UnitsScreen>
               // Gold along the stroke: darker ends, bright apex (critic v3).
               child: ShaderMask(
                 blendMode: BlendMode.srcIn,
-                shaderCallback: (r) => const LinearGradient(
-                  stops: [0, 0.15, 0.32, 0.5, 0.68, 0.85, 1],
-                  colors: [
-                    RateelColors.archEnd,
-                    RateelColors.archTail,
-                    RateelColors.archShoulder,
-                    RateelColors.archApex,
-                    RateelColors.archShoulder,
-                    RateelColors.archTail,
-                    RateelColors.archEnd,
-                  ],
+                shaderCallback: (r) => LinearGradient(
+                  stops: const [0, 0.15, 0.32, 0.5, 0.68, 0.85, 1],
+                  colors: p.light
+                      ? const [
+                          RateelColors.readLCopper,
+                          RateelColors.readLCopper,
+                          RateelLight.title,
+                          RateelLight.title,
+                          RateelLight.title,
+                          RateelColors.readLCopper,
+                          RateelColors.readLCopper,
+                        ]
+                      : const [
+                          RateelColors.archEnd,
+                          RateelColors.archTail,
+                          RateelColors.archShoulder,
+                          RateelColors.archApex,
+                          RateelColors.archShoulder,
+                          RateelColors.archTail,
+                          RateelColors.archEnd,
+                        ],
                 ).createShader(r),
                 child: SvgPicture.asset(
                   'assets/ui/decor/header_arch.svg',
                   fit: BoxFit.fill,
+                  // Light: the 08 light header colours (critic v1-b).
+                  colorFilter: p.light
+                      ? const ColorFilter.mode(
+                          RateelColors.readLCopper,
+                          BlendMode.srcIn,
+                        )
+                      : null,
                 ),
               ),
             ),
@@ -665,14 +687,15 @@ class _UnitsScreenState extends State<UnitsScreen>
                 Text(
                   'وحدات المقرر',
                   textDirection: TextDirection.rtl,
-                  style: readex(
-                    g.u * 7.5,
-                    weight: 560,
-                    color: Colors.transparent,
-                  ).copyWith(
-                    height: 1.35,
-                    shadows: p.light ? null : titleShadows(g.u),
-                  ),
+                  style:
+                      readex(
+                        g.u * 7.5,
+                        weight: 560,
+                        color: Colors.transparent,
+                      ).copyWith(
+                        height: 1.35,
+                        shadows: p.light ? null : titleShadows(g.u),
+                      ),
                 ),
                 ShaderMask(
                   blendMode: BlendMode.srcIn,
@@ -690,7 +713,7 @@ class _UnitsScreenState extends State<UnitsScreen>
                     style: readex(
                       g.u * 7.5,
                       weight: 560,
-                      color: Colors.white,
+                      color: p.c(Colors.white, RateelLight.titleDeep),
                     ).copyWith(height: 1.35),
                   ),
                 ),
@@ -756,7 +779,8 @@ class _UnitsScreenState extends State<UnitsScreen>
             color: appPal(context).c(RateelColors.cardMid, RateelLight.cardMid),
             borderRadius: BorderRadius.circular(g.u * 4),
             border: Border.all(
-              color: appPal(context).c(RateelColors.cardRim, RateelLight.cardRim),
+              color: appPal(context)
+                  .c(RateelColors.cardRim, RateelLight.cardRim),
               width: g.u * 0.23,
             ),
           ),
@@ -802,10 +826,8 @@ class _UnitsScreenState extends State<UnitsScreen>
                       ),
                       borderRadius: BorderRadius.circular(g.u * 3),
                       border: Border.all(
-                        color: appPal(context).c(
-                          RateelColors.cardRim,
-                          RateelLight.cardRim,
-                        ),
+                        color: appPal(context)
+                            .c(RateelColors.cardRim, RateelLight.cardRim),
                         width: g.u * 0.23,
                       ),
                       boxShadow: [
@@ -825,10 +847,8 @@ class _UnitsScreenState extends State<UnitsScreen>
                       style: readex(
                         g.u * 3,
                         weight: 400,
-                        color: appPal(context).c(
-                          RateelColors.label,
-                          RateelLight.ink,
-                        ),
+                        color: appPal(context)
+                            .c(RateelColors.label, RateelLight.ink),
                       ),
                     ),
                   ),

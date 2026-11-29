@@ -137,7 +137,7 @@ class _SettingsScreenState extends State<SettingsScreen>
               child: _Rise(
                 animation: title,
                 u: u,
-                child: GoldDivider(u: u * 1.15),
+                child: GoldDivider(u: u * 1.15, copperInLight: true),
               ),
             ),
             Positioned(
@@ -812,7 +812,11 @@ class _Chevron extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) =>
-      Icon(Icons.chevron_right_rounded, size: u * 7, color: RateelColors.gold);
+      Icon(
+        Icons.chevron_right_rounded,
+        size: u * 7,
+        color: _SetPal.cur.p.c(RateelColors.gold, RateelLight.goldDeep),
+      );
 }
 
 /// «إعادة الضبط»: the reference's muted-red pill (2–3 px #E17A6F rim).
@@ -971,7 +975,7 @@ void _pickReciter(BuildContext context, double u) {
           SizedBox(height: u * 1.5),
           SizedBox(
             height: u * 3,
-            child: GoldDivider(u: u * 0.8),
+            child: GoldDivider(u: u * 0.8, copperInLight: true),
           ),
           SizedBox(height: u * 2),
           for (var i = 0; i < AppSettings.reciters.length; i++)
@@ -1009,7 +1013,7 @@ void _pickGoal(BuildContext context, double u) {
           SizedBox(height: u * 1.5),
           SizedBox(
             height: u * 3,
-            child: GoldDivider(u: u * 0.8),
+            child: GoldDivider(u: u * 0.8, copperInLight: true),
           ),
           SizedBox(height: u * 2),
           for (var i = 0; i < UserProfile.goals.length; i++)
@@ -1072,7 +1076,7 @@ void _showAbout(BuildContext context, double u) {
         SizedBox(
           height: u * 3,
           width: u * 40,
-          child: GoldDivider(u: u * 0.8),
+          child: GoldDivider(u: u * 0.8, copperInLight: true),
         ),
         SizedBox(height: u * 2.5),
         Text(
@@ -1115,7 +1119,7 @@ void _confirmReset(BuildContext context, double u) {
         SizedBox(
           height: u * 3,
           width: u * 40,
-          child: GoldDivider(u: u * 0.8),
+          child: GoldDivider(u: u * 0.8, copperInLight: true),
         ),
         SizedBox(height: u * 2.5),
         Text(

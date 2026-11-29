@@ -567,6 +567,13 @@ class _CoursesScreenState extends State<CoursesScreen>
             child: SvgPicture.asset(
               'assets/ui/decor/crescent_star.svg',
               fit: BoxFit.fill,
+              // Light: the 08 light header colours (critic v1-b).
+              colorFilter: p.light
+                  ? const ColorFilter.mode(
+                      RateelColors.readLCrescent,
+                      BlendMode.srcIn,
+                    )
+                  : null,
             ),
           ),
         ),
@@ -591,6 +598,13 @@ class _CoursesScreenState extends State<CoursesScreen>
               child: SvgPicture.asset(
                 'assets/ui/decor/header_arch.svg',
                 fit: BoxFit.fill,
+                // Light: the 08 light header colours (critic v1-b).
+                colorFilter: p.light
+                    ? const ColorFilter.mode(
+                        RateelColors.readLCopper,
+                        BlendMode.srcIn,
+                      )
+                    : null,
               ),
             ),
           ),
@@ -609,6 +623,13 @@ class _CoursesScreenState extends State<CoursesScreen>
             child: SvgPicture.asset(
               'assets/ui/decor/header_book.svg',
               fit: BoxFit.fill,
+              // Light: the 08 light header colours (critic v1-b).
+              colorFilter: p.light
+                  ? const ColorFilter.mode(
+                      RateelColors.readLBook,
+                      BlendMode.srcIn,
+                    )
+                  : null,
             ),
           ),
         ),
@@ -626,14 +647,15 @@ class _CoursesScreenState extends State<CoursesScreen>
                 Text(
                   'المسارات التعليمية',
                   textDirection: TextDirection.rtl,
-                  style: readex(
-                    g.u * 9.3,
-                    weight: 530,
-                    color: Colors.transparent,
-                  ).copyWith(
-                    height: 1,
-                    shadows: p.light ? null : titleShadows(g.u),
-                  ),
+                  style:
+                      readex(
+                        g.u * 9.3,
+                        weight: 530,
+                        color: Colors.transparent,
+                      ).copyWith(
+                        height: 1,
+                        shadows: p.light ? null : titleShadows(g.u),
+                      ),
                 ),
                 ShaderMask(
                   blendMode: BlendMode.srcIn,
@@ -651,7 +673,9 @@ class _CoursesScreenState extends State<CoursesScreen>
                     style: readex(
                       g.u * 9.3,
                       weight: 530,
-                      color: Colors.white,
+                      // Base of the gradient mask: the dots outside the
+                      // mask keep it (critic v1-b: white blobs in light).
+                      color: p.c(Colors.white, RateelLight.titleDeep),
                     ).copyWith(height: 1),
                   ),
                 ),
@@ -777,10 +801,8 @@ class _CoursesScreenState extends State<CoursesScreen>
                       ),
                       borderRadius: BorderRadius.circular(g.u * 3),
                       border: Border.all(
-                        color: appPal(context).c(
-                          RateelColors.cardRim,
-                          RateelLight.cardRim,
-                        ),
+                        color: appPal(context)
+                            .c(RateelColors.cardRim, RateelLight.cardRim),
                         width: g.u * 0.23,
                       ),
                       boxShadow: [
@@ -800,10 +822,8 @@ class _CoursesScreenState extends State<CoursesScreen>
                       style: readex(
                         g.u * 3,
                         weight: 400,
-                        color: appPal(context).c(
-                          RateelColors.label,
-                          RateelLight.ink,
-                        ),
+                        color: appPal(context)
+                            .c(RateelColors.label, RateelLight.ink),
                       ),
                     ),
                   ),
@@ -850,11 +870,8 @@ class _ConnectorPainter extends CustomPainter {
   /// Theme position (0 dark, 1 light): the unlit track becomes tan on cream.
   final double light;
 
-  Color get _track => Color.lerp(
-    RateelColors.progressTrack,
-    RateelLight.track,
-    light,
-  )!;
+  Color get _track =>
+      Color.lerp(RateelColors.progressTrack, RateelLight.track, light)!;
 
   /// Entry: the line draws itself right to left.
   final double draw;
@@ -941,10 +958,7 @@ class _ConnectorPainter extends CustomPainter {
     canvas.drawCircle(
       node,
       u * 1.3 * on * pop,
-      Paint()
-        ..color = lit || nodePop > 0.5
-            ? RateelColors.pathNode
-            : _track,
+      Paint()..color = lit || nodePop > 0.5 ? RateelColors.pathNode : _track,
     );
   }
 

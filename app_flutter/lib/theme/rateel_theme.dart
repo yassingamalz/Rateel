@@ -843,6 +843,8 @@ class RateelLight {
   static const mosque = RateelColors.readLMosque;
   static const lattice = RateelColors.readLLattice;
   static const gold = Color(0xFFD9A441); // deeper gold that reads on cream
+  static const goldDeep = Color(0xFFAE7A22); // gold text / glyphs on cream (≥ 3:1)
+  static const lockedInk = Color(0xFF6F5A45); // titles of locked units / lessons
   static const track = RateelColors.readLDotOff; // unlit path / progress track
   /// Title divider gradient (7 stops, as the dark `divider*` ones): copper.
   static const dividerStops = [

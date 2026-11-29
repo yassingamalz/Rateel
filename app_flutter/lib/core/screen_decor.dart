@@ -159,16 +159,29 @@ class ScreenBackground extends StatelessWidget {
 /// pointed next to an open diamond in the middle (reference 07). Size: the
 /// box of the whole divider; the line is 0.35u thick, the diamond 3.6u wide.
 class GoldDivider extends StatelessWidget {
-  const GoldDivider({super.key, required this.u, this.diamond = 1.8});
+  const GoldDivider({
+    super.key,
+    required this.u,
+    this.diamond = 1.8,
+    this.copperInLight = false,
+  });
 
   final double u;
+
+  /// Light theme: the copper of the 08 family (07, 14, 23; critic v1-b). 30 /
+  /// 31 keep the gold of their references (LT4), so it is opt-in.
+  final bool copperInLight;
 
   /// Half diagonal of the diamond in u (07: 1.8u, 08: 1.5u).
   final double diamond;
 
   @override
-  Widget build(BuildContext context) =>
-      CustomPaint(painter: _GoldDividerPainter(u, diamond));
+  Widget build(BuildContext context) => ColorFiltered(
+    colorFilter: copperInLight && appPal(context).light
+        ? const ColorFilter.mode(RateelLight.copper, BlendMode.srcIn)
+        : const ColorFilter.mode(Color(0x00000000), BlendMode.dst),
+    child: CustomPaint(painter: _GoldDividerPainter(u, diamond)),
+  );
 }
 
 class _GoldDividerPainter extends CustomPainter {

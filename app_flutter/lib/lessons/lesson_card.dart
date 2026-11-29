@@ -103,7 +103,7 @@ class _LessonCardState extends State<LessonCard>
             child: IgnorePointer(
               child: CustomPaint(
                 painter: _RimPainter(
-                light: _p.t,
+                  light: _p.t,
                   u: u,
                   radius: radius,
                   open: widget.unlock,
@@ -280,7 +280,12 @@ class _LessonCardState extends State<LessonCard>
             style: readex(
               u * 3.4,
               weight: 600,
-              color: _ink(_p.c(titleCream, RateelLight.ink)),
+              color: _ink(
+                _p.c(
+                  titleCream,
+                  Color.lerp(RateelLight.ink, RateelLight.lockedInk, _locked)!,
+                ),
+              ),
             ),
           ),
         ),
@@ -487,12 +492,15 @@ class _LessonCardState extends State<LessonCard>
     final l = _locked;
     if (l == 0) return child;
     // Light theme: a softer veil (a 45 % darkening turns cream grey).
-    final k = 1 - _p.d(0.45, 0.10) * l;
+    final k = 1 - _p.d(0.45, 0.12) * l;
+    // Light (critic v1-b): a warm veil (toward tan #C9A27A) instead of a
+    // neutral darkening, which turned the cream grey.
+    final w = _p.t * (1 - k);
     return ColorFiltered(
       colorFilter: ColorFilter.matrix([
-        k, 0, 0, 0, 0, //
-        0, k, 0, 0, 0, //
-        0, 0, k, 0, 0, //
+        k, 0, 0, 0, 201 * w, //
+        0, k, 0, 0, 162 * w, //
+        0, 0, k, 0, 122 * w, //
         0, 0, 0, 1, 0, //
       ]),
       child: child,

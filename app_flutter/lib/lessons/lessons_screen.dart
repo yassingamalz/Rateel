@@ -505,7 +505,7 @@ class _LessonsScreenState extends State<LessonsScreen>
     final style = readex(
       size,
       weight: 560,
-      color: Colors.white,
+      color: appPal(context).c(Colors.white, RateelLight.titleDeep),
     ).copyWith(height: 1.35);
     return Stack(
       children: [
