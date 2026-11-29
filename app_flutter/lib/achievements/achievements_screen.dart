@@ -1322,9 +1322,6 @@ class _AchievementCardState extends State<_AchievementCard> {
       _CardState.locked =>
         light ? RateelColors.achLLockedRim : RateelColors.achLockedRim,
     };
-    final archColor = state == _CardState.locked
-        ? p.c(RateelColors.achLockedArch, RateelColors.achLLockedArch)
-        : p.c(RateelColors.achArchGold, RateelColors.pracLSeparator);
     final medal = state == _CardState.locked
         ? _LockedMedal(asset: achievementEmblemStart(a))
         : Image.asset(
@@ -1441,17 +1438,18 @@ class _AchievementCardState extends State<_AchievementCard> {
                     ),
                   ),
                 // Arch line over the emblem (pokes above the card in light).
+                // Owner's arch (ChatGPT P1/P2 from the reference, 2026-11-29):
+                // filled mihrab dome; locked = desaturated.
                 Positioned(
-                  left: cw / 2 - u * 10,
-                  width: u * 20,
-                  top: u * p.d(1.0, -2.6),
-                  height: u * p.d(12.6, 16.2),
-                  child: CustomPaint(
-                    painter: _CardArchPainter(
-                      u: u,
-                      color: archColor,
-                      light: light,
-                    ),
+                  left: cw / 2 - u * 7.6,
+                  width: u * 15.2,
+                  top: u * 0.9,
+                  height: u * 13.6,
+                  child: _ArchImage(
+                    asset: light
+                        ? '$achAsset/arch_card_light.webp'
+                        : '$achAsset/arch_card_dark.webp',
+                    dim: state == _CardState.locked,
                   ),
                 ),
                 Positioned(
@@ -1526,77 +1524,6 @@ class _AchievementCardState extends State<_AchievementCard> {
       ),
     );
   }
-}
-
-/// The thin gold mihrab line over the emblem: a pointed dome whose sides flare
-/// out at the base (`redesign-a`), with a soft glow inside.
-class _CardArchPainter extends CustomPainter {
-  _CardArchPainter({required this.u, required this.color, required this.light});
-  final double u;
-  final Color color;
-  final bool light;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width;
-    final h = size.height;
-    final cx = w / 2;
-    final path = Path()
-      // Owner 2026-11-29: a wide onion dome as the reference (round
-      // shoulders, short concave tip, small eaves), the emblem inside it.
-      ..moveTo(0, h)
-      ..cubicTo(w * 0.06, h, w * 0.09, h * 0.97, w * 0.09, h * 0.9)
-      ..lineTo(w * 0.09, h * 0.64)
-      ..cubicTo(w * 0.09, h * 0.38, w * 0.22, h * 0.3, w * 0.37, h * 0.22)
-      ..cubicTo(w * 0.45, h * 0.17, w * 0.48, h * 0.1, cx, 0)
-      ..cubicTo(w * 0.52, h * 0.1, w * 0.55, h * 0.17, w * 0.63, h * 0.22)
-      ..cubicTo(w * 0.78, h * 0.3, w * 0.91, h * 0.38, w * 0.91, h * 0.64)
-      ..lineTo(w * 0.91, h * 0.9)
-      ..cubicTo(w * 0.91, h * 0.97, w * 0.94, h, w, h);
-    // Critic v1 (adjusted target): a filled glass arch with one soft gold
-    // glow, no 3D bevel.
-    final inside = Path.from(path)..close();
-    canvas.drawPath(
-      path,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = u * 0.6
-        ..color = color.withValues(alpha: 0.18)
-        ..maskFilter = MaskFilter.blur(BlurStyle.normal, u * 1.2),
-    );
-    canvas.drawPath(
-      inside,
-      Paint()
-        ..shader = RadialGradient(
-          center: const Alignment(0, 0.15),
-          radius: 0.75,
-          colors: light
-              ? [const Color(0x40FFFFFF), const Color(0x00FFFFFF)]
-              : [const Color(0x2E2E8A55), const Color(0x00000000)],
-        ).createShader(Offset.zero & size),
-    );
-    canvas.drawPath(
-      inside,
-      Paint()
-        ..shader = RadialGradient(
-          center: const Alignment(0, 0.1),
-          radius: 0.6,
-          colors: [color.withValues(alpha: 0.14), const Color(0x00000000)],
-        ).createShader(Offset.zero & size),
-    );
-    canvas.drawPath(
-      path,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = math.max(1.0, u * 0.3)
-        ..strokeJoin = StrokeJoin.round
-        ..color = color,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_CardArchPainter old) =>
-      old.u != u || old.color != color || old.light != light;
 }
 
 class _Pill extends StatelessWidget {
@@ -2083,22 +2010,20 @@ class _ActivityCard extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  CustomPaint(
-                    painter: _CardArchPainter(
-                      u: u,
-                      color: p.c(
-                        RateelColors.achArchGold,
-                        RateelColors.pracLSeparator,
-                      ),
-                      light: light,
-                    ),
+                  // Owner's tall arch (ChatGPT P3/P4, 2026-11-29).
+                  Image.asset(
+                    light
+                        ? '$achAsset/arch_activity_light.webp'
+                        : '$achAsset/arch_activity_dark.webp',
+                    fit: BoxFit.contain,
+                    filterQuality: FilterQuality.medium,
                   ),
                   Padding(
                     padding: EdgeInsets.fromLTRB(
-                      u * 1.4,
-                      u * 3.0,
-                      u * 1.4,
-                      u * 1.2,
+                      u * 2.2,
+                      u * 4.4,
+                      u * 2.2,
+                      u * 2.6,
                     ),
                     child: Image.asset(icon, fit: BoxFit.contain),
                   ),
@@ -2754,4 +2679,33 @@ class _ArchTilePainter extends CustomPainter {
       old.light != light ||
       old.dim != dim ||
       old.fill != fill;
+}
+
+/// The owner's arch image; locked cards show it desaturated and dimmer.
+class _ArchImage extends StatelessWidget {
+  const _ArchImage({required this.asset, required this.dim});
+  final String asset;
+  final bool dim;
+
+  @override
+  Widget build(BuildContext context) {
+    final img = Image.asset(
+      asset,
+      fit: BoxFit.contain,
+      filterQuality: FilterQuality.medium,
+    );
+    if (!dim) return img;
+    return Opacity(
+      opacity: 0.8,
+      child: ColorFiltered(
+        colorFilter: const ColorFilter.matrix([
+          0.45, 0.45, 0.1, 0, 0, //
+          0.4, 0.5, 0.1, 0, 0, //
+          0.4, 0.45, 0.15, 0, 0, //
+          0, 0, 0, 1, 0,
+        ]),
+        child: img,
+      ),
+    );
+  }
 }

@@ -380,3 +380,13 @@ ribbon are meant for every screen (e.g. the light theme of 27 and 11).
 | `star_frame_dark.webp`, `star_frame_light.webp` | `a6_star_frame_{dark,light}.png` | 13 points totals, level page row emblems | ten points (the prompt asked for twelve; kept as generated) |
 Re-keyed 2026-11-29 (critic v2) with `tools/assets/key-magenta-solid.py`: interiors opaque in their original colour, magenta pockets
 still keyed. Use it for any asset with large cream / light areas.
+
+### Screen 13 arches and frames (owner's ChatGPT images of 2026-11-29, from reference crops P1–P10 in `prompts/13-achievements/ref-parts/`)
+Originals `docs/design-assets/achievements/p_0N-*.png`, transparent `keyed/`, app `assets/ui/achievements/` (key-magenta-solid).
+| File | Source | Used by |
+|---|---|---|
+| `arch_card_dark.webp`, `arch_card_light.webp` | `p_02-mihrab-dark-reference`, `p_05-mihrab-light` | 13 achievement cards (locked = desaturated in code) |
+| `arch_activity_dark.webp`, `arch_activity_light.webp` | `p_06-tall-mihrab-dark`, `p_07-onion-frame-light` | 13 points tab, activity icons |
+| `star8_dark.webp`, `star8_light.webp` | `p_08`, `p_09` eight-point stars | 13 level page row icons |
+| `arch_card_dark_alt / _v3 / _v4.webp` | `p_01`, `p_03`, `p_04` | spare variants (library) |
+Mosque and ribbon: not regenerated (owner: the current ones are fine for now).

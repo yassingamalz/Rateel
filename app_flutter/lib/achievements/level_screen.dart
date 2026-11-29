@@ -1093,7 +1093,7 @@ class _UnitEmblem extends StatelessWidget {
           Opacity(
             opacity: locked ? 0.85 : 1,
             child: Image.asset(
-              'assets/ui/achievements/star_frame_${_p.t > 0.5 ? 'light' : 'dark'}.webp',
+              'assets/ui/achievements/star8_${_p.t > 0.5 ? 'light' : 'dark'}.webp', // owner's P9/P10
               width: u * 9.8,
               height: u * 9.8,
               fit: BoxFit.contain,

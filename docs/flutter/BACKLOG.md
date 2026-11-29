@@ -190,7 +190,7 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] Critic v2 of 13 (7.4), still open: level page row frames with eight points as `redesign-d` (asset A9, prompt in
       `critic-redesign-v2.md`, only if the owner wants it), brown outline of the light row icons, low items of the report;
       optional A7 arch, A8 mosque, darker A5.
-- [ ] **Screen 13 asset A8** (header mosque dark + light, one minaret + onion dome on a thin platform): prompt in
+- [ ] (owner 2026-11-29: mosque and ribbon fine for now; A9 star done) **Screen 13 asset A8** (header mosque dark + light, one minaret + onion dome on a thin platform): prompt in
       `critic-redesign-v3.md`; then place it on the bar (platform bottom 19.8u) and remove the stop-gap. Optional A9 (8-point row
       frame), A10 / A11 (tile arch as art), bar glass rims (critic v3 point 1).
 - [ ] Points: one shared ledger (`userPoints`) so that 11, 22 (+10), 27 rewards and 13 read the same number; real data and saving later.
