@@ -196,8 +196,8 @@ class _LevelScreenState extends State<LevelScreen>
                     child: LeaderRibbon(
                       u: u * 0.85,
                       title: levelName(widget.level),
-                      titleScale: 1.12,
-                      sagScale: 1.9,
+                      titleScale: 1.08,
+                      sagScale: 1.0, // the approved curve of 11 / 27
                       asset: p.t > 0.5
                           ? 'assets/ui/achievements/ribbon_light.webp'
                           : ribbonAsset,
@@ -297,8 +297,12 @@ class _LeftPanel extends StatelessWidget {
     const inset = 4.6;
     final light = _p.t > 0.5;
     return CustomPaint(
+      // Owner 2026-11-29: the arch spans the whole top of the panel and rises
+      // to a point, as `redesign-d`.
       painter: ArchPanelPainter(
         u: u,
+        archHalfU: 22.5,
+        archRiseU: 7.0,
         glowAlpha: light ? 0.1 : 0.3,
         shadowAlpha: light ? 0.08 : 0.4,
         fill: light

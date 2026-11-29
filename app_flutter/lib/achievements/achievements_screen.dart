@@ -61,7 +61,7 @@ abstract final class AchMetrics {
   static const panelH = 17.2, panelRadius = 6.6;
   static const archHalf = 36.3, archRise = 14.4;
   // Mosque in the arch, x 765–945, base faded at ≈ 158 px.
-  static const mosqueW = 24.0, mosqueTop = 2.9;
+  static const mosqueW = 32.0, mosqueTop = 3.0;
   // Points medal: disc centre (253, 150), 17u wide; label centre y 243.
   static const pointsCx = 29.7, pointsW = 15.1, pointsDiscCy = 17.2;
   static const pointsLabelCy = 29.0;
@@ -375,14 +375,19 @@ class _AchievementsScreenState extends State<AchievementsScreen>
                 shaderCallback: (r) => const LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  stops: [0.7, 0.92],
+                  stops: [0.45, 0.82],
                   colors: [Color(0xFF000000), Color(0x00000000)],
                 ).createShader(r),
-                child: Image.asset(
-                  'assets/ui/decor/mosque.webp',
-                  fit: BoxFit.contain,
-                  color: p.c(RateelColors.achMosque, RateelColors.pracLMosque),
-                  colorBlendMode: BlendMode.srcIn,
+                // Owner 2026-11-29: the reference's mosque (one minaret, one
+                // big dome) from the library, larger and resting on the bar.
+                child: Opacity(
+                  opacity: p.d(0.55, 0.85),
+                  child: Image.asset(
+                    p.t > 0.5
+                        ? 'assets/ui/decor/mosque_v2_light.webp'
+                        : 'assets/ui/decor/mosque_v2_dark.webp',
+                    fit: BoxFit.contain,
+                  ),
                 ),
               ),
             ),
@@ -2194,7 +2199,7 @@ class _CollectionTab extends StatelessWidget {
             Positioned(
               left: 0,
               right: 0,
-              top: u * 3.4,
+              top: u * 3.6,
               bottom: 0,
               // Critic v1: the next row fades out at the bottom (scrollable).
               child: ShaderMask(
@@ -2218,7 +2223,7 @@ class _CollectionTab extends StatelessWidget {
                       crossAxisCount: cols,
                       crossAxisSpacing: gap,
                       mainAxisSpacing: gap,
-                      childAspectRatio: tileW / (u * 23.5),
+                      childAspectRatio: tileW / (u * 23.4),
                     ),
                     itemCount: items.length,
                     itemBuilder: (context, i) => RepaintBoundary(
@@ -2277,80 +2282,47 @@ class _CollectionTile extends StatelessWidget {
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(u * 3.0),
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: light
-                ? item.earned
-                      ? const [
-                          RateelColors.achLDoneFill,
-                          RateelColors.achLDoneFill,
-                        ]
-                      : const [
-                          RateelColors.pracLTileTop,
-                          RateelColors.pracLTileBottom,
-                        ]
-                : const [RateelColors.cardTop, RateelColors.cardMid],
-          ),
-          border: Border.all(
-            color: rim.withValues(
-              alpha: item.earned ? 0.85 : (light ? 1 : 0.45),
-            ),
-            width: math.max(1.0, u * 0.22),
-          ),
-          boxShadow: [
-            if (item.earned)
-              BoxShadow(
-                color: rim.withValues(alpha: light ? 0.18 : 0.2),
-                blurRadius: u * (light ? 1.2 : 1.4),
-              ),
-            if (light && !item.earned)
-              BoxShadow(
-                color: const Color(0x148A5A22),
-                blurRadius: u * 1.2,
-                offset: Offset(0, u * 0.3),
-              ),
-          ],
+      // Owner 2026-11-29: the arch is part of the tile (its top edge rises
+      // into a pointed mihrab over the medal), as `redesign-c`.
+      child: CustomPaint(
+        painter: _ArchTilePainter(
+          u: u,
+          fill: light
+              ? item.earned
+                    ? const [
+                        RateelColors.achLDoneFill,
+                        RateelColors.achLDoneFill,
+                      ]
+                    : const [
+                        RateelColors.pracLTileTop,
+                        RateelColors.pracLTileBottom,
+                      ]
+              : const [
+                  RateelColors.achCardTop,
+                  RateelColors.achCardMid,
+                  RateelColors.achCardBottom,
+                ],
+          rim: rim.withValues(alpha: item.earned ? 0.95 : (light ? 1 : 0.6)),
+          glow: item.earned
+              ? rim.withValues(alpha: light ? 0.18 : 0.22)
+              : (light ? const Color(0x148A5A22) : const Color(0x00000000)),
+          light: light,
         ),
         child: LayoutBuilder(
           builder: (context, b) => Stack(
             clipBehavior: Clip.none,
             children: [
               Positioned(
-                left: b.maxWidth / 2 - u * 9.5,
-                width: u * 19,
-                top: u * 1.2,
-                height: u * 11.4,
-                child: CustomPaint(
-                  painter: _CardArchPainter(
-                    u: u,
-                    color: item.earned
-                        ? p.c(
-                            RateelColors.achArchGold,
-                            RateelColors.pracLSeparator,
-                          )
-                        : p.c(
-                            RateelColors.achLockedArch,
-                            RateelColors.achLLockedArch,
-                          ),
-                    light: light,
-                  ),
-                ),
-              ),
-              Positioned(
-                left: b.maxWidth / 2 - u * 5.1,
-                width: u * 10.2,
-                top: u * 3.2,
-                height: u * 10.2,
+                left: b.maxWidth / 2 - u * 6.2,
+                width: u * 12.4,
+                top: u * 2.0,
+                height: u * 12.4,
                 child: item.earned ? img : _LockedMedal(asset: item.startImage),
               ),
               Positioned(
                 left: u * 1.2,
                 right: u * 1.2,
-                top: u * 13.0,
+                top: u * 14.4,
                 height: u * 4.6,
                 child: Center(
                   child: FittedBox(
@@ -2366,7 +2338,7 @@ class _CollectionTile extends StatelessWidget {
               Positioned(
                 left: 0,
                 right: 0,
-                top: u * 17.7,
+                top: u * 18.8,
                 height: u * 4.1,
                 child: Center(
                   child: Container(
@@ -2591,4 +2563,134 @@ class _SideLinePainter extends CustomPainter {
   @override
   bool shouldRepaint(_SideLinePainter old) =>
       old.u != u || old.right != right || old.color != color;
+}
+
+/// Collection tile whose top edge rises into a pointed mihrab arch over the
+/// medal (owner 2026-11-29, `redesign-c`): fill, rim and one soft glow.
+class _ArchTilePainter extends CustomPainter {
+  _ArchTilePainter({
+    required this.u,
+    required this.fill,
+    required this.rim,
+    required this.glow,
+    required this.light,
+  });
+  final double u;
+  final List<Color> fill;
+  final Color rim;
+  final Color glow;
+  final bool light;
+
+  static const rise = 1.0; // u, apex just above the tile's top edge
+  static const domeH = 10.4; // u, from the apex to the eaves inside the tile
+  static const halfW = 0.30; // of the tile width
+
+  /// Onion dome (as the card arches), apex at y 0, eaves at [domeH].
+  Path _dome(Size size) {
+    final cx = size.width / 2;
+    final a = size.width * halfW;
+    final h = u * domeH;
+    final l = cx - a;
+    final w = a * 2;
+    return Path()
+      ..moveTo(l, h)
+      ..lineTo(l + w * 0.09, h * 0.9)
+      ..lineTo(l + w * 0.09, h * 0.64)
+      ..cubicTo(
+        l + w * 0.09,
+        h * 0.38,
+        l + w * 0.22,
+        h * 0.3,
+        l + w * 0.37,
+        h * 0.22,
+      )
+      ..cubicTo(l + w * 0.45, h * 0.17, l + w * 0.48, h * 0.1, cx, 0)
+      ..cubicTo(
+        l + w * 0.52,
+        h * 0.1,
+        l + w * 0.55,
+        h * 0.17,
+        l + w * 0.63,
+        h * 0.22,
+      )
+      ..cubicTo(
+        l + w * 0.78,
+        h * 0.3,
+        l + w * 0.91,
+        h * 0.38,
+        l + w * 0.91,
+        h * 0.64,
+      )
+      ..lineTo(l + w * 0.91, h * 0.9)
+      ..lineTo(l + w, h);
+  }
+
+  Path _tile(Size size) {
+    final r = u * 3.0;
+    return Path()..addRRect(
+      RRect.fromLTRBR(0, u * rise, size.width, size.height, Radius.circular(r)),
+    );
+  }
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final dome = _dome(size);
+    final closedDome = Path.from(dome)..close();
+    // The tile and the dome above it are one shape (the arch is part of the
+    // tile, owner 2026-11-29).
+    final shape = Path.combine(PathOperation.union, _tile(size), closedDome);
+    if (glow.a > 0) {
+      canvas.drawPath(
+        light ? shape.shift(Offset(0, u * 0.3)) : shape,
+        Paint()
+          ..color = glow
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, u * 1.3),
+      );
+    }
+    canvas.drawPath(
+      shape,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: fill,
+        ).createShader(Offset.zero & size),
+    );
+    final w = math.max(1.0, u * 0.24);
+    Paint stroke(double width, Color c) => Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = width
+      ..strokeJoin = StrokeJoin.round
+      ..color = c;
+    // Soft glow inside the dome, then its sides continuing into the tile.
+    canvas.drawPath(
+      closedDome,
+      Paint()
+        ..shader = RadialGradient(
+          center: const Alignment(0, -0.35),
+          radius: 0.6,
+          colors: [
+            rim.withValues(alpha: light ? 0.10 : 0.16),
+            const Color(0x00000000),
+          ],
+        ).createShader(Offset.zero & size),
+    );
+    // Dark: the dome's gold sides inside the tile (`redesign-c` dark); light:
+    // only the point on the top edge (`redesign-c` light).
+    if (!light) {
+      canvas.save();
+      canvas.clipRect(Rect.fromLTRB(0, u * rise, size.width, size.height));
+      canvas.drawPath(dome, stroke(u * 0.28, RateelColors.achArchGold));
+      canvas.restore();
+    }
+    canvas.drawPath(shape, stroke(w, rim));
+  }
+
+  @override
+  bool shouldRepaint(_ArchTilePainter old) =>
+      old.u != u ||
+      old.rim != rim ||
+      old.glow != glow ||
+      old.light != light ||
+      old.fill != fill;
 }
