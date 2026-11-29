@@ -1,4 +1,50 @@
-# Next session (from 2026-11-29 night: light theme merged into `master`, PR #84)
+# Next session (from 2026-11-29 late night: 13 merged into `master` with the light theme)
+
+**State.** `master` holds every screen up to 31, the **light theme of the whole app** (PR #84) and **screen 13 achievements**
+(redesign v2, merged with `master` on its branch, conflicts solved: `badges_screen.dart` keeps 13's public `ArchPanelPainter`
+with its optional colours and the light theme's `_BadgePal`, via a new `pal` parameter; `rateel_theme.dart` keeps both token
+sets). `flutter analyze` clean, `flutter test` 51 passed. **APK 1.0.739** of this `master` sent to the owner (13 + light theme
+together, never tested on the phone yet). Still open: **screen 09** on `flutter/09-recitation`, **PR #78** (merge `master` into it
+first: docs conflict only by appended rows).
+
+**Next steps (owner, 2026-11-29), in this order**
+1. **Owner's verdict on APK 1.0.739**: 13 (dark + light) and the light theme on every screen. Fixes on a new branch from `master`.
+2. **Light parts of 13**: its detail sheet light; 11 / 27 ribbon → `achievements/ribbon_light.webp`; check 13's light against the
+   app's light (dark-brown flat titles `titleInk`, gold rims, `appPal`).
+3. **Screen 09**: owner's phone test, then merge PR #78 when asked (E5 below needs it).
+4. **Easy wins** (code only, one branch, one APK): **E1** badge count in the rail = earned badges; **E2** save points, streak and
+   daily challenges with `ProgressStore` (also the 27 rewards added to the points); **E3** review aids (`?earn=`, `?section=`,
+   long press that completes) only in review builds; **E4** text size 110% on 03 course cards and 14; **E5** challenges
+   «practice / recitation» of 12 open 09 (after PR #78).
+5. **Light-theme leftovers** (`BACKLOG.md` «App-wide»): flames redesigned as SVG; ribbon title as on 27 on every screen; splash 01
+   light (later); 07 arch still dark green; course-card lock disc and side-menu caps; 12's cream trophy glyph on the cream tile;
+   dividers copper (today) or gold: owner's choice.
+6. **Screen 28 help**: texts of pages 2–3, pages for the other lesson types. **15–21 guided lesson**: postponed.
+7. **Mock data to wire**: leaderboard 11, video sections 07, challenges 12, badges and rewards 27, rail counts 04, profile 29.
+8. **Notifications**: one branch for the daily reminder (23), the practice reminder (31) and the challenges (12).
+9. **Audio and content (the fundamental thing, owner)**: reciter of 23 streamed by 22 / 09; real listening and recitation lessons;
+   rules beyond the ghunna (qalqala, madd, ikhfa…); tajweed colours in 08; reading JSON fixes (38 of 45 marks wrong); short
+   narrations 58–70 to expand (`docs/content/`).
+10. **Design**: rail with the owner's white icons; more varied badges (SVG); header asset standardisation; style conflicts at
+    the end (`STYLE-CONFLICTS.md`).
+11. **Critics** (always ask the owner first): 08, final 06, 23, 29, 31.
+12. **Before release**: stable signing key; dead YouTube links (`intro-lesson-2/3`) and the link of `rateel-lezione1-v2.mp4`;
+    loudness normalisation; longer «heartbeat» splash; accounts and sync (server, later).
+13. **Future (owner)**: the AI model that recognises the recitation automatically (09).
+- **Owner only**: rotate the API keys pasted in the chat (Gemini, YouTube, Plainsight); supply the signing key and the YouTube links.
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel), da master. Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione) e docs/flutter/LIGHT-THEME.md (§0). Controlla la modalità GitHub (A o B).
+La 13 e il tema chiaro sono in master: ti dico il verdetto sull'APK 1.0.739 e correggiamo quello che serve, poi le parti
+chiare della 13. Dopo facciamo gli easy win E1–E5 (E5 dopo il merge della 09). Chiedimi prima di lanciare il critic.
+Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: hand-off of 2026-11-29 night (light theme merged into `master`, PR #84, before the merge of 13)
 
 **State.** `master` = `047819c`: the **light theme of the whole app is merged** (PR #84, owner-approved; `LIGHT-THEME.md` §0;
 DECISIONS rows of 2026-11-29). **Screen 13** is complete on `flutter/13-achievements` (`2ab6ae0`, NOT in `master`); APK 1.0.738 was
