@@ -18,7 +18,7 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
 - [ ] **Light theme for the whole app** (owner, 2026-11-28): dedicated branch `flutter/light-theme`; study what is dark-only
   today (`LIGHT-THEME.md`), then convert every screen. Covers the light side rail, light background A1 of 31 and 23's «light theme
   changes only 08». **Study done** (2026-11-28, merged 2026-11-29): `LIGHT-THEME.md`. **Conversion started 2026-11-29** (owner:
-  «partiamo») with Claude's suggested answers as provisional (DECISIONS): done rail + menu, 03, 05, 06, 12, 23, 14, 11, 27; next 07, 01 (+ 13 after its merge).
+  «partiamo») with Claude's suggested answers as provisional (DECISIONS): done rail + menu, 03, 05, 06, 12, 23, 14, 11, 27, 07 (+ placeholder lesson); open: 01 (Q6), 13 after its merge, the light assets (L2–L4, L6–L8, A1).
   - [ ] Still dark in light: lock disc of the course cards (L3), side-menu caps hidden (L2), 12's cream trophy glyph barely
     visible on the cream locked tile (brown glyph versions?).
 - [ ] **Future direction** (owner, 2026-11-28): after the app is built, (1) an **AI model that recognises the recitation
