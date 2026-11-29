@@ -191,12 +191,22 @@ class _LevelScreenState extends State<LevelScreen>
                 child: Opacity(
                   opacity: _iv(0, 0.2),
                   child: RepaintBoundary(
-                    child: p.t > 0.5
-                        ? _LightRibbon(u: u, title: levelName(widget.level))
-                        : LeaderRibbon(
-                            u: u * 0.85,
-                            title: levelName(widget.level),
-                          ),
+                    // Owner 2026-11-29: the title arched along the ribbon and
+                    // filling it as the reference (both themes).
+                    child: LeaderRibbon(
+                      u: u * 0.85,
+                      title: levelName(widget.level),
+                      titleScale: 1.12,
+                      sagScale: 1.9,
+                      asset: p.t > 0.5
+                          ? 'assets/ui/achievements/ribbon_light.webp'
+                          : ribbonAsset,
+                      titleColors: p.t > 0.5
+                          ? const [Color(0xFF6A3E12), Color(0xFF4A2A0C)]
+                          : null,
+                      titleShadow: p.t < 0.5,
+                      centre: p.t > 0.5 ? 0.42 : null,
+                    ),
                   ),
                 ),
               ),
@@ -1119,44 +1129,6 @@ class _UnitEmblem extends StatelessWidget {
           icon,
         ],
       ),
-    );
-  }
-}
-
-/// Light theme title ribbon: the owner's ivory ribbon (A4, critic v1) with the
-/// title in the light ink.
-class _LightRibbon extends StatelessWidget {
-  const _LightRibbon({required this.u, required this.title});
-  final double u;
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        Image.asset(
-          'assets/ui/achievements/ribbon_light.webp',
-          fit: BoxFit.fill,
-          filterQuality: FilterQuality.medium,
-        ),
-        Align(
-          alignment: const Alignment(0, -0.05),
-          child: Transform.translate(
-            offset: Offset(0, -u * 0.5),
-            child: Text(
-              title,
-              maxLines: 1,
-              textDirection: TextDirection.rtl,
-              style: readex(
-                u * 5.0,
-                weight: 700,
-                color: RateelColors.pracLTitle,
-              ),
-            ),
-          ),
-        ),
-      ],
     );
   }
 }

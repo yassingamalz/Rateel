@@ -1421,10 +1421,10 @@ class _AchievementCardState extends State<_AchievementCard> {
                   ),
                 // Arch line over the emblem (pokes above the card in light).
                 Positioned(
-                  left: cw / 2 - u * 8.8,
-                  width: u * 17.6,
+                  left: cw / 2 - u * 10,
+                  width: u * 20,
                   top: u * p.d(1.0, -2.6),
-                  height: u * p.d(13.2, 16.8),
+                  height: u * p.d(12.6, 16.2),
                   child: CustomPaint(
                     painter: _CardArchPainter(
                       u: u,
@@ -1434,10 +1434,10 @@ class _AchievementCardState extends State<_AchievementCard> {
                   ),
                 ),
                 Positioned(
-                  left: cw / 2 - u * 5.7,
-                  width: u * 11.4,
-                  top: u * 8.6 - u * 5.7,
-                  height: u * 11.4,
+                  left: cw / 2 - u * 4.8,
+                  width: u * 9.6,
+                  top: u * 8.9 - u * 4.8,
+                  height: u * 9.6,
                   child: medal,
                 ),
                 Positioned(
@@ -1521,15 +1521,17 @@ class _CardArchPainter extends CustomPainter {
     final h = size.height;
     final cx = w / 2;
     final path = Path()
+      // Owner 2026-11-29: a wide onion dome as the reference (round
+      // shoulders, short concave tip, small eaves), the emblem inside it.
       ..moveTo(0, h)
-      ..cubicTo(w * 0.1, h, w * 0.14, h * 0.96, w * 0.14, h * 0.86)
-      ..lineTo(w * 0.14, h * 0.58)
-      ..cubicTo(w * 0.14, h * 0.36, w * 0.32, h * 0.25, w * 0.42, h * 0.16)
-      ..cubicTo(w * 0.47, h * 0.11, w * 0.49, h * 0.06, cx, 0)
-      ..cubicTo(w * 0.51, h * 0.06, w * 0.53, h * 0.11, w * 0.58, h * 0.16)
-      ..cubicTo(w * 0.68, h * 0.25, w * 0.86, h * 0.36, w * 0.86, h * 0.58)
-      ..lineTo(w * 0.86, h * 0.86)
-      ..cubicTo(w * 0.86, h * 0.96, w * 0.9, h, w, h);
+      ..cubicTo(w * 0.06, h, w * 0.09, h * 0.97, w * 0.09, h * 0.9)
+      ..lineTo(w * 0.09, h * 0.64)
+      ..cubicTo(w * 0.09, h * 0.38, w * 0.22, h * 0.3, w * 0.37, h * 0.22)
+      ..cubicTo(w * 0.45, h * 0.17, w * 0.48, h * 0.1, cx, 0)
+      ..cubicTo(w * 0.52, h * 0.1, w * 0.55, h * 0.17, w * 0.63, h * 0.22)
+      ..cubicTo(w * 0.78, h * 0.3, w * 0.91, h * 0.38, w * 0.91, h * 0.64)
+      ..lineTo(w * 0.91, h * 0.9)
+      ..cubicTo(w * 0.91, h * 0.97, w * 0.94, h, w, h);
     // Critic v1 (adjusted target): a filled glass arch with one soft gold
     // glow, no 3D bevel.
     final inside = Path.from(path)..close();
@@ -1565,7 +1567,7 @@ class _CardArchPainter extends CustomPainter {
       path,
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = math.max(1.0, u * 0.22)
+        ..strokeWidth = math.max(1.0, u * 0.3)
         ..strokeJoin = StrokeJoin.round
         ..color = color,
     );
@@ -2318,10 +2320,10 @@ class _CollectionTile extends StatelessWidget {
             clipBehavior: Clip.none,
             children: [
               Positioned(
-                left: b.maxWidth / 2 - u * 8,
-                width: u * 16,
-                top: u * 1.4,
-                height: u * 10.8,
+                left: b.maxWidth / 2 - u * 9.5,
+                width: u * 19,
+                top: u * 1.2,
+                height: u * 11.4,
                 child: CustomPaint(
                   painter: _CardArchPainter(
                     u: u,
@@ -2339,10 +2341,10 @@ class _CollectionTile extends StatelessWidget {
                 ),
               ),
               Positioned(
-                left: b.maxWidth / 2 - u * 5.5,
-                width: u * 11.0,
-                top: u * 2.4,
-                height: u * 11.0,
+                left: b.maxWidth / 2 - u * 5.1,
+                width: u * 10.2,
+                top: u * 3.2,
+                height: u * 10.2,
                 child: item.earned ? img : _LockedMedal(asset: item.startImage),
               ),
               Positioned(

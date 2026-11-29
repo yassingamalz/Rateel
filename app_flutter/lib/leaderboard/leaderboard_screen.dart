@@ -1469,11 +1469,30 @@ class _Tabs extends StatelessWidget {
 }
 
 class LeaderRibbon extends StatelessWidget {
-  const LeaderRibbon({super.key, required this.u, this.title = 'المتصدرين'});
+  const LeaderRibbon({
+    super.key,
+    required this.u,
+    this.title = 'المتصدرين',
+    this.asset = ribbonAsset,
+    this.titleColors,
+    this.titleShadow = true,
+    this.titleScale = 1,
+    this.sagScale = 1,
+    this.centre,
+  });
   final double u;
 
   /// Title arched in the ribbon (screen 27 reuses the ribbon: «الأوسمة»).
   final String title;
+
+  /// Screen 13 (owner 2026-11-29): the light ribbon (A4) with a brown title,
+  /// a bigger title and a stronger arch. Defaults = 11 / 27, unchanged.
+  final String asset;
+  final List<Color>? titleColors;
+  final bool titleShadow;
+  final double titleScale;
+  final double sagScale;
+  final double? centre;
 
   @override
   Widget build(BuildContext context) {
@@ -1481,7 +1500,7 @@ class LeaderRibbon extends StatelessWidget {
       fit: StackFit.expand,
       children: [
         Image.asset(
-          ribbonAsset,
+          asset,
           fit: BoxFit.fill,
           filterQuality: FilterQuality.medium,
         ),
@@ -1490,6 +1509,16 @@ class LeaderRibbon extends StatelessWidget {
             title: title,
             u: u,
             dpr: MediaQuery.devicePixelRatioOf(context),
+            colors:
+                titleColors ??
+                const [
+                  RateelColors.leaderTitleTop,
+                  RateelColors.leaderTitleBottom,
+                ],
+            shadow: titleShadow,
+            scale: titleScale,
+            sagScale: sagScale,
+            centre: centre ?? titleCenter,
           ),
         ),
       ],
@@ -1502,18 +1531,32 @@ class LeaderRibbon extends StatelessWidget {
 /// along the curve (≈ 7° at the ends). The title is drawn once into an image
 /// and mapped on a triangle mesh along the arch (no strip seams).
 class _RibbonTitle extends CustomPainter {
-  _RibbonTitle({required this.title, required this.u, required this.dpr});
+  _RibbonTitle({
+    required this.title,
+    required this.u,
+    required this.dpr,
+    required this.colors,
+    required this.shadow,
+    required this.scale,
+    required this.sagScale,
+    required this.centre,
+  });
   final String title;
   final double u;
   final double dpr;
+  final List<Color> colors;
+  final bool shadow;
+  final double scale;
+  final double sagScale;
+  final double centre;
 
   static ui.Image? _image;
   static String _imageTitle = '';
-  static double _imageKey = -1;
+  static int _imageKey = -1;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final fs = u * 5.9;
+    final fs = u * 5.9 * scale;
     final tp = TextPainter(
       text: TextSpan(
         text: title,
@@ -1522,15 +1565,12 @@ class _RibbonTitle extends CustomPainter {
           fontSize: fs,
           height: 1.25,
           fontVariations: const [FontVariation('wght', 680)],
-          shadows: titleShadows(u),
+          shadows: shadow ? titleShadows(u) : null,
           foreground: Paint()
-            ..shader = const LinearGradient(
+            ..shader = LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [
-                RateelColors.leaderTitleTop,
-                RateelColors.leaderTitleBottom,
-              ],
+              colors: colors,
             ).createShader(Rect.fromLTWH(0, fs * 0.2, 1, fs * 0.9)),
         ),
       ),
@@ -1539,7 +1579,7 @@ class _RibbonTitle extends CustomPainter {
     final pad = u * 1.5;
     final w = tp.width + pad * 2;
     final h = tp.height + pad * 2;
-    final key = u * 1000 + dpr;
+    final key = Object.hash(u, dpr, scale, shadow, Object.hashAll(colors));
     if (_image == null || _imageKey != key || _imageTitle != title) {
       final rec = ui.PictureRecorder();
       final c = Canvas(rec)..scale(dpr);
@@ -1553,9 +1593,9 @@ class _RibbonTitle extends CustomPainter {
     }
     final image = _image!;
     final half = tp.width / 2;
-    final sag = u * 1.05;
+    final sag = u * 1.05 * sagScale;
     final cx = size.width / 2;
-    final cy = size.height * titleCenter;
+    final cy = size.height * centre;
     const n = 48;
     final tops = <Offset>[],
         bots = <Offset>[],
@@ -1601,7 +1641,14 @@ class _RibbonTitle extends CustomPainter {
 
   @override
   bool shouldRepaint(_RibbonTitle old) =>
-      old.u != u || old.dpr != dpr || old.title != title;
+      old.u != u ||
+      old.dpr != dpr ||
+      old.title != title ||
+      old.scale != scale ||
+      old.sagScale != sagScale ||
+      old.centre != centre ||
+      old.shadow != shadow ||
+      old.colors != colors;
 }
 
 /// Vertical centre of the title's middle in the ribbon box (fraction of its

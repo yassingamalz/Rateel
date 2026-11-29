@@ -270,7 +270,7 @@ class RateelColors {
   // Screen 13 redesign (2026-11-28, `screens/13-achievements/redesign-*`):
   // values sampled on the references; the rest reuses 03 / 27 / 31 tokens.
   // Conflicts in STYLE-CONFLICTS.md (N5–N8).
-  static const achArchGold = Color(0xFFE9B743); // arch line over the emblem
+  static const achArchGold = Color(0xFFF2C24E); // arch line over the emblem
   static const achLockedFill = Color(0xFF1C3424); // locked card, greyer green
   static const achLockedRim = Color(0xFF6E7D70);
   static const achLockedArch = Color(0xFF8E9A8F);
