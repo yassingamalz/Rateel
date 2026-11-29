@@ -10,7 +10,9 @@ first: docs conflict only by appended rows).
 **Next steps (owner, 2026-11-29), in this order**
 1. **Owner's verdict on APK 1.0.739, screen by screen, dark and light** (owner, 2026-11-29: «everything I approved is to
    confirm, the rest still to approve»). Go through the list with the owner, record each verdict in `DECISIONS.md` /
-   `SCREENS.md`; fixes on a new branch from `master`.
+   `SCREENS.md`; fixes on a new branch from `master`. **Use the review page** https://claude.ai/artifact/TFtHCL7w9mUf1xs7wZ1E99:
+   read its `verdicts` and `marks` (artifact data tool) first; after fixes re-capture with `tools/flutter-review/capture-review.js`
+   (web build served on 127.0.0.1:8765, 885×412 at DPR 2000/915 + 66 px black cut-out → 2000×900 JPG) and republish.
    - **Approved before, to confirm** (approved in dark; light theme approved on the review sheets, never on the phone):
      01 splash, 02 lesson top bar, 03 courses, 04 side rail and menu, 05 units, 06 lessons, 07 video lesson, 08 reading lesson,
      10 / 10b test lesson with 25 results, 11 leaderboard, 12 daily challenges, 14 coming soon, 22 listening lesson,
