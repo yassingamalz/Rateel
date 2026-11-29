@@ -1840,7 +1840,7 @@ class _Chal {
   // gold disc gave 1.3:1).
   /// Flame disc in light, variants (owner comparing, `?flame=a|b|c`): a brown
   /// disc, b pale gold disc + orange flame, c cream disc + orange flame.
-  static String get flame => reviewParam('flame', 'b'); // owner: B
+  static String get flame => reviewParam('flame', 'd'); // owner: D (2026-11-29)
   // d: pale gold disc with the yellow flame (owner comparing).
   Color get chalDiscEdge => p.c(
     RateelColors.chalDiscEdge,
