@@ -187,6 +187,9 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
       A8 header mosque (optional). Then wire them (`ASSETS.md`) and re-run the critic (ask first).
 - [ ] Critic v1 of 13, still open: light side rail (high, `flutter/light-theme` or before if the owner asks); hard-coded colours
       (rarity pills, #F4EAD0, #8E9A55, shadows) to move into `RateelColors`; type scale of the app (conflict 4).
+- [ ] Critic v2 of 13 (7.4), still open: level page row frames with eight points as `redesign-d` (asset A9, prompt in
+      `critic-redesign-v2.md`, only if the owner wants it), brown outline of the light row icons, low items of the report;
+      optional A7 arch, A8 mosque, darker A5.
 - [ ] Points: one shared ledger (`userPoints`) so that 11, 22 (+10), 27 rewards and 13 read the same number; real data and saving later.
 - [ ] **26 points history lives in 13** (owner, 2026-11-27): the tab «النقاط» (v1 on `claude/flutter-13-achievements-xa7myj`, mock
       ledger) is screen 26; save the points with `ProgressStore` when real points exist.

@@ -963,7 +963,7 @@ class _RowRimPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final w = math.max(1.0, u * 0.2);
+    final w = math.max(1.0, u * 0.24);
     canvas.drawRRect(
       RRect.fromRectAndRadius(
         (Offset.zero & size).deflate(w / 2),
@@ -974,7 +974,7 @@ class _RowRimPainter extends CustomPainter {
         ..strokeWidth = w
         ..color = light
             ? RateelColors.pracLTileRim
-            : RateelColors.leaderRowEdge,
+            : const Color(0xFF5E9A74), // critic v2: visible dark rim
     );
   }
 
@@ -1019,9 +1019,9 @@ class _Disc extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: u * 5.8,
-      height: u * 5.8,
-      padding: EdgeInsets.all(u * 1.6),
+      width: u * 6.4,
+      height: u * 6.4,
+      padding: EdgeInsets.all(u * 0.9),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         border: Border.all(color: ring, width: math.max(1.0, u * 0.24)),
@@ -1097,8 +1097,7 @@ class _UnitEmblem extends StatelessWidget {
       width: u * 5.4,
       height: u * 5.4,
       fit: BoxFit.contain,
-      color: locked ? const Color(0x99FFFFFF) : null,
-      colorBlendMode: locked ? BlendMode.modulate : null,
+      // Critic v2: icons at full brightness also on locked rows.
     );
     // The owner's star frame (A6, critic v1), dimmed when locked.
     return SizedBox(
@@ -1108,7 +1107,7 @@ class _UnitEmblem extends StatelessWidget {
         alignment: Alignment.center,
         children: [
           Opacity(
-            opacity: locked ? 0.7 : 1,
+            opacity: locked ? 0.85 : 1,
             child: Image.asset(
               'assets/ui/achievements/star_frame_${_p.t > 0.5 ? 'light' : 'dark'}.webp',
               width: u * 9.8,

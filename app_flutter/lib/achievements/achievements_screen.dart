@@ -1434,16 +1434,16 @@ class _AchievementCardState extends State<_AchievementCard> {
                   ),
                 ),
                 Positioned(
-                  left: cw / 2 - u * 6.2,
-                  width: u * 12.4,
-                  top: u * 8.8 - u * 6.2,
-                  height: u * 12.4,
+                  left: cw / 2 - u * 5.7,
+                  width: u * 11.4,
+                  top: u * 8.6 - u * 5.7,
+                  height: u * 11.4,
                   child: medal,
                 ),
                 Positioned(
                   left: u * 1.5,
                   right: u * 1.5,
-                  top: u * 14.0,
+                  top: u * 14.6,
                   height: u * 5.0,
                   child: Center(
                     child: FittedBox(
@@ -1790,7 +1790,7 @@ class _PointsTab extends StatelessWidget {
               height: u * 5.2,
               child: Row(
                 children: [
-                  Expanded(child: _SideLine(u: u, towardRight: true)),
+                  Expanded(child: _SideLine(u: u, towardRight: false)),
                   SizedBox(width: u * 2.4),
                   Transform.translate(
                     offset: Offset(0, -u * 0.35),
@@ -1800,7 +1800,7 @@ class _PointsTab extends StatelessWidget {
                     ),
                   ),
                   SizedBox(width: u * 2.4),
-                  Expanded(child: _SideLine(u: u, towardRight: false)),
+                  Expanded(child: _SideLine(u: u, towardRight: true)),
                 ],
               ),
             ),
@@ -1886,28 +1886,44 @@ class _SummaryTile extends StatelessWidget {
         RateelColors.achLSpentFill,
         RateelColors.achLSpentRim,
       ),
-      PointsKind.earned => (RateelColors.cardTop, RateelColors.achDoneGreen),
-      _ => (RateelColors.cardTop, RateelColors.achArchGold),
+      PointsKind.earned => (const Color(0xFF045A31), RateelColors.achDoneGreen),
+      _ => (const Color(0xFF1E4326), RateelColors.achArchGold),
     };
     final spent = kind == PointsKind.spent;
-    return DecoratedBox(
+    return Container(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(u * 3.4),
         gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [fill, light ? fill : RateelColors.cardMid],
+          colors: [
+            fill,
+            light
+                ? fill
+                : kind == PointsKind.earned
+                ? const Color(0xFF023E26)
+                : const Color(0xFF0C3A25),
+          ],
         ),
-        border: Border.all(
-          color: rim.withValues(alpha: 0.85),
-          width: math.max(1.0, u * 0.24),
-        ),
+        border: Border.all(color: rim, width: math.max(1.0, u * 0.24)),
         boxShadow: [
           BoxShadow(
-            color: rim.withValues(alpha: light ? 0.12 : 0.2),
-            blurRadius: u * 1.6,
+            color: rim.withValues(alpha: light ? 0.14 : 0.22),
+            blurRadius: u * 1.2,
           ),
         ],
+      ),
+      // Inner light line of the rim (critic v2).
+      foregroundDecoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(u * 3.4),
+        border: Border.all(
+          color: Color.lerp(
+            rim,
+            const Color(0xFFFFFFFF),
+            0.45,
+          )!.withValues(alpha: light ? 0.6 : 0.7),
+          width: math.max(1.0, u * 0.12),
+        ),
       ),
       child: Directionality(
         textDirection: TextDirection.rtl,
@@ -2168,7 +2184,7 @@ class _CollectionTab extends StatelessWidget {
                       ),
                     ),
                     SizedBox(width: u * 3),
-                    Expanded(child: _SideLine(u: u, towardRight: false)),
+                    Expanded(child: _SideLine(u: u, towardRight: true)),
                   ],
                 ),
               ),
@@ -2200,7 +2216,7 @@ class _CollectionTab extends StatelessWidget {
                       crossAxisCount: cols,
                       crossAxisSpacing: gap,
                       mainAxisSpacing: gap,
-                      childAspectRatio: tileW / (u * 22.0),
+                      childAspectRatio: tileW / (u * 23.5),
                     ),
                     itemCount: items.length,
                     itemBuilder: (context, i) => RepaintBoundary(
@@ -2304,7 +2320,7 @@ class _CollectionTile extends StatelessWidget {
               Positioned(
                 left: b.maxWidth / 2 - u * 8,
                 width: u * 16,
-                top: u * 0.6,
+                top: u * 1.4,
                 height: u * 10.8,
                 child: CustomPaint(
                   painter: _CardArchPainter(
@@ -2325,14 +2341,14 @@ class _CollectionTile extends StatelessWidget {
               Positioned(
                 left: b.maxWidth / 2 - u * 5.5,
                 width: u * 11.0,
-                top: u * 1.6,
+                top: u * 2.4,
                 height: u * 11.0,
                 child: item.earned ? img : _LockedMedal(asset: item.startImage),
               ),
               Positioned(
                 left: u * 1.2,
                 right: u * 1.2,
-                top: u * 12.0,
+                top: u * 13.0,
                 height: u * 4.6,
                 child: Center(
                   child: FittedBox(
@@ -2348,7 +2364,7 @@ class _CollectionTile extends StatelessWidget {
               Positioned(
                 left: 0,
                 right: 0,
-                top: u * 16.6,
+                top: u * 17.7,
                 height: u * 4.1,
                 child: Center(
                   child: Container(

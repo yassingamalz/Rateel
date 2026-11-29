@@ -378,3 +378,5 @@ ribbon are meant for every screen (e.g. the light theme of 27 and 11).
 | `ribbon_light.webp` | `a4_ribbon_light.png` | 13 level page title, light theme | 1024×224; title drawn in code (`pracLTitle`) |
 | `locked_medal_light.webp` | `a5_locked_medal_light.png` | 13 cards, collection tiles, light theme (the detail sheet keeps the dark one) | 959×1024, padlock included |
 | `star_frame_dark.webp`, `star_frame_light.webp` | `a6_star_frame_{dark,light}.png` | 13 points totals, level page row emblems | ten points (the prompt asked for twelve; kept as generated) |
+Re-keyed 2026-11-29 (critic v2) with `tools/assets/key-magenta-solid.py`: interiors opaque in their original colour, magenta pockets
+still keyed. Use it for any asset with large cream / light areas.
