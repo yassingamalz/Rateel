@@ -84,6 +84,25 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       added on 2026-11-26 in the agreed order: 24 end of lesson, 25 test results, 26 points history (= tab «النقاط» of 13, owner 2026-11-27),
       27 badges / achievement detail, 28 help overlay, 29 profile, 30 onboarding.
 
+## Owner's phone review of APK 1.0.739 (2026-11-29, screenshots in `screens/owner-review-2026-11-29/`)
+- [ ] **30 onboarding, light: avatar selector not clear** (`30-onboarding-light-avatars.jpg`): the selected avatar barely stands
+      out (pale gold glow on gold discs). Owner's idea: a **brown ring with a gap** between the ring and the avatar, as the light
+      theme. **Show the owner a few suggestions first** (e.g. brown ring + gap; brown ring + small check badge; lifted avatar
+      with a gold ring), then build the chosen one.
+- [ ] **Streak flame in the dark theme** (03 chip, 12 capsule): change its colour, or change the icons; **to study**, together
+      with the flames redesign of the light theme (App-wide leftovers), one proposal for both themes.
+- [ ] **03 courses: the level pill «مستوى مبتدئ»** (with its outline) **slightly higher** on the card, so it sits well on
+      the card (`03-courses-dark.jpg`, card of the course in progress).
+- [ ] **12 daily challenges, light: the selector at the bottom** (the week / day selector of the streak capsule) in colours that
+      match the rest of the light theme (today dark-theme colours).
+- [ ] **Visual review page for the owner** (owner's request): one artifact with every screen captured (dark + light, phone
+      size, from the web build with the review links), where the owner circles / boxes what to change and writes a note;
+      Claude reads the marks back and fixes. Makes the full check of step 1 of `NEXT-SESSION.md` fast. Proposal in the chat,
+      build when the owner says yes.
+- [ ] **Wire the real data already created on the content branches** (owner): lessons / curriculum from
+      `content/curriculum-production-20261126` and `lesson-production` (owner to confirm which data and which branch) into the
+      app's data instead of the mock lessons (22, 09, 08, 07 sections, 10).
+
 ## Screen 31, daily practice (plan 2026-11-28)
 - [ ] **Session size variable** (owner, 2026-11-28, Q4): v1 is fixed (3 listening + 4 rule questions + 2 ayat, about 5 min);
       later the number and kind of exercises follow the user's progress and use of the app (and the daily goal of 30).
