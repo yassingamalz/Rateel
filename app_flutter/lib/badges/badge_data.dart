@@ -177,7 +177,8 @@ List<BadgeDef> orderedBadges(BadgeFilter filter, {int? holdLocked}) {
   bool earned(BadgeDef b) => b.id != holdLocked && isEarned(b);
   final list = [
     for (final b in badges)
-      if (filter == BadgeFilter.all || (filter == BadgeFilter.earned) == earned(b))
+      if (filter == BadgeFilter.all ||
+          (filter == BadgeFilter.earned) == earned(b))
         b,
   ];
   int rank(BadgeDef b) => earned(b) ? 0 : 1;

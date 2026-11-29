@@ -1217,6 +1217,21 @@ class ArchPanelPainter extends CustomPainter {
           stops: const [0, 0.5, 1],
         ).createShader(bounds),
     );
+    // Screen 13 (owner review 5): dark shading inside the onion arch, deepest
+    // along its rim (`redesign-b` dark). Not on 27.
+    if (onion && fill == null) {
+      canvas.save();
+      canvas.clipPath(path);
+      canvas.drawPath(
+        path,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = u * 3.2
+          ..color = Colors.black.withValues(alpha: 0.38)
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, u * 1.6),
+      );
+      canvas.restore();
+    }
     // Faint inner arch (the mihrab line of the reference).
     final cx = size.width / 2;
     final inner = Path()

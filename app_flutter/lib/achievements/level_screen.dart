@@ -1075,9 +1075,12 @@ class _UnitEmblem extends StatelessWidget {
   Widget build(BuildContext context) {
     final icon = Image.asset(
       _typeIcons[type]!,
-      width: u * 5.4,
-      height: u * 5.4,
+      // Owner review 5: light = dark-brown icons, larger (`redesign-d` light).
+      width: u * 6.2,
+      height: u * 6.2,
       fit: BoxFit.contain,
+      color: _p.t > 0.5 ? const Color(0xFF5A3510) : null,
+      colorBlendMode: _p.t > 0.5 ? BlendMode.srcIn : null,
       // Critic v2: icons at full brightness also on locked rows.
     );
     // The owner's star frame (A6, critic v1), dimmed when locked.

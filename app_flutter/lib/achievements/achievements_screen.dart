@@ -1290,7 +1290,7 @@ class _AchievementCardState extends State<_AchievementCard> {
         : share > 0
         ? _CardState.progress
         : _CardState.locked;
-    final radius = u * 3.4;
+    final radius = u * 4.2; // owner review 5: rounder corners as `redesign-a`
     // Critic v1: 2–3 stop fills (edge-lit in the dark, −3 % at the bottom in
     // the light theme).
     final fill = switch (state) {
@@ -1347,6 +1347,33 @@ class _AchievementCardState extends State<_AchievementCard> {
             return Stack(
               clipBehavior: Clip.none,
               children: [
+                // Owner review 5: earned = a green card behind, peeking out
+                // 0.9u on the left (`redesign-a`), not a strip inside.
+                if (state == _CardState.earned)
+                  Positioned(
+                    left: -u * 0.9,
+                    top: u * 1.2,
+                    bottom: u * 1.2,
+                    width: u * 4,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(radius),
+                        gradient: const LinearGradient(
+                          begin: Alignment.topCenter,
+                          end: Alignment.bottomCenter,
+                          colors: [Color(0xFF3FE06A), Color(0xFF22B25A)],
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: RateelColors.achDoneGreen.withValues(
+                              alpha: 0.35,
+                            ),
+                            blurRadius: u * 1.0,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
                 Positioned.fill(
                   child: DecoratedBox(
                     decoration: BoxDecoration(
@@ -1410,22 +1437,6 @@ class _AchievementCardState extends State<_AchievementCard> {
                             ),
                           ),
                         ),
-                      ),
-                    ),
-                  ),
-                // Earned (dark): the green strip on the left edge.
-                if (state == _CardState.earned && !light)
-                  Positioned(
-                    left: 0,
-                    top: 0,
-                    bottom: 0,
-                    width: u * 0.8,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.horizontal(
-                        left: Radius.circular(radius),
-                      ),
-                      child: const ColoredBox(
-                        color: RateelColors.achDoneStripBright,
                       ),
                     ),
                   ),
