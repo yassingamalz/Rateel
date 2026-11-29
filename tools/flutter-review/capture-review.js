@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const OUT = process.argv[2];
 const BASE = process.argv[3] || 'http://127.0.0.1:8765/';
-const DPR = 2000 / 915;
+const DPR = 2.625; // owner's phone: 2400x1080 screenshots, 80 px cut-out (compose to 2400x1080)
 const shots = [
   ['30a', '30 Primo avvio: benvenuto', 'onboarding=1&step=a', 'fresh'],
   ['30b', '30 Primo avvio: livello', 'onboarding=1&step=b', 'fresh'],

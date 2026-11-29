@@ -102,6 +102,16 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
 - [ ] **Screen-size check of the whole app** (owner, 2026-11-29): every screen on several screen sizes and ratios (small and
       large phones, 16:9 to 21:9, tablets 4:3, text size 90–110%), dark + light; list what overflows, is cut or badly scaled, and
       fix it. Captures for the owner as in the visual review page.
+- [ ] **Review captures at the phone's real resolution** (2026-11-29): the first review page used 2000×900; the owner's phone gives
+      2400×1080 (DPR 2.625, 80 px cut-out). Same layout, so the owner's marks (stored as 0–1 fractions) stay valid; re-capture at
+      2400×1080 with `capture-review.js` at the next republish, **not while the owner is reviewing**.
+- [ ] **Golden tests** (owner, 2026-11-29, plan): (1) the **screen-size check**: golden images of every screen on several sizes
+      (small / large phones, 21:9, tablets 4:3, text 90–110%), dark + light, with the app's real fonts and images loaded and
+      plugins (audio, video, shared_preferences) faked; (2) a **golden per approved screen**, so a later change that alters an
+      approved screen fails `flutter test` before the APK goes to the owner. Goldens run on the host renderer, not the phone.
+- [ ] **Screenshots from the APK itself before release** (owner, 2026-11-29, plan): `integration_test` with
+      `binding.takeScreenshot` on a real phone, run by the owner on his PC with the phone on USB (Claude prepares the test and one
+      command), or on Firebase Test Lab (real devices; needs a Google Cloud account). Final check before the release.
 - [ ] **Wire the real data already created on the content branches** (owner): lessons / curriculum from
       `content/curriculum-production-20261126` and `lesson-production` (owner to confirm which data and which branch) into the
       app's data instead of the mock lessons (22, 09, 08, 07 sections, 10).
