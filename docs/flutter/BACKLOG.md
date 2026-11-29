@@ -182,6 +182,11 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] Screen 13 redesign leftovers: **gift icon** for «المكافآت» / daily bonus (`redesign-b`, today the trophy; ChatGPT prompt when
       we do the emblems); **light ribbon** for the level page title (the dark ribbon asset is used in the light theme too);
       the **detail sheet** of a card and screen **27** (opened from «الأوسمة») are still dark only; the side rail stays dark (light-theme branch).
+- [ ] **Screen 13 assets from critic v1** (owner generates them; prompts `prompts/13-achievements/images-v2.txt`): A1 gift, A2 coin
+      stack, A3 clipboard with check, A4 light ribbon, A5 light locked medal, A6 star frame dark + light, A7 arch (optional),
+      A8 header mosque (optional). Then wire them (`ASSETS.md`) and re-run the critic (ask first).
+- [ ] Critic v1 of 13, still open: light side rail (high, `flutter/light-theme` or before if the owner asks); hard-coded colours
+      (rarity pills, #F4EAD0, #8E9A55, shadows) to move into `RateelColors`; type scale of the app (conflict 4).
 - [ ] Points: one shared ledger (`userPoints`) so that 11, 22 (+10), 27 rewards and 13 read the same number; real data and saving later.
 - [ ] **26 points history lives in 13** (owner, 2026-11-27): the tab «النقاط» (v1 on `claude/flutter-13-achievements-xa7myj`, mock
       ledger) is screen 26; save the points with `ProgressStore` when real points exist.

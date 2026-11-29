@@ -50,8 +50,18 @@ double levelShare(int points) {
 
 enum PointsKind { earned, bonus, spent }
 
+/// Where the points came from: picks the activity icon of the points tab
+/// (critic v1 of 13: a passed test is not a lesson).
+enum ActivitySource { lesson, test, challenge, course, bonus, spent }
+
 class PointsActivity {
-  const PointsActivity(this.title, this.points, this.kind, this.daysAgo);
+  const PointsActivity(
+    this.title,
+    this.points,
+    this.kind,
+    this.daysAgo, [
+    this.source,
+  ]);
 
   final String title;
 
@@ -59,18 +69,45 @@ class PointsActivity {
   final int points;
   final PointsKind kind;
   final int daysAgo;
+  final ActivitySource? source;
+
+  ActivitySource get from =>
+      source ??
+      switch (kind) {
+        PointsKind.earned => ActivitySource.lesson,
+        PointsKind.bonus => ActivitySource.bonus,
+        PointsKind.spent => ActivitySource.spent,
+      };
 }
 
 /// Mock ledger, newest first (the titles are the Angular ones).
 const pointsActivities = <PointsActivity>[
   PointsActivity('إكمال درس النون الساكنة', 40, PointsKind.earned, 0),
   PointsActivity('مكافأة يومية', 25, PointsKind.bonus, 1),
-  PointsActivity('إكمال اختبار بنجاح', 50, PointsKind.earned, 2),
+  PointsActivity(
+    'إكمال اختبار بنجاح',
+    50,
+    PointsKind.earned,
+    2,
+    ActivitySource.test,
+  ),
   PointsActivity('إنجاز متتالي', 30, PointsKind.bonus, 3),
   PointsActivity('فتح درس إضافي', -20, PointsKind.spent, 4),
-  PointsActivity('إكمال تحدي الإدغام', 45, PointsKind.earned, 6),
+  PointsActivity(
+    'إكمال تحدي الإدغام',
+    45,
+    PointsKind.earned,
+    6,
+    ActivitySource.challenge,
+  ),
   PointsActivity('مكافأة يومية', 25, PointsKind.bonus, 8),
-  PointsActivity('إكمال المقرر الأساسي', 60, PointsKind.earned, 11),
+  PointsActivity(
+    'إكمال المقرر الأساسي',
+    60,
+    PointsKind.earned,
+    11,
+    ActivitySource.course,
+  ),
 ];
 
 int pointsSum(PointsKind kind) => pointsActivities

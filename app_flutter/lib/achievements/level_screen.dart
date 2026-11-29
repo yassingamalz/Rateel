@@ -184,15 +184,15 @@ class _LevelScreenState extends State<LevelScreen>
               ),
               Positioned(
                 key: const ValueKey('ribbon'),
-                left: (w - u * 66.8) / 2,
+                left: (w - u * 76) / 2,
                 top: u * 1.7 - u * 2 * (1 - _iv(0, 0.3, Curves.easeOutBack)),
-                width: u * 66.8,
+                width: u * 76,
                 height: u * 12.0,
                 child: Opacity(
                   opacity: _iv(0, 0.2),
                   child: RepaintBoundary(
                     child: LeaderRibbon(
-                      u: u * 0.8,
+                      u: u * 0.85,
                       title: levelName(widget.level),
                     ),
                   ),
@@ -287,7 +287,7 @@ class _LeftPanel extends StatelessWidget {
     return CustomPaint(
       painter: ArchPanelPainter(
         u: u,
-        glowAlpha: light ? 0.1 : 0.15,
+        glowAlpha: light ? 0.1 : 0.3,
         shadowAlpha: light ? 0.08 : 0.4,
         fill: light
             ? const [
@@ -509,10 +509,25 @@ class _RightPanel extends StatelessWidget {
                   left: 0,
                   right: 0,
                   top: u * 9.2,
-                  bottom: 0,
-                  child: tab == 0
-                      ? _UnitList(u: u, course: course, entry: entry)
-                      : _SoonNote(u: u),
+                  bottom: u * 1.5,
+                  // Critic v1: rows never run under the rim; the next row
+                  // fades out over 4u.
+                  child: ShaderMask(
+                    blendMode: BlendMode.dstIn,
+                    shaderCallback: (r) => LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      stops: [0, (r.height - u * 4) / r.height, 1],
+                      colors: const [
+                        Color(0xFF000000),
+                        Color(0xFF000000),
+                        Color(0x00000000),
+                      ],
+                    ).createShader(r),
+                    child: tab == 0
+                        ? _UnitList(u: u, course: course, entry: entry)
+                        : _SoonNote(u: u),
+                  ),
                 ),
                 Positioned(
                   right: u * 4.9,
@@ -760,13 +775,18 @@ class _UnitRow extends StatelessWidget {
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 colors: light
-                    ? const [
-                        RateelColors.pracLTileTop,
-                        RateelColors.pracLTileBottom,
-                      ]
-                    : const [RateelColors.cardTop, RateelColors.cardMid],
+                    ? const [Color(0xFFFFFAF3), RateelColors.pracLTileBottom]
+                    : const [RateelColors.achCardTop, RateelColors.achCardMid],
               ),
-              boxShadow: isCurrent
+              boxShadow: light && !isCurrent
+                  ? [
+                      BoxShadow(
+                        color: const Color(0x1A8A5A22),
+                        blurRadius: u * 1.4,
+                        offset: Offset(0, u * 0.4),
+                      ),
+                    ]
+                  : isCurrent
                   ? [
                       BoxShadow(
                         color: RateelColors.gold.withValues(alpha: 0.22),
@@ -999,7 +1019,7 @@ class _Disc extends StatelessWidget {
     return Container(
       width: u * 5.8,
       height: u * 5.8,
-      padding: EdgeInsets.all(u * 1.3),
+      padding: EdgeInsets.all(u * 1.6),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         border: Border.all(color: ring, width: math.max(1.0, u * 0.24)),

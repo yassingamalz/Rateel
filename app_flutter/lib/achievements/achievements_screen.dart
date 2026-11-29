@@ -63,7 +63,7 @@ abstract final class AchMetrics {
   // Mosque in the arch, x 765–945, base faded at ≈ 158 px.
   static const mosqueW = 24.0, mosqueTop = 2.9;
   // Points medal: disc centre (253, 150), 17u wide; label centre y 243.
-  static const pointsCx = 29.7, pointsW = 14.6, pointsDiscCy = 17.2;
+  static const pointsCx = 29.7, pointsW = 15.1, pointsDiscCy = 17.2;
   static const pointsLabelCy = 29.0;
   // Level medal: disc centre (1525, 135), 15.2u wide; labels y 207 / 243.
   static const levelRightCx = 18.8, levelW = 13.0, levelDiscCy = 15.2;
@@ -398,6 +398,7 @@ class _AchievementsScreenState extends State<AchievementsScreen>
             opacity: k,
             child: _MedalNumber(
               u: u,
+              glow: true,
               child: _entry.value > 0.12
                   ? TweenAnimationBuilder<double>(
                       tween: Tween(begin: 0, end: points.toDouble()),
@@ -447,7 +448,11 @@ class _AchievementsScreenState extends State<AchievementsScreen>
                           ),
                         ],
                       ),
-                      child: _MedalNumber(u: u, child: _num(u, level, 6.6)),
+                      child: _MedalNumber(
+                        u: u,
+                        glow: true,
+                        child: _num(u, level, 6.6),
+                      ),
                     ),
                   );
                 },
@@ -491,8 +496,8 @@ class _AchievementsScreenState extends State<AchievementsScreen>
         Positioned(
           left: u * AchMetrics.barLeft,
           right: u * AchMetrics.barRight,
-          top: u * AchMetrics.barTop,
-          height: u * AchMetrics.barH,
+          top: u * (AchMetrics.barTop - p.d(0, 0.2)),
+          height: u * (AchMetrics.barH + p.d(0, 0.4)),
           child: Opacity(
             opacity: k,
             child: _entry.value > 0.3
@@ -553,15 +558,40 @@ const _blankGold = 'assets/ui/badges/blank_gold.webp';
 
 /// The library's empty gold medal with [child] (a number) on its disc.
 class _MedalNumber extends StatelessWidget {
-  const _MedalNumber({required this.u, required this.child});
+  const _MedalNumber({required this.u, required this.child, this.glow = false});
   final double u;
   final Widget child;
+
+  /// Warm halo behind the header medals (critic v1: gold 25 %, blur 2.2u).
+  final bool glow;
 
   @override
   Widget build(BuildContext context) {
     return Stack(
       fit: StackFit.expand,
       children: [
+        if (glow)
+          Align(
+            alignment: const Alignment(0, -0.2),
+            child: FractionallySizedBox(
+              widthFactor: 0.62,
+              child: AspectRatio(
+                aspectRatio: 1,
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    boxShadow: [
+                      BoxShadow(
+                        color: RateelColors.gold.withValues(alpha: 0.25),
+                        blurRadius: u * 2.2,
+                        spreadRadius: u * 0.6,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
         Image.asset(
           _blankGold,
           fit: BoxFit.contain,
@@ -668,18 +698,33 @@ class _TabBar extends StatelessWidget {
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(h / 2),
-                  gradient: const LinearGradient(
+                  // Critic v1 (adjusted target of the glossy reference): 2
+                  // stops, a thin top light, one soft glow; pale gold in the
+                  // light theme.
+                  gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [
-                      RateelColors.setGoldTop,
-                      RateelColors.setGoldBottom,
-                    ],
+                    colors: _p.t > 0.5
+                        ? const [
+                            RateelColors.achLPillTop,
+                            RateelColors.achLPillBottom,
+                          ]
+                        : const [
+                            RateelColors.achPillTop,
+                            RateelColors.achPillBottom,
+                          ],
+                  ),
+                  border: Border(
+                    top: BorderSide(
+                      color: RateelColors.goldHighlight.withValues(alpha: 0.6),
+                      width: math.max(1.0, u * 0.12),
+                    ),
                   ),
                   boxShadow: [
                     BoxShadow(
-                      color: RateelColors.gold.withValues(alpha: 0.22),
+                      color: RateelColors.gold.withValues(alpha: 0.25),
                       blurRadius: u * 1.4,
+                      offset: Offset(0, u * 0.3),
                     ),
                   ],
                 ),
@@ -705,7 +750,7 @@ class _TabBar extends StatelessWidget {
 
   Widget _tabContent(int i, bool on) {
     final color = on
-        ? RateelColors.countText
+        ? _p.c(RateelColors.countText, RateelColors.achLPillInk)
         : _p.c(const Color(0xFFF4EAD0), RateelColors.pracLGlyph);
     final icon = _icons[i];
     return Center(
@@ -930,8 +975,8 @@ class _PagerState extends State<_Pager> {
                             padding: EdgeInsets.symmetric(horizontal: u * 1.15),
                             child: AnimatedContainer(
                               duration: const Duration(milliseconds: 250),
-                              width: u * 2.3,
-                              height: u * 2.3,
+                              width: u * 2.6,
+                              height: u * 2.6,
                               decoration: BoxDecoration(
                                 shape: BoxShape.circle,
                                 color: i == _page
@@ -1222,24 +1267,34 @@ class _AchievementCardState extends State<_AchievementCard> {
         ? _CardState.progress
         : _CardState.locked;
     final radius = u * 3.4;
-    final (fillTop, fillBottom) = switch (state) {
-      _CardState.locked when light => (
+    // Critic v1: 2–3 stop fills (edge-lit in the dark, −3 % at the bottom in
+    // the light theme).
+    final fill = switch (state) {
+      _CardState.locked when light => const [
         RateelColors.achLLockedFill,
-        RateelColors.achLLockedFill,
-      ),
-      _CardState.earned when light => (
-        RateelColors.achLDoneFill,
-        RateelColors.achLDoneFill,
-      ),
-      _ when light => (RateelColors.pracLTileTop, RateelColors.pracLTileBottom),
-      _CardState.locked => (RateelColors.achLockedFill, RateelColors.cardMid),
-      _ => (RateelColors.cardTop, RateelColors.cardMid),
+        Color(0xFFEFE7DE),
+      ],
+      _CardState.earned when light => const [
+        Color(0xFFF7FAE6),
+        Color(0xFFEEF6E0),
+      ],
+      _ when light => const [Color(0xFFFEF4E5), Color(0xFFF7EAD3)],
+      _CardState.locked => const [
+        Color(0xFF0C3F28),
+        Color(0xFF0D2E1F),
+        Color(0xFF1A3523),
+      ],
+      _ => const [
+        RateelColors.achCardTop,
+        RateelColors.achCardMid,
+        RateelColors.achCardBottom,
+      ],
     };
     final rim = switch (state) {
       _CardState.earned =>
-        light ? RateelColors.achLDoneRim : RateelColors.achDoneGreen,
+        light ? RateelColors.achLDoneRim : RateelColors.achDoneRimOuter,
       _CardState.progress =>
-        light ? RateelColors.pracLSeparator : RateelColors.achArchGold,
+        light ? RateelColors.achLProgRim : RateelColors.achArchGold,
       _CardState.locked =>
         light ? RateelColors.achLLockedRim : RateelColors.achLockedRim,
     };
@@ -1275,43 +1330,79 @@ class _AchievementCardState extends State<_AchievementCard> {
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        colors: [fillTop, fillBottom],
+                        colors: fill,
                       ),
                       border: Border.all(
                         color: rim.withValues(
-                          alpha: state == _CardState.locked ? 0.8 : 0.9,
+                          alpha: state == _CardState.locked ? 0.8 : 1,
                         ),
-                        width: math.max(1.0, u * 0.24),
+                        width: math.max(1.0, u * (light ? 0.3 : 0.24)),
                       ),
                       boxShadow: [
                         BoxShadow(
                           color: light
-                              ? const Color(0x1F8A5A22)
+                              ? RateelColors.achLCardShadow
                               : Colors.black.withValues(alpha: 0.35),
-                          blurRadius: u * 1.4,
+                          blurRadius: u * (light ? 1.6 : 1.4),
                           offset: Offset(0, u * 0.5),
                         ),
                         if (state != _CardState.locked)
                           BoxShadow(
-                            color: rim.withValues(alpha: light ? 0.18 : 0.22),
-                            blurRadius: u * 1.6,
+                            color:
+                                (state == _CardState.earned && !light
+                                        ? RateelColors.achDoneGreen
+                                        : rim)
+                                    .withValues(alpha: light ? 0.18 : 0.22),
+                            blurRadius: u * 1.2,
                           ),
                       ],
                     ),
                   ),
                 ),
+                // Inner light line of the rim (critic v1: two-line rim).
+                if (state != _CardState.locked)
+                  Positioned.fill(
+                    child: IgnorePointer(
+                      child: Padding(
+                        padding: EdgeInsets.all(u * (light ? 0.3 : 0.24)),
+                        child: DecoratedBox(
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(
+                              radius - u * 0.24,
+                            ),
+                            border: Border.all(
+                              color: switch (state) {
+                                _CardState.earned when !light =>
+                                  RateelColors.achDoneRimInner.withValues(
+                                    alpha: 0.8,
+                                  ),
+                                _CardState.earned => const Color(0xFFCEE8B9),
+                                _ when light => RateelColors.achLProgRimLight,
+                                _ => RateelColors.goldHighlight.withValues(
+                                  alpha: 0.5,
+                                ),
+                              },
+                              width: math.max(1.0, u * 0.12),
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
                 // Earned (dark): the green strip on the left edge.
                 if (state == _CardState.earned && !light)
                   Positioned(
                     left: 0,
                     top: 0,
                     bottom: 0,
-                    width: u * 0.9,
+                    width: u * 0.8,
                     child: ClipRRect(
                       borderRadius: BorderRadius.horizontal(
                         left: Radius.circular(radius),
                       ),
-                      child: const ColoredBox(color: RateelColors.achDoneStrip),
+                      child: const ColoredBox(
+                        color: RateelColors.achDoneStripBright,
+                      ),
                     ),
                   ),
                 // Arch line over the emblem (pokes above the card in light).
@@ -1356,8 +1447,8 @@ class _AchievementCardState extends State<_AchievementCard> {
                   ),
                 ),
                 Positioned(
-                  left: cw / 2 - u * 6.5,
-                  width: u * 13,
+                  left: cw / 2 - u * 7.5,
+                  width: u * 15,
                   top: u * 19.4,
                   height: u * 1.0,
                   child: GoldDivider(u: u * 0.8),
@@ -1365,14 +1456,14 @@ class _AchievementCardState extends State<_AchievementCard> {
                 Positioned(
                   left: u * 2.2,
                   right: u * 2.2,
-                  top: u * 20.6,
-                  height: u * 5.2,
+                  top: u * 20.4,
+                  height: u * 5.6,
                   child: Center(
                     child: state == _CardState.earned
                         ? _Pill(
                             u: u,
-                            width: 24,
-                            height: 4.8,
+                            width: 24.6,
+                            height: 5.3,
                             done: true,
                             child: _DoneLabel(u: u),
                           )
@@ -1387,7 +1478,7 @@ class _AchievementCardState extends State<_AchievementCard> {
                   child: Center(
                     child: _Pill(
                       u: u,
-                      width: 17,
+                      width: 18,
                       height: 5.9,
                       child: _PointsLabel(u: u, text: '${a.reward}'),
                     ),
@@ -1425,17 +1516,37 @@ class _CardArchPainter extends CustomPainter {
       ..cubicTo(w * 0.68, h * 0.25, w * 0.86, h * 0.36, w * 0.86, h * 0.58)
       ..lineTo(w * 0.86, h * 0.86)
       ..cubicTo(w * 0.86, h * 0.96, w * 0.9, h, w, h);
-    if (!light) {
-      canvas.drawPath(
-        Path.from(path)..close(),
-        Paint()
-          ..shader = RadialGradient(
-            center: const Alignment(0, 0.1),
-            radius: 0.7,
-            colors: [color.withValues(alpha: 0.16), const Color(0x00000000)],
-          ).createShader(Offset.zero & size),
-      );
-    }
+    // Critic v1 (adjusted target): a filled glass arch with one soft gold
+    // glow, no 3D bevel.
+    final inside = Path.from(path)..close();
+    canvas.drawPath(
+      path,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = u * 0.6
+        ..color = color.withValues(alpha: 0.18)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, u * 1.2),
+    );
+    canvas.drawPath(
+      inside,
+      Paint()
+        ..shader = RadialGradient(
+          center: const Alignment(0, 0.15),
+          radius: 0.75,
+          colors: light
+              ? [const Color(0x40FFFFFF), const Color(0x00FFFFFF)]
+              : [const Color(0x2E2E8A55), const Color(0x00000000)],
+        ).createShader(Offset.zero & size),
+    );
+    canvas.drawPath(
+      inside,
+      Paint()
+        ..shader = RadialGradient(
+          center: const Alignment(0, 0.1),
+          radius: 0.6,
+          colors: [color.withValues(alpha: 0.14), const Color(0x00000000)],
+        ).createShader(Offset.zero & size),
+    );
     canvas.drawPath(
       path,
       Paint()
@@ -1497,20 +1608,23 @@ class _PointsLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Directionality(
-      textDirection: TextDirection.ltr,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(text, style: readex(u * 3.8, weight: 600, color: _ink)),
-          SizedBox(width: u * 0.9),
-          SvgPicture.asset(
-            'assets/ui/glyphs/star.svg',
-            width: u * 3.6,
-            height: u * 3.6,
-            theme: SvgTheme(currentColor: RateelColors.leaderStar[0]),
-          ),
-        ],
+    return FittedBox(
+      fit: BoxFit.scaleDown,
+      child: Directionality(
+        textDirection: TextDirection.ltr,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Text(text, style: readex(u * 3.8, weight: 600, color: _ink)),
+            SizedBox(width: u * 0.9),
+            SvgPicture.asset(
+              'assets/ui/glyphs/star.svg',
+              width: u * 4.4,
+              height: u * 4.4,
+              theme: SvgTheme(currentColor: RateelColors.leaderStar[0]),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -1522,7 +1636,7 @@ class _DoneLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final green = _p.c(RateelColors.achDoneGreen, RateelColors.achLDoneInk);
+    final green = _p.c(RateelColors.achDoneText, RateelColors.achLDoneInk);
     return FittedBox(
       fit: BoxFit.scaleDown,
       child: Row(
@@ -1662,7 +1776,7 @@ class _PointsTab extends StatelessWidget {
               height: u * 5.2,
               child: Row(
                 children: [
-                  Expanded(child: GoldDivider(u: u * 0.9)),
+                  Expanded(child: _SideLine(u: u, towardRight: true)),
                   SizedBox(width: u * 2.4),
                   Transform.translate(
                     offset: Offset(0, -u * 0.35),
@@ -1672,7 +1786,7 @@ class _PointsTab extends StatelessWidget {
                     ),
                   ),
                   SizedBox(width: u * 2.4),
-                  Expanded(child: GoldDivider(u: u * 0.9)),
+                  Expanded(child: _SideLine(u: u, towardRight: false)),
                 ],
               ),
             ),
@@ -1902,10 +2016,15 @@ class _ActivityCard extends StatelessWidget {
         : a.daysAgo == 2
         ? 'منذ يومين'
         : 'منذ ${a.daysAgo} أيام';
-    final icon = switch (a.kind) {
-      PointsKind.earned => 'assets/ui/icons/quran_rehal_gold.webp',
-      PointsKind.bonus => 'assets/ui/icons/trophy_gold_01.webp',
-      PointsKind.spent => 'assets/ui/icons/coin_gold.webp',
+    // By source (critic v1). Test = document until the clipboard (A3),
+    // bonus = trophy until the gift (A1) arrive.
+    final icon = switch (a.from) {
+      ActivitySource.lesson ||
+      ActivitySource.course => 'assets/ui/icons/quran_rehal_gold.webp',
+      ActivitySource.test => 'assets/ui/icons/document_01.webp',
+      ActivitySource.challenge => 'assets/ui/icons/flame_gold_01.webp',
+      ActivitySource.bonus => 'assets/ui/icons/trophy_gold_01.webp',
+      ActivitySource.spent => 'assets/ui/leaderboard/coins_gold.webp',
     };
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -1914,15 +2033,28 @@ class _ActivityCard extends StatelessWidget {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: light
-              ? const [RateelColors.pracLTileTop, RateelColors.pracLTileBottom]
-              : const [RateelColors.cardTop, RateelColors.cardMid],
+              ? const [Color(0xFFFFFDF8), RateelColors.pracLTileBottom]
+              : const [
+                  RateelColors.achCardTop,
+                  RateelColors.achCardMid,
+                  RateelColors.achCardBottom,
+                ],
         ),
         border: Border.all(
           color: p
               .c(RateelColors.achArchGold, RateelColors.pracLTileRim)
-              .withValues(alpha: light ? 1 : 0.7),
-          width: math.max(1.0, u * 0.2),
+              .withValues(alpha: light ? 1 : 0.85),
+          width: math.max(1.0, u * 0.22),
         ),
+        boxShadow: [
+          BoxShadow(
+            color: light
+                ? const Color(0x1A8A5A22)
+                : RateelColors.achArchGold.withValues(alpha: 0.18),
+            blurRadius: u * 1.4,
+            offset: Offset(0, light ? u * 0.4 : 0),
+          ),
+        ],
       ),
       child: Directionality(
         textDirection: TextDirection.rtl,
@@ -1930,8 +2062,8 @@ class _ActivityCard extends StatelessWidget {
           children: [
             SizedBox(width: u * 2.4),
             SizedBox(
-              width: u * 10.5,
-              height: u * 12.5,
+              width: u * 11.0,
+              height: u * 13.4,
               child: Stack(
                 fit: StackFit.expand,
                 children: [
@@ -1947,10 +2079,10 @@ class _ActivityCard extends StatelessWidget {
                   ),
                   Padding(
                     padding: EdgeInsets.fromLTRB(
-                      u * 2.6,
-                      u * 4.2,
-                      u * 2.6,
-                      u * 1.6,
+                      u * 1.4,
+                      u * 3.0,
+                      u * 1.4,
+                      u * 1.2,
                     ),
                     child: Image.asset(icon, fit: BoxFit.contain),
                   ),
@@ -2055,11 +2187,11 @@ class _CollectionTab extends StatelessWidget {
                       offset: Offset(0, -u * 0.3),
                       child: Text(
                         'المجموعة  \u2066$earned\u2009/\u2009${items.length}\u2069',
-                        style: readex(u * 3.4, weight: 600, color: _ink),
+                        style: readex(u * 3.6, weight: 680, color: _ink),
                       ),
                     ),
                     SizedBox(width: u * 3),
-                    Expanded(child: GoldDivider(u: u * 0.9)),
+                    Expanded(child: _SideLine(u: u, towardRight: false)),
                   ],
                 ),
               ),
@@ -2067,25 +2199,39 @@ class _CollectionTab extends StatelessWidget {
             Positioned(
               left: 0,
               right: 0,
-              top: u * 4.2,
+              top: u * 3.4,
               bottom: 0,
-              child: ScrollConfiguration(
-                behavior: const DragScroll(),
-                child: GridView.builder(
-                  physics: const BouncingScrollPhysics(),
-                  padding: EdgeInsets.fromLTRB(padL, u * 0.6, padR, u * 4),
-                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: cols,
-                    crossAxisSpacing: gap,
-                    mainAxisSpacing: gap,
-                    childAspectRatio: tileW / (u * 22.0),
-                  ),
-                  itemCount: items.length,
-                  itemBuilder: (context, i) => RepaintBoundary(
-                    child: _CollectionTile(
-                      u: u,
-                      item: items[i],
-                      onTap: () => onOpen(items[i]),
+              // Critic v1: the next row fades out at the bottom (scrollable).
+              child: ShaderMask(
+                blendMode: BlendMode.dstIn,
+                shaderCallback: (r) => LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  stops: [0, (r.height - u * 4) / r.height, 1],
+                  colors: const [
+                    Color(0xFF000000),
+                    Color(0xFF000000),
+                    Color(0x00000000),
+                  ],
+                ).createShader(r),
+                child: ScrollConfiguration(
+                  behavior: const DragScroll(),
+                  child: GridView.builder(
+                    physics: const BouncingScrollPhysics(),
+                    padding: EdgeInsets.fromLTRB(padL, u * 0.6, padR, u * 4),
+                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                      crossAxisCount: cols,
+                      crossAxisSpacing: gap,
+                      mainAxisSpacing: gap,
+                      childAspectRatio: tileW / (u * 22.0),
+                    ),
+                    itemCount: items.length,
+                    itemBuilder: (context, i) => RepaintBoundary(
+                      child: _CollectionTile(
+                        u: u,
+                        item: items[i],
+                        onTap: () => onOpen(items[i]),
+                      ),
                     ),
                   ),
                 ),
@@ -2103,7 +2249,7 @@ const _rarityColors = {
   Rarity.common: (Color(0xFFB9C4BC), Color(0xFF8A7A68)),
   Rarity.uncommon: (Color(0xFF6FD08C), Color(0xFF2F9A4A)),
   Rarity.rare: (Color(0xFF6FB6F2), Color(0xFF2F78C2)),
-  Rarity.epic: (Color(0xFFB98CF0), Color(0xFF8445C8)),
+  Rarity.epic: (Color(0xFFB98CF0), Color(0xFF5A2596)),
   Rarity.legendary: (Color(0xFFF2B623), Color(0xFFB57B06)),
 };
 
@@ -2132,7 +2278,7 @@ class _CollectionTile extends StatelessWidget {
     );
     final rim = item.earned
         ? p.c(RateelColors.achDoneGreen, RateelColors.achLDoneRim)
-        : p.c(RateelColors.achArchGold, RateelColors.pracLTileRim);
+        : p.c(RateelColors.achArchGold, RateelColors.achLLockedTileRim);
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
@@ -2163,8 +2309,14 @@ class _CollectionTile extends StatelessWidget {
           boxShadow: [
             if (item.earned)
               BoxShadow(
-                color: rim.withValues(alpha: light ? 0.15 : 0.2),
-                blurRadius: u * 1.4,
+                color: rim.withValues(alpha: light ? 0.18 : 0.2),
+                blurRadius: u * (light ? 1.2 : 1.4),
+              ),
+            if (light && !item.earned)
+              BoxShadow(
+                color: const Color(0x148A5A22),
+                blurRadius: u * 1.2,
+                offset: Offset(0, u * 0.3),
               ),
           ],
         ),
@@ -2194,10 +2346,10 @@ class _CollectionTile extends StatelessWidget {
                 ),
               ),
               Positioned(
-                left: b.maxWidth / 2 - u * 5.0,
-                width: u * 10.0,
-                top: u * 2.0,
-                height: u * 10.0,
+                left: b.maxWidth / 2 - u * 5.5,
+                width: u * 11.0,
+                top: u * 1.6,
+                height: u * 11.0,
                 child: item.earned ? img : _LockedMedal(asset: item.startImage),
               ),
               Positioned(
@@ -2219,11 +2371,11 @@ class _CollectionTile extends StatelessWidget {
               Positioned(
                 left: 0,
                 right: 0,
-                top: u * 16.8,
-                height: u * 3.8,
+                top: u * 16.6,
+                height: u * 4.1,
                 child: Center(
                   child: Container(
-                    padding: EdgeInsets.symmetric(horizontal: u * 2.6),
+                    padding: EdgeInsets.symmetric(horizontal: u * 3.0),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(u * 1.9),
                       color: rc.withValues(alpha: light ? 0.12 : 0.16),
@@ -2376,4 +2528,69 @@ class _DetailDialog extends StatelessWidget {
       ),
     );
   }
+}
+
+/// One gold line that is bright at the [towardRight] end (next to a title)
+/// and fades outward, with a small diamond at the bright end (critic v1:
+/// 0.3u thick, fading over ≈ 29u).
+class _SideLine extends StatelessWidget {
+  const _SideLine({required this.u, required this.towardRight});
+  final double u;
+  final bool towardRight;
+
+  @override
+  Widget build(BuildContext context) {
+    final gold = _p.c(RateelColors.dividerMid, RateelColors.pracLSeparator);
+    return SizedBox(
+      height: u * 1.6,
+      child: CustomPaint(
+        painter: _SideLinePainter(u: u, right: towardRight, color: gold),
+      ),
+    );
+  }
+}
+
+class _SideLinePainter extends CustomPainter {
+  _SideLinePainter({required this.u, required this.right, required this.color});
+  final double u;
+  final bool right;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final cy = size.height / 2;
+    final d = u * 0.6; // half diagonal of the diamond
+    final inner = right ? size.width - d : d;
+    final len = math.min(size.width - d * 2, u * 29);
+    final outer = right ? inner - len : inner + len;
+    final line = Rect.fromLTRB(
+      math.min(inner, outer),
+      cy - u * 0.15,
+      math.max(inner, outer),
+      cy + u * 0.15,
+    );
+    canvas.drawRect(
+      line,
+      Paint()
+        ..shader = LinearGradient(
+          begin: right ? Alignment.centerRight : Alignment.centerLeft,
+          end: right ? Alignment.centerLeft : Alignment.centerRight,
+          colors: [color, color.withValues(alpha: 0)],
+        ).createShader(line),
+    );
+    final c = Offset(inner, cy);
+    canvas.drawPath(
+      Path()
+        ..moveTo(c.dx - d, cy)
+        ..lineTo(c.dx, cy - d)
+        ..lineTo(c.dx + d, cy)
+        ..lineTo(c.dx, cy + d)
+        ..close(),
+      Paint()..color = color,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_SideLinePainter old) =>
+      old.u != u || old.right != right || old.color != color;
 }

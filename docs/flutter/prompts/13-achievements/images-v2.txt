@@ -1,0 +1,52 @@
+Screen 13 redesign: asset prompts from critic-redesign-v1 (2026-11-28). Pasted in the chat, one block each.
+Save the PNGs in docs/design-assets/achievements/ as a1_gift.png, a2_coin_stack.png, a3_clipboard.png, a4_ribbon_light.png, a5_locked_medal_light.png, a6_star_frame_{dark,light}.png, a7_arch.png, a8_mosque.png.
+
+
+Attach order for every prompt: the app screenshots first, the redesign reference last «only for the idea».
+Dark set: `docs/flutter/app-references/app-27-badges.webp`, `app-11-leaderboard.webp`, `app-03-courses.webp`.
+Light set: `docs/flutter/app-references/app-08-reading-light.webp`, `app-10-test-results-light.webp`,
+`docs/flutter/screens/31-daily-practice/reference-a-practice-light.webp`, `docs/flutter/screens/30-onboarding/reference-a-welcome-light.webp`.
+Every image is keyed from magenta with the existing tools (`tools/assets/badge_assets.py`-style) and logged in `ASSETS.md`.
+
+**A1, gift icon (bonus «المكافآت», daily-bonus activity)**: attach app-27-badges.webp, app-11-leaderboard.webp,
+`app_flutter/assets/ui/icons/trophy_gold_01.webp` (for the gold), then `screens/13-achievements/redesign-b-points-dark.webp` (only for the idea).
+```
+One single object, centred, large in the frame, high resolution (2048x2048), on a flat pure magenta #FF00FF background, no shadow on the background. Same style as the attached app screenshots, do not invent a new style: the same polished golds, the same soft bevel and lighting as the gold trophy icon of image 3. A small gift box seen from the front and slightly above: a gold box with a gold lid, a flat dark emerald green ribbon (#0E5A34) crossing it vertically and horizontally, and a neat bow of the same green ribbon on top. Flat illustration with soft shading, not glossy, not photographic. Perfectly symmetrical. No text, no digits, no watermark.
+```
+
+**A2, coin stack icon (spent «المستخدمة»)**: attach app-27-badges.webp, app-11-leaderboard.webp, `app_flutter/assets/ui/leaderboard/coins_gold.webp` and `app_flutter/assets/ui/icons/coin_gold.webp`, then `redesign-b-points-dark.webp` (only for the idea).
+```
+One single object, centred, large in the frame, high resolution (2048x2048), on a flat pure magenta #FF00FF background, no shadow on the background. Same style as the attached app screenshots, do not invent a new style: exactly the same gold coins as images 3 and 4 (same gold, same rim, same soft bevel). A single neat stack of three gold coins lying flat, seen slightly from above, the stack centred, no other objects. Flat illustration with soft shading, not glossy. No text, no digits, no symbols on the coins, no watermark.
+```
+
+**A3, clipboard with check (test passed activity)**: attach app-27-badges.webp, app-03-courses.webp, `app_flutter/assets/ui/icons/quran_rehal_gold.webp`, then `redesign-b-points-dark.webp` (only for the idea: the left activity card).
+```
+One single object, centred, large in the frame, high resolution (2048x2048), on a flat pure magenta #FF00FF background, no shadow on the background. Same style as the attached app screenshots, do not invent a new style: same gold and the same soft bevel as the gold Quran-on-stand icon of image 3. A clipboard seen from the front: gold clip at the top, a cream sheet with two short thin gold lines, and a large bright green check mark (#2FCB6A) in the middle of the sheet. Flat illustration with soft shading, not glossy, upright, symmetrical. No text, no digits, no watermark.
+```
+
+**A4, light title ribbon (level page, light theme)**: attach the light set, the current dark ribbon of the level page (crop `screens/13-achievements/critic-redesign-v1/d-light-ribbon.jpg`, bottom half), then `screens/13-achievements/redesign-d-level-light.webp` (only for the idea).
+```
+One single object, centred, large in the frame, high resolution (2048x2048), on a flat pure magenta #FF00FF background, no shadow on the background. Same style as the attached app screenshots, do not invent a new style. Recreate EXACTLY the shape, proportions and folds of the gold-edged banner ribbon of image 5 (a wide horizontal ribbon with a slightly curved centre band and two folded tails), but for a light theme: the centre band and the tails are warm ivory cream (#FFF6E2 to #F6E6C4, gentle vertical gradient), edged with a thin polished gold border (#D9A93F with a light #FFE9A8 highlight), the inner side of the folds a slightly darker cream (#EBD3A6). The centre band is completely EMPTY (no text). Soft, flat shading, not glossy, no 3D extrusion. No text, no digits, no watermark.
+```
+
+**A5, locked medal, light-theme variant**: attach the light set, `app_flutter/assets/ui/badges/l1.webp` (the current locked medal), `app_flutter/assets/ui/badges/m01.webp`, then `redesign-c-collection-light.webp` (only for the idea: the silver locked medals).
+```
+One single object, centred, large in the frame, high resolution (2048x2048), on a flat pure magenta #FF00FF background, no shadow on the background. Same style as the attached app screenshots, do not invent a new style. Recreate EXACTLY the locked medal of image 5 (same scalloped disc, same laurel, same ribbon, same padlock, same size and position of every part, same soft bevel) but in light colours for a cream page: the disc and laurel in soft warm silver-beige (#D9CFC3 to #B8AA9A), the ribbon in a muted sage green (#9DB59A), the padlock in warm white (#FFFBF2) with a thin taupe outline (#8C7B6A). Gentle contrast, no dark areas, matte, not glossy. No text, no digits, no watermark.
+```
+
+**A6, star frame (summary tiles of النقاط, row icons of the level page), dark and light**: attach app-27-badges.webp, app-11-leaderboard.webp, app-03-courses.webp (light: the light set), then `redesign-b-points-dark.webp` / `redesign-d-level-light.webp` (only for the idea).
+```
+One single object, centred, large in the frame, high resolution (2048x2048), on a flat pure magenta #FF00FF background, no shadow on the background. Same style as the attached app screenshots, do not invent a new style. An empty decorative frame: a twelve-pointed Islamic star with slightly rounded tips, drawn as a polished gold outline (#E2A51E with a thin light #FFDA6B inner line, the same golds as the app's gold rims), with a flat dark emerald inside (#063A27) that is completely EMPTY. Front view, perfectly symmetrical, soft flat bevel only, not glossy. No text, no digits, no watermark.
+(Light variant, second image: same frame with a warm cream inside #FFF3D6 and the gold outline #D9A93F.)
+```
+
+**A7, filled arch frame for cards and activity icons (optional, only if the code arch with fill + glow cannot match)**: attach app-27-badges.webp, app-03-courses.webp, then `redesign-a-achievements-dark.webp` (only for the idea).
+```
+One single object, centred, large in the frame, high resolution (2048x2048), on a flat pure magenta #FF00FF background, no shadow on the background. Same style as the attached app screenshots, do not invent a new style. An empty onion-dome arch window (mihrab shape), open at the bottom: a thin polished gold outline (#E9B743) and inside a soft translucent emerald glow (#1B5A36 at the centre fading to #063A27 at the edges), completely EMPTY. Front view, symmetrical, flat with one soft glow, not glossy. No text, no digits, no watermark.
+```
+
+**A8, header mosque (optional)**: first check `assets/ui/decor/mosque_v2_dark.webp` / `mosque_v2_light.webp`; if neither has one minaret + one large dome, attach app-14-coming-soon.webp, app-11-leaderboard.webp, then `redesign-b-points-dark.webp` (only for the idea).
+```
+One single object, centred, large in the frame, high resolution (2048x2048), on a flat pure magenta #FF00FF background, no shadow on the background. Same style as the attached app screenshots, do not invent a new style. A flat mosque silhouette in a single soft green (#3C6B44 fading to #12442A at the base): one slender minaret on the left with a small onion top and a balcony, one large onion dome on the right with a small crescent finial, a low base wall, two tiny domes at the foot. Flat silhouette with a gentle vertical gradient only, no details, no outline. No text, no digits, no watermark.
+```
+
