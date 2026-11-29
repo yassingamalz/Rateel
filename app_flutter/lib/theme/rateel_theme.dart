@@ -796,11 +796,15 @@ class RateelLight {
   static const cardRim = RateelColors.readLCardRim; // #E6D6C2
   static const cardRimSide = RateelColors.readLCardRimSide; // #CBAC93
   static const ink = RateelColors.readLInk; // #341E06
+  static const inkSoft = Color(0xFF5E3C1B); // descriptions (= 31 `pracLInk`)
+  static const pillFill = RateelColors.readLBadgeFill; // #FCF4E8
   static const title = RateelColors.readLTitle; // copper #A17550
+  static const titleDeep = Color(0xFF8A5F3C); // bottom of big title gradients
   static const copper = RateelColors.readLCopper; // #C99561
   static const mosque = RateelColors.readLMosque;
   static const lattice = RateelColors.readLLattice;
   static const gold = Color(0xFFD9A441); // deeper gold that reads on cream
+  static const track = RateelColors.readLDotOff; // unlit path / progress track
   // Side rail and open menu.
   static const railPanel = Color(0xFFFEF4E8);
   static const railEdge = Color(0xFFC19C78); // thin line on the content side

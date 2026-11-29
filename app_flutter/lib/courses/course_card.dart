@@ -66,6 +66,9 @@ class CourseCard extends StatefulWidget {
 class _CourseCardState extends State<CourseCard> {
   bool _down = false;
 
+  /// Theme position (0 dark, 1 light), set at every build (LIGHT-THEME.md).
+  AppPal _p = const AppPal(0);
+
   // Settings «حجم الخط» (screen 23) does not apply here: course cards are fixed art compositions
   // sized in u (owner to confirm, 2026-11-26).
   @override
@@ -73,6 +76,8 @@ class _CourseCardState extends State<CourseCard> {
       MediaQuery.withNoTextScaling(child: Builder(builder: _build));
 
   Widget _build(BuildContext context) {
+    _p = appPal(context);
+    final p = _p;
     final u = widget.u;
     final c = widget.course;
     final t = widget.unlock;
@@ -99,11 +104,14 @@ class _CourseCardState extends State<CourseCard> {
               boxShadow: [
                 // 1.5 px dark contact line under the card.
                 BoxShadow(
-                  color: RateelColors.cardContact,
+                  color: p.c(RateelColors.cardContact, RateelLight.cardRimSide),
                   offset: Offset(0, u * 0.18),
                 ),
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.40),
+                  color: p.c(
+                    Colors.black.withValues(alpha: 0.40),
+                    RateelLight.railShade.withValues(alpha: 0.14),
+                  ),
                   blurRadius: u * 2.2,
                   offset: Offset(0, u * 0.6),
                 ),
@@ -124,35 +132,37 @@ class _CourseCardState extends State<CourseCard> {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  const DecoratedBox(
+                  DecoratedBox(
                     decoration: BoxDecoration(
                       gradient: LinearGradient(
                         begin: Alignment.topCenter,
                         end: Alignment.bottomCenter,
-                        stops: [0, 0.5, 0.72, 1],
+                        stops: const [0, 0.5, 0.72, 1],
                         colors: [
-                          RateelColors.cardTop,
-                          RateelColors.cardMid,
-                          RateelColors.cardLow,
-                          RateelColors.cardBottom,
+                          p.c(RateelColors.cardTop, RateelLight.cardTop),
+                          p.c(RateelColors.cardMid, RateelLight.cardMid),
+                          p.c(RateelColors.cardLow, RateelLight.cardMid),
+                          p.c(RateelColors.cardBottom, RateelLight.cardBottom),
                         ],
                       ),
                     ),
                   ),
-                  // Glass sheen: edges slightly lighter than the middle.
-                  const DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        stops: [0, 0.15, 0.85, 1],
-                        colors: [
-                          Color(0x400A4A36),
-                          Color(0x000A4A36),
-                          Color(0x000A4A36),
-                          Color(0x400A4A36),
-                        ],
+                  // Glass sheen: edges slightly lighter than the middle
+                  // (dark only).
+                  if (!p.light)
+                    const DecoratedBox(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          stops: [0, 0.15, 0.85, 1],
+                          colors: [
+                            Color(0x400A4A36),
+                            Color(0x000A4A36),
+                            Color(0x000A4A36),
+                            Color(0x400A4A36),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
                   _pattern(u),
                   if (widget.artSet != null) _art(u),
                   if (lockedOpacity > 0)
@@ -200,8 +210,11 @@ class _CourseCardState extends State<CourseCard> {
           child: SvgPicture.asset(
             'assets/ui/decor/card_pattern.svg',
             fit: BoxFit.fill,
-            colorFilter: const ColorFilter.mode(
-              RateelColors.cardPattern,
+            colorFilter: ColorFilter.mode(
+              _p.c(
+                RateelColors.cardPattern,
+                RateelLight.lattice.withValues(alpha: 0.7),
+              ),
               BlendMode.srcIn,
             ),
           ),
@@ -228,7 +241,12 @@ class _CourseCardState extends State<CourseCard> {
 
   Widget _rim(double u, BorderRadius radius, double t) => IgnorePointer(
     child: CustomPaint(
-      painter: _RimPainter(radius: radius.topLeft.x, t: t, u: u),
+      painter: _RimPainter(
+        radius: radius.topLeft.x,
+        t: t,
+        u: u,
+        light: _p.t,
+      ),
     ),
   );
 
@@ -290,8 +308,11 @@ class _CourseCardState extends State<CourseCard> {
               style: readex(
                 u * 4.4,
                 weight: 560,
-                color: titleCream,
-              ).copyWith(height: 1.15, shadows: titleShadows(u)),
+                color: _p.c(titleCream, RateelLight.ink),
+              ).copyWith(
+                height: 1.15,
+                shadows: _p.light ? null : titleShadows(u),
+              ),
             ),
             Padding(
               padding: EdgeInsetsDirectional.only(
@@ -304,6 +325,12 @@ class _CourseCardState extends State<CourseCard> {
                 width: u * 22,
                 height: u * 2.2,
                 fit: BoxFit.fill,
+                colorFilter: _p.light
+                    ? const ColorFilter.mode(
+                        RateelLight.copper,
+                        BlendMode.srcIn,
+                      )
+                    : null,
               ),
             ),
             Text(
@@ -315,7 +342,7 @@ class _CourseCardState extends State<CourseCard> {
               style: readex(
                 u * 3.0,
                 weight: 340,
-                color: RateelColors.cream,
+                color: _p.c(RateelColors.cream, RateelLight.inkSoft),
               ).copyWith(height: 4.3 / 3.0),
             ),
           ],
@@ -369,9 +396,12 @@ class _CourseCardState extends State<CourseCard> {
         height: u * 6.1,
         child: Container(
           decoration: BoxDecoration(
-            color: RateelColors.pillFill,
+            color: _p.c(RateelColors.pillFill, RateelLight.pillFill),
             borderRadius: BorderRadius.circular(u * 3.05),
-            border: Border.all(color: RateelColors.gold, width: u * 0.23),
+            border: Border.all(
+              color: _p.c(RateelColors.gold, RateelLight.gold),
+              width: u * 0.23,
+            ),
           ),
           // Reference: ~16 px from the rim to the star, ~20 px from the text to
           // the left rim; the text scales down rather than touch the rim
@@ -415,7 +445,7 @@ class _CourseCardState extends State<CourseCard> {
                       style: readex(
                         u * 3.0,
                         weight: 400,
-                        color: RateelColors.gold,
+                        color: _p.c(RateelColors.gold, RateelLight.title),
                       ).copyWith(height: 1),
                     ),
                   ),
@@ -438,9 +468,9 @@ class _CourseCardState extends State<CourseCard> {
         child: Container(
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: RateelColors.playFill,
+            color: _p.c(RateelColors.playFill, RateelLight.pillFill),
             border: Border.all(
-              color: RateelColors.goldHighlight,
+              color: _p.c(RateelColors.goldHighlight, RateelLight.gold),
               width: u * 0.3,
             ),
           ),
@@ -468,7 +498,7 @@ class _CourseCardState extends State<CourseCard> {
         height: u * 1.4,
         child: Container(
           decoration: BoxDecoration(
-            color: RateelColors.progressTrack,
+            color: _p.c(RateelColors.progressTrack, RateelLight.track),
             borderRadius: BorderRadius.circular(u * 0.7),
           ),
           alignment: Alignment.centerLeft,
@@ -501,7 +531,7 @@ class _CourseCardState extends State<CourseCard> {
             style: readex(
               u * 2.7,
               weight: 400,
-              color: RateelColors.label,
+              color: _p.c(RateelColors.label, RateelLight.ink),
             ).copyWith(height: 1),
           ),
         ),
@@ -602,8 +632,8 @@ class _CourseCardState extends State<CourseCard> {
             style: readex(
               u * 5.3,
               weight: 560,
-              color: titleCream,
-            ).copyWith(height: 1, shadows: titleShadows(u)),
+              color: _p.c(titleCream, RateelLight.ink),
+            ).copyWith(height: 1, shadows: _p.light ? null : titleShadows(u)),
           ),
         ),
       ),
@@ -622,16 +652,23 @@ class _CourseCardState extends State<CourseCard> {
       width: width,
       top: centerY - 1,
       height: 2,
-      child: const DecoratedBox(
+      child: DecoratedBox(
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            stops: [0, 0.35, 0.85, 1],
-            colors: [
-              Color(0x00F2B623),
-              RateelColors.gold,
-              RateelColors.goldHighlight,
-              Color(0x00F2B623),
-            ],
+            stops: const [0, 0.35, 0.85, 1],
+            colors: _p.light
+                ? const [
+                    Color(0x00C99561),
+                    RateelLight.copper,
+                    RateelLight.gold,
+                    Color(0x00C99561),
+                  ]
+                : const [
+                    Color(0x00F2B623),
+                    RateelColors.gold,
+                    RateelColors.goldHighlight,
+                    Color(0x00F2B623),
+                  ],
           ),
         ),
       ),
@@ -659,7 +696,7 @@ class _CourseCardState extends State<CourseCard> {
         style: readex(
           u * 3.4,
           weight: 340,
-          color: RateelColors.cream,
+          color: _p.c(RateelColors.cream, RateelLight.inkSoft),
         ).copyWith(height: lineH / (u * 3.4)),
       ),
     );
@@ -671,10 +708,18 @@ class _CourseCardState extends State<CourseCard> {
 /// (cardRimGold 1.6 px outside, cardRimGoldInner 2.4 px inside). [t] blends
 /// them.
 class _RimPainter extends CustomPainter {
-  _RimPainter({required this.radius, required this.t, required this.u});
+  _RimPainter({
+    required this.radius,
+    required this.t,
+    required this.u,
+    this.light = 0,
+  });
 
   final double radius;
   final double t;
+
+  /// Theme position: the locked emerald rim becomes the tan card rim of 08.
+  final double light;
 
   /// 1% of the screen height: rim widths scale with the screen (owner,
   /// 2026-11-21: fixed pixels looked far too thick on the phone).
@@ -696,9 +741,21 @@ class _RimPainter extends CustomPainter {
             end: Alignment.bottomCenter,
             stops: const [0, 0.85, 1],
             colors: [
-              RateelColors.cardRimTop.withValues(alpha: 1 - t),
-              RateelColors.cardRim.withValues(alpha: 1 - t),
-              RateelColors.cardRimBottom.withValues(alpha: 1 - t),
+              Color.lerp(
+                RateelColors.cardRimTop,
+                RateelLight.cardRim,
+                light,
+              )!.withValues(alpha: 1 - t),
+              Color.lerp(
+                RateelColors.cardRim,
+                RateelLight.cardRim,
+                light,
+              )!.withValues(alpha: 1 - t),
+              Color.lerp(
+                RateelColors.cardRimBottom,
+                RateelLight.cardRimSide,
+                light,
+              )!.withValues(alpha: 1 - t),
             ],
           ).createShader(rect),
       );
@@ -723,5 +780,5 @@ class _RimPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_RimPainter old) =>
-      old.t != t || old.radius != radius || old.u != u;
+      old.t != t || old.radius != radius || old.u != u || old.light != light;
 }
