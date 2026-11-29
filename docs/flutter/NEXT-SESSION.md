@@ -8,7 +8,19 @@ together, never tested on the phone yet). Still open: **screen 09** on `flutter/
 first: docs conflict only by appended rows).
 
 **Next steps (owner, 2026-11-29), in this order**
-1. **Owner's verdict on APK 1.0.739**: 13 (dark + light) and the light theme on every screen. Fixes on a new branch from `master`.
+1. **Owner's verdict on APK 1.0.739, screen by screen, dark and light** (owner, 2026-11-29: «everything I approved is to
+   confirm, the rest still to approve»). Go through the list with the owner, record each verdict in `DECISIONS.md` /
+   `SCREENS.md`; fixes on a new branch from `master`.
+   - **Approved before, to confirm** (approved in dark; light theme approved on the review sheets, never on the phone):
+     01 splash, 02 lesson top bar, 03 courses, 04 side rail and menu, 05 units, 06 lessons, 07 video lesson, 08 reading lesson,
+     10 / 10b test lesson with 25 results, 11 leaderboard, 12 daily challenges, 14 coming soon, 22 listening lesson,
+     23 settings, 24 end of lesson, 27 badges, 29 profile.
+   - **Never approved, to approve**: **13 achievements** (with 26 points tab, level page, detail sheet), **28 help overlay**
+     (reading lesson, pause → «؟»), **30 onboarding** (first start; reset progress in 23 to see it again), **31 daily
+     practice** (rail «التدريب», reminder popup), the **24 / 29 fixes** (end card only after test 10 / listening 22; rail icon
+     leaves 29 and the sub-screens), the **light theme on the phone**, and **09 recitation** (not in `master`: its own APK
+     from PR #78 when the owner wants it).
+   - Postponed, nothing to approve now: 15–21 guided lesson.
 2. **Light parts of 13**: its detail sheet light; 11 / 27 ribbon → `achievements/ribbon_light.webp`; check 13's light against the
    app's light (dark-brown flat titles `titleInk`, gold rims, `appPal`).
 3. **Screen 09**: owner's phone test, then merge PR #78 when asked (E5 below needs it).
@@ -37,8 +49,9 @@ first: docs conflict only by appended rows).
 ```
 Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel), da master. Leggi CLAUDE.md e i file che indica, poi
 docs/flutter/NEXT-SESSION.md (prima sezione) e docs/flutter/LIGHT-THEME.md (§0). Controlla la modalità GitHub (A o B).
-La 13 e il tema chiaro sono in master: ti dico il verdetto sull'APK 1.0.739 e correggiamo quello che serve, poi le parti
-chiare della 13. Dopo facciamo gli easy win E1–E5 (E5 dopo il merge della 09). Chiedimi prima di lanciare il critic.
+La 13 e il tema chiaro sono in master. Con l'APK 1.0.739 verifichiamo insieme tutte le schermate, in scuro e in chiaro:
+quelle che avevo approvato le confermo, le altre (13, 28, 30, 31, correzioni 24/29, tema chiaro) le approvo o ti dico cosa
+correggere. Registra ogni verdetto nei documenti. Poi le parti chiare della 13. Dopo facciamo gli easy win E1–E5 (E5 dopo il merge della 09). Chiedimi prima di lanciare il critic.
 Parlami in italiano, documenti in inglese.
 ```
 
