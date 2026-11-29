@@ -1,4 +1,27 @@
-# Next session (from 2026-11-29 afternoon, after screen 13 redesign, critics v1–v5)
+# Next session (from 2026-11-29 evening: light theme in progress on `flutter/light-theme`)
+
+**State.** `master` = `f01e446`. **`flutter/light-theme`** (from `f01e446`; mode B: delivered as patches, the owner pushes)
+holds the merged light-theme study (`LIGHT-THEME.md`, §0 = status) and the conversion of rail + menu, 03, 05, 06, 12, 23, 14,
+11, 27, 07 (DECISIONS rows of 2026-11-29). **Screen 13** is complete on `flutter/13-achievements` (`2ab6ae0`); its APK for the
+owner's phone test hit Maven Central 429 through the proxy (many retries): if the owner has not received it, build it again
+(`tools/flutter-review/build-apk.sh` on that branch, re-run until it passes).
+
+**Next.** (1) Owner's verdict on 13 → merge 13 into `master` when asked, then `master` into `flutter/light-theme` (13's light
+ribbon for 11 / 27, `achL*`) and convert 13's detail sheet. (2) Owner's answers Q1–Q9 of `LIGHT-THEME.md` (provisional answers
+used so far). (3) Light assets as SVG (`prompts/light-theme/images-v2.txt`) once the owner generates them. (4) 01 splash (Q6).
+(5) APK of the light theme; critic only if the owner asks.
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione) e docs/flutter/LIGHT-THEME.md (§0). Controlla la modalità GitHub (A o B).
+Continuiamo il tema chiaro sul branch flutter/light-theme (se non è su GitHub ti do le patch). Ti dico il verdetto sulla 13 e
+le risposte alle domande Q1–Q9. Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: hand-off of 2026-11-29 afternoon (13 done on its branch, before the light theme)
 
 **State.** `master` = `74c107b` + this hand-off (copied from `flutter/13-achievements` at the owner's request, 2026-11-29; the full
 screen 13 hand-off history is in `NEXT-SESSION.md` on that branch, PR #82). **Screen 13 achievements** (redesign, dark + light) is complete on

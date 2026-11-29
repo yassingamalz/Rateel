@@ -10,6 +10,17 @@ How this was checked: `master` built for the web, every screen captured dark and
 Sheets: `screens/light-theme/study-dark-vs-light-{0..3}.jpg` (left dark, right light),
 `screens/light-theme/study-assets-dark-vs-cream.jpg` (raster assets on the dark background and on cream #F9F1E3).
 
+## 0. Status of the conversion (2026-11-29, owner: «partiamo»)
+Built with Claude's suggestions of section 5 as provisional answers (Q1 08 family, Q3 no new references, Q4 29 / 11 light
+rail, Q5 player dark, Q9 colours only); every step is a row in `DECISIONS.md` and a check image in `screens/light-theme/`.
+- **Done**: base (`RateelThemeT`, `appPal`, `RateelLight`, `rateelLightTheme()`), side rail + open menu, shared background /
+  girih / corners, 03 (+ streak chip), 05, 06, 12, 23, 14, 11, 27, 07, placeholder lesson. Dark theme unchanged (captures
+  compared). `flutter analyze` clean, 41 tests pass.
+- **Open**: 01 splash (Q6); 13 and its detail sheet after the merge of 13 (then 11 / 27 take 13's light ribbon); the light assets
+  L2 (menu caps, hidden in light today), L3 (course lock disc), L4 (video arch), L6 / L7 (14 frame and emblem), L8 (splash
+  wordmark), A1 (background of 14 / 23 / 31; today 30's light background); 12's cream trophy glyph; the green earned tiles of
+  the 27 redesign; owner's answers Q1–Q9 (they may change the values above); critic only if the owner asks.
+
 ## 1. How the light theme works today (code)
 - One setting: `AppSettings.light` (`lib/core/app_settings.dart`) **is** the notifier `readingLight` of lesson 08
   (`lib/lessons/reading_data.dart`), saved as `light` in shared_preferences. The switch is in settings 23 (row «المظهر»).
