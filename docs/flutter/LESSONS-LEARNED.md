@@ -80,3 +80,6 @@ commit whenever the owner corrects the way of working. Newest at the bottom of e
 - **Appending to a doc from a script: read first, then open for writing** (2026-11-29, screen 13). `open(p,'w').write(open(p).read()+x)`
   truncates the file before reading it: `DECISIONS.md`, `STYLE-CONFLICTS.md` and `ASSETS.md` were emptied in two commits and rebuilt
   from the history. After any scripted doc edit, check `git diff --stat` (no large deletions) before committing.
+- **Generated assets are vectors (SVG) from 2026-11-29** (owner). Ask ChatGPT for a clean SVG: flat shapes and linear/radial
+  gradients only, no embedded raster, no filters / blur / masks (flutter_svg ignores them), transparent background. For an
+  element of a reference, crop it from the reference and attach the crop with «recreate exactly» (works better than describing it).

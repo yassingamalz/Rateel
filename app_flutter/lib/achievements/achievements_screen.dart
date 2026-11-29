@@ -1346,7 +1346,8 @@ class _AchievementCardState extends State<_AchievementCard> {
               children: [
                 // Owner review 5: earned = a green card behind, peeking out
                 // 0.9u on the left (`redesign-a`), not a strip inside.
-                if (state == _CardState.earned)
+                // Dark only: the light reference has no tab (owner review 6).
+                if (state == _CardState.earned && !light)
                   Positioned(
                     left: -u * 0.9,
                     top: u * 1.2,
@@ -2165,7 +2166,7 @@ class _CollectionTab extends StatelessWidget {
             Positioned(
               left: 0,
               right: 0,
-              top: u * 3.2, // critic v4: row 2 fully visible
+              top: u * 5.0, // owner review 6: room under «المجموعة»; the grid scrolls
               bottom: 0,
               // Critic v1: the next row fades out at the bottom (scrollable).
               child: ShaderMask(
@@ -2184,7 +2185,7 @@ class _CollectionTab extends StatelessWidget {
                   behavior: const DragScroll(),
                   child: GridView.builder(
                     physics: const BouncingScrollPhysics(),
-                    padding: EdgeInsets.fromLTRB(padL, 0, padR, u * 4),
+                    padding: EdgeInsets.fromLTRB(padL, u * 0.6, padR, u * 4), // cusp visible
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: cols,
                       crossAxisSpacing: gap,

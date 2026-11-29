@@ -193,6 +193,8 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] (owner 2026-11-29: mosque and ribbon fine for now; A9 star done) **Screen 13 asset A8** (header mosque dark + light, one minaret + onion dome on a thin platform): prompt in
       `critic-redesign-v3.md`; then place it on the bar (platform bottom 19.8u) and remove the stop-gap. Optional A9 (8-point row
       frame), A10 / A11 (tile arch as art), bar glass rims (critic v3 point 1).
+- [ ] **Decide later (owner 2026-11-29): «earned» = green** on 13 (cards, tiles, green tab of the dark cards): keep it or change it.
+- [ ] Screen 13: wire the regenerated SVG emblems for the points tab (activity P15–P18, totals P12–P14) when the owner sends them.
 - [ ] Points: one shared ledger (`userPoints`) so that 11, 22 (+10), 27 rewards and 13 read the same number; real data and saving later.
 - [ ] **26 points history lives in 13** (owner, 2026-11-27): the tab «النقاط» (v1 on `claude/flutter-13-achievements-xa7myj`, mock
       ledger) is screen 26; save the points with `ProgressStore` when real points exist.
