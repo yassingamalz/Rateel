@@ -1911,37 +1911,54 @@ class _SummaryTile extends StatelessWidget {
         textDirection: TextDirection.rtl,
         child: Row(
           children: [
-            SizedBox(width: u * 9.0),
+            // Critic v5 (measured on `redesign-b`, mean of the three tiles).
+            SizedBox(width: u * (light ? 4.3 : 7.3)),
             SizedBox(
-              width: u * 11,
-              height: u * 11,
+              width: u * 11.3,
+              height: u * 11.3,
               child: _StarFrame(
                 u: u,
+                padding: _sealPaddingU(kind, light) * u,
                 child: Image.asset(_kindIconOf(kind), fit: BoxFit.contain),
               ),
             ),
             Expanded(
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Directionality(
-                    textDirection: TextDirection.ltr,
-                    child: Text(
-                      '${spent ? '-' : '+'}$value',
-                      style: readex(u * 4.8, weight: 680, color: color),
-                    ),
+              child: Transform.translate(
+                offset: Offset(0, -u * 0.9), // critic v5
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Directionality(
+                        textDirection: TextDirection.ltr,
+                        child: Text(
+                          '${spent ? '-' : '+'}$value',
+                          style: readex(
+                            u * 5.5,
+                            weight: 720,
+                            color: color,
+                          ).copyWith(height: 1.15),
+                        ),
+                      ),
+                      Transform.translate(
+                        offset: Offset(0, -u * 0.6),
+                        child: Text(
+                          _labels[kind]!,
+                          style: readex(
+                            u * 3.4,
+                            weight: 540,
+                            color: _ink,
+                          ).copyWith(height: 1.2),
+                        ),
+                      ),
+                    ],
                   ),
-                  Transform.translate(
-                    offset: Offset(0, -u * 0.1),
-                    child: Text(
-                      _labels[kind]!,
-                      style: readex(u * 3.4, weight: 540, color: _ink),
-                    ),
-                  ),
-                ],
+                ),
               ),
             ),
-            SizedBox(width: u * 4.0),
+            SizedBox(width: u * (light ? 6.0 : 11.0)),
           ],
         ),
       ),
@@ -1949,12 +1966,24 @@ class _SummaryTile extends StatelessWidget {
   }
 }
 
+/// Icon padding inside the seal, per kind (critic v5, measured).
+EdgeInsets _sealPaddingU(PointsKind k, bool light) => light
+    ? (k == PointsKind.spent
+          ? const EdgeInsets.all(3.15)
+          : const EdgeInsets.all(2.9))
+    : switch (k) {
+        PointsKind.earned => const EdgeInsets.fromLTRB(2.05, 1.8, 2.05, 2.3),
+        PointsKind.bonus => const EdgeInsets.all(3.05),
+        PointsKind.spent => const EdgeInsets.all(3.3),
+      };
+
 /// Eight-pointed star frame (two rotated squares, thin line) with an icon:
 /// the emblem frame of the points tab (`redesign-b`).
 class _StarFrame extends StatelessWidget {
-  const _StarFrame({required this.u, required this.child});
+  const _StarFrame({required this.u, required this.child, this.padding});
   final double u;
   final Widget child;
+  final EdgeInsets? padding;
 
   @override
   Widget build(BuildContext context) {
@@ -1969,7 +1998,21 @@ class _StarFrame extends StatelessWidget {
           colorBlendMode: BlendMode.srcIn,
           filterQuality: FilterQuality.medium,
         ),
-        Padding(padding: EdgeInsets.all(u * 2.9), child: child),
+        // Light: a soft white disc behind the icon (critic v5).
+        if (_p.t > 0.5)
+          Center(
+            child: Container(
+              width: u * 8.4,
+              height: u * 8.4,
+              decoration: const BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: RadialGradient(
+                  colors: [Color(0xCCFFFFFF), Color(0x00FFFFFF)],
+                ),
+              ),
+            ),
+          ),
+        Padding(padding: padding ?? EdgeInsets.all(u * 2.9), child: child),
       ],
     );
   }
@@ -2039,93 +2082,117 @@ class _ActivityCard extends StatelessWidget {
           children: [
             // Owner review 8: as `redesign-b` (light frame smaller and further
             // from the edge; icons bigger and lower in the arch).
-            SizedBox(width: u * (light ? 3.2 : 3.0)),
-            SizedBox(
-              width: u * (light ? 10.0 : 11.0),
-              height: u * (light ? 11.2 : 12.8),
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  // Owner's tall arch (ChatGPT P3/P4, 2026-11-29).
-                  // Dark: the owner's thin arch line (P17); light: onion frame.
-                  light
-                      ? Image.asset(
-                          '$achAsset/arch_activity_light.webp',
-                          fit: BoxFit.fill,
-                          filterQuality: FilterQuality.medium,
-                        )
-                      : Image.asset(
-                          '$achAsset/arch_line.webp',
-                          fit: BoxFit.fill,
-                          color: _frameGold,
-                          colorBlendMode: BlendMode.srcIn,
-                          filterQuality: FilterQuality.medium,
-                        ),
-                  Padding(
-                    padding: EdgeInsets.fromLTRB(
-                      u * (light ? 1.6 : 1.5),
-                      u * (light ? 2.6 : 4.6),
-                      u * (light ? 1.6 : 1.5),
-                      u * (light ? 2.2 : 1.7),
-                    ),
-                    child: Image.asset(icon, fit: BoxFit.contain),
-                  ),
-                ],
-              ),
-            ),
-            SizedBox(width: u * 2.2),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: Directionality(
-                      textDirection: TextDirection.ltr,
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          SvgPicture.asset(
-                            'assets/ui/glyphs/star.svg',
-                            width: u * 3.8,
-                            height: u * 3.8,
-                            theme: SvgTheme(
-                              currentColor: RateelColors.leaderStar[0],
+            // Critic v5 (measured, mean of the three reference cards).
+            SizedBox(width: u * (light ? 2.2 : 3.9)),
+            Padding(
+              padding: EdgeInsets.only(bottom: light ? 0 : u * 1.2),
+              child: SizedBox(
+                width: u * (light ? 10.9 : 10.6),
+                height: u * (light ? 12.9 : 11.5),
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    // Owner's tall arch (ChatGPT P3/P4, 2026-11-29).
+                    // Dark: the owner's thin arch line (P17); light: onion frame.
+                    light
+                        ? Image.asset(
+                            '$achAsset/arch_activity_light.webp',
+                            fit: BoxFit.fill,
+                            // Critic v5: the reference outline is fainter.
+                            color: const Color(0xC7FFFFFF),
+                            colorBlendMode: BlendMode.modulate,
+                            filterQuality: FilterQuality.medium,
+                          )
+                        : ShaderMask(
+                            // Critic v5: the feet fade out as the reference.
+                            blendMode: BlendMode.dstIn,
+                            shaderCallback: (r) => const LinearGradient(
+                              begin: Alignment.topCenter,
+                              end: Alignment.bottomCenter,
+                              stops: [0, 0.86, 1],
+                              colors: [
+                                Color(0xFF000000),
+                                Color(0xFF000000),
+                                Color(0x00000000),
+                              ],
+                            ).createShader(r),
+                            child: Image.asset(
+                              '$achAsset/arch_line.webp',
+                              fit: BoxFit.fill,
+                              color: _frameGold,
+                              colorBlendMode: BlendMode.srcIn,
+                              filterQuality: FilterQuality.medium,
                             ),
                           ),
-                          SizedBox(width: u * 0.8),
-                          Text(
-                            '${spent ? '' : '+'}${a.points}',
-                            style: readex(u * 4.4, weight: 640, color: color),
-                          ),
-                        ],
+                    Padding(
+                      padding: EdgeInsets.fromLTRB(
+                        u * (light ? 1.95 : 1.6),
+                        u * (light ? 3.45 : 4.2),
+                        u * (light ? 1.95 : 1.6),
+                        u * (light ? 3.05 : 1.2),
+                      ),
+                      child: Image.asset(icon, fit: BoxFit.contain),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+            SizedBox(width: u * (light ? 2.5 : 2.9)),
+            Expanded(
+              child: Transform.translate(
+                offset: Offset(0, -u * 1.0), // critic v5: block 1u higher
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Directionality(
+                        textDirection: TextDirection.ltr,
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            SvgPicture.asset(
+                              'assets/ui/glyphs/star.svg',
+                              width: u * 3.8,
+                              height: u * 3.8,
+                              theme: SvgTheme(
+                                currentColor: RateelColors.leaderStar[0],
+                              ),
+                            ),
+                            SizedBox(width: u * 0.8),
+                            Text(
+                              '${spent ? '' : '+'}${a.points}',
+                              style: readex(u * 4.4, weight: 640, color: color),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                  ),
-                  SizedBox(height: u * 0.6),
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    alignment: Alignment.centerRight,
-                    child: Text(
-                      a.title,
-                      maxLines: 1,
-                      style: readex(u * 2.95, weight: 540, color: _ink),
-                    ),
-                  ),
-                  SizedBox(height: u * 1.0),
-                  Text(
-                    when,
-                    style: readex(
-                      u * 2.8,
-                      weight: 400,
-                      color: p.c(
-                        RateelColors.leaderText.withValues(alpha: 0.65),
-                        RateelColors.achLInkSoft,
+                    SizedBox(height: u * 0.6),
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      alignment: Alignment.centerRight,
+                      child: Text(
+                        a.title,
+                        maxLines: 1,
+                        style: readex(u * 2.95, weight: 540, color: _ink),
                       ),
                     ),
-                  ),
-                ],
+                    SizedBox(height: u * 1.0),
+                    Text(
+                      when,
+                      style: readex(
+                        u * 2.8,
+                        weight: 400,
+                        color: p.c(
+                          RateelColors.leaderText.withValues(alpha: 0.65),
+                          RateelColors.achLInkSoft,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
             ),
             SizedBox(width: u * 3.7),
