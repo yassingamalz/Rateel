@@ -26,6 +26,9 @@ first: docs conflict only by appended rows).
 2. **Light parts of 13**: its detail sheet light; 11 / 27 ribbon → `achievements/ribbon_light.webp`; check 13's light against the
    app's light (dark-brown flat titles `titleInk`, gold rims, `appPal`).
 3. **Screen 09**: owner's phone test, then merge PR #78 when asked (E5 below needs it).
+3b. **Screenshot plan** (owner, 2026-11-29): review page for the visual check (reliable: same renderer as the APK, checked
+   against the owner's screenshot); **golden tests** for the screen-size check and to protect approved screens; **screenshots from
+   the APK** (`integration_test` on the owner's phone or Firebase Test Lab) as the last check before release (`BACKLOG.md`).
 4. **Easy wins** (code only, one branch, one APK): **E1** badge count in the rail = earned badges; **E2** save points, streak and
    daily challenges with `ProgressStore` (also the 27 rewards added to the points); **E3** review aids (`?earn=`, `?section=`,
    long press that completes) only in review builds; **E4** text size 110% on 03 course cards and 14; **E5** challenges

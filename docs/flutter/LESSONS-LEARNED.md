@@ -97,5 +97,6 @@ commit whenever the owner corrects the way of working. Newest at the bottom of e
   «prefer settings repositories»). Pass it per build; do not write it into `~/.gradle` (refused by the session's permissions).
   Check the result with `aapt dump badging` (versionName).
 - **Screenshots for the owner must look like the phone APK** (owner, 2026-11-29). No Android emulator in the cloud container (no
-  KVM): capture the web build at the owner's phone size (915×412 logical, ×2.19 → 2000×900, as the owner's screenshots), same
-  fonts and assets, and say what can still differ (native splash, video player, system bars / camera cut-out, sounds).
+  KVM): capture the web build at the owner's phone size (the owner's screenshots are **2400×1080**, DPR 2.625, with an
+  **80 px black camera cut-out** on the left: app area ≈ 884×411 logical), same fonts and assets (checked 2026-11-29 on 03 dark:
+  mean difference ~4/255 per pixel against the owner's phone screenshot, layout identical), and say what can still differ (native splash, video player, system bars / camera cut-out, sounds).
