@@ -102,8 +102,10 @@ class _LessonPageState extends State<LessonPage> {
   @override
   Widget build(BuildContext context) {
     final lesson = widget.lesson;
+    final p = appPal(context);
     return LessonShell(
       key: _shell,
+      light: p.t,
       step: _step,
       total: _total,
       onBack: () => _leave(false),
@@ -159,15 +161,19 @@ class _LessonPageState extends State<LessonPage> {
                         style: readex(
                           u * 6,
                           weight: 600,
-                          color: titleCream,
-                        ).copyWith(shadows: titleShadows(u)),
+                          color: p.c(titleCream, RateelLight.titleInk),
+                        ).copyWith(shadows: p.light ? null : titleShadows(u)),
                       ),
                       SizedBox(height: u * 1.5),
                       Text(
                         lesson.description,
                         textDirection: TextDirection.rtl,
                         textAlign: TextAlign.right,
-                        style: readex(u * 3.4, weight: 360),
+                        style: readex(
+                          u * 3.4,
+                          weight: 360,
+                          color: p.c(RateelColors.cream, RateelLight.ink),
+                        ),
                       ),
                       SizedBox(height: u * 2.5),
                       Text(
@@ -176,7 +182,10 @@ class _LessonPageState extends State<LessonPage> {
                         style: readex(
                           u * 2.6,
                           weight: 360,
-                          color: RateelColors.cream.withValues(alpha: 0.55),
+                          color: p.c(
+                            RateelColors.cream.withValues(alpha: 0.55),
+                            RateelLight.inkSoft.withValues(alpha: 0.7),
+                          ),
                         ),
                       ),
                       SizedBox(height: u * 4),

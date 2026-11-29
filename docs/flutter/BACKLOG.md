@@ -15,9 +15,20 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       (owner 2026-11-28, `flutter/24-29-fixes`).
 
 ## App-wide
-- [ ] **Light theme for the whole app** (owner, 2026-11-28): dedicated branch `flutter/light-theme`; study what is dark-only
-  today (`LIGHT-THEME.md`), then convert every screen. Covers the light side rail, light background A1 of 31 and 23's «light theme
-  changes only 08».
+- [x] **Light theme for the whole app** (owner, 2026-11-28): **done and approved 2026-11-29** on `flutter/light-theme`
+  (`LIGHT-THEME.md` §0). Leftovers below.
+  - [ ] (owner 2026-11-29) **Flames to redesign**: the streak flames (`icons/flame_gold_*`, 03 chip, 12 capsule, other screens)
+    do not fit the style well; new flame art (SVG, prompts to write). Today in light: pale gold disc + yellow flame (variant D).
+  - [ ] (owner 2026-11-29) Light variants kept for the future (visual references, `screens/light-theme/owner-choices/`):
+    tan panel rims (`?lightRim=tan`), course lock C cream + gold rim + brown padlock (`?courseLock=c`), green padlocks of 05 / 06
+    (`?lightLock=green`).
+  - [ ] (owner 2026-11-29) **Title ribbon text as on 27** (curved along the ribbon, centred): standardize it on every screen with
+    a ribbon title (11, 13, …).
+  - [ ] (owner 2026-11-29) **Splash 01 in light** (Q6): later, not now.
+  - [ ] (owner 2026-11-29) **07 arch** still dark green inside in light: fix later (asset L4 or code).
+  - [ ] (owner 2026-11-29) **Ribbon of 11 / 27** in light: 13's `ribbon_light.webp` after the merge of 13.
+  - [ ] Still dark in light: lock disc of the course cards (L3), side-menu caps hidden (L2), 12's cream trophy glyph barely
+    visible on the cream locked tile (brown glyph versions?).
 - [ ] **Future direction** (owner, 2026-11-28): after the app is built, (1) an **AI model that recognises the recitation
   automatically** (09), (2) **building the lessons**, the fundamental thing: real content for every lesson type.
 - [ ] **Screen 28, help / tips overlay**: **v1 built on `flutter/28-help-overlay`** (2026-11-28, reading lesson 08, dark + light,

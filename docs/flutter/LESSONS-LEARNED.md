@@ -77,3 +77,7 @@ commit whenever the owner corrects the way of working. Newest at the bottom of e
   (screen 22, 2026-11-26).
 - Amiri Quran sets tall line boxes (harakat): give the verse a box of ~2× the font size and `height` ≈ 1.3, or a
   `FittedBox` silently shrinks it (screen 22).
+- **Critic captures go into the repo as JPG (quality 85), not PNG** (2026-11-29): phone captures at ×2.625 are ~1.5 MB each as PNG and
+  made the mode-B patch zip 60 MB (limit 30 MB per file).
+- **Files sent to the owner stay under 30 MB each** (owner, 2026-11-29): a larger zip / APK / bundle is split into parts
+  (`split -b 28M`) with a LEGGIMI on how to join them (`cat` / `copy /b`).

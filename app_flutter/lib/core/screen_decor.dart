@@ -53,8 +53,11 @@ class ScreenGirih extends StatelessWidget {
                                 'assets/ui/decor/girih_tile.svg',
                                 width: tile,
                                 height: tile,
-                                theme: const SvgTheme(
-                                  currentColor: RateelColors.girihLine,
+                                theme: SvgTheme(
+                                  currentColor: appPal(context).c(
+                                    RateelColors.girihLine,
+                                    RateelLight.copper,
+                                  ),
                                 ),
                               ),
                           ],
@@ -88,8 +91,11 @@ class GoldCorner extends StatelessWidget {
         Transform.translate(
           offset: Offset(u * 0.15, u * 0.25),
           child: ColorFiltered(
-            colorFilter: const ColorFilter.mode(
-              Color(0x73000000),
+            colorFilter: ColorFilter.mode(
+              appPal(context).c(
+                const Color(0x73000000),
+                RateelLight.railShade.withValues(alpha: 0.18),
+              ),
               BlendMode.srcIn,
             ),
             child: image,
@@ -109,30 +115,38 @@ class GoldCorner extends StatelessWidget {
   }
 }
 
-/// Same background as screen 03 (one style).
+/// Same background as screen 03 (one style); light theme: the cream radial of
+/// lesson 08 (LIGHT-THEME.md, base Q1).
 class ScreenBackground extends StatelessWidget {
   const ScreenBackground({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final p = appPal(context);
     // Static: its own layer, never repainted with the content above.
-    return const RepaintBoundary(
+    return RepaintBoundary(
       child: DecoratedBox(
         position: DecorationPosition.foreground,
         decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            stops: [0.85, 1],
-            colors: [Color(0x00002D23), RateelColors.contentLift],
+            stops: const [0.85, 1],
+            colors: [
+              const Color(0x00002D23),
+              RateelColors.contentLift.withValues(alpha: 1 - p.t),
+            ],
           ),
         ),
         child: DecoratedBox(
           decoration: BoxDecoration(
             gradient: RadialGradient(
-              center: Alignment(0, -1.0),
+              center: const Alignment(0, -1.0),
               radius: 1.2,
-              colors: [RateelColors.contentTop, RateelColors.contentBottom],
+              colors: [
+                p.c(RateelColors.contentTop, RateelLight.bgCentre),
+                p.c(RateelColors.contentBottom, RateelLight.bgEdge),
+              ],
             ),
           ),
         ),
@@ -145,16 +159,30 @@ class ScreenBackground extends StatelessWidget {
 /// pointed next to an open diamond in the middle (reference 07). Size: the
 /// box of the whole divider; the line is 0.35u thick, the diamond 3.6u wide.
 class GoldDivider extends StatelessWidget {
-  const GoldDivider({super.key, required this.u, this.diamond = 1.8});
+  const GoldDivider({
+    super.key,
+    required this.u,
+    this.diamond = 1.8,
+    this.copperInLight = false,
+  });
 
   final double u;
+
+  /// Light theme: the copper of the 08 family (07, 14, 23; critic v1-b). 30 /
+  /// 31 keep the gold of their references (LT4), so it is opt-in.
+  final bool copperInLight;
 
   /// Half diagonal of the diamond in u (07: 1.8u, 08: 1.5u).
   final double diamond;
 
   @override
-  Widget build(BuildContext context) =>
-      CustomPaint(painter: _GoldDividerPainter(u, diamond));
+  Widget build(BuildContext context) => ColorFiltered(
+    colorFilter:
+        copperInLight && appPal(context).light && !RateelLight.goldDividers
+        ? const ColorFilter.mode(RateelLight.copper, BlendMode.srcIn)
+        : const ColorFilter.mode(Color(0x00000000), BlendMode.dst),
+    child: CustomPaint(painter: _GoldDividerPainter(u, diamond)),
+  );
 }
 
 class _GoldDividerPainter extends CustomPainter {

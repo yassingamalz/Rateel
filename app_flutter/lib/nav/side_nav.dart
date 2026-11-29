@@ -40,6 +40,9 @@ class SideNavScaffold extends StatefulWidget {
 
 class _SideNavScaffoldState extends State<SideNavScaffold>
     with TickerProviderStateMixin {
+  /// Theme position (0 dark, 1 light), set at every build.
+  AppPal _p = const AppPal(0);
+
   late final AnimationController _open = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 420),
@@ -186,6 +189,7 @@ class _SideNavScaffoldState extends State<SideNavScaffold>
               animation: Listenable.merge([_open, _select]),
               builder: (context, _) {
                 final t = Curves.easeInOutCubic.transform(_open.value);
+                _p = appPal(context);
                 return Stack(
                   fit: StackFit.expand,
                   children: [
@@ -206,7 +210,10 @@ class _SideNavScaffoldState extends State<SideNavScaffold>
                         child: GestureDetector(
                           onTap: _close,
                           child: ColoredBox(
-                            color: Colors.black.withValues(alpha: 0.12 * t),
+                            color: _p.c(
+                              Colors.black.withValues(alpha: 0.12 * t),
+                              RateelLight.railShade.withValues(alpha: 0.10 * t),
+                            ),
                           ),
                         ),
                       ),
@@ -236,7 +243,7 @@ class _SideNavScaffoldState extends State<SideNavScaffold>
           top: 0,
           bottom: 0,
           right: 0,
-          child: _PanelBackground(g: g, t: t),
+          child: _PanelBackground(g: g, t: t, p: _p),
         ),
       ),
       // Gold arch above the rows (open state only). Owner: a little lower than
@@ -295,7 +302,9 @@ class _SideNavScaffoldState extends State<SideNavScaffold>
   /// Filigree end caps, half hidden behind both ends of the selected row.
   List<Widget> _filigree(_Geometry g, double t, double active) {
     if (t == 0) return const [];
-    final o = ((t - 0.85) / 0.15).clamp(0.0, 1.0);
+    // The caps are dark art: hidden in the light theme until the light caps
+    // (LIGHT-THEME.md L2) exist.
+    final o = ((t - 0.85) / 0.15).clamp(0.0, 1.0) * (1 - _p.t);
     if (o == 0) return const [];
     // Filled PNG caps from the owner (row_end_caps_pair.png, owner's choice
     // over the vector kit): the flat side sits just under the row rim.
@@ -344,14 +353,29 @@ class _SideNavScaffoldState extends State<SideNavScaffold>
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(radius),
+                    // Dark: outline only. Light (29 / 11 references): a
+                    // cream tile with a tan rim and a soft warm shadow.
+                    color: RateelLight.railTileFill.withValues(alpha: _p.t),
                     border: Border.all(
-                      color: Color.lerp(
-                        RateelColors.tileRim,
-                        RateelColors.rowRim,
-                        t,
-                      )!,
-                      width: 2,
+                      color: _p.c(
+                        Color.lerp(
+                          RateelColors.tileRim,
+                          RateelColors.rowRim,
+                          t,
+                        )!,
+                        RateelLight.railTileRim,
+                      ),
+                      width: _p.d(2, 1.4),
                     ),
+                    boxShadow: [
+                      BoxShadow(
+                        color: RateelLight.railShade.withValues(
+                          alpha: 0.10 * _p.t,
+                        ),
+                        blurRadius: g.u * 1.0,
+                        offset: Offset(0, g.u * 0.3),
+                      ),
+                    ],
                   ),
                 ),
               ),
@@ -370,7 +394,7 @@ class _SideNavScaffoldState extends State<SideNavScaffold>
                       style: readex(
                         g.u * 4.0,
                         weight: 340,
-                        color: RateelColors.label,
+                        color: _p.c(RateelColors.label, RateelLight.ink),
                       ),
                     ),
                   ),
@@ -385,7 +409,10 @@ class _SideNavScaffoldState extends State<SideNavScaffold>
                     child: Container(
                       width: 2,
                       height: g.u * 4.2,
-                      color: RateelColors.divider,
+                      color: _p.c(
+                        RateelColors.divider,
+                        RateelLight.railDivider,
+                      ),
                     ),
                   ),
                 ),
@@ -408,11 +435,14 @@ class _SideNavScaffoldState extends State<SideNavScaffold>
           child: Container(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(radius),
-              color: RateelColors.goldTintRow,
-              border: Border.all(color: RateelColors.goldEdge, width: 1.2),
+              color: _p.c(RateelColors.goldTintRow, RateelLight.railRowFill),
+              border: Border.all(
+                color: _p.c(RateelColors.goldEdge, RateelLight.railRowRim),
+                width: 1.2,
+              ),
               boxShadow: [
                 BoxShadow(
-                  color: RateelColors.gold.withValues(alpha: 0.15),
+                  color: RateelColors.gold.withValues(alpha: _p.d(0.15, 0.25)),
                   blurRadius: g.u * 2,
                 ),
               ],
@@ -421,7 +451,13 @@ class _SideNavScaffoldState extends State<SideNavScaffold>
             child: DecoratedBox(
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(radius - 1.2),
-                border: Border.all(color: RateelColors.goldHighlight, width: 1),
+                border: Border.all(
+                  color: _p.c(
+                    RateelColors.goldHighlight,
+                    const Color(0xFFFFF3D2),
+                  ),
+                  width: 1,
+                ),
               ),
             ),
           ),
@@ -455,17 +491,34 @@ class _SideNavScaffoldState extends State<SideNavScaffold>
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   // Inner glow: the gap brightens toward the ring (#415423 → #73772C).
+                  // Light: one pale gold disc with a gold rim and a warm glow
+                  // (29 / 11 light references), no dark gap.
                   gradient: RadialGradient(
                     stops: const [0.6, 1],
                     colors: [
-                      RateelColors.gold.withValues(alpha: 0.12),
-                      RateelColors.gold.withValues(alpha: 0.30),
+                      _p.c(
+                        RateelColors.gold.withValues(alpha: 0.12),
+                        RateelLight.railActiveCentre,
+                      ),
+                      _p.c(
+                        RateelColors.gold.withValues(alpha: 0.30),
+                        RateelLight.railActiveEdge,
+                      ),
                     ],
                   ),
-                  border: Border.all(color: RateelColors.ringLine, width: 1.7),
+                  border: Border.all(
+                    color: _p.c(
+                      RateelColors.ringLine,
+                      RateelLight.railActiveRim,
+                    ),
+                    // Light: thinner rim, in u (critic v1-a ≈ 2 px at 853).
+                    width: _p.d(1.7, g.u * 0.2),
+                  ),
                   boxShadow: [
                     BoxShadow(
-                      color: RateelColors.gold.withValues(alpha: 0.28),
+                      color: RateelColors.gold.withValues(
+                        alpha: _p.d(0.28, 0.45),
+                      ),
                       blurRadius: g.u * 2.4,
                     ),
                   ],
@@ -477,15 +530,23 @@ class _SideNavScaffoldState extends State<SideNavScaffold>
               height: inner,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Color.lerp(RateelColors.amber, RateelColors.iconDisc, t),
+                color: Color.lerp(
+                  _p
+                      .c(RateelColors.amber, RateelLight.railActiveCentre)
+                      .withValues(alpha: 1 - _p.t * (1 - t)),
+                  _p.c(RateelColors.iconDisc, RateelLight.railActiveCentre),
+                  t,
+                ),
                 border: Border.all(
-                  color: RateelColors.iconRing,
+                  color: _p.c(RateelColors.iconRing, RateelLight.railActiveRim),
                   width: lerpDouble(0, 2, t)!,
                 ),
                 boxShadow: [
                   BoxShadow(
+                    // No inner ring in light (critic v1-a): the inner disc is
+                    // transparent there, its glow would draw a ring.
                     color: RateelColors.gold.withValues(
-                      alpha: lerpDouble(0.15, 0.0, t)!,
+                      alpha: lerpDouble(0.15, 0.0, t)! * (1 - _p.t * (1 - t)),
                     ),
                     blurRadius: g.u * 1.2,
                   ),
@@ -513,12 +574,14 @@ class _SideNavScaffoldState extends State<SideNavScaffold>
       lerpDouble(g.u * 6.9, g.u * 7.8, activeness)!,
       t,
     )!;
-    final activeColor = Color.lerp(
-      RateelColors.activeGlyph,
-      RateelColors.gold,
-      t,
-    )!;
-    final idle = Color.lerp(RateelColors.cream, RateelColors.iconCream, t)!;
+    final activeColor = _p.c(
+      Color.lerp(RateelColors.activeGlyph, RateelColors.gold, t)!,
+      RateelLight.railIcon,
+    );
+    final idle = _p.c(
+      Color.lerp(RateelColors.cream, RateelColors.iconCream, t)!,
+      RateelLight.railIcon,
+    );
     final color = Color.lerp(idle, activeColor, activeness)!;
     return Positioned(
       left: c.dx - size / 2,
@@ -569,14 +632,28 @@ class _SideNavScaffoldState extends State<SideNavScaffold>
           alignment: Alignment.center,
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(h / 2),
-            color: Color.lerp(RateelColors.amber, RateelColors.amberPill, t),
+            color: _p.light
+                ? null
+                : Color.lerp(RateelColors.amber, RateelColors.amberPill, t),
+            // Light (critic v1-a, 29 / 11 light references): brighter gold
+            // gradient with brown digits.
+            gradient: _p.light
+                ? const LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [
+                      RateelLight.goldBrightTop,
+                      RateelLight.goldBrightBottom,
+                    ],
+                  )
+                : null,
           ),
           child: Text(
             '$count',
             style: readex(
               lerpDouble(g.u * 2.75, g.u * 2.85, t)!,
               weight: 700,
-              color: RateelColors.countText,
+              color: _p.c(RateelColors.countText, RateelLight.ink),
             ).copyWith(height: 1),
           ),
         ),
@@ -614,35 +691,63 @@ class _SideNavScaffoldState extends State<SideNavScaffold>
               gradient: RadialGradient(
                 stops: const [0.55, 1],
                 colors: [
-                  Color.lerp(
-                    Colors.white.withValues(alpha: 0.025),
-                    RateelColors.gold.withValues(alpha: 0.08),
-                    t,
-                  )!,
-                  Color.lerp(
-                    Colors.white.withValues(alpha: 0.025),
-                    RateelColors.gold.withValues(alpha: 0.24),
-                    t,
-                  )!,
+                  _p.c(
+                    Color.lerp(
+                      Colors.white.withValues(alpha: 0.025),
+                      RateelColors.gold.withValues(alpha: 0.08),
+                      t,
+                    )!,
+                    Color.lerp(
+                      RateelLight.railTileFill,
+                      RateelLight.railActiveCentre,
+                      t,
+                    )!,
+                  ),
+                  _p.c(
+                    Color.lerp(
+                      Colors.white.withValues(alpha: 0.025),
+                      RateelColors.gold.withValues(alpha: 0.24),
+                      t,
+                    )!,
+                    Color.lerp(
+                      RateelLight.railTileFill,
+                      RateelLight.railActiveEdge,
+                      t,
+                    )!,
+                  ),
                 ],
               ),
               border: Border.all(
-                color: Color.lerp(
-                  RateelColors.menuTileRim,
-                  RateelColors.ringLine,
-                  t,
-                )!,
-                width: lerpDouble(2, 1.7, t)!,
+                color: _p.c(
+                  Color.lerp(
+                    RateelColors.menuTileRim,
+                    RateelColors.ringLine,
+                    t,
+                  )!,
+                  Color.lerp(
+                    RateelLight.railTileRim,
+                    RateelLight.railActiveRim,
+                    t,
+                  )!,
+                ),
+                width: _p.d(lerpDouble(2, 1.7, t)!, 1.4),
               ),
               boxShadow: [
                 BoxShadow(
                   color: RateelColors.gold.withValues(alpha: 0.22 * t),
                   blurRadius: g.u * 2.0,
                 ),
+                BoxShadow(
+                  color: RateelLight.railShade.withValues(
+                    alpha: 0.10 * _p.t * (1 - t),
+                  ),
+                  blurRadius: g.u * 1.0,
+                  offset: Offset(0, g.u * 0.3),
+                ),
               ],
             ),
             child: CustomPaint(
-              painter: _MenuCloseGlyph(t: t, u: g.u),
+              painter: _MenuCloseGlyph(t: t, u: g.u, light: _p.t),
             ),
           ),
         ),
@@ -661,30 +766,31 @@ class _SideNavScaffoldState extends State<SideNavScaffold>
 }
 
 class _PanelBackground extends StatelessWidget {
-  const _PanelBackground({required this.g, required this.t});
+  const _PanelBackground({required this.g, required this.t, required this.p});
 
   final _Geometry g;
   final double t;
+  final AppPal p;
 
   @override
   Widget build(BuildContext context) {
     // Owner, 2026-11-21: the rail/panel casts a shadow on the content, so it
     // reads as a layer above it (soft wide shadow + tight contact shadow).
     return DecoratedBox(
-      decoration: BoxDecoration(boxShadow: railShadows(g.u)),
+      decoration: BoxDecoration(boxShadow: railShadowsFor(g.u, p.t)),
       child: Stack(
         fit: StackFit.expand,
         children: [
-          const DecoratedBox(
+          DecoratedBox(
             decoration: BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                stops: [0, 0.45, 1],
+                stops: const [0, 0.45, 1],
                 colors: [
-                  RateelColors.panelTop,
-                  RateelColors.panelMid,
-                  RateelColors.panelBottom,
+                  p.c(RateelColors.panelTop, RateelLight.railPanel),
+                  p.c(RateelColors.panelMid, RateelLight.railPanel),
+                  p.c(RateelColors.panelBottom, RateelLight.railPanel),
                 ],
               ),
             ),
@@ -698,7 +804,7 @@ class _PanelBackground extends StatelessWidget {
               bottom: 0,
               height: g.u * 11,
               child: Opacity(
-                opacity: ((t - 0.4) / 0.6).clamp(0.0, 1.0),
+                opacity: ((t - 0.4) / 0.6).clamp(0.0, 1.0) * (1 - p.t),
                 child: const DecoratedBox(
                   decoration: BoxDecoration(
                     gradient: LinearGradient(
@@ -739,17 +845,20 @@ class _PanelBackground extends StatelessWidget {
                 ),
               ),
             ),
-          // 4 px light bevel on the left edge.
-          const Positioned(
+          // 4 px light bevel on the left edge (dark); a thin tan line in the
+          // light theme (29 / 11 light references).
+          Positioned(
             left: 0,
             top: 0,
             bottom: 0,
-            width: 4,
-            child: DecoratedBox(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(colors: RateelColors.edgeBevel),
-              ),
-            ),
+            width: p.d(4, 1.2),
+            child: p.light
+                ? const ColoredBox(color: RateelLight.railEdge)
+                : const DecoratedBox(
+                    decoration: BoxDecoration(
+                      gradient: LinearGradient(colors: RateelColors.edgeBevel),
+                    ),
+                  ),
           ),
         ],
       ),
@@ -760,17 +869,22 @@ class _PanelBackground extends StatelessWidget {
 /// ☰ (three 5 px bars) that morphs into ✕ (two 4.8 px strokes), as measured
 /// on the references: bars 35 px wide with a 13 px pitch, X 27 px wide.
 class _MenuCloseGlyph extends CustomPainter {
-  _MenuCloseGlyph({required this.t, required this.u});
+  _MenuCloseGlyph({required this.t, required this.u, this.light = 0});
 
   final double t;
   final double u;
+  final double light;
 
   @override
   void paint(Canvas canvas, Size size) {
     final c = size.center(Offset.zero);
     final stroke = lerpDouble(u * 0.59, u * 0.56, t)! + 0.8;
     final paint = Paint()
-      ..color = Color.lerp(RateelColors.hamburger, RateelColors.closeWhite, t)!
+      ..color = Color.lerp(
+        Color.lerp(RateelColors.hamburger, RateelColors.closeWhite, t)!,
+        RateelLight.railIcon,
+        light,
+      )!
       ..strokeWidth = stroke
       ..strokeCap = StrokeCap.round;
     final barHalf = (u * 4.1 - stroke) / 2;
@@ -796,7 +910,8 @@ class _MenuCloseGlyph extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_MenuCloseGlyph old) => old.t != t || old.u != u;
+  bool shouldRepaint(_MenuCloseGlyph old) =>
+      old.t != t || old.u != u || old.light != light;
 }
 
 /// Reference geometry, in units of 1% of the screen height (critic-v1.md).

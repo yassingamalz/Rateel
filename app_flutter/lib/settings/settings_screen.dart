@@ -29,6 +29,7 @@ class SettingsScreen extends StatefulWidget {
 }
 
 const _bg = 'assets/ui/coming_soon/background.webp';
+const _bgLight = 'assets/ui/splash/background_light.webp';
 const _badgeFill = 'assets/ui/reading/badge_fill.webp';
 const _badgeLine = 'assets/ui/reading/badge_line.webp';
 
@@ -38,6 +39,8 @@ const _rowCount = 10;
 
 class _SettingsScreenState extends State<SettingsScreen>
     with SingleTickerProviderStateMixin {
+  _SetPal get _k => _SetPal.of(context);
+
   late final AnimationController _entry = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 900),
@@ -94,12 +97,14 @@ class _SettingsScreenState extends State<SettingsScreen>
         final card = _interval(0.15, 0.85);
         return Stack(
           children: [
-            const Positioned.fill(
+            Positioned.fill(
               child: RepaintBoundary(
+                // Light: the light background of 30 / 31 until A1 exists
+                // (LIGHT-THEME.md).
                 child: Image(
-                  image: AssetImage(_bg),
+                  image: AssetImage(_k.p.light ? _bgLight : _bg),
                   fit: BoxFit.fill,
-                  color: RateelColors.soonBgTone,
+                  color: _k.soonBgTone,
                   colorBlendMode: BlendMode.modulate,
                 ),
               ),
@@ -118,7 +123,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                   style: cairo(
                     u * 6.6,
                     weight: 700,
-                    color: RateelColors.soonTitle,
+                    color: _k.soonTitle,
                   ).copyWith(height: 1.2),
                 ),
               ),
@@ -132,7 +137,7 @@ class _SettingsScreenState extends State<SettingsScreen>
               child: _Rise(
                 animation: title,
                 u: u,
-                child: GoldDivider(u: u * 1.15),
+                child: GoldDivider(u: u * 1.15, copperInLight: true),
               ),
             ),
             Positioned(
@@ -183,17 +188,21 @@ class _Card extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ck = _SetPal.of(context);
     final r = u * 3.6;
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(r),
         boxShadow: [
           BoxShadow(
-            color: RateelColors.setRimGlow.withValues(alpha: 0.35),
+            color: ck.setRimGlow.withValues(alpha: 0.35),
             blurRadius: u * 1.6,
           ),
           BoxShadow(
-            color: const Color(0x59000000),
+            color: ck.p.c(
+              const Color(0x59000000),
+              RateelLight.railShade.withValues(alpha: 0.15),
+            ),
             offset: Offset(0, u * 0.6),
             blurRadius: u * 1.6,
           ),
@@ -203,25 +212,21 @@ class _Card extends StatelessWidget {
         padding: EdgeInsets.all(u * 0.38),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(r),
-          gradient: const LinearGradient(
+          gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [RateelColors.setRimTop, RateelColors.setRimSide],
+            colors: [ck.setRimTop, ck.setRimSide],
           ),
         ),
         child: ClipRRect(
           borderRadius: BorderRadius.circular(r - u * 0.38),
           child: DecoratedBox(
-            decoration: const BoxDecoration(
+            decoration: BoxDecoration(
               gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
                 stops: [0, 0.28, 1],
-                colors: [
-                  RateelColors.setCardTop,
-                  RateelColors.setCardMid,
-                  RateelColors.setCardBottom,
-                ],
+                colors: [ck.setCardTop, ck.setCardMid, ck.setCardBottom],
               ),
             ),
             child: Stack(
@@ -245,15 +250,15 @@ class _Card extends StatelessWidget {
                   right: 0,
                   bottom: 0,
                   height: u * 4,
-                  child: const IgnorePointer(
+                  child: IgnorePointer(
                     child: DecoratedBox(
                       decoration: BoxDecoration(
                         gradient: LinearGradient(
                           begin: Alignment.bottomCenter,
                           end: Alignment.topCenter,
                           colors: [
-                            RateelColors.setCardBottom,
-                            Color(0x00002E1E),
+                            ck.setCardBottom,
+                            ck.setCardBottom.withValues(alpha: 0),
                           ],
                         ),
                       ),
@@ -280,6 +285,7 @@ class _Row extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ck = _SetPal.of(context);
     final (glyph, label, control) = switch (index) {
       0 => (_icon(Icons.person_rounded, 1), 'الملف الشخصي', _Chevron(u: u)),
       1 => (_icon(Icons.nightlight_round, 0.9), 'المظهر', _ThemeSwitch(u: u)),
@@ -289,7 +295,7 @@ class _Row extends StatelessWidget {
           style: readex(
             u * 4.6,
             weight: 600,
-            color: RateelColors.iconCream,
+            color: ck.iconCream,
           ).copyWith(height: 1),
         ),
         'حجم الخط',
@@ -318,7 +324,7 @@ class _Row extends StatelessWidget {
           'assets/ui/icons_white/stopwatch.webp',
           width: u * 4.4,
           height: u * 4.4,
-          color: RateelColors.iconCream,
+          color: ck.iconCream,
         ),
         'الهدف اليومي',
         _Goal(u: u),
@@ -350,8 +356,17 @@ class _Row extends StatelessWidget {
             child: Stack(
               fit: StackFit.expand,
               children: [
-                const Image(image: AssetImage(_badgeFill)),
-                const Image(image: AssetImage(_badgeLine)),
+                // Light: the 08 light badge (cream fill, copper line).
+                Image(
+                  image: const AssetImage(_badgeFill),
+                  color: ck.p.light ? RateelColors.readLBadgeFill : null,
+                  colorBlendMode: ck.p.light ? BlendMode.srcIn : null,
+                ),
+                Image(
+                  image: const AssetImage(_badgeLine),
+                  color: ck.p.light ? RateelColors.readLCopper : null,
+                  colorBlendMode: ck.p.light ? BlendMode.srcIn : null,
+                ),
                 Center(child: glyph),
               ],
             ),
@@ -367,7 +382,7 @@ class _Row extends StatelessWidget {
                 style: cairo(
                   u * 4.4,
                   weight: 700,
-                  color: RateelColors.setLabel,
+                  color: ck.setLabel,
                 ).copyWith(height: 1.2),
               ),
             ),
@@ -379,7 +394,7 @@ class _Row extends StatelessWidget {
             child: Center(child: control),
           ),
           if (!last)
-            const Positioned(
+            Positioned(
               left: 0,
               right: 0,
               bottom: 0,
@@ -387,11 +402,8 @@ class _Row extends StatelessWidget {
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   border: Border(
-                    top: BorderSide(color: RateelColors.setLine, width: 1),
-                    bottom: BorderSide(
-                      color: RateelColors.setLineDark,
-                      width: 1,
-                    ),
+                    top: BorderSide(color: ck.setLine, width: 1),
+                    bottom: BorderSide(color: ck.setLineDark, width: 1),
                   ),
                 ),
               ),
@@ -402,16 +414,15 @@ class _Row extends StatelessWidget {
   }
 
   Widget _icon(IconData icon, double scale) =>
-      Icon(icon, size: u * 5.0 * scale, color: RateelColors.iconCream);
+      Icon(icon, size: u * 5.0 * scale, color: _SetPal.cur.iconCream);
 }
 
 /// Dark glass pill with a thin pale-gold rim (reciter, time, value).
-BoxDecoration _pill(double u, {Color rim = RateelColors.setPillRim}) =>
-    BoxDecoration(
-      borderRadius: BorderRadius.circular(u * 4),
-      color: RateelColors.setPillFill,
-      border: Border.all(color: rim, width: u * 0.2),
-    );
+BoxDecoration _pill(double u, {Color? rim}) => BoxDecoration(
+  borderRadius: BorderRadius.circular(u * 4),
+  color: _SetPal.cur.setPillFill,
+  border: Border.all(color: rim ?? _SetPal.cur.setPillRim, width: u * 0.2),
+);
 
 /// «داكن | فاتح»: gold thumb slides to the chosen half (RTL: dark on the right).
 class _ThemeSwitch extends StatelessWidget {
@@ -421,6 +432,7 @@ class _ThemeSwitch extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ck = _SetPal.of(context);
     final w = u * 46;
     final h = u * 7.3;
     return ValueListenableBuilder<bool>(
@@ -463,7 +475,7 @@ class _ThemeSwitch extends StatelessWidget {
                             weight: 700,
                             color: light == isLight
                                 ? RateelColors.countText
-                                : RateelColors.setLabel,
+                                : ck.setLabel,
                           ),
                           child: Text(label),
                         ),
@@ -512,6 +524,7 @@ class _TextSize extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ck = _SetPal.of(context);
     return ValueListenableBuilder<double>(
       valueListenable: AppSettings.textScale,
       builder: (context, s, _) {
@@ -551,11 +564,7 @@ class _TextSize extends StatelessWidget {
                 textDirection: TextDirection.ltr,
                 // The value itself does not scale, so the row never grows.
                 textScaler: TextScaler.noScaling,
-                style: readex(
-                  u * 3.6,
-                  weight: 500,
-                  color: RateelColors.setLabel,
-                ),
+                style: readex(u * 3.6, weight: 500, color: ck.setLabel),
               ),
             ),
             SizedBox(width: u * 3),
@@ -595,10 +604,10 @@ class _RoundButton extends StatelessWidget {
         height: u * 8.2,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          color: RateelColors.setPillFill,
-          border: Border.all(color: RateelColors.setPillRim, width: u * 0.2),
+          color: _SetPal.cur.setPillFill,
+          border: Border.all(color: _SetPal.cur.setPillRim, width: u * 0.2),
         ),
-        child: Icon(icon, size: u * 4.8, color: RateelColors.setLabel),
+        child: Icon(icon, size: u * 4.8, color: _SetPal.cur.setLabel),
       ),
     ),
   );
@@ -613,6 +622,7 @@ class _Toggle extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ck = _SetPal.of(context);
     final w = u * 11.7;
     final h = u * 5.5;
     final k = h - u * 1.0;
@@ -653,7 +663,7 @@ class _Toggle extends StatelessWidget {
                 child: Container(
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: on ? RateelColors.setKnob : RateelColors.setKnobOff,
+                    color: on ? RateelColors.setKnob : ck.setKnobOff,
                     boxShadow: [
                       BoxShadow(
                         color: const Color(0x40000000),
@@ -696,11 +706,7 @@ class _Reciter extends StatelessWidget {
                 AppSettings.reciters[r],
                 textAlign: TextAlign.center,
                 overflow: TextOverflow.ellipsis,
-                style: cairo(
-                  u * 3.5,
-                  weight: 600,
-                  color: RateelColors.setLabel,
-                ),
+                style: cairo(u * 3.5, weight: 600, color: _SetPal.cur.setLabel),
               ),
             ),
             Icon(
@@ -739,11 +745,7 @@ class _Goal extends StatelessWidget {
                 UserProfile.goalLabel(m),
                 textAlign: TextAlign.center,
                 textDirection: TextDirection.rtl,
-                style: cairo(
-                  u * 3.5,
-                  weight: 600,
-                  color: RateelColors.setLabel,
-                ),
+                style: cairo(u * 3.5, weight: 600, color: _SetPal.cur.setLabel),
               ),
             ),
             Icon(
@@ -789,7 +791,7 @@ class _Reminder extends StatelessWidget {
                   style: readex(
                     u * 3.6,
                     weight: 500,
-                    color: RateelColors.setLabel,
+                    color: _SetPal.cur.setLabel,
                   ),
                 ),
               ),
@@ -809,8 +811,11 @@ class _Chevron extends StatelessWidget {
   final double u;
 
   @override
-  Widget build(BuildContext context) =>
-      Icon(Icons.chevron_right_rounded, size: u * 7, color: RateelColors.gold);
+  Widget build(BuildContext context) => Icon(
+    Icons.chevron_right_rounded,
+    size: u * 7,
+    color: _SetPal.cur.p.c(RateelColors.gold, RateelLight.goldDeep),
+  );
 }
 
 /// «إعادة الضبط»: the reference's muted-red pill (2–3 px #E17A6F rim).
@@ -829,7 +834,7 @@ class _ResetButton extends StatelessWidget {
       decoration: _pill(u, rim: RateelColors.setDanger),
       child: Text(
         'إعادة الضبط',
-        style: cairo(u * 3.5, weight: 700, color: RateelColors.setLabel),
+        style: cairo(u * 3.5, weight: 700, color: _SetPal.cur.setLabel),
       ),
     ),
   );
@@ -848,8 +853,8 @@ Future<T?> _dialog<T>(
     context: context,
     barrierDismissible: true,
     barrierLabel: 'إغلاق',
-    barrierColor: RateelColors.lessonVeil,
-    transitionDuration: const Duration(milliseconds: 220),
+    barrierColor: _SetPal.cur.lessonVeil,
+    transitionDuration: Duration(milliseconds: 220),
     pageBuilder: (context, _, _) => Directionality(
       textDirection: TextDirection.rtl,
       child: Center(
@@ -861,14 +866,14 @@ Future<T?> _dialog<T>(
               padding: EdgeInsets.all(u * 0.3),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(u * 3.6),
-                gradient: const LinearGradient(
+                gradient: LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [RateelColors.setRimTop, RateelColors.setRimSide],
+                  colors: [_SetPal.cur.setRimTop, _SetPal.cur.setRimSide],
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: RateelColors.setRimGlow.withValues(alpha: 0.3),
+                    color: _SetPal.cur.setRimGlow.withValues(alpha: 0.3),
                     blurRadius: u * 2,
                   ),
                 ],
@@ -877,14 +882,14 @@ Future<T?> _dialog<T>(
                 padding: EdgeInsets.fromLTRB(u * 4, u * 3.5, u * 4, u * 3.5),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(u * 3.3),
-                  gradient: const LinearGradient(
+                  gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
                     stops: [0, 0.4, 1],
                     colors: [
-                      RateelColors.setCardTop,
-                      RateelColors.setCardMid,
-                      RateelColors.setCardBottom,
+                      _SetPal.cur.setCardTop,
+                      _SetPal.cur.setCardMid,
+                      _SetPal.cur.setCardBottom,
                     ],
                   ),
                 ),
@@ -911,7 +916,7 @@ Future<T?> _dialog<T>(
 Widget _dialogTitle(double u, String text) => Text(
   text,
   textAlign: TextAlign.center,
-  style: cairo(u * 5, weight: 700, color: RateelColors.soonTitle),
+  style: cairo(u * 5, weight: 700, color: _SetPal.cur.soonTitle),
 );
 
 /// Pill button of the dialogs: gold (main) or glass with a rim.
@@ -920,7 +925,7 @@ Widget _dialogButton(
   String label, {
   required VoidCallback onTap,
   bool gold = false,
-  Color rim = RateelColors.setPillRim,
+  Color? rim,
 }) => GestureDetector(
   onTap: onTap,
   child: SizedBox(
@@ -929,7 +934,7 @@ Widget _dialogButton(
       children: [
         Positioned.fill(
           child: gold
-              ? const _GoldFill()
+              ? _GoldFill()
               : DecoratedBox(decoration: _pill(u, rim: rim)),
         ),
         Padding(
@@ -943,7 +948,7 @@ Widget _dialogButton(
                 style: cairo(
                   u * 3.6,
                   weight: 700,
-                  color: gold ? RateelColors.countText : RateelColors.setLabel,
+                  color: gold ? RateelColors.countText : _SetPal.cur.setLabel,
                 ),
               ),
             ),
@@ -969,7 +974,7 @@ void _pickReciter(BuildContext context, double u) {
           SizedBox(height: u * 1.5),
           SizedBox(
             height: u * 3,
-            child: GoldDivider(u: u * 0.8),
+            child: GoldDivider(u: u * 0.8, copperInLight: true),
           ),
           SizedBox(height: u * 2),
           for (var i = 0; i < AppSettings.reciters.length; i++)
@@ -1007,7 +1012,7 @@ void _pickGoal(BuildContext context, double u) {
           SizedBox(height: u * 1.5),
           SizedBox(
             height: u * 3,
-            child: GoldDivider(u: u * 0.8),
+            child: GoldDivider(u: u * 0.8, copperInLight: true),
           ),
           SizedBox(height: u * 2),
           for (var i = 0; i < UserProfile.goals.length; i++)
@@ -1041,11 +1046,11 @@ Future<void> _pickTime(BuildContext context) async {
     confirmText: 'حفظ',
     builder: (context, child) => Theme(
       data: ThemeData.dark().copyWith(
-        colorScheme: const ColorScheme.dark(
+        colorScheme: ColorScheme.dark(
           primary: RateelColors.gold,
           onPrimary: RateelColors.countText,
-          surface: RateelColors.setCardMid,
-          onSurface: RateelColors.setLabel,
+          surface: _SetPal.cur.setCardMid,
+          onSurface: _SetPal.cur.setLabel,
         ),
       ),
       child: Directionality(textDirection: TextDirection.rtl, child: child!),
@@ -1070,7 +1075,7 @@ void _showAbout(BuildContext context, double u) {
         SizedBox(
           height: u * 3,
           width: u * 40,
-          child: GoldDivider(u: u * 0.8),
+          child: GoldDivider(u: u * 0.8, copperInLight: true),
         ),
         SizedBox(height: u * 2.5),
         Text(
@@ -1079,14 +1084,14 @@ void _showAbout(BuildContext context, double u) {
           style: cairo(
             u * 3.5,
             weight: 400,
-            color: RateelColors.soonText,
+            color: _SetPal.cur.soonText,
           ).copyWith(height: 1.5),
         ),
         SizedBox(height: u * 2),
         Text(
           'الإصدار $version',
           textDirection: TextDirection.rtl,
-          style: readex(u * 3, weight: 400, color: RateelColors.setMuted),
+          style: readex(u * 3, weight: 400, color: _SetPal.cur.setMuted),
         ),
         SizedBox(height: u * 3),
         _dialogButton(
@@ -1113,7 +1118,7 @@ void _confirmReset(BuildContext context, double u) {
         SizedBox(
           height: u * 3,
           width: u * 40,
-          child: GoldDivider(u: u * 0.8),
+          child: GoldDivider(u: u * 0.8, copperInLight: true),
         ),
         SizedBox(height: u * 2.5),
         Text(
@@ -1122,7 +1127,7 @@ void _confirmReset(BuildContext context, double u) {
           style: cairo(
             u * 3.5,
             weight: 400,
-            color: RateelColors.soonText,
+            color: _SetPal.cur.soonText,
           ).copyWith(height: 1.5),
         ),
         SizedBox(height: u * 3.5),
@@ -1149,7 +1154,7 @@ void _confirmReset(BuildContext context, double u) {
                   ScaffoldMessenger.maybeOf(context)?.showSnackBar(
                     SnackBar(
                       behavior: SnackBarBehavior.floating,
-                      backgroundColor: RateelColors.setCardTop,
+                      backgroundColor: _SetPal.cur.setCardTop,
                       width: u * 60,
                       content: Text(
                         'تمت إعادة ضبط التقدم',
@@ -1157,7 +1162,7 @@ void _confirmReset(BuildContext context, double u) {
                         style: cairo(
                           u * 3.4,
                           weight: 600,
-                          color: RateelColors.setLabel,
+                          color: _SetPal.cur.setLabel,
                         ),
                       ),
                     ),
@@ -1170,4 +1175,44 @@ void _confirmReset(BuildContext context, double u) {
       ],
     ),
   );
+}
+
+/// Colours of this screen in the two themes (LIGHT-THEME.md).
+class _SetPal {
+  const _SetPal(this.p);
+
+  /// The palette of the last build (helpers outside a build method).
+  static _SetPal cur = const _SetPal(AppPal(0));
+
+  factory _SetPal.of(BuildContext context) => cur = _SetPal(appPal(context));
+
+  final AppPal p;
+
+  Color get setLabel => p.c(RateelColors.setLabel, RateelLight.ink);
+  Color get setPillRim =>
+      p.c(RateelColors.setPillRim, RateelColors.readLPillRim);
+  Color get setCardTop => p.c(RateelColors.setCardTop, RateelLight.cardTop);
+  Color get setCardMid => p.c(RateelColors.setCardMid, RateelLight.cardMid);
+  Color get setCardBottom =>
+      p.c(RateelColors.setCardBottom, RateelLight.cardBottom);
+  Color get iconCream => p.c(RateelColors.iconCream, RateelLight.railIcon);
+  Color get soonTitle => p.c(RateelColors.soonTitle, RateelLight.titleInk);
+  Color get soonText => p.c(RateelColors.soonText, RateelLight.inkSoft);
+  Color get setRimTop => p.c(
+    RateelColors.setRimTop,
+    RateelLight.tanRims ? RateelLight.cardRim : RateelLight.rimGoldCore,
+  );
+  Color get setRimSide => p.c(
+    RateelColors.setRimSide,
+    RateelLight.tanRims ? RateelLight.cardRim : RateelLight.rimGoldEdge,
+  );
+  Color get setRimGlow => p.c(RateelColors.setRimGlow, RateelLight.rimGoldCore);
+  Color get setPillFill => p.c(RateelColors.setPillFill, RateelLight.pillFill);
+  Color get soonBgTone => p.c(RateelColors.soonBgTone, const Color(0xFFFFFFFF));
+  Color get setMuted => p.c(RateelColors.setMuted, RateelColors.onbLHint);
+  Color get setLineDark => p.c(RateelColors.setLineDark, RateelLight.cardRim);
+  Color get setLine => p.c(RateelColors.setLine, RateelColors.readLSeparator);
+  Color get setKnobOff =>
+      p.c(RateelColors.setKnobOff, RateelColors.readLDotOff);
+  Color get lessonVeil => p.c(RateelColors.lessonVeil, RateelColors.pracLVeil);
 }

@@ -249,13 +249,17 @@ class RateelColors {
   static const badgePanelMid = Color(0xFF033421);
   static const badgePanelBottom = Color(0xFF012F1D);
   static const badgeTileFill = Color(0xFF05311E);
-  static const badgeTileGlow = Color(0xFF29491C); // olive halo of the selected tile
+  static const badgeTileGlow = Color(
+    0xFF29491C,
+  ); // olive halo of the selected tile
   static const badgeRewardTop = Color(0xFF0F401D);
   static const badgeRewardBottom = Color(0xFF0C3C1E);
   static const badgeRewardRim = Color(0xFFB9A646);
   static const badgeBarTrack = Color(0xFF053920);
   static const badgeBarRim = Color(0xFF8E9A55);
-  static const badgeArchLine = Color(0xFFD9C455); // faint inner arch, drawn at 28%
+  static const badgeArchLine = Color(
+    0xFFD9C455,
+  ); // faint inner arch, drawn at 28%
 
   // Screen 14, coming soon (measured on 14-in-arrivo.webp).
   /// Darkens the owner's background (#02331F-ish) to the reference (#062A21).
@@ -458,8 +462,12 @@ class RateelColors {
   static const onbFlame = Color(0xFFF5CF5A); // flame (O3)
   static const onbLFlame = Color(0xFFD9962A);
   static const onbFlameHalo = Color(0xFFE08A1E);
-  static const onbSelOuter = Color(0xFF9E8222); // selected rim, outer band #BE9929 → #7E6E12
-  static const onbInnerGlow = Color(0xFF7A8A22); // warm olive glow inside the selected card
+  static const onbSelOuter = Color(
+    0xFF9E8222,
+  ); // selected rim, outer band #BE9929 → #7E6E12
+  static const onbInnerGlow = Color(
+    0xFF7A8A22,
+  ); // warm olive glow inside the selected card
   static const onbTealTop = Color(0xFF03412E); // goal card (C), idle
   static const onbTealMid = Color(0xFF013626);
   static const onbTealBottom = Color(0xFF023E2C);
@@ -607,7 +615,9 @@ class RateelColors {
   static const pracTileBottom = Color(0xFF023D29);
   static const pracTileRimTop = Color(0xFF73B991);
   static const pracTileRimSide = Color(0xFF4C966F);
-  static const pracBand = Color(0xFF1F5A3D); // ogee band (03 `cardPattern`, dimmer: critic v1)
+  static const pracBand = Color(
+    0xFF1F5A3D,
+  ); // ogee band (03 `cardPattern`, dimmer: critic v1)
   static const pracDoneTop = Color(0xFFE9BD3C);
   static const pracDoneMid = Color(0xFFAA8106);
   static const pracDoneBottom = Color(0xFF846401);
@@ -650,7 +660,11 @@ class RateelColors {
   // the other icons), and the flame's gradient, sampled on the references.
   static const pracGlyph = Color(0xFFEEE8C7);
   static const pracLGlyph = Color(0xFF5E3A17);
-  static const pracFlame = [Color(0xFFF8D05D), Color(0xFFFCCA4F), Color(0xFFF0BE45)];
+  static const pracFlame = [
+    Color(0xFFF8D05D),
+    Color(0xFFFCCA4F),
+    Color(0xFFF0BE45),
+  ];
   static const pracLFlame = [
     Color(0xFFFDC540),
     Color(0xFFF6B62D),
@@ -720,9 +734,46 @@ TextStyle cairo(
   );
 }
 
-/// Light theme is not designed yet: the toggle (settings screen) is planned,
-/// both modes resolve to the dark palette until the owner enables light mode.
+/// Review aid of the light-theme variants (owner's comparisons, 2026-11-29):
+/// `?<key>=<value>` in the web build; on the phone the default applies.
+String reviewParam(String key, String fallback) =>
+    Uri.base.queryParameters[key] ?? fallback;
+
+/// Theme of the whole app (LIGHT-THEME.md, 2026-11-29): follows
+/// `AppSettings.light` (settings 23, onboarding 30, the lessons' moon).
 final themeMode = ValueNotifier<ThemeMode>(ThemeMode.dark);
+
+/// Position of the app between the dark (0) and the light (1) theme, carried by
+/// the [ThemeData] so that `MaterialApp`'s theme animation lerps it: every
+/// screen reads it with [appPal] and mixes its dark and light tokens.
+class RateelThemeT extends ThemeExtension<RateelThemeT> {
+  const RateelThemeT(this.t);
+
+  final double t;
+
+  @override
+  RateelThemeT copyWith({double? t}) => RateelThemeT(t ?? this.t);
+
+  @override
+  RateelThemeT lerp(covariant RateelThemeT? other, double x) =>
+      RateelThemeT(t + ((other?.t ?? t) - t) * x);
+}
+
+/// Colours of the two themes for the app screens; [t] 0 = dark, 1 = light
+/// (same API as the lessons' `LessonPal`).
+class AppPal {
+  const AppPal(this.t);
+
+  final double t;
+
+  bool get light => t > 0.5;
+  Color c(Color dark, Color light) => Color.lerp(dark, light, t)!;
+  double d(double dark, double light) => dark + (light - dark) * t;
+}
+
+/// The app's theme position at [context] (rebuilds when the theme changes).
+AppPal appPal(BuildContext context) =>
+    AppPal(Theme.of(context).extension<RateelThemeT>()?.t ?? 0);
 
 ThemeData rateelDarkTheme() => ThemeData(
   brightness: Brightness.dark,
@@ -732,4 +783,150 @@ ThemeData rateelDarkTheme() => ThemeData(
     primary: RateelColors.gold,
     surface: RateelColors.bgBottom,
   ),
+  extensions: const [RateelThemeT(0)],
 );
+
+/// Light theme: base = the 08 light family (LIGHT-THEME.md Q1, suggestion).
+ThemeData rateelLightTheme() => ThemeData(
+  brightness: Brightness.light,
+  fontFamily: 'ReadexPro',
+  scaffoldBackgroundColor: RateelLight.bgEdge,
+  colorScheme: const ColorScheme.light(
+    primary: RateelLight.gold,
+    surface: RateelLight.bgEdge,
+    onSurface: RateelLight.ink,
+  ),
+  extensions: const [RateelThemeT(1)],
+);
+
+/// Shared light tokens of the whole app (LIGHT-THEME.md; table in
+/// DESIGN-SYSTEM.md «Light»). Base: the 08 family (`readL*`, approved R6);
+/// side rail sampled on the light rails of `29-profile/reference-light.webp`
+/// and `11-leaderboard/redesign-2026-11-28-light.webp` (they agree).
+class RateelLight {
+  RateelLight._();
+
+  // Content (08 family).
+  static const bgCentre = RateelColors.readLBgCentre; // #F9F1E3
+  static const bgEdge = RateelColors.readLBgEdge; // #FBF2E5
+  static const cardTop = RateelColors.readLCardTop;
+  static const cardMid = RateelColors.readLCardMid;
+  static const cardBottom = RateelColors.readLCardBottom;
+  static const cardRim = RateelColors.readLCardRim; // #E6D6C2
+  static const cardRimSide = RateelColors.readLCardRimSide; // #CBAC93
+  static const ink = RateelColors.readLInk; // #341E06
+  static const inkSoft = Color(0xFF5E3C1B); // descriptions (= 31 `pracLInk`)
+  static const pillFill = RateelColors.readLBadgeFill; // #FCF4E8
+  static const discBottom = RateelColors.readLToolFill; // #F6EDE0, disc base
+  static const ringEdge = Color(0xFFB08A4A); // hairlines of the gold rings
+  // Gold rim on cream (= 13 light `achLRim*`).
+  static const rimGoldEdge = Color(0xFFC9A35A);
+  static const rimGoldCore = Color(0xFFEBC56A);
+  static const rimGoldLight = Color(0xFFFFF1CC);
+  static const doneInk = Color(
+    0xFF2F9A4A,
+  ); // «earned» green on cream (13 light)
+  // Brighter golds of the light references (critic v1-a: the dark golds with
+  // green text look dull on cream): discs, bubbles, pills, active tabs.
+  static const goldBrightTop = Color(0xFFFFD45A);
+  static const goldBrightBottom = Color(0xFFF7B414);
+  static const goldTab5 = [
+    Color(0xFFFFE27A),
+    Color(0xFFFED558),
+    Color(0xFFFED04A),
+    Color(0xFFFFCB2D),
+    Color(0xFFFFE58A),
+  ];
+  static const goldBright3 = [
+    Color(0xFFFFE47C),
+    Color(0xFFFED85A),
+    Color(0xFFFED43C),
+  ];
+  static const title = RateelColors.readLTitle; // copper #A17550
+  static const titleDeep = Color(0xFF8A5F3C); // bottom of big title gradients
+  // Screen titles in dark brown, as 29 / 31 (owner 2026-11-29, Q «titles»).
+  static const titleInk = Color(0xFF603A17);
+  static const titleInkDeep = Color(0xFF4B2A0C);
+
+  /// Title gradient: flat (default) or `?lightTitle=grad` (owner comparing).
+  static List<Color> get titleGrad =>
+      reviewParam('lightTitle', 'flat') == 'grad'
+      ? const [Color(0xFF7A4E24), titleInkDeep]
+      : const [titleInk, titleInk];
+
+  /// Dividers: copper (default) or `?lightDivider=gold` (owner comparing).
+  static bool get goldDividers =>
+      reviewParam('lightDivider', 'copper') == 'gold';
+
+  /// Panel rims: gold (today) or `?lightRim=tan` (owner comparing).
+  static bool get tanRims => reviewParam('lightRim', 'gold') == 'tan';
+  static const copper = RateelColors.readLCopper; // #C99561
+  static const mosque = RateelColors.readLMosque;
+  static const lattice = RateelColors.readLLattice;
+  static const gold = Color(0xFFD9A441); // deeper gold that reads on cream
+  static const goldDeep = Color(
+    0xFFAE7A22,
+  ); // gold text / glyphs on cream (≥ 3:1)
+  static const lockedInk = Color(
+    0xFF6F5A45,
+  ); // titles of locked units / lessons
+  static const track = RateelColors.readLDotOff; // unlit path / progress track
+  /// Title divider gradient (7 stops, as the dark `divider*` ones): copper,
+  /// or gold with `?lightDivider=gold`.
+  static List<Color> get dividerStops =>
+      goldDividers ? _dividerGold : _dividerCopper;
+  static const _dividerGold = [
+    Color(0x00D8A028),
+    Color(0xFFC9922A),
+    Color(0xFFD8A028),
+    Color(0xFFE3B03A),
+    Color(0xFFD8A028),
+    Color(0xFFC9922A),
+    Color(0x00D8A028),
+  ];
+  static const _dividerCopper = [
+    Color(0x00C99561),
+    copper,
+    title,
+    title,
+    title,
+    copper,
+    Color(0x00C99561),
+  ];
+  // Side rail and open menu.
+  static const railPanel = Color(0xFFFEF4E8);
+  static const railEdge = Color(0xFFC19C78); // thin line on the content side
+  static const railTileFill = Color(0xFFFFF7EC);
+  static const railTileRim = Color(0xFFE7D2BC);
+  static const railIcon = Color(0xFF5A3210); // brown icons
+  static const railActiveCentre = Color(0xFFFEDE8C); // pale gold disc
+  static const railActiveEdge = Color(0xFFF6C962);
+  static const railActiveRim = Color(0xFFEDC241);
+  static const railRowFill = Color(0xFFFBE7B5); // selected row, open menu
+  static const railRowRim = Color(0xFFD9A441);
+  static const railDivider = Color(0xFFDCC7B0); // = readLSeparator
+  static const railShade = Color(0xFF8A5A22); // warm shadow / dimming colour
+}
+
+/// Shadow of the side rail on the content, by theme: black in dark (owner,
+/// 2026-11-21), soft warm brown in light (LT7).
+List<BoxShadow> railShadowsFor(double u, double t) => [
+  BoxShadow(
+    color: Color.lerp(
+      Colors.black.withValues(alpha: 0.45),
+      RateelLight.railShade.withValues(alpha: 0.14),
+      t,
+    )!,
+    blurRadius: u * 3.2,
+    offset: Offset(-u * 0.9, 0),
+  ),
+  BoxShadow(
+    color: Color.lerp(
+      Colors.black.withValues(alpha: 0.30),
+      RateelLight.railShade.withValues(alpha: 0.10),
+      t,
+    )!,
+    blurRadius: u * 0.8,
+    offset: Offset(-u * 0.25, 0),
+  ),
+];

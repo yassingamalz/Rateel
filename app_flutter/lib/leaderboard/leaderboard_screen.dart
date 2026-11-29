@@ -70,6 +70,8 @@ class _Metrics {
 
 class _LeaderboardScreenState extends State<LeaderboardScreen>
     with TickerProviderStateMixin {
+  LeaderPal get _k => LeaderPal.of(context);
+
   late final AnimationController _entry = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1500),
@@ -178,7 +180,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
     _scrollingToMe = true;
     await _scroll.animateTo(
       target,
-      duration: const Duration(milliseconds: 500),
+      duration: Duration(milliseconds: 500),
       curve: Curves.easeInOutCubic,
     );
     _scrollingToMe = false;
@@ -199,11 +201,11 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
         final m = _Metrics(box.biggest);
         final u = m.u;
         return DecoratedBox(
-          decoration: const BoxDecoration(
+          decoration: BoxDecoration(
             gradient: RadialGradient(
               center: Alignment(0, -0.4),
               radius: 1.2,
-              colors: [RateelColors.leaderBgCentre, RateelColors.leaderBg],
+              colors: [_k.leaderBgCentre, _k.leaderBg],
             ),
           ),
           child: AnimatedBuilder(
@@ -278,18 +280,25 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
             blurRadius: u * 2,
           ),
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.4),
+            color: LeaderPal.of(context).p.c(
+              Colors.black.withValues(alpha: 0.4),
+              RateelLight.railShade.withValues(alpha: 0.14),
+            ),
             blurRadius: u * 2.2,
             offset: Offset(0, u * 0.6),
           ),
         ],
       ),
       child: CustomPaint(
-        foregroundPainter: GoldRimPainter(u: u, radius: u * 5.3),
+        foregroundPainter: GoldRimPainter(
+          k: LeaderPal.of(context),
+          u: u,
+          radius: u * 5.3,
+        ),
         child: ClipRRect(
           borderRadius: radius,
           child: ColoredBox(
-            color: RateelColors.panelBottom,
+            color: _k.panelBottom,
             child: Column(
               children: [
                 SizedBox(
@@ -456,7 +465,11 @@ class _DragScroll extends ScrollBehavior {
 /// edges #A89C48, bright core #FCE75A, centre #FFF878; the pinned bar's rim
 /// is brighter ([bright]: #F8F27D / #FFFFA8).
 class GoldRimPainter extends CustomPainter {
+  /// Colours of the theme (LIGHT-THEME.md).
+  final LeaderPal k;
+
   GoldRimPainter({
+    this.k = const LeaderPal(AppPal(0)),
     required this.u,
     required this.radius,
     this.extra = 0,
@@ -480,24 +493,14 @@ class GoldRimPainter extends CustomPainter {
       ..strokeWidth = width
       ..color = c;
     {
-      canvas.drawRRect(r1, stroke(w, RateelColors.leaderRimEdge));
+      canvas.drawRRect(r1, stroke(w, k.leaderRimEdge));
       canvas.drawRRect(
         r1,
-        stroke(
-          w * 0.62,
-          bright
-              ? RateelColors.leaderRimCoreBright
-              : RateelColors.leaderRimCore,
-        ),
+        stroke(w * 0.62, bright ? k.leaderRimCoreBright : k.leaderRimCore),
       );
       canvas.drawRRect(
         r1,
-        stroke(
-          w * 0.25,
-          bright
-              ? RateelColors.leaderRimLightBright
-              : RateelColors.leaderRimLight,
-        ),
+        stroke(w * 0.25, bright ? k.leaderRimLightBright : k.leaderRimLight),
       );
     }
     if (extra > 0) {
@@ -519,7 +522,14 @@ class GoldRimPainter extends CustomPainter {
 
 /// Pale 1 px light along the bottom edge of a row (reference #89A87F).
 class _RowBottomLight extends CustomPainter {
-  _RowBottomLight({required this.u, required this.radius});
+  /// Colours of the theme (LIGHT-THEME.md).
+  final LeaderPal k;
+
+  _RowBottomLight({
+    this.k = const LeaderPal(AppPal(0)),
+    required this.u,
+    required this.radius,
+  });
   final double u;
   final double radius;
 
@@ -541,9 +551,9 @@ class _RowBottomLight extends CustomPainter {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            RateelColors.leaderRowLight.withValues(alpha: 0),
-            RateelColors.leaderRowLight.withValues(alpha: 0),
-            RateelColors.leaderRowLight.withValues(alpha: 0.95),
+            k.leaderRowLight.withValues(alpha: 0),
+            k.leaderRowLight.withValues(alpha: 0),
+            k.leaderRowLight.withValues(alpha: 0.95),
           ],
           stops: const [0, 0.8, 0.97],
         ).createShader(Offset.zero & size),
@@ -560,12 +570,13 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ck = LeaderPal.of(context);
     // Course-card title style (critic v1 A2).
     final style = readex(
       u * 4.5, // reference header ≈ 4.5u
       weight: 560,
-      color: RateelColors.leaderText,
-    ).copyWith(shadows: titleShadows(u));
+      color: ck.leaderText,
+    ).copyWith(shadows: LeaderPal.of(context).p.light ? null : titleShadows(u));
     return LayoutBuilder(
       builder: (context, box) {
         final w = box.maxWidth;
@@ -581,9 +592,7 @@ class _Header extends StatelessWidget {
         return Stack(
           children: [
             // Header shade: a little darker than the rows (reference #012419).
-            Positioned.fill(
-              child: ColoredBox(color: RateelColors.leaderHeader),
-            ),
+            Positioned.fill(child: ColoredBox(color: ck.leaderHeader)),
             // Right group: المركز over the medal column, المستخدم next to it.
             Positioned(
               right: u * 4.8,
@@ -600,12 +609,18 @@ class _Header extends StatelessWidget {
               bottom: 0,
               // Reference: 3 px, #DDD88B / #FFFFB8 / #E7E091.
               height: u * 0.38,
-              child: const DecoratedBox(
+              child: DecoratedBox(
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: RateelColors.leaderDivider,
+                    colors: LeaderPal.of(context).p.light
+                        ? const [
+                            RateelLight.cardRim,
+                            Color(0xFFFFF7EE),
+                            RateelLight.cardRim,
+                          ]
+                        : RateelColors.leaderDivider,
                   ),
                 ),
               ),
@@ -641,6 +656,7 @@ class _PlayerRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ck = LeaderPal.of(context);
     final radius = u * 3.5;
     final me = player.isMe;
     Widget body = Container(
@@ -651,12 +667,14 @@ class _PlayerRow extends StatelessWidget {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: me
-              ? const [
-                  RateelColors.meRowTop,
-                  RateelColors.meRowMid,
-                  RateelColors.meRowBottom,
-                ]
-              : RateelColors.leaderRow,
+              ? [ck.meRowTop, ck.meRowMid, ck.meRowBottom]
+              : (LeaderPal.of(context).p.light
+                    ? const [
+                        Color(0xFFFFF7EE),
+                        Color(0xFFFEF4EC),
+                        Color(0xFFFBEEE2),
+                      ]
+                    : RateelColors.leaderRow),
           stops: me ? const [0, 0.35, 1] : const [0, 0.55, 1],
         ),
       ),
@@ -666,12 +684,14 @@ class _PlayerRow extends StatelessWidget {
               borderRadius: BorderRadius.circular(radius),
               // Thin dark-green edge, a pale line along the bottom (reference).
               border: Border.all(
-                color: RateelColors.leaderRowEdge,
+                color: ck.leaderRowEdge,
                 width: math.max(1.0, u * 0.12),
               ),
             ),
       child: CustomPaint(
-        foregroundPainter: me ? null : _RowBottomLight(u: u, radius: radius),
+        foregroundPainter: me
+            ? null
+            : _RowBottomLight(k: LeaderPal.of(context), u: u, radius: radius),
         // Reference: the content sits 0.4u above the row's centre.
         child: Transform.translate(
           offset: Offset(0, -u * 0.4),
@@ -692,11 +712,7 @@ class _PlayerRow extends StatelessWidget {
                 ? _Reward(u: u, place: place)
                 : Text(
                     '-',
-                    style: readex(
-                      u * 4.2,
-                      weight: 600,
-                      color: RateelColors.leaderText,
-                    ),
+                    style: readex(u * 4.2, weight: 600, color: ck.leaderText),
                   ),
             trailingCx: u * 13.55,
           ),
@@ -714,6 +730,7 @@ class _PlayerRow extends StatelessWidget {
               : math.sin(h.value * math.pi * 2).abs();
           return CustomPaint(
             foregroundPainter: GoldRimPainter(
+              k: LeaderPal.of(context),
               u: u,
               radius: radius,
               extra: v,
@@ -772,6 +789,7 @@ class _RowContent extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ck = LeaderPal.of(context);
     final avatarD = u * this.avatarD;
     return Stack(
       clipBehavior: Clip.none,
@@ -815,11 +833,16 @@ class _RowContent extends StatelessWidget {
             children: [
               Text(
                 player.name,
-                style: readex(
-                  u * nameSize,
-                  weight: 440, // thinner strokes, as the reference
-                  color: RateelColors.leaderText,
-                ).copyWith(shadows: titleShadows(u)),
+                style:
+                    readex(
+                      u * nameSize,
+                      weight: 440, // thinner strokes, as the reference
+                      color: ck.leaderText,
+                    ).copyWith(
+                      shadows: LeaderPal.of(context).p.light
+                          ? null
+                          : titleShadows(u),
+                    ),
               ),
               SizedBox(height: u * 2.2), // critic v1 A3
               Transform.translate(
@@ -836,7 +859,7 @@ class _RowContent extends StatelessWidget {
                       style: readex(
                         u * 3.5,
                         weight: 400,
-                        color: RateelColors.leaderText.withValues(alpha: 0.8),
+                        color: ck.leaderText.withValues(alpha: 0.8),
                       ),
                     ),
                   ],
@@ -917,6 +940,7 @@ class _RankDisc extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ck = LeaderPal.of(context);
     return Container(
       width: u * 7.4,
       height: u * 7.4,
@@ -930,7 +954,7 @@ class _RankDisc extends StatelessWidget {
       ),
       child: Text(
         '$rank',
-        style: readex(u * 3.6, weight: 600, color: RateelColors.leaderText),
+        style: readex(u * 3.6, weight: 600, color: ck.leaderText),
       ),
     );
   }
@@ -999,7 +1023,7 @@ class _AvatarRingPainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = rim
-        ..shader = const LinearGradient(
+        ..shader = LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: RateelColors.leaderAvatarRim,
@@ -1020,7 +1044,7 @@ class _AvatarRingPainter extends CustomPainter {
             RateelColors.leaderAvatarInner,
             RateelColors.leaderAvatarInner.withValues(alpha: 0.55),
           ],
-          stops: const [0.05, 0.6],
+          stops: [0.05, 0.6],
         ).createShader(box),
     );
   }
@@ -1031,7 +1055,14 @@ class _AvatarRingPainter extends CustomPainter {
 
 /// Outline of the tab column: dark-gold on the left, bright on the right.
 class _TabOutlinePainter extends CustomPainter {
-  _TabOutlinePainter({required this.u, required this.radius});
+  /// Colours of the theme (LIGHT-THEME.md).
+  final LeaderPal k;
+
+  _TabOutlinePainter({
+    this.k = const LeaderPal(AppPal(0)),
+    required this.u,
+    required this.radius,
+  });
   final double u;
   final double radius;
 
@@ -1048,11 +1079,11 @@ class _TabOutlinePainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = w
-        ..shader = const LinearGradient(
+        ..shader = LinearGradient(
           colors: [
-            RateelColors.leaderTabOutlineLeft,
-            RateelColors.leaderTabOutlineLeft,
-            RateelColors.leaderTabOutlineRight,
+            k.leaderTabOutlineLeft,
+            k.leaderTabOutlineLeft,
+            k.leaderTabOutlineRight,
           ],
           stops: [0, 0.5, 1],
         ).createShader(Offset.zero & size),
@@ -1081,6 +1112,7 @@ class _Points extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ck = LeaderPal.of(context);
     return Directionality(
       textDirection: TextDirection.ltr,
       child: Row(
@@ -1102,11 +1134,9 @@ class _Points extends StatelessWidget {
           SizedBox(width: u * 1.1),
           Text(
             '$score',
-            style: readex(
-              u * 4.4,
-              weight: 600,
-              color: RateelColors.leaderText,
-            ).copyWith(shadows: titleShadows(u)),
+            style: readex(u * 4.4, weight: 600, color: ck.leaderText).copyWith(
+              shadows: LeaderPal.of(context).p.light ? null : titleShadows(u),
+            ),
           ),
         ],
       ),
@@ -1121,6 +1151,7 @@ class _Reward extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ck = LeaderPal.of(context);
     return Directionality(
       textDirection: TextDirection.ltr,
       child: Row(
@@ -1128,11 +1159,9 @@ class _Reward extends StatelessWidget {
         children: [
           Text(
             rewards[place],
-            style: readex(
-              u * 4.2,
-              weight: 600,
-              color: RateelColors.leaderText,
-            ).copyWith(shadows: titleShadows(u)),
+            style: readex(u * 4.2, weight: 600, color: ck.leaderText).copyWith(
+              shadows: LeaderPal.of(context).p.light ? null : titleShadows(u),
+            ),
           ),
           SizedBox(width: u * 0.8),
           Image.asset(
@@ -1155,18 +1184,15 @@ class _UserBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ck = LeaderPal.of(context);
     final radius = u * 4.1;
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(radius),
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [
-            RateelColors.meRowTop,
-            RateelColors.meRowMid,
-            RateelColors.meRowBottom,
-          ],
+          colors: [ck.meRowTop, ck.meRowMid, ck.meRowBottom],
         ),
         boxShadow: [
           BoxShadow(
@@ -1180,14 +1206,22 @@ class _UserBar extends StatelessWidget {
             blurRadius: u * 3.2,
           ),
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.30),
+            color: LeaderPal.of(context).p.c(
+              Colors.black.withValues(alpha: 0.30),
+              RateelLight.railShade.withValues(alpha: 0.14),
+            ),
             blurRadius: u * 2.2,
             offset: Offset(0, u * 0.6),
           ),
         ],
       ),
       child: CustomPaint(
-        foregroundPainter: GoldRimPainter(u: u, radius: radius, bright: true),
+        foregroundPainter: GoldRimPainter(
+          k: LeaderPal.of(context),
+          u: u,
+          radius: radius,
+          bright: true,
+        ),
         child: _RowContent(
           u: u,
           player: player,
@@ -1226,16 +1260,22 @@ class _GoldRank extends StatelessWidget {
         shape: BoxShape.circle,
         // Reference (K6, owner 2026-11-24): warm gold, lighter at the bottom,
         // pale rim lit at the top.
-        gradient: const LinearGradient(
+        // Light (critic v1-a, 11 redesign light): brighter gold, brown digit.
+        gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: RateelColors.leaderDisc,
-          stops: [0, 0.55, 1],
+          colors: appPal(context).light
+              ? RateelLight.goldBright3
+              : RateelColors.leaderDisc,
+          stops: const [0, 0.55, 1],
         ),
         border: Border.all(color: RateelColors.leaderDiscRim, width: u * 0.3),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.35),
+            color: LeaderPal.of(context).p.c(
+              Colors.black.withValues(alpha: 0.35),
+              RateelLight.railShade.withValues(alpha: 0.14),
+            ),
             blurRadius: u * 0.8,
             offset: Offset(0, u * 0.25),
           ),
@@ -1243,7 +1283,11 @@ class _GoldRank extends StatelessWidget {
       ),
       child: Text(
         '$rank',
-        style: readex(u * 4.0, weight: 700, color: RateelColors.countText),
+        style: readex(
+          u * 4.0,
+          weight: 700,
+          color: appPal(context).c(RateelColors.countText, RateelLight.ink),
+        ),
       ),
     );
   }
@@ -1258,13 +1302,19 @@ class _Chevron extends StatelessWidget {
   Widget build(BuildContext context) => SizedBox(
     width: u * 8.9,
     height: u * 8.9,
-    child: CustomPaint(painter: _ChevronPainter(u: u)),
+    child: CustomPaint(
+      painter: _ChevronPainter(u: u, light: appPal(context).t),
+    ),
   );
 }
 
 class _ChevronPainter extends CustomPainter {
-  _ChevronPainter({required this.u});
+  _ChevronPainter({required this.u, this.light = 0});
   final double u;
+
+  /// Theme position. Light (critic v1-a, 11 redesign light): olive ring and
+  /// a dark brown arrow, no gold glow (the cream arrow vanished on the row).
+  final double light;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -1280,7 +1330,7 @@ class _ChevronPainter extends CustomPainter {
       c,
       r,
       Paint()
-        ..color = RateelColors.gold.withValues(alpha: 0.22)
+        ..color = RateelColors.gold.withValues(alpha: 0.22 * (1 - light))
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, u),
     );
     canvas.restore();
@@ -1291,7 +1341,11 @@ class _ChevronPainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = u * 0.3
-        ..color = RateelColors.leaderRing,
+        ..color = Color.lerp(
+          RateelColors.leaderRing,
+          const Color(0xFF8FA145),
+          light,
+        )!,
     );
     final w = u * 1.7;
     final p = Path()
@@ -1305,12 +1359,12 @@ class _ChevronPainter extends CustomPainter {
         ..strokeWidth = u * 0.5
         ..strokeCap = StrokeCap.round
         ..strokeJoin = StrokeJoin.round
-        ..color = RateelColors.label,
+        ..color = Color.lerp(RateelColors.label, RateelLight.ink, light)!,
     );
   }
 
   @override
-  bool shouldRepaint(_ChevronPainter old) => old.u != u;
+  bool shouldRepaint(_ChevronPainter old) => old.u != u || old.light != light;
 }
 
 /// Vertical filter tabs (Angular `vertical-tabs`): الكل / الأصدقاء / المنطقة.
@@ -1332,6 +1386,7 @@ class _Tabs extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ck = LeaderPal.of(context);
     final radius = u * 3.0;
     return LayoutBuilder(
       builder: (context, box) {
@@ -1348,10 +1403,18 @@ class _Tabs extends StatelessWidget {
                 topRight: Radius.circular(radius),
                 bottomRight: Radius.circular(radius),
               ),
-              color: Colors.black.withValues(alpha: 0.45),
+              // Light (critic v1-a, 11 redesign light): a cream strip.
+              color: LeaderPal.of(context).p.c(
+                Colors.black.withValues(alpha: 0.45),
+                const Color(0xFFFEF3E4),
+              ),
             ),
             child: CustomPaint(
-              foregroundPainter: _TabOutlinePainter(u: u, radius: radius),
+              foregroundPainter: _TabOutlinePainter(
+                k: LeaderPal.of(context),
+                u: u,
+                radius: radius,
+              ),
               child: Stack(
                 children: [
                   for (var i = 1; i < 3; i++)
@@ -1360,9 +1423,7 @@ class _Tabs extends StatelessWidget {
                       right: u * 0.6,
                       top: h * i,
                       height: math.max(1.0, u * 0.15),
-                      child: const ColoredBox(
-                        color: RateelColors.leaderTabSeparator,
-                      ),
+                      child: ColoredBox(color: ck.leaderTabSeparator),
                     ),
                   // Gold tab glides to the selected filter (K3: flat amber).
                   AnimatedPositioned(
@@ -1376,11 +1437,13 @@ class _Tabs extends StatelessWidget {
                       decoration: BoxDecoration(
                         // Reference gold tab: darker at the top, lit at the
                         // bottom (K3, owner 2026-11-24).
-                        gradient: const LinearGradient(
+                        gradient: LinearGradient(
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
-                          colors: RateelColors.leaderTab,
-                          stops: [0, 0.3, 0.42, 0.95, 1],
+                          colors: LeaderPal.of(context).p.light
+                              ? RateelLight.goldTab5
+                              : RateelColors.leaderTab,
+                          stops: const [0, 0.3, 0.42, 0.95, 1],
                         ),
                         borderRadius: BorderRadius.only(
                           topRight: Radius.circular(radius * 1.4),
@@ -1435,7 +1498,7 @@ class _Tabs extends StatelessWidget {
                               weight: i == sel ? 560 : 420,
                               color: i == sel
                                   ? RateelColors.countText
-                                  : RateelColors.leaderText,
+                                  : ck.leaderText,
                             ),
                             child: Text(_labels[i]),
                           ),
@@ -1616,6 +1679,7 @@ class LeaderLattice extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ck = LeaderPal.of(context);
     // Reference: cells ≈ 8u wide, gold lines with a
     // dark relief shadow under them, full down to ≈ 15u then fading.
     Widget layer(Color color) => Image.asset(
@@ -1652,13 +1716,78 @@ class LeaderLattice extends StatelessWidget {
                   sigmaX: u * 0.15,
                   sigmaY: u * 0.15,
                 ),
-                child: layer(Colors.black.withValues(alpha: 0.6)),
+                child: layer(
+                  LeaderPal.of(context).p.c(
+                    Colors.black.withValues(alpha: 0.6),
+                    RateelLight.railShade.withValues(alpha: 0.12),
+                  ),
+                ),
               ),
             ),
-            layer(RateelColors.leaderLattice),
+            layer(ck.leaderLattice),
           ],
         ),
       ),
     );
   }
+}
+
+/// Colours of this screen in the two themes (LIGHT-THEME.md).
+class LeaderPal {
+  const LeaderPal(this.p);
+
+  factory LeaderPal.of(BuildContext context) => LeaderPal(appPal(context));
+
+  final AppPal p;
+
+  Color get meRowTop => p.c(RateelColors.meRowTop, const Color(0xFFF3F6DE));
+  Color get meRowMid => p.c(RateelColors.meRowMid, const Color(0xFFEEF2D5));
+  Color get meRowBottom =>
+      p.c(RateelColors.meRowBottom, const Color(0xFFE6EDC6));
+  Color get leaderText => p.c(RateelColors.leaderText, RateelLight.ink);
+  Color get leaderRimEdge => p.c(
+    RateelColors.leaderRimEdge,
+    RateelLight.tanRims ? RateelLight.cardRim : RateelLight.rimGoldEdge,
+  );
+  Color get leaderRimCore => p.c(
+    RateelColors.leaderRimCore,
+    RateelLight.tanRims ? RateelLight.cardRim : RateelLight.rimGoldCore,
+  );
+  Color get leaderRimLight => p.c(
+    RateelColors.leaderRimLight,
+    RateelLight.tanRims ? RateelLight.cardRim : RateelLight.rimGoldLight,
+  );
+  Color get leaderRimCoreBright => p.c(
+    RateelColors.leaderRimCoreBright,
+    // `?meRim=lemon`: the lemon gold of the 11 light redesign (owner
+    // comparing); default the softer 13 light gold.
+    reviewParam('meRim', 'soft') == 'lemon'
+        ? const Color(0xFFEFC03C)
+        : RateelLight.rimGoldCore,
+  );
+  Color get leaderRimLightBright => p.c(
+    RateelColors.leaderRimLightBright,
+    reviewParam('meRim', 'soft') == 'lemon'
+        ? const Color(0xFFFFF07D)
+        : RateelLight.rimGoldLight,
+  );
+  Color get leaderBg => p.c(RateelColors.leaderBg, RateelLight.railPanel);
+  Color get leaderBgCentre =>
+      p.c(RateelColors.leaderBgCentre, RateelLight.bgEdge);
+  Color get leaderHeader =>
+      p.c(RateelColors.leaderHeader, const Color(0xFFFFF5EB));
+  Color get leaderRowEdge =>
+      p.c(RateelColors.leaderRowEdge, const Color(0xFFE2D3BF));
+  Color get leaderRowLight =>
+      p.c(RateelColors.leaderRowLight, const Color(0xFFE2D3BF));
+  Color get leaderTabSeparator =>
+      p.c(RateelColors.leaderTabSeparator, RateelColors.readLSeparator);
+  Color get leaderTabOutlineLeft =>
+      p.c(RateelColors.leaderTabOutlineLeft, RateelLight.rimGoldEdge);
+  Color get leaderTabOutlineRight =>
+      p.c(RateelColors.leaderTabOutlineRight, RateelLight.rimGoldLight);
+  Color get leaderLattice =>
+      p.c(RateelColors.leaderLattice, RateelLight.lattice);
+  Color get panelBottom =>
+      p.c(RateelColors.panelBottom, const Color(0xFFFFF5EB));
 }

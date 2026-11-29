@@ -1,4 +1,30 @@
-# Next session (from 2026-11-29 afternoon, after screen 13 redesign, critics v1–v5)
+# Next session (from 2026-11-29 night: light theme complete on `flutter/light-theme`)
+
+**State.** `master` = `f01e446`. **`flutter/light-theme`** (from `f01e446`; mode B: the owner pushes the patches) holds the
+**light theme of the whole app, complete and approved by the owner** (`LIGHT-THEME.md` §0; DECISIONS rows of 2026-11-29). Not in
+`master` yet: merge it when the owner asks. **Screen 13** is complete on `flutter/13-achievements` (`2ab6ae0`); APK 1.0.738 was sent
+for the owner's phone test (log patch for 13's DECISIONS sent too); verdict pending.
+
+**Next (in this order, owner decides)**
+1. Owner's verdict on 13 → merge `flutter/13-achievements` into `master` (merge `master` into it first; docs conflict only by
+   appended rows), then merge `master` into `flutter/light-theme` and finish the light parts of 13: its detail sheet, 11 / 27
+   ribbon → `achievements/ribbon_light.webp`, check 13's light against the app's light (dark-brown flat titles, gold rims).
+2. APK of `flutter/light-theme` for the phone test; then PR / merge into `master` when the owner asks.
+3. Light-theme leftovers in `BACKLOG.md` («App-wide»): ribbon title as on 27 everywhere, splash light (Q6), 07 arch, flames to
+   redesign (new SVG art), light SVG assets when needed (`prompts/light-theme/images-v2.txt`), kept variants.
+4. Open owner choice: dividers copper (today) or gold (`?lightDivider=gold`).
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione) e docs/flutter/LIGHT-THEME.md (§0). Controlla la modalità GitHub (A o B).
+Il tema chiaro è finito sul branch flutter/light-theme. Ti dico il verdetto sulla 13; poi facciamo l'APK del tema chiaro e i
+merge che ti chiedo. Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: hand-off of 2026-11-29 afternoon (13 done on its branch, before the light theme)
 
 **State.** `master` = `74c107b` + this hand-off (copied from `flutter/13-achievements` at the owner's request, 2026-11-29; the full
 screen 13 hand-off history is in `NEXT-SESSION.md` on that branch, PR #82). **Screen 13 achievements** (redesign, dark + light) is complete on
