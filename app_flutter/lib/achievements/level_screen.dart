@@ -192,8 +192,10 @@ class _LevelScreenState extends State<LevelScreen>
                       title: levelName(widget.level),
                       // Critic v3: the reference's ends sit 0.3–0.4u lower
                       // (sag ×1.4) and the title is wider.
-                      titleScale: 1.12,
-                      sagScale: 1.4,
+                      titleScale:
+                          0.98, // owner: room above and below in the band
+                      sagScale:
+                          1.75, // follows the band's centre line (measured)
                       stretchX: p.t > 0.5 ? 1.10 : 1.06,
                       asset: p.t > 0.5
                           ? 'assets/ui/achievements/ribbon_light.webp'
@@ -202,7 +204,7 @@ class _LevelScreenState extends State<LevelScreen>
                           ? const [Color(0xFF6A3E12), Color(0xFF4A2A0C)]
                           : null,
                       titleShadow: p.t < 0.5,
-                      centre: p.t > 0.5 ? 0.42 : null,
+                      centre: p.t > 0.5 ? 0.385 : 0.35,
                     ),
                   ),
                 ),

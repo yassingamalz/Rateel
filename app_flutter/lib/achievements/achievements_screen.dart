@@ -2182,7 +2182,7 @@ class _CollectionTab extends StatelessWidget {
             Positioned(
               left: padL + u * 30,
               right: padR + u * 1,
-              top: u * 0.2,
+              top: -u * 0.5,
               height: u * 4.4,
               child: Directionality(
                 textDirection: TextDirection.rtl,
@@ -2204,7 +2204,7 @@ class _CollectionTab extends StatelessWidget {
             Positioned(
               left: 0,
               right: 0,
-              top: u * 3.6,
+              top: u * 4.6, // owner: «المجموعة» must not touch the tiles
               bottom: 0,
               // Critic v1: the next row fades out at the bottom (scrollable).
               child: ShaderMask(
@@ -2608,23 +2608,11 @@ class _ArchTilePainter extends CustomPainter {
     final p = Path()..moveTo(r, t);
     if (light) {
       p
-        ..lineTo(cx - u * 3.2, t)
-        ..cubicTo(
-          cx - u * 2.0,
-          t,
-          cx - u * 1.5,
-          t - u * 0.8,
-          cx - u * 0.7,
-          t - u * 0.9,
-        )
-        ..quadraticBezierTo(cx - u * 0.3, t - u * 0.95, cx, t - u * 1.05)
-        ..quadraticBezierTo(
-          cx + u * 0.3,
-          t - u * 0.95,
-          cx + u * 0.7,
-          t - u * 0.9,
-        )
-        ..cubicTo(cx + u * 1.5, t - u * 0.8, cx + u * 2.0, t, cx + u * 3.2, t);
+        // Owner 2026-11-29: a pointed cusp as the reference (concave flanks
+        // meeting in a sharp tip, 1.6u high), not a soft swell.
+        ..lineTo(cx - u * 3.0, t)
+        ..cubicTo(cx - u * 1.8, t, cx - u * 0.8, t - u * 0.6, cx, t - u * 1.6)
+        ..cubicTo(cx + u * 0.8, t - u * 0.6, cx + u * 1.8, t, cx + u * 3.0, t);
     }
     return p
       ..lineTo(w - r, t)
