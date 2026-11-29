@@ -1,0 +1,23 @@
+// Container only, passed with --init-script for this build: Maven Central answers 404
+// through the proxy; Google's mirror of Maven Central works.
+def MIRROR = 'https://maven-central.storage-download.googleapis.com/maven2/'
+def rewrite = { repos ->
+  repos.all { r ->
+    if (r instanceof MavenArtifactRepository) {
+      def u = r.url.toString()
+      if (u.contains('repo.maven.apache.org') || u.contains('repo1.maven.org')) r.url = MIRROR
+    }
+  }
+}
+beforeSettings { s ->
+  rewrite(s.pluginManagement.repositories)
+  def empty = s.pluginManagement.repositories.isEmpty()
+  s.pluginManagement.repositories.maven { url MIRROR }
+  if (empty) s.pluginManagement.repositories.gradlePluginPortal()
+  rewrite(s.dependencyResolutionManagement.repositories)
+  s.dependencyResolutionManagement.repositories.maven { url MIRROR }
+  s.gradle.allprojects { p ->
+    rewrite(p.buildscript.repositories)
+    rewrite(p.repositories)
+  }
+}
