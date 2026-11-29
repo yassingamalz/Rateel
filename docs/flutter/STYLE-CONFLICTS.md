@@ -181,3 +181,12 @@ Built provisionally with the proposals of `screens/13-achievements.md` §6; the 
 | N2 | Active tab | flat amber | vertical gold gradient | `setGoldTop → setGoldBottom` as 27 |
 | N3 | «Earned» green (strip, pill, check) | none | bright green ≈ #22C55E | new `achDoneGreen` #2FCB6A, `achDoneStrip` #22B25A |
 | N4 | Card fill | `cardTop → cardMid` | dark green + faint lattice | token, no lattice yet |
+
+## Screen 13 redesign (2026-11-28)
+Built with the reference values of `screens/13-achievements/redesign-*`; the owner decides at the end of the project.
+| # | What | Token | Reference | Built |
+|---|---|---|---|---|
+| N5 | Earned colour (cards, tiles, pill) | none (N3 `achDoneGreen`) | green in `redesign-a`, gold rim on earned tiles in dark `redesign-c` | green everywhere (`achDoneGreen`, light `achLDoneRim` / `achLDoneFill`) |
+| N6 | Rarity pills | none | grey / green / blue / purple / gold | reference hues, darker in the light theme |
+| N7 | «Spent» red | none | ≈ #E8624E dark, red tile in light | `achSpent`, `achLSpent`, `achLSpentFill` |
+| N8 | Light panels and rims of 13 | light tokens of 29 / 31 | warm cream panels, thin gold rims | `achL*` (sampled) with the 31 light tile tokens |

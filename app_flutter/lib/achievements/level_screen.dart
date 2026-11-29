@@ -11,12 +11,15 @@ import '../badges/badges_screen.dart'
         GoldDivider,
         GoldSubtitle,
         RewardBox;
+import '../core/app_settings.dart';
 import '../core/haptics.dart';
 import '../courses/course_data.dart';
 import '../gamification/points.dart';
 import '../leaderboard/leaderboard_screen.dart'
-    show GoldRimPainter, LeaderLattice, LeaderRibbon, latticeAsset, ribbonAsset;
+    show GoldRimPainter, LeaderRibbon, ribbonAsset;
 import '../lessons/lesson_data.dart';
+import '../lessons/lesson_decor.dart' show LessonPal;
+import '../practice/practice_screen.dart' show practiceLightBg;
 import '../theme/rateel_theme.dart';
 import '../units/unit_data.dart';
 
@@ -51,6 +54,10 @@ const _ordinals = [
   'الثاني عشر',
 ];
 
+/// Theme: 0 dark, 1 light (the toggle of 23), as screen 13.
+LessonPal get _p => LessonPal(AppSettings.light.value ? 1 : 0);
+Color get _ink => _p.c(RateelColors.leaderText, RateelColors.pracLInk);
+
 String levelName(int level) => level >= 1 && level <= _ordinals.length
     ? 'المستوى ${_ordinals[level - 1]}'
     : 'المستوى $level';
@@ -65,6 +72,14 @@ class _LevelScreenState extends State<LevelScreen>
   bool _precached = false;
 
   @override
+  void initState() {
+    super.initState();
+    AppSettings.light.addListener(_onTheme);
+  }
+
+  void _onTheme() => setState(() {});
+
+  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_precached) return;
@@ -72,7 +87,8 @@ class _LevelScreenState extends State<LevelScreen>
     Future.wait([
           for (final a in [
             ribbonAsset,
-            latticeAsset,
+            'assets/ui/coming_soon/background.webp',
+            practiceLightBg,
             'assets/ui/badges/blank_gold.webp',
             coinAssetOf,
           ])
@@ -86,6 +102,7 @@ class _LevelScreenState extends State<LevelScreen>
 
   @override
   void dispose() {
+    AppSettings.light.removeListener(_onTheme);
     _entry.dispose();
     super.dispose();
   }
@@ -110,98 +127,129 @@ class _LevelScreenState extends State<LevelScreen>
         final course = _course >= 0 && _course < courses.length
             ? courses[_course]
             : null;
-        return DecoratedBox(
-          decoration: const BoxDecoration(
-            gradient: RadialGradient(
-              center: Alignment(0, -0.4),
-              radius: 1.2,
-              colors: [RateelColors.leaderBgCentre, RateelColors.leaderBg],
-            ),
-          ),
-          child: AnimatedBuilder(
-            animation: _entry,
-            builder: (context, _) => Stack(
-              clipBehavior: Clip.none,
-              children: [
-                Positioned(
-                  key: const ValueKey('lattice'),
-                  left: 0,
-                  right: 0,
-                  top: 0,
-                  height: u * 19,
-                  child: Opacity(
-                    opacity: _iv(0, 0.35),
-                    child: RepaintBoundary(child: LeaderLattice(u: u)),
-                  ),
+        final p = _p;
+        return AnimatedBuilder(
+          animation: _entry,
+          builder: (context, _) => Stack(
+            clipBehavior: Clip.none,
+            children: [
+              // Background of 30 / 31 / 13 (redesign-d: gold oval, corners,
+              // wave), the mosque at the left of the ribbon.
+              Positioned.fill(
+                key: const ValueKey('bg'),
+                child: RepaintBoundary(
+                  child: p.t > 0.5
+                      ? Image(
+                          image: AssetImage(practiceLightBg),
+                          fit: BoxFit.fill,
+                        )
+                      : const Image(
+                          image: AssetImage(
+                            'assets/ui/coming_soon/background.webp',
+                          ),
+                          fit: BoxFit.fill,
+                          color: RateelColors.soonBgTone,
+                          colorBlendMode: BlendMode.modulate,
+                        ),
                 ),
-                Positioned(
-                  key: const ValueKey('ribbon'),
-                  left: (w - u * 66.8) / 2,
-                  top: u * 1.7 - u * 2 * (1 - _iv(0, 0.3, Curves.easeOutBack)),
-                  width: u * 66.8,
-                  height: u * 12.0,
-                  child: Opacity(
-                    opacity: _iv(0, 0.2),
-                    child: RepaintBoundary(
-                      child: LeaderRibbon(
-                        u: u * 0.8,
-                        title: levelName(widget.level),
+              ),
+              // Mosque x 380–530 px, y 15–150 (redesign-d).
+              Positioned(
+                key: const ValueKey('mosque'),
+                left: u * 43.0,
+                top: u * 1.2,
+                width: u * 21,
+                height: u * 21 * 542 / 900,
+                child: Opacity(
+                  opacity: _iv(0, 0.35),
+                  child: ShaderMask(
+                    blendMode: BlendMode.dstIn,
+                    shaderCallback: (r) => const LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      stops: [0.66, 0.9],
+                      colors: [Color(0xFF000000), Color(0x00000000)],
+                    ).createShader(r),
+                    child: Image.asset(
+                      'assets/ui/decor/mosque.webp',
+                      fit: BoxFit.contain,
+                      color: p.c(
+                        RateelColors.achMosque,
+                        RateelColors.pracLMosque,
                       ),
+                      colorBlendMode: BlendMode.srcIn,
                     ),
                   ),
                 ),
-                Positioned(
-                  key: const ValueKey('subtitle'),
-                  left: 0,
-                  right: 0,
-                  top: u * 15.6,
-                  height: u * 4.4,
-                  child: Opacity(
-                    opacity: _iv(0.05, 0.35),
-                    child: GoldSubtitle(
+              ),
+              Positioned(
+                key: const ValueKey('ribbon'),
+                left: (w - u * 66.8) / 2,
+                top: u * 1.7 - u * 2 * (1 - _iv(0, 0.3, Curves.easeOutBack)),
+                width: u * 66.8,
+                height: u * 12.0,
+                child: Opacity(
+                  opacity: _iv(0, 0.2),
+                  child: RepaintBoundary(
+                    child: LeaderRibbon(
+                      u: u * 0.8,
+                      title: levelName(widget.level),
+                    ),
+                  ),
+                ),
+              ),
+              Positioned(
+                key: const ValueKey('subtitle'),
+                left: 0,
+                right: 0,
+                top: u * 15.6,
+                height: u * 4.4,
+                child: Opacity(
+                  opacity: _iv(0.05, 0.35),
+                  child: GoldSubtitle(
+                    u: u,
+                    text: course?.description ?? 'دروس هذا المستوى',
+                    color: p.t > 0.5 ? RateelColors.pracLInk : null,
+                  ),
+                ),
+              ),
+              Positioned(
+                key: const ValueKey('left'),
+                left: left,
+                top: panelTop + u * 1.2 * (1 - _iv(0.1, 0.4)),
+                width: u * leftW,
+                height: panelBottom - panelTop,
+                child: Opacity(
+                  opacity: _iv(0.1, 0.4),
+                  child: RepaintBoundary(
+                    child: _LeftPanel(u: u, level: widget.level),
+                  ),
+                ),
+              ),
+              Positioned(
+                key: const ValueKey('right'),
+                left: rightLeft,
+                right: w - rightRight,
+                top: panelTop + u * 1.2 * (1 - _iv(0.15, 0.45)),
+                height: panelBottom - panelTop,
+                child: Opacity(
+                  opacity: _iv(0.15, 0.45),
+                  child: RepaintBoundary(
+                    child: _RightPanel(
                       u: u,
-                      text: course?.description ?? 'دروس هذا المستوى',
+                      tab: _tab,
+                      course: _course,
+                      entry: _entry,
+                      onTab: (i) {
+                        if (i == _tab) return;
+                        Haptics.tap();
+                        setState(() => _tab = i);
+                      },
                     ),
                   ),
                 ),
-                Positioned(
-                  key: const ValueKey('left'),
-                  left: left,
-                  top: panelTop + u * 1.2 * (1 - _iv(0.1, 0.4)),
-                  width: u * leftW,
-                  height: panelBottom - panelTop,
-                  child: Opacity(
-                    opacity: _iv(0.1, 0.4),
-                    child: RepaintBoundary(
-                      child: _LeftPanel(u: u, level: widget.level),
-                    ),
-                  ),
-                ),
-                Positioned(
-                  key: const ValueKey('right'),
-                  left: rightLeft,
-                  right: w - rightRight,
-                  top: panelTop + u * 1.2 * (1 - _iv(0.15, 0.45)),
-                  height: panelBottom - panelTop,
-                  child: Opacity(
-                    opacity: _iv(0.15, 0.45),
-                    child: RepaintBoundary(
-                      child: _RightPanel(
-                        u: u,
-                        tab: _tab,
-                        course: _course,
-                        entry: _entry,
-                        onTab: (i) {
-                          if (i == _tab) return;
-                          Haptics.tap();
-                          setState(() => _tab = i);
-                        },
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
         );
       },
@@ -235,8 +283,27 @@ class _LeftPanel extends StatelessWidget {
     // Mock reward (display only, BACKLOG): 1K coins per level.
     final reward = '${level}K';
     const inset = 4.6;
+    final light = _p.t > 0.5;
     return CustomPaint(
-      painter: ArchPanelPainter(u: u),
+      painter: ArchPanelPainter(
+        u: u,
+        glowAlpha: light ? 0.1 : 0.15,
+        shadowAlpha: light ? 0.08 : 0.4,
+        fill: light
+            ? const [
+                RateelColors.achLPanelTop,
+                RateelColors.achLPanelBottom,
+                RateelColors.achLPanelBottom,
+              ]
+            : null,
+        rim: light
+            ? const [
+                RateelColors.achLRimEdge,
+                RateelColors.achLRimCore,
+                RateelColors.achLRimLight,
+              ]
+            : null,
+      ),
       child: Stack(
         clipBehavior: Clip.none,
         children: [
@@ -303,8 +370,8 @@ class _LeftPanel extends StatelessWidget {
                   style: readex(
                     u * 5.2,
                     weight: 600,
-                    color: RateelColors.leaderText,
-                  ).copyWith(shadows: titleShadows(u)),
+                    color: _ink,
+                  ).copyWith(shadows: light ? null : titleShadows(u)),
                 ),
               ),
             ),
@@ -320,8 +387,8 @@ class _LeftPanel extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: readex(
                   u * 3.0,
-                  weight: 380,
-                  color: RateelColors.leaderText.withValues(alpha: 0.92),
+                  weight: 400,
+                  color: _ink.withValues(alpha: 0.92),
                 ).copyWith(height: 1.35),
               ),
             ),
@@ -335,11 +402,7 @@ class _LeftPanel extends StatelessWidget {
                 textDirection: TextDirection.ltr,
                 child: Text(
                   end == null ? '$points' : '$current / $size',
-                  style: readex(
-                    u * 3.4,
-                    weight: 600,
-                    color: RateelColors.leaderText,
-                  ),
+                  style: readex(u * 3.4, weight: 600, color: _ink),
                 ),
               ),
             ),
@@ -349,7 +412,12 @@ class _LeftPanel extends StatelessWidget {
             top: u * 45.2,
             width: u * 27,
             height: u * 3.5,
-            child: BadgeProgressBar(u: u, share: share),
+            child: BadgeProgressBar(
+              u: u,
+              share: share,
+              track: light ? RateelColors.achLBarTrack : null,
+              rim: light ? RateelColors.achLTabRim : null,
+            ),
           ),
           Positioned(
             left: u * inset,
@@ -367,6 +435,14 @@ class _LeftPanel extends StatelessWidget {
               u: u,
               reward: reward,
               label: 'مكافأة إتمام المستوى',
+              fill: light
+                  ? const [
+                      RateelColors.pracLTileTop,
+                      RateelColors.pracLTileBottom,
+                    ]
+                  : null,
+              rim: light ? RateelColors.pracLSeparator : null,
+              ink: light ? RateelColors.pracLInk : null,
             ),
           ),
         ],
@@ -402,27 +478,30 @@ class _RightPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final radius = BorderRadius.circular(u * 5.3);
+    final light = _p.t > 0.5;
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: radius,
         boxShadow: [
           BoxShadow(
-            color: RateelColors.gold.withValues(alpha: 0.15),
+            color: RateelColors.gold.withValues(alpha: light ? 0.1 : 0.15),
             blurRadius: u * 2,
           ),
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.4),
+            color: Colors.black.withValues(alpha: light ? 0.06 : 0.4),
             blurRadius: u * 2.2,
             offset: Offset(0, u * 0.6),
           ),
         ],
       ),
       child: CustomPaint(
-        foregroundPainter: GoldRimPainter(u: u, radius: u * 5.3),
+        foregroundPainter: light
+            ? _LightRimPainter(u: u, radius: u * 5.3)
+            : GoldRimPainter(u: u, radius: u * 5.3),
         child: ClipRRect(
           borderRadius: radius,
           child: ColoredBox(
-            color: RateelColors.leaderBg,
+            color: light ? RateelColors.achLPanelTop : RateelColors.leaderBg,
             child: Stack(
               clipBehavior: Clip.none,
               children: [
@@ -472,8 +551,9 @@ class _RightPanel extends StatelessWidget {
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(h / 2),
+                  color: _p.t > 0.5 ? RateelColors.achLTabBar : null,
                   border: Border.all(
-                    color: RateelColors.rowRim,
+                    color: _p.c(RateelColors.rowRim, RateelColors.achLTabRim),
                     width: math.max(1.0, u * 0.2),
                   ),
                 ),
@@ -525,7 +605,10 @@ class _RightPanel extends StatelessWidget {
                           theme: SvgTheme(
                             currentColor: i == tab
                                 ? RateelColors.countText
-                                : const Color(0xFFF4EAD0),
+                                : _p.c(
+                                    const Color(0xFFF4EAD0),
+                                    RateelColors.pracLGlyph,
+                                  ),
                           ),
                         ),
                         SizedBox(width: u * 1.2),
@@ -536,9 +619,7 @@ class _RightPanel extends StatelessWidget {
                             style: readex(
                               u * 3.0,
                               weight: i == tab ? 560 : 420,
-                              color: i == tab
-                                  ? RateelColors.countText
-                                  : RateelColors.leaderText,
+                              color: i == tab ? RateelColors.countText : _ink,
                             ),
                             child: Text(_labels[i]),
                           ),
@@ -575,7 +656,7 @@ class _SoonNote extends StatelessWidget {
             style: readex(
               u * 3.0,
               weight: 400,
-              color: RateelColors.leaderText.withValues(alpha: 0.8),
+              color: _ink.withValues(alpha: 0.8),
             ),
           ),
         ],
@@ -618,7 +699,7 @@ class _UnitList extends StatelessWidget {
           final n = lessonsOf(unit.id).length;
           final done = state == _RowState.done ? n : lessonsDone(unit.id);
           return Padding(
-            padding: EdgeInsets.only(bottom: u * 2.2),
+            padding: EdgeInsets.only(bottom: u * 1.6),
             child: RepaintBoundary(
               child: _UnitRow(
                 u: u,
@@ -662,22 +743,28 @@ class _UnitRow extends StatelessWidget {
     final isCurrent = state == _RowState.current;
     final isLocked = state == _RowState.locked;
     final subtitle = lessons == 0 ? 'قريبًا' : '$lessons دروس';
+    final light = _p.t > 0.5;
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: Haptics.tap,
       child: SizedBox(
-        height: u * 15.6,
+        height: u * 12.4, // redesign-d: 4 rows visible (≈ 106 px)
         child: CustomPaint(
           foregroundPainter: isCurrent
               ? GoldRimPainter(u: u * 0.7, radius: u * 3.6, bright: true)
-              : _RowRimPainter(u: u, radius: u * 3.6),
+              : _RowRimPainter(u: u, radius: u * 3.6, light: light),
           child: DecoratedBox(
             decoration: BoxDecoration(
               borderRadius: radius,
-              gradient: const LinearGradient(
+              gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [RateelColors.cardTop, RateelColors.cardMid],
+                colors: light
+                    ? const [
+                        RateelColors.pracLTileTop,
+                        RateelColors.pracLTileBottom,
+                      ]
+                    : const [RateelColors.cardTop, RateelColors.cardMid],
               ),
               boxShadow: isCurrent
                   ? [
@@ -705,10 +792,10 @@ class _UnitRow extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: readex(
-                            u * 4.3,
-                            weight: 560,
-                            color: RateelColors.leaderText,
-                          ).copyWith(shadows: titleShadows(u)),
+                            u * 3.9,
+                            weight: 580,
+                            color: _ink,
+                          ).copyWith(shadows: light ? null : titleShadows(u)),
                         ),
                         Text(
                           subtitle,
@@ -716,8 +803,9 @@ class _UnitRow extends StatelessWidget {
                           style: readex(
                             u * 3.0,
                             weight: 380,
-                            color: RateelColors.leaderText.withValues(
-                              alpha: 0.78,
+                            color: _p.c(
+                              RateelColors.leaderText.withValues(alpha: 0.78),
+                              RateelColors.achLInkSoft,
                             ),
                           ),
                         ),
@@ -740,14 +828,12 @@ class _UnitRow extends StatelessWidget {
         return Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _StatusPill(u: u, text: 'مكتمل', color: RateelColors.achDoneGreen),
+            _StatusPill(u: u, text: 'مكتمل', color: _green),
             SizedBox(width: u * 1.6),
             _Disc(
               u: u,
-              ring: RateelColors.achDoneGreen,
-              child: CustomPaint(
-                painter: _TickPainter(u, RateelColors.achDoneGreen),
-              ),
+              ring: _green,
+              child: CustomPaint(painter: _TickPainter(u, _green)),
             ),
           ],
         );
@@ -764,11 +850,7 @@ class _UnitRow extends StatelessWidget {
                     textDirection: TextDirection.ltr,
                     child: Text(
                       '$done / $lessons',
-                      style: readex(
-                        u * 3.3,
-                        weight: 620,
-                        color: RateelColors.leaderText,
-                      ),
+                      style: readex(u * 3.3, weight: 620, color: _ink),
                     ),
                   ),
                   SizedBox(height: u * 0.5),
@@ -777,6 +859,8 @@ class _UnitRow extends StatelessWidget {
                     child: BadgeProgressBar(
                       u: u * 0.62,
                       share: lessons == 0 ? 0 : done / lessons,
+                      track: _p.t > 0.5 ? RateelColors.achLBarTrack : null,
+                      rim: _p.t > 0.5 ? RateelColors.achLTabRim : null,
                     ),
                   ),
                 ],
@@ -784,8 +868,8 @@ class _UnitRow extends StatelessWidget {
             ),
             SizedBox(width: u * 2),
             Container(
-              width: u * 6.6,
-              height: u * 6.6,
+              width: u * 5.8,
+              height: u * 5.8,
               decoration: const BoxDecoration(
                 shape: BoxShape.circle,
                 gradient: LinearGradient(
@@ -802,20 +886,17 @@ class _UnitRow extends StatelessWidget {
         return Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            _StatusPill(
-              u: u,
-              text: 'مقفل',
-              color: RateelColors.leaderText.withValues(alpha: 0.7),
-            ),
+            _StatusPill(u: u, text: 'مقفل', color: _ink.withValues(alpha: 0.7)),
             SizedBox(width: u * 1.6),
             _Disc(
               u: u,
-              ring: RateelColors.leaderTabSeparator,
+              ring: _p.c(
+                RateelColors.leaderTabSeparator,
+                RateelColors.achLLockedArch,
+              ),
               child: SvgPicture.asset(
                 'assets/ui/glyphs/lock.svg',
-                theme: SvgTheme(
-                  currentColor: RateelColors.leaderText.withValues(alpha: 0.85),
-                ),
+                theme: SvgTheme(currentColor: _ink.withValues(alpha: 0.85)),
               ),
             ),
           ],
@@ -824,10 +905,39 @@ class _UnitRow extends StatelessWidget {
   }
 }
 
-class _RowRimPainter extends CustomPainter {
-  _RowRimPainter({required this.u, required this.radius});
+Color get _green => _p.c(RateelColors.achDoneGreen, RateelColors.achLDoneInk);
+
+/// Light theme: one warm gold line (`redesign-d-level-light`).
+class _LightRimPainter extends CustomPainter {
+  _LightRimPainter({required this.u, required this.radius});
   final double u;
   final double radius;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = math.max(1.0, u * 0.3);
+    canvas.drawRRect(
+      RRect.fromRectAndRadius(
+        (Offset.zero & size).deflate(w / 2),
+        Radius.circular(radius - w / 2),
+      ),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = w
+        ..color = RateelColors.achLRimCore,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_LightRimPainter old) =>
+      old.u != u || old.radius != radius;
+}
+
+class _RowRimPainter extends CustomPainter {
+  _RowRimPainter({required this.u, required this.radius, this.light = false});
+  final double u;
+  final double radius;
+  final bool light;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -840,12 +950,15 @@ class _RowRimPainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = w
-        ..color = RateelColors.leaderRowEdge,
+        ..color = light
+            ? RateelColors.pracLTileRim
+            : RateelColors.leaderRowEdge,
     );
   }
 
   @override
-  bool shouldRepaint(_RowRimPainter old) => old.u != u || old.radius != radius;
+  bool shouldRepaint(_RowRimPainter old) =>
+      old.u != u || old.radius != radius || old.light != light;
 }
 
 class _StatusPill extends StatelessWidget {
@@ -858,7 +971,7 @@ class _StatusPill extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: u * 15.5,
-      height: u * 5.6,
+      height: u * 5.0,
       alignment: Alignment.center,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(u * 2.8),
@@ -884,9 +997,9 @@ class _Disc extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: u * 6.6,
-      height: u * 6.6,
-      padding: EdgeInsets.all(u * 1.5),
+      width: u * 5.8,
+      height: u * 5.8,
+      padding: EdgeInsets.all(u * 1.3),
       decoration: BoxDecoration(
         shape: BoxShape.circle,
         border: Border.all(color: ring, width: math.max(1.0, u * 0.24)),
@@ -959,20 +1072,20 @@ class _UnitEmblem extends StatelessWidget {
   Widget build(BuildContext context) {
     final icon = Image.asset(
       _typeIcons[type]!,
-      width: u * 6.4,
-      height: u * 6.4,
+      width: u * 5.4,
+      height: u * 5.4,
       fit: BoxFit.contain,
       color: locked ? const Color(0x99FFFFFF) : null,
       colorBlendMode: locked ? BlendMode.modulate : null,
     );
     return SizedBox(
-      width: u * 11.4,
-      height: u * 11.4,
+      width: u * 9.8,
+      height: u * 9.8,
       child: Stack(
         alignment: Alignment.center,
         children: [
           CustomPaint(
-            size: Size.square(u * 11.4),
+            size: Size.square(u * 9.8),
             painter: _OctagonPainter(u: u, locked: locked),
           ),
           icon,

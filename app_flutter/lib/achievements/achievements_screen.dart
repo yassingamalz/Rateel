@@ -12,17 +12,19 @@ import '../badges/badges_screen.dart'
         DragScroll,
         GoldDivider,
         RewardBox;
+import '../core/app_settings.dart';
 import '../core/haptics.dart';
-import '../core/screen_decor.dart' show ScreenGirih;
 import '../core/sounds.dart';
 import '../gamification/points.dart';
+import '../lessons/lesson_decor.dart' show LessonPal;
+import '../practice/practice_screen.dart' show practiceLightBg;
 import '../theme/rateel_theme.dart';
 import 'achievement_data.dart';
 import 'level_screen.dart';
 
 /// Screen 13, achievements (الإنجازات). Reference (visual only):
-/// docs/flutter/screens/13-achievements/reference.webp (1844×853), plan in
-/// docs/flutter/screens/13-achievements.md. Geometry in u = 1% of the height,
+/// docs/flutter/screens/13-achievements/redesign-*-{dark,light}.webp (1844×853,
+/// owner 2026-11-28), plan §11 in docs/flutter/screens/13-achievements.md. Geometry in u = 1% of the height,
 /// measured on the reference (u = 8.53 px). Data from the app (points, levels:
 /// `gamification/points.dart`; achievements: `achievement_data.dart`), never
 /// from the reference.
@@ -45,6 +47,35 @@ enum _Tab { achievements, badges, points, collection }
 
 const _tabLabels = ['الإنجازات', 'الأوسمة', 'النقاط', 'المجموعة'];
 
+/// Theme of the screen: 0 dark, 1 light (`AppSettings.light`, the toggle of 23).
+LessonPal get _p => LessonPal(AppSettings.light.value ? 1 : 0);
+
+/// Cream text (dark) / brown ink (light).
+Color get _ink => _p.c(RateelColors.leaderText, RateelColors.pracLInk);
+
+/// Geometry of the redesign, in u (1 % of the height), measured on
+/// `redesign-b-points-dark.webp` (1844×853, content area 0–1685 px).
+abstract final class AchMetrics {
+  // Header panel x 105–1645, y 125–272; ogee arch 540–1160, apex y ≈ 2.
+  static const panelLeft = 12.3, panelRight = 4.7, panelTop = 14.7;
+  static const panelH = 17.2, panelRadius = 6.6;
+  static const archHalf = 36.3, archRise = 14.4;
+  // Mosque in the arch, x 765–945, base faded at ≈ 158 px.
+  static const mosqueW = 24.0, mosqueTop = 2.9;
+  // Points medal: disc centre (253, 150), 17u wide; label centre y 243.
+  static const pointsCx = 29.7, pointsW = 14.6, pointsDiscCy = 17.2;
+  static const pointsLabelCy = 29.0;
+  // Level medal: disc centre (1525, 135), 15.2u wide; labels y 207 / 243.
+  static const levelRightCx = 18.8, levelW = 13.0, levelDiscCy = 15.2;
+  static const levelLabelCy = 25.0, nextLabelCy = 29.0;
+  // Level bar x 412–1376, y 170–200.
+  static const barLeft = 48.3, barRight = 36.2, barTop = 19.9, barH = 3.5;
+  // Tabs x 105–1640, y 292–368.
+  static const tabsLeft = 12.3, tabsRight = 5.3, tabsTop = 34.2, tabsH = 8.9;
+  // Content below the tabs.
+  static const contentTop = 44.0;
+}
+
 class _AchievementsScreenState extends State<AchievementsScreen>
     with TickerProviderStateMixin {
   late final AnimationController _entry = AnimationController(
@@ -63,6 +94,7 @@ class _AchievementsScreenState extends State<AchievementsScreen>
   void initState() {
     super.initState();
     userPoints.addListener(_onPoints);
+    AppSettings.light.addListener(_onTheme);
     switch (AchievementsScreen.startTab) {
       case 'points':
         _tab = _Tab.points;
@@ -70,6 +102,8 @@ class _AchievementsScreenState extends State<AchievementsScreen>
         _tab = _Tab.collection;
     }
   }
+
+  void _onTheme() => setState(() {});
 
   @override
   void didChangeDependencies() {
@@ -79,7 +113,10 @@ class _AchievementsScreenState extends State<AchievementsScreen>
     final assets = <String>{
       _blankGold,
       kitPadlock,
+      _bgDark,
+      practiceLightBg,
       for (final a in achievements) achievementEmblem(a),
+      for (final a in achievements) achievementEmblemStart(a),
     };
     Future.wait(
       [for (final a in assets) precacheImage(AssetImage(a), context)],
@@ -113,6 +150,7 @@ class _AchievementsScreenState extends State<AchievementsScreen>
   @override
   void dispose() {
     userPoints.removeListener(_onPoints);
+    AppSettings.light.removeListener(_onTheme);
     _entry.dispose();
     _levelFx.dispose();
     super.dispose();
@@ -156,87 +194,92 @@ class _AchievementsScreenState extends State<AchievementsScreen>
 
   @override
   Widget build(BuildContext context) {
+    final p = _p;
     return LayoutBuilder(
       builder: (context, box) {
         final u = box.maxHeight / 100;
         final w = box.maxWidth;
-        return DecoratedBox(
-          decoration: const BoxDecoration(
-            gradient: RadialGradient(
-              center: Alignment(0, -0.4),
-              radius: 1.2,
-              colors: [RateelColors.leaderBgCentre, RateelColors.leaderBg],
-            ),
-          ),
-          child: AnimatedBuilder(
-            animation: _entry,
-            builder: (context, _) => Stack(
-              clipBehavior: Clip.none,
-              children: [
-                const Positioned.fill(
-                  key: ValueKey('girih'),
+        return AnimatedBuilder(
+          animation: _entry,
+          builder: (context, _) => Stack(
+            clipBehavior: Clip.none,
+            children: [
+              // Background of 30 / 31 (gold oval, lattice corners, wave,
+              // mosque): the reference's whole decor.
+              Positioned.fill(
+                key: const ValueKey('bg'),
+                child: RepaintBoundary(
+                  child: p.t > 0.5
+                      ? Image(
+                          image: AssetImage(practiceLightBg),
+                          fit: BoxFit.fill,
+                        )
+                      : const Image(
+                          image: AssetImage(_bgDark),
+                          fit: BoxFit.fill,
+                          color: RateelColors.soonBgTone,
+                          colorBlendMode: BlendMode.modulate,
+                        ),
+                ),
+              ),
+              _header(u, w),
+              Positioned(
+                key: const ValueKey('tabs'),
+                left: u * AchMetrics.tabsLeft,
+                right: u * AchMetrics.tabsRight,
+                top: u * AchMetrics.tabsTop + u * 1.2 * (1 - _iv(0.15, 0.5)),
+                height: u * AchMetrics.tabsH,
+                child: Opacity(
+                  opacity: _iv(0.15, 0.5),
                   child: RepaintBoundary(
-                    child: ScreenGirih(fadeTop: false, opacity: 0.09),
+                    child: _TabBar(
+                      u: u,
+                      selected: _tab.index,
+                      onPick: _pickTab,
+                    ),
                   ),
                 ),
-                _header(u, w),
-                Positioned(
-                  key: const ValueKey('tabs'),
-                  left: u * 10.9,
-                  right: u * 9.4,
-                  top: u * 35.9 + u * 1.2 * (1 - _iv(0.15, 0.5)),
-                  height: u * 11.5,
-                  child: Opacity(
-                    opacity: _iv(0.15, 0.5),
-                    child: RepaintBoundary(
-                      child: _TabBar(
+              ),
+              Positioned(
+                key: const ValueKey('content'),
+                left: 0,
+                right: 0,
+                top: u * AchMetrics.contentTop + u * 1.2 * (1 - _iv(0.3, 0.7)),
+                bottom: 0,
+                child: Opacity(
+                  opacity: _iv(0.3, 0.7),
+                  child: AnimatedSwitcher(
+                    duration: const Duration(milliseconds: 380),
+                    switchInCurve: Curves.easeOutCubic,
+                    transitionBuilder: (child, a) => FadeTransition(
+                      opacity: a,
+                      child: ScaleTransition(
+                        scale: Tween(begin: 0.96, end: 1.0).animate(a),
+                        child: child,
+                      ),
+                    ),
+                    child: switch (_tab) {
+                      _Tab.achievements => _AchievementsRow(
+                        key: ValueKey('t-ach-${p.t}'),
                         u: u,
-                        selected: _tab.index,
-                        onPick: _pickTab,
+                        entry: _entry,
+                        onOpen: _showDetail,
                       ),
-                    ),
+                      _Tab.points => _PointsTab(
+                        key: ValueKey('t-pts-${p.t}'),
+                        u: u,
+                      ),
+                      _Tab.collection => _CollectionTab(
+                        key: ValueKey('t-col-${p.t}'),
+                        u: u,
+                        onOpen: _showDetail,
+                      ),
+                      _Tab.badges => const SizedBox.shrink(),
+                    },
                   ),
                 ),
-                Positioned(
-                  key: const ValueKey('content'),
-                  left: 0,
-                  right: 0,
-                  top: u * 49.5 + u * 1.2 * (1 - _iv(0.3, 0.7)),
-                  bottom: 0,
-                  child: Opacity(
-                    opacity: _iv(0.3, 0.7),
-                    child: AnimatedSwitcher(
-                      duration: const Duration(milliseconds: 380),
-                      switchInCurve: Curves.easeOutCubic,
-                      transitionBuilder: (child, a) => FadeTransition(
-                        opacity: a,
-                        child: ScaleTransition(
-                          scale: Tween(begin: 0.96, end: 1.0).animate(a),
-                          child: child,
-                        ),
-                      ),
-                      child: switch (_tab) {
-                        _Tab.achievements => _AchievementsPager(
-                          key: const ValueKey('t-ach'),
-                          u: u,
-                          onOpen: _showDetail,
-                        ),
-                        _Tab.points => _PointsTab(
-                          key: const ValueKey('t-pts'),
-                          u: u,
-                        ),
-                        _Tab.collection => _CollectionTab(
-                          key: const ValueKey('t-col'),
-                          u: u,
-                          onOpen: _showDetail,
-                        ),
-                        _Tab.badges => const SizedBox.shrink(),
-                      },
-                    ),
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
         );
       },
@@ -268,41 +311,62 @@ class _AchievementsScreenState extends State<AchievementsScreen>
   // ----------------------------------------------------------------- header
 
   Widget _header(double u, double w) {
+    final p = _p;
     final k = _iv(0, 0.4);
     final points = userPoints.value;
     final level = _level;
     final next = pointsToNext(points);
+    final panelL = u * AchMetrics.panelLeft;
+    final panelR = w - u * AchMetrics.panelRight;
+    final cx = (panelL + panelR) / 2;
+    double medalH(double wu) => u * wu * 512 / 487;
     return Stack(
       key: const ValueKey('header'),
       clipBehavior: Clip.none,
       children: [
         Positioned(
-          left: u * 2.9,
-          right: u * 4.7,
-          top: u * 12.7 + u * 1.2 * (1 - k),
-          height: u * 19.9,
+          left: panelL,
+          right: u * AchMetrics.panelRight,
+          top: u * AchMetrics.panelTop + u * 1.2 * (1 - k),
+          height: u * AchMetrics.panelH,
           child: Opacity(
             opacity: k,
             child: RepaintBoundary(
               child: CustomPaint(
                 painter: ArchPanelPainter(
                   u: u,
-                  radiusU: 6.6,
-                  archHalfU: 39,
-                  archRiseU: 12.7,
+                  radiusU: AchMetrics.panelRadius,
+                  archHalfU: AchMetrics.archHalf,
+                  archRiseU: AchMetrics.archRise,
                   innerArch: false,
-                  dome: true,
+                  onion: true,
+                  glowAlpha: p.d(0.15, 0.10),
+                  shadowAlpha: p.d(0.4, 0.08),
+                  fill: p.t > 0.5
+                      ? const [
+                          RateelColors.achLPanelTop,
+                          RateelColors.achLPanelBottom,
+                          RateelColors.achLPanelBottom,
+                        ]
+                      : null,
+                  rim: p.t > 0.5
+                      ? const [
+                          RateelColors.achLRimEdge,
+                          RateelColors.achLRimCore,
+                          RateelColors.achLRimLight,
+                        ]
+                      : null,
                 ),
               ),
             ),
           ),
         ),
-        // Mosque skyline and crescent in the arch (03 pieces).
+        // Mosque in the arch (the 31 mosque, beige in the light theme).
         Positioned(
-          left: (w - u * 4.7 - u * 2.9) / 2 + u * 2.9 - u * 23,
-          top: u * 0.6,
-          width: u * 46,
-          height: u * 46 * 542 / 900,
+          left: cx - u * AchMetrics.mosqueW / 2,
+          top: u * AchMetrics.mosqueTop,
+          width: u * AchMetrics.mosqueW,
+          height: u * AchMetrics.mosqueW * 542 / 900,
           child: Opacity(
             opacity: k,
             child: IgnorePointer(
@@ -311,12 +375,14 @@ class _AchievementsScreenState extends State<AchievementsScreen>
                 shaderCallback: (r) => const LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  stops: [0.62, 0.78],
+                  stops: [0.7, 0.92],
                   colors: [Color(0xFF000000), Color(0x00000000)],
                 ).createShader(r),
                 child: Image.asset(
                   'assets/ui/decor/mosque.webp',
                   fit: BoxFit.contain,
+                  color: p.c(RateelColors.achMosque, RateelColors.pracLMosque),
+                  colorBlendMode: BlendMode.srcIn,
                 ),
               ),
             ),
@@ -324,10 +390,10 @@ class _AchievementsScreenState extends State<AchievementsScreen>
         ),
         // Points (left): empty gold medal of the library, number in code.
         Positioned(
-          left: u * 2.9 + u * 20.9 - u * 10.7,
-          top: u * 3.3,
-          width: u * 21.4,
-          height: u * 21.4 * 512 / 487,
+          left: u * (AchMetrics.pointsCx - AchMetrics.pointsW / 2),
+          top: u * AchMetrics.pointsDiscCy - medalH(AchMetrics.pointsW) * 0.40,
+          width: u * AchMetrics.pointsW,
+          height: medalH(AchMetrics.pointsW),
           child: Opacity(
             opacity: k,
             child: _MedalNumber(
@@ -337,105 +403,129 @@ class _AchievementsScreenState extends State<AchievementsScreen>
                       tween: Tween(begin: 0, end: points.toDouble()),
                       duration: const Duration(milliseconds: 750),
                       curve: Curves.easeOutCubic,
-                      builder: (context, v, _) => _num(u, v.round(), 6.4),
+                      builder: (context, v, _) => _num(u, v.round(), 5.6),
                     )
-                  : _num(u, 0, 6.4),
+                  : _num(u, 0, 5.6),
             ),
           ),
         ),
-        Positioned(
-          left: u * 2.9 + u * 20.9 - u * 12,
-          top: u * 26.9,
+        _centred(
+          u,
+          left: u * (AchMetrics.pointsCx - 12),
           width: u * 24,
-          height: u * 4.6,
-          child: Opacity(
-            opacity: k,
-            child: Center(child: _label(u, 'النقاط', 3.9)),
-          ),
+          cy: AchMetrics.pointsLabelCy,
+          child: Opacity(opacity: k, child: _label(u, 'النقاط', 3.9)),
         ),
-        // Level (right): the same medal, smaller; tap opens the level page.
+        // Level (right): the same medal; tap opens the level page.
         Positioned(
-          right: u * 4.7 + u * 12.9 - u * 9.5,
-          top: u * 4.6,
-          width: u * 19,
-          height: u * 31,
+          left: w - u * (AchMetrics.levelRightCx + AchMetrics.levelW / 2),
+          top: u * AchMetrics.levelDiscCy - medalH(AchMetrics.levelW) * 0.40,
+          width: u * AchMetrics.levelW,
+          height: medalH(AchMetrics.levelW),
           child: Opacity(
             opacity: k,
             child: GestureDetector(
               behavior: HitTestBehavior.opaque,
               onTap: _openLevel,
-              child: Column(
-                children: [
-                  SizedBox(
-                    height: u * 15.5,
-                    child: AnimatedBuilder(
-                      animation: _levelFx,
-                      builder: (context, _) {
-                        final t = _levelFx.value;
-                        final bump = math.sin(math.pi * t.clamp(0.0, 1.0));
-                        return Transform.scale(
-                          scale: 1 + 0.22 * bump,
-                          child: DecoratedBox(
-                            decoration: BoxDecoration(
-                              shape: BoxShape.circle,
-                              boxShadow: [
-                                BoxShadow(
-                                  color: RateelColors.goldHighlight.withValues(
-                                    alpha: 0.55 * bump,
-                                  ),
-                                  blurRadius: u * 5 * bump,
-                                  spreadRadius: u * 1.2 * bump,
-                                ),
-                              ],
+              child: AnimatedBuilder(
+                animation: _levelFx,
+                builder: (context, _) {
+                  final t = _levelFx.value;
+                  final bump = math.sin(math.pi * t.clamp(0.0, 1.0));
+                  return Transform.scale(
+                    scale: 1 + 0.22 * bump,
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        shape: BoxShape.circle,
+                        boxShadow: [
+                          BoxShadow(
+                            color: RateelColors.goldHighlight.withValues(
+                              alpha: 0.55 * bump,
                             ),
-                            child: AspectRatio(
-                              aspectRatio: 487 / 512,
-                              child: _MedalNumber(
-                                u: u,
-                                child: _num(u, level, 6.8),
-                              ),
-                            ),
+                            blurRadius: u * 5 * bump,
+                            spreadRadius: u * 1.2 * bump,
                           ),
-                        );
-                      },
-                    ),
-                  ),
-                  SizedBox(height: u * 2.2),
-                  _label(u, 'المستوى', 3.9),
-                  SizedBox(height: u * 0.8),
-                  Directionality(
-                    textDirection: TextDirection.rtl,
-                    child: Text(
-                      next == 0 ? 'المستوى الأقصى' : '$next للتالي',
-                      maxLines: 1,
-                      style: readex(
-                        u * 2.9,
-                        weight: 420,
-                        color: RateelColors.setGoldTop,
+                        ],
                       ),
+                      child: _MedalNumber(u: u, child: _num(u, level, 6.6)),
                     ),
-                  ),
-                ],
+                  );
+                },
+              ),
+            ),
+          ),
+        ),
+        _centred(
+          u,
+          left: w - u * (AchMetrics.levelRightCx + 12),
+          width: u * 24,
+          cy: AchMetrics.levelLabelCy,
+          child: GestureDetector(
+            onTap: _openLevel,
+            child: Opacity(opacity: k, child: _label(u, 'المستوى', 3.9)),
+          ),
+        ),
+        _centred(
+          u,
+          left: w - u * (AchMetrics.levelRightCx + 12),
+          width: u * 24,
+          cy: AchMetrics.nextLabelCy,
+          child: Opacity(
+            opacity: k,
+            child: Text(
+              next == 0 ? 'المستوى الأقصى' : '\u2066$next\u2069 للتالي',
+              maxLines: 1,
+              textDirection: TextDirection.rtl,
+              style: readex(
+                u * 3.0,
+                weight: 560,
+                color: p.c(
+                  RateelColors.setGoldTop,
+                  RateelColors.pracLDoneBottom,
+                ),
               ),
             ),
           ),
         ),
         // Progress through the level (owner: level progress, not unlocked / total).
         Positioned(
-          left: u * 44.5,
-          right: u * 4.7 + u * 26.4,
-          top: u * 20.85,
-          height: u * 3.5,
+          left: u * AchMetrics.barLeft,
+          right: u * AchMetrics.barRight,
+          top: u * AchMetrics.barTop,
+          height: u * AchMetrics.barH,
           child: Opacity(
             opacity: k,
             child: _entry.value > 0.3
-                ? BadgeProgressBar(u: u, share: levelShare(points))
+                ? BadgeProgressBar(
+                    u: u,
+                    share: levelShare(points),
+                    track: p.t > 0.5 ? RateelColors.achLBarTrack : null,
+                    rim: p.t > 0.5 ? RateelColors.achLTabRim : null,
+                  )
                 : const SizedBox.shrink(),
           ),
         ),
       ],
     );
   }
+
+  /// A child centred on the line [cy] (u); Readex sets Arabic low, so the box
+  /// is lifted a little (LESSONS-LEARNED).
+  Widget _centred(
+    double u, {
+    required double left,
+    required double width,
+    required double cy,
+    required Widget child,
+  }) => Positioned(
+    left: left,
+    width: width,
+    top: u * (cy - 3) - u * 0.35,
+    height: u * 6,
+    child: Center(
+      child: FittedBox(fit: BoxFit.scaleDown, child: child),
+    ),
+  );
 
   Widget _num(double u, int n, double size) => Directionality(
     textDirection: TextDirection.ltr,
@@ -451,11 +541,13 @@ class _AchievementsScreenState extends State<AchievementsScreen>
     maxLines: 1,
     style: readex(
       u * size,
-      weight: 520,
-      color: RateelColors.leaderText,
-    ).copyWith(shadows: titleShadows(u)),
+      weight: 560,
+      color: _ink,
+    ).copyWith(shadows: _p.t > 0.5 ? null : titleShadows(u)),
   );
 }
+
+const _bgDark = 'assets/ui/coming_soon/background.webp';
 
 const _blankGold = 'assets/ui/badges/blank_gold.webp';
 
@@ -541,9 +633,12 @@ class _TabBar extends StatelessWidget {
               child: DecoratedBox(
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(h / 2),
-                  color: RateelColors.achTabBar,
+                  color: _p.c(RateelColors.achTabBar, RateelColors.achLTabBar),
                   border: Border.all(
-                    color: RateelColors.leaderRowEdge,
+                    color: _p.c(
+                      RateelColors.achArchGold.withValues(alpha: 0.45),
+                      RateelColors.achLTabRim,
+                    ),
                     width: math.max(1.0, u * 0.25),
                   ),
                 ),
@@ -556,7 +651,12 @@ class _TabBar extends StatelessWidget {
                   top: h * 0.24,
                   width: math.max(1.0, u * 0.16),
                   height: h * 0.52,
-                  child: const ColoredBox(color: RateelColors.leaderRowEdge),
+                  child: ColoredBox(
+                    color: _p.c(
+                      RateelColors.leaderTabSeparator.withValues(alpha: 0.5),
+                      RateelColors.achLTabRim,
+                    ),
+                  ),
                 ),
             AnimatedPositioned(
               duration: const Duration(milliseconds: 360),
@@ -604,7 +704,9 @@ class _TabBar extends StatelessWidget {
   }
 
   Widget _tabContent(int i, bool on) {
-    final color = on ? RateelColors.countText : const Color(0xFFF4EAD0);
+    final color = on
+        ? RateelColors.countText
+        : _p.c(const Color(0xFFF4EAD0), RateelColors.pracLGlyph);
     final icon = _icons[i];
     return Center(
       child: FittedBox(
@@ -614,8 +716,8 @@ class _TabBar extends StatelessWidget {
           children: [
             // RTL: icon at the right of the label (first child).
             SizedBox(
-              width: u * 5.4,
-              height: u * 5.4,
+              width: u * 4.8,
+              height: u * 4.8,
               child: icon == null
                   ? CustomPaint(painter: _CoinsPainter(color))
                   : SvgPicture.asset(
@@ -630,7 +732,7 @@ class _TabBar extends StatelessWidget {
               offset: Offset(0, -u * 0.45),
               child: AnimatedDefaultTextStyle(
                 duration: const Duration(milliseconds: 300),
-                style: readex(u * 4.0, weight: on ? 580 : 440, color: color),
+                style: readex(u * 3.9, weight: on ? 620 : 500, color: color),
                 child: Text(_tabLabels[i]),
               ),
             ),
@@ -686,7 +788,19 @@ class _Pager extends StatefulWidget {
     required this.rowH,
     required this.itemBuilder,
     this.dotsTop = 45.1,
+    this.left = 18.6,
+    this.right = 17.4,
+    this.gap = 6.8,
+    this.arrowLeftCx = 9.7,
+    this.arrowRightCx = 8.7,
   });
+
+  /// Row edges, gap and arrow centres (from the left / right edge), in u.
+  final double left;
+  final double right;
+  final double gap;
+  final double arrowLeftCx;
+  final double arrowRightCx;
 
   final double u;
   final int count;
@@ -730,9 +844,9 @@ class _PagerState extends State<_Pager> {
     final u = widget.u;
     return LayoutBuilder(
       builder: (context, box) {
-        final left = u * 18.6;
-        final right = u * 17.4;
-        final gap = u * 6.8;
+        final left = u * widget.left;
+        final right = u * widget.right;
+        final gap = u * widget.gap;
         final cardW =
             (box.maxWidth - left - right - gap * (widget.perPage - 1)) /
             widget.perPage;
@@ -775,10 +889,10 @@ class _PagerState extends State<_Pager> {
             ),
             // «‹» at the left = next page.
             Positioned(
-              left: u * (9.7 - 4.7),
-              top: midY - u * 4.7,
-              width: u * 9.4,
-              height: u * 9.4,
+              left: u * (widget.arrowLeftCx - 4.0),
+              top: midY - u * 4.0,
+              width: u * 8.0,
+              height: u * 8.0,
               child: _Arrow(
                 u: u,
                 pointsLeft: true,
@@ -787,10 +901,10 @@ class _PagerState extends State<_Pager> {
               ),
             ),
             Positioned(
-              right: u * (8.7 - 4.7),
-              top: midY - u * 4.7,
-              width: u * 9.4,
-              height: u * 9.4,
+              right: u * (widget.arrowRightCx - 4.0),
+              top: midY - u * 4.0,
+              width: u * 8.0,
+              height: u * 8.0,
               child: _Arrow(
                 u: u,
                 pointsLeft: false,
@@ -822,8 +936,11 @@ class _PagerState extends State<_Pager> {
                                 shape: BoxShape.circle,
                                 color: i == _page
                                     ? RateelColors.setGoldBottom
-                                    : RateelColors.leaderTabSeparator
-                                          .withValues(alpha: 0.45),
+                                    : _p.c(
+                                        RateelColors.leaderTabSeparator
+                                            .withValues(alpha: 0.45),
+                                        RateelColors.achLTabRim,
+                                      ),
                               ),
                             ),
                           ),
@@ -858,13 +975,16 @@ class _Arrow extends StatelessWidget {
       onTap: enabled ? onTap : null,
       child: AnimatedOpacity(
         duration: const Duration(milliseconds: 200),
-        opacity: enabled ? 1 : 0.35,
+        opacity: enabled ? 1 : 0.45,
         child: DecoratedBox(
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: RateelColors.achPillFill,
+            color: _p.c(RateelColors.achPillFill, RateelColors.pracLLaterFill),
             border: Border.all(
-              color: RateelColors.leaderTabSeparator.withValues(alpha: 0.5),
+              color: _p.c(
+                RateelColors.achArchGold.withValues(alpha: 0.7),
+                RateelColors.pracLSeparator,
+              ),
               width: math.max(1.0, u * 0.2),
             ),
           ),
@@ -898,7 +1018,7 @@ class _ChevronPainter extends CustomPainter {
         ..strokeWidth = u * 0.62
         ..strokeCap = StrokeCap.round
         ..strokeJoin = StrokeJoin.round
-        ..color = const Color(0xFFF4EAD0),
+        ..color = _p.c(const Color(0xFFF4EAD0), RateelColors.pracLInk),
     );
   }
 
@@ -909,28 +1029,95 @@ class _ChevronPainter extends CustomPainter {
 
 // ------------------------------------------------------ tab: achievements
 
-class _AchievementsPager extends StatelessWidget {
-  const _AchievementsPager({super.key, required this.u, required this.onOpen});
+/// The 5 achievements in one row (owner, 2026-11-28: `redesign-a`), first at
+/// the right (RTL). Cards x 105–1640 px as the tabs, y 405–699, gap 30 px.
+class _AchievementsRow extends StatelessWidget {
+  const _AchievementsRow({
+    super.key,
+    required this.u,
+    required this.entry,
+    required this.onOpen,
+  });
   final double u;
+  final Animation<double> entry;
   final ValueChanged<CollectionItem> onOpen;
+
+  static const top = 3.5, height = 34.5, gap = 3.5;
 
   @override
   Widget build(BuildContext context) {
     final items = collectionItems().take(achievements.length).toList();
-    return _Pager(
-      u: u,
-      count: achievements.length,
-      perPage: 2,
-      rowTop: 3.1,
-      rowH: 36.8,
-      itemBuilder: (context, i, w) => _AchievementCard(
-        u: u,
-        a: achievements[i],
-        onTap: () => onOpen(items[i]),
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(
+          u * AchMetrics.tabsLeft,
+          u * top,
+          u * AchMetrics.tabsRight,
+          0,
+        ),
+        child: Align(
+          alignment: Alignment.topCenter,
+          child: SizedBox(
+            height: u * height,
+            child: Row(
+              children: [
+                for (var i = 0; i < achievements.length; i++) ...[
+                  if (i > 0) SizedBox(width: u * gap),
+                  Expanded(
+                    child: _Stagger(
+                      entry: entry,
+                      index: i,
+                      u: u,
+                      child: RepaintBoundary(
+                        child: _AchievementCard(
+                          u: u,
+                          a: achievements[i],
+                          onTap: () => onOpen(items[i]),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
 }
+
+/// Cards pop in staggered (60 ms, 1.2u rise + fade) during the screen entry.
+class _Stagger extends StatelessWidget {
+  const _Stagger({
+    required this.entry,
+    required this.index,
+    required this.u,
+    required this.child,
+  });
+  final Animation<double> entry;
+  final int index;
+  final double u;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final b = 0.35 + index * 0.04;
+    final t = Curves.easeOutCubic.transform(
+      ((entry.value - b) / 0.3).clamp(0.0, 1.0),
+    );
+    return Opacity(
+      opacity: t,
+      child: Transform.translate(
+        offset: Offset(0, u * 1.2 * (1 - t)),
+        child: child,
+      ),
+    );
+  }
+}
+
+enum _CardState { earned, progress, locked }
 
 /// Dimmed and desaturated, as the locked medals of 27 (saturation 0.35,
 /// brightness 0.6).
@@ -1001,6 +1188,9 @@ class _LockedMedal extends StatelessWidget {
   }
 }
 
+/// One achievement card (`redesign-a`): arch line over the emblem, title, gold
+/// divider, state (earned «مكتمل ✓» / bar + % / locked 0 %), points pill.
+/// Inside measures in u from the card top (card 34.5u high).
 class _AchievementCard extends StatefulWidget {
   const _AchievementCard({
     required this.u,
@@ -1022,9 +1212,47 @@ class _AchievementCardState extends State<_AchievementCard> {
   Widget build(BuildContext context) {
     final u = widget.u;
     final a = widget.a;
+    final p = _p;
+    final light = p.t > 0.5;
     final earned = achievementEarned(a);
     final share = achievementShare(a);
-    final radius = BorderRadius.circular(u * 4.0);
+    final state = earned
+        ? _CardState.earned
+        : share > 0
+        ? _CardState.progress
+        : _CardState.locked;
+    final radius = u * 3.4;
+    final (fillTop, fillBottom) = switch (state) {
+      _CardState.locked when light => (
+        RateelColors.achLLockedFill,
+        RateelColors.achLLockedFill,
+      ),
+      _CardState.earned when light => (
+        RateelColors.achLDoneFill,
+        RateelColors.achLDoneFill,
+      ),
+      _ when light => (RateelColors.pracLTileTop, RateelColors.pracLTileBottom),
+      _CardState.locked => (RateelColors.achLockedFill, RateelColors.cardMid),
+      _ => (RateelColors.cardTop, RateelColors.cardMid),
+    };
+    final rim = switch (state) {
+      _CardState.earned =>
+        light ? RateelColors.achLDoneRim : RateelColors.achDoneGreen,
+      _CardState.progress =>
+        light ? RateelColors.pracLSeparator : RateelColors.achArchGold,
+      _CardState.locked =>
+        light ? RateelColors.achLLockedRim : RateelColors.achLockedRim,
+    };
+    final archColor = state == _CardState.locked
+        ? p.c(RateelColors.achLockedArch, RateelColors.achLLockedArch)
+        : p.c(RateelColors.achArchGold, RateelColors.pracLSeparator);
+    final medal = state == _CardState.locked
+        ? _LockedMedal(asset: achievementEmblemStart(a))
+        : Image.asset(
+            achievementEmblem(a),
+            fit: BoxFit.contain,
+            filterQuality: FilterQuality.medium,
+          );
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTapDown: (_) => setState(() => _down = true),
@@ -1034,58 +1262,84 @@ class _AchievementCardState extends State<_AchievementCard> {
       child: AnimatedScale(
         scale: _down ? 0.98 : 1,
         duration: const Duration(milliseconds: 120),
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            borderRadius: radius,
-            boxShadow: [
-              BoxShadow(
-                color: Colors.black.withValues(alpha: 0.35),
-                blurRadius: u * 1.4,
-                offset: Offset(0, u * 0.5),
-              ),
-            ],
-          ),
-          child: ClipRRect(
-            borderRadius: radius,
-            child: Stack(
-              fit: StackFit.expand,
+        child: LayoutBuilder(
+          builder: (context, box) {
+            final cw = box.maxWidth;
+            return Stack(
+              clipBehavior: Clip.none,
               children: [
-                const DecoratedBox(
-                  decoration: BoxDecoration(
-                    gradient: LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      colors: [RateelColors.cardTop, RateelColors.cardMid],
+                Positioned.fill(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(radius),
+                      gradient: LinearGradient(
+                        begin: Alignment.topCenter,
+                        end: Alignment.bottomCenter,
+                        colors: [fillTop, fillBottom],
+                      ),
+                      border: Border.all(
+                        color: rim.withValues(
+                          alpha: state == _CardState.locked ? 0.8 : 0.9,
+                        ),
+                        width: math.max(1.0, u * 0.24),
+                      ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: light
+                              ? const Color(0x1F8A5A22)
+                              : Colors.black.withValues(alpha: 0.35),
+                          blurRadius: u * 1.4,
+                          offset: Offset(0, u * 0.5),
+                        ),
+                        if (state != _CardState.locked)
+                          BoxShadow(
+                            color: rim.withValues(alpha: light ? 0.18 : 0.22),
+                            blurRadius: u * 1.6,
+                          ),
+                      ],
                     ),
                   ),
                 ),
-                if (earned)
+                // Earned (dark): the green strip on the left edge.
+                if (state == _CardState.earned && !light)
                   Positioned(
                     left: 0,
                     top: 0,
                     bottom: 0,
-                    width: u * 1.9,
-                    child: const ColoredBox(color: RateelColors.achDoneStrip),
+                    width: u * 0.9,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.horizontal(
+                        left: Radius.circular(radius),
+                      ),
+                      child: const ColoredBox(color: RateelColors.achDoneStrip),
+                    ),
                   ),
-                // Emblem: gold arch frame (tier tint) + medal (placeholder
-                // until the card emblems C1–C5 arrive).
+                // Arch line over the emblem (pokes above the card in light).
                 Positioned(
-                  top: u * 1.1,
-                  left: 0,
-                  right: 0,
-                  height: u * 19.4,
-                  child: Center(
-                    child: SizedBox(
-                      width: u * 19.4,
-                      child: _Emblem(u: u, a: a, earned: earned),
+                  left: cw / 2 - u * 8.8,
+                  width: u * 17.6,
+                  top: u * p.d(1.0, -2.6),
+                  height: u * p.d(13.2, 16.8),
+                  child: CustomPaint(
+                    painter: _CardArchPainter(
+                      u: u,
+                      color: archColor,
+                      light: light,
                     ),
                   ),
                 ),
                 Positioned(
-                  left: u * 3,
-                  right: u * 3,
-                  top: u * 20.6,
-                  height: u * 5.6,
+                  left: cw / 2 - u * 6.2,
+                  width: u * 12.4,
+                  top: u * 8.8 - u * 6.2,
+                  height: u * 12.4,
+                  child: medal,
+                ),
+                Positioned(
+                  left: u * 1.5,
+                  right: u * 1.5,
+                  top: u * 14.0,
+                  height: u * 5.0,
                   child: Center(
                     child: FittedBox(
                       fit: BoxFit.scaleDown,
@@ -1093,99 +1347,143 @@ class _AchievementCardState extends State<_AchievementCard> {
                         a.name,
                         maxLines: 1,
                         style: readex(
-                          u * 4.7,
-                          weight: 520,
-                          color: RateelColors.leaderText,
-                        ).copyWith(shadows: titleShadows(u)),
+                          u * 3.9,
+                          weight: 580,
+                          color: _ink,
+                        ).copyWith(shadows: light ? null : titleShadows(u)),
                       ),
                     ),
                   ),
                 ),
                 Positioned(
-                  left: u * 2.5,
-                  right: u * 2.5,
-                  top: u * 27.1,
-                  height: u * 7,
+                  left: cw / 2 - u * 6.5,
+                  width: u * 13,
+                  top: u * 19.4,
+                  height: u * 1.0,
+                  child: GoldDivider(u: u * 0.8),
+                ),
+                Positioned(
+                  left: u * 2.2,
+                  right: u * 2.2,
+                  top: u * 20.6,
+                  height: u * 5.2,
                   child: Center(
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        _Pill(
-                          u: u,
-                          width: 18,
-                          child: _PointsLabel(u: u, text: '${a.reward}'),
-                        ),
-                        SizedBox(width: u * 2.6),
-                        _Pill(
-                          u: u,
-                          width: earned ? 24.6 : 27,
-                          child: earned
-                              ? _DoneLabel(u: u)
-                              : _ProgressLabel(u: u, share: share),
-                        ),
-                      ],
-                    ),
+                    child: state == _CardState.earned
+                        ? _Pill(
+                            u: u,
+                            width: 24,
+                            height: 4.8,
+                            done: true,
+                            child: _DoneLabel(u: u),
+                          )
+                        : _ProgressLabel(u: u, share: share),
                   ),
                 ),
-                Positioned.fill(
-                  child: IgnorePointer(
-                    child: CustomPaint(
-                      painter: _CardRimPainter(u: u, radius: u * 4.0),
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  top: u * 26.7,
+                  height: u * 5.9,
+                  child: Center(
+                    child: _Pill(
+                      u: u,
+                      width: 17,
+                      height: 5.9,
+                      child: _PointsLabel(u: u, text: '${a.reward}'),
                     ),
                   ),
                 ),
               ],
-            ),
-          ),
+            );
+          },
         ),
       ),
     );
   }
 }
 
-class _CardRimPainter extends CustomPainter {
-  _CardRimPainter({required this.u, required this.radius});
+/// The thin gold mihrab line over the emblem: a pointed dome whose sides flare
+/// out at the base (`redesign-a`), with a soft glow inside.
+class _CardArchPainter extends CustomPainter {
+  _CardArchPainter({required this.u, required this.color, required this.light});
   final double u;
-  final double radius;
+  final Color color;
+  final bool light;
 
   @override
   void paint(Canvas canvas, Size size) {
-    final w = math.max(1.0, u * 0.2);
-    canvas.drawRRect(
-      RRect.fromRectAndRadius(
-        (Offset.zero & size).deflate(w / 2),
-        Radius.circular(radius - w / 2),
-      ),
+    final w = size.width;
+    final h = size.height;
+    final cx = w / 2;
+    final path = Path()
+      ..moveTo(0, h)
+      ..cubicTo(w * 0.1, h, w * 0.14, h * 0.96, w * 0.14, h * 0.86)
+      ..lineTo(w * 0.14, h * 0.58)
+      ..cubicTo(w * 0.14, h * 0.36, w * 0.32, h * 0.25, w * 0.42, h * 0.16)
+      ..cubicTo(w * 0.47, h * 0.11, w * 0.49, h * 0.06, cx, 0)
+      ..cubicTo(w * 0.51, h * 0.06, w * 0.53, h * 0.11, w * 0.58, h * 0.16)
+      ..cubicTo(w * 0.68, h * 0.25, w * 0.86, h * 0.36, w * 0.86, h * 0.58)
+      ..lineTo(w * 0.86, h * 0.86)
+      ..cubicTo(w * 0.86, h * 0.96, w * 0.9, h, w, h);
+    if (!light) {
+      canvas.drawPath(
+        Path.from(path)..close(),
+        Paint()
+          ..shader = RadialGradient(
+            center: const Alignment(0, 0.1),
+            radius: 0.7,
+            colors: [color.withValues(alpha: 0.16), const Color(0x00000000)],
+          ).createShader(Offset.zero & size),
+      );
+    }
+    canvas.drawPath(
+      path,
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = w
-        ..color = RateelColors.leaderRimEdge.withValues(alpha: 0.75),
+        ..strokeWidth = math.max(1.0, u * 0.22)
+        ..strokeJoin = StrokeJoin.round
+        ..color = color,
     );
   }
 
   @override
-  bool shouldRepaint(_CardRimPainter old) => old.u != u || old.radius != radius;
+  bool shouldRepaint(_CardArchPainter old) =>
+      old.u != u || old.color != color || old.light != light;
 }
 
 class _Pill extends StatelessWidget {
-  const _Pill({required this.u, required this.width, required this.child});
+  const _Pill({
+    required this.u,
+    required this.width,
+    required this.child,
+    this.height = 7,
+    this.done = false,
+  });
   final double u;
   final double width;
+  final double height;
+  final bool done;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
+    final p = _p;
+    final rim = done
+        ? p.c(
+            RateelColors.achDoneGreen.withValues(alpha: 0.45),
+            RateelColors.achLDoneRim,
+          )
+        : p.c(RateelColors.leaderRowEdge, RateelColors.pracLLaterRim);
     return Container(
       width: u * width,
-      height: u * 7,
+      height: u * height,
       alignment: Alignment.center,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(u * 3.5),
-        color: RateelColors.achPillFill,
-        border: Border.all(
-          color: RateelColors.leaderRowEdge,
-          width: math.max(1.0, u * 0.22),
-        ),
+        borderRadius: BorderRadius.circular(u * height / 2),
+        color: done
+            ? p.c(RateelColors.achPillFill, const Color(0xFFE6F4DA))
+            : p.c(RateelColors.achPillFill, RateelColors.pracLLaterFill),
+        border: Border.all(color: rim, width: math.max(1.0, u * 0.2)),
       ),
       child: child,
     );
@@ -1204,15 +1502,12 @@ class _PointsLabel extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(
-            text,
-            style: readex(u * 4.0, weight: 560, color: RateelColors.leaderText),
-          ),
+          Text(text, style: readex(u * 3.8, weight: 600, color: _ink)),
           SizedBox(width: u * 0.9),
           SvgPicture.asset(
             'assets/ui/glyphs/star.svg',
-            width: u * 3.9,
-            height: u * 3.9,
+            width: u * 3.6,
+            height: u * 3.6,
             theme: SvgTheme(currentColor: RateelColors.leaderStar[0]),
           ),
         ],
@@ -1227,30 +1522,24 @@ class _DoneLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final green = _p.c(RateelColors.achDoneGreen, RateelColors.achLDoneInk);
     return FittedBox(
       fit: BoxFit.scaleDown,
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
           Container(
-            width: u * 4.8,
-            height: u * 4.8,
-            decoration: const BoxDecoration(
-              shape: BoxShape.circle,
-              color: RateelColors.achDoneGreen,
-            ),
-            child: CustomPaint(painter: _CheckPainter(u)),
+            width: u * 3.8,
+            height: u * 3.8,
+            decoration: BoxDecoration(shape: BoxShape.circle, color: green),
+            child: CustomPaint(painter: _CheckPainter(u * 0.8)),
           ),
-          SizedBox(width: u * 1.6),
+          SizedBox(width: u * 1.3),
           Transform.translate(
             offset: Offset(0, -u * 0.35),
             child: Text(
               'مكتمل',
-              style: readex(
-                u * 3.7,
-                weight: 560,
-                color: RateelColors.achDoneGreen,
-              ),
+              style: readex(u * 3.4, weight: 600, color: green),
             ),
           ),
         ],
@@ -1276,7 +1565,7 @@ class _CheckPainter extends CustomPainter {
         ..strokeWidth = u * 0.62
         ..strokeCap = StrokeCap.round
         ..strokeJoin = StrokeJoin.round
-        ..color = RateelColors.achPillFill,
+        ..color = const Color(0xFFFFFFFF),
     );
   }
 
@@ -1284,6 +1573,7 @@ class _CheckPainter extends CustomPainter {
   bool shouldRepaint(_CheckPainter old) => old.u != u;
 }
 
+/// Bar + «n%» (the percentage at the left, RTL bar filling from the right).
 class _ProgressLabel extends StatelessWidget {
   const _ProgressLabel({required this.u, required this.share});
   final double u;
@@ -1291,195 +1581,99 @@ class _ProgressLabel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: u * 2.0),
-      child: Directionality(
-        textDirection: TextDirection.rtl,
-        child: Row(
-          children: [
-            Expanded(
-              child: SizedBox(
-                height: u * 2.4,
-                child: BadgeProgressBar(u: u * 0.7, share: share),
+    final light = _p.t > 0.5;
+    return Directionality(
+      textDirection: TextDirection.rtl,
+      child: Row(
+        children: [
+          Directionality(
+            textDirection: TextDirection.ltr,
+            child: Text(
+              '${(share * 100).round()}%',
+              style: readex(u * 3.2, weight: 600, color: _ink),
+            ),
+          ),
+          SizedBox(width: u * 1.2),
+          Expanded(
+            child: SizedBox(
+              height: u * 2.4,
+              child: BadgeProgressBar(
+                u: u * 0.7,
+                share: share,
+                track: light ? RateelColors.achLBarTrack : null,
+                rim: light ? RateelColors.achLTabRim : null,
               ),
             ),
-            SizedBox(width: u * 1.4),
-            Directionality(
-              textDirection: TextDirection.ltr,
-              child: Text(
-                '${(share * 100).round()}%',
-                style: readex(
-                  u * 3.3,
-                  weight: 560,
-                  color: RateelColors.leaderText,
-                ),
-              ),
-            ),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
 }
 
-/// Gold pointed-arch frame (tinted by tier) with the medal inside. In
-/// progress: the medal is dimmed with a padlock over it.
-class _Emblem extends StatelessWidget {
-  const _Emblem({required this.u, required this.a, required this.earned});
-  final double u;
-  final Achievement a;
-  final bool earned;
-
-  @override
-  Widget build(BuildContext context) {
-    final img = Image.asset(
-      achievementEmblem(a),
-      fit: BoxFit.contain,
-      filterQuality: FilterQuality.medium,
-    );
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        CustomPaint(
-          painter: _ArchFramePainter(u: u, color: tierColors[a.tier]!),
-        ),
-        Align(
-          alignment: const Alignment(0, 0.35),
-          child: FractionallySizedBox(
-            widthFactor: 0.7,
-            heightFactor: 0.7,
-            child: earned
-                ? img
-                : _LockedMedal(asset: achievementEmblemStart(a)),
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _ArchFramePainter extends CustomPainter {
-  _ArchFramePainter({required this.u, required this.color});
-  final double u;
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width;
-    final h = size.height;
-    Path arch(double inset) {
-      final l = inset;
-      final r = w - inset;
-      final top = inset;
-      return Path()
-        ..moveTo(l, h)
-        ..lineTo(l, h * 0.52)
-        ..cubicTo(l, h * 0.34, w * 0.22, h * 0.24, w * 0.36, h * 0.16)
-        ..cubicTo(w * 0.44, h * 0.11, w * 0.48, top + h * 0.03, w / 2, top)
-        ..cubicTo(
-          w * 0.52,
-          top + h * 0.03,
-          w * 0.56,
-          h * 0.11,
-          w * 0.64,
-          h * 0.16,
-        )
-        ..cubicTo(w * 0.78, h * 0.24, r, h * 0.34, r, h * 0.52)
-        ..lineTo(r, h);
-    }
-
-    final inner = arch(w * 0.07);
-    // Dark inside with a soft warm glow behind the picture.
-    final fill = Path.from(inner)..close();
-    canvas.drawPath(
-      fill,
-      Paint()
-        ..shader = RadialGradient(
-          center: const Alignment(0, 0.3),
-          radius: 0.9,
-          colors: [color.withValues(alpha: 0.16), const Color(0x00000000)],
-        ).createShader(Offset.zero & size),
-    );
-    Paint stroke(double width, Color c) => Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = width
-      ..strokeJoin = StrokeJoin.round
-      ..color = c;
-    canvas.drawPath(
-      arch(w * 0.015),
-      stroke(math.max(1.0, u * 0.5), color.withValues(alpha: 0.95)),
-    );
-    canvas.drawPath(
-      inner,
-      stroke(math.max(1.0, u * 0.22), color.withValues(alpha: 0.65)),
-    );
-  }
-
-  @override
-  bool shouldRepaint(_ArchFramePainter old) => old.u != u || old.color != color;
-}
-
 // ------------------------------------------------------------- tab: points
 
+/// Tab النقاط = screen 26 (`redesign-b`): three totals (earned / bonus / spent),
+/// «آخر النشاطات» and the activity cards (3 per page, arrows, dots).
 class _PointsTab extends StatelessWidget {
   const _PointsTab({super.key, required this.u});
   final double u;
 
-  static const _kinds = [
-    (PointsKind.earned, 'المكتسبة', Color(0xFF2FCB6A)),
-    (PointsKind.bonus, 'المكافآت', Color(0xFFF2B623)),
-    (PointsKind.spent, 'المستخدمة', Color(0xFFE8624E)),
-  ];
-
   @override
   Widget build(BuildContext context) {
+    final kinds = [PointsKind.earned, PointsKind.bonus, PointsKind.spent];
     return LayoutBuilder(
       builder: (context, box) {
-        final left = u * 18.6;
-        final right = u * 17.4;
-        final gap = u * 4;
-        final tileW = (box.maxWidth - left - right - gap * 2) / 3;
+        // Totals x 113–1635 px, y 395–517; gap 28 px.
+        final left = u * 13.2;
+        final right = u * 5.9;
+        final gap = u * 3.3;
         return Stack(
           clipBehavior: Clip.none,
           children: [
             Positioned(
               left: left,
               right: right,
-              top: u * 2.2,
-              height: u * 11.2,
-              child: Row(
-                children: [
-                  for (var i = 0; i < 3; i++) ...[
-                    if (i > 0) SizedBox(width: gap),
-                    SizedBox(
-                      width: tileW,
-                      child: _SummaryTile(
-                        u: u,
-                        label: _kinds[i].$2,
-                        value: pointsSum(_kinds[i].$1),
-                        color: _kinds[i].$3,
-                        spent: _kinds[i].$1 == PointsKind.spent,
+              top: u * 2.3,
+              height: u * 14.3,
+              child: Directionality(
+                textDirection: TextDirection.rtl,
+                child: Row(
+                  children: [
+                    for (var i = 0; i < 3; i++) ...[
+                      if (i > 0) SizedBox(width: gap),
+                      Expanded(
+                        child: _SummaryTile(
+                          u: u,
+                          kind: kinds[i],
+                          value: pointsSum(kinds[i]),
+                        ),
                       ),
-                    ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
+            // «آخر النشاطات» between two gold lines, centre y 548 px.
             Positioned(
-              left: left,
-              right: right,
-              top: u * 14.8,
-              height: u * 4.6,
-              child: Align(
-                alignment: Alignment.centerRight,
-                child: Text(
-                  'آخر النشاطات',
-                  style: readex(
-                    u * 3.6,
-                    weight: 520,
-                    color: RateelColors.leaderText,
+              left: u * 30,
+              right: u * 22,
+              top: u * 17.6,
+              height: u * 5.2,
+              child: Row(
+                children: [
+                  Expanded(child: GoldDivider(u: u * 0.9)),
+                  SizedBox(width: u * 2.4),
+                  Transform.translate(
+                    offset: Offset(0, -u * 0.35),
+                    child: Text(
+                      'آخر النشاطات',
+                      style: readex(u * 4.0, weight: 620, color: _ink),
+                    ),
                   ),
-                ),
+                  SizedBox(width: u * 2.4),
+                  Expanded(child: GoldDivider(u: u * 0.9)),
+                ],
               ),
             ),
             Positioned.fill(
@@ -1487,9 +1681,14 @@ class _PointsTab extends StatelessWidget {
                 u: u,
                 count: pointsActivities.length,
                 perPage: 3,
-                rowTop: 20.6,
-                rowH: 22.4,
-                dotsTop: 46.6,
+                left: 17.6,
+                right: 12.3,
+                gap: 4.3,
+                arrowLeftCx: 10.0,
+                arrowRightCx: 5.3,
+                rowTop: 24.9,
+                rowH: 17.6,
+                dotsTop: 48.0,
                 itemBuilder: (context, i, w) =>
                     _ActivityCard(u: u, activity: pointsActivities[i]),
               ),
@@ -1501,59 +1700,187 @@ class _PointsTab extends StatelessWidget {
   }
 }
 
+Color _kindColor(PointsKind k) => switch (k) {
+  PointsKind.earned => _p.c(
+    RateelColors.achDoneGreen,
+    RateelColors.achLDoneInk,
+  ),
+  PointsKind.bonus => _p.c(
+    RateelColors.setGoldTop,
+    RateelColors.pracLDoneBottom,
+  ),
+  PointsKind.spent => _p.c(RateelColors.achSpent, RateelColors.achLSpent),
+};
+
+const _kindIcon = {
+  PointsKind.earned: 'assets/ui/leaderboard/coins_gold.webp',
+  PointsKind.bonus: 'assets/ui/icons/trophy_gold_01.webp',
+  PointsKind.spent: 'assets/ui/icons/coin_gold.webp',
+};
+
 class _SummaryTile extends StatelessWidget {
   const _SummaryTile({
     required this.u,
-    required this.label,
+    required this.kind,
     required this.value,
-    required this.color,
-    required this.spent,
   });
   final double u;
-  final String label;
+  final PointsKind kind;
   final int value;
-  final Color color;
-  final bool spent;
+
+  static const _labels = {
+    PointsKind.earned: 'المكتسبة',
+    PointsKind.bonus: 'المكافآت',
+    PointsKind.spent: 'المستخدمة',
+  };
 
   @override
   Widget build(BuildContext context) {
+    final p = _p;
+    final light = p.t > 0.5;
+    final color = _kindColor(kind);
+    final (fill, rim) = switch (kind) {
+      PointsKind.earned when light => (
+        RateelColors.achLDoneFill,
+        RateelColors.achLDoneRim,
+      ),
+      PointsKind.bonus when light => (
+        RateelColors.achLBonusFill,
+        RateelColors.pracLSeparator,
+      ),
+      PointsKind.spent when light => (
+        RateelColors.achLSpentFill,
+        RateelColors.achLSpentRim,
+      ),
+      PointsKind.earned => (RateelColors.cardTop, RateelColors.achDoneGreen),
+      _ => (RateelColors.cardTop, RateelColors.achArchGold),
+    };
+    final spent = kind == PointsKind.spent;
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(u * 3.4),
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [RateelColors.cardTop, RateelColors.cardMid],
+          colors: [fill, light ? fill : RateelColors.cardMid],
         ),
         border: Border.all(
-          color: color.withValues(alpha: 0.55),
-          width: math.max(1.0, u * 0.2),
+          color: rim.withValues(alpha: 0.85),
+          width: math.max(1.0, u * 0.24),
         ),
+        boxShadow: [
+          BoxShadow(
+            color: rim.withValues(alpha: light ? 0.12 : 0.2),
+            blurRadius: u * 1.6,
+          ),
+        ],
       ),
-      child: Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
+      child: Directionality(
+        textDirection: TextDirection.rtl,
+        child: Row(
           children: [
-            Directionality(
-              textDirection: TextDirection.ltr,
-              child: Text(
-                '${spent ? '-' : '+'}$value',
-                style: readex(u * 4.8, weight: 640, color: color),
+            SizedBox(width: u * 3.6),
+            SizedBox(
+              width: u * 11,
+              height: u * 11,
+              child: _StarFrame(
+                u: u,
+                color: spent
+                    ? color
+                    : p.c(
+                        RateelColors.achArchGold,
+                        RateelColors.pracLSeparator,
+                      ),
+                child: Image.asset(_kindIcon[kind]!, fit: BoxFit.contain),
               ),
             ),
-            Text(
-              label,
-              style: readex(
-                u * 3.0,
-                weight: 420,
-                color: RateelColors.leaderText.withValues(alpha: 0.85),
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Directionality(
+                    textDirection: TextDirection.ltr,
+                    child: Text(
+                      '${spent ? '-' : '+'}$value',
+                      style: readex(u * 5.2, weight: 680, color: color),
+                    ),
+                  ),
+                  Transform.translate(
+                    offset: Offset(0, -u * 0.6),
+                    child: Text(
+                      _labels[kind]!,
+                      style: readex(u * 3.4, weight: 540, color: _ink),
+                    ),
+                  ),
+                ],
               ),
             ),
+            SizedBox(width: u * 6),
           ],
         ),
       ),
     );
   }
+}
+
+/// Eight-pointed star frame (two rotated squares, thin line) with an icon:
+/// the emblem frame of the points tab (`redesign-b`).
+class _StarFrame extends StatelessWidget {
+  const _StarFrame({required this.u, required this.color, required this.child});
+  final double u;
+  final Color color;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        CustomPaint(
+          painter: _StarFramePainter(u: u, color: color),
+        ),
+        Padding(padding: EdgeInsets.all(u * 2.6), child: child),
+      ],
+    );
+  }
+}
+
+class _StarFramePainter extends CustomPainter {
+  _StarFramePainter({required this.u, required this.color});
+  final double u;
+  final Color color;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = size.center(Offset.zero);
+    final r = size.shortestSide / 2 * 0.86;
+    final path = Path();
+    for (var i = 0; i < 16; i++) {
+      final a = -math.pi / 2 + i * math.pi / 8;
+      final rr = i.isEven ? r : r * 0.86;
+      final pt = c + Offset(math.cos(a), math.sin(a)) * rr;
+      i == 0 ? path.moveTo(pt.dx, pt.dy) : path.lineTo(pt.dx, pt.dy);
+    }
+    path.close();
+    canvas.drawPath(
+      path,
+      Paint()
+        ..color = _p.t > 0.5
+            ? const Color(0x33FFFFFF)
+            : const Color(0x33000000),
+    );
+    canvas.drawPath(
+      path,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = math.max(1.0, u * 0.22)
+        ..strokeJoin = StrokeJoin.round
+        ..color = color,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_StarFramePainter old) => old.u != u || old.color != color;
 }
 
 class _ActivityCard extends StatelessWidget {
@@ -1564,12 +1891,10 @@ class _ActivityCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final a = activity;
+    final p = _p;
+    final light = p.t > 0.5;
     final spent = a.kind == PointsKind.spent;
-    final color = switch (a.kind) {
-      PointsKind.earned => RateelColors.achDoneGreen,
-      PointsKind.bonus => RateelColors.setGoldBottom,
-      PointsKind.spent => const Color(0xFFE8624E),
-    };
+    final color = _kindColor(a.kind);
     final when = a.daysAgo == 0
         ? 'اليوم'
         : a.daysAgo == 1
@@ -1577,86 +1902,116 @@ class _ActivityCard extends StatelessWidget {
         : a.daysAgo == 2
         ? 'منذ يومين'
         : 'منذ ${a.daysAgo} أيام';
+    final icon = switch (a.kind) {
+      PointsKind.earned => 'assets/ui/icons/quran_rehal_gold.webp',
+      PointsKind.bonus => 'assets/ui/icons/trophy_gold_01.webp',
+      PointsKind.spent => 'assets/ui/icons/coin_gold.webp',
+    };
     return DecoratedBox(
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(u * 3.4),
-        gradient: const LinearGradient(
+        borderRadius: BorderRadius.circular(u * 3.0),
+        gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [RateelColors.cardTop, RateelColors.cardMid],
+          colors: light
+              ? const [RateelColors.pracLTileTop, RateelColors.pracLTileBottom]
+              : const [RateelColors.cardTop, RateelColors.cardMid],
         ),
         border: Border.all(
-          color: RateelColors.leaderRimEdge.withValues(alpha: 0.6),
-          width: math.max(1.0, u * 0.18),
+          color: p
+              .c(RateelColors.achArchGold, RateelColors.pracLTileRim)
+              .withValues(alpha: light ? 1 : 0.7),
+          width: math.max(1.0, u * 0.2),
         ),
       ),
-      child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: u * 2.6, vertical: u * 2),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
+      child: Directionality(
+        textDirection: TextDirection.rtl,
+        child: Row(
           children: [
-            Row(
-              children: [
-                Container(
-                  width: u * 4.6,
-                  height: u * 4.6,
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: color.withValues(alpha: 0.18),
-                    border: Border.all(
-                      color: color,
-                      width: math.max(1.0, u * 0.16),
+            SizedBox(width: u * 2.4),
+            SizedBox(
+              width: u * 10.5,
+              height: u * 12.5,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  CustomPaint(
+                    painter: _CardArchPainter(
+                      u: u,
+                      color: p.c(
+                        RateelColors.achArchGold,
+                        RateelColors.pracLSeparator,
+                      ),
+                      light: light,
                     ),
                   ),
-                  child: Icon(
-                    spent ? Icons.remove_rounded : Icons.add_rounded,
-                    size: u * 3.2,
-                    color: color,
+                  Padding(
+                    padding: EdgeInsets.fromLTRB(
+                      u * 2.6,
+                      u * 4.2,
+                      u * 2.6,
+                      u * 1.6,
+                    ),
+                    child: Image.asset(icon, fit: BoxFit.contain),
                   ),
-                ),
-                const Spacer(),
-                Directionality(
-                  textDirection: TextDirection.ltr,
-                  child: Row(
-                    children: [
-                      SvgPicture.asset(
-                        'assets/ui/glyphs/star.svg',
-                        width: u * 3.2,
-                        height: u * 3.2,
-                        theme: SvgTheme(
-                          currentColor: RateelColors.leaderStar[0],
-                        ),
-                      ),
-                      SizedBox(width: u * 0.8),
-                      Text(
-                        '${spent ? '' : '+'}${a.points}',
-                        style: readex(u * 3.8, weight: 620, color: color),
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-            const Spacer(),
-            Text(
-              a.title,
-              maxLines: 2,
-              overflow: TextOverflow.ellipsis,
-              style: readex(
-                u * 3.2,
-                weight: 480,
-                color: RateelColors.leaderText,
-              ).copyWith(height: 1.3),
-            ),
-            SizedBox(height: u * 0.8),
-            Text(
-              when,
-              style: readex(
-                u * 2.7,
-                weight: 380,
-                color: RateelColors.leaderText.withValues(alpha: 0.6),
+                ],
               ),
             ),
+            SizedBox(width: u * 2.2),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: Directionality(
+                      textDirection: TextDirection.ltr,
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          SvgPicture.asset(
+                            'assets/ui/glyphs/star.svg',
+                            width: u * 3.2,
+                            height: u * 3.2,
+                            theme: SvgTheme(
+                              currentColor: RateelColors.leaderStar[0],
+                            ),
+                          ),
+                          SizedBox(width: u * 0.8),
+                          Text(
+                            '${spent ? '' : '+'}${a.points}',
+                            style: readex(u * 4.0, weight: 640, color: color),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerRight,
+                    child: Text(
+                      a.title,
+                      maxLines: 1,
+                      style: readex(u * 3.4, weight: 540, color: _ink),
+                    ),
+                  ),
+                  SizedBox(height: u * 0.4),
+                  Text(
+                    when,
+                    style: readex(
+                      u * 2.8,
+                      weight: 400,
+                      color: p.c(
+                        RateelColors.leaderText.withValues(alpha: 0.65),
+                        RateelColors.achLInkSoft,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            SizedBox(width: u * 2.4),
           ],
         ),
       ),
@@ -1675,50 +2030,55 @@ class _CollectionTab extends StatelessWidget {
   Widget build(BuildContext context) {
     final items = collectionItems();
     final earned = items.where((e) => e.earned).length;
+    final padL = u * AchMetrics.tabsLeft;
+    final padR = u * AchMetrics.tabsRight;
     return LayoutBuilder(
       builder: (context, box) {
-        final pad = u * 8;
-        final gap = u * 2.6;
+        final gap = u * 1.9;
         const cols = 6;
-        final tileW = (box.maxWidth - pad * 2 - gap * (cols - 1)) / cols;
+        final tileW = (box.maxWidth - padL - padR - gap * (cols - 1)) / cols;
         return Stack(
           clipBehavior: Clip.none,
           children: [
+            // «المجموعة n / 14» at the right, a gold line to the left
+            // (`redesign-c`, y 370 px).
             Positioned(
-              left: pad,
-              right: pad,
-              top: u * 0.6,
-              height: u * 4,
-              child: Align(
-                alignment: Alignment.centerRight,
-                child: Directionality(
-                  textDirection: TextDirection.rtl,
-                  child: Text(
-                    'المجموعة  \u2066$earned\u2009/\u2009${items.length}\u2069',
-                    style: readex(
-                      u * 3.3,
-                      weight: 480,
-                      color: RateelColors.leaderText.withValues(alpha: 0.9),
+              left: padL + u * 30,
+              right: padR + u * 1,
+              top: u * 0.2,
+              height: u * 4.4,
+              child: Directionality(
+                textDirection: TextDirection.rtl,
+                child: Row(
+                  children: [
+                    Transform.translate(
+                      offset: Offset(0, -u * 0.3),
+                      child: Text(
+                        'المجموعة  \u2066$earned\u2009/\u2009${items.length}\u2069',
+                        style: readex(u * 3.4, weight: 600, color: _ink),
+                      ),
                     ),
-                  ),
+                    SizedBox(width: u * 3),
+                    Expanded(child: GoldDivider(u: u * 0.9)),
+                  ],
                 ),
               ),
             ),
             Positioned(
               left: 0,
               right: 0,
-              top: u * 5.2,
+              top: u * 4.2,
               bottom: 0,
               child: ScrollConfiguration(
                 behavior: const DragScroll(),
                 child: GridView.builder(
                   physics: const BouncingScrollPhysics(),
-                  padding: EdgeInsets.fromLTRB(pad, u * 0.6, pad, u * 4),
+                  padding: EdgeInsets.fromLTRB(padL, u * 0.6, padR, u * 4),
                   gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: cols,
                     crossAxisSpacing: gap,
                     mainAxisSpacing: gap,
-                    childAspectRatio: tileW / (u * 24),
+                    childAspectRatio: tileW / (u * 22.0),
                   ),
                   itemCount: items.length,
                   itemBuilder: (context, i) => RepaintBoundary(
@@ -1738,12 +2098,13 @@ class _CollectionTab extends StatelessWidget {
   }
 }
 
+/// Rarity pill colours of `redesign-c` (conflict N6: no token).
 const _rarityColors = {
-  Rarity.common: Color(0xFFB9C4BC),
-  Rarity.uncommon: Color(0xFF6FD08C),
-  Rarity.rare: Color(0xFF6FB6F2),
-  Rarity.epic: Color(0xFFB98CF0),
-  Rarity.legendary: Color(0xFFF2B623),
+  Rarity.common: (Color(0xFFB9C4BC), Color(0xFF8A7A68)),
+  Rarity.uncommon: (Color(0xFF6FD08C), Color(0xFF2F9A4A)),
+  Rarity.rare: (Color(0xFF6FB6F2), Color(0xFF2F78C2)),
+  Rarity.epic: (Color(0xFFB98CF0), Color(0xFF8445C8)),
+  Rarity.legendary: (Color(0xFFF2B623), Color(0xFFB57B06)),
 };
 
 class _CollectionTile extends StatelessWidget {
@@ -1758,67 +2119,131 @@ class _CollectionTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final p = _p;
+    final light = p.t > 0.5;
     final img = Image.asset(
       item.image,
       fit: BoxFit.contain,
       filterQuality: FilterQuality.medium,
     );
-    final rc = _rarityColors[item.rarity]!;
+    final rc = p.c(
+      _rarityColors[item.rarity]!.$1,
+      _rarityColors[item.rarity]!.$2,
+    );
+    final rim = item.earned
+        ? p.c(RateelColors.achDoneGreen, RateelColors.achLDoneRim)
+        : p.c(RateelColors.achArchGold, RateelColors.pracLTileRim);
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: DecoratedBox(
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(u * 3.0),
-          color: RateelColors.badgeTileFill,
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: light
+                ? item.earned
+                      ? const [
+                          RateelColors.achLDoneFill,
+                          RateelColors.achLDoneFill,
+                        ]
+                      : const [
+                          RateelColors.pracLTileTop,
+                          RateelColors.pracLTileBottom,
+                        ]
+                : const [RateelColors.cardTop, RateelColors.cardMid],
+          ),
           border: Border.all(
-            color: RateelColors.tileRim,
+            color: rim.withValues(
+              alpha: item.earned ? 0.85 : (light ? 1 : 0.45),
+            ),
             width: math.max(1.0, u * 0.22),
           ),
+          boxShadow: [
+            if (item.earned)
+              BoxShadow(
+                color: rim.withValues(alpha: light ? 0.15 : 0.2),
+                blurRadius: u * 1.4,
+              ),
+          ],
         ),
-        child: Column(
-          children: [
-            SizedBox(height: u * 1.6),
-            SizedBox(
-              height: u * 12.5,
-              child: item.earned ? img : _LockedMedal(asset: item.startImage),
-            ),
-            SizedBox(height: u * 0.9),
-            Padding(
-              padding: EdgeInsets.symmetric(horizontal: u * 1.2),
-              child: FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Text(
-                  item.name,
-                  maxLines: 1,
-                  style: readex(
-                    u * 3.1,
-                    weight: 520,
-                    color: RateelColors.leaderText,
+        child: LayoutBuilder(
+          builder: (context, b) => Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Positioned(
+                left: b.maxWidth / 2 - u * 8,
+                width: u * 16,
+                top: u * 0.6,
+                height: u * 10.8,
+                child: CustomPaint(
+                  painter: _CardArchPainter(
+                    u: u,
+                    color: item.earned
+                        ? p.c(
+                            RateelColors.achArchGold,
+                            RateelColors.pracLSeparator,
+                          )
+                        : p.c(
+                            RateelColors.achLockedArch,
+                            RateelColors.achLLockedArch,
+                          ),
+                    light: light,
                   ),
                 ),
               ),
-            ),
-            SizedBox(height: u * 0.9),
-            Container(
-              padding: EdgeInsets.symmetric(
-                horizontal: u * 1.8,
-                vertical: u * 0.4,
+              Positioned(
+                left: b.maxWidth / 2 - u * 5.0,
+                width: u * 10.0,
+                top: u * 2.0,
+                height: u * 10.0,
+                child: item.earned ? img : _LockedMedal(asset: item.startImage),
               ),
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(u * 2),
-                color: rc.withValues(alpha: 0.16),
-                border: Border.all(
-                  color: rc.withValues(alpha: 0.7),
-                  width: math.max(1.0, u * 0.14),
+              Positioned(
+                left: u * 1.2,
+                right: u * 1.2,
+                top: u * 12.0,
+                height: u * 4.6,
+                child: Center(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      item.name,
+                      maxLines: 1,
+                      style: readex(u * 3.5, weight: 580, color: _ink),
+                    ),
+                  ),
                 ),
               ),
-              child: Text(
-                rarityLabels[item.rarity]!,
-                style: readex(u * 2.4, weight: 520, color: rc),
+              Positioned(
+                left: 0,
+                right: 0,
+                top: u * 16.8,
+                height: u * 3.8,
+                child: Center(
+                  child: Container(
+                    padding: EdgeInsets.symmetric(horizontal: u * 2.6),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(u * 1.9),
+                      color: rc.withValues(alpha: light ? 0.12 : 0.16),
+                      border: Border.all(
+                        color: rc.withValues(alpha: 0.7),
+                        width: math.max(1.0, u * 0.16),
+                      ),
+                    ),
+                    child: Transform.translate(
+                      offset: Offset(0, -u * 0.25),
+                      child: Text(
+                        rarityLabels[item.rarity]!,
+                        style: readex(u * 2.7, weight: 580, color: rc),
+                      ),
+                    ),
+                  ),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -1915,7 +2340,7 @@ class _DetailDialog extends StatelessWidget {
                 child: Directionality(
                   textDirection: TextDirection.ltr,
                   child: Text(
-                    item.progressText.replaceAll(' / ', ' / '),
+                    item.progressText.replaceAll(' / ', '\u2009/\u2009'),
                     style: readex(
                       u * 3.4,
                       weight: 600,

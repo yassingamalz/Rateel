@@ -149,6 +149,8 @@ session: work on the local branch `flutter/13-achievements`, delivered as patch 
 - Q-E Profile 29 shows «مستوى مبتدئ» (starting level of 30), 13 shows level 3 from the points: align 29 on the numeric level, or keep both?
 
 ## 11. Redesign (2026-11-28): replaces the layout of §2 and the open questions of §10
+**Status: v2 built 2026-11-28 (dark + light), owner review pending; critic not run.** Comparison `13-achievements/compare-redesign-v2-{dark,light}.jpg`,
+phone `phone-redesign-v2.jpg`; captures `node tools/flutter-review/achievements-capture.js <outdir>`.
 References (visual only; texts and numbers from the app): `13-achievements/redesign-a-achievements-{dark,light}.webp` (tab
 الإنجازات), `redesign-b-points-*` (tab النقاط = 26), `redesign-c-collection-*` (tab المجموعة), `redesign-d-level-*` (level page).
 1844×853 except `redesign-a-achievements-light` (1870×841: measure in u on its own height). **Follow the app's own visual

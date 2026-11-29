@@ -6,7 +6,13 @@ import 'package:material_ui/material_ui.dart';
 import '../core/haptics.dart';
 import '../core/sounds.dart';
 import '../leaderboard/leaderboard_screen.dart'
-    show GoldRimPainter, LeaderLattice, LeaderRibbon, coinAssets, latticeAsset, ribbonAsset;
+    show
+        GoldRimPainter,
+        LeaderLattice,
+        LeaderRibbon,
+        coinAssets,
+        latticeAsset,
+        ribbonAsset;
 import '../theme/rateel_theme.dart';
 import 'badge_data.dart';
 
@@ -95,9 +101,7 @@ class _BadgesScreenState extends State<BadgesScreen>
       kitPadlockOpen,
       for (final b in badges) ...[medalAsset(b), medalStart(b)],
     };
-    Future.wait([
-          for (final a in assets) precacheImage(AssetImage(a), context),
-        ])
+    Future.wait([for (final a in assets) precacheImage(AssetImage(a), context)])
         .timeout(const Duration(seconds: 2), onTimeout: () => [])
         .whenComplete(() {
           if (!mounted) return;
@@ -289,10 +293,8 @@ class _BadgesScreenState extends State<BadgesScreen>
         child: AnimatedSwitcher(
           duration: const Duration(milliseconds: 280),
           switchInCurve: Curves.easeOut,
-          layoutBuilder: (current, previous) => Stack(
-            clipBehavior: Clip.none,
-            children: [...previous, ?current],
-          ),
+          layoutBuilder: (current, previous) =>
+              Stack(clipBehavior: Clip.none, children: [...previous, ?current]),
           child: _Detail(
             key: ValueKey('${b.id}-${earned && _fxId != b.id}'),
             u: u,
@@ -385,7 +387,9 @@ class _BadgesScreenState extends State<BadgesScreen>
 
     final rows = (list.length / 4).ceil();
     final height =
-        m.gridFirstTop + rows * m.tileH + math.max(0, rows - 1) * m.rowGap +
+        m.gridFirstTop +
+        rows * m.tileH +
+        math.max(0, rows - 1) * m.rowGap +
         m.gridBottomPad;
     final children = <Widget>[];
     for (final b in badges) {
@@ -495,9 +499,13 @@ class GoldSubtitle extends StatelessWidget {
     super.key,
     required this.u,
     this.text = 'مجموعة الأوسمة التي تحصل عليها في رحلتك في تعلم التجويد',
+    this.color,
   });
   final double u;
   final String text;
+
+  /// Optional text colour (screen 13 light theme); null = the 27 cream.
+  final Color? color;
 
   @override
   Widget build(BuildContext context) {
@@ -507,10 +515,7 @@ class GoldSubtitle extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           gradient: LinearGradient(
-            colors: [
-              RateelColors.dividerEndClear,
-              RateelColors.dividerMid,
-            ],
+            colors: [RateelColors.dividerEndClear, RateelColors.dividerMid],
             begin: fadeLeft ? Alignment.centerLeft : Alignment.centerRight,
             end: fadeLeft ? Alignment.centerRight : Alignment.centerLeft,
           ),
@@ -550,8 +555,10 @@ class GoldSubtitle extends StatelessWidget {
                   style: readex(
                     u * 3.15,
                     weight: 380,
-                    color: RateelColors.leaderText.withValues(alpha: 0.92),
-                  ).copyWith(shadows: titleShadows(u)),
+                    color:
+                        color ??
+                        RateelColors.leaderText.withValues(alpha: 0.92),
+                  ).copyWith(shadows: color == null ? titleShadows(u) : null),
                 ),
               ),
             ),
@@ -803,11 +810,7 @@ class _Unlock {
       opened = t >= 0.5;
 
   /// A badge in progress: only the fill.
-  _Unlock.idle(double share)
-    : fill = share,
-      shake = 0,
-      fly = 0,
-      opened = false;
+  _Unlock.idle(double share) : fill = share, shake = 0, fly = 0, opened = false;
 
   final double fill;
   final double shake;
@@ -902,7 +905,8 @@ class _BadgeMedal extends StatelessWidget {
                   child: Transform.rotate(
                     angle: unlock.opened ? -0.35 * fly : angle,
                     child: Transform.scale(
-                      scale: 1 +
+                      scale:
+                          1 +
                           0.3 * fly +
                           0.05 * math.sin(unlock.shake * math.pi),
                       child: Image.asset(
@@ -1078,8 +1082,23 @@ class ArchPanelPainter extends CustomPainter {
     this.archRiseU = 3.5,
     this.innerArch = true,
     this.dome = false,
+    this.onion = false,
+    this.fill,
+    this.rim,
+    this.glowAlpha = 0.15,
+    this.shadowAlpha = 0.4,
   });
   final double u;
+
+  /// Screen 13 redesign: ogee with a flared base and a pointed top.
+  final bool onion;
+
+  /// Optional colours (screen 13 light theme): fill top / mid / bottom and the
+  /// three rim strokes (edge, core, light). Null = the 27 / 11 tokens.
+  final List<Color>? fill;
+  final List<Color>? rim;
+  final double glowAlpha;
+  final double shadowAlpha;
 
   /// Corner radius, half width and rise of the apex, in u (screen 13 reuses
   /// the painter with a wide, low arch for its header).
@@ -1096,25 +1115,56 @@ class ArchPanelPainter extends CustomPainter {
     final cx = size.width / 2;
     final a = u * archHalfU; // half width of the arch at the rim
     final h = u * archRiseU; // rise of the apex above the rim
-    return Path()
+    final top = Path()
       ..moveTo(r, 0)
-      ..lineTo(cx - a, 0)
-      ..cubicTo(
-        cx - a * (dome ? 0.98 : 0.5),
-        dome ? -h * 0.75 : 0,
-        cx - a * (dome ? 0.55 : 0.22),
-        -h * (dome ? 1.0 : 0.5),
-        cx,
-        -h,
-      )
-      ..cubicTo(
-        cx + a * (dome ? 0.55 : 0.22),
-        -h * (dome ? 1.0 : 0.5),
-        cx + a * (dome ? 0.98 : 0.5),
-        dome ? -h * 0.75 : 0,
-        cx + a,
-        0,
-      )
+      ..lineTo(cx - a, 0);
+    if (onion) {
+      top
+        ..cubicTo(
+          cx - a * 0.9,
+          0,
+          cx - a * 0.86,
+          -h * 0.34,
+          cx - a * 0.74,
+          -h * 0.5,
+        )
+        ..cubicTo(cx - a * 0.58, -h * 0.72, cx - a * 0.16, -h * 0.74, cx, -h)
+        ..cubicTo(
+          cx + a * 0.16,
+          -h * 0.74,
+          cx + a * 0.58,
+          -h * 0.72,
+          cx + a * 0.74,
+          -h * 0.5,
+        )
+        ..cubicTo(cx + a * 0.86, -h * 0.34, cx + a * 0.9, 0, cx + a, 0);
+      return _rest(top, size, r);
+    }
+    return _rest(
+      top
+        ..cubicTo(
+          cx - a * (dome ? 0.98 : 0.5),
+          dome ? -h * 0.75 : 0,
+          cx - a * (dome ? 0.55 : 0.22),
+          -h * (dome ? 1.0 : 0.5),
+          cx,
+          -h,
+        )
+        ..cubicTo(
+          cx + a * (dome ? 0.55 : 0.22),
+          -h * (dome ? 1.0 : 0.5),
+          cx + a * (dome ? 0.98 : 0.5),
+          dome ? -h * 0.75 : 0,
+          cx + a,
+          0,
+        ),
+      size,
+      r,
+    );
+  }
+
+  Path _rest(Path p, Size size, double r) {
+    return p
       ..lineTo(size.width - r, 0)
       ..arcToPoint(Offset(size.width, r), radius: Radius.circular(r))
       ..lineTo(size.width, size.height - r)
@@ -1136,13 +1186,13 @@ class ArchPanelPainter extends CustomPainter {
     canvas.drawPath(
       path,
       Paint()
-        ..color = RateelColors.gold.withValues(alpha: 0.15)
+        ..color = RateelColors.gold.withValues(alpha: glowAlpha)
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, u * 1.0),
     );
     canvas.drawPath(
       path.shift(Offset(0, u * 0.6)),
       Paint()
-        ..color = Colors.black.withValues(alpha: 0.4)
+        ..color = Colors.black.withValues(alpha: shadowAlpha)
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, u * 1.1),
     );
     final bounds = Rect.fromLTWH(
@@ -1154,15 +1204,17 @@ class ArchPanelPainter extends CustomPainter {
     canvas.drawPath(
       path,
       Paint()
-        ..shader = const LinearGradient(
+        ..shader = LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [
-            RateelColors.badgePanelTop,
-            RateelColors.badgePanelMid,
-            RateelColors.badgePanelBottom,
-          ],
-          stops: [0, 0.5, 1],
+          colors:
+              fill ??
+              const [
+                RateelColors.badgePanelTop,
+                RateelColors.badgePanelMid,
+                RateelColors.badgePanelBottom,
+              ],
+          stops: const [0, 0.5, 1],
         ).createShader(bounds),
     );
     // Faint inner arch (the mihrab line of the reference).
@@ -1203,9 +1255,16 @@ class ArchPanelPainter extends CustomPainter {
       ..strokeWidth = width
       ..strokeJoin = StrokeJoin.round
       ..color = c;
-    canvas.drawPath(path, stroke(w, RateelColors.leaderRimEdge));
-    canvas.drawPath(path, stroke(w * 0.62, RateelColors.leaderRimCore));
-    canvas.drawPath(path, stroke(w * 0.25, RateelColors.leaderRimLight));
+    final rc =
+        rim ??
+        const [
+          RateelColors.leaderRimEdge,
+          RateelColors.leaderRimCore,
+          RateelColors.leaderRimLight,
+        ];
+    canvas.drawPath(path, stroke(w, rc[0]));
+    canvas.drawPath(path, stroke(w * 0.62, rc[1]));
+    canvas.drawPath(path, stroke(w * 0.25, rc[2]));
   }
 
   @override
@@ -1215,7 +1274,10 @@ class ArchPanelPainter extends CustomPainter {
       old.archHalfU != archHalfU ||
       old.archRiseU != archRiseU ||
       old.innerArch != innerArch ||
-      old.dome != dome;
+      old.dome != dome ||
+      old.onion != onion ||
+      old.fill != fill ||
+      old.rim != rim;
 }
 
 class _Detail extends StatelessWidget {
@@ -1360,20 +1422,30 @@ class _Detail extends StatelessWidget {
 }
 
 class BadgeProgressBar extends StatelessWidget {
-  const BadgeProgressBar({super.key, required this.u, required this.share});
+  const BadgeProgressBar({
+    super.key,
+    required this.u,
+    required this.share,
+    this.track,
+    this.rim,
+  });
   final double u;
   final double share;
 
+  /// Optional colours (screen 13 light theme); null = the 27 tokens.
+  final Color? track;
+  final Color? rim;
+
   @override
   Widget build(BuildContext context) {
-    final rim = math.max(1.0, u * 0.14);
+    final rimW = math.max(1.0, u * 0.14);
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(u * 1.75),
-        color: RateelColors.badgeBarTrack,
+        color: track ?? RateelColors.badgeBarTrack,
         border: Border.all(
-          color: RateelColors.badgeBarRim.withValues(alpha: 0.7),
-          width: rim,
+          color: rim ?? RateelColors.badgeBarRim.withValues(alpha: 0.7),
+          width: rimW,
         ),
       ),
       child: Padding(
@@ -1392,7 +1464,10 @@ class BadgeProgressBar extends StatelessWidget {
                   gradient: const LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [RateelColors.setGoldTop, RateelColors.setGoldBottom],
+                    colors: [
+                      RateelColors.setGoldTop,
+                      RateelColors.setGoldBottom,
+                    ],
                   ),
                 ),
               ),
@@ -1418,10 +1493,7 @@ class GoldDivider extends StatelessWidget {
           gradient: LinearGradient(
             begin: toRight ? Alignment.centerLeft : Alignment.centerRight,
             end: toRight ? Alignment.centerRight : Alignment.centerLeft,
-            colors: [
-              RateelColors.dividerEndClear,
-              RateelColors.dividerMid,
-            ],
+            colors: [RateelColors.dividerEndClear, RateelColors.dividerMid],
           ),
         ),
       ),
@@ -1456,23 +1528,36 @@ class RewardBox extends StatelessWidget {
     required this.u,
     required this.reward,
     this.label = 'المكافأة',
+    this.fill,
+    this.rim,
+    this.ink,
   });
   final double u;
   final String reward;
   final String label;
+
+  /// Optional colours (screen 13 light theme); null = the 27 tokens.
+  final List<Color>? fill;
+  final Color? rim;
+  final Color? ink;
 
   @override
   Widget build(BuildContext context) {
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(u * 3.3),
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [RateelColors.badgeRewardTop, RateelColors.badgeRewardBottom],
+          colors:
+              fill ??
+              const [
+                RateelColors.badgeRewardTop,
+                RateelColors.badgeRewardBottom,
+              ],
         ),
         border: Border.all(
-          color: RateelColors.badgeRewardRim.withValues(alpha: 0.75),
+          color: rim ?? RateelColors.badgeRewardRim.withValues(alpha: 0.75),
           width: math.max(1.0, u * 0.16),
         ),
       ),
@@ -1489,7 +1574,7 @@ class RewardBox extends StatelessWidget {
                 style: readex(
                   u * 2.9,
                   weight: 520,
-                  color: RateelColors.leaderText,
+                  color: ink ?? RateelColors.leaderText,
                 ),
               ),
             ),
@@ -1512,8 +1597,8 @@ class RewardBox extends StatelessWidget {
                       style: readex(
                         u * 4.2,
                         weight: 700,
-                        color: RateelColors.leaderText,
-                      ).copyWith(shadows: titleShadows(u)),
+                        color: ink ?? RateelColors.leaderText,
+                      ).copyWith(shadows: ink == null ? titleShadows(u) : null),
                     ),
                   ],
                 ),

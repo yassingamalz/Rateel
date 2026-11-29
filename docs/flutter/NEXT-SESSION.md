@@ -1,4 +1,29 @@
-# Next session (from 2026-11-28, after the merge of 28 and the PR of 09)
+# Next session (from 2026-11-29, after the screen 13 redesign v2)
+
+**State.** Screen 13 **redesign v2** (dark + light) is built on **`flutter/13-achievements`** (from `master` 74c107b + the v1 of
+`claude/flutter-13-achievements-xa7myj`; `master` merged in). This session had **no GitHub push (mode B)**: the commits reached the
+owner as **patch files** (`git am` on a branch from `origin/claude/flutter-13-achievements-xa7myj`). Check first whether
+`flutter/13-achievements` is on GitHub (`git ls-remote origin flutter/13-achievements`); if not, ask the owner for the patches.
+
+**Next steps**
+1. Check the GitHub mode (`CLAUDE.md`).
+2. Owner's review of 13 (`screens/13-achievements/compare-redesign-v2-*.jpg`, `phone-redesign-v2.jpg`); Claude's choices to confirm
+   in `DECISIONS.md` (2026-11-28 rows, 🟡); conflicts N5–N8 in `STYLE-CONFLICTS.md`.
+3. Critic only if the owner says yes (phone 915×412); APK when asked (`tools/flutter-review/build-apk.sh`).
+4. Leftovers in `BACKLOG.md` («Screen 13»): gift icon, light ribbon, detail sheet and 27 in the light theme, many emblems of
+   different natures (prompts), then the **light theme of the whole app** on `flutter/light-theme` (prompt below, unchanged).
+
+## Prompt to continue screen 13
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione). Controlla la modalità GitHub (A o B). La schermata 13 ridisegnata (v2, scuro e
+chiaro) è sul branch flutter/13-achievements (se non è su GitHub ti do le patch). Ti dico cosa correggere guardando i confronti;
+chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: hand-off of 2026-11-28 (before the screen 13 redesign)
 
 **State.** `master` = `8feeb31`: every screen up to 31, the 24/29 fixes and **screen 28 v1** (PR #77, merged 2026-11-28).
 **Screen 09 (recitation) v2** is on **`flutter/09-recitation`** (4 commits from `8feeb31`, APK 1.0.696), **PR #78 open, not

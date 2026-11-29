@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:rateel/achievements/achievement_data.dart';
 import 'package:rateel/achievements/achievements_flow.dart';
 import 'package:rateel/badges/badge_data.dart';
+import 'package:rateel/core/app_settings.dart';
 import 'package:rateel/gamification/points.dart';
 import 'package:rateel/nav/side_nav.dart';
 
@@ -56,7 +57,7 @@ void main() {
     await open(tester);
     expect(find.text('511'), findsOneWidget);
     expect(find.text('3'), findsOneWidget);
-    expect(find.text('389 للتالي'), findsOneWidget);
+    expect(find.text('\u2066389\u2069 للتالي'), findsOneWidget);
     for (final t in ['الإنجازات', 'الأوسمة', 'المجموعة']) {
       expect(find.text(t), findsOneWidget);
     }
@@ -67,8 +68,8 @@ void main() {
     expect(find.text('بداية الرحلة'), findsOneWidget);
     expect(find.text('متقن القراءة'), findsOneWidget);
     expect(find.text('مكتمل'), findsNWidgets(2));
-    // Next page of the carousel: the in-progress achievements.
-    await tester.drag(find.byType(PageView), const Offset(700, 0));
+    // Redesign (2026-11-28): the 5 cards in one row, no carousel; the
+    // in-progress ones are visible at once.
     await settle(tester);
     expect(find.text('حافظ النص'), findsOneWidget);
     expect(find.text('70%'), findsOneWidget);
@@ -110,5 +111,22 @@ void main() {
     await settle(tester);
     expect(find.text('4'), findsOneWidget);
     expect(find.text('نقطة'), findsNothing);
+  });
+
+  testWidgets('screen 13: the light theme switches while the screen is open', (
+    tester,
+  ) async {
+    addTearDown(() => AppSettings.light.value = false);
+    await open(tester);
+    AppSettings.light.value = true;
+    await settle(tester);
+    expect(find.text('بداية الرحلة'), findsOneWidget);
+    expect(find.text('مكتمل'), findsNWidgets(2));
+    await tester.tap(find.text('النقاط').last);
+    await settle(tester);
+    expect(find.text('+195'), findsOneWidget);
+    AppSettings.light.value = false;
+    await settle(tester);
+    expect(find.text('+195'), findsOneWidget);
   });
 }

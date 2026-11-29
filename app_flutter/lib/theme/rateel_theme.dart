@@ -249,13 +249,17 @@ class RateelColors {
   static const badgePanelMid = Color(0xFF033421);
   static const badgePanelBottom = Color(0xFF012F1D);
   static const badgeTileFill = Color(0xFF05311E);
-  static const badgeTileGlow = Color(0xFF29491C); // olive halo of the selected tile
+  static const badgeTileGlow = Color(
+    0xFF29491C,
+  ); // olive halo of the selected tile
   static const badgeRewardTop = Color(0xFF0F401D);
   static const badgeRewardBottom = Color(0xFF0C3C1E);
   static const badgeRewardRim = Color(0xFFB9A646);
   static const badgeBarTrack = Color(0xFF053920);
   static const badgeBarRim = Color(0xFF8E9A55);
-  static const badgeArchLine = Color(0xFFD9C455); // faint inner arch, drawn at 28%
+  static const badgeArchLine = Color(
+    0xFFD9C455,
+  ); // faint inner arch, drawn at 28%
 
   // Screen 13, achievements (sampled from 13-achievements/reference.webp).
   // «Earned» green: new token, 10's «correct» green is not as bright (conflict N3).
@@ -263,6 +267,35 @@ class RateelColors {
   static const achDoneStrip = Color(0xFF22B25A);
   static const achPillFill = Color(0xFF04291D);
   static const achTabBar = Color(0xFF03281C);
+  // Screen 13 redesign (2026-11-28, `screens/13-achievements/redesign-*`):
+  // values sampled on the references; the rest reuses 03 / 27 / 31 tokens.
+  // Conflicts in STYLE-CONFLICTS.md (N5–N8).
+  static const achArchGold = Color(0xFFE9B743); // arch line over the emblem
+  static const achLockedFill = Color(0xFF1C3424); // locked card, greyer green
+  static const achLockedRim = Color(0xFF6E7D70);
+  static const achLockedArch = Color(0xFF8E9A8F);
+  static const achSpent = Color(0xFFE8624E); // «-20» of the points tab
+  static const achMosque = Color(0xFF2B6A49); // header mosque, brighter green
+  // Light theme (references `*-light.webp`, with the 31 light tokens).
+  static const achLPanelTop = Color(0xFFFFFBF5);
+  static const achLPanelBottom = Color(0xFFFDF3E6);
+  static const achLRimEdge = Color(0xFFD9A93F);
+  static const achLRimCore = Color(0xFFEBC56A);
+  static const achLRimLight = Color(0xFFFFF1CC);
+  static const achLTabBar = Color(0xFFFDF4E8);
+  static const achLTabRim = Color(0xFFE8D3BC);
+  static const achLDoneFill = Color(0xFFF3F9E7);
+  static const achLDoneRim = Color(0xFF9FD48D);
+  static const achLDoneInk = Color(0xFF2F9A4A);
+  static const achLLockedFill = Color(0xFFF5EFE9);
+  static const achLLockedRim = Color(0xFFD8CEC4);
+  static const achLLockedArch = Color(0xFFBDB2A6);
+  static const achLBarTrack = Color(0xFFEFE5DA);
+  static const achLBonusFill = Color(0xFFFFF2D8);
+  static const achLSpentFill = Color(0xFFFFEAE2);
+  static const achLSpentRim = Color(0xFFF0AE9F);
+  static const achLSpent = Color(0xFFD9473A);
+  static const achLInkSoft = Color(0xFF8A6B4E); // dates, «المجموعة n / 14»
 
   // Screen 14, coming soon (measured on 14-in-arrivo.webp).
   /// Darkens the owner's background (#02331F-ish) to the reference (#062A21).
@@ -465,8 +498,12 @@ class RateelColors {
   static const onbFlame = Color(0xFFF5CF5A); // flame (O3)
   static const onbLFlame = Color(0xFFD9962A);
   static const onbFlameHalo = Color(0xFFE08A1E);
-  static const onbSelOuter = Color(0xFF9E8222); // selected rim, outer band #BE9929 → #7E6E12
-  static const onbInnerGlow = Color(0xFF7A8A22); // warm olive glow inside the selected card
+  static const onbSelOuter = Color(
+    0xFF9E8222,
+  ); // selected rim, outer band #BE9929 → #7E6E12
+  static const onbInnerGlow = Color(
+    0xFF7A8A22,
+  ); // warm olive glow inside the selected card
   static const onbTealTop = Color(0xFF03412E); // goal card (C), idle
   static const onbTealMid = Color(0xFF013626);
   static const onbTealBottom = Color(0xFF023E2C);
@@ -614,7 +651,9 @@ class RateelColors {
   static const pracTileBottom = Color(0xFF023D29);
   static const pracTileRimTop = Color(0xFF73B991);
   static const pracTileRimSide = Color(0xFF4C966F);
-  static const pracBand = Color(0xFF1F5A3D); // ogee band (03 `cardPattern`, dimmer: critic v1)
+  static const pracBand = Color(
+    0xFF1F5A3D,
+  ); // ogee band (03 `cardPattern`, dimmer: critic v1)
   static const pracDoneTop = Color(0xFFE9BD3C);
   static const pracDoneMid = Color(0xFFAA8106);
   static const pracDoneBottom = Color(0xFF846401);
@@ -657,7 +696,11 @@ class RateelColors {
   // the other icons), and the flame's gradient, sampled on the references.
   static const pracGlyph = Color(0xFFEEE8C7);
   static const pracLGlyph = Color(0xFF5E3A17);
-  static const pracFlame = [Color(0xFFF8D05D), Color(0xFFFCCA4F), Color(0xFFF0BE45)];
+  static const pracFlame = [
+    Color(0xFFF8D05D),
+    Color(0xFFFCCA4F),
+    Color(0xFFF0BE45),
+  ];
   static const pracLFlame = [
     Color(0xFFFDC540),
     Color(0xFFF6B62D),
