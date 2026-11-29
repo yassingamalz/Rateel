@@ -213,7 +213,7 @@ class RateelApp extends StatelessWidget {
       builder: (context, mode, _) => MaterialApp(
         title: 'رتّل',
         debugShowCheckedModeBanner: false,
-        theme: rateelDarkTheme(), // light theme: not designed yet
+        theme: rateelLightTheme(),
         darkTheme: rateelDarkTheme(),
         themeMode: mode,
         locale: const Locale('ar'),

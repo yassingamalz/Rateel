@@ -720,9 +720,41 @@ TextStyle cairo(
   );
 }
 
-/// Light theme is not designed yet: the toggle (settings screen) is planned,
-/// both modes resolve to the dark palette until the owner enables light mode.
+/// Theme of the whole app (LIGHT-THEME.md, 2026-11-29): follows
+/// `AppSettings.light` (settings 23, onboarding 30, the lessons' moon).
 final themeMode = ValueNotifier<ThemeMode>(ThemeMode.dark);
+
+/// Position of the app between the dark (0) and the light (1) theme, carried by
+/// the [ThemeData] so that `MaterialApp`'s theme animation lerps it: every
+/// screen reads it with [appPal] and mixes its dark and light tokens.
+class RateelThemeT extends ThemeExtension<RateelThemeT> {
+  const RateelThemeT(this.t);
+
+  final double t;
+
+  @override
+  RateelThemeT copyWith({double? t}) => RateelThemeT(t ?? this.t);
+
+  @override
+  RateelThemeT lerp(covariant RateelThemeT? other, double x) =>
+      RateelThemeT(t + ((other?.t ?? t) - t) * x);
+}
+
+/// Colours of the two themes for the app screens; [t] 0 = dark, 1 = light
+/// (same API as the lessons' `LessonPal`).
+class AppPal {
+  const AppPal(this.t);
+
+  final double t;
+
+  bool get light => t > 0.5;
+  Color c(Color dark, Color light) => Color.lerp(dark, light, t)!;
+  double d(double dark, double light) => dark + (light - dark) * t;
+}
+
+/// The app's theme position at [context] (rebuilds when the theme changes).
+AppPal appPal(BuildContext context) =>
+    AppPal(Theme.of(context).extension<RateelThemeT>()?.t ?? 0);
 
 ThemeData rateelDarkTheme() => ThemeData(
   brightness: Brightness.dark,
@@ -732,4 +764,77 @@ ThemeData rateelDarkTheme() => ThemeData(
     primary: RateelColors.gold,
     surface: RateelColors.bgBottom,
   ),
+  extensions: const [RateelThemeT(0)],
 );
+
+/// Light theme: base = the 08 light family (LIGHT-THEME.md Q1, suggestion).
+ThemeData rateelLightTheme() => ThemeData(
+  brightness: Brightness.light,
+  fontFamily: 'ReadexPro',
+  scaffoldBackgroundColor: RateelLight.bgEdge,
+  colorScheme: const ColorScheme.light(
+    primary: RateelLight.gold,
+    surface: RateelLight.bgEdge,
+    onSurface: RateelLight.ink,
+  ),
+  extensions: const [RateelThemeT(1)],
+);
+
+/// Shared light tokens of the whole app (LIGHT-THEME.md; table in
+/// DESIGN-SYSTEM.md «Light»). Base: the 08 family (`readL*`, approved R6);
+/// side rail sampled on the light rails of `29-profile/reference-light.webp`
+/// and `11-leaderboard/redesign-2026-11-28-light.webp` (they agree).
+class RateelLight {
+  RateelLight._();
+
+  // Content (08 family).
+  static const bgCentre = RateelColors.readLBgCentre; // #F9F1E3
+  static const bgEdge = RateelColors.readLBgEdge; // #FBF2E5
+  static const cardTop = RateelColors.readLCardTop;
+  static const cardMid = RateelColors.readLCardMid;
+  static const cardBottom = RateelColors.readLCardBottom;
+  static const cardRim = RateelColors.readLCardRim; // #E6D6C2
+  static const cardRimSide = RateelColors.readLCardRimSide; // #CBAC93
+  static const ink = RateelColors.readLInk; // #341E06
+  static const title = RateelColors.readLTitle; // copper #A17550
+  static const copper = RateelColors.readLCopper; // #C99561
+  static const mosque = RateelColors.readLMosque;
+  static const lattice = RateelColors.readLLattice;
+  static const gold = Color(0xFFD9A441); // deeper gold that reads on cream
+  // Side rail and open menu.
+  static const railPanel = Color(0xFFFEF4E8);
+  static const railEdge = Color(0xFFC19C78); // thin line on the content side
+  static const railTileFill = Color(0xFFFFF7EC);
+  static const railTileRim = Color(0xFFE7D2BC);
+  static const railIcon = Color(0xFF5A3210); // brown icons
+  static const railActiveCentre = Color(0xFFFEDE8C); // pale gold disc
+  static const railActiveEdge = Color(0xFFF6C962);
+  static const railActiveRim = Color(0xFFEDC241);
+  static const railRowFill = Color(0xFFFBE7B5); // selected row, open menu
+  static const railRowRim = Color(0xFFD9A441);
+  static const railDivider = Color(0xFFDCC7B0); // = readLSeparator
+  static const railShade = Color(0xFF8A5A22); // warm shadow / dimming colour
+}
+
+/// Shadow of the side rail on the content, by theme: black in dark (owner,
+/// 2026-11-21), soft warm brown in light (LT7).
+List<BoxShadow> railShadowsFor(double u, double t) => [
+  BoxShadow(
+    color: Color.lerp(
+      Colors.black.withValues(alpha: 0.45),
+      RateelLight.railShade.withValues(alpha: 0.14),
+      t,
+    )!,
+    blurRadius: u * 3.2,
+    offset: Offset(-u * 0.9, 0),
+  ),
+  BoxShadow(
+    color: Color.lerp(
+      Colors.black.withValues(alpha: 0.30),
+      RateelLight.railShade.withValues(alpha: 0.10),
+      t,
+    )!,
+    blurRadius: u * 0.8,
+    offset: Offset(-u * 0.25, 0),
+  ),
+];

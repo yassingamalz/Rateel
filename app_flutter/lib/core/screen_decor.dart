@@ -109,30 +109,38 @@ class GoldCorner extends StatelessWidget {
   }
 }
 
-/// Same background as screen 03 (one style).
+/// Same background as screen 03 (one style); light theme: the cream radial of
+/// lesson 08 (LIGHT-THEME.md, base Q1).
 class ScreenBackground extends StatelessWidget {
   const ScreenBackground({super.key});
 
   @override
   Widget build(BuildContext context) {
+    final p = appPal(context);
     // Static: its own layer, never repainted with the content above.
-    return const RepaintBoundary(
+    return RepaintBoundary(
       child: DecoratedBox(
         position: DecorationPosition.foreground,
         decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            stops: [0.85, 1],
-            colors: [Color(0x00002D23), RateelColors.contentLift],
+            stops: const [0.85, 1],
+            colors: [
+              const Color(0x00002D23),
+              RateelColors.contentLift.withValues(alpha: 1 - p.t),
+            ],
           ),
         ),
         child: DecoratedBox(
           decoration: BoxDecoration(
             gradient: RadialGradient(
-              center: Alignment(0, -1.0),
+              center: const Alignment(0, -1.0),
               radius: 1.2,
-              colors: [RateelColors.contentTop, RateelColors.contentBottom],
+              colors: [
+                p.c(RateelColors.contentTop, RateelLight.bgCentre),
+                p.c(RateelColors.contentBottom, RateelLight.bgEdge),
+              ],
             ),
           ),
         ),
