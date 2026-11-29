@@ -804,6 +804,7 @@ class RateelLight {
   static const rimGoldEdge = Color(0xFFC9A35A);
   static const rimGoldCore = Color(0xFFEBC56A);
   static const rimGoldLight = Color(0xFFFFF1CC);
+  static const doneInk = Color(0xFF2F9A4A); // «earned» green on cream (13 light)
   static const title = RateelColors.readLTitle; // copper #A17550
   static const titleDeep = Color(0xFF8A5F3C); // bottom of big title gradients
   static const copper = RateelColors.readLCopper; // #C99561
