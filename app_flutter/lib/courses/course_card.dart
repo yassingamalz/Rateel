@@ -63,6 +63,10 @@ class CourseCard extends StatefulWidget {
   State<CourseCard> createState() => _CourseCardState();
 }
 
+/// Light lock disc variant of the course cards: `a` cream + gold padlock,
+/// `b` gold disc + brown padlock (review: `?courseLock=a|b`).
+String courseLockLight = 'a';
+
 class _CourseCardState extends State<CourseCard> {
   bool _down = false;
 
@@ -550,8 +554,11 @@ class _CourseCardState extends State<CourseCard> {
       width: u * 7.8,
       height: u * 7.8,
       // The owner's lock badge (CR-10: cream padlock in a dark disc with a
-      // green ring), owner 2026-11-21.
-      child: Image.asset('assets/ui/glyphs/lock_badge.webp'),
+      // green ring), owner 2026-11-21. Light theme (owner 2026-11-29: gold or
+      // dark yellow, matching the card): drawn in code, see [_lightLock].
+      child: _p.light
+          ? _lightLock(u)
+          : Image.asset('assets/ui/glyphs/lock_badge.webp'),
     );
     return Positioned(
       left: w.left,
@@ -562,6 +569,45 @@ class _CourseCardState extends State<CourseCard> {
       child: Opacity(
         opacity: (1 - t * 1.3).clamp(0.0, 1.0),
         child: Transform.scale(scale: pop, child: w.child),
+      ),
+    );
+  }
+
+  /// Light lock disc (owner 2026-11-29, variants to compare; review aid
+  /// `?courseLock=a|b`): a cream disc with a gold rim and the library's gold
+  /// padlock, or b gold disc (the count bubbles' gold) with a brown padlock.
+  Widget _lightLock(double u) {
+    final gold = courseLockLight == 'b';
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        gradient: LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: gold
+              ? const [RateelColors.badgeTop, RateelColors.badge]
+              : const [RateelLight.cardTop, RateelLight.pillFill],
+        ),
+        border: Border.all(
+          color: gold ? RateelLight.rimGoldLight : RateelLight.gold,
+          width: u * 0.3,
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: RateelLight.railShade.withValues(alpha: 0.18),
+            blurRadius: u * 0.8,
+            offset: Offset(0, u * 0.25),
+          ),
+        ],
+      ),
+      child: Padding(
+        padding: EdgeInsets.all(u * (gold ? 1.7 : 1.4)),
+        child: gold
+            ? SvgPicture.asset(
+                'assets/ui/glyphs/lock.svg',
+                theme: const SvgTheme(currentColor: RateelLight.railIcon),
+              )
+            : SvgPicture.asset('assets/ui/units/padlock_gold.svg'),
       ),
     );
   }
