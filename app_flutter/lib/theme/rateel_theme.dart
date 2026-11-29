@@ -800,6 +800,10 @@ class RateelLight {
   static const pillFill = RateelColors.readLBadgeFill; // #FCF4E8
   static const discBottom = RateelColors.readLToolFill; // #F6EDE0, disc base
   static const ringEdge = Color(0xFFB08A4A); // hairlines of the gold rings
+  // Gold rim on cream (= 13 light `achLRim*`).
+  static const rimGoldEdge = Color(0xFFC9A35A);
+  static const rimGoldCore = Color(0xFFEBC56A);
+  static const rimGoldLight = Color(0xFFFFF1CC);
   static const title = RateelColors.readLTitle; // copper #A17550
   static const titleDeep = Color(0xFF8A5F3C); // bottom of big title gradients
   static const copper = RateelColors.readLCopper; // #C99561
