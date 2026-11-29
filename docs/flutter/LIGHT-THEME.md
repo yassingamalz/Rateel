@@ -10,16 +10,18 @@ How this was checked: `master` built for the web, every screen captured dark and
 Sheets: `screens/light-theme/study-dark-vs-light-{0..3}.jpg` (left dark, right light),
 `screens/light-theme/study-assets-dark-vs-cream.jpg` (raster assets on the dark background and on cream #F9F1E3).
 
-## 0. Status of the conversion (2026-11-29, owner: «partiamo»)
-Built with Claude's suggestions of section 5 as provisional answers (Q1 08 family, Q3 no new references, Q4 29 / 11 light
-rail, Q5 player dark, Q9 colours only); every step is a row in `DECISIONS.md` and a check image in `screens/light-theme/`.
-- **Done**: base (`RateelThemeT`, `appPal`, `RateelLight`, `rateelLightTheme()`), side rail + open menu, shared background /
-  girih / corners, 03 (+ streak chip), 05, 06, 12, 23, 14, 11, 27, 07, placeholder lesson. Dark theme unchanged (captures
-  compared). `flutter analyze` clean, 41 tests pass.
-- **Open**: 01 splash (Q6); 13 and its detail sheet after the merge of 13 (then 11 / 27 take 13's light ribbon); the light assets
-  L2 (menu caps, hidden in light today), L3 (course lock disc), L4 (video arch), L6 / L7 (14 frame and emblem), L8 (splash
-  wordmark), A1 (background of 14 / 23 / 31; today 30's light background); 12's cream trophy glyph; the green earned tiles of
-  the 27 redesign; owner's answers Q1–Q9 (they may change the values above); critic only if the owner asks.
+## 0. Status (2026-11-29 evening): conversion complete, owner-approved
+Every app screen follows the light setting. **Approved by the owner on the phone-size sheets**: rail + open menu (04), 03, 05, 06,
+07, 11, 12, 14, 23, 27, 29, 31 (DECISIONS 2026-11-29 «Owner's review», «Owner's choices»). Final choices: base = 08 family ✅,
+**dark-brown flat titles** (`titleInk #603A17`) ✅, gold panel rims ✅, 27 earned tiles pale green ✅, gold padlocks (03 B, 05, 06) ✅,
+11 «me» rim soft gold ✅, streak flame = pale gold disc + yellow flame ✅, moon switches the whole app ✅, video player dark ✅.
+Dividers stay **copper** (owner did not choose; `?lightDivider=gold` shows the alternative). Critic v1 done (A + B), its code
+items fixed. **No ChatGPT regeneration needed** (prompts R0–R8 kept in `prompts/light-theme/reference-v1.txt` for later).
+
+**Left (BACKLOG «App-wide»)**: 13 and its detail sheet after the merge of 13 (then 11 / 27 take 13's `ribbon_light.webp`);
+ribbon title curved and centred as on 27 everywhere; 01 splash light (Q6, later); 07 arch still dark green inside; flames to
+redesign; light SVG assets only when needed (L2 menu caps, L4, L6 / L7 optional now, L8, A1); kept variants (tan rims, lock C,
+green padlocks); APK of the light theme for the owner's phone test.
 
 ## 1. How the light theme works today (code)
 - One setting: `AppSettings.light` (`lib/core/app_settings.dart`) **is** the notifier `readingLight` of lesson 08

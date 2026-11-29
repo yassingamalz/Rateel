@@ -1,22 +1,25 @@
-# Next session (from 2026-11-29 evening: light theme in progress on `flutter/light-theme`)
+# Next session (from 2026-11-29 night: light theme complete on `flutter/light-theme`)
 
-**State.** `master` = `f01e446`. **`flutter/light-theme`** (from `f01e446`; mode B: delivered as patches, the owner pushes)
-holds the merged light-theme study (`LIGHT-THEME.md`, §0 = status) and the conversion of rail + menu, 03, 05, 06, 12, 23, 14,
-11, 27, 07 (DECISIONS rows of 2026-11-29). **Screen 13** is complete on `flutter/13-achievements` (`2ab6ae0`); its APK for the
-owner's phone test hit Maven Central 429 through the proxy (many retries): if the owner has not received it, build it again
-(`tools/flutter-review/build-apk.sh` on that branch, re-run until it passes).
+**State.** `master` = `f01e446`. **`flutter/light-theme`** (from `f01e446`; mode B: the owner pushes the patches) holds the
+**light theme of the whole app, complete and approved by the owner** (`LIGHT-THEME.md` §0; DECISIONS rows of 2026-11-29). Not in
+`master` yet: merge it when the owner asks. **Screen 13** is complete on `flutter/13-achievements` (`2ab6ae0`); APK 1.0.738 was sent
+for the owner's phone test (log patch for 13's DECISIONS sent too); verdict pending.
 
-**Next.** (1) Owner's verdict on 13 → merge 13 into `master` when asked, then `master` into `flutter/light-theme` (13's light
-ribbon for 11 / 27, `achL*`) and convert 13's detail sheet. (2) Owner's answers Q1–Q9 of `LIGHT-THEME.md` (provisional answers
-used so far). (3) Light assets as SVG (`prompts/light-theme/images-v2.txt`) once the owner generates them. (4) 01 splash (Q6).
-(5) APK of the light theme; critic only if the owner asks.
+**Next (in this order, owner decides)**
+1. Owner's verdict on 13 → merge `flutter/13-achievements` into `master` (merge `master` into it first; docs conflict only by
+   appended rows), then merge `master` into `flutter/light-theme` and finish the light parts of 13: its detail sheet, 11 / 27
+   ribbon → `achievements/ribbon_light.webp`, check 13's light against the app's light (dark-brown flat titles, gold rims).
+2. APK of `flutter/light-theme` for the phone test; then PR / merge into `master` when the owner asks.
+3. Light-theme leftovers in `BACKLOG.md` («App-wide»): ribbon title as on 27 everywhere, splash light (Q6), 07 arch, flames to
+   redesign (new SVG art), light SVG assets when needed (`prompts/light-theme/images-v2.txt`), kept variants.
+4. Open owner choice: dividers copper (today) or gold (`?lightDivider=gold`).
 
 ## Prompt to start the next session
 ```
 Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
 docs/flutter/NEXT-SESSION.md (prima sezione) e docs/flutter/LIGHT-THEME.md (§0). Controlla la modalità GitHub (A o B).
-Continuiamo il tema chiaro sul branch flutter/light-theme (se non è su GitHub ti do le patch). Ti dico il verdetto sulla 13 e
-le risposte alle domande Q1–Q9. Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
+Il tema chiaro è finito sul branch flutter/light-theme. Ti dico il verdetto sulla 13; poi facciamo l'APK del tema chiaro e i
+merge che ti chiedo. Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
 ```
 
 ---

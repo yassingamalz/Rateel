@@ -15,10 +15,8 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       (owner 2026-11-28, `flutter/24-29-fixes`).
 
 ## App-wide
-- [ ] **Light theme for the whole app** (owner, 2026-11-28): dedicated branch `flutter/light-theme`; study what is dark-only
-  today (`LIGHT-THEME.md`), then convert every screen. Covers the light side rail, light background A1 of 31 and 23's «light theme
-  changes only 08». **Study done** (2026-11-28, merged 2026-11-29): `LIGHT-THEME.md`. **Conversion started 2026-11-29** (owner:
-  «partiamo») with Claude's suggested answers as provisional (DECISIONS): done rail + menu, 03, 05, 06, 12, 23, 14, 11, 27, 07 (+ placeholder lesson); open: 01 (Q6), 13 after its merge, the light assets (L2–L4, L6–L8, A1).
+- [x] **Light theme for the whole app** (owner, 2026-11-28): **done and approved 2026-11-29** on `flutter/light-theme`
+  (`LIGHT-THEME.md` §0). Leftovers below.
   - [ ] (owner 2026-11-29) **Flames to redesign**: the streak flames (`icons/flame_gold_*`, 03 chip, 12 capsule, other screens)
     do not fit the style well; new flame art (SVG, prompts to write). Today in light: pale gold disc + yellow flame (variant D).
   - [ ] (owner 2026-11-29) Light variants kept for the future (visual references, `screens/light-theme/owner-choices/`):
