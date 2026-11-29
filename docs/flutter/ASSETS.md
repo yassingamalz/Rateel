@@ -390,3 +390,4 @@ Originals `docs/design-assets/achievements/p_0N-*.png`, transparent `keyed/`, ap
 | `star8_dark.webp`, `star8_light.webp` | `p_08`, `p_09` eight-point stars | 13 level page row icons |
 | `arch_card_dark_alt / _v3 / _v4.webp` | `p_01`, `p_03`, `p_04` | spare variants (library) |
 Mosque and ribbon: not regenerated (owner: the current ones are fine for now).
+| `achievements/seal_frame.webp`, `arch_line.webp`, `icon_{quran,gift,coins,clipboard}_{dark,light}.webp` | owner P12–P17 (2026-11-29), see `docs/design-assets/achievements/README.md` | 13 points tab: totals seal + icon, activity arch + icon (replace the 3D gift / coins / clipboard and the star frame there) |

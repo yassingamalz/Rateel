@@ -1817,15 +1817,22 @@ Color _kindColor(PointsKind k) => switch (k) {
 
 /// Owner's assets of 2026-11-29 (critic v1, A1–A6): `assets/ui/achievements/`.
 const achAsset = 'assets/ui/achievements';
-const _kindIcon = {
-  PointsKind.earned: 'assets/ui/leaderboard/coins_gold.webp',
-  PointsKind.bonus: '$achAsset/gift.webp',
-  PointsKind.spent: '$achAsset/coin_stack.webp',
+
+/// Flat icons of the points tab (owner's ChatGPT images P12–P17, 2026-11-29):
+/// cream / flat gold in the dark theme, gold with a brown outline in the light.
+String _pointsIcon(String name) {
+  final light = _p.t > 0.5;
+  return '$achAsset/icon_${name}_${light ? 'light' : 'dark'}.webp';
+}
+
+String _kindIconOf(PointsKind k) => switch (k) {
+  PointsKind.earned => _pointsIcon('coins'),
+  PointsKind.bonus => _pointsIcon('gift'),
+  PointsKind.spent => _pointsIcon('coins'),
 };
 
-/// Twelve-point star frame (A6), dark or light.
-String get starFrameAsset =>
-    '$achAsset/star_frame_${_p.t > 0.5 ? 'light' : 'dark'}.webp';
+/// Gold tint of the owner's line frames (seal, activity arch).
+Color get _frameGold => _p.c(const Color(0xFFE9B743), const Color(0xFFD9A441));
 
 class _SummaryTile extends StatelessWidget {
   const _SummaryTile({
@@ -1910,7 +1917,7 @@ class _SummaryTile extends StatelessWidget {
               height: u * 11,
               child: _StarFrame(
                 u: u,
-                child: Image.asset(_kindIcon[kind]!, fit: BoxFit.contain),
+                child: Image.asset(_kindIconOf(kind), fit: BoxFit.contain),
               ),
             ),
             Expanded(
@@ -1954,12 +1961,15 @@ class _StarFrame extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: [
+        // Owner's scalloped seal (P13 frame), thin gold line as the reference.
         Image.asset(
-          starFrameAsset,
+          '$achAsset/seal_frame.webp',
           fit: BoxFit.contain,
+          color: _frameGold,
+          colorBlendMode: BlendMode.srcIn,
           filterQuality: FilterQuality.medium,
         ),
-        Padding(padding: EdgeInsets.all(u * 2.5), child: child),
+        Padding(padding: EdgeInsets.all(u * 2.9), child: child),
       ],
     );
   }
@@ -1987,12 +1997,11 @@ class _ActivityCard extends StatelessWidget {
     // By source (critic v1): lesson / course = Quran on its stand, test =
     // clipboard (A3), challenge = flame, bonus = gift (A1), spent = coins (A2).
     final icon = switch (a.from) {
-      ActivitySource.lesson ||
-      ActivitySource.course => 'assets/ui/icons/quran_rehal_gold.webp',
-      ActivitySource.test => '$achAsset/clipboard.webp',
+      ActivitySource.lesson || ActivitySource.course => _pointsIcon('quran'),
+      ActivitySource.test => _pointsIcon('clipboard'),
       ActivitySource.challenge => 'assets/ui/icons/flame_gold_01.webp',
-      ActivitySource.bonus => '$achAsset/gift.webp',
-      ActivitySource.spent => '$achAsset/coin_stack.webp',
+      ActivitySource.bonus => _pointsIcon('gift'),
+      ActivitySource.spent => _pointsIcon('coins'),
     };
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -2036,13 +2045,20 @@ class _ActivityCard extends StatelessWidget {
                 fit: StackFit.expand,
                 children: [
                   // Owner's tall arch (ChatGPT P3/P4, 2026-11-29).
-                  Image.asset(
-                    light
-                        ? '$achAsset/arch_activity_light.webp'
-                        : '$achAsset/arch_activity_dark.webp',
-                    fit: BoxFit.fill,
-                    filterQuality: FilterQuality.medium,
-                  ),
+                  // Dark: the owner's thin arch line (P17); light: onion frame.
+                  light
+                      ? Image.asset(
+                          '$achAsset/arch_activity_light.webp',
+                          fit: BoxFit.fill,
+                          filterQuality: FilterQuality.medium,
+                        )
+                      : Image.asset(
+                          '$achAsset/arch_line.webp',
+                          fit: BoxFit.fill,
+                          color: _frameGold,
+                          colorBlendMode: BlendMode.srcIn,
+                          filterQuality: FilterQuality.medium,
+                        ),
                   Padding(
                     padding: EdgeInsets.fromLTRB(
                       u * 2.2,

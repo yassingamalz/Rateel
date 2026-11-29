@@ -27,3 +27,14 @@ The crops given to ChatGPT are in `docs/flutter/prompts/13-achievements/ref-part
 | `p_08`, `p_09` | `star8_dark.png`, `star8_light.png` | same names | empty eight-point star frame, dark / light |
 
 Keyed with `tools/assets/key-magenta-solid.py` (interiors opaque in their original colour).
+
+## Points tab icons and frames (owner's ChatGPT images of 2026-11-29, from reference crops P12–P17)
+Originals `p12_coins_dark.png`, `p13_seal_gift_dark.png`, `p15_clipboard_{dark,light}.png`, `p16_gift_light.png`,
+`p17_quran_light.png`, `p17_arch_quran_dark.png`. The seal and the arch were separated from their icons (the icon area
+painted magenta before keying). Recoloured to the reference golds (dark #F9CC58, light #F2BA3C; owner: «puoi modificare i
+colori»); `icon_coins_light` = the dark coins in light gold with a brown outline added (as the other light icons).
+| Keyed (`keyed/`) / app (`.webp`) | What |
+|---|---|
+| `seal_frame` | thin scalloped seal line (totals); tinted gold in code |
+| `arch_line` | thin tall arch line (activities, dark); tinted gold in code |
+| `icon_{quran,gift,coins,clipboard}_{dark,light}` | flat icons: dark = flat gold / cream, light = gold with brown outline |
