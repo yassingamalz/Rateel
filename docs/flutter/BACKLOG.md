@@ -116,7 +116,7 @@ state not listed below is **approved** (dark and light), including 13 (all tabs,
 - [ ] **11 leaderboard (all tabs) and 27 badges (all states, celebration included), dark + light**: marked to fix without notes;
       **confirmed by the owner (2026-11-30): the whole top part (header + ribbon) as the 13 level page** (App-wide items above);
       that is the only reason they are not approved.
-- [ ] Without verdict: 03 with a 4-day streak (dark + light), 07 video light: ask.
+- [x] Without verdict at first: owner then **approved 03 with a 4-day streak** (dark + light) and marked **07 video light to fix** (2026-11-30).
 
 - [ ] **30 onboarding, light: avatar selector not clear** (`30-onboarding-light-avatars.jpg`): the selected avatar barely stands
       out (pale gold glow on gold discs). Owner's idea: a **brown ring with a gap** between the ring and the avatar, as the light
