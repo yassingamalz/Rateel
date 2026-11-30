@@ -1167,15 +1167,26 @@ class _GlyphPainter extends CustomPainter {
           stroke,
         );
       case _Glyph.help:
-        // «؟» (screen 28), drawn as the other glyphs: cream stroke.
-        final tp = TextPainter(
-          text: TextSpan(
-            text: '؟',
-            style: readex(19, weight: 640, color: stroke.color),
-          ),
-          textDirection: TextDirection.rtl,
-        )..layout();
-        tp.paint(canvas, Offset(12 - tp.width / 2, 12.6 - tp.height / 2));
+        // «؟» (screen 28) drawn with the same stroke and size as the restart
+        // glyph beside it (owner, 2026-11-30, review page 02p: the text glyph
+        // was smaller and thinner): mirrored hook, stem and a round dot.
+        // The hook opens to the right, as the Arabic «؟».
+        canvas.drawPath(
+          Path()
+            ..addArc(
+              Rect.fromCircle(center: const Offset(12, 8.1), radius: 4.6),
+              -0.35,
+              -(2 * math.pi - math.pi / 2 - 0.35),
+            )
+            ..moveTo(12, 12.7)
+            ..lineTo(12, 14.9),
+          stroke,
+        );
+        canvas.drawCircle(
+          const Offset(12, 19.0),
+          1.55,
+          Paint()..color = stroke.color,
+        );
       case _Glyph.back:
         // → : back in RTL (as the 06 header).
         canvas.drawLine(const Offset(4, 12), const Offset(20, 12), stroke);

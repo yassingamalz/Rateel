@@ -607,10 +607,21 @@ class _VideoLessonPageState extends State<VideoLessonPage>
                           Color(0x00000000),
                         ],
                       ).createShader(r),
-                      child: Image.asset(
-                        'assets/ui/video/arch_frame.webp',
-                        fit: BoxFit.fill,
-                      ),
+                      child: appPal(context).light
+                          // Light theme (owner, 2026-11-30, review page
+                          // 07n): the dark green inside turns cream, the gold
+                          // line a warm gold-brown (luminance inverted).
+                          ? ColorFiltered(
+                              colorFilter: _archLight,
+                              child: Image.asset(
+                                'assets/ui/video/arch_frame.webp',
+                                fit: BoxFit.fill,
+                              ),
+                            )
+                          : Image.asset(
+                              'assets/ui/video/arch_frame.webp',
+                              fit: BoxFit.fill,
+                            ),
                     ),
                   ),
                 ),
@@ -631,6 +642,7 @@ class _VideoLessonPageState extends State<VideoLessonPage>
                     u: u,
                     completed: widget.completed,
                     light: appPal(context).t,
+                    cream: true,
                     onTap: _finish,
                   ),
                 ),
@@ -836,6 +848,8 @@ class _VideoLessonPageState extends State<VideoLessonPage>
             u: u,
             label: 'أعد القسم',
             glyph: PillGlyph.previous,
+            light: appPal(context).t,
+            cream: true,
             onTap: _back,
           ),
         ),
@@ -982,6 +996,28 @@ ColorFilter _scale(double r, double g, double b, {double sat = 1}) {
 final _iconTone = _scale(0.9, 0.88, 0.9, sat: 0.82);
 final _cornerTone = _scale(0.66, 0.64, 0.8);
 final _mosqueTone = _scale(1.32, 1.21, 1.08);
+
+/// Arch of 07 in the light theme: each channel is a falling line of the
+/// luminance (dark → cream #F7F0E3, gold → #C79545).
+ColorFilter _invertTo(List<(double, double)> rgb) {
+  const y = [0.3, 0.59, 0.11];
+  return ColorFilter.matrix([
+    for (final (slope, base) in rgb) ...[
+      -slope * y[0],
+      -slope * y[1],
+      -slope * y[2],
+      0,
+      base * 255,
+    ],
+    0,
+    0,
+    0,
+    1,
+    0,
+  ]);
+}
+
+final _archLight = _invertTo([(0.27, 1.01), (0.514, 1.017), (0.886, 1.023)]);
 
 /// The YouTube embed inside the page, under the lesson controls (owner's
 /// phone test: the package's `YoutubePlayer` draws the WebView in an overlay

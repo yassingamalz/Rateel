@@ -595,6 +595,19 @@ class _TestLessonPageState extends State<TestLessonPage>
     _details.forward(from: 0);
   }
 
+  /// Answer details (25): the next (+1) or previous (−1) question, by the
+  /// arrows or a swipe (owner, 2026-11-30, review page 25d).
+  void _stepDetails(int d) {
+    final i = _detailsIndex;
+    final n = _run?.content.questions.length ?? 0;
+    if (i == null || i + d < 0 || i + d >= n) {
+      Haptics.denied();
+      return;
+    }
+    Haptics.tick();
+    setState(() => _detailsIndex = i + d);
+  }
+
   // Entry: header first, then the circles, the card (70 ms steps), as 08.
   Widget _enter(int k, Widget child) => AnimatedBuilder(
     animation: _entry,
@@ -1511,7 +1524,27 @@ class _TestLessonPageState extends State<TestLessonPage>
     final t = Curves.easeOutCubic.transform(_details.value);
     final ink = p.c(RateelColors.leaderText, RateelColors.readLInk);
     final pw = u * 96, ph = u * 74;
+    final n = run.content.questions.length;
     void close() => _details.reverse();
+    // Arrows beside the card (RTL: «‹» at the left = next question).
+    Widget arrow(bool next) => Positioned(
+      left: next ? (w - pw) / 2 - u * 11 : (w + pw) / 2 + u * 3,
+      top: h / 2 - u * 4,
+      width: u * 8,
+      height: u * 8,
+      child: Opacity(
+        opacity: t,
+        child: LessonRoundButton(
+          u: u,
+          label: next ? 'السؤال التالي' : 'السؤال السابق',
+          glyph: next ? PillGlyph.next : PillGlyph.previous,
+          glyphSize: 3.2,
+          light: p.t,
+          enabled: next ? i < n - 1 : i > 0,
+          onTap: () => _stepDetails(next ? 1 : -1),
+        ),
+      ),
+    );
     Widget label(String s) => Padding(
       padding: EdgeInsets.only(bottom: u * 0.8, right: u * 0.4),
       child: Text(
@@ -1523,161 +1556,175 @@ class _TestLessonPageState extends State<TestLessonPage>
     return Stack(
       children: [
         Positioned.fill(child: _veil(p, t, close)),
+        arrow(true),
+        arrow(false),
         Positioned(
           left: (w - pw) / 2,
           top: (h - ph) / 2,
           width: pw,
           height: ph,
-          child: Opacity(
-            opacity: t,
-            child: Transform.translate(
-              offset: Offset(0, (1 - t) * u * 4),
-              child: Stack(
-                children: [
-                  Positioned.fill(
-                    child: CustomPaint(
-                      painter: GoldCardPainter(p, u, u * 3.6, rimWidth: 0.4),
-                    ),
-                  ),
-                  Positioned(
-                    left: u * 2.4,
-                    top: u * 2.4,
-                    width: u * 7,
-                    height: u * 7,
-                    child: LessonRoundButton(
-                      u: u,
-                      label: 'إغلاق',
-                      compact: true,
-                      glyph: PillGlyph.play,
-                      light: p.t,
-                      onTap: close,
-                      child: SizedBox(
-                        width: u * 2.4,
-                        height: u * 2.4,
-                        child: CustomPaint(painter: _CrossPainter(ink, 0.16)),
+          // Swipe: to the left = next question (RTL), to the right = back.
+          child: GestureDetector(
+            onHorizontalDragEnd: (e) {
+              final v = e.primaryVelocity ?? 0;
+              if (v.abs() < 200) return;
+              _stepDetails(v < 0 ? 1 : -1);
+            },
+            child: Opacity(
+              opacity: t,
+              child: Transform.translate(
+                offset: Offset(0, (1 - t) * u * 4),
+                child: Stack(
+                  children: [
+                    Positioned.fill(
+                      child: CustomPaint(
+                        painter: GoldCardPainter(p, u, u * 3.6, rimWidth: 0.4),
                       ),
                     ),
-                  ),
-                  Positioned.fill(
-                    child: Padding(
-                      padding: EdgeInsets.fromLTRB(u * 5, u * 3, u * 5, 0),
-                      child: Column(
-                        children: [
-                          Text(
-                            'السؤال ${i + 1}',
-                            textDirection: TextDirection.rtl,
-                            style: readex(
-                              u * 4.6,
-                              weight: 700,
-                              color: p.c(
-                                RateelColors.testTitleTop,
-                                RateelColors.readLTitle,
+                    Positioned(
+                      left: u * 2.4,
+                      top: u * 2.4,
+                      width: u * 7,
+                      height: u * 7,
+                      child: LessonRoundButton(
+                        u: u,
+                        label: 'إغلاق',
+                        compact: true,
+                        glyph: PillGlyph.play,
+                        light: p.t,
+                        onTap: close,
+                        child: SizedBox(
+                          width: u * 2.4,
+                          height: u * 2.4,
+                          child: CustomPaint(painter: _CrossPainter(ink, 0.16)),
+                        ),
+                      ),
+                    ),
+                    Positioned.fill(
+                      child: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 180),
+                        child: Padding(
+                          key: ValueKey(i),
+                          padding: EdgeInsets.fromLTRB(u * 5, u * 3, u * 5, 0),
+                          child: Column(
+                            children: [
+                              Text(
+                                'السؤال ${i + 1}',
+                                textDirection: TextDirection.rtl,
+                                style: readex(
+                                  u * 4.6,
+                                  weight: 700,
+                                  color: p.c(
+                                    RateelColors.testTitleTop,
+                                    RateelColors.readLTitle,
+                                  ),
+                                ),
                               ),
-                            ),
-                          ),
-                          SizedBox(
-                            width: u * 30,
-                            height: u * 2.6,
-                            child: tintedDivider(
-                              p,
-                              GoldDivider(u: u, diamond: 0.9),
-                            ),
-                          ),
-                          Text(
-                            q.text,
-                            textAlign: TextAlign.center,
-                            textDirection: TextDirection.rtl,
-                            style: readex(u * 3.4, weight: 500, color: ink),
-                          ),
-                          SizedBox(height: u * 2),
-                          Expanded(
-                            child: ListView(
-                              padding: EdgeInsets.only(bottom: u * 2),
-                              children: [
-                                Row(
-                                  textDirection: TextDirection.rtl,
+                              SizedBox(
+                                width: u * 30,
+                                height: u * 2.6,
+                                child: tintedDivider(
+                                  p,
+                                  GoldDivider(u: u, diamond: 0.9),
+                                ),
+                              ),
+                              Text(
+                                q.text,
+                                textAlign: TextAlign.center,
+                                textDirection: TextDirection.rtl,
+                                style: readex(u * 3.4, weight: 500, color: ink),
+                              ),
+                              SizedBox(height: u * 2),
+                              Expanded(
+                                child: ListView(
+                                  padding: EdgeInsets.only(bottom: u * 2),
                                   children: [
-                                    MarkDisc(
+                                    Row(
+                                      textDirection: TextDirection.rtl,
+                                      children: [
+                                        MarkDisc(
+                                          u: u,
+                                          ok: ok,
+                                          partial: part,
+                                          d: 4.6,
+                                        ),
+                                        SizedBox(width: u * 1.4),
+                                        Text(
+                                          ok
+                                              ? 'إجابة صحيحة'
+                                              : part
+                                              ? 'إجابة صحيحة جزئيًا'
+                                              : 'إجابة خاطئة',
+                                          textDirection: TextDirection.rtl,
+                                          style: readex(
+                                            u * 3.6,
+                                            weight: 700,
+                                            color: ink,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                    SizedBox(height: u * 1.6),
+                                    label('إجابتك:'),
+                                    _AnswerBox(
                                       u: u,
+                                      p: p,
                                       ok: ok,
                                       partial: part,
-                                      d: 4.6,
+                                      text: run.userText(q),
                                     ),
-                                    SizedBox(width: u * 1.4),
-                                    Text(
-                                      ok
-                                          ? 'إجابة صحيحة'
-                                          : part
-                                          ? 'إجابة صحيحة جزئيًا'
-                                          : 'إجابة خاطئة',
-                                      textDirection: TextDirection.rtl,
-                                      style: readex(
-                                        u * 3.6,
-                                        weight: 700,
-                                        color: ink,
+                                    if (!ok) ...[
+                                      SizedBox(height: u * 1.4),
+                                      label('الإجابة الصحيحة:'),
+                                      _AnswerBox(
+                                        u: u,
+                                        p: p,
+                                        ok: true,
+                                        text: run.correctText(q),
                                       ),
-                                    ),
+                                    ],
+                                    if (q.explanation != null) ...[
+                                      SizedBox(height: u * 1.4),
+                                      label('الشرح:'),
+                                      _GlassBox(
+                                        u: u,
+                                        p: p,
+                                        child: Text(
+                                          q.explanation!,
+                                          textDirection: TextDirection.rtl,
+                                          style: readex(
+                                            u * 3.0,
+                                            weight: 400,
+                                            color: ink,
+                                          ).copyWith(height: 1.45),
+                                        ),
+                                      ),
+                                    ],
                                   ],
                                 ),
-                                SizedBox(height: u * 1.6),
-                                label('إجابتك:'),
-                                _AnswerBox(
-                                  u: u,
-                                  p: p,
-                                  ok: ok,
-                                  partial: part,
-                                  text: run.userText(q),
-                                ),
-                                if (!ok) ...[
-                                  SizedBox(height: u * 1.4),
-                                  label('الإجابة الصحيحة:'),
-                                  _AnswerBox(
-                                    u: u,
-                                    p: p,
-                                    ok: true,
-                                    text: run.correctText(q),
-                                  ),
-                                ],
-                                if (q.explanation != null) ...[
-                                  SizedBox(height: u * 1.4),
-                                  label('الشرح:'),
-                                  _GlassBox(
-                                    u: u,
-                                    p: p,
-                                    child: Text(
-                                      q.explanation!,
-                                      textDirection: TextDirection.rtl,
-                                      style: readex(
-                                        u * 3.0,
-                                        weight: 400,
-                                        color: ink,
-                                      ).copyWith(height: 1.45),
-                                    ),
-                                  ),
-                                ],
-                              ],
-                            ),
-                          ),
-                          Padding(
-                            padding: EdgeInsets.only(bottom: u * 3, top: u),
-                            child: SizedBox(
-                              width: u * 30,
-                              child: LessonButton(
-                                u: u,
-                                p: p,
-                                label: 'إغلاق',
-                                glyph: LessonBtnGlyph.check,
-                                height: 8.6,
-                                fontSize: 3.5,
-                                onTap: close,
                               ),
-                            ),
+                              Padding(
+                                padding: EdgeInsets.only(bottom: u * 3, top: u),
+                                child: SizedBox(
+                                  width: u * 30,
+                                  child: LessonButton(
+                                    u: u,
+                                    p: p,
+                                    label: 'إغلاق',
+                                    glyph: LessonBtnGlyph.check,
+                                    height: 8.6,
+                                    fontSize: 3.5,
+                                    onTap: close,
+                                  ),
+                                ),
+                              ),
+                            ],
                           ),
-                        ],
+                        ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),

@@ -2448,114 +2448,120 @@ class _DetailDialog extends StatelessWidget {
       filterQuality: FilterQuality.medium,
     );
     const inset = 4.6;
-    return Center(
-      child: SizedBox(
-        width: u * 57.6,
-        height: u * 70.5,
-        child: Stack(
-          clipBehavior: Clip.none,
-          children: [
-            Positioned.fill(
-              child: CustomPaint(painter: ArchPanelPainter(u: u)),
-            ),
-            Positioned(
-              left: 0,
-              right: 0,
-              top: u * 2.9,
-              height: u * 25.4,
-              child: Center(
-                child: item.earned
-                    ? img
-                    : SizedBox(
-                        height: u * 25.4,
-                        child: _LockedMedal(
-                          asset: item.startImage,
-                          alwaysDark: true,
+    // Light theme (owner, 2026-11-30, review page 13d): the sheet follows
+    // the app's light palette, as the detail panel of 27.
+    final pal = appPal(context);
+    final ink = pal.c(RateelColors.leaderText, RateelLight.ink);
+    // A dialog route has no Material: without it the reward number got the
+    // yellow debug underline.
+    return Material(
+      type: MaterialType.transparency,
+      child: Center(
+        child: SizedBox(
+          width: u * 57.6,
+          height: u * 70.5,
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Positioned.fill(
+                child: CustomPaint(
+                  painter: ArchPanelPainter(pal: pal, u: u),
+                ),
+              ),
+              Positioned(
+                left: 0,
+                right: 0,
+                top: u * 2.9,
+                height: u * 25.4,
+                child: Center(
+                  child: item.earned
+                      ? img
+                      : SizedBox(
+                          height: u * 25.4,
+                          child: _LockedMedal(
+                            asset: item.startImage,
+                            alwaysDark: !pal.light,
+                          ),
                         ),
+                ),
+              ),
+              Positioned(
+                left: u * 2,
+                right: u * 2,
+                top: u * 28.8,
+                height: u * 6,
+                child: Center(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      item.name,
+                      maxLines: 1,
+                      style: readex(u * 5.2, weight: 600, color: ink).copyWith(
+                        shadows: pal.light ? null : titleShadows(u),
+                        decoration: TextDecoration.none,
                       ),
-              ),
-            ),
-            Positioned(
-              left: u * 2,
-              right: u * 2,
-              top: u * 28.8,
-              height: u * 6,
-              child: Center(
-                child: FittedBox(
-                  fit: BoxFit.scaleDown,
-                  child: Text(
-                    item.name,
-                    maxLines: 1,
-                    style:
-                        readex(
-                          u * 5.2,
-                          weight: 600,
-                          color: RateelColors.leaderText,
-                        ).copyWith(
-                          shadows: titleShadows(u),
-                          decoration: TextDecoration.none,
-                        ),
+                    ),
                   ),
                 ),
               ),
-            ),
-            Positioned(
-              left: u * inset,
-              right: u * inset,
-              top: u * 34.0,
-              height: u * 9.4,
-              child: Center(
-                child: Text(
-                  item.description,
-                  textAlign: TextAlign.center,
-                  style: readex(
-                    u * 3.0,
-                    weight: 380,
-                    color: RateelColors.leaderText.withValues(alpha: 0.92),
-                  ).copyWith(height: 1.35, decoration: TextDecoration.none),
-                ),
-              ),
-            ),
-            Positioned(
-              left: u * 4.9,
-              top: u * 45.2,
-              height: u * 3.5,
-              child: Center(
-                child: Directionality(
-                  textDirection: TextDirection.ltr,
+              Positioned(
+                left: u * inset,
+                right: u * inset,
+                top: u * 34.0,
+                height: u * 9.4,
+                child: Center(
                   child: Text(
-                    item.progressText.replaceAll(' / ', '\u2009/\u2009'),
+                    item.description,
+                    textAlign: TextAlign.center,
                     style: readex(
-                      u * 3.4,
-                      weight: 600,
-                      color: RateelColors.leaderText,
-                    ).copyWith(decoration: TextDecoration.none),
+                      u * 3.0,
+                      weight: 380,
+                      color: ink.withValues(alpha: 0.92),
+                    ).copyWith(height: 1.35, decoration: TextDecoration.none),
                   ),
                 ),
               ),
-            ),
-            Positioned(
-              right: u * inset,
-              top: u * 45.2,
-              width: u * 35.4,
-              height: u * 3.5,
-              child: BadgeProgressBar(u: u, share: item.share),
-            ),
-            Positioned(
-              left: u * inset,
-              right: u * inset,
-              top: u * 52.0,
-              height: u * 1.2,
-              child: GoldDivider(u: u),
-            ),
-            Positioned(
-              left: u * inset,
-              right: u * inset,
-              top: u * 54.9,
-              height: u * 11.7,
-              child: RewardBox(u: u, reward: item.reward),
-            ),
-          ],
+              Positioned(
+                left: u * 4.9,
+                top: u * 45.2,
+                height: u * 3.5,
+                child: Center(
+                  child: Directionality(
+                    textDirection: TextDirection.ltr,
+                    child: Text(
+                      item.progressText.replaceAll(' / ', '\u2009/\u2009'),
+                      style: readex(
+                        u * 3.4,
+                        weight: 600,
+                        color: ink,
+                      ).copyWith(decoration: TextDecoration.none),
+                    ),
+                  ),
+                ),
+              ),
+              Positioned(
+                right: u * inset,
+                top: u * 45.2,
+                width: u * 35.4,
+                height: u * 3.5,
+                child: BadgeProgressBar(u: u, share: item.share),
+              ),
+              Positioned(
+                left: u * inset,
+                right: u * inset,
+                top: u * 52.0,
+                height: u * 1.2,
+                child: GoldDivider(u: u),
+              ),
+              Positioned(
+                left: u * inset,
+                right: u * inset,
+                top: u * 54.9,
+                height: u * 11.7,
+                child: RewardBox(u: u, reward: item.reward),
+              ),
+            ],
+          ),
         ),
       ),
     );

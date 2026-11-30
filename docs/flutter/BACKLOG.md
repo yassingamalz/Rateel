@@ -100,19 +100,19 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
 118 of 150 captures approved / confirmed, 29 to fix, 3 without verdict (03 streak 4 dark + light, 07 video light). Every screen and
 state not listed below is **approved** (dark and light), including 13 (all tabs, level pages, level-up), 28, 30 b/c light, 31
 (all states), 24, 22, 10 (question, ok, ko, partial), 25 results / fail, 23, 29, 04, 05, 06, 08. To fix, grouped:
-- [ ] **Flames** (one job): 03 chip in dark «colour too strong in the outline and the flame»; 30c dark «flame a bit darker, the
+- [ ] **Flames** (one job) — prompts F1 (dark) / F2 (light) written 2026-11-30 (`prompts/flames/images-v1.txt`, reference crops beside it); waiting for the owner's SVGs: 03 chip in dark «colour too strong in the outline and the flame»; 30c dark «flame a bit darker, the
       yellow of the logo could work»; 10 streak (dark + light) «change the flame to match the app». Together with the flames
       redesign of the light theme (one proposal, SVG).
-- [ ] **03 courses dark**: level pill «مستوى مبتدئ» slightly higher (chat).
-- [ ] **30 onboarding light, avatar selector** (`30a2-light`): same colour as the selector of the next page (level cards) and the
+- [x] **03 courses dark**: level pill «مستوى مبتدئ» slightly higher (chat). **Done 2026-11-30**: 1u higher.
+- [x] **30 onboarding light, avatar selector** (`30a2-light`) — **done 2026-11-30**: ring #EBB248 → #DFA124 as the selected level card, gap 0.8u as dark, warm glow: same colour as the selector of the next page (level cards) and the
       same gap as in the dark theme (suggestions first).
-- [ ] **02 pause menu (dark + light)**: the «?» icon (help, 28) has not the same size and look as the other two icons.
-- [ ] **07 video, light**: the buttons do not match the theme (`07-light`); the «video not available» state must match the
+- [x] **02 pause menu (dark + light)** — **done 2026-11-30**: «؟» drawn with the restart glyph's stroke and size. Was: the «?» icon (help, 28) has not the same size and look as the other two icons.
+- [x] **07 video, light** — **done 2026-11-30**: «تخطي» and the round button cream with warm gold rim and dark ink (as the lesson bar), arch recoloured cream / gold-brown in light. Was: the buttons do not match the theme (`07-light`); the «video not available» state must match the
       light theme (`07n-light`, whole panel).
-- [ ] **13 card detail sheet, light** (`13d-light`): must match the light theme (whole sheet).
-- [ ] **12 daily challenges, light**: bottom selector in light colours (chat).
+- [x] **13 card detail sheet, light** (`13d-light`) — **done 2026-11-30**: light arch panel, brown ink, light locked medal, no underline: must match the light theme (whole sheet).
+- [ ] **12 daily challenges, light**: bottom selector in light colours (chat). **Question to the owner (2026-11-30)**: which element? `12d-light` (same bottom part) was approved after this note; nothing changed yet.
 - [ ] **14 coming soon, light** (future): the dark green panel on the right could be brown.
-- [ ] **25 answer details (dark + light)**: add a **swipe gesture and arrows** to move between the questions.
+- [x] **25 answer details (dark + light)** — **done 2026-11-30**: arrows beside the card (‹ next, › previous) and swipe (left = next). Was: add a **swipe gesture and arrows** to move between the questions.
 - [ ] **11 leaderboard (all tabs) and 27 badges (all states, celebration included), dark + light**: marked to fix without notes;
       **confirmed by the owner (2026-11-30): the whole top part (header + ribbon) as the 13 level page** (App-wide items above);
       that is the only reason they are not approved.

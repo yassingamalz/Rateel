@@ -365,7 +365,8 @@ class _CourseCardState extends State<CourseCard> {
     return [
       Positioned(
         right: u * 3.5,
-        top: pill.top,
+        // Owner, 2026-11-30 (review page, 03): the pill sits 1u higher.
+        top: pill.top! - u * 1.0,
         width: pill.width,
         height: pill.height,
         child: pill.child,
