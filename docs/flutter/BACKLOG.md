@@ -15,6 +15,7 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       (owner 2026-11-28, `flutter/24-29-fixes`).
 
 ## App-wide
+- [ ] **11 / 27 headers (owner, 2026-11-30): reuse the ribbon and header already in the 13 level page, no new asset**; plan first, next session.
 - [ ] **New title ribbon, dark + light, one style for 11, 27 and the 13 level page** (owner 2026-11-29; the light theme is merged: on a new branch from `master`; **the level page of 13 already has the correct reference**, the owner says which screens get it). **Not only the ribbon: the whole top part (header) of those screens moves toward the
       13 level page** (owner 2026-11-30: band, title, ornaments and spacing above the content as on the level page):
       1. crop the ribbon from `screens/13-achievements/redesign-d-level-{dark,light}.webp` (and check it against the 11 / 27
@@ -112,6 +113,8 @@ state not listed below is **approved** (dark and light), including 13 (all tabs,
 - [x] **13 card detail sheet, light** (`13d-light`) — **done 2026-11-30**: light arch panel, brown ink, light locked medal, no underline: must match the light theme (whole sheet).
 - [ ] **12 daily challenges, light**: bottom selector in light colours (chat). **Question to the owner (2026-11-30)**: which element? `12d-light` (same bottom part) was approved after this note; nothing changed yet.
 - [ ] **14 coming soon, light** (future): the dark green panel on the right could be brown.
+- [ ] **25 answer details: the label «الشرح:» is too close to the explanation box below it** (owner, 2026-11-30): more space
+      between the label and the box (check «إجابتك:» / «الإجابة الصحيحة:» too), at the next layout pass of 25.
 - [x] **25 answer details (dark + light)** — **done 2026-11-30**: arrows beside the card (‹ next, › previous) and swipe (left = next). Was: add a **swipe gesture and arrows** to move between the questions.
 - [ ] **11 leaderboard (all tabs) and 27 badges (all states, celebration included), dark + light**: marked to fix without notes;
       **confirmed by the owner (2026-11-30): the whole top part (header + ribbon) as the 13 level page** (App-wide items above);

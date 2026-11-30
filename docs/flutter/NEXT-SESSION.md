@@ -10,6 +10,9 @@ E5 waits for PR #78.
 Later the same day: the owner's marks of the review page fixed (03 pill, 02 «؟», 07 light, 13 detail light, 25 arrows + swipe,
 30 light avatars; `DECISIONS.md`), re-captured, verdicts reset to «to review». Flames: prompts F1 / F2 in `prompts/flames/`.
 
+**Merged into `master` (2026-11-30, owner)**: E1–E4, badges on real progress, review-page fixes (all approved on the page).
+**Next: the 11 / 27 headers as the 13 level page** (its ribbon and header, no new asset), plan first.
+
 **Open questions to the owner (2026-11-30)**
 - 12 light «bottom selector»: which element? (`12d-light`, same bottom, was approved after the note.)
 - Lesson challenges of 12: complete the open «lesson» challenge automatically when any lesson is finished (as practice does)?
