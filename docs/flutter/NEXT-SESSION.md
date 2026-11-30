@@ -18,10 +18,12 @@ No critic (owner not asked yet), no APK.
 ## Prompt to start the next session
 ```
 Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
-docs/flutter/NEXT-SESSION.md (prima sezione) e BACKLOG.md. Controlla la modalità GitHub (A o B). Le intestazioni di 11 / 27
-come la pagina livello 13 sono sul branch ccr-5f8fcedf-71byeu (non ancora in master). Leggi i miei verdetti sulla pagina di
-revisione; poi ti do le risposte alle domande aperte. Prima mostrami il piano e aspetta il mio sì. Chiedimi prima di lanciare
-il critic. Parlami in italiano, documenti in inglese.
+docs/flutter/NEXT-SESSION.md (prima sezione), BACKLOG.md e SCREENS.md. Controlla la modalità GitHub (A o B) e se il branch
+ccr-5f8fcedf-71byeu (intestazioni 11 / 27 come la pagina livello 13, approvate) è già in master. Leggi anche i verdetti e i segni
+della pagina di revisione (https://claude.ai/artifact/TFtHCL7w9mUf1xs7wZ1E99). Poi fammi un riepilogo di cosa manca da fare:
+voci aperte del backlog raggruppate (codice / asset da generare / contenuti / decisioni mie), domande aperte che aspettano una mia
+risposta, schermate non ancora approvate e PR aperte; con la tua proposta di ordine. Non cambiare codice finché non ti dico cosa
+fare. Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
 ```
 
 ---
