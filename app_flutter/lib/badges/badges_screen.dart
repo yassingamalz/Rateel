@@ -226,8 +226,8 @@ class _BadgesScreenState extends State<BadgesScreen>
                     light: light,
                     entry: _entry.value,
                     title: 'الأوسمة',
-                    titleRef: PageHeader.bandTitle,
                     titleLift: 0.6,
+                    titleSag: 1.2, // owner 2026-11-30: variant «6»
                     subtitle: 'مجموعة الأوسمة التي تحصل عليها في رحلتك في تعلم التجويد',
                     subtitleColor: light ? RateelColors.pracLInk : null,
                   ),

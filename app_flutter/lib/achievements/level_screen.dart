@@ -139,6 +139,7 @@ class _LevelScreenState extends State<LevelScreen>
                   title: levelName(widget.level),
                   subtitle: course?.description ?? 'دروس هذا المستوى',
                   subtitleColor: p.t > 0.5 ? RateelColors.pracLInk : null,
+                  titleLift: 0.6, // owner 2026-11-30: as 11 / 27
                 ),
               ),
               Positioned(

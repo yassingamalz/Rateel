@@ -4,7 +4,7 @@
 **27** is now the 13 level page's (shared `PageHeader`, `lib/core/page_header.dart`; `DECISIONS.md` 2026-11-30). 13 level page
 pixel-identical; 11 side tabs, panels and sizes unchanged (owner). `flutter analyze` clean, `flutter test` 57 passed. Review page
 (https://claude.ai/artifact/TFtHCL7w9mUf1xs7wZ1E99) republished: the 18 captures of 11 / 27 (dark + light), verdicts reset to
-«to review». Second pass the same day: ribbon titles of 11 / 27 bent as on 13 and lifted 0.6u (owner's note), re-captured.
+«to review». Then the ribbon titles (owner's notes): arch per title (11 / 13 sag 1.75, 27 1.2, owner's variants 4 / 6) and lifted 0.6u on 11, 27 and 13; re-captured. The owner approved 11 / 27 on the page (second version); 13l / 13l3 to review.
 No critic (owner not asked yet), no APK.
 
 **Next**

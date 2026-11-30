@@ -20,8 +20,8 @@ class PageHeader extends StatelessWidget {
     required this.title,
     this.subtitle,
     this.subtitleColor,
-    this.titleRef,
     this.titleLift = 0,
+    this.titleSag = 1.75,
   });
 
   final double u;
@@ -35,16 +35,13 @@ class PageHeader extends StatelessWidget {
   final String? subtitle;
   final Color? subtitleColor;
 
-  /// Title whose arch the ribbon's band was tuned on (13's level name):
-  /// a shorter title keeps the band's curve instead of a stronger one.
-  final String? titleRef;
-
-  /// Optical lift of the title in u (owner 2026-11-30: the 11 / 27 titles sat
-  /// low, «المتصدرين»'s descenders touched the lower rim; 0.6u measured).
+  /// Optical lift of the title in u (owner 2026-11-30: the titles sat low,
+  /// «المتصدرين»'s descenders touched the lower rim; 0.6u on 11, 27 and 13).
   final double titleLift;
 
-  /// 13's first level name, on which the band's arch was measured.
-  static const bandTitle = 'المستوى الأول';
+  /// Sag of the title's arch over its own width (13 and 11: 1.75, measured on
+  /// the band; 27: 1.2, owner's pick of the variants 2026-11-30).
+  final double titleSag;
 
   static const bgDark = 'assets/ui/coming_soon/background.webp';
   static const mosque = 'assets/ui/decor/mosque.webp';
@@ -127,10 +124,9 @@ class PageHeader extends StatelessWidget {
                   child: LeaderRibbon(
                     u: u * 0.85,
                     title: title,
-                    titleRef: titleRef,
                     titleScale: light ? 1.03 : 1.06, // critic v4
                     // follows the band's centre line (measured)
-                    sagScale: 1.75,
+                    sagScale: titleSag,
                     stretchX: light ? 1.15 : 1.06,
                     asset: light ? ribbonLight : ribbonAsset,
                     titleColors: light
