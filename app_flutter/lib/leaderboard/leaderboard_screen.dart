@@ -217,6 +217,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
                     entry: _entry.value,
                     title: 'المتصدرين',
                     titleRef: PageHeader.bandTitle,
+                    titleLift: 0.6,
                   ),
                 ),
                 Positioned.fromRect(
@@ -1673,7 +1674,11 @@ class _RibbonTitle extends CustomPainter {
       )..layout();
       arcHalf = rp.width * stretchX / 2;
     }
-    final sag = u * 1.05 * sagScale;
+    // A shorter title keeps 13's tilt of the letters at its ends (owner
+    // 2026-11-30: the 11 / 27 titles looked flat): the sag scales with the
+    // title's width, the arch spans the title itself.
+    final sag = u * 1.05 * sagScale * math.min(1.0, half / arcHalf);
+    arcHalf = half;
     final cx = size.width / 2;
     final cy = size.height * centre;
     const n = 48;

@@ -21,6 +21,7 @@ class PageHeader extends StatelessWidget {
     this.subtitle,
     this.subtitleColor,
     this.titleRef,
+    this.titleLift = 0,
   });
 
   final double u;
@@ -37,6 +38,10 @@ class PageHeader extends StatelessWidget {
   /// Title whose arch the ribbon's band was tuned on (13's level name):
   /// a shorter title keeps the band's curve instead of a stronger one.
   final String? titleRef;
+
+  /// Optical lift of the title in u (owner 2026-11-30: the 11 / 27 titles sat
+  /// low, «المتصدرين»'s descenders touched the lower rim; 0.6u measured).
+  final double titleLift;
 
   /// 13's first level name, on which the band's arch was measured.
   static const bandTitle = 'المستوى الأول';
@@ -124,7 +129,8 @@ class PageHeader extends StatelessWidget {
                     title: title,
                     titleRef: titleRef,
                     titleScale: light ? 1.03 : 1.06, // critic v4
-                    sagScale: 1.75, // follows the band's centre line (measured)
+                    // follows the band's centre line (measured)
+                    sagScale: 1.75,
                     stretchX: light ? 1.15 : 1.06,
                     asset: light ? ribbonLight : ribbonAsset,
                     titleColors: light
@@ -132,7 +138,9 @@ class PageHeader extends StatelessWidget {
                         : null,
                     titleShadow: !light,
                     // Owner review 7: text centre ≈ band centre + 2px.
-                    centre: light ? 0.424 : 0.427,
+                    centre:
+                        (light ? 0.424 : 0.427) -
+                        titleLift / 12, // box height 12u
                   ),
                 ),
               ),
