@@ -96,6 +96,28 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       27 badges / achievement detail, 28 help overlay, 29 profile, 30 onboarding.
 
 ## Owner's phone review of APK 1.0.739 (2026-11-29, screenshots in `screens/owner-review-2026-11-29/`)
+**Results of the review page (2026-11-30, https://claude.ai/artifact/TFtHCL7w9mUf1xs7wZ1E99, db `verdicts` / `marks`):**
+118 of 150 captures approved / confirmed, 29 to fix, 3 without verdict (03 streak 4 dark + light, 07 video light). Every screen and
+state not listed below is **approved** (dark and light), including 13 (all tabs, level pages, level-up), 28, 30 b/c light, 31
+(all states), 24, 22, 10 (question, ok, ko, partial), 25 results / fail, 23, 29, 04, 05, 06, 08. To fix, grouped:
+- [ ] **Flames** (one job): 03 chip in dark «colour too strong in the outline and the flame»; 30c dark «flame a bit darker, the
+      yellow of the logo could work»; 10 streak (dark + light) «change the flame to match the app». Together with the flames
+      redesign of the light theme (one proposal, SVG).
+- [ ] **03 courses dark**: level pill «مستوى مبتدئ» slightly higher (chat).
+- [ ] **30 onboarding light, avatar selector** (`30a2-light`): same colour as the selector of the next page (level cards) and the
+      same gap as in the dark theme (suggestions first).
+- [ ] **02 pause menu (dark + light)**: the «?» icon (help, 28) has not the same size and look as the other two icons.
+- [ ] **07 video, light**: the buttons do not match the theme (`07-light`); the «video not available» state must match the
+      light theme (`07n-light`, whole panel).
+- [ ] **13 card detail sheet, light** (`13d-light`): must match the light theme (whole sheet).
+- [ ] **12 daily challenges, light**: bottom selector in light colours (chat).
+- [ ] **14 coming soon, light** (future): the dark green panel on the right could be brown.
+- [ ] **25 answer details (dark + light)**: add a **swipe gesture and arrows** to move between the questions.
+- [ ] **11 leaderboard (all tabs) and 27 badges (all states, celebration included), dark + light**: marked to fix without notes;
+      most likely the **new header + ribbon from the 13 level page** (owner 2026-11-29/30, App-wide items above): **ask the owner
+      to confirm** before starting.
+- [ ] Without verdict: 03 with a 4-day streak (dark + light), 07 video light: ask.
+
 - [ ] **30 onboarding, light: avatar selector not clear** (`30-onboarding-light-avatars.jpg`): the selected avatar barely stands
       out (pale gold glow on gold discs). Owner's idea: a **brown ring with a gap** between the ring and the avatar, as the light
       theme. **Show the owner a few suggestions first** (e.g. brown ring + gap; brown ring + small check badge; lifted avatar
