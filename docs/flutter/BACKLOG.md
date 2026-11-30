@@ -116,7 +116,7 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
 118 of 150 captures approved / confirmed, 29 to fix, 3 without verdict (03 streak 4 dark + light, 07 video light). Every screen and
 state not listed below is **approved** (dark and light), including 13 (all tabs, level pages, level-up), 28, 30 b/c light, 31
 (all states), 24, 22, 10 (question, ok, ko, partial), 25 results / fail, 23, 29, 04, 05, 06, 08. To fix, grouped:
-- [ ] **Flames** (one job) — prompts F1 (dark) / F2 (light) written 2026-11-30 (`prompts/flames/images-v1.txt`, reference crops beside it); waiting for the owner's SVGs: 03 chip in dark «colour too strong in the outline and the flame»; 30c dark «flame a bit darker, the
+- [ ] **Flames** (one job; **2026-11-30 the owner approved 10st / 30c as they are on the review page and put flames «dopo» on the decision page**: no longer a review fix, a later redesign) — prompts F1 (dark) / F2 (light) written 2026-11-30 (`prompts/flames/images-v1.txt`, reference crops beside it); waiting for the owner's SVGs: 03 chip in dark «colour too strong in the outline and the flame»; 30c dark «flame a bit darker, the
       yellow of the logo could work»; 10 streak (dark + light) «change the flame to match the app». Together with the flames
       redesign of the light theme (one proposal, SVG).
 - [x] **03 courses dark**: level pill «مستوى مبتدئ» slightly higher (chat). **Done 2026-11-30**: 1u higher.
@@ -127,7 +127,7 @@ state not listed below is **approved** (dark and light), including 13 (all tabs,
       light theme (`07n-light`, whole panel).
 - [x] **13 card detail sheet, light** (`13d-light`) — **done 2026-11-30**: light arch panel, brown ink, light locked medal, no underline: must match the light theme (whole sheet).
 - [x] **Closed 2026-11-30** (owner, decision page: the streak capsule is fine as it is). **12 daily challenges, light**: bottom selector in light colours (chat). **Question to the owner (2026-11-30)**: which element? `12d-light` (same bottom part) was approved after this note; nothing changed yet.
-- [ ] **14 coming soon, light** (future): the dark green panel on the right could be brown.
+- [ ] **14 coming soon, light** (future; owner approved `14-light` as it is, 2026-11-30): the dark green panel on the right could be brown.
 - [x] **Done 2026-11-30**: label gap 0.8u → 1.6u for every label of the answer details. **25 answer details: the label «الشرح:» is too close to the explanation box below it** (owner, 2026-11-30): more space
       between the label and the box (check «إجابتك:» / «الإجابة الصحيحة:» too), at the next layout pass of 25.
 - [x] **25 answer details (dark + light)** — **done 2026-11-30**: arrows beside the card (‹ next, › previous) and swipe (left = next). Was: add a **swipe gesture and arrows** to move between the questions.

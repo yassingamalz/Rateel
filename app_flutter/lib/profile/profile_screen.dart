@@ -1084,7 +1084,8 @@ class _Tile extends StatelessWidget {
   /// of the trimmed glyphs: star 1.056, book 1.601, rosette 0.818, flame 0.8.
   static const _glyphH = {
     'star': (5.05, 1.056),
-    'book': (4.1, 1.601),
+    // Owner 2026-11-30 (review page, 29: «da ingrandire»): book enlarged.
+    'book': (4.8, 1.601),
     'rosette': (5.73, 0.818),
     'flame': (5.8, 0.8),
   };
@@ -1100,9 +1101,13 @@ class _Tile extends StatelessWidget {
     };
     final (h, ratio) = _glyphH[name]!;
     return SizedBox(
-      width: u * 7.0,
+      width: u * 8.0,
       height: u * 5.8,
-      child: Center(
+      // The square webp of a wide glyph is taller than the slot: let it
+      // overflow (its top and bottom are transparent).
+      child: OverflowBox(
+        maxWidth: double.infinity,
+        maxHeight: double.infinity,
         child: Image.asset(
           'assets/ui/glyphs/flat/$name.webp',
           // The webp is square (glyph centred): size the square on the
