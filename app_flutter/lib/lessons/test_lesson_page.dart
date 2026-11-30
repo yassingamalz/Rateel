@@ -1023,20 +1023,31 @@ class _TestLessonPageState extends State<TestLessonPage>
           left: u * (TestMetrics.pillLeft + TestMetrics.pillW + 3),
           top: u * (TestMetrics.qCy - 4),
           height: u * 8,
-          child: Align(
-            alignment: Alignment.centerRight,
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerRight,
-              child: Text.rich(
+          // Long questions (content bank, up to ~140 letters) wrap on two
+          // lines at 75 % instead of shrinking on one (2026-11-30).
+          child: Builder(
+            builder: (context) {
+              final long = q.text.length > 55;
+              final k = long ? 0.75 : 1.0;
+              final text = Text.rich(
                 TextSpan(
                   children: [
                     TextSpan(text: q.text),
+                    // Bank question not approved yet (review builds).
+                    if (run.content.drafts.contains(q.id))
+                      TextSpan(
+                        text: '  مسودة',
+                        style: readex(
+                          u * TestMetrics.qSize * 0.7,
+                          weight: 600,
+                          color: p.c(RateelColors.gold, RateelLight.goldDeep),
+                        ),
+                      ),
                     if (q.type == QuestionType.multiple)
                       TextSpan(
                         text: ' (اختر أكثر من إجابة)',
                         style: readex(
-                          u * TestMetrics.qSize * 0.92,
+                          u * TestMetrics.qSize * 0.92 * k,
                           weight: 400,
                           color: ink.withValues(alpha: 0.85),
                         ),
@@ -1044,14 +1055,29 @@ class _TestLessonPageState extends State<TestLessonPage>
                   ],
                 ),
                 textDirection: TextDirection.rtl,
-                maxLines: 1,
+                textAlign: TextAlign.right,
+                maxLines: long ? 2 : 1,
+                overflow: long ? TextOverflow.ellipsis : null,
                 style: readex(
-                  u * TestMetrics.qSize,
+                  u * TestMetrics.qSize * k,
                   weight: 600,
                   color: ink,
-                ).copyWith(height: 1.3, shadows: p.t > 0.5 ? null : _shadow(u)),
-              ),
-            ),
+                ).copyWith(
+                  height: long ? 1.22 : 1.3,
+                  shadows: p.t > 0.5 ? null : _shadow(u),
+                ),
+              );
+              return Align(
+                alignment: Alignment.centerRight,
+                child: long
+                    ? text
+                    : FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerRight,
+                        child: text,
+                      ),
+              );
+            },
           ),
         ),
         Positioned(

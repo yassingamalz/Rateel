@@ -1,3 +1,4 @@
+import '../lessons/question_bank.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -93,6 +94,7 @@ class AppSettings {
   /// device too (`ProgressStore`); the screens rebuild from it.
   static void resetProgress() {
     resetCoursesProgress();
+    resetBankHistory();
     resetUnitsProgress();
     resetLessonsDone();
     resetPoints();

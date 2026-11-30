@@ -1,0 +1,318 @@
+{
+"course": 9,
+"title": "المد اللازم",
+"questions": [
+{
+"id": "U6.L5.Q1",
+"type": "singleChoice",
+"text": "ما سبب المد اللازم؟",
+"correctAnswer": "1",
+"explanation": "يأتي بعد حرف المد سكون أصلي لازم، في كلمة أو في حرف من الحروف المقطعة. ويمد ست حركات في الأصل، مع تفصيل العين في الحروف المقطعة.",
+"topicId": "U6.L5",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "السكون الأصلي"
+},
+{
+"id": "2",
+"text": "السكون العارض فقط"
+},
+{
+"id": "3",
+"text": "الهمز قبل المد"
+}
+]
+},
+{
+"id": "U6.L5.Q2",
+"type": "singleChoice",
+"text": "ما السبب الأصلي للمد اللازم؟",
+"correctAnswer": "2",
+"explanation": "سكون أصلي بعد حرف المد؛ ينشأ المد اللازم عند وجود سكون أصلي بعد حرف المد. ينقسم إلى كلمي وحرفي، وإلى مثقل ومخفف بحسب الإدغام. أصله ست حركات، مع تفصيل خاص لحرف العين في الفواتح.",
+"topicId": "U6.L5",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "همز قبل المد فقط"
+},
+{
+"id": "2",
+"text": "سكون أصلي بعد حرف المد"
+},
+{
+"id": "3",
+"text": "سكون ناشئ عن الوقف فقط"
+}
+]
+},
+{
+"id": "U6.L5.Q3",
+"type": "singleChoice",
+"text": "ما المقدار الأصلي للمد اللازم؟",
+"correctAnswer": "1",
+"explanation": "ست حركات؛ ينشأ المد اللازم عند وجود سكون أصلي بعد حرف المد. ينقسم إلى كلمي وحرفي، وإلى مثقل ومخفف بحسب الإدغام. أصله ست حركات، مع تفصيل خاص لحرف العين في الفواتح.",
+"topicId": "U6.L5",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "ست حركات"
+},
+{
+"id": "2",
+"text": "حركة واحدة"
+},
+{
+"id": "3",
+"text": "حركتان دائمًا"
+}
+]
+},
+{
+"id": "U6.L5.Q4",
+"type": "singleChoice",
+"text": "ما نوع المد في ألف الضَّالِّينَ؟",
+"correctAnswer": "3",
+"explanation": "لازم كلمي مثقل؛ ينشأ المد اللازم عند وجود سكون أصلي بعد حرف المد. ينقسم إلى كلمي وحرفي، وإلى مثقل ومخفف بحسب الإدغام. أصله ست حركات، مع تفصيل خاص لحرف العين في الفواتح.",
+"topicId": "U6.L5",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "عارض للسكون فقط"
+},
+{
+"id": "2",
+"text": "منفصل"
+},
+{
+"id": "3",
+"text": "لازم كلمي مثقل"
+}
+]
+},
+{
+"id": "U6.L5.Q5",
+"type": "singleChoice",
+"text": "أين يدرس المد اللازم الحرفي؟",
+"correctAnswer": "2",
+"explanation": "في هجاء بعض الحروف المقطعة؛ ينشأ المد اللازم عند وجود سكون أصلي بعد حرف المد. ينقسم إلى كلمي وحرفي، وإلى مثقل ومخفف بحسب الإدغام. أصله ست حركات، مع تفصيل خاص لحرف العين في الفواتح.",
+"topicId": "U6.L5",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "في همزة الوصل"
+},
+{
+"id": "2",
+"text": "في هجاء بعض الحروف المقطعة"
+},
+{
+"id": "3",
+"text": "في كل كلمة منونة"
+}
+]
+},
+{
+"id": "U6.L5.Q6",
+"type": "singleChoice",
+"text": "هل تنطبق قاعدة الست بلا تفصيل على هجاء العين في الفواتح؟",
+"correctAnswer": "1",
+"explanation": "لا، لها تفصيل مروي؛ ينشأ المد اللازم عند وجود سكون أصلي بعد حرف المد. ينقسم إلى كلمي وحرفي، وإلى مثقل ومخفف بحسب الإدغام. أصله ست حركات، مع تفصيل خاص لحرف العين في الفواتح.",
+"topicId": "U6.L5",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "لا، لها تفصيل مروي"
+},
+{
+"id": "2",
+"text": "نعم بلا استثناء"
+},
+{
+"id": "3",
+"text": "العين حرف مد دائمًا"
+}
+]
+},
+{
+"id": "U6.L5.POOL74.Q1",
+"type": "singleChoice",
+"text": "ما نوع المد في ألف الحاقة؟",
+"correctAnswer": "2",
+"explanation": "الإجابة الصحيحة: لازم كلمي مثقل.",
+"topicId": "U6.L5",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "منفصل"
+},
+{
+"id": "2",
+"text": "لازم كلمي مثقل"
+},
+{
+"id": "3",
+"text": "بدل"
+}
+]
+},
+{
+"id": "U6.L5.POOL74.Q2",
+"type": "singleChoice",
+"text": "أي كلمة لا تحتوي على ألف قبل حرف مشدد؟",
+"correctAnswer": "1",
+"explanation": "الإجابة الصحيحة: القارعة.",
+"topicId": "U6.L5",
+"objective": "rule_recognition_application",
+"difficulty": "intermediate",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "القارعة"
+},
+{
+"id": "2",
+"text": "الحاقة"
+},
+{
+"id": "3",
+"text": "الطامة"
+}
+]
+},
+{
+"id": "U6.L5.POOL74.Q3",
+"type": "trueFalse",
+"text": "السكون الأصلي يبقى في الوصل والوقف.",
+"correctAnswer": "true",
+"explanation": "الإجابة: صحيح. راجع القاعدة مع المعلم.",
+"topicId": "U6.L5",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft"
+},
+{
+"id": "U6.L5.POOL74.Q4",
+"type": "singleChoice",
+"text": "ما الحرف المشدد بعد الألف في الطامة؟",
+"correctAnswer": "2",
+"explanation": "الإجابة الصحيحة: الميم.",
+"topicId": "U6.L5",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "التاء"
+},
+{
+"id": "2",
+"text": "الميم"
+},
+{
+"id": "3",
+"text": "الطاء"
+}
+]
+},
+{
+"id": "U6.L5.HARFI.POOL99.Q1",
+"type": "singleChoice",
+"text": "ما مقدار مد الحروف المجموعة في حي طهر في الفواتح؟",
+"correctAnswer": "2",
+"explanation": "هجاء كل منها حرفان.",
+"topicId": "U6.L5.HARFI",
+"objective": "fawatih",
+"difficulty": "intermediate",
+"variantFamily": "review99-U6.L5.HARFI",
+"status": "draft_pending_book_check",
+"options": [
+{
+"id": "1",
+"text": "ست حركات"
+},
+{
+"id": "2",
+"text": "حركتان"
+},
+{
+"id": "3",
+"text": "أربع أو ست"
+}
+]
+},
+{
+"id": "U6.L5.HARFI.POOL99.Q2",
+"type": "singleChoice",
+"text": "ما حروف المد اللازم الحرفي ست حركات؟",
+"correctAnswer": "1",
+"explanation": "سبعة أحرف؛ أما العين فأربع أو ست.",
+"topicId": "U6.L5.HARFI",
+"objective": "fawatih",
+"difficulty": "intermediate",
+"variantFamily": "review99-U6.L5.HARFI",
+"status": "draft_pending_book_check",
+"options": [
+{
+"id": "1",
+"text": "سنقص لكم"
+},
+{
+"id": "2",
+"text": "حي طهر"
+},
+{
+"id": "3",
+"text": "فر من لب"
+}
+]
+},
+{
+"id": "U6.L5.HARFI.POOL99.Q5",
+"type": "trueFalse",
+"text": "الألف في الفواتح تمد ست حركات.",
+"correctAnswer": "false",
+"explanation": "لا مد في الألف لأن هجاءها ليس وسطه حرف مد.",
+"topicId": "U6.L5.HARFI",
+"objective": "fawatih",
+"difficulty": "intermediate",
+"variantFamily": "review99-U6.L5.HARFI",
+"status": "draft_pending_book_check"
+},
+{
+"id": "U6.L5.HARFI.POOL99.Q6",
+"type": "trueFalse",
+"text": "يجوز في ميم الم عند وصلها بلفظ الجلالة أول آل عمران الطول والقصر.",
+"correctAnswer": "true",
+"explanation": "مع فتح الميم.",
+"topicId": "U6.L5.HARFI",
+"objective": "fawatih",
+"difficulty": "advanced",
+"variantFamily": "review99-U6.L5.HARFI",
+"status": "draft_pending_book_check"
+},
+{
+"id": "U5.FAWATIH.POOL99.Q3",
+"type": "trueFalse",
+"text": "تخفى نون هجاء السين عند القاف في عسق.",
+"correctAnswer": "true",
+"explanation": "القاف من حروف الإخفاء.",
+"topicId": "U5.FAWATIH",
+"objective": "fawatih_noon",
+"difficulty": "intermediate",
+"variantFamily": "review99-U5.FAWATIH",
+"status": "draft_pending_book_check"
+}
+]
+}

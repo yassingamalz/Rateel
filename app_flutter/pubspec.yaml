@@ -89,6 +89,7 @@ flutter:
     - assets/ui/icons_white/
     - assets/data/reading/
     - assets/data/test/
+    - assets/data/bank/
     - assets/data/listening/
     - assets/audio/quran/husary/
     - assets/audio/narration/orus/

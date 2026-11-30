@@ -1,0 +1,687 @@
+{
+"course": 5,
+"title": "المد الطبيعي",
+"questions": [
+{
+"id": "U6.L1.Q1",
+"type": "singleChoice",
+"text": "كم مقدار المد الطبيعي؟",
+"correctAnswer": "1",
+"explanation": "يمد حرف المد مدًا طبيعيًا بمقدار حركتين إذا لم يوجد سبب زائد من همز أو سكون.",
+"topicId": "U6.L1",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "حركتان"
+},
+{
+"id": "2",
+"text": "ست حركات دائمًا"
+},
+{
+"id": "3",
+"text": "لا يمد"
+}
+]
+},
+{
+"id": "U6.L8.Q1",
+"type": "singleChoice",
+"text": "ما الذي يميز الصلة الكبرى؟",
+"correctAnswer": "1",
+"explanation": "تبحث صلة هاء الضمير المفرد المذكر الغائب بشروطها في الوصل، وتكون كبرى إذا جاء بعدها همز قطع وصغرى إذا لم يأت بعدها همز، مع استثناءات الرواية.",
+"topicId": "U6.L8",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "وجود همزة قطع بعدها مع تحقق الشروط"
+},
+{
+"id": "2",
+"text": "وجود حرف قلقلة فقط"
+},
+{
+"id": "3",
+"text": "الوقف على الهاء"
+}
+]
+},
+{
+"id": "U6.L9.Q1",
+"type": "singleChoice",
+"text": "متى يكون مد العوض في المثال؟",
+"correctAnswer": "1",
+"explanation": "يعوض عن تنوين الفتح عند الوقف بألف تمد حركتين في الحالة المعتادة، ولا يكون ذلك في التاء المربوطة التي يوقف عليها بهاء.",
+"topicId": "U6.L9",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "عند الوقف"
+},
+{
+"id": "2",
+"text": "عند الوصل دائمًا"
+},
+{
+"id": "3",
+"text": "عند البدء بالتنوين"
+}
+]
+},
+{
+"id": "U6.L1.Q2",
+"type": "singleChoice",
+"text": "ما شرط الألف المدية؟",
+"correctAnswer": "3",
+"explanation": "أن تكون ساكنة وقبلها فتح؛ حروف المد: الألف الساكنة المفتوح ما قبلها، والواو الساكنة المضموم ما قبلها، والياء الساكنة المكسور ما قبلها. المد الطبيعي حركتان ما لم يوجد سبب زائد من همز أو سكون.",
+"topicId": "U6.L1",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "أن تكون مضمومة"
+},
+{
+"id": "2",
+"text": "أن تكون قبلها كسرة"
+},
+{
+"id": "3",
+"text": "أن تكون ساكنة وقبلها فتح"
+}
+]
+},
+{
+"id": "U6.L1.Q3",
+"type": "singleChoice",
+"text": "ما شرط واو المد؟",
+"correctAnswer": "2",
+"explanation": "واو ساكنة قبلها ضم؛ حروف المد: الألف الساكنة المفتوح ما قبلها، والواو الساكنة المضموم ما قبلها، والياء الساكنة المكسور ما قبلها. المد الطبيعي حركتان ما لم يوجد سبب زائد من همز أو سكون.",
+"topicId": "U6.L1",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "واو متحركة"
+},
+{
+"id": "2",
+"text": "واو ساكنة قبلها ضم"
+},
+{
+"id": "3",
+"text": "واو ساكنة قبلها فتح"
+}
+]
+},
+{
+"id": "U6.L1.Q4",
+"type": "singleChoice",
+"text": "ما شرط ياء المد؟",
+"correctAnswer": "1",
+"explanation": "ياء ساكنة قبلها كسر؛ حروف المد: الألف الساكنة المفتوح ما قبلها، والواو الساكنة المضموم ما قبلها، والياء الساكنة المكسور ما قبلها. المد الطبيعي حركتان ما لم يوجد سبب زائد من همز أو سكون.",
+"topicId": "U6.L1",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "ياء ساكنة قبلها كسر"
+},
+{
+"id": "2",
+"text": "ياء ساكنة قبلها فتح"
+},
+{
+"id": "3",
+"text": "ياء مضمومة"
+}
+]
+},
+{
+"id": "U6.L1.Q5",
+"type": "singleChoice",
+"text": "ما حرف المد في نَسْتَعِينُ حال الوصل؟",
+"correctAnswer": "3",
+"explanation": "الياء؛ حروف المد: الألف الساكنة المفتوح ما قبلها، والواو الساكنة المضموم ما قبلها، والياء الساكنة المكسور ما قبلها. المد الطبيعي حركتان ما لم يوجد سبب زائد من همز أو سكون.",
+"topicId": "U6.L1",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "النون"
+},
+{
+"id": "2",
+"text": "العين"
+},
+{
+"id": "3",
+"text": "الياء"
+}
+]
+},
+{
+"id": "U6.L1.Q6",
+"type": "singleChoice",
+"text": "هل الواو الساكنة المفتوح ما قبلها واو مد طبيعي؟",
+"correctAnswer": "2",
+"explanation": "لا، هي حرف لين؛ حروف المد: الألف الساكنة المفتوح ما قبلها، والواو الساكنة المضموم ما قبلها، والياء الساكنة المكسور ما قبلها. المد الطبيعي حركتان ما لم يوجد سبب زائد من همز أو سكون.",
+"topicId": "U6.L1",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "هي حرف قلقلة"
+},
+{
+"id": "2",
+"text": "لا، هي حرف لين"
+},
+{
+"id": "3",
+"text": "نعم دائمًا"
+}
+]
+},
+{
+"id": "U6.L8.Q2",
+"type": "singleChoice",
+"text": "ما الحرف الذي يتعلق به هذا الحكم؟",
+"correctAnswer": "2",
+"explanation": "هاء ضمير المفرد المذكر الغائب؛ تتعلق الصلة بهاء ضمير المفرد المذكر الغائب الواقعة بين متحركين في الوصل في الحالة المعتادة. الصلة الصغرى قبل غير الهمز، والكبرى قبل همزة القطع، مع استثناءات مروية.",
+"topicId": "U6.L8",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "كل حرف ميم"
+},
+{
+"id": "2",
+"text": "هاء ضمير المفرد المذكر الغائب"
+},
+{
+"id": "3",
+"text": "كل هاء أصلية"
+}
+]
+},
+{
+"id": "U6.L8.Q3",
+"type": "singleChoice",
+"text": "ما الذي يميز الصلة الكبرى؟",
+"correctAnswer": "1",
+"explanation": "همزة قطع بعد الهاء مع تحقق شروط الصلة؛ تتعلق الصلة بهاء ضمير المفرد المذكر الغائب الواقعة بين متحركين في الوصل في الحالة المعتادة. الصلة الصغرى قبل غير الهمز، والكبرى قبل همزة القطع، مع استثناءات مروية.",
+"topicId": "U6.L8",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "همزة قطع بعد الهاء مع تحقق شروط الصلة"
+},
+{
+"id": "2",
+"text": "الوقف على الهاء"
+},
+{
+"id": "3",
+"text": "باء ساكنة قبل الهاء دائمًا"
+}
+]
+},
+{
+"id": "U6.L8.Q4",
+"type": "singleChoice",
+"text": "ما نوع الصلة في لَهُ كُفُوًا عند الوصل؟",
+"correctAnswer": "3",
+"explanation": "صغرى؛ تتعلق الصلة بهاء ضمير المفرد المذكر الغائب الواقعة بين متحركين في الوصل في الحالة المعتادة. الصلة الصغرى قبل غير الهمز، والكبرى قبل همزة القطع، مع استثناءات مروية.",
+"topicId": "U6.L8",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "كبرى"
+},
+{
+"id": "2",
+"text": "مد بدل"
+},
+{
+"id": "3",
+"text": "صغرى"
+}
+]
+},
+{
+"id": "U6.L8.Q5",
+"type": "singleChoice",
+"text": "ما مقدار الصلة الصغرى في الحالة المعتادة؟",
+"correctAnswer": "2",
+"explanation": "حركتان؛ تتعلق الصلة بهاء ضمير المفرد المذكر الغائب الواقعة بين متحركين في الوصل في الحالة المعتادة. الصلة الصغرى قبل غير الهمز، والكبرى قبل همزة القطع، مع استثناءات مروية.",
+"topicId": "U6.L8",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "خمس فقط"
+},
+{
+"id": "2",
+"text": "حركتان"
+},
+{
+"id": "3",
+"text": "ست دائمًا"
+}
+]
+},
+{
+"id": "U6.L8.Q6",
+"type": "singleChoice",
+"text": "هل تثبت الصلة في كل هاء ضمير دون استثناء؟",
+"correctAnswer": "1",
+"explanation": "لا، تراعى الشروط والمواضع المروية؛ تتعلق الصلة بهاء ضمير المفرد المذكر الغائب الواقعة بين متحركين في الوصل في الحالة المعتادة. الصلة الصغرى قبل غير الهمز، والكبرى قبل همزة القطع، مع استثناءات مروية.",
+"topicId": "U6.L8",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "لا، تراعى الشروط والمواضع المروية"
+},
+{
+"id": "2",
+"text": "نعم في جميع الأحوال"
+},
+{
+"id": "3",
+"text": "لا تثبت أبدًا"
+}
+]
+},
+{
+"id": "U6.L9.Q2",
+"type": "singleChoice",
+"text": "عند أي تنوين يكون مد العوض في الحالة المعتادة؟",
+"correctAnswer": "1",
+"explanation": "تنوين الفتح عند الوقف؛ يعوض عن تنوين الفتح عند الوقف بألف تمد حركتين في الحالة المعتادة. يستثنى الوقف على التاء المربوطة التي يوقف عليها بهاء ساكنة.",
+"topicId": "U6.L9",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "تنوين الفتح عند الوقف"
+},
+{
+"id": "2",
+"text": "تنوين الضم عند الوصل"
+},
+{
+"id": "3",
+"text": "تنوين الكسر دائمًا"
+}
+]
+},
+{
+"id": "U6.L9.Q3",
+"type": "singleChoice",
+"text": "كم مقدار مد العوض؟",
+"correctAnswer": "3",
+"explanation": "حركتان؛ يعوض عن تنوين الفتح عند الوقف بألف تمد حركتين في الحالة المعتادة. يستثنى الوقف على التاء المربوطة التي يوقف عليها بهاء ساكنة.",
+"topicId": "U6.L9",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "ست حركات دائمًا"
+},
+{
+"id": "2",
+"text": "أربع فقط"
+},
+{
+"id": "3",
+"text": "حركتان"
+}
+]
+},
+{
+"id": "U6.L9.Q4",
+"type": "singleChoice",
+"text": "ما الحكم عند الوقف على تَوَّابًا؟",
+"correctAnswer": "2",
+"explanation": "مد العوض؛ يعوض عن تنوين الفتح عند الوقف بألف تمد حركتين في الحالة المعتادة. يستثنى الوقف على التاء المربوطة التي يوقف عليها بهاء ساكنة.",
+"topicId": "U6.L9",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "مد لازم"
+},
+{
+"id": "2",
+"text": "مد العوض"
+},
+{
+"id": "3",
+"text": "إخفاء شفوي"
+}
+]
+},
+{
+"id": "U6.L9.Q5",
+"type": "singleChoice",
+"text": "كيف يوقف على تاء مربوطة منونة بالفتح؟",
+"correctAnswer": "1",
+"explanation": "بهاء ساكنة دون مد العوض؛ يعوض عن تنوين الفتح عند الوقف بألف تمد حركتين في الحالة المعتادة. يستثنى الوقف على التاء المربوطة التي يوقف عليها بهاء ساكنة.",
+"topicId": "U6.L9",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "بهاء ساكنة دون مد العوض"
+},
+{
+"id": "2",
+"text": "بألف مد دائمًا"
+},
+{
+"id": "3",
+"text": "بميم مشددة"
+}
+]
+},
+{
+"id": "U6.L9.Q6",
+"type": "singleChoice",
+"text": "هل يبقى تنوين الفتح بصوت النون عند الوقف المعتاد على تَوَّابًا؟",
+"correctAnswer": "3",
+"explanation": "لا، يعوض عنه بالألف؛ يعوض عن تنوين الفتح عند الوقف بألف تمد حركتين في الحالة المعتادة. يستثنى الوقف على التاء المربوطة التي يوقف عليها بهاء ساكنة.",
+"topicId": "U6.L9",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "نعم دائمًا"
+},
+{
+"id": "2",
+"text": "يقلب ميمًا"
+},
+{
+"id": "3",
+"text": "لا، يعوض عنه بالألف"
+}
+]
+},
+{
+"id": "U6.L9.M.I1",
+"type": "trueFalse",
+"text": "يوقف على التاء المربوطة المنونة بالفتح بألف مد العوض.",
+"correctAnswer": "false",
+"explanation": "يوقف عليها بهاء ساكنة.",
+"topicId": "U6.L9",
+"status": "editorial_draft"
+},
+{
+"id": "U6.L1.POOL74.Q1",
+"type": "singleChoice",
+"text": "ما حرف المد في يَقُولُ حال الوصل؟",
+"correctAnswer": "3",
+"explanation": "الإجابة الصحيحة: الواو.",
+"topicId": "U6.L1",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الياء"
+},
+{
+"id": "2",
+"text": "الألف"
+},
+{
+"id": "3",
+"text": "الواو"
+}
+]
+},
+{
+"id": "U6.L1.POOL74.Q2",
+"type": "singleChoice",
+"text": "أي حرف مد في نَسْتَعِينُ؟",
+"correctAnswer": "2",
+"explanation": "الإجابة الصحيحة: الياء.",
+"topicId": "U6.L1",
+"objective": "rule_recognition_application",
+"difficulty": "intermediate",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "النون"
+},
+{
+"id": "2",
+"text": "الياء"
+},
+{
+"id": "3",
+"text": "العين"
+}
+]
+},
+{
+"id": "U6.L1.POOL74.Q3",
+"type": "trueFalse",
+"text": "الواو في هُوَ واو مدية.",
+"correctAnswer": "false",
+"explanation": "الإجابة: خطأ. راجع القاعدة مع المعلم.",
+"topicId": "U6.L1",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft"
+},
+{
+"id": "U6.L1.POOL74.Q4",
+"type": "singleChoice",
+"text": "كم حرف مد في يُقِيمُونَ في الوصل؟",
+"correctAnswer": "3",
+"explanation": "الإجابة الصحيحة: اثنان.",
+"topicId": "U6.L1",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "واحد"
+},
+{
+"id": "2",
+"text": "ثلاثة"
+},
+{
+"id": "3",
+"text": "اثنان"
+}
+]
+},
+{
+"id": "U6.L8.POOL74.Q1",
+"type": "singleChoice",
+"text": "أي مثال هاء ضمير قبل همزة قطع مع تحقق الصلة؟",
+"correctAnswer": "2",
+"explanation": "الإجابة الصحيحة: ماله أخلده.",
+"topicId": "U6.L8",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "هو الله"
+},
+{
+"id": "2",
+"text": "ماله أخلده"
+},
+{
+"id": "3",
+"text": "له كفوا"
+}
+]
+},
+{
+"id": "U6.L8.POOL74.Q2",
+"type": "singleChoice",
+"text": "أي مثال صلة صغرى؟",
+"correctAnswer": "1",
+"explanation": "الإجابة الصحيحة: له كفوا.",
+"topicId": "U6.L8",
+"objective": "rule_recognition_application",
+"difficulty": "intermediate",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "له كفوا"
+},
+{
+"id": "2",
+"text": "ماله أخلده"
+},
+{
+"id": "3",
+"text": "هو الله"
+}
+]
+},
+{
+"id": "U6.L8.POOL74.Q3",
+"type": "trueFalse",
+"text": "تطبق الصلة في الوقف على هاء الضمير كما في الوصل دائمًا.",
+"correctAnswer": "false",
+"explanation": "الإجابة: خطأ. راجع القاعدة مع المعلم.",
+"topicId": "U6.L8",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft"
+},
+{
+"id": "U6.L8.POOL74.Q4",
+"type": "singleChoice",
+"text": "هل تكفي رؤية حرف الهاء لإثبات الصلة؟",
+"correctAnswer": "2",
+"explanation": "الإجابة الصحيحة: لا، تراعى الشروط.",
+"topicId": "U6.L8",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "فقط في أول السورة"
+},
+{
+"id": "2",
+"text": "لا، تراعى الشروط"
+},
+{
+"id": "3",
+"text": "نعم دائمًا"
+}
+]
+},
+{
+"id": "U6.L9.POOL74.Q1",
+"type": "singleChoice",
+"text": "أي كلمة يوقف عليها بهاء ساكنة دون عوض؟",
+"correctAnswer": "1",
+"explanation": "الإجابة الصحيحة: حسنةً.",
+"topicId": "U6.L9",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "حسنةً"
+},
+{
+"id": "2",
+"text": "ثجاجًا"
+},
+{
+"id": "3",
+"text": "نباتًا"
+}
+]
+},
+{
+"id": "U6.L9.POOL74.Q2",
+"type": "singleChoice",
+"text": "ما مقدار العوض في الوقف المعتاد على نباتًا؟",
+"correctAnswer": "3",
+"explanation": "الإجابة الصحيحة: حركتان.",
+"topicId": "U6.L9",
+"objective": "rule_recognition_application",
+"difficulty": "intermediate",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "أربع فقط"
+},
+{
+"id": "2",
+"text": "ست دائمًا"
+},
+{
+"id": "3",
+"text": "حركتان"
+}
+]
+},
+{
+"id": "U6.L9.POOL74.Q3",
+"type": "trueFalse",
+"text": "مد العوض يكون في الوصل دائمًا.",
+"correctAnswer": "false",
+"explanation": "الإجابة: خطأ. راجع القاعدة مع المعلم.",
+"topicId": "U6.L9",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft"
+},
+{
+"id": "U6.L9.POOL74.Q4",
+"type": "singleChoice",
+"text": "أي علامة هي سبب العوض في المثال المعتاد؟",
+"correctAnswer": "1",
+"explanation": "الإجابة الصحيحة: تنوين الفتح.",
+"topicId": "U6.L9",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "تنوين الفتح"
+},
+{
+"id": "2",
+"text": "تنوين الضم"
+},
+{
+"id": "3",
+"text": "تنوين الكسر"
+}
+]
+}
+]
+}

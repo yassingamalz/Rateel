@@ -1,0 +1,239 @@
+{
+"course": 7,
+"title": "مد البدل",
+"questions": [
+{
+"id": "U6.L6.Q1",
+"type": "singleChoice",
+"text": "أين تقع الهمزة في مد البدل؟",
+"correctAnswer": "1",
+"explanation": "يتقدم الهمز على حرف المد في كلمة، ومن أمثلته آمن. ومقداره لحفص في المثال المعتاد حركتان إن لم يعرض سبب أقوى.",
+"topicId": "U6.L6",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "قبل حرف المد"
+},
+{
+"id": "2",
+"text": "بعد حرف المد في كلمة أخرى"
+},
+{
+"id": "3",
+"text": "لا توجد همزة"
+}
+]
+},
+{
+"id": "U6.L6.Q2",
+"type": "singleChoice",
+"text": "أين تقع الهمزة بالنسبة لحرف المد؟",
+"correctAnswer": "1",
+"explanation": "قبله؛ يتقدم الهمز على حرف المد، مثل آمَنَ وإِيمَانًا وأُوتُوا. يمد البدل لحفص في الأصل حركتين إذا لم يعرض سبب أقوى.",
+"topicId": "U6.L6",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "قبله"
+},
+{
+"id": "2",
+"text": "بعده دائمًا"
+},
+{
+"id": "3",
+"text": "في كلمة أخرى"
+}
+]
+},
+{
+"id": "U6.L6.Q3",
+"type": "singleChoice",
+"text": "ما المقدار الأصلي لمد البدل عند حفص؟",
+"correctAnswer": "3",
+"explanation": "حركتان؛ يتقدم الهمز على حرف المد، مثل آمَنَ وإِيمَانًا وأُوتُوا. يمد البدل لحفص في الأصل حركتين إذا لم يعرض سبب أقوى.",
+"topicId": "U6.L6",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "ست حركات دائمًا"
+},
+{
+"id": "2",
+"text": "حركة واحدة"
+},
+{
+"id": "3",
+"text": "حركتان"
+}
+]
+},
+{
+"id": "U6.L6.Q4",
+"type": "singleChoice",
+"text": "أي كلمة مثال على البدل؟",
+"correctAnswer": "2",
+"explanation": "آمَنَ؛ يتقدم الهمز على حرف المد، مثل آمَنَ وإِيمَانًا وأُوتُوا. يمد البدل لحفص في الأصل حركتين إذا لم يعرض سبب أقوى.",
+"topicId": "U6.L6",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "قُلْ"
+},
+{
+"id": "2",
+"text": "آمَنَ"
+},
+{
+"id": "3",
+"text": "جَاءَ"
+}
+]
+},
+{
+"id": "U6.L6.Q5",
+"type": "singleChoice",
+"text": "ما حرف المد بعد الهمزة في إِيمَانًا؟",
+"correctAnswer": "1",
+"explanation": "الياء؛ يتقدم الهمز على حرف المد، مثل آمَنَ وإِيمَانًا وأُوتُوا. يمد البدل لحفص في الأصل حركتين إذا لم يعرض سبب أقوى.",
+"topicId": "U6.L6",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الياء"
+},
+{
+"id": "2",
+"text": "الواو"
+},
+{
+"id": "3",
+"text": "النون"
+}
+]
+},
+{
+"id": "U6.L6.Q6",
+"type": "singleChoice",
+"text": "ماذا يراعى عند اجتماع البدل مع سبب مد أقوى؟",
+"correctAnswer": "3",
+"explanation": "أحكام اجتماع أسباب المد؛ يتقدم الهمز على حرف المد، مثل آمَنَ وإِيمَانًا وأُوتُوا. يمد البدل لحفص في الأصل حركتين إذا لم يعرض سبب أقوى.",
+"topicId": "U6.L6",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "إلغاء كل مد"
+},
+{
+"id": "2",
+"text": "اختيار مقدار عشوائي"
+},
+{
+"id": "3",
+"text": "أحكام اجتماع أسباب المد"
+}
+]
+},
+{
+"id": "U6.L6.M.I1",
+"type": "trueFalse",
+"text": "في مد البدل يتقدم الهمز على حرف المد.",
+"correctAnswer": "true",
+"explanation": "من أمثلته آمن وإيمانًا.",
+"topicId": "U6.L6",
+"status": "editorial_draft"
+},
+{
+"id": "U6.L6.POOL74.Q1",
+"type": "singleChoice",
+"text": "ما حرف المد الأول في أوتوا؟",
+"correctAnswer": "1",
+"explanation": "الإجابة الصحيحة: الواو.",
+"topicId": "U6.L6",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الواو"
+},
+{
+"id": "2",
+"text": "الياء"
+},
+{
+"id": "3",
+"text": "الألف"
+}
+]
+},
+{
+"id": "U6.L6.POOL74.Q2",
+"type": "singleChoice",
+"text": "أي مثال فيه الهمز بعد المد لا قبله؟",
+"correctAnswer": "3",
+"explanation": "الإجابة الصحيحة: جاء.",
+"topicId": "U6.L6",
+"objective": "rule_recognition_application",
+"difficulty": "intermediate",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "آمن"
+},
+{
+"id": "2",
+"text": "إيمانًا"
+},
+{
+"id": "3",
+"text": "جاء"
+}
+]
+},
+{
+"id": "U6.L6.POOL74.Q3",
+"type": "trueFalse",
+"text": "مد البدل لحفص في الأصل حركتان ما لم يعرض سبب أقوى.",
+"correctAnswer": "true",
+"explanation": "الإجابة: صحيح. راجع القاعدة مع المعلم.",
+"topicId": "U6.L6",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft"
+},
+{
+"id": "U6.L6.POOL74.Q4",
+"type": "singleChoice",
+"text": "ما حرف المد بعد الهمزة في إيمانًا؟",
+"correctAnswer": "1",
+"explanation": "الإجابة الصحيحة: الياء.",
+"topicId": "U6.L6",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الياء"
+},
+{
+"id": "2",
+"text": "الألف"
+},
+{
+"id": "3",
+"text": "الواو"
+}
+]
+}
+]
+}

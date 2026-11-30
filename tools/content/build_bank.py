@@ -64,9 +64,15 @@ def normalise(f, topic, status, q):
         'status': q.get('status', status) or 'editorial_draft',
         'source': f,
     }
+    item['needsContext'] = any(k in q for k in NEEDS_CONTEXT) or None
     if t != 'trueFalse':
         item['options'] = [{'id': str(o['id']), 'text': o['text']} for o in q.get('options', [])]
     return {k: v for k, v in item.items() if v is not None}
+
+
+# Fields that point outside the question (an example verse, a picture, a recording): v1 cannot
+# show them, so such questions stay out of the app banks (they would be unanswerable).
+NEEDS_CONTEXT = ('exampleId', 'stimulus', 'mediaRequest', 'targetId', 'targetIds', 'correctRegionCandidate')
 
 
 def problems(item):
@@ -120,12 +126,12 @@ def main():
              f'Questions found: **{len(items)}**. Types: ' + ', '.join(f'{k} {v}' for k, v in types.most_common()) + '.',
              'Statuses: ' + ', '.join(f'{k} {v}' for k, v in statuses.most_common()) + '. **None approved yet.**', '',
              '## Per app course (crosswalk draft, `docs/content/crosswalk.json`)', '',
-             '| Course | Topics | Questions (all) | v1 types (single / multiple / true-false) |', '|---|---|---|---|']
+             '| Course | Topics | Questions (all) | In the app v1 (single / multiple / true-false, no example / media needed) |', '|---|---|---|---|']
     for c in list(range(len(courses))) + [None, 'unmapped']:
         qs = by_course.get(c, [])
         name = courses[c] if isinstance(c, int) else ('no course yet' if c is None else 'topic not in the crosswalk')
         tops = sorted({q.get('topicId') or '?' for q in qs})
-        v1 = sum(1 for q in qs if q['type'] in V1_TYPES)
+        v1 = sum(1 for q in qs if q['type'] in V1_TYPES and not q.get('needsContext'))
         lines.append(f'| {c if isinstance(c, int) else "—"} {name} | {len(tops)} | {len(qs)} | {v1} |')
     lines += ['', f'## Problems ({len(issues)})', '']
     lines += [f'- `{i}` ({s}): {p}' for i, s, p in issues[:200]]
@@ -139,7 +145,9 @@ def main():
         os.makedirs(out, exist_ok=True)
         bad = {i for i, _, _ in issues}
         for c in range(len(courses)):
-            qs = [q for q in by_course.get(c, []) if q['type'] in V1_TYPES and q['id'] not in bad]
+            qs = [{k: v for k, v in q.items() if k not in ('source', 'needsContext')}
+                  for q in by_course.get(c, [])
+                  if q['type'] in V1_TYPES and q['id'] not in bad and not q.get('needsContext')]
             with open(os.path.join(out, f'course-{c}.json'), 'w', encoding='utf-8') as fh:
                 json.dump({'course': c, 'title': courses[c], 'questions': qs}, fh, ensure_ascii=False, indent=0)
     print('\n'.join(lines[:24]))

@@ -583,8 +583,9 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen>
     final gold = appPal(context).c(RateelColors.gold, RateelLight.goldDeep);
     return Positioned(
       key: const ValueKey('backHint'),
+      // Left edge, below the tiles (they end ≈ 65u), clear of the capsule.
       left: u * 2.5,
-      top: u * 46,
+      top: u * 70,
       child: IgnorePointer(
         child: AnimatedBuilder(
           animation: _hint,

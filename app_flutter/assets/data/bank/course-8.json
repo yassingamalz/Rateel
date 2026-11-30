@@ -1,0 +1,261 @@
+{
+"course": 8,
+"title": "المد العارض للسكون",
+"questions": [
+{
+"id": "U6.L4.Q1",
+"type": "singleChoice",
+"text": "ما سبب المد العارض للسكون؟",
+"correctAnswer": "1",
+"explanation": "ينشأ عند الوقف إذا سكن الحرف الواقع بعد حرف المد سكونًا عارضًا، ويجوز فيه في الحالة المعتادة حركتان أو أربع أو ست.",
+"topicId": "U6.L4",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "السكون الناشئ عن الوقف"
+},
+{
+"id": "2",
+"text": "الهمز قبل المد"
+},
+{
+"id": "3",
+"text": "التنوين دائمًا"
+}
+]
+},
+{
+"id": "U6.L4.Q2",
+"type": "singleChoice",
+"text": "متى ينشأ السكون العارض؟",
+"correctAnswer": "3",
+"explanation": "عند الوقف؛ عند الوقف بالسكون المحض على حرف مسبوق بحرف مد ينشأ مد عارض للسكون، ومن أوجهه المعتادة القصر والتوسط والطول: حركتان وأربع وست. للروم والإشمام وتداخل الأسباب تفصيل.",
+"topicId": "U6.L4",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "عند الابتداء دائمًا"
+},
+{
+"id": "2",
+"text": "عند وجود تنوين فقط"
+},
+{
+"id": "3",
+"text": "عند الوقف"
+}
+]
+},
+{
+"id": "U6.L4.Q3",
+"type": "singleChoice",
+"text": "ما أوجه المد العارض بالسكون المحض في الحالة المعتادة؟",
+"correctAnswer": "2",
+"explanation": "حركتان أو أربع أو ست؛ عند الوقف بالسكون المحض على حرف مسبوق بحرف مد ينشأ مد عارض للسكون، ومن أوجهه المعتادة القصر والتوسط والطول: حركتان وأربع وست. للروم والإشمام وتداخل الأسباب تفصيل.",
+"topicId": "U6.L4",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "خمس فقط"
+},
+{
+"id": "2",
+"text": "حركتان أو أربع أو ست"
+},
+{
+"id": "3",
+"text": "حركة أو ثلاث"
+}
+]
+},
+{
+"id": "U6.L4.Q4",
+"type": "singleChoice",
+"text": "ما سبب المد عند الوقف على الْعَالَمِينَ؟",
+"correctAnswer": "1",
+"explanation": "سكون النون بسبب الوقف؛ عند الوقف بالسكون المحض على حرف مسبوق بحرف مد ينشأ مد عارض للسكون، ومن أوجهه المعتادة القصر والتوسط والطول: حركتان وأربع وست. للروم والإشمام وتداخل الأسباب تفصيل.",
+"topicId": "U6.L4",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "سكون النون بسبب الوقف"
+},
+{
+"id": "2",
+"text": "همزة بعد الياء"
+},
+{
+"id": "3",
+"text": "شدة أصلية بعد الياء"
+}
+]
+},
+{
+"id": "U6.L4.Q5",
+"type": "singleChoice",
+"text": "هل السكون في آخر الرَّحِيمِ عند الوقف أصلي؟",
+"correctAnswer": "3",
+"explanation": "لا، عارض بسبب الوقف؛ عند الوقف بالسكون المحض على حرف مسبوق بحرف مد ينشأ مد عارض للسكون، ومن أوجهه المعتادة القصر والتوسط والطول: حركتان وأربع وست. للروم والإشمام وتداخل الأسباب تفصيل.",
+"topicId": "U6.L4",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "نعم دائمًا"
+},
+{
+"id": "2",
+"text": "هو همزة"
+},
+{
+"id": "3",
+"text": "لا، عارض بسبب الوقف"
+}
+]
+},
+{
+"id": "U6.L4.Q6",
+"type": "singleChoice",
+"text": "هل تطبق الأوجه دون مراعاة أي سبب مد آخر؟",
+"correctAnswer": "2",
+"explanation": "لا، تراعى أحكام اجتماع الأسباب؛ عند الوقف بالسكون المحض على حرف مسبوق بحرف مد ينشأ مد عارض للسكون، ومن أوجهه المعتادة القصر والتوسط والطول: حركتان وأربع وست. للروم والإشمام وتداخل الأسباب تفصيل.",
+"topicId": "U6.L4",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "يحذف حرف المد"
+},
+{
+"id": "2",
+"text": "لا، تراعى أحكام اجتماع الأسباب"
+},
+{
+"id": "3",
+"text": "نعم دائمًا"
+}
+]
+},
+{
+"id": "U6.L4.M.I1",
+"type": "multipleChoice",
+"text": "اختر أوجه العارض للسكون المحض في الحالة المعتادة.",
+"correctAnswer": [
+"1",
+"2",
+"3"
+],
+"explanation": "الأوجه المعتادة القصر والتوسط والطول.",
+"topicId": "U6.L4",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "حركتان"
+},
+{
+"id": "2",
+"text": "أربع"
+},
+{
+"id": "3",
+"text": "ست"
+},
+{
+"id": "4",
+"text": "حركة واحدة"
+}
+]
+},
+{
+"id": "U6.L4.POOL74.Q1",
+"type": "singleChoice",
+"text": "أي كلمة لا يوجد فيها حرف مد قبل الحرف الأخير؟",
+"correctAnswer": "3",
+"explanation": "الإجابة الصحيحة: الفلق.",
+"topicId": "U6.L4",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الناس"
+},
+{
+"id": "2",
+"text": "الرحيم"
+},
+{
+"id": "3",
+"text": "الفلق"
+}
+]
+},
+{
+"id": "U6.L4.POOL74.Q2",
+"type": "singleChoice",
+"text": "ما الحرف الذي يسكن عند الوقف بالسكون المحض على الناس؟",
+"correctAnswer": "2",
+"explanation": "الإجابة الصحيحة: السين.",
+"topicId": "U6.L4",
+"objective": "rule_recognition_application",
+"difficulty": "intermediate",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الألف"
+},
+{
+"id": "2",
+"text": "السين"
+},
+{
+"id": "3",
+"text": "النون"
+}
+]
+},
+{
+"id": "U6.L4.POOL74.Q3",
+"type": "trueFalse",
+"text": "المد العارض للسكون سببه سكون أصلي ثابت في الوصل والوقف.",
+"correctAnswer": "false",
+"explanation": "الإجابة: خطأ. راجع القاعدة مع المعلم.",
+"topicId": "U6.L4",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft"
+},
+{
+"id": "U6.L4.POOL74.Q4",
+"type": "singleChoice",
+"text": "ما حرف المد قبل الميم في الرحيم؟",
+"correctAnswer": "3",
+"explanation": "الإجابة الصحيحة: الياء.",
+"topicId": "U6.L4",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الألف"
+},
+{
+"id": "2",
+"text": "الواو"
+},
+{
+"id": "3",
+"text": "الياء"
+}
+]
+}
+]
+}

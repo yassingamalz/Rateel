@@ -85,3 +85,31 @@ List<BankItem> pickQuestions(
   }
   return picked;
 }
+
+/// Seen history of the bank (saved by `ProgressStore`): question id → number
+/// of the attempt that last showed it; [bankAttempts] counts the attempts.
+final bankSeen = <String, int>{};
+int bankAttempts = 0;
+
+Map<String, Object> bankHistoryToJson() => {
+  'attempts': bankAttempts,
+  'seen': Map<String, int>.of(bankSeen),
+};
+
+void bankHistoryFromJson(Map<String, dynamic> j) {
+  bankSeen.clear();
+  final a = j['attempts'];
+  bankAttempts = a is num ? a.toInt() : 0;
+  final seen = j['seen'];
+  if (seen is Map) {
+    for (final e in seen.entries) {
+      if (e.value is num) bankSeen['${e.key}'] = (e.value as num).toInt();
+    }
+  }
+}
+
+/// Settings «إعادة ضبط التقدم».
+void resetBankHistory() {
+  bankSeen.clear();
+  bankAttempts = 0;
+}

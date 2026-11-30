@@ -1,3 +1,7 @@
+import '../core/review.dart';
+import '../courses/course_data.dart';
+import '../units/unit_data.dart';
+
 part 'lesson_data_gen.dart';
 
 /// Lesson types in the data (`src/assets/data/lessons/*/*.json`);
@@ -28,8 +32,35 @@ class Lesson {
 
 /// Lessons of the unit with id [unitId]. Empty for units that have no lessons
 /// in the data yet: screen 06 shows «قريبًا».
-List<Lesson> lessonsOf(String unitId) =>
-    _lessonsByUnit[unitId] ?? _mockLessons[unitId] ?? const [];
+List<Lesson> lessonsOf(String unitId) {
+  final base = _lessonsByUnit[unitId] ?? _mockLessons[unitId] ?? const [];
+  final bank = bankTestLesson(unitId);
+  return bank == null ? base : [...base, bank];
+}
+
+/// Prefix of the bank-backed test lessons (`TestContent.load`).
+const bankLessonPrefix = 'bank-test-';
+
+/// Owner r4: every assessment unit (type test) gets one test lesson that
+/// draws 10 questions from its course's bank. None is approved yet, so they
+/// appear only in review builds (owner r3 C2) until approvals exist.
+Lesson? bankTestLesson(String unitId) {
+  if (!reviewBuild) return null;
+  for (var c = 0; c < courses.length; c++) {
+    for (final u in unitsOf(c)) {
+      if (u.id == unitId && u.type == UnitType.test) {
+        return Lesson(
+          id: '$bankLessonPrefix$c',
+          title: 'اختبار ${courses[c].title}',
+          description: 'عشرة أسئلة من بنك الأسئلة، تتغير في كل محاولة',
+          type: LessonType.test,
+          minutes: 10,
+        );
+      }
+    }
+  }
+  return null;
+}
 
 /// Mock lessons until the data has them (`SCREENS.md`, «mock data»): the
 /// listening lessons of screen 22 in the unit «النون المشددة» (course 02, unit

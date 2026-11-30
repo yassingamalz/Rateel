@@ -1,3 +1,4 @@
+import '../lessons/question_bank.dart';
 import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
@@ -81,6 +82,7 @@ class ProgressStore {
     'celebrate': celebrationsToJson(),
     'achievements': achievementsToJson(),
     'challenges': challengesToJson(),
+    'bank': bankHistoryToJson(),
   };
 
   /// Applies a [snapshot], fitted to the courses, units and lessons in the
@@ -127,6 +129,8 @@ class ProgressStore {
     celebrationsFromJson(cel is Map<String, dynamic> ? cel : const {});
     final ach = json['achievements'];
     achievementsFromJson(ach is Map<String, dynamic> ? ach : const {});
+    final bk = json['bank'];
+    bankHistoryFromJson(bk is Map<String, dynamic> ? bk : const {});
     final ch = json['challenges'];
     challengesFromJson(ch is Map<String, dynamic> ? ch : const {});
     _finishInterrupted();
