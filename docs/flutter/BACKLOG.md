@@ -242,7 +242,7 @@ Placeholders to replace before release:
 - [ ] **More variety between the badges** (owner, 2026-11-27): today every medal is the same rosette with a different icon. Generate **other badges in other styles** (other shapes, metals, ribbons, frames), so that the user is curious to see what the next ones look like and wants to earn them. Needs: a plan of the style families (e.g. by level or theme), ChatGPT prompts (pasted in the chat, with the app screenshots and the current medals as style references), the progress-fill kit (empty medal + filled one + padlock) for each style, and a choice of which badge gets which style.
 
 ## Screen 29, profile (v1 on `flutter/29-profile-v2`, 2026-11-27; merged into `master` 2026-11-28, PR #70)
-- [ ] **Stat icons do not match** (owner, 2026-11-30): today a flat star, an outline book, a 3D rosette and a 3D flame. One family of
+- [x] **Done 2026-11-30** (owner's PNGs, `assets/ui/glyphs/flat/`, all gold). **Stat icons do not match** (owner, 2026-11-30): today a flat star, an outline book, a 3D rosette and a 3D flame. One family of
       four single-colour glyphs (star, book, rosette, flame) as the reference: prompt **I2** in `prompts/icons-points-profile/images-v1.txt`;
       waiting for the owner's SVGs, then wire them in `_Tile._glyph` (gold dark, gold / brown light).
 - [x] **Quran on the wooden stand** and glyphs (A1–A7, ring): owner's assets wired 2026-11-28 (`ASSETS.md`).
@@ -260,7 +260,7 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 **Owner, 2026-11-27: 13 and 27 are different screens.** 13 is the achievements page with the **levels** (points, level, progress bar, tabs الإنجازات / الأوسمة / النقاط / المجموعة, achievement cards; reference `13-traguardi`, copy in `screens/27-badges/ref-13-traguardi.png`). **27 (badges) is reached from 13** (tab «الأوسمة»). Until 13 exists, the rail item «الإنجازات» opens 27 directly; when 13 is built, the rail opens 13 and 27 opens from its «الأوسمة» tab.
 - [ ] Screen 13: **v1 built 2026-11-27**, owner review and critic (phone 915×412, ask first) pending. Open: card emblems C1–C5 (placeholders are the medals of 27), tier-tinted frame prompts after C1, level page row emblems/descriptions (units have no description or letter in the data), unit rows do not open the unit yet, reward of a level and points are mock. Earlier note: plan v1 written 2026-11-27 (`screens/13-achievements.md`, 11 questions waiting for the owner; assets P1, P2, C1–C5 to be generated: `prompts/13-achievements/`).
 - [x] Rail item «الإنجازات» opens 13; 27 opens from the tab «الأوسمة» (done 2026-11-27). Still to do: the rail count bubble (5) = earned achievements.
-- [ ] **Points tab icon** (owner, 2026-11-30): the drawn coin stack (`_CoinsPainter`) is a black blob on the selected gold tab, «you cannot
+- [x] **Done 2026-11-30** (owner's PNG `glyphs/flat/coin_star.webp`, `_CoinsPainter` removed). **Points tab icon** (owner, 2026-11-30): the drawn coin stack (`_CoinsPainter`) is a black blob on the selected gold tab, «you cannot
       tell it is points». New single-colour glyph (coin with a star, same style as the other tab icons): prompt **I1** in
       `prompts/icons-points-profile/images-v1.txt`; waiting for the owner's SVG, then replace `_CoinsPainter` in `_TabBar`.
 - [ ] Share button of the achievement detail (Angular `achievement-details-modal`): needs a share plugin, not in the first version of 13.

@@ -1079,27 +1079,25 @@ class _Tile extends StatelessWidget {
   final Widget number;
 
   Widget _glyph() {
-    // Owner's glyphs (2026-11-28), sizes measured on the reference.
-    return switch (glyph) {
-      'star' => SvgPicture.asset(
-        'assets/ui/glyphs/star.svg',
-        height: u * ProfMetrics.iconH * 1.38,
-        colorFilter: ColorFilter.mode(p.gold, BlendMode.srcIn),
-      ),
-      'book' => Image.asset(
-        'assets/ui/glyphs/open_book.webp',
-        width: u * 7.0,
-        height: u * 4.6,
-        fit: BoxFit.fill,
-        color: p.bookGlyph,
-        colorBlendMode: BlendMode.srcIn,
-      ),
-      'medal' => Image.asset(
-        'assets/ui/glyphs/rank_rosette.webp',
-        height: u * 5.9,
-      ),
-      _ => Image.asset('assets/ui/icons/flame_gold_04.webp', height: u * 5.2),
+    // Owner 2026-11-30: the four icons were of four styles; one family of
+    // one-colour glyphs (ChatGPT PNG, `assets/ui/glyphs/flat/`), all gold.
+    final name = switch (glyph) {
+      'star' => 'star',
+      'book' => 'book',
+      'medal' => 'rosette',
+      _ => 'flame',
     };
+    return SizedBox(
+      width: u * 6.4,
+      height: u * 5.4,
+      child: Image.asset(
+        'assets/ui/glyphs/flat/$name.webp',
+        color: p.gold,
+        colorBlendMode: BlendMode.srcIn,
+        filterQuality: FilterQuality.medium,
+        fit: BoxFit.contain,
+      ),
+    );
   }
 
   @override

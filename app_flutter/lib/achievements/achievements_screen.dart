@@ -654,7 +654,7 @@ class _TabBar extends StatelessWidget {
   static const _icons = [
     'assets/ui/nav/leaderboard.svg',
     'assets/ui/nav/achievements.svg',
-    null, // coins: drawn
+    null, // points: owner's coin with a star (PNG glyph, tinted)
     'assets/ui/nav/quran.svg',
   ];
 
@@ -774,7 +774,15 @@ class _TabBar extends StatelessWidget {
               width: u * 4.8,
               height: u * 4.8,
               child: icon == null
-                  ? CustomPaint(painter: _CoinsPainter(color))
+                  // Owner 2026-11-30: the drawn coin stack was a black blob
+                  // on the selected tab; one-colour glyph, tinted.
+                  ? Image.asset(
+                      'assets/ui/glyphs/flat/coin_star.webp',
+                      color: color,
+                      colorBlendMode: BlendMode.srcIn,
+                      filterQuality: FilterQuality.medium,
+                      fit: BoxFit.contain,
+                    )
                   : SvgPicture.asset(
                       icon,
                       theme: SvgTheme(currentColor: color),
@@ -796,38 +804,6 @@ class _TabBar extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Coins glyph of the tab (3 stacked discs), drawn in code.
-class _CoinsPainter extends CustomPainter {
-  _CoinsPainter(this.color);
-  final Color color;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final w = size.width;
-    final h = size.height;
-    final disc = Paint()..color = color;
-    final gap = Paint()
-      ..color = const Color(0x66000000)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = h * 0.07;
-    final rw = w * 0.92;
-    final rh = h * 0.3;
-    for (var i = 0; i < 3; i++) {
-      final cy = h * (0.78 - i * 0.26);
-      final r = Rect.fromCenter(
-        center: Offset(w / 2, cy),
-        width: rw,
-        height: rh,
-      );
-      canvas.drawOval(r, disc);
-      canvas.drawOval(r, gap);
-    }
-  }
-
-  @override
-  bool shouldRepaint(_CoinsPainter old) => old.color != color;
 }
 
 // ---------------------------------------------------------------- carousel
