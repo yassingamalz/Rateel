@@ -1,4 +1,30 @@
-# Next session (from 2026-11-30 evening: decision page answers, flat icons, all review captures approved)
+# Next session (from 2026-11-30 night: decision page rounds 2–3, PR #99 merged, 09 updated)
+
+**State.** `master` has PR #99 (decision-page answers, flat icons). Branch **`ccr-c53a137b-cuz67c`** (from `master` b315bdd,
+pushed, no PR): round-2 answers in `DECISIONS.md`, plans `screens/notifications.md` and `docs/content/APP-INTEGRATION-PLAN.md`,
+**only real rail counts** and the **12 back hint** (chevrons, first 2 times, `?backHint=1`). `flutter/09-recitation` (PR #78):
+`master` merged in (docs conflicts: rows of both kept), analyze clean, 62 tests passed; waiting for the owner's phone test.
+Decision page https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD: round 3 (db **`plan/r3`**; r2 in `plan/r2`, r1 in `plan/owner`)
+asks notifications N1–N5, starting course from the 30 level (`lv`), content bank C1–C5.
+
+**Next (owner's priority list, `plan/r2` order)**
+1. Read `plan/r3`; owner's verdict on the APKs (review build of this branch; 09 build) → merge PR #78 when asked, then E5.
+2. Notifications (plan + r3 answers), one branch. 3. Content bank: converter + crosswalk (plan + r3 answers).
+4. Videos: a separate session on `lesson-production` (owner r2). 5. Starting course (r3 `lv`). 6. Screen sizes + golden tests,
+   image weight, light leftovers, mock data (07 sections, M07 / M09 / M10). Later: help 28, audio, icons + flames, emblems,
+   splash heartbeat, 29 critic, 11 / 27 redesign, style conflicts. Signing key: later, before release (owner r2).
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione), BACKLOG.md e SCREENS.md. Controlla la modalità GitHub (A o B). Leggi le mie
+risposte del terzo giro sulla pagina decisioni (https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD, db plan/r3) e procedi con
+la lista priorità. Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: Next session (from 2026-11-30 evening: decision page answers, flat icons, all review captures approved)
 
 **State.** `master` has the 11 / 27 headers (PR #98). Branch **`ccr-d9eab658-s7qvvu`** (from `master` 41acbcf, pushed, **not merged,
 no PR yet**) holds, all approved by the owner on the review page (every capture of the review page is now approved):
