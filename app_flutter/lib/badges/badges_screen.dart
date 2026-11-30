@@ -168,7 +168,10 @@ class _BadgesScreenState extends State<BadgesScreen>
     if (id == null || _fxId != null || !mounted) return;
     badgeEarned.value = null;
     final b = _def(id);
-    if (isEarned(b)) return;
+    // Earned elsewhere (lessons, tests, streak): played once here.
+    final from = badgeCelebrations.remove(id);
+    if (from == null && isEarned(b)) return;
+    onBadgesChanged?.call();
     setState(() {
       _fxId = id;
       _filter = BadgeFilter.all;
@@ -187,19 +190,25 @@ class _BadgesScreenState extends State<BadgesScreen>
         curve: Curves.easeOutCubic,
       );
     }
-    _fxShare0 = shareOf(b);
+    _fxShare0 = from ?? shareOf(b);
     _fx.forward(from: 0);
     // The padlock opens at 45–65% of the effect: the badge counts as earned
     // (sound, haptics) at 50%.
     await Future<void>.delayed(Duration(milliseconds: 1000));
     if (!mounted) return;
-    badgeProgress[id] = b.total;
+    celebrating = true;
+    setBadgeProgress(id, b.total); // reward added to the points (E2)
+    celebrating = false;
     Sounds.passed();
     Haptics.success();
     setState(() {});
     await _fx.forward();
     if (!mounted) return;
     setState(() => _fxId = null); // the tile glides to the earned group
+    // Another badge earned meanwhile: its turn.
+    if (badgeCelebrations.isNotEmpty) {
+      badgeEarned.value = badgeCelebrations.keys.first;
+    }
   }
 
   @override

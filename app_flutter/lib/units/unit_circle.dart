@@ -107,10 +107,12 @@ class _UnitCircleState extends State<UnitCircle> with TickerProviderStateMixin {
         }
         widget.onTap?.call();
       },
-      onLongPress: () {
-        _press.reverse();
-        widget.onLongPress?.call();
-      },
+      onLongPress: widget.onLongPress == null
+          ? null
+          : () {
+              _press.reverse();
+              widget.onLongPress?.call();
+            },
       child: AnimatedBuilder(
         animation: Listenable.merge([_press, _ripple]),
         builder: (context, _) {

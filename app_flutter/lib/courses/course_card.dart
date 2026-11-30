@@ -73,11 +73,10 @@ class _CourseCardState extends State<CourseCard> {
   /// Theme position (0 dark, 1 light), set at every build (LIGHT-THEME.md).
   AppPal _p = const AppPal(0);
 
-  // Settings «حجم الخط» (screen 23) does not apply here: course cards are fixed art compositions
-  // sized in u (owner to confirm, 2026-11-26).
+  // Settings «حجم الخط» (screen 23) applies here too (E4, owner 2026-11-30:
+  // 90–110%); the texts stay inside their art boxes.
   @override
-  Widget build(BuildContext context) =>
-      MediaQuery.withNoTextScaling(child: Builder(builder: _build));
+  Widget build(BuildContext context) => _build(context);
 
   Widget _build(BuildContext context) {
     _p = appPal(context);
@@ -298,12 +297,9 @@ class _CourseCardState extends State<CourseCard> {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(
+            LinesKeptText(
               c.title,
-              textDirection: TextDirection.rtl,
-              textAlign: TextAlign.right,
               maxLines: 2,
-              overflow: TextOverflow.ellipsis,
               style:
                   readex(
                     u * 4.4,
@@ -333,12 +329,9 @@ class _CourseCardState extends State<CourseCard> {
                     : null,
               ),
             ),
-            Text(
+            LinesKeptText(
               c.description,
-              textDirection: TextDirection.rtl,
-              textAlign: TextAlign.right,
               maxLines: 2,
-              overflow: TextOverflow.ellipsis,
               style: readex(
                 u * 3.0,
                 weight: 340,
@@ -372,7 +365,8 @@ class _CourseCardState extends State<CourseCard> {
     return [
       Positioned(
         right: u * 3.5,
-        top: pill.top,
+        // Owner, 2026-11-30 (review page, 03): the pill sits 1u higher.
+        top: pill.top! - u * 1.0,
         width: pill.width,
         height: pill.height,
         child: pill.child,
@@ -825,4 +819,71 @@ class _RimPainter extends CustomPainter {
   @override
   bool shouldRepaint(_RimPainter old) =>
       old.t != t || old.radius != radius || old.u != u || old.light != light;
+}
+
+/// Text that follows the text size of settings 23 (E4, owner 2026-11-30) but
+/// keeps the number of lines it has at 100%: on a fixed art card a bigger
+/// size must not push a title onto a second line or a description into the
+/// progress row. Grows as much as it can (up to the setting) without adding a
+/// line; right-aligned RTL, ellipsis after [maxLines].
+class LinesKeptText extends StatelessWidget {
+  const LinesKeptText(
+    this.text, {
+    super.key,
+    required this.style,
+    required this.maxLines,
+  });
+
+  final String text;
+  final TextStyle style;
+  final int maxLines;
+
+  @override
+  Widget build(BuildContext context) {
+    final scaler = MediaQuery.textScalerOf(context);
+    final target = scaler.scale(100) / 100;
+    return LayoutBuilder(
+      builder: (context, box) {
+        int lines(double k) {
+          final tp = TextPainter(
+            text: TextSpan(text: text, style: style),
+            textDirection: TextDirection.rtl,
+            textAlign: TextAlign.right,
+            maxLines: maxLines,
+            ellipsis: '…',
+            textScaler: TextScaler.linear(k),
+          )..layout(maxWidth: box.maxWidth);
+          final n = tp.computeLineMetrics().length;
+          tp.dispose();
+          return n;
+        }
+
+        var k = target;
+        if (target > 1 && box.maxWidth.isFinite) {
+          final base = lines(1);
+          if (lines(target) > base) {
+            var lo = 1.0, hi = target;
+            for (var i = 0; i < 6; i++) {
+              final mid = (lo + hi) / 2;
+              if (lines(mid) > base) {
+                hi = mid;
+              } else {
+                lo = mid;
+              }
+            }
+            k = lo;
+          }
+        }
+        return Text(
+          text,
+          textDirection: TextDirection.rtl,
+          textAlign: TextAlign.right,
+          maxLines: maxLines,
+          overflow: TextOverflow.ellipsis,
+          textScaler: TextScaler.linear(k),
+          style: style,
+        );
+      },
+    );
+  }
 }

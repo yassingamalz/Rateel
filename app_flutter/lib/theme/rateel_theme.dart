@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../core/review.dart';
 
 /// Design tokens of the glassy gamified line (dark). Every value is sampled
 /// from the ChatGPT references by the critic (docs/flutter/screens/04-side-nav/
@@ -791,7 +792,7 @@ TextStyle cairo(
 /// Review aid of the light-theme variants (owner's comparisons, 2026-11-29):
 /// `?<key>=<value>` in the web build; on the phone the default applies.
 String reviewParam(String key, String fallback) =>
-    Uri.base.queryParameters[key] ?? fallback;
+    reviewParams[key] ?? fallback;
 
 /// Theme of the whole app (LIGHT-THEME.md, 2026-11-29): follows
 /// `AppSettings.light` (settings 23, onboarding 30, the lessons' moon).

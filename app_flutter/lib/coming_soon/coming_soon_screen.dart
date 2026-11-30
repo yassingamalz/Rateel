@@ -105,11 +105,10 @@ class _ComingSoonScreenState extends State<ComingSoonScreen>
         curve: Interval(a, b, curve: curve),
       );
 
-  // Settings «حجم الخط» (screen 23) does not apply here: the title and cards are fixed art compositions
-  // sized in u (owner to confirm, 2026-11-26).
+  // Settings «حجم الخط» (screen 23) applies here too (E4, owner 2026-11-30:
+  // 90–110%); the texts stay inside their art boxes.
   @override
-  Widget build(BuildContext context) =>
-      MediaQuery.withNoTextScaling(child: Builder(builder: _build));
+  Widget build(BuildContext context) => _build(context);
 
   Widget _build(BuildContext context) {
     return LayoutBuilder(

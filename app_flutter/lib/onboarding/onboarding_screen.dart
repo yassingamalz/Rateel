@@ -1187,8 +1187,10 @@ class _Avatar extends StatelessWidget {
   Widget build(BuildContext context) {
     final ring = selected
         ? [
-            p.c(RateelColors.onbRingTop, RateelColors.onbLRing),
-            p.c(RateelColors.onbRingBottom, RateelColors.onbLRing),
+            // Light (owner, 2026-11-30, review page 30a2): the gold of the
+            // selected level card of the next step (#EBB248 → #DFA124).
+            p.c(RateelColors.onbRingTop, const Color(0xFFEBB248)),
+            p.c(RateelColors.onbRingBottom, const Color(0xFFDFA124)),
           ]
         : [
             p.c(RateelColors.onbAvatarRim, RateelColors.onbLAvatarRim),
@@ -1204,7 +1206,7 @@ class _Avatar extends StatelessWidget {
           duration: const Duration(milliseconds: 220),
           curve: Curves.easeOut,
           padding: EdgeInsets.all(
-            u * (selected ? p.d(0.7, 0.5) : p.d(0.35, 0.25)),
+            u * (selected ? 0.7 : p.d(0.35, 0.25)),
           ),
           decoration: BoxDecoration(
             shape: BoxShape.circle,
@@ -1215,9 +1217,9 @@ class _Avatar extends StatelessWidget {
             ),
             boxShadow: [
               BoxShadow(
-                color: RateelColors.onbSelGlow.withValues(
-                  alpha: selected ? p.d(0.6, 0.45) : 0,
-                ),
+                color: p
+                    .c(RateelColors.onbSelGlow, RateelColors.onbLSelGlow)
+                    .withValues(alpha: selected ? p.d(0.6, 0.55) : 0),
                 blurRadius: u * 1.8,
               ),
             ],
@@ -1226,7 +1228,8 @@ class _Avatar extends StatelessWidget {
           // picture of the chosen avatar.
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 220),
-            padding: EdgeInsets.all(u * (selected ? p.d(0.8, 0.5) : 0)),
+            // Same gap in both themes (owner, 2026-11-30).
+            padding: EdgeInsets.all(u * (selected ? 0.8 : 0)),
             decoration: BoxDecoration(
               shape: BoxShape.circle,
               color: p.c(RateelColors.onbCardMid, RateelColors.onbLFieldFill),

@@ -17,6 +17,7 @@ import '../units/unit_data.dart';
 import 'lesson_card.dart';
 import 'lesson_data.dart';
 import 'lesson_page.dart';
+import '../core/review.dart';
 
 /// Opens screen 06 for unit [unit] (index into [unitsOf]) of course
 /// [course]. The route returns `true` when the last lesson of the unit was
@@ -465,7 +466,8 @@ class _LessonsScreenState extends State<LessonsScreen>
               onTap: () => _tapLesson(i),
               // Demo until the lesson screens exist: long press on the lesson
               // in progress plays its completion.
-              onLongPress: () {
+              // Review aid (E3): review builds only.
+              onLongPress: !reviewBuild ? null : () {
                 if (i == _current) _complete(i);
               },
             ),

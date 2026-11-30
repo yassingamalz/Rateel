@@ -15,6 +15,7 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       (owner 2026-11-28, `flutter/24-29-fixes`).
 
 ## App-wide
+- [ ] **11 / 27 headers (owner, 2026-11-30): reuse the ribbon and header already in the 13 level page, no new asset**; plan first, next session.
 - [ ] **New title ribbon, dark + light, one style for 11, 27 and the 13 level page** (owner 2026-11-29; the light theme is merged: on a new branch from `master`; **the level page of 13 already has the correct reference**, the owner says which screens get it). **Not only the ribbon: the whole top part (header) of those screens moves toward the
       13 level page** (owner 2026-11-30: band, title, ornaments and spacing above the content as on the level page):
       1. crop the ribbon from `screens/13-achievements/redesign-d-level-{dark,light}.webp` (and check it against the 11 / 27
@@ -100,19 +101,21 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
 118 of 150 captures approved / confirmed, 29 to fix, 3 without verdict (03 streak 4 dark + light, 07 video light). Every screen and
 state not listed below is **approved** (dark and light), including 13 (all tabs, level pages, level-up), 28, 30 b/c light, 31
 (all states), 24, 22, 10 (question, ok, ko, partial), 25 results / fail, 23, 29, 04, 05, 06, 08. To fix, grouped:
-- [ ] **Flames** (one job): 03 chip in dark «colour too strong in the outline and the flame»; 30c dark «flame a bit darker, the
+- [ ] **Flames** (one job) — prompts F1 (dark) / F2 (light) written 2026-11-30 (`prompts/flames/images-v1.txt`, reference crops beside it); waiting for the owner's SVGs: 03 chip in dark «colour too strong in the outline and the flame»; 30c dark «flame a bit darker, the
       yellow of the logo could work»; 10 streak (dark + light) «change the flame to match the app». Together with the flames
       redesign of the light theme (one proposal, SVG).
-- [ ] **03 courses dark**: level pill «مستوى مبتدئ» slightly higher (chat).
-- [ ] **30 onboarding light, avatar selector** (`30a2-light`): same colour as the selector of the next page (level cards) and the
+- [x] **03 courses dark**: level pill «مستوى مبتدئ» slightly higher (chat). **Done 2026-11-30**: 1u higher.
+- [x] **30 onboarding light, avatar selector** (`30a2-light`) — **done 2026-11-30**: ring #EBB248 → #DFA124 as the selected level card, gap 0.8u as dark, warm glow: same colour as the selector of the next page (level cards) and the
       same gap as in the dark theme (suggestions first).
-- [ ] **02 pause menu (dark + light)**: the «?» icon (help, 28) has not the same size and look as the other two icons.
-- [ ] **07 video, light**: the buttons do not match the theme (`07-light`); the «video not available» state must match the
+- [x] **02 pause menu (dark + light)** — **done 2026-11-30**: «؟» drawn with the restart glyph's stroke and size. Was: the «?» icon (help, 28) has not the same size and look as the other two icons.
+- [x] **07 video, light** — **done 2026-11-30**: «تخطي» and the round button cream with warm gold rim and dark ink (as the lesson bar), arch recoloured cream / gold-brown in light. Was: the buttons do not match the theme (`07-light`); the «video not available» state must match the
       light theme (`07n-light`, whole panel).
-- [ ] **13 card detail sheet, light** (`13d-light`): must match the light theme (whole sheet).
-- [ ] **12 daily challenges, light**: bottom selector in light colours (chat).
+- [x] **13 card detail sheet, light** (`13d-light`) — **done 2026-11-30**: light arch panel, brown ink, light locked medal, no underline: must match the light theme (whole sheet).
+- [ ] **12 daily challenges, light**: bottom selector in light colours (chat). **Question to the owner (2026-11-30)**: which element? `12d-light` (same bottom part) was approved after this note; nothing changed yet.
 - [ ] **14 coming soon, light** (future): the dark green panel on the right could be brown.
-- [ ] **25 answer details (dark + light)**: add a **swipe gesture and arrows** to move between the questions.
+- [ ] **25 answer details: the label «الشرح:» is too close to the explanation box below it** (owner, 2026-11-30): more space
+      between the label and the box (check «إجابتك:» / «الإجابة الصحيحة:» too), at the next layout pass of 25.
+- [x] **25 answer details (dark + light)** — **done 2026-11-30**: arrows beside the card (‹ next, › previous) and swipe (left = next). Was: add a **swipe gesture and arrows** to move between the questions.
 - [ ] **11 leaderboard (all tabs) and 27 badges (all states, celebration included), dark + light**: marked to fix without notes;
       **confirmed by the owner (2026-11-30): the whole top part (header + ribbon) as the 13 level page** (App-wide items above);
       that is the only reason they are not approved.
@@ -163,7 +166,8 @@ state not listed below is **approved** (dark and light), including 13 (all tabs,
 - [ ] 31 critic not run (ask the owner); phone check of the popup and of the session (APK).
 
 ## Screen 10/10b, test lesson (approved 2026-11-26)
-- [ ] **Long press completes** a course / unit / lesson at once (review aid for testing; owner 2026-11-26: fine for
+- [x] **Long press completes** a course / unit / lesson at once: **review builds only** since 2026-11-30 (E3, `RATEEL_REVIEW`;
+      `build-apk.sh --store` builds without it). Was: review aid for testing (owner 2026-11-26: fine for
       now, **remove before release**): `courses_screen.dart` (onLongPress ≈ l. 384), `units_screen.dart` (≈ l. 452),
       `lessons_screen.dart` (≈ l. 442), and the same on the challenges of 12.
 - [x] **Test sounds to improve**: done 2026-11-27, owner picked **C8 plinkfx checkpoint** (correct) and **P7 plinkfx
@@ -180,11 +184,12 @@ state not listed below is **approved** (dark and light), including 13 (all tabs,
       examples (08). The 4 names (الحصري، المنشاوي، عبد الباسط، العفاسي) are OK **for now** (owner).
 - [x] **Light theme** changes only lesson 08 (owner OK for now; **done 2026-11-29**: every screen has its light theme, PR #84): every other screen follows it once its light design
       exists.
-- [ ] **Text size** 90–110%: course cards and screen 14 do not scale; every new screen must be checked at 110%
+- [x] **Text size** 90–110%: course cards and screen 14 scale too since 2026-11-30 (E4; card texts keep their number of lines,
+      `LinesKeptText`). Was: course cards and screen 14 do not scale; every new screen must be checked at 110%
       (`?textScale=1.1`) and opt out the same way if a fixed art layout breaks.
 - [x] **Reset progress** clears the saved progress too: done 2026-11-27 (`flutter/saved-progress`, `ProgressStore.clear`).
-- [ ] **Saved progress, still in memory only** (Claude, 2026-11-27): daily challenges and streak (12, with their midnight
-      reset), points (22 +10, 13 ledger), badges (27). Save them with `ProgressStore` when their real rules exist.
+- [x] **Saved progress**: done 2026-11-30 (E2): points + ledger, badges, daily challenges with their day (new path at midnight)
+      in `ProgressStore`; the streak was already saved by `PracticeStore`. A new learner starts from 0 (owner); `?demo=1` = old mock.
 - [ ] **Critic of 23**: the owner launches it himself when he wants.
 - [ ] Side rail with 7 items scrolls: check on small / tall phones that the gear is easy to find.
 
@@ -220,13 +225,13 @@ state not listed below is **approved** (dark and light), including 13 (all tabs,
 
 ## Screen 27, badges (approved 2026-11-27, merged into `master`; **still has placeholders**)
 Placeholders to replace before release:
-- [ ] **Mock data**: the 12 badges, their requirements, rewards and progress (4 earned, M05 34/50…) are invented (`lib/badges/badge_data.dart`) and live in memory only. Wire them to real progress (lessons, units, tests, streak, recordings): set `badgeEarned.value = id` when a requirement is reached; save progress; M09 needs screen 09 (recordings).
-- [ ] **Rewards** («5K», «100»…) are display only: add the coins to the points when real data exists.
-- [ ] **Rail count bubble** of «الإنجازات» (5) is a demo value: use the number of earned badges.
+- [ ] **Mock data**: **progress is now real and saved (2026-11-30, `progress_rewards.dart`), still to measure: M07 right ghunna answers, M09 recordings (09), M10 repeated lessons**; the list and its requirements are still Claude's. Was: the 12 badges, their requirements, rewards and progress (4 earned, M05 34/50…) are invented (`lib/badges/badge_data.dart`) and live in memory only. Wire them to real progress (lessons, units, tests, streak, recordings): set `badgeEarned.value = id` when a requirement is reached; save progress; M09 needs screen 09 (recordings).
+- [x] **Rewards** are added to the points when a badge is earned (2026-11-30, E2); «5K» and «1K» became 500 (owner).
+- [x] **Rail count bubble** of «الإنجازات» = number of earned badges, no bubble at 0 (2026-11-30, E1).
 - [x] **Celebration sound** of 27: keeps `Sounds.passed`, now P7 plinkfx level-complete (owner, 2026-11-27, with the test sounds).
-- [ ] **Review aids** to remove or keep hidden at release: `?earn=`, `?medals=`, `?section=`.
+- [x] **Review aids** only in review builds (2026-11-30, E3): `?earn=`, `?medals=`, `?section=` and every other review link.
 - [ ] **Unused kit** in the library: `blank_olive`, `blank_gold`, `l1` (locked medal) are spare.
-- [ ] Phone checks at text size 110% (`?textScale=1.1`): the detail panel text.
+- [x] Phone checks at text size 110% (`?textScale=1.1`): the detail panel text fits (2026-11-30, E4 check).
 - [ ] **More variety between the badges** (owner, 2026-11-27): today every medal is the same rosette with a different icon. Generate **other badges in other styles** (other shapes, metals, ribbons, frames), so that the user is curious to see what the next ones look like and wants to earn them. Needs: a plan of the style families (e.g. by level or theme), ChatGPT prompts (pasted in the chat, with the app screenshots and the current medals as style references), the progress-fill kit (empty medal + filled one + padlock) for each style, and a choice of which badge gets which style.
 
 ## Screen 29, profile (v1 on `flutter/29-profile-v2`, 2026-11-27; merged into `master` 2026-11-28, PR #70)
@@ -271,7 +276,9 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
       frame), A10 / A11 (tile arch as art), bar glass rims (critic v3 point 1).
 - [ ] **Decide later (owner 2026-11-29): «earned» = green** on 13 (cards, tiles, green tab of the dark cards): keep it or change it.
 - [ ] Screen 13: wire the regenerated SVG emblems for the points tab (activity P15–P18, totals P12–P14) when the owner sends them.
-- [ ] Points: one shared ledger (`userPoints`) so that 11, 22 (+10), 27 rewards and 13 read the same number; real data and saving later.
+- [ ] Points: one shared ledger (`userPoints`, `pointsLedger`): **13, the tests (10), listening (22), practice (31), challenges (12)
+      and badge rewards (27) use it and it is saved (2026-11-30, E2)**; still to read it: the leaderboard user (11) and the profile (29).
+      Video / reading lessons (no end card) add no points yet.
 - [ ] **26 points history lives in 13** (owner, 2026-11-27): the tab «النقاط» (v1 on `claude/flutter-13-achievements-xa7myj`, mock
       ledger) is screen 26; save the points with `ProgressStore` when real points exist.
 

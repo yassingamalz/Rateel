@@ -1,4 +1,46 @@
-# Next session (from 2026-11-29 late night: 13 merged into `master` with the light theme)
+# Next session (from 2026-11-30: easy wins E1–E4 done on `ccr-252cd257-79lr51`)
+
+**State.** Branch `ccr-252cd257-79lr51` (from `master` 7bf98f5, pushed, **not merged**, no PR yet) holds the easy wins **E1–E4**
+(`DECISIONS.md` 2026-11-30) and the badges / achievements wired to the real progress. A new learner starts from **zero** (owner);
+`?demo=1` loads the old mock. Review links and the completing long press need a **review build**
+(`--dart-define=RATEEL_REVIEW=true`; `build-apk.sh` default, `--store` without). `flutter analyze` clean, `flutter test` 57 passed.
+Review page republished with the new captures (5 new states to approve). APK: review build, **not sent** (owner, 2026-11-30).
+E5 waits for PR #78.
+
+Later the same day: the owner's marks of the review page fixed (03 pill, 02 «؟», 07 light, 13 detail light, 25 arrows + swipe,
+30 light avatars; `DECISIONS.md`), re-captured, verdicts reset to «to review». Flames: prompts F1 / F2 in `prompts/flames/`.
+
+**Merged into `master` (2026-11-30, owner)**: E1–E4, badges on real progress, review-page fixes (all approved on the page).
+**Next: the 11 / 27 headers as the 13 level page** (its ribbon and header, no new asset), plan first.
+
+**Open questions to the owner (2026-11-30)**
+- 12 light «bottom selector»: which element? (`12d-light`, same bottom, was approved after the note.)
+- Lesson challenges of 12: complete the open «lesson» challenge automatically when any lesson is finished (as practice does)?
+- Leaderboard 11 / profile 29: read the real points (the user row would drop to the bottom of the mock list) or keep the mock
+  until a backend exists?
+- M08 = course 1 «النون والميم المشددتان»? Points also for repeated lessons? (🟡 rows in `DECISIONS.md`)
+
+**Next**
+1. Owner's verdict on the new captures; PR of this branch into `master` when asked.
+2. **Wire the content bank** (`docs/content/`, already in `master`): ~1380 draft questions over 95 editorial topics (singleChoice 903,
+   trueFalse 267, matching 88, multipleChoice 45, audio 24, tapVerseSpan 23, visual 22…); none approved yet (editorial_draft,
+   blocked_until_*). Needs a plan and the owner's yes: topic → app course / unit map (curriculum scheme A vs the 12 app courses),
+   a generator to the app's test JSON (`assets/data/test/`), random stratified selection per attempt (`CONTENT-HANDOFF.md`), which
+   statuses are shown (review builds only?), new question types (matching, tap verse) as separate screens.
+3. Then the earlier list below (title ribbon / 11-27 headers, light leftovers, 09…).
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione) e BACKLOG.md. Controlla la modalità GitHub (A o B). Gli easy win E1–E4 sono sul
+branch ccr-252cd257-79lr51 (non ancora in master). Ti do le risposte alle domande aperte; poi il piano per collegare la banca di
+domande di docs/content ai test dell'app. Prima mostrami il piano e aspetta il mio sì. Chiedimi prima di lanciare il critic.
+Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: hand-off of 2026-11-30 morning (before the easy wins)
 
 **State.** `master` holds every screen up to 31, the **light theme of the whole app** (PR #84) and **screen 13 achievements**
 (redesign v2, merged with `master` on its branch, conflicts solved: `badges_screen.dart` keeps 13's public `ArchPanelPainter`

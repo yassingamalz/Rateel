@@ -3,10 +3,12 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'badges/badge_data.dart';
+import 'achievements/achievement_data.dart';
 import 'achievements/achievements_flow.dart';
 import 'achievements/achievements_screen.dart';
 import 'achievements/level_screen.dart';
 import 'gamification/points.dart';
+import 'gamification/progress_rewards.dart';
 import 'challenges/challenge_data.dart';
 import 'coming_soon/coming_soon_screen.dart';
 import 'core/app_settings.dart';
@@ -36,38 +38,39 @@ import 'lessons/reading_lesson_page.dart';
 import 'lessons/test_lesson_page.dart';
 import 'lessons/video_lesson_page.dart';
 import 'units/unit_data.dart';
+import 'core/review.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // Review aid: `?slow=10` (web) plays every animation 10× slower.
-  final slow = double.tryParse(Uri.base.queryParameters['slow'] ?? '');
+  final slow = double.tryParse(reviewParams['slow'] ?? '');
   if (slow != null && slow > 0) timeDilation = slow;
   // Review aid: `?complete=0` plays the completion of course 0 on start
   // (the lesson flow sets this when screens 05–07 exist).
   courseCompleted.value = int.tryParse(
-    Uri.base.queryParameters['complete'] ?? '',
+    reviewParams['complete'] ?? '',
   );
   // Review aid: `?cards=classic|green|gold|abstract|emblem` switches the card style.
-  final cards = Uri.base.queryParameters['cards'];
+  final cards = reviewParams['cards'];
   if (cards != null) cardArtSet = cards == 'classic' ? null : cards;
   // Review aids (screen 05): `?units=0` opens the units of course 0,
   // `?unit=2` makes unit 2 the one in progress, `?completeUnit=0` plays the
   // completion of unit 0 on start.
-  LearnFlow.startUnits = int.tryParse(Uri.base.queryParameters['units'] ?? '');
-  final startUnit = int.tryParse(Uri.base.queryParameters['unit'] ?? '');
+  LearnFlow.startUnits = int.tryParse(reviewParams['units'] ?? '');
+  final startUnit = int.tryParse(reviewParams['unit'] ?? '');
   if (LearnFlow.startUnits != null && startUnit != null) {
     unitsProgressOf(LearnFlow.startUnits!).current = startUnit;
   }
   lockSize =
-      double.tryParse(Uri.base.queryParameters['lock'] ?? '') ?? lockSize;
+      double.tryParse(reviewParams['lock'] ?? '') ?? lockSize;
   unitCompleted.value = int.tryParse(
-    Uri.base.queryParameters['completeUnit'] ?? '',
+    reviewParams['completeUnit'] ?? '',
   );
   // Review aids (screen 06): `?lessons=0,1` opens the lessons of unit 1 of
   // course 0 (its units screen below it), `?lessonDone=2` marks 2 lessons
   // done, `?completeLesson=2` plays the completion of lesson 2 on start,
   // `?origScale=1.35` tries another card scale.
-  final lp = (Uri.base.queryParameters['lessons'] ?? '').split(',');
+  final lp = (reviewParams['lessons'] ?? '').split(',');
   if (lp.length == 2) {
     final c = int.tryParse(lp[0]);
     final u = int.tryParse(lp[1]);
@@ -76,7 +79,7 @@ Future<void> main() async {
       LearnFlow.startLessons = (c, u);
       final up = unitsProgressOf(c);
       if (startUnit == null) up.current = u;
-      final done = int.tryParse(Uri.base.queryParameters['lessonDone'] ?? '');
+      final done = int.tryParse(reviewParams['lessonDone'] ?? '');
       if (done != null) {
         final id = unitsOf(c)[u].id;
         setLessonsDone(id, done);
@@ -86,25 +89,25 @@ Future<void> main() async {
   }
   // Review aid (screen 02): `?steps=16` steps in the placeholder lesson.
   placeholderSteps =
-      int.tryParse(Uri.base.queryParameters['steps'] ?? '') ?? placeholderSteps;
+      int.tryParse(reviewParams['steps'] ?? '') ?? placeholderSteps;
   startCompleteLesson = int.tryParse(
-    Uri.base.queryParameters['completeLesson'] ?? '',
+    reviewParams['completeLesson'] ?? '',
   );
   // Review aids (screen 07): `?openLesson=0` opens that lesson on start,
   // `?video=demo|none`, `?videoAt=0.37`.
-  startOpenLesson = int.tryParse(Uri.base.queryParameters['openLesson'] ?? '');
-  videoMode = Uri.base.queryParameters['video'];
+  startOpenLesson = int.tryParse(reviewParams['openLesson'] ?? '');
+  videoMode = reviewParams['video'];
   videoStartAt =
-      double.tryParse(Uri.base.queryParameters['videoAt'] ?? '') ?? 0;
-  lessonLockPos = Uri.base.queryParameters['lessonLock'] ?? lessonLockPos;
-  courseLockLight = Uri.base.queryParameters['courseLock'] ?? courseLockLight;
+      double.tryParse(reviewParams['videoAt'] ?? '') ?? 0;
+  lessonLockPos = reviewParams['lessonLock'] ?? lessonLockPos;
+  courseLockLight = reviewParams['courseLock'] ?? courseLockLight;
   lessonLockColor =
-      Uri.base.queryParameters['lessonLockColor'] ?? lessonLockColor;
+      reviewParams['lessonLockColor'] ?? lessonLockColor;
   origScale =
-      double.tryParse(Uri.base.queryParameters['origScale'] ?? '') ?? origScale;
+      double.tryParse(reviewParams['origScale'] ?? '') ?? origScale;
   // Review aids (screen 08): `?readTheme=light`, `?verse=3`, `?rules=1`,
   // `?fontMenu=1` (with `?lessons=0,1&openLesson=0`).
-  final q = Uri.base.queryParameters;
+  final q = reviewParams;
   readingStartLight = q['readTheme'] == 'light';
   readingStartVerse = int.tryParse(q['verse'] ?? '') ?? 0;
   readingStartRules = q['rules'] == '1';
@@ -140,11 +143,18 @@ Future<void> main() async {
   dailyStreak.value = int.tryParse(q['streak'] ?? '') ?? 0;
   // Review aid (screen 11): `?section=3` opens the leaderboard on start.
   SideNavScaffold.startSection =
-      int.tryParse(Uri.base.queryParameters['section'] ?? '') ?? 0;
+      int.tryParse(reviewParams['section'] ?? '') ?? 0;
   // Review aids (screen 13): `?section=4` opens the achievements,
   // `?achTab=badges|points|collection`, `?points=950` sets the points,
   // `?pointsTo=950` sets them once open (plays the level-up), `?level=3` opens
   // the level page.
+  // Review aid (E2): `?demo=1` loads the old mock (511 points and the
+  // Angular ledger, 4 badges earned, M05 34/50…); a new learner starts at 0.
+  if (q['demo'] == '1') {
+    loadPointsDemo();
+    loadBadgesDemo();
+    loadAchievementsDemo();
+  }
   final startPoints = int.tryParse(q['points'] ?? '');
   if (startPoints != null) debugSetPoints(startPoints);
   AchievementsScreen.startTab = q['achTab'];
@@ -190,7 +200,7 @@ Future<void> _initialize(BuildContext context) async {
   ]);
   await AppSettings.load();
   // Review aid: `?theme=light` starts in the light theme.
-  if (Uri.base.queryParameters['theme'] == 'light') {
+  if (reviewParams['theme'] == 'light') {
     AppSettings.light.value = true;
   }
   // The learner's progress saved on the device (before the courses screen).
@@ -199,9 +209,13 @@ Future<void> _initialize(BuildContext context) async {
   // onboarding opens after the splash.
   await UserProfile.load();
   await PracticeStore.load();
+  // Daily challenges of another day (or `?today=`): a new path.
+  syncChallengeDay();
+  // Badges and achievements follow the progress (streak loaded now).
+  updateRewardsFromProgress();
   await HelpStore.load();
   // Review aid (screen 23): `?textScale=1.2` tries the text size setting.
-  final ts = double.tryParse(Uri.base.queryParameters['textScale'] ?? '');
+  final ts = double.tryParse(reviewParams['textScale'] ?? '');
   if (ts != null) AppSettings.textScale.value = ts;
 }
 
@@ -263,6 +277,15 @@ class _Root extends StatefulWidget {
 
 class _RootState extends State<_Root> {
   late bool _onboarding = UserProfile.review || !UserProfile.onboarded.value;
+
+  // Back to the front after midnight: today's challenges start again (E2).
+  final _life = AppLifecycleListener(onResume: syncChallengeDay);
+
+  @override
+  void dispose() {
+    _life.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) => AnimatedSwitcher(

@@ -13,6 +13,7 @@ import '../units/unit_data.dart';
 import '../units/units_screen.dart';
 import 'course_card.dart';
 import 'course_data.dart';
+import '../core/review.dart';
 
 /// Screen 03, courses / learning paths (docs/flutter/screens/03-courses.md).
 ///
@@ -394,7 +395,8 @@ class _CoursesScreenState extends State<CoursesScreen>
                     number: i + 1,
                     widthU: g.cardW / g.u,
                     heightU: g.cardH / g.u,
-                    onLongPress: () {
+                    // Review aid (E3): review builds only.
+                    onLongPress: !reviewBuild ? null : () {
                       // Demo until screens 05–07 exist: long press on the
                       // course in progress plays the completion sequence.
                       if (i == _current) courseCompleted.value = i;

@@ -10,6 +10,7 @@ import '../lessons/test_lesson_page.dart' show LessonButton, LessonBtnGlyph;
 import '../theme/rateel_theme.dart';
 import 'practice_session.dart';
 import 'practice_store.dart';
+import '../core/review.dart';
 
 /// Screen 31, daily practice (owner's references
 /// `screens/31-daily-practice/reference-a-practice-{dark,light}.webp`, plan
@@ -114,7 +115,7 @@ class _PracticeScreenState extends State<PracticeScreen>
   );
 
   /// Review aid `?practiceSession=1`: the session opens on start.
-  static bool openOnStart = Uri.base.queryParameters['practiceSession'] == '1';
+  static bool openOnStart = reviewParams['practiceSession'] == '1';
 
   @override
   void initState() {

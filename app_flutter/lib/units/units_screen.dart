@@ -14,6 +14,7 @@ import '../lessons/lesson_data.dart';
 import '../lessons/lessons_screen.dart';
 import 'unit_circle.dart';
 import 'unit_data.dart';
+import '../core/review.dart';
 
 /// Opens screen 05 for course [course]: the courses screen fades back and
 /// the units screen grows in (Angular: the page slid in from the left).
@@ -458,7 +459,8 @@ class _UnitsScreenState extends State<UnitsScreen>
                 lockShake: shake,
                 filling: i == _completing && _fill.isAnimating,
                 onTap: () => _tapUnit(i),
-                onLongPress: () {
+                // Review aid (E3): review builds only.
+                onLongPress: !reviewBuild ? null : () {
                   // Demo until screens 06–07 exist: long press on the unit in
                   // progress plays its completion.
                   if (i == _current) unitCompleted.value = i;

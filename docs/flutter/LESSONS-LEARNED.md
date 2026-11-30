@@ -100,3 +100,7 @@ commit whenever the owner corrects the way of working. Newest at the bottom of e
   KVM): capture the web build at the owner's phone size (the owner's screenshots are **2400×1080**, DPR 2.625, with an
   **80 px black camera cut-out** on the left: app area ≈ 884×411 logical), same fonts and assets (checked 2026-11-29 on 03 dark:
   mean difference ~4/255 per pixel against the owner's phone screenshot, layout identical), and say what can still differ (native splash, video player, system bars / camera cut-out, sounds).
+- **Review aids need a review build** (2026-11-30, E3): build the web app for captures with `--dart-define=RATEEL_REVIEW=true`,
+  or every `?…` link is ignored (blank captures of the wrong screen). APKs from `build-apk.sh` are review builds unless `--store`.
+- **A new learner starts at zero** (owner, 2026-11-30): points, badges and achievements are real and saved; captures of 13 / 27
+  that need the old mock add `?demo=1`.

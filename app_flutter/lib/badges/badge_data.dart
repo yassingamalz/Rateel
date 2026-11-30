@@ -6,6 +6,8 @@ library;
 
 import 'package:flutter/foundation.dart';
 
+import '../gamification/points.dart';
+
 enum BadgeFilter { all, earned, locked }
 
 class BadgeDef {
@@ -15,7 +17,7 @@ class BadgeDef {
     required this.description,
     required this.reward,
     required this.total,
-    required this.start,
+    required this.demo,
   });
 
   /// 1…12: medal `assets/ui/badges/m<nn>.webp`.
@@ -23,12 +25,17 @@ class BadgeDef {
   final String name;
   final String description;
 
-  /// Coins, as shown («5K»).
+  /// Points added when the badge is earned, as shown. The owner's choice of
+  /// 2026-11-30: the old «5K» and «1K» became 500 (a real 5000 would jump
+  /// from level 3 to 8).
   final String reward;
 
-  /// Target of the requirement, and the mock value it starts from.
+  /// Target of the requirement, and the old mock progress (review aid
+  /// `?demo=1`; a new learner starts from 0).
   final int total;
-  final int start;
+  final int demo;
+
+  int get rewardPoints => int.tryParse(reward) ?? 0;
 
   String get code => 'm${id.toString().padLeft(2, '0')}';
 }
@@ -40,7 +47,7 @@ const badges = <BadgeDef>[
     description: 'أكمل أول 5 دروس',
     reward: '50',
     total: 5,
-    start: 5,
+    demo: 5,
   ),
   BadgeDef(
     id: 2,
@@ -48,7 +55,7 @@ const badges = <BadgeDef>[
     description: 'أكمل وحدة كاملة من أي مقرر',
     reward: '100',
     total: 1,
-    start: 1,
+    demo: 1,
   ),
   BadgeDef(
     id: 3,
@@ -56,7 +63,7 @@ const badges = <BadgeDef>[
     description: 'أكمل 10 دروس استماع',
     reward: '200',
     total: 10,
-    start: 10,
+    demo: 10,
   ),
   BadgeDef(
     id: 4,
@@ -64,15 +71,15 @@ const badges = <BadgeDef>[
     description: 'أكمل مقرر مخارج الحروف',
     reward: '500',
     total: 1,
-    start: 1,
+    demo: 1,
   ),
   BadgeDef(
     id: 5,
     name: 'قارئ متقدم',
     description: 'أتمم 50 درسًا في أساسيات التجويد',
-    reward: '5K',
+    reward: '500',
     total: 50,
-    start: 34,
+    demo: 34,
   ),
   BadgeDef(
     id: 6,
@@ -80,7 +87,7 @@ const badges = <BadgeDef>[
     description: 'تعلّم 7 أيام متتالية',
     reward: '300',
     total: 7,
-    start: 4,
+    demo: 4,
   ),
   BadgeDef(
     id: 7,
@@ -88,15 +95,15 @@ const badges = <BadgeDef>[
     description: 'أجب إجابة صحيحة عن 20 سؤالًا في الغنة',
     reward: '300',
     total: 20,
-    start: 6,
+    demo: 6,
   ),
   BadgeDef(
     id: 8,
     name: 'محترف الأحكام',
     description: 'أكمل مقرر أحكام النون والميم',
-    reward: '1K',
+    reward: '500',
     total: 1,
-    start: 0,
+    demo: 0,
   ),
   BadgeDef(
     id: 9,
@@ -104,7 +111,7 @@ const badges = <BadgeDef>[
     description: 'سجّل 10 تلاوات',
     reward: '500',
     total: 10,
-    start: 0,
+    demo: 0,
   ),
   BadgeDef(
     id: 10,
@@ -112,7 +119,7 @@ const badges = <BadgeDef>[
     description: 'أعد 10 دروس مكتملة',
     reward: '300',
     total: 10,
-    start: 2,
+    demo: 2,
   ),
   BadgeDef(
     id: 11,
@@ -120,7 +127,7 @@ const badges = <BadgeDef>[
     description: 'احصل على علامة كاملة في 5 اختبارات',
     reward: '300',
     total: 5,
-    start: 1,
+    demo: 1,
   ),
   BadgeDef(
     id: 12,
@@ -128,18 +135,103 @@ const badges = <BadgeDef>[
     description: 'أكمل جميع المقررات',
     reward: '500',
     total: 12,
-    start: 0,
+    demo: 0,
   ),
 ];
 
-/// Progress of every badge by id. In memory only (mock) until progress is
-/// saved for real; «reset progress» (settings) will clear it with the rest.
-final Map<int, int> badgeProgress = {for (final b in badges) b.id: b.start};
+/// Progress of every badge by id (0 for a new learner, owner 2026-11-30).
+/// Saved with the progress (`ProgressStore`); change it with
+/// [setBadgeProgress] so that the reward, the earned count and the saving
+/// follow.
+final Map<int, int> badgeProgress = {for (final b in badges) b.id: 0};
 
 bool isEarned(BadgeDef b) => (badgeProgress[b.id] ?? 0) >= b.total;
 
 double shareOf(BadgeDef b) =>
     ((badgeProgress[b.id] ?? 0) / b.total).clamp(0.0, 1.0);
+
+/// Number of earned badges: the count bubble of «الإنجازات» in the side rail
+/// (E1, owner 2026-11-30).
+final earnedBadgeCount = ValueNotifier<int>(0);
+
+/// Called after every change of a badge (the progress store saves).
+VoidCallback? onBadgesChanged;
+
+void _recount() =>
+    earnedBadgeCount.value = badges.where(isEarned).length;
+
+/// Sets the progress of badge [id]; the first time it reaches its target the
+/// reward is added to the points (E2).
+void setBadgeProgress(int id, int value) {
+  final b = badges.where((e) => e.id == id).firstOrNull;
+  if (b == null) return;
+  final was = isEarned(b);
+  final before = shareOf(b);
+  badgeProgress[id] = value.clamp(0, b.total);
+  if (!was && isEarned(b)) {
+    awardPoints(b.rewardPoints, 'وسام ${b.name}', kind: PointsKind.bonus);
+    // Earned away from screen 27: its celebration plays when 27 opens (or at
+    // once if it is open), from the progress it had.
+    if (!celebrating) {
+      badgeCelebrations[id] = before;
+      badgeEarned.value = id;
+    }
+  }
+  _recount();
+  onBadgesChanged?.call();
+}
+
+/// True while screen 27 itself completes a badge (its own celebration).
+bool celebrating = false;
+
+/// Badges earned but not celebrated yet on screen 27: id → the share the
+/// medal had before (where its fill starts). Saved with the progress.
+final Map<int, double> badgeCelebrations = {};
+
+/// Saved form: `{id: progress}`.
+Map<String, int> badgesToJson() => {
+  for (final e in badgeProgress.entries)
+    if (e.value > 0) '${e.key}': e.value,
+};
+
+/// Saved form of [badgeCelebrations].
+Map<String, double> celebrationsToJson() => {
+  for (final e in badgeCelebrations.entries) '${e.key}': e.value,
+};
+
+void celebrationsFromJson(Map<String, dynamic> j) {
+  badgeCelebrations.clear();
+  j.forEach((k, v) {
+    final id = int.tryParse(k);
+    if (id != null && v is num) badgeCelebrations[id] = v.toDouble();
+  });
+  if (badgeCelebrations.isNotEmpty) {
+    badgeEarned.value = badgeCelebrations.keys.first;
+  }
+}
+
+void badgesFromJson(Map<String, dynamic> j) {
+  for (final b in badges) {
+    final v = j['${b.id}'];
+    badgeProgress[b.id] = v is num ? v.toInt().clamp(0, b.total) : 0;
+  }
+  _recount();
+}
+
+/// Back to a new learner (settings «إعادة ضبط التقدم»).
+void resetBadges() {
+  badgesFromJson(const {});
+  badgeCelebrations.clear();
+  badgeEarned.value = null;
+}
+
+/// Review aid `?demo=1`: the old mock progress (4 earned, M05 34/50…).
+void loadBadgesDemo() {
+  for (final b in badges) {
+    badgeProgress[b.id] = b.demo;
+  }
+  _recount();
+}
 
 /// The badge the app has just given (id), played once by the screen: the
 /// celebration of the first time. The lessons / tests will set it when the

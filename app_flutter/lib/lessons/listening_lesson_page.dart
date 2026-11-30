@@ -18,6 +18,7 @@ import 'practice_part.dart';
 import '../practice/practice_reminder.dart' show practiceReminderOpen;
 import 'reading_data.dart' show readingLight, TajweedColors;
 import 'reading_lesson_page.dart' show readingStartLight, ReadMetrics;
+import '../gamification/points.dart';
 
 /// Review aids (screen 22): `?listenQ=2` opens question 2 (0-based),
 /// `?listenPick=0` selects that option, `?listenState=ok|ko` shows the
@@ -811,6 +812,8 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
     ]);
     // Screen 24: points and right answers (the «passed» sound has played).
     final c = _content;
+    // E2: the points of the lesson go to the shared points (13).
+    awardPoints(_points, 'درس: ${widget.lesson.title}');
     final choice =
         await _shell.currentState?.finish(
           LessonEndResult.answers(

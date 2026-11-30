@@ -15,6 +15,7 @@ import '../lessons/test_data.dart';
 import '../lessons/test_lesson_page.dart';
 import '../units/unit_data.dart';
 import 'practice_store.dart';
+import '../gamification/points.dart';
 
 /// Size of one session (owner, 2026-11-28, Q4: fixed for v1; variable with the
 /// user's progress later, BACKLOG).
@@ -220,6 +221,8 @@ class _SessionHostState extends State<_SessionHost> {
         points += p.points;
       }
       PracticeStore.markDoneToday();
+      // E2: the points of the practice go to the shared points (13).
+      awardPoints(points, 'التدريب اليومي', kind: PointsKind.bonus);
       final choice =
           await _shell.currentState?.finish(
             LessonEndResult.answers(
