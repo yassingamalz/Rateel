@@ -46,10 +46,33 @@ List<BankItem> pickQuestions(
   required math.Random random,
   bool includeDrafts = false,
 }) {
-  final pool = [
+  final all = [
     for (final q in bank)
       if (includeDrafts || q.approved) q,
-  ]..shuffle(random);
+  ];
+  // Unseen questions first (spread and family rules among them); seen ones
+  // only fill what is missing.
+  final unseen = [
+    for (final q in all)
+      if (!lastSeen.containsKey(q.id)) q,
+  ];
+  final first = _pick(unseen, count, lastSeen, random);
+  if (first.length >= count) return first;
+  final taken = {for (final q in first) q.id};
+  final rest = [
+    for (final q in all)
+      if (!taken.contains(q.id)) q,
+  ];
+  return [...first, ..._pick(rest, count - first.length, lastSeen, random)];
+}
+
+List<BankItem> _pick(
+  List<BankItem> source,
+  int count,
+  Map<String, int> lastSeen,
+  math.Random random,
+) {
+  final pool = [...source]..shuffle(random);
   if (pool.isEmpty) return const [];
   // Freshness first: unseen (−1), then older attempts.
   pool.sort((a, b) => (lastSeen[a.id] ?? -1).compareTo(lastSeen[b.id] ?? -1));
