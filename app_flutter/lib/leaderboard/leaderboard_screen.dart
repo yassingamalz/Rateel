@@ -1527,8 +1527,13 @@ class LeaderRibbon extends StatelessWidget {
     this.sagScale = 1,
     this.centre,
     this.stretchX = 1,
+    this.fitTo,
   });
   final double u;
+
+  /// A longer title shrinks to this title's width (shared header: 13's
+  /// «المستوى الثالث», the longest that fits the front panel).
+  final String? fitTo;
 
   /// Title arched in the ribbon (screen 27 reuses the ribbon: «الأوسمة»).
   final String title;
@@ -1571,6 +1576,7 @@ class LeaderRibbon extends StatelessWidget {
             sagScale: sagScale,
             centre: centre ?? titleCenter,
             stretchX: stretchX,
+            fitTo: fitTo,
           ),
         ),
       ],
@@ -1593,8 +1599,10 @@ class _RibbonTitle extends CustomPainter {
     required this.sagScale,
     required this.centre,
     this.stretchX = 1,
+    this.fitTo,
   });
   final String title;
+  final String? fitTo;
   final double u;
   final double dpr;
   final List<Color> colors;
@@ -1610,7 +1618,27 @@ class _RibbonTitle extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final fs = u * 5.9 * scale;
+    var fs = u * 5.9 * scale;
+    // Long titles (levels 5–12, owner 2026-11-30: «with two words it looks
+    // bad») shrink to the width of [fitTo] so they stay on the ribbon's
+    // front panel instead of running onto the folds.
+    final fit = fitTo;
+    if (fit != null) {
+      double width(String t) => (TextPainter(
+        text: TextSpan(
+          text: t,
+          style: TextStyle(
+            fontFamily: 'ReadexPro',
+            fontSize: fs,
+            height: 1.25,
+            fontVariations: const [FontVariation('wght', 680)],
+          ),
+        ),
+        textDirection: TextDirection.rtl,
+      )..layout()).width;
+      final wt = width(title), wf = width(fit);
+      if (wt > wf) fs *= wf / wt;
+    }
     final tp = TextPainter(
       text: TextSpan(
         text: title,
@@ -1633,7 +1661,7 @@ class _RibbonTitle extends CustomPainter {
     final pad = u * 1.5;
     final w = tp.width + pad * 2;
     final h = tp.height + pad * 2;
-    final key = Object.hash(u, dpr, scale, shadow, Object.hashAll(colors));
+    final key = Object.hash(u, dpr, fs, shadow, Object.hashAll(colors));
     if (_image == null || _imageKey != key || _imageTitle != title) {
       final rec = ui.PictureRecorder();
       final c = Canvas(rec)..scale(dpr);
@@ -1702,6 +1730,7 @@ class _RibbonTitle extends CustomPainter {
       old.sagScale != sagScale ||
       old.centre != centre ||
       old.stretchX != stretchX ||
+      old.fitTo != fitTo ||
       old.shadow != shadow ||
       old.colors != colors;
 }

@@ -124,6 +124,7 @@ class PageHeader extends StatelessWidget {
                   child: LeaderRibbon(
                     u: u * 0.85,
                     title: title,
+                    fitTo: 'المستوى الثالث', // longest on the front panel
                     titleScale: light ? 1.03 : 1.06, // critic v4
                     // follows the band's centre line (measured)
                     sagScale: titleSag,
