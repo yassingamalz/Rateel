@@ -113,7 +113,7 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
 - [ ] **Screen-size check of the whole app** (owner, 2026-11-29): every screen on several screen sizes and ratios (small and
       large phones, 16:9 to 21:9, tablets 4:3, text size 90–110%), dark + light; list what overflows, is cut or badly scaled, and
       fix it. Captures for the owner as in the visual review page.
-- [ ] **Review captures at the phone's real resolution** (2026-11-29): the first review page used 2000×900; the owner's phone gives
+- [x] **Review captures at the phone's real resolution** (2026-11-29; **done 2026-11-30**, page v2): the first review page used 2000×900; the owner's phone gives
       2400×1080 (DPR 2.625, 80 px cut-out). Same layout, so the owner's marks (stored as 0–1 fractions) stay valid; re-capture at
       2400×1080 with `capture-review.js` at the next republish, **not while the owner is reviewing**.
 - [ ] **Golden tests** (owner, 2026-11-29, plan): (1) the **screen-size check**: golden images of every screen on several sizes
