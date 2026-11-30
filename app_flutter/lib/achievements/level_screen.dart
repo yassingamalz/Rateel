@@ -4,13 +4,14 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../badges/badges_screen.dart'
-    show BadgeProgressBar, DragScroll, GoldDivider, GoldSubtitle;
+    show BadgeProgressBar, DragScroll, GoldDivider;
 import '../core/app_settings.dart';
 import '../core/haptics.dart';
+import '../core/page_header.dart';
 import '../courses/course_data.dart';
 import '../gamification/points.dart';
 import '../leaderboard/leaderboard_screen.dart'
-    show GoldRimPainter, LeaderRibbon, ribbonAsset;
+    show GoldRimPainter, ribbonAsset;
 import '../lessons/lesson_data.dart';
 import '../lessons/lesson_decor.dart' show LessonPal;
 import '../practice/practice_screen.dart' show practiceLightBg;
@@ -127,102 +128,18 @@ class _LevelScreenState extends State<LevelScreen>
           builder: (context, _) => Stack(
             clipBehavior: Clip.none,
             children: [
-              // Background of 30 / 31 / 13 (redesign-d: gold oval, corners,
-              // wave), the mosque at the left of the ribbon.
+              // Shared top part (background, mosque, ribbon, subtitle): the
+              // reference of 11 / 27 too (owner 2026-11-30).
               Positioned.fill(
-                key: const ValueKey('bg'),
-                child: RepaintBoundary(
-                  child: p.t > 0.5
-                      ? Image(
-                          image: AssetImage(practiceLightBg),
-                          fit: BoxFit.fill,
-                        )
-                      : const Image(
-                          image: AssetImage(
-                            'assets/ui/coming_soon/background.webp',
-                          ),
-                          fit: BoxFit.fill,
-                          color: RateelColors.soonBgTone,
-                          colorBlendMode: BlendMode.modulate,
-                        ),
-                ),
-              ),
-              // Mosque x 380–530 px, y 15–150 (redesign-d).
-              Positioned(
-                key: const ValueKey('mosque'),
-                left: u * 40.6,
-                top: u * 1.4,
-                width: u * 26,
-                height: u * 26 * 542 / 900,
-                child: Opacity(
-                  opacity: _iv(0, 0.35),
-                  child: ShaderMask(
-                    blendMode: BlendMode.dstIn,
-                    shaderCallback: (r) => const LinearGradient(
-                      begin: Alignment.topCenter,
-                      end: Alignment.bottomCenter,
-                      stops: [0.72, 0.95],
-                      colors: [Color(0xFF000000), Color(0x00000000)],
-                    ).createShader(r),
-                    child: Image.asset(
-                      'assets/ui/decor/mosque.webp',
-                      fit: BoxFit.contain,
-                      color: p.c(
-                        RateelColors.achMosque,
-                        RateelColors.pracLMosque,
-                      ),
-                      colorBlendMode: BlendMode.srcIn,
-                    ),
-                  ),
-                ),
-              ),
-              Positioned(
-                key: const ValueKey('ribbon'),
-                left:
-                    (w - u * 76) / 2 +
-                    u * 7.5, // critic v4: clear of the mosque
-                top: u * 2.5 - u * 2 * (1 - _iv(0, 0.3, Curves.easeOutBack)),
-                width: u * 76,
-                height: u * 12.0,
-                child: Opacity(
-                  opacity: _iv(0, 0.2),
-                  child: RepaintBoundary(
-                    // Owner 2026-11-29: the title arched along the ribbon and
-                    // filling it as the reference (both themes).
-                    child: LeaderRibbon(
-                      u: u * 0.85,
-                      title: levelName(widget.level),
-                      // Critic v3: the reference's ends sit 0.3–0.4u lower
-                      // (sag ×1.4) and the title is wider.
-                      titleScale: p.t > 0.5 ? 1.03 : 1.06, // critic v4
-                      sagScale:
-                          1.75, // follows the band's centre line (measured)
-                      stretchX: p.t > 0.5 ? 1.15 : 1.06,
-                      asset: p.t > 0.5
-                          ? 'assets/ui/achievements/ribbon_light.webp'
-                          : ribbonAsset,
-                      titleColors: p.t > 0.5
-                          ? const [Color(0xFF6A3E12), Color(0xFF4A2A0C)]
-                          : null,
-                      titleShadow: p.t < 0.5,
-                      centre: p.t > 0.5 ? 0.424 : 0.427, // owner review 7: measured, text centre ≈ band centre + 2px as the reference
-                    ),
-                  ),
-                ),
-              ),
-              Positioned(
-                key: const ValueKey('subtitle'),
-                left: u * 15,
-                right: 0,
-                top: u * 14.8,
-                height: u * 4.4,
-                child: Opacity(
-                  opacity: _iv(0.05, 0.35),
-                  child: GoldSubtitle(
-                    u: u,
-                    text: course?.description ?? 'دروس هذا المستوى',
-                    color: p.t > 0.5 ? RateelColors.pracLInk : null,
-                  ),
+                key: const ValueKey('header'),
+                child: PageHeader(
+                  u: u,
+                  light: p.t > 0.5,
+                  entry: _entry.value,
+                  title: levelName(widget.level),
+                  subtitle: course?.description ?? 'دروس هذا المستوى',
+                  subtitleColor: p.t > 0.5 ? RateelColors.pracLInk : null,
+                  titleLift: 0.6, // owner 2026-11-30: as 11 / 27
                 ),
               ),
               Positioned(

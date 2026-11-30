@@ -1,4 +1,34 @@
-# Next session (from 2026-11-30: easy wins E1–E4 done on `ccr-252cd257-79lr51`)
+# Next session (from 2026-11-30 evening: 11 / 27 headers as the 13 level page on `ccr-5f8fcedf-71byeu`)
+
+**State.** Branch `ccr-5f8fcedf-71byeu` (from `master` 9a4c7a8, pushed, **not merged**, no PR yet): the top part of **11** and
+**27** is now the 13 level page's (shared `PageHeader`, `lib/core/page_header.dart`; `DECISIONS.md` 2026-11-30). 13 level page
+pixel-identical; 11 side tabs, panels and sizes unchanged (owner). `flutter analyze` clean, `flutter test` 57 passed. Review page
+(https://claude.ai/artifact/TFtHCL7w9mUf1xs7wZ1E99) republished: the 18 captures of 11 / 27 (dark + light), verdicts reset to
+«to review». Then the ribbon titles (owner's notes): arch per title (11 / 13 sag 1.75, 27 1.2, owner's variants 4 / 6) and lifted 0.6u on 11, 27 and 13; re-captured. The owner approved 11 / 27 on the page (second version); 13l / 13l3 to review.
+No critic (owner not asked yet), no APK.
+
+**Next**
+1. **Approved by the owner (2026-11-30)**: 11 / 27 headers, ribbon titles, 13 level pages, long level titles. PR of this branch into
+   `master` when the owner asks.
+2. **Open questions to the owner** (the owner reminds them): lesson challenge of 12 completed automatically by any lesson? real points in
+   leaderboard 11 and profile 29 (or mock until a backend)? sentence for the empty points history? plan for the content bank
+   (`docs/content/`, item 2 of the archived hand-off below); also 12 light «bottom selector», M08 = course 1?, points for repeated lessons?
+3. Then the earlier list below.
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione), BACKLOG.md e SCREENS.md. Controlla la modalità GitHub (A o B) e se il branch
+ccr-5f8fcedf-71byeu (intestazioni 11 / 27 come la pagina livello 13, approvate) è già in master. Leggi anche i verdetti e i segni
+della pagina di revisione (https://claude.ai/artifact/TFtHCL7w9mUf1xs7wZ1E99). Poi fammi un riepilogo di cosa manca da fare:
+voci aperte del backlog raggruppate (codice / asset da generare / contenuti / decisioni mie), domande aperte che aspettano una mia
+risposta, schermate non ancora approvate e PR aperte; con la tua proposta di ordine. Non cambiare codice finché non ti dico cosa
+fare. Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: hand-off of 2026-11-30 (easy wins E1–E4, before the 11 / 27 headers)
 
 **State.** Branch `ccr-252cd257-79lr51` (from `master` 7bf98f5, pushed, **not merged**, no PR yet) holds the easy wins **E1–E4**
 (`DECISIONS.md` 2026-11-30) and the badges / achievements wired to the real progress. A new learner starts from **zero** (owner);

@@ -4,16 +4,10 @@ import 'dart:ui' show PointerDeviceKind, lerpDouble;
 import 'package:material_ui/material_ui.dart';
 
 import '../core/haptics.dart';
+import '../core/page_header.dart';
 import '../core/sounds.dart';
 import '../leaderboard/leaderboard_screen.dart'
-    show
-        GoldRimPainter,
-        LeaderPal,
-        LeaderLattice,
-        LeaderRibbon,
-        coinAssets,
-        latticeAsset,
-        ribbonAsset;
+    show GoldRimPainter, LeaderPal, coinAssets;
 import '../theme/rateel_theme.dart';
 import 'badge_data.dart';
 
@@ -97,8 +91,7 @@ class _BadgesScreenState extends State<BadgesScreen>
     if (_precached) return;
     _precached = true;
     final assets = <String>{
-      ribbonAsset,
-      latticeAsset,
+      ...PageHeader.assets(appPal(context).light),
       coinAssets[0],
       kitPadlock,
       kitPadlockOpen,
@@ -217,52 +210,26 @@ class _BadgesScreenState extends State<BadgesScreen>
       builder: (context, box) {
         final m = _M(box.biggest);
         final u = m.u;
-        return DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: RadialGradient(
-              center: Alignment(0, -0.4),
-              radius: 1.2,
-              colors: [_k.leaderBgCentre, _k.leaderBg],
-            ),
-          ),
+        final light = _k.p.light;
+        return ColoredBox(
+          color: _k.leaderBg, // under the background image while it loads
           child: AnimatedBuilder(
             animation: _entry,
             builder: (context, _) => Stack(
               clipBehavior: Clip.none,
               children: [
-                Positioned(
-                  key: const ValueKey('lattice'),
-                  left: 0,
-                  right: 0,
-                  top: 0,
-                  height: u * 19,
-                  child: Opacity(
-                    opacity: _iv(0, 0.35),
-                    child: RepaintBoundary(child: LeaderLattice(u: u)),
-                  ),
-                ),
-                Positioned(
-                  key: const ValueKey('ribbon'),
-                  left: (m.size.width - u * 66.8) / 2,
-                  top: u * 1.7 - u * 2 * (1 - _iv(0, 0.3, Curves.easeOutBack)),
-                  width: u * 66.8,
-                  height: u * 12.0,
-                  child: Opacity(
-                    opacity: _iv(0, 0.2),
-                    child: RepaintBoundary(
-                      child: LeaderRibbon(u: u, title: 'الأوسمة'),
-                    ),
-                  ),
-                ),
-                Positioned(
-                  key: const ValueKey('subtitle'),
-                  left: 0,
-                  right: 0,
-                  top: u * 15.6,
-                  height: u * 4.4,
-                  child: Opacity(
-                    opacity: _iv(0.05, 0.35),
-                    child: GoldSubtitle(u: u),
+                // Top part as the 13 level page (owner 2026-11-30).
+                Positioned.fill(
+                  key: const ValueKey('header'),
+                  child: PageHeader(
+                    u: u,
+                    light: light,
+                    entry: _entry.value,
+                    title: 'الأوسمة',
+                    titleLift: 0.6,
+                    titleSag: 1.2, // owner 2026-11-30: variant «6»
+                    subtitle: 'مجموعة الأوسمة التي تحصل عليها في رحلتك في تعلم التجويد',
+                    subtitleColor: light ? RateelColors.pracLInk : null,
                   ),
                 ),
                 Positioned.fromRect(

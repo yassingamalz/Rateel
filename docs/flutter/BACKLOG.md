@@ -15,8 +15,8 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       (owner 2026-11-28, `flutter/24-29-fixes`).
 
 ## App-wide
-- [ ] **11 / 27 headers (owner, 2026-11-30): reuse the ribbon and header already in the 13 level page, no new asset**; plan first, next session.
-- [ ] **New title ribbon, dark + light, one style for 11, 27 and the 13 level page** (owner 2026-11-29; the light theme is merged: on a new branch from `master`; **the level page of 13 already has the correct reference**, the owner says which screens get it). **Not only the ribbon: the whole top part (header) of those screens moves toward the
+- [x] **11 / 27 headers (owner, 2026-11-30): reuse the ribbon and header already in the 13 level page, no new asset** — **done 2026-11-30** (`PageHeader`, `DECISIONS.md`); waiting for the owner's verdict on the review page.
+- [x] (done 2026-11-30 with the 13 ribbon, no new asset: `PageHeader`) **New title ribbon, dark + light, one style for 11, 27 and the 13 level page** (owner 2026-11-29; the light theme is merged: on a new branch from `master`; **the level page of 13 already has the correct reference**, the owner says which screens get it). **Not only the ribbon: the whole top part (header) of those screens moves toward the
       13 level page** (owner 2026-11-30: band, title, ornaments and spacing above the content as on the level page):
       1. crop the ribbon from `screens/13-achievements/redesign-d-level-{dark,light}.webp` (and check it against the 11 / 27
          redesigns `redesign-2026-11-28-*`); 2. ChatGPT prompt «recreate exactly, empty band», **vector SVG** (flat shapes +
@@ -34,11 +34,11 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
   - [ ] (owner 2026-11-29) Light variants kept for the future (visual references, `screens/light-theme/owner-choices/`):
     tan panel rims (`?lightRim=tan`), course lock C cream + gold rim + brown padlock (`?courseLock=c`), green padlocks of 05 / 06
     (`?lightLock=green`).
-  - [ ] (owner 2026-11-29) **Title ribbon text as on 27** (curved along the ribbon, centred): standardize it on every screen with
+  - [x] (done 2026-11-30 for 11 / 27 / 13 level, `PageHeader`) (owner 2026-11-29) **Title ribbon text as on 27** (curved along the ribbon, centred): standardize it on every screen with
     a ribbon title (11, 13, …).
   - [ ] (owner 2026-11-29) **Splash 01 in light** (Q6): later, not now.
   - [ ] (owner 2026-11-29) **07 arch** still dark green inside in light: fix later (asset L4 or code).
-  - [ ] (owner 2026-11-29) **Ribbon of 11 / 27** in light: 13's `ribbon_light.webp` after the merge of 13.
+  - [x] (done 2026-11-30) (owner 2026-11-29) **Ribbon of 11 / 27** in light: 13's `ribbon_light.webp` after the merge of 13.
   - [ ] Still dark in light: lock disc of the course cards (L3), side-menu caps hidden (L2), 12's cream trophy glyph barely
     visible on the cream locked tile (brown glyph versions?).
 - [ ] **Future direction** (owner, 2026-11-28): after the app is built, (1) an **AI model that recognises the recitation
@@ -116,7 +116,7 @@ state not listed below is **approved** (dark and light), including 13 (all tabs,
 - [ ] **25 answer details: the label «الشرح:» is too close to the explanation box below it** (owner, 2026-11-30): more space
       between the label and the box (check «إجابتك:» / «الإجابة الصحيحة:» too), at the next layout pass of 25.
 - [x] **25 answer details (dark + light)** — **done 2026-11-30**: arrows beside the card (‹ next, › previous) and swipe (left = next). Was: add a **swipe gesture and arrows** to move between the questions.
-- [ ] **11 leaderboard (all tabs) and 27 badges (all states, celebration included), dark + light**: marked to fix without notes;
+- [x] **Done 2026-11-30 (`PageHeader`), re-captured, verdicts reset.** **11 leaderboard (all tabs) and 27 badges (all states, celebration included), dark + light**: marked to fix without notes;
       **confirmed by the owner (2026-11-30): the whole top part (header + ribbon) as the 13 level page** (App-wide items above);
       that is the only reason they are not approved.
 - [x] Without verdict at first: owner then **approved 03 with a 4-day streak** (dark + light) and marked **07 video light to fix** (2026-11-30).
