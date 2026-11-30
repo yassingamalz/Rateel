@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:AQ;src:url(fonts/amiri-quran-arabic.woff2)}
+@font-face{font-family:NK;src:url(fonts/noto-kufi-arabic-400.woff2);font-weight:400}
+@font-face{font-family:NK;src:url(fonts/noto-kufi-arabic-600.woff2);font-weight:600}
+html,body{margin:0;width:1280px;height:720px;overflow:clip;background:#02271E}
+#stage{position:absolute;inset:0;overflow:hidden}
+.bg{position:absolute;inset:-40px;opacity:0}
+.bg img{width:100%;height:100%;object-fit:cover;display:block}
+#dim{position:absolute;inset:0;background:#02271E;opacity:0}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(2,39,30,0) 50%,rgba(2,39,30,.6) 100%)}
+.x{position:absolute;direction:rtl;text-align:center;color:#F6EBCB;opacity:0}
+.aq{font-family:AQ;line-height:1.55}
+.nk{font-family:NK;line-height:1.6}
+.pill{display:inline-block;padding:6px 26px;border-radius:999px;border:1.5px solid rgba(247,188,21,.7);background:rgba(2,39,30,.7);color:#FFD95A;font-family:NK;font-weight:600;font-size:22px}
+.panel{background:rgba(2,39,30,.78);border:1px solid rgba(247,188,21,.35);border-radius:22px}
+svg{position:absolute;inset:0}
+#cap{direction:rtl;position:absolute;left:140px;right:140px;bottom:24px;height:60px;border-radius:30px;background:rgba(2,39,30,.8);border:1px solid rgba(247,188,21,.35);display:flex;align-items:center;justify-content:center;gap:9px;font-family:NK;font-size:21px;color:rgba(246,235,203,.5);opacity:0}
+#cap span.on{color:#FFD95A}#cap span.done{color:#F6EBCB}
+.vw{display:inline-block;position:relative;margin:0 10px;transition:none}
+.vw .ul{position:absolute;right:0;bottom:-6px;height:6px;border-radius:3px;background:#F7BC15;box-shadow:0 0 14px #F7BC15;width:0}
+.opt{display:inline-flex;align-items:center;gap:10px;margin:0 10px;padding:12px 30px;border-radius:18px;background:rgba(2,39,30,.8);border:1.5px solid rgba(246,235,203,.35);font-size:28px}
+.bar{position:absolute;height:34px;border-radius:17px}
+</style>
+<script src="flubber.min.js"></script>
+</head>
+<body>
+<div id="stage">
+<div id="bgs"></div>
+<div id="dim"></div>
+<div id="vig"></div>
+<div id="html"></div>
+<svg width="1280" height="720" viewBox="0 0 1280 720">
+<defs>
+<filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="7" result="b"/><feFlood flood-color="#F7BC15" flood-opacity=".55"/><feComposite in2="b" operator="in"/><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<clipPath id="wipe"><rect id="wiperect" x="1280" y="0" width="1280" height="720"/></clipPath>
+<filter id="soft"><feGaussianBlur id="softb" stdDeviation="0"/></filter>
+</defs>
+<g id="deco"></g>
+<g id="rest" clip-path="url(#wipe)" filter="url(#soft)"></g>
+<g id="actors" filter="url(#glow)"></g>
+<g id="labels"></g>
+</svg>
+<div id="html2"></div>
+<div id="cap"></div>
+</div>
+<script>
+const L=__LAYOUT__;
+const D=__TL__;
+const S={};D.TL.forEach(s=>S[s.id.slice(0,3)]=s);
+const cl=x=>Math.max(0,Math.min(1,x));
+const ease=x=>{x=cl(x);return x<.5?8*x*x*x*x:1-Math.pow(-2*x+2,4)/2};
+const eo=x=>1-Math.pow(1-cl(x),4);
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const W=(sc,word,occ=0)=>{const s=S[sc];let n=-1;for(let i=0;i<s.words.length;i++){if(s.words[i]===word){n++;if(n===occ)return s.wt[i]}}throw new Error(sc+' '+word)};
+const win=(t,a,b,d=0.6)=>eo((t-a)/d)*(1-ease((t-b)/0.55));
+
+/* ---------- backgrounds ---------- */
+const BG=[[0,'i03',0],[S.s02.start,'i09',.15],[W('s02','صَوْتٌ'),'i11',.15],[S.s03.start,'i17',.45],[S.s04.start,'i18',.35],
+ [S.s05.start,'i07',.1],[S.s06.start,'i13',.15],[S.s07.start,'i04',.5],[S.s08.start,'i11',.15],[S.s09.start,'i16',.15],
+ [S.s10.start,'i04',.45],[S.s11.start,'i17',.5],[S.s12.start,'i17',.55],[S.s14.start,'i04',.5],[S.s16.start,'i19',.35],[S.s16.end-6,'i03',.1]];
+BG.forEach((b,i)=>{const d=document.createElement('div');d.className='bg';d.innerHTML=`<img src="img/${b[1]}.jpg">`;$('bgs').appendChild(d);b.el=d});
+function drawBG(t){
+  let dim=0;
+  BG.forEach((b,i)=>{const nx=BG[i+1]?BG[i+1][0]:1e9;const a=i===0?1:ease((t-b[0])/1.3);const o=a*(1-ease((t-nx)/1.3));
+    b.el.style.opacity=o;b.el.style.transform=`scale(${1.08-0.05*a+0.025*cl((t-b[0])/14)})`;dim+=o*b[2]});
+  $('dim').style.opacity=dim;
+}
+/* ---------- html elements with in/out windows ---------- */
+const H=[];
+function add(html,style,tin,tout,cls='x',parent='html',fx='rise'){const d=document.createElement('div');d.className=cls;d.style.cssText+=style;d.innerHTML=html;$(parent).appendChild(d);const h={d,tin,tout,fx};H.push(h);return h}
+function drawH(t){H.forEach(h=>{const v=win(t,h.tin,h.tout);h.d.style.opacity=v;if(h.fx==='rise'){h.d.style.transform=`translateY(${(1-eo((t-h.tin)/0.7))*16}px)`;h.d.style.filter=v<1?`blur(${(1-v)*5}px)`:''}})}
+
+/* ---------- s01 title (glyphs) ---------- */
+const KEEP=new Set([7,8,20,21,30,31,32]);
+L.title.forEach((g,i)=>{if(KEEP.has(i))return;const p=document.createElementNS(NS,'path');p.setAttribute('d',g.d);p.setAttribute('fill','#FFD95A');$('rest').appendChild(p)});
+{const p=document.createElementNS(NS,'path');p.setAttribute('d',L.title[20].d);p.setAttribute('fill','#FFD95A');$('rest').appendChild(p)}
+add('الدَّرْسُ الأَوَّلُ مِنْ أَحْكَامِ النُّونِ وَالْمِيمِ','left:240px;width:800px;top:56px;font-size:28px;color:#95D5B2',W('s01','الدَّرْسِ'),S.s01.nend+0.2,'x aq');
+
+/* ---------- letter actors ---------- */
+function mk(a,b){const o={single:true,maxSegmentLength:2.5};
+  if(a.length===b.length)return flubber.interpolateAll(a,b,o);
+  if(a.length===1)return flubber.separate(a[0],b,o);
+  if(b.length===1)return flubber.combine(a,b[0],o);
+  const n=Math.min(a.length,b.length);return flubber.interpolateAll(a.slice(0,n),b.slice(0,n),o)}
+const G=(lay,name)=>{const g=L[lay].find(x=>x.n===name);if(!g)throw new Error(lay+name);return g.subs};
+const T=i=>L.title[i].subs;
+function actor(states,color){const p=document.createElementNS(NS,'path');p.setAttribute('fill',color);$('actors').appendChild(p);
+  const segs=[];for(let i=1;i<states.length;i++)segs.push({t0:states[i].t,d:states[i].dur,f:mk(states[i-1].s,states[i].s)});
+  for(let i=1;i<segs.length;i++)if(segs[i].t0<segs[i-1].t0+segs[i-1].d)throw new Error('overlap '+i);
+  return {p,states,segs}}
+function drawActor(a,t){let d=a.states[0].s.join('');for(const s of a.segs){if(t>=s.t0+s.d)d=s.f(1);else if(t>s.t0){d=s.f(ease((t-s.t0)/s.d));break}else break}a.p.setAttribute('d',d)}
+const M1=S.s01.nend+0.15, M1d=1.3;
+const P2=S.s02.start+0.95, P2d=1.0;
+const P3=S.s03.start+0.15, P3d=1.1;
+const SPL=W('s03','حَرْفَانِ:'), SWP=W('s03','وَالْمِيمُ'), SPM=W('s03','مِيمَانِ.'), Sd=1.05;
+const P4=S.s04.start+0.15, P4d=1.3;
+const P5=S.s05.start+0.15, P5d=1.2;
+const P10=S.s10.start+0.15, P10d=1.3;
+const P11=S.s11.start+0.15, P11d=1.2;
+const P16=S.s16.start+0.2, P16d=1.3;
+// per glyph role: list of [time,dur,layoutKey,glyph] after the first state
+function roleStates(first,steps){return [{s:first}].concat(steps.map(([t,dur,lay,g])=>({t,dur,s:G(lay,g)})))}
+const N='uni0646',M='uni0645',SH='uni0651',FS='glyph00301',SK='uni0652',FT='uni064E';
+const common=(L_,X)=>[[P4,P4d,X+'Sh_top',L_],[P5,P5d,X+'Sh_badge',L_],[P10,P10d,X+'Sh_cmp',L_],[P11,P11d,X+'Sh_badge',L_],[P16,P16d,X+'Sh_sum',L_]];
+const nunBody=actor(roleStates(T(32),[[M1,M1d,'nunSh_pair',N],[P2,P2d,'nunSh_s02',N],[P3,P3d,'nunSh_pair',N],[SPL,Sd,'nunSuk',N],[SWP,Sd,'nunSuk_small',N]].concat(common(N,'nun'))),'#FFD95A');
+const nunClone=actor(roleStates(G('nunSh_pair',N),[[SPL,Sd,'nunFat',N],[SWP,Sd,'nunFat_small',N]].concat(common(N,'nun'))),'#FFD95A');
+const nunShad=actor(roleStates(T(31),[[M1,M1d,'nunSh_pair',SH],[P2,P2d,'nunSh_s02',SH],[P3,P3d,'nunSh_pair',SH],[SPL,Sd,'nunSuk',SK],[SWP,Sd,'nunSuk_small',SK]].concat(common(SH,'nun'))),'#F6EBCB');
+const nunFat=actor(roleStates(T(30),[[M1,M1d,'nunSh_pair',FS],[P2,P2d,'nunSh_s02',FS],[P3,P3d,'nunSh_pair',FS],[SPL,Sd,'nunFat',FT],[SWP,Sd,'nunFat_small',FT]].concat(common(FS,'nun'))),'#F6EBCB');
+const meemBody=actor(roleStates(T(21),[[M1,M1d,'meemSh_pair',M],[P2,P2d,'meemSh_s02',M],[P3,P3d,'meemSh_pair',M],[SPL,Sd,'meemSh_small',M],[SWP,Sd,'meemSh_center',M],[SPM,Sd,'meemSuk',M]].concat(common(M,'meem'))),'#FFD95A');
+const meemClone=actor(roleStates(G('meemSh_center',M),[[SPM,Sd,'meemFat',M]].concat(common(M,'meem'))),'#FFD95A');
+const meemShad=actor(roleStates(T(8),[[M1,M1d,'meemSh_pair',SH],[P2,P2d,'meemSh_s02',SH],[P3,P3d,'meemSh_pair',SH],[SPL,Sd,'meemSh_small',SH],[SWP,Sd,'meemSh_center',SH],[SPM,Sd,'meemSuk',SK]].concat(common(SH,'meem'))),'#F6EBCB');
+const meemFat=actor(roleStates(T(7),[[M1,M1d,'meemSh_pair',FS],[P2,P2d,'meemSh_s02',FS],[P3,P3d,'meemSh_pair',FS],[SPL,Sd,'meemSh_small',FS],[SWP,Sd,'meemSh_center',FS],[SPM,Sd,'meemFat',FT]].concat(common(FS,'meem'))),'#F6EBCB');
+const NUN=[nunBody,nunClone,nunShad,nunFat], MEEM=[meemBody,meemClone,meemShad,meemFat];
+function lab(key,color='#95D5B2'){const g=document.createElementNS(NS,'g');L[key].forEach(x=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',x.d);p.setAttribute('fill',color);g.appendChild(p)});$('labels').appendChild(g);return g}
+const sak=lab('sakin'), mut=lab('mutaharrik');
+function drawActors(t){
+  [...NUN,...MEEM].forEach(a=>drawActor(a,t));
+  const vis=t>=W('s01','النُّونُ')+0.9?1:0;
+  // emphasis: which letter is the subject now
+  const inS=(a,b)=>t>=a&&t<b;
+  let nE=1,mE=1;
+  nE=1-0.55*ease((t-SWP)/Sd)+0.55*ease((t-P4)/P4d);
+  mE=1-0.55*ease((t-SPL)/Sd)+0.55*ease((t-SWP)/Sd);
+  const hide2=1-ease((t-P2)/0.7)*(1-ease((t-P3)/0.7));nE*=hide2;mE*=hide2;
+  const nunScene=(inS(S.s05.start,S.s07.start)), meemScene=inS(S.s08.start,S.s10.start);
+  if(nunScene) mE=Math.min(mE,1-0.6*eo((t-S.s05.start)/1)*(1-ease((t-S.s07.start)/0.8)));
+  if(meemScene) nE=Math.min(nE,1-0.6*eo((t-S.s08.start)/1)*(1-ease((t-S.s10.start)/0.8)));
+  const endFade=1-ease((t-(S.s16.end-2.2))/1.6);
+  nunBody.p.setAttribute('opacity',vis*nE*endFade);nunShad.p.setAttribute('opacity',vis*nE*endFade);nunFat.p.setAttribute('opacity',vis*nE*endFade);
+  nunClone.p.setAttribute('opacity',(t>=SPL&&t<P4+P4d?1:0)*nE*endFade);
+  meemBody.p.setAttribute('opacity',vis*mE*endFade);meemShad.p.setAttribute('opacity',vis*mE*endFade);meemFat.p.setAttribute('opacity',vis*mE*endFade);
+  meemClone.p.setAttribute('opacity',(t>=SPM&&t<P4+P4d?1:0)*mE*endFade);
+  // title wipe and dissolve
+  const r=eo((t-W('s01','النُّونُ'))/1.6);$('wiperect').setAttribute('x',1280-1280*r);
+  const f=cl((t-M1)/0.9);$('rest').setAttribute('opacity',1-f);$('softb').setAttribute('stdDeviation',8*f);$('rest').setAttribute('transform',`translate(0 ${18*f})`);
+  // labels s03
+  const lo=t=>1-ease((t-(S.s03.end-0.2))/0.6);
+  sak.setAttribute('opacity',eo((t-W('s03','سَاكِنٌ،'))/0.7)*lo(t));mut.setAttribute('opacity',eo((t-W('s03','مُتَحَرِّكٌ.'))/0.7)*lo(t));
+}
+
+/* ---------- s02 ghunna ---------- */
+add('','left:0;top:0;width:620px;height:720px;background:linear-gradient(90deg,rgba(2,39,30,.85),rgba(2,39,30,.55) 65%,rgba(2,39,30,0))',S.s02.start+0.3,S.s02.end,'x');
+const s2=S.s02;
+add('مَا هِيَ الْغُنَّةُ؟','left:30px;width:460px;top:34px;font-size:28px;color:#95D5B2',W('s02','مَا'),s2.end,'x aq');
+add('الْغُنَّةُ','left:30px;width:460px;top:70px;font-size:84px;color:#FFD95A;text-shadow:0 0 30px rgba(247,188,21,.45)',W('s02','الْغُنَّةُ'),s2.end,'x aq');
+add('صِفَةٌ لِلنُّونِ وَالْمِيمِ،<br>تَحَرَّكَتَا أَوْ سَكَنَتَا','left:30px;width:460px;top:228px;font-size:31px',W('s02','صِفَةٌ'),W('s02','وَهِيَ'),'x aq');
+add('صَوْتٌ يَخْرُجُ مِنَ الْخَيْشُومِ','left:30px;width:460px;top:228px;font-size:30px;color:#FFD95A',W('s02','صَوْتٌ'),s2.end,'x aq');
+add('وَيَخْتَلِفُ طُولُهُ بِحَسَبِ وَضْعِ الْحَرْفِ','left:30px;width:460px;top:292px;font-size:25px;color:#95D5B2',W('s02','طُولَهَا'),s2.end,'x aq');
+
+/* ---------- s03 label ---------- */
+add('<span class="pill">الْحَرْفُ الْمُشَدَّدُ</span>','left:0;width:1280px;top:40px;',S.s03.na,S.s03.end-0.3,'x');
+
+/* ---------- s04 ruling ---------- */
+const s4=S.s04;
+add('<span class="pill">الْحُكْمُ</span>','left:0;width:1280px;top:28px',s4.na,s4.end,'x');
+add('غُنَّةٌ أَكْمَلَ مَا تَكُونُ','left:140px;width:1000px;top:330px;font-size:52px;color:#FFD95A;text-shadow:0 0 24px rgba(247,188,21,.4)',W('s04','تَطْوِيلُ'),s4.end,'x aq');
+const bar4=add('<div style="height:10px;border-radius:5px;background:linear-gradient(90deg,rgba(247,188,21,0),#F7BC15 20%,#FFD95A 50%,#F7BC15 80%,rgba(247,188,21,0));box-shadow:0 0 18px #F7BC15"></div>','left:340px;width:600px;top:448px',W('s04','تَطْوِيلُ'),s4.end,'x','html','none');
+add('وَصْلًا وَوَقْفًا','left:140px;width:1000px;top:476px;font-size:34px;color:#95D5B2',W('s04','وَصْلًا'),s4.end,'x aq');
+
+/* ---------- listening scenes ---------- */
+const VERSES=[];
+['s05','s06','s08','s09'].forEach(k=>{const s=S[k],v=s.verse;
+  add(`<span class="pill">انْتَبِهْ لِلْغُنَّةِ</span>`,'left:0;width:1280px;top:34px',s.na-0.2,s.end,'x');
+  const words=v.words.map((w,i)=>`<span class="vw" data-i="${i}">${w}<span class="ul"></span></span>`).join('');
+  const h=add(`<div class="panel" style="display:inline-block;padding:22px 48px 30px"><div class="aq" style="font-size:64px;color:#F6EBCB;line-height:1.5">${words}</div><div class="nk" style="font-size:20px;color:#95D5B2;margin-top:6px">${v.sura} · ${Number(v.ayah).toLocaleString('ar-EG')}</div></div>`,'left:0;width:1280px;top:430px',s.nend-0.3,s.end-0.2,'x');
+  VERSES.push({h,v,spans:[...h.d.querySelectorAll('.vw')]});
+});
+function drawVerses(t){VERSES.forEach(({v,spans})=>{spans.forEach((sp,i)=>{const sg=v.seg.find(x=>x[0]===i);const focus=v.focus.includes(i);
+  let c='#F6EBCB',p=0;if(sg){if(t>=sg[1]&&t<sg[2])c='#FFD95A';else if(t>=sg[2])c=focus?'#FFD95A':'#F6EBCB';p=cl((t-sg[1])/(sg[2]-sg[1]))}
+  sp.style.color=c;sp.style.textShadow=(sg&&t>=sg[1]&&t<sg[2])?'0 0 22px rgba(247,188,21,.6)':'none';
+  sp.querySelector('.ul').style.width=focus?(p*100)+'%':'0'})})}
+
+/* ---------- quizzes (passive: question, pause, answer) ---------- */
+['s07','s11','s14'].forEach(k=>{const s=S[k];const quran=k==='s11';
+  add('<span class="pill">سُؤَالٌ</span>','left:0;width:1280px;top:40px',s.na-0.2,s.end,'x');
+  add(s.q,'left:120px;width:1040px;top:110px;font-size:40px;color:#F6EBCB',s.wt[1]||s.na,s.end,'x aq');
+  s.opts.forEach((o,i)=>{const ok=o.id===s.correct;
+    const h=add(`<span class="opt ${quran?'aq':'nk'}" style="font-size:${quran?36:24}px">${o.text}</span>`,`left:${[760,440,120][i]}px;width:400px;top:290px`,s.nend-0.6+i*0.2,s.end,'x');
+    h.opt=true;h.ok=ok;h.reveal=s.reveal;h.span=h.d.querySelector('.opt')});
+  add('<span class="nk" style="font-size:22px;color:#95D5B2">تَوَقَّفْ وَفَكِّرْ</span>','left:0;width:1280px;top:410px',s.think,s.reveal,'x');
+  const ring=add('<svg width="70" height="70" style="position:static"><circle cx="35" cy="35" r="28" fill="none" stroke="rgba(246,235,203,.25)" stroke-width="5"/><circle class="rg" cx="35" cy="35" r="28" fill="none" stroke="#F7BC15" stroke-width="5" stroke-linecap="round" stroke-dasharray="176" stroke-dashoffset="0" transform="rotate(-90 35 35)"/></svg>','left:605px;width:70px;top:460px',s.think,s.reveal,'x','html','none');
+  ring.ring=[s.think,s.reveal];
+  add(s.expl,'left:160px;width:960px;top:420px;font-size:30px;color:#FFD95A',s.reveal+0.4,s.end,'x aq');
+});
+function drawQuiz(t){H.forEach(h=>{if(h.opt){const r=eo((t-h.reveal)/0.6);h.span.style.borderColor=h.ok?`rgba(247,188,21,${.35+.65*r})`:'rgba(246,235,203,.35)';
+   h.span.style.background=h.ok?`rgba(247,188,21,${.18*r})`:'rgba(2,39,30,.8)';h.span.style.color=h.ok?(r>0?'#FFD95A':'#F6EBCB'):'#F6EBCB';
+   h.span.style.boxShadow=h.ok?`0 0 ${24*r}px rgba(247,188,21,.55)`:'none';if(!h.ok)h.d.style.opacity=parseFloat(h.d.style.opacity)*(1-0.65*r)}
+  if(h.ring){const p=cl((t-h.ring[0])/(h.ring[1]-h.ring[0]));h.d.querySelector('.rg').setAttribute('stroke-dashoffset',176*p)}})}
+
+/* ---------- s10 compare ---------- */
+const s10=S.s10;
+function arch(cx){return `M${cx-130},560 L${cx-130},300 Q${cx-130},215 ${cx},170 Q${cx+130},215 ${cx+130},300 L${cx+130},560`}
+const arches=[880,400].map(cx=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',arch(cx));p.setAttribute('fill','rgba(2,39,30,.55)');p.setAttribute('stroke','#F7BC15');p.setAttribute('stroke-width','2.5');p.setAttribute('stroke-dasharray','1200');$('deco').appendChild(p);return p});
+const link=document.createElementNS(NS,'line');link.setAttribute('y1',380);link.setAttribute('y2',380);link.setAttribute('stroke','#F7BC15');link.setAttribute('stroke-width','3');link.setAttribute('stroke-linecap','round');$('deco').appendChild(link);
+add('النُّونُ الْمُشَدَّدَةُ','left:750px;width:260px;top:480px;font-size:26px;color:#F6EBCB',W('s10','النُّونُ'),s10.end,'x aq');
+add('الْمِيمُ الْمُشَدَّدَةُ','left:270px;width:260px;top:480px;font-size:26px;color:#F6EBCB',W('s10','وَالْمِيمُ'),s10.end,'x aq');
+add('حُكْمُهُمَا وَاحِدٌ','left:440px;width:400px;top:200px;font-size:34px;color:#FFD95A',W('s10','حُكْمُهُمَا'),s10.end,'x aq');
+add('غُنَّةٌ أَكْمَلَ مَا تَكُونُ','left:340px;width:600px;top:585px;font-size:32px;color:#95D5B2',W('s10','غُنَّةٌ'),s10.end,'x aq');
+function drawCompare(t){const o=1-ease((t-(s10.end-0.2))/0.6);
+  [W('s10','النُّونُ'),W('s10','وَالْمِيمُ')].forEach((a,i)=>{const p=eo((t-a+0.3)/1.4);arches[i].setAttribute('stroke-dashoffset',1200*(1-p));arches[i].setAttribute('opacity',(p>0?1:0)*o)});
+  const lp=eo((t-W('s10','حُكْمُهُمَا'))/0.9);link.setAttribute('x1',640-110*lp);link.setAttribute('x2',640+110*lp);link.setAttribute('opacity',lp>0?o:0)}
+
+/* ---------- s12 levels + s13 proportion ---------- */
+const s12=S.s12,s13=S.s13;
+add('<span class="pill">أَزْمِنَةُ الْغُنَنِ</span>','left:0;width:1280px;top:40px',s12.na-0.2,s13.end,'x');
+add('لِأَزْمِنَةِ الْغُنَنِ أَرْبَعُ مَرَاتِبَ','left:140px;width:1000px;top:100px;font-size:34px',s12.wt[0],s13.na,'x aq');
+add('يَبْقَى التَّنَاسُبُ بَيْنَ أَزْمِنَةِ الْغُنَنِ مَهْمَا كَانَتْ سُرْعَةُ الْقِرَاءَةِ','left:120px;width:1040px;top:100px;font-size:30px;color:#FFD95A',W('s13','يَبْقَى'),s13.end,'x aq');
+const LV=[['أَكْمَلُ',560,'أَكْمَلُ،'],['كَامِلَةٌ',420,'كَامِلَةٌ،'],['نَاقِصَةٌ',280,'نَاقِصَةٌ،'],['أَنْقَصُ',140,'أَنْقَصُ.']];
+const bars=LV.map(([name,w,word],i)=>{const tin=W('s12',word);
+  const lab=add(name,`left:930px;width:180px;top:${198+i*82}px;font-size:32px;color:#F6EBCB;text-align:right`,tin,s13.end,'x aq');
+  const b=document.createElement('div');b.className='bar';b.style.cssText=`right:360px;top:${210+i*82}px;width:${w}px;background:${i===0?'linear-gradient(270deg,#FFD95A,#F7BC15)':'rgba(246,235,203,.35)'};transform-origin:right center;opacity:0`;$('html').appendChild(b);
+  return {lab,b,w,tin}});
+const crown=add('<svg width="64" height="48" style="position:static"><path d="M4 42 L8 12 L22 28 L32 6 L42 28 L56 12 L60 42 Z" fill="#FFD95A" stroke="#B5850A" stroke-width="2" stroke-linejoin="round"/></svg>','left:1135px;width:64px;top:200px',W('s12','الأُولَى.'),s13.end,'x');
+add('النُّونُ وَالْمِيمُ الْمُشَدَّدَتَانِ','left:300px;width:560px;top:520px;font-size:30px;color:#FFD95A',W('s12','الأُولَى.'),s12.end,'x aq');
+const SP=[['تَحْقِيقٌ',1,'تَحْقِيقٍ'],['تَدْوِيرٌ',.75,'تَدْوِيرٍ'],['حَدْرٌ',.5,'حَدْرٍ.']];
+const spLab=SP.map(([n,sc,word],i)=>add(n,'left:140px;width:300px;top:540px;font-size:38px;color:#95D5B2',W('s13',word),i<2?W('s13',SP[i+1][2]):s13.end,'x aq'));
+function drawLevels(t){
+  const hl=eo((t-W('s12','الأُولَى.'))/0.8);
+  let sc=1;SP.forEach(([n,s_,word])=>{const p=ease((t-W('s13',word))/1.0);if(p>0)sc=sc+(s_-sc)*p});
+  bars.forEach((B,i)=>{const g=eo((t-B.tin)/0.9);const out=1-ease((t-(s13.end-0.2))/0.6);
+    B.b.style.opacity=(g>0?1:0)*out*(i===0?1:1-0.45*hl*(1-ease((t-s13.na)/0.8)));B.b.style.transform=`scaleX(${g*sc})`;
+    if(i===0)B.b.style.boxShadow=`0 0 ${26*hl}px rgba(247,188,21,.6)`})}
+
+/* ---------- s16 summary ---------- */
+const s16=S.s16;
+add('<span class="pill">مُرَاجَعَةُ الدَّرْسِ</span>','left:0;width:1280px;top:36px',s16.na-0.2,s16.end-3,'x');
+add('','left:150px;width:740px;top:120px;height:430px;border-radius:24px;background:rgba(2,39,30,.8);border:1px solid rgba(247,188,21,.35)',s16.na,s16.end-3,'x');
+const PTS=[['الْغُنَّةُ صَوْتٌ يَخْرُجُ مِنَ الْخَيْشُومِ','أَوَّلًا،'],['النُّونُ الْمُشَدَّدَةُ نُونَانِ، وَالْمِيمُ الْمُشَدَّدَةُ مِيمَانِ','ثَانِيًا،'],['حُكْمُهُمَا: غُنَّةٌ أَكْمَلَ مَا تَكُونُ، وَصْلًا وَوَقْفًا','ثَالِثًا،'],['لِلْغُنَنِ أَرْبَعُ مَرَاتِبَ','رَابِعًا،']];
+const NUMS=['١','٢','٣','٤'];
+PTS.forEach(([txt,word],i)=>add(`<div style="display:flex;align-items:center;gap:18px;justify-content:flex-start"><span class="nk" style="flex:none;width:44px;height:44px;border-radius:22px;border:2px solid #F7BC15;color:#FFD95A;font-size:22px;line-height:42px;text-align:center">${NUMS[i]}</span><span class="aq" style="font-size:29px;text-align:right">${txt}</span></div>`,`left:190px;width:670px;top:${150+i*95}px`,W('s16',word),s16.end-3,'x'));
+add('بَارَكَ اللَّهُ فِيكَ','left:0;width:1280px;top:120px;font-size:56px;color:#FFD95A;text-shadow:0 0 28px rgba(247,188,21,.45)',s16.end-2.8,s16.end+5,'x aq');
+
+/* ---------- captions ---------- */
+const CH=D.TL.map(s=>{const out=[];let cur=[];s.words.forEach((w,i)=>{cur.push(i);if(/[.,:،؟!]$/.test(w)||cur.length>=7){out.push(cur);cur=[]}});if(cur.length)out.push(cur);return out});
+function caption(t){const k=D.TL.findIndex(s=>t>=s.na-0.1&&t<=s.nend+0.45);const cap=$('cap');if(k<0){cap.style.opacity=Math.max(0,parseFloat(cap.style.opacity||0)-0);cap.style.opacity=0;return}
+  const s=D.TL[k];let cur=0;s.wt.forEach((x,i)=>{if(t>=x)cur=i});cap.style.opacity=1;const ch=CH[k].find(c=>c.includes(cur))||CH[k][0];
+  cap.innerHTML=ch.map(i=>`<span class="${i===cur?'on':(i<cur?'done':'')}">${s.words[i]}</span>`).join('')}
+
+window.setT=function(t){drawBG(t);drawH(t);drawActors(t);drawVerses(t);drawQuiz(t);drawCompare(t);drawLevels(t);caption(t)};
+window.setT(0);
+</script>
+</body>
+</html>
