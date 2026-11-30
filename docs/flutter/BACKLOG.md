@@ -67,6 +67,15 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       silhouettes, tinted per theme, for small UI icons; keep illustrated art only for big emblems: medals, course emblems, mosque);
       (3) ChatGPT prompts in batches (PNG, white on transparent, as I1 / I2), cleaned with `flat-icons.py`, into the shared library;
       (4) swap screen by screen, re-capture on the review page. Fits with the flames redesign (F1 / F2) and the image weight study.
+- [ ] **Course card art (emblem set), poor quality to regenerate** (owner, 2026-11-30: «quelle con qualità scarse nel backlog»;
+      sheet of all 15 on the card green: `docs/design-assets/course-art-new-2026-11-30/emblem-set-15-on-green.jpg`):
+      - **checkerboard baked in** (the transparency grid of the source drawn into the image): 01 open book (pages), 12 book with
+        crown (pages), 03 speaking head (inside the stroke); visible at the card's 45 % opacity on the bright pages.
+      - **fuzzy / checkered green swooshes** under most emblems (01, 02, 03, 06, 07, 08, 10…): grainy edges instead of a clean band.
+      - **14 رسم المصحف and 15 حفظ القرآن** (new, 2026-11-30): a different style, full 3D objects with cream fills and a warm glow,
+        much heavier than the flat gold line emblems; 13 لام التعريف fits the set (as 02 / 05).
+      Fix: one ChatGPT set for all 15 (flat gold glyph + clean emerald / gold swoosh, magenta, one per image), keyed with
+      `key-magenta.py`; or at least 01, 03, 12, 14, 15. Prompts to write when the owner says.
 - [ ] **Asset standardisation** (owner, 2026-11-26): the references' header assets (mosque, crescent + star, calendar,
       arch, divider) are candidates to regenerate once for the whole app: `ASSET-STYLE-COMPARISON.md`, `ASSETS.md`.
 - [ ] **Style conflicts** to decide at the end of the project, one choice for the whole app: `STYLE-CONFLICTS.md`.
