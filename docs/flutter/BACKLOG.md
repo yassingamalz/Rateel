@@ -114,8 +114,8 @@ state not listed below is **approved** (dark and light), including 13 (all tabs,
 - [ ] **14 coming soon, light** (future): the dark green panel on the right could be brown.
 - [ ] **25 answer details (dark + light)**: add a **swipe gesture and arrows** to move between the questions.
 - [ ] **11 leaderboard (all tabs) and 27 badges (all states, celebration included), dark + light**: marked to fix without notes;
-      most likely the **new header + ribbon from the 13 level page** (owner 2026-11-29/30, App-wide items above): **ask the owner
-      to confirm** before starting.
+      **confirmed by the owner (2026-11-30): the whole top part (header + ribbon) as the 13 level page** (App-wide items above);
+      that is the only reason they are not approved.
 - [ ] Without verdict: 03 with a 4-day streak (dark + light), 07 video light: ask.
 
 - [ ] **30 onboarding, light: avatar selector not clear** (`30-onboarding-light-avatars.jpg`): the selected avatar barely stands
