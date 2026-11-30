@@ -107,7 +107,23 @@ class CoursesProgress {
 
   int current;
   final List<double> bars;
+
+  /// Course open beside the path, suggested by the level of the first start
+  /// (screen 30; owner, decision page r3: intermediate → course 4,
+  /// advanced → course 12; only that one opens, the ones before it stay on
+  /// the normal path). Null: none, or already reached by the path.
+  int? suggested;
+
+  bool isOpen(int i) => i <= current || i == suggested;
 }
+
+/// Course suggested for a level of the first start (0 beginner, 1
+/// intermediate, 2 advanced).
+int? suggestedCourseFor(int level) => switch (level) {
+  1 => 3,
+  2 => courses.length - 1,
+  _ => null,
+};
 
 CoursesProgress coursesProgress = CoursesProgress();
 

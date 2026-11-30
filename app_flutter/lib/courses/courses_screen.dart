@@ -75,6 +75,9 @@ class _CoursesScreenState extends State<CoursesScreen>
   /// ones after it locked.
   /// Saved on the device (`ProgressStore`).
   int get _current => coursesProgress.current;
+
+  /// First card in focus: the course suggested by the level of 30, if any.
+  double get _startPage => (coursesProgress.suggested ?? _current).toDouble();
   set _current(int v) => coursesProgress.current = v;
   List<double> get _progress => coursesProgress.bars;
   int? _completing;
@@ -111,7 +114,7 @@ class _CoursesScreenState extends State<CoursesScreen>
     if (_pages == null || (fraction - _pageFraction).abs() > 0.001) {
       final page = _pages?.hasClients == true
           ? _pages!.page ?? 0
-          : _current.toDouble();
+          : _startPage;
       _pages?.dispose();
       _pageFraction = fraction;
       _pages = PageController(
@@ -223,7 +226,21 @@ class _CoursesScreenState extends State<CoursesScreen>
   /// the completion (first half of the line at 50%). 100% is played by the
   /// course completion itself.
   Future<void> _syncProgress(int i) async {
-    if (!mounted || _completing != null || i != _current) return;
+    if (!mounted) return;
+    // The suggested course (level of 30): its bar follows its units; once
+    // done, the suggestion moves to the next course.
+    if (i == coursesProgress.suggested && i != _current) {
+      final v = courseProgressFromUnits(i);
+      setState(() => _progress[i] = v);
+      if (v >= 1) {
+        final next = i + 1;
+        coursesProgress.suggested =
+            next < courses.length && next > _current ? next : null;
+      }
+      ProgressStore.save();
+      return;
+    }
+    if (_completing != null || i != _current) return;
     final target = math.min(courseProgressFromUnits(i), 0.999);
     if (target <= _progress[i] + 0.001) return;
     setState(() => _completing = i);
@@ -249,7 +266,7 @@ class _CoursesScreenState extends State<CoursesScreen>
 
   void _tapCourse(int i) {
     if (_completing != null) return;
-    if (i > _current) {
+    if (!coursesProgress.isOpen(i)) {
       Haptics.denied();
       setState(() => _shaking = i);
       _shake.forward(from: 0);
@@ -318,7 +335,7 @@ class _CoursesScreenState extends State<CoursesScreen>
   Widget _page(_Geo g, PageController pages, int i) {
     final page = pages.hasClients && pages.position.haveDimensions
         ? pages.page ?? 0
-        : _current.toDouble();
+        : _startPage;
     final focus = (1 - (page - i).abs()).clamp(0.0, 1.0);
     final e = _entry.value;
     // Cards slide in from the right, starting at the focused one.
@@ -348,7 +365,7 @@ class _CoursesScreenState extends State<CoursesScreen>
     if (i == _completing && _half.isAnimating) half1 = _half.value;
     double half2 = i < _current ? 1 : 0;
     if (i == _completing) half2 = _flow.value;
-    double unlock = i <= _current ? 1 : 0;
+    double unlock = coursesProgress.isOpen(i) ? 1 : 0;
     if (_completing != null && i == _completing! + 1) unlock = _unlock.value;
     return Opacity(
       opacity: appear,
@@ -391,6 +408,9 @@ class _CoursesScreenState extends State<CoursesScreen>
                     progress: progress,
                     lockShake: shake,
                     onTap: () => _tapCourse(i),
+                    pill: i == coursesProgress.suggested
+                        ? 'مقترح لك'
+                        : 'مستوى مبتدئ',
                     artSet: cardArtSet,
                     number: i + 1,
                     widthU: g.cardW / g.u,

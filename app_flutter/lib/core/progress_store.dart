@@ -70,6 +70,7 @@ class ProgressStore {
   /// The progress as saved (also used by the tests).
   static Map<String, Object> snapshot() => {
     'course': coursesProgress.current,
+    'suggested': ?coursesProgress.suggested,
     'bars': coursesProgress.bars,
     'units': unitsProgressToJson(),
     'lessons': lessonsDoneToJson(),
@@ -89,6 +90,11 @@ class ProgressStore {
     final course = json['course'];
     if (course is num) {
       cp.current = course.toInt().clamp(0, courses.length - 1);
+    }
+    final sg = json['suggested'];
+    if (sg is num) {
+      final v = sg.toInt();
+      if (v > cp.current && v < courses.length) cp.suggested = v;
     }
     final bars = json['bars'];
     if (bars is List) {

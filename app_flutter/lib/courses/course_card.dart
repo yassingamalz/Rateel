@@ -24,7 +24,12 @@ class CourseCard extends StatefulWidget {
     this.number = 1,
     this.widthU = 72.4,
     this.heightU = 50,
+    this.pill = 'مستوى مبتدئ',
   });
+
+  /// Text of the level pill: «مقترح لك» on the course suggested by the
+  /// level of the first start (owner, decision page r3).
+  final String pill;
 
   final Course course;
   final double u;
@@ -434,7 +439,7 @@ class _CourseCardState extends State<CourseCard> {
                   child: Transform.translate(
                     offset: Offset(0, -u * 0.45),
                     child: Text(
-                      'مستوى مبتدئ',
+                      widget.pill,
                       textDirection: TextDirection.rtl,
                       style: readex(
                         u * 3.0,

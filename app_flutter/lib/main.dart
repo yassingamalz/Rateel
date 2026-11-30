@@ -39,6 +39,7 @@ import 'lessons/test_lesson_page.dart';
 import 'lessons/video_lesson_page.dart';
 import 'units/unit_data.dart';
 import 'core/review.dart';
+import 'core/reminders.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -214,6 +215,8 @@ Future<void> _initialize(BuildContext context) async {
   // Badges and achievements follow the progress (streak loaded now).
   updateRewardsFromProgress();
   await HelpStore.load();
+  // Phone reminders of the practice (31) and the challenges (12), r3.
+  await Reminders.init();
   // Review aid (screen 23): `?textScale=1.2` tries the text size setting.
   final ts = double.tryParse(reviewParams['textScale'] ?? '');
   if (ts != null) AppSettings.textScale.value = ts;
@@ -279,7 +282,41 @@ class _RootState extends State<_Root> {
   late bool _onboarding = UserProfile.review || !UserProfile.onboarded.value;
 
   // Back to the front after midnight: today's challenges start again (E2).
-  final _life = AppLifecycleListener(onResume: syncChallengeDay);
+  // Leaving or coming back plans the phone reminders again (r3).
+  final _life = AppLifecycleListener(
+    onResume: () {
+      syncChallengeDay();
+      Reminders.reschedule();
+    },
+    onPause: Reminders.reschedule,
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    // A notification that started the app opens its activity.
+    if (!_onboarding) {
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => Reminders.openPending(),
+      );
+    }
+  }
+
+  /// End of the first start (owner r3: the permission is asked here, after
+  /// the daily goal). Refused: the reminder switch of 23 turns off.
+  Future<void> _onboarded() async {
+    setState(() => _onboarding = false);
+    if (UserProfile.review) return;
+    // Intermediate / advanced: the suggested course opens beside the path.
+    final s = suggestedCourseFor(UserProfile.level.value);
+    if (s != null && s > coursesProgress.current) {
+      coursesProgress.suggested = s;
+      ProgressStore.save();
+    }
+    if (!await Reminders.requestPermission()) {
+      AppSettings.reminder.value = false;
+    }
+  }
 
   @override
   void dispose() {
@@ -293,7 +330,7 @@ class _RootState extends State<_Root> {
     child: _onboarding
         ? OnboardingScreen(
             key: const ValueKey('onboarding'),
-            onDone: () => setState(() => _onboarding = false),
+            onDone: _onboarded,
           )
         : const _Home(key: ValueKey('home')),
   );

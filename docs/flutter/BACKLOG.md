@@ -170,7 +170,7 @@ state not listed below is **approved** (dark and light), including 13 (all tabs,
 ## Screen 31, daily practice (plan 2026-11-28)
 - [ ] **Session size variable** (owner, 2026-11-28, Q4): v1 is fixed (3 listening + 4 rule questions + 2 ayat, about 5 min);
       later the number and kind of exercises follow the user's progress and use of the app (and the daily goal of 30).
-- [ ] **One branch for all the notifications** (owner, 2026-11-28, Q8): daily reminder of 23, practice reminder of 31, 12's
+- [x] **Notifications built 2026-11-30** (r3: two a day, `reminders.dart`; owner's phone check and texts pending). Was: **One branch for all the notifications** (owner, 2026-11-28, Q8): daily reminder of 23, practice reminder of 31, 12's
       challenges; notifications package, Android permission, time from 23.
 - [x] **Light side rail** (owner, 2026-11-28; **done 2026-11-29** with the light theme of the whole app, PR #84): when the theme is light the side rail (04) must become light too (31-A light
       reference: cream tiles, brown icons, gold active disc); today it stays dark on every screen.
