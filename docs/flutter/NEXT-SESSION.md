@@ -1,4 +1,30 @@
-# Next session (from 2026-11-30 night: decision page round 4, notifications, suggested course, bank step 1)
+# Next session (from 2026-11-30 night: round 4 done — bank tests per course, 3 new courses)
+
+**State.** Branch **`ccr-c53a137b-cuz67c`** (pushed, **no PR**; everything after `master` b315bdd): real rail counts, 12 back hint
+(below the tiles), notifications (two a day), suggested course, **content bank in the tests** (`bank-test-<n>` in every assessment
+unit, review builds only, «مسودة», unseen first, 799 questions in `assets/data/bank/`), **3 new courses** 13–15 (no art yet:
+prompts N13–N15 in `prompts/03-courses/images-v2-new-courses.txt`). analyze clean, 68 tests pass. APK «1.0.740-banca» sent.
+PR #78 (09) has `master` merged in, waiting for the phone test. Decision page db: r4 answered (`plan/r4`).
+
+**Next**
+1. Owner's phone verdict (09, notifications, 12 hint, suggested course, bank tests, new courses); PRs into `master` when asked.
+2. Owner's art for the new courses (N13–N15) → key the magenta, trim, `course_art/emblem/course_13..15.webp`; ask the course order.
+3. **Approval page** for the bank (r3 C3): every question with topic, source, answer and explanation; ok / fix + note; the
+   verdicts set `status: owner_approved` in a file the converter reads (never in the source batches by hand).
+4. Videos: separate session on `lesson-production`. 5. Help 28 (pages for 07 / 10 / 22 / 31, texts 2–3). 6. Screen sizes + golden
+   tests, image weight, light leftovers, mock data (07 sections, M07 / M09 / M10).
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione), BACKLOG.md e SCREENS.md. Controlla la modalità GitHub (A o B). Ti do il mio
+verdetto sugli APK; poi procedi con la lista priorità della pagina decisioni (https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD).
+Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: Next session (from 2026-11-30 night: decision page round 4, notifications, suggested course, bank step 1)
 
 **State.** Branch **`ccr-c53a137b-cuz67c`** (from `master` b315bdd, pushed, **no PR**): real rail counts, 12 back hint,
 **notifications** (`lib/core/reminders.dart`, two a day, plugin 22.3.3), **suggested course** from the 30 level, content bank
