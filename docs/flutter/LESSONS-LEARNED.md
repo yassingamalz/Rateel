@@ -110,3 +110,6 @@ commit whenever the owner corrects the way of working. Newest at the bottom of e
   and «Perché conta» in plain Italian, radio options with Claude's pick marked «consiglio», a note field; beside it the priority list
   (drag / arrows, fai / dopo / no). Answers are saved in the page's db (`plan/owner`); read them with the artifact data tool. When the
   owner says «vai» without saving, go with the «consiglio» answers and log them as such.
+- **Icons side by side must look the same size** (owner, 2026-11-30): never put icons of different shapes in one box with `contain`
+  (a wide book shrinks, a narrow flame looks light). Give each the same bounding-box area, or measure it against its neighbours on
+  the capture (e.g. the 13 tab icons ~40 px tall at phone size).

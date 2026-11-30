@@ -776,12 +776,18 @@ class _TabBar extends StatelessWidget {
               child: icon == null
                   // Owner 2026-11-30: the drawn coin stack was a black blob
                   // on the selected tab; one-colour glyph, tinted.
-                  ? Image.asset(
-                      'assets/ui/glyphs/flat/coin_star.webp',
-                      color: color,
-                      colorBlendMode: BlendMode.srcIn,
-                      filterQuality: FilterQuality.medium,
-                      fit: BoxFit.contain,
+                  // Trimmed PNG: 80 % of the box, as tall as the trophy and
+                  // medal SVGs beside it (owner: proportional sizes).
+                  ? FractionallySizedBox(
+                      heightFactor: 0.8,
+                      widthFactor: 0.8,
+                      child: Image.asset(
+                        'assets/ui/glyphs/flat/coin_star.webp',
+                        color: color,
+                        colorBlendMode: BlendMode.srcIn,
+                        filterQuality: FilterQuality.medium,
+                        fit: BoxFit.contain,
+                      ),
                     )
                   : SvgPicture.asset(
                       icon,

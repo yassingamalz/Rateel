@@ -1078,24 +1078,42 @@ class _Tile extends StatelessWidget {
   final String label;
   final Widget number;
 
+  /// Height (u) of each flat glyph: the same bounding-box area for the four
+  /// (owner 2026-11-30: «proportional»), so the wide book is not smaller and
+  /// the narrow rosette / flame are not lighter than the star. Width / height
+  /// of the trimmed glyphs: star 1.056, book 1.601, rosette 0.818, flame 0.8.
+  static const _glyphH = {
+    'star': (5.05, 1.056),
+    'book': (4.1, 1.601),
+    'rosette': (5.73, 0.818),
+    'flame': (5.8, 0.8),
+  };
+
   Widget _glyph() {
-    // Owner 2026-11-30: the four icons were of four styles; one family of
-    // one-colour glyphs (ChatGPT PNG, `assets/ui/glyphs/flat/`), all gold.
+    // Owner 2026-11-30: one family of one-colour glyphs (ChatGPT PNG,
+    // `assets/ui/glyphs/flat/`), all gold, centred in one 5.8u slot.
     final name = switch (glyph) {
       'star' => 'star',
       'book' => 'book',
       'medal' => 'rosette',
       _ => 'flame',
     };
+    final (h, ratio) = _glyphH[name]!;
     return SizedBox(
-      width: u * 6.4,
-      height: u * 5.4,
-      child: Image.asset(
-        'assets/ui/glyphs/flat/$name.webp',
-        color: p.gold,
-        colorBlendMode: BlendMode.srcIn,
-        filterQuality: FilterQuality.medium,
-        fit: BoxFit.contain,
+      width: u * 7.0,
+      height: u * 5.8,
+      child: Center(
+        child: Image.asset(
+          'assets/ui/glyphs/flat/$name.webp',
+          // The webp is square (glyph centred): size the square on the
+          // glyph's longer side.
+          width: u * h * math.max(1, ratio),
+          height: u * h * math.max(1, ratio),
+          color: p.gold,
+          colorBlendMode: BlendMode.srcIn,
+          filterQuality: FilterQuality.medium,
+          fit: BoxFit.contain,
+        ),
       ),
     );
   }
