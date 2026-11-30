@@ -1781,7 +1781,7 @@ class _PointsTab extends StatelessWidget {
                 ],
               ),
             ),
-            // Empty history of a new learner (owner 2026-11-30, sentence a).
+            // Empty history of a new learner (owner 2026-11-30, decision page: sentence b).
             if (pointsActivities.isEmpty)
               Positioned(
                 left: u * 17.6,
@@ -1790,7 +1790,7 @@ class _PointsTab extends StatelessWidget {
                 height: u * 12,
                 child: Center(
                   child: Text(
-                    'لم تكسب أي نقاط بعد. أكمل درسك الأول لتبدأ!',
+                    'ابدأ رحلتك: كل درس تكمله يضيف نقاطًا هنا',
                     textAlign: TextAlign.center,
                     textDirection: TextDirection.rtl,
                     style: readex(

@@ -2,8 +2,8 @@
 
 **State.** `master` has the 11 / 27 headers (PR #98, merged at the owner's «vai»). Branch `ccr-d9eab658-s7qvvu` (from `master`
 41acbcf, pushed, **not merged**, no PR yet) holds the small fixes of the **decision page** https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD
-(owner's standard for questions and priorities, `LESSONS-LEARNED.md`): the owner saved nothing on it and said «vai / fai ora», so
-Claude's «consiglio» answers apply (`DECISIONS.md` 2026-11-30). Done: 25 label gap; full points once per lesson then +5 review
+(owner's standard for questions and priorities, `LESSONS-LEARNED.md`): the owner's saved answers (db `plan/owner`) are the «consiglio»
+ones except the empty-history sentence (b) (`DECISIONS.md` 2026-11-30). Done: 25 label gap; full points once per lesson then +5 review
 (`lessonPoints`, saved `pointLessons`); video / reading +5 first time; any finished lesson completes the open «lesson» challenge of 12
 (`lesson_rewards.dart`); profile 29 real points and lessons (rank still mock); empty points tab sentence. `flutter analyze` clean,
 `flutter test` 59 passed. Review page: 25d / 29 / 13pn (dark + light) re-captured, marked NEW, verdicts reset. No critic, no APK.
@@ -11,13 +11,13 @@ Claude's «consiglio» answers apply (`DECISIONS.md` 2026-11-30). Done: 25 label
 **Owner, 2026-11-30: «dobbiamo arrivare a fare i video ad un certo punto»** — the lesson videos are where the app work must lead
 (`BACKLOG.md`, Lesson content). Keep the remaining app items short.
 
-**Next (priority list of the decision page, «consiglio» order)**
+**Next (owner's priority list on the decision page; read `plan/owner` again, the owner may reorder)**
 1. Owner's verdict on the 6 new captures; PR of this branch when asked.
 2. **APK review build from `master`** (+ this branch once merged) for the phone: 13, 28, 30, 31 and the light theme never seen on the phone.
 3. Screen 09 (PR #78: merge `master` into it, docs conflicts only), phone test, merge, then E5 (12 recitation → 09).
-4. Flames (waiting for the owner's SVGs, prompts F1 / F2).
+4. **Notifications** (daily reminder 23, practice 31, challenges 12): one branch.
 5. **Content bank plan** (`docs/content/`, ~1380 draft questions) — plan first, owner's yes before code; ask where the **lesson videos** go.
-6. Notifications; screen sizes + golden tests; light leftovers. Later: 11 / 27 redesigns (owner: not now), emblems, splash, 29 critic.
+6. Screen sizes + golden tests; light leftovers. Later («dopo»): flames, 11 / 27 redesigns, emblems, splash, 29 critic.
 Open questions go on the decision page (same layout), never as a bare chat list.
 
 ## Prompt to start the next session
