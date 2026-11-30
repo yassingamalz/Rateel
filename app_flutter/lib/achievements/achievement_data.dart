@@ -53,6 +53,8 @@ class Achievement {
   /// Points given when earned.
   final int reward;
   final int total;
+
+  /// Old mock progress (review aid `?demo=1`).
   final int start;
 
   /// Badge of screen 27 that is the same event (progress and medal image).
@@ -112,10 +114,20 @@ const achievements = <Achievement>[
   ),
 ];
 
+/// Progress of the achievements that are not a badge: 0 for a new learner
+/// (owner 2026-11-30); `start` is the old mock, review aid `?demo=1`.
+/// Not wired to real progress yet (BACKLOG).
 final Map<int, int> _ownProgress = {
   for (final a in achievements)
-    if (a.badgeId == null) a.id: a.start,
+    if (a.badgeId == null) a.id: 0,
 };
+
+/// Review aid `?demo=1`: the old mock progress.
+void loadAchievementsDemo() {
+  for (final a in achievements) {
+    if (a.badgeId == null) _ownProgress[a.id] = a.start;
+  }
+}
 
 BadgeDef _badge(int id) => badges.firstWhere((b) => b.id == id);
 

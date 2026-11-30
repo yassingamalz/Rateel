@@ -33,10 +33,10 @@ Future<void> open(WidgetTester tester) async {
 
 void main() {
   setUp(() {
-    userPoints.value = 511;
-    for (final b in badges) {
-      badgeProgress[b.id] = b.start;
-    }
+    // The old mock (review aid `?demo=1`): a new learner starts at 0.
+    loadPointsDemo();
+    loadBadgesDemo();
+    loadAchievementsDemo();
   });
 
   test('achievements: two earned, shared progress with the badges', () {

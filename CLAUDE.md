@@ -58,7 +58,8 @@ Never bypass the proxy and do not keep retrying a refusal.
 
 ## Build and check (cloud container)
 - Flutter is not preinstalled: download stable 3.50.1 to `/opt/flutter` (see `DECISIONS.md`), then
-  `cd app_flutter && flutter analyze && flutter test && flutter build web --release --no-web-resources-cdn` (CanvasKit
-  served locally: the CDN is not reachable from the headless browser).
+  `cd app_flutter && flutter analyze && flutter test && flutter build web --release --no-web-resources-cdn
+  --dart-define=RATEEL_REVIEW=true` (CanvasKit served locally: the CDN is not reachable from the headless browser; without
+  `RATEEL_REVIEW=true` the review links `?section=`, `?earn=`… and the completing long press are off, E3 2026-11-30).
 - Screenshots: serve `app_flutter/build/web` and capture with Playwright at the reference size
   (1844×853); `?slow=10` slows animations for frame checks.

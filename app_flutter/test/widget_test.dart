@@ -1,3 +1,4 @@
+import 'package:rateel/core/review.dart';
 import 'package:rateel/core/user_profile.dart';
 import 'package:rateel/lessons/test_lesson_page.dart';
 import 'package:rateel/lessons/test_data.dart';
@@ -39,7 +40,11 @@ Future<void> openApp(WidgetTester tester, {bool onboarded = true}) async {
 void main() {
   // Progress is shared by the whole app (and saved): every test starts
   // from a new learner.
-  setUp(AppSettings.resetProgress);
+  // The long-press review aids are tested (E3: review builds only).
+  setUp(() {
+    reviewBuild = true;
+    AppSettings.resetProgress();
+  });
 
   testWidgets('side nav opens and closes', (tester) async {
     tester.view.physicalSize = const Size(1844, 853);

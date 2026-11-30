@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'review.dart';
 
 /// The learner's profile from the first start (screen 30, onboarding; owner
 /// 2026-11-27: no account, the data on the phone is primary). One JSON value
@@ -47,7 +48,7 @@ class UserProfile {
   static bool review = false;
 
   static Future<void> load() async {
-    review = Uri.base.queryParameters['onboarding'] == '1';
+    review = reviewParams['onboarding'] == '1';
     if (review) return;
     try {
       final p = _prefs = await SharedPreferences.getInstance().timeout(

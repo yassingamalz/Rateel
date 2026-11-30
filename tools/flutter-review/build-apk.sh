@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # Build the release APK for the owner's phone (cloud container).
 # Idempotent: installs Flutter 3.50.1 and the Android SDK only when missing.
-# Usage: tools/flutter-review/build-apk.sh   (from the repo root)
+# Usage: tools/flutter-review/build-apk.sh [--store]   (from the repo root)
+#   default: review build (RATEEL_REVIEW=true: long press completes, the owner's test APK);
+#   --store: no review aids (release for the users).
 # Output: app_flutter/build/app/outputs/flutter-apk/app-release.apk
 # Notes (see docs/flutter/PROCESS.md, "APK"):
 # - Downloads go through the container's HTTPS proxy; Java/Gradle already trust it via
@@ -12,6 +14,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 SDK=/opt/android-sdk
 FLUTTER=/opt/flutter/bin/flutter
+REVIEW=true
+if [ "${1:-}" = "--store" ]; then REVIEW=false; fi
 
 if [ ! -x "$FLUTTER" ]; then
   echo "== Flutter 3.50.1"
@@ -59,9 +63,9 @@ for ref in HEAD $(git -C "$ROOT" for-each-ref --format='%(refname)' refs/remotes
     | grep -oE 'APK 1\.0\.[0-9]+' | grep -oE '[0-9]+$' | sort -n | tail -1 || true)
   if [ -n "$shipped" ] && [ "$shipped" -ge "$CODE" ]; then CODE=$((shipped + 1)); fi
 done
-echo "== flutter build apk (release, arm64), version 1.0.$CODE ($CODE)"
+echo "== flutter build apk (release, arm64), version 1.0.$CODE ($CODE), review aids: $REVIEW"
 "$FLUTTER" build apk --release --target-platform android-arm64 \
   --build-name="1.0.$CODE" --build-number="$CODE" \
-  --dart-define=RATEEL_VERSION="1.0.$CODE"
+  --dart-define=RATEEL_VERSION="1.0.$CODE" --dart-define=RATEEL_REVIEW=$REVIEW
 cp build/app/outputs/flutter-apk/app-release.apk "build/app/outputs/flutter-apk/rateel-1.0.$CODE.apk"
 ls -la "build/app/outputs/flutter-apk/rateel-1.0.$CODE.apk"

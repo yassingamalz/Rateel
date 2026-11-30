@@ -1,7 +1,10 @@
 // Review captures v2: every screen and its states, dark + light, at the owner's phone size.
 // Phone screenshots are 2400x1080 (DPR 2.625) with an 80 px black camera cut-out on the left:
 // the app area is 884x411 logical; the cut-out is added afterwards (compose.py).
-// Usage: node capture2.js OUT [worker] [workers] [ids,comma]
+// Usage: node capture-review.js OUT [worker] [workers] [ids,comma]
+// Build: flutter build web --release --no-web-resources-cdn --dart-define=RATEEL_REVIEW=true
+// (review links work only in review builds, E3). 13 / 27 use `demo=1` (the old mock: 511 points,
+// 4 badges) so that they stay comparable with the owner's verdicts; a new learner starts at 0.
 const { chromium } = require('playwright');
 const fs = require('fs');
 const path = require('path');
@@ -20,6 +23,7 @@ const shots = [
   ['30b2', '30', 'Livello: «متوسط» scelto', 'onboarding=1&step=b', { fresh: 1, taps: [[442, 210, 900]] }],
   ['30c', '30', 'Obiettivo', 'onboarding=1&step=c', { fresh: 1 }],
   ['03', '03', 'Corsi', ''],
+  ['03t', '03', 'Corsi: testo al 110% (E4)', 'textScale=1.1'],
   ['03s', '03', 'Corsi: streak di 4 giorni', 'streak=4'],
   ['03c', '03', 'Corso completato (animazione)', 'complete=0', { frames: [1800, 3200, 5000] }],
   ['04', '04', 'Menu laterale aperto', '', { taps: [[840, 27, 1500]] }],
@@ -60,17 +64,21 @@ const shots = [
   ['11r', '11', 'Classifica: regione', 'section=3', { taps: [[767, 288, 1200]] }],
   ['12', '12', 'Sfide giornaliere', 'challenges=1'],
   ['12d', '12', 'Sfide: 3 fatte, streak 4', 'challenges=1&chalDone=3&streak=4'],
-  ['13', '13', 'Traguardi', 'section=4'],
-  ['13d', '13', 'Traguardi: dettaglio di una card', 'section=4', { taps: [[720, 276, 1500]] }],
-  ['13p', '13', 'Traguardi: punti (26)', 'section=4&achTab=points'],
-  ['13c', '13', 'Traguardi: collezione', 'section=4&achTab=collection'],
-  ['13l', '13', 'Pagina livello 1', 'section=4&level=1'],
-  ['13l3', '13', 'Pagina livello 3', 'section=4&level=3'],
-  ['13up', '13', 'Salita di livello (animazione)', 'section=4&points=900&pointsTo=1200', { frames: [1500, 3000, 4500] }],
-  ['27', '27', 'Badge', 'section=4&achTab=badges'],
-  ['27t', '27', 'Badge: altro badge selezionato', 'section=4&achTab=badges', { taps: [[328, 309, 1200]] }],
-  ['27e', '27', 'Badge ottenuto (animazione)', 'section=4&achTab=badges&earn=5', { frames: [1500, 3000, 4500] }],
+  ['13', '13', 'Traguardi', 'demo=1&section=4'],
+  ['13n', '13', 'Traguardi: utente nuovo (0 punti, E2)', 'section=4'],
+  ['13pn', '13', 'Punti (26): utente nuovo, nessuna attività (E2)', 'section=4&achTab=points'],
+  ['13d', '13', 'Traguardi: dettaglio di una card', 'demo=1&section=4', { taps: [[720, 276, 1500]] }],
+  ['13p', '13', 'Traguardi: punti (26)', 'demo=1&section=4&achTab=points'],
+  ['13c', '13', 'Traguardi: collezione', 'demo=1&section=4&achTab=collection'],
+  ['13l', '13', 'Pagina livello 1', 'demo=1&section=4&level=1'],
+  ['13l3', '13', 'Pagina livello 3', 'demo=1&section=4&level=3'],
+  ['13up', '13', 'Salita di livello (animazione)', 'demo=1&section=4&points=900&pointsTo=1200', { frames: [1500, 3000, 4500] }],
+  ['27', '27', 'Badge', 'demo=1&section=4&achTab=badges'],
+  ['27n', '27', 'Badge: utente nuovo, nessuna bolla sulla barra (E1, E2)', 'section=4&achTab=badges'],
+  ['27t', '27', 'Badge: altro badge selezionato', 'demo=1&section=4&achTab=badges', { taps: [[328, 309, 1200]] }],
+  ['27e', '27', 'Badge ottenuto (animazione)', 'demo=1&section=4&achTab=badges&earn=5', { frames: [1500, 3000, 4500] }],
   ['14', '14', 'In arrivo', 'section=1'],
+  ['14t', '14', 'In arrivo: testo al 110% (E4)', 'section=1&textScale=1.1'],
   ['31', '31', 'Pratica quotidiana', 'section=2'],
   ['31t', '31', 'Pratica: fatta oggi, 3 giorni di fila', 'section=2&practiceDays=0,1,2&practiceToday=1'],
   ['31s', '31', 'Sessione: ascolto', 'section=2&practiceSession=1'],

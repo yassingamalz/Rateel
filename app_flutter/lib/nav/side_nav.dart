@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/haptics.dart';
+import '../badges/badge_data.dart';
 import '../practice/practice_store.dart';
 import '../theme/rateel_theme.dart';
 import 'nav_items.dart';
@@ -77,6 +78,7 @@ class _SideNavScaffoldState extends State<SideNavScaffold>
     super.initState();
     SideNavScaffold.goTo.addListener(_onGoTo);
     PracticeStore.days.addListener(_onPractice);
+    earnedBadgeCount.addListener(_onPractice);
   }
 
   void _onGoTo() {
@@ -94,6 +96,7 @@ class _SideNavScaffoldState extends State<SideNavScaffold>
   void dispose() {
     SideNavScaffold.goTo.removeListener(_onGoTo);
     PracticeStore.days.removeListener(_onPractice);
+    earnedBadgeCount.removeListener(_onPractice);
     _open.dispose();
     _select.dispose();
     super.dispose();
@@ -603,8 +606,13 @@ class _SideNavScaffoldState extends State<SideNavScaffold>
     final item = navItems[i];
     // «التدريب» (screen 31, owner Q12): «1» while today's practice is not
     // done, no bubble after.
+    // «الإنجازات» (E1, owner 2026-11-30): the number of earned badges, no
+    // bubble before the first one.
+    final earned = earnedBadgeCount.value;
     final count = i == practiceSection
         ? (PracticeStore.doneToday ? null : 1)
+        : i == achievementsSection
+        ? (earned > 0 ? earned : null)
         : item.count;
     if (count == null) return const SizedBox.shrink();
     final threeDigits = count >= 100;

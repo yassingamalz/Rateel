@@ -1,8 +1,11 @@
-/// Points and levels (screen 13, achievements). **MOCK**: there is no backend
-/// and no saving yet; logged in docs/flutter/SCREENS.md («Screens running on
-/// mock data»). One shared number for the app (owner, 2026-11-27): the
-/// achievements page, and later the leaderboard, the lessons (+10) and the
-/// badge rewards read [userPoints].
+/// Points and levels (screen 13, achievements). One shared number for the app
+/// (owner, 2026-11-27): the achievements page, and later the leaderboard, read
+/// [userPoints]. Saved on the device with the progress (E2, owner 2026-11-30:
+/// **starts from zero**, so the app shows what the learner really did): the
+/// lessons with an end card (+N), the daily challenges (50 / 100) and the
+/// badge rewards add to it through [awardPoints], which also writes the
+/// ledger of the points tab (26). The old mock (511, the Angular ledger) is the
+/// review aid `?demo=1` ([loadPointsDemo]).
 ///
 /// Level maths from the Angular app (`achievement-header.component.ts`):
 /// `level = 1 + floor(sqrt(points / 100))`, cap 99. The Angular «next level»
@@ -15,9 +18,13 @@ import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 
-/// The user's points. Mock start: 511 (level 3), as the reference and the
-/// leaderboard user.
-final userPoints = ValueNotifier<int>(511);
+import '../practice/practice_store.dart' show PracticeStore;
+
+/// The user's points (0 for a new learner).
+final userPoints = ValueNotifier<int>(0);
+
+/// Called after every change of the points (the progress store saves).
+VoidCallback? onPointsChanged;
 
 const maxLevel = 99;
 
@@ -59,7 +66,7 @@ class PointsActivity {
     this.title,
     this.points,
     this.kind,
-    this.daysAgo, [
+    this.day, [
     this.source,
   ]);
 
@@ -68,8 +75,17 @@ class PointsActivity {
   /// Negative for [PointsKind.spent].
   final int points;
   final PointsKind kind;
-  final int daysAgo;
+
+  /// Day of the activity, `yyyy-mm-dd` ([PracticeStore.key]).
+  final String day;
   final ActivitySource? source;
+
+  /// Days between the activity and today (0 = today).
+  int get daysAgo {
+    final d = DateTime.tryParse(day);
+    if (d == null) return 0;
+    return math.max(0, PracticeStore.today.difference(d).inDays);
+  }
 
   ActivitySource get from =>
       source ??
@@ -78,41 +94,100 @@ class PointsActivity {
         PointsKind.bonus => ActivitySource.bonus,
         PointsKind.spent => ActivitySource.spent,
       };
+
+  Map<String, Object?> toJson() => {
+    't': title,
+    'p': points,
+    'k': kind.name,
+    'd': day,
+    if (source != null) 's': source!.name,
+  };
+
+  static PointsActivity? fromJson(Object? j) {
+    if (j is! Map) return null;
+    final t = j['t'], p = j['p'], k = j['k'], d = j['d'], s = j['s'];
+    if (t is! String || p is! num || k is! String || d is! String) return null;
+    final kind = PointsKind.values.where((e) => e.name == k).firstOrNull;
+    if (kind == null || DateTime.tryParse(d) == null) return null;
+    return PointsActivity(
+      t,
+      p.toInt(),
+      kind,
+      d,
+      ActivitySource.values.where((e) => e.name == s).firstOrNull,
+    );
+  }
 }
 
-/// Mock ledger, newest first (the titles are the Angular ones).
-const pointsActivities = <PointsActivity>[
-  PointsActivity('إكمال درس النون الساكنة', 40, PointsKind.earned, 0),
-  PointsActivity('مكافأة يومية', 25, PointsKind.bonus, 1),
-  PointsActivity(
-    'إكمال اختبار بنجاح',
-    50,
-    PointsKind.earned,
-    2,
-    ActivitySource.test,
-  ),
-  PointsActivity('إنجاز متتالي', 30, PointsKind.bonus, 3),
-  PointsActivity('فتح درس إضافي', -20, PointsKind.spent, 4),
-  PointsActivity(
-    'إكمال تحدي الإدغام',
-    45,
-    PointsKind.earned,
-    6,
-    ActivitySource.challenge,
-  ),
-  PointsActivity('مكافأة يومية', 25, PointsKind.bonus, 8),
-  PointsActivity(
-    'إكمال المقرر الأساسي',
-    60,
-    PointsKind.earned,
-    11,
-    ActivitySource.course,
-  ),
-];
+/// Entries kept in the ledger (newest first).
+const ledgerLimit = 100;
+
+/// The points ledger of the points tab (26), newest first.
+final pointsLedger = ValueNotifier<List<PointsActivity>>(const []);
+
+List<PointsActivity> get pointsActivities => pointsLedger.value;
 
 int pointsSum(PointsKind kind) => pointsActivities
     .where((a) => a.kind == kind)
     .fold(0, (s, a) => s + a.points.abs());
+
+/// Adds [points] (negative: spent) to [userPoints] and writes the ledger.
+void awardPoints(
+  int points,
+  String title, {
+  PointsKind kind = PointsKind.earned,
+  ActivitySource? source,
+}) {
+  if (points == 0) return;
+  userPoints.value = math.max(0, userPoints.value + points);
+  pointsLedger.value = [
+    PointsActivity(title, points, kind, PracticeStore.key(PracticeStore.today), source),
+    ...pointsLedger.value,
+  ].take(ledgerLimit).toList();
+  onPointsChanged?.call();
+}
+
+/// Back to a new learner (settings «إعادة ضبط التقدم»).
+void resetPoints() {
+  userPoints.value = 0;
+  pointsLedger.value = const [];
+}
+
+/// Review aid `?demo=1`: the old mock (511 points and the Angular ledger, the
+/// titles are the Angular ones; days ago).
+void loadPointsDemo() {
+  String ago(int n) =>
+      PracticeStore.key(PracticeStore.today.subtract(Duration(days: n)));
+  userPoints.value = 511;
+  pointsLedger.value = [
+    PointsActivity('إكمال درس النون الساكنة', 40, PointsKind.earned, ago(0)),
+    PointsActivity('مكافأة يومية', 25, PointsKind.bonus, ago(1)),
+    PointsActivity(
+      'إكمال اختبار بنجاح',
+      50,
+      PointsKind.earned,
+      ago(2),
+      ActivitySource.test,
+    ),
+    PointsActivity('إنجاز متتالي', 30, PointsKind.bonus, ago(3)),
+    PointsActivity('فتح درس إضافي', -20, PointsKind.spent, ago(4)),
+    PointsActivity(
+      'إكمال تحدي الإدغام',
+      45,
+      PointsKind.earned,
+      ago(6),
+      ActivitySource.challenge,
+    ),
+    PointsActivity('مكافأة يومية', 25, PointsKind.bonus, ago(8)),
+    PointsActivity(
+      'إكمال المقرر الأساسي',
+      60,
+      PointsKind.earned,
+      ago(11),
+      ActivitySource.course,
+    ),
+  ];
+}
 
 /// Review aid `?points=950`: set the points at start.
 void debugSetPoints(int p) => userPoints.value = p;

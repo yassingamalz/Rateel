@@ -28,7 +28,8 @@ void main() {
     expect(pointsToNext(10000000), 0);
   });
 
-  test('mock ledger totals', () {
+  test('mock ledger totals (review aid ?demo=1)', () {
+    loadPointsDemo();
     expect(pointsSum(PointsKind.earned), 195);
     expect(pointsSum(PointsKind.bonus), 80);
     expect(pointsSum(PointsKind.spent), 20);

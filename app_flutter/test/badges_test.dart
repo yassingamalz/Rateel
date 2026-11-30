@@ -29,9 +29,8 @@ Future<void> open(WidgetTester tester) async {
 
 void main() {
   setUp(() {
-    for (final b in badges) {
-      badgeProgress[b.id] = b.start;
-    }
+    // The old mock (review aid `?demo=1`): a new learner starts at 0.
+    loadBadgesDemo();
     badgeEarned.value = null;
   });
 
@@ -60,7 +59,7 @@ void main() {
     // M05 is selected at start: name in the grid and in the panel.
     expect(find.text('قارئ متقدم'), findsNWidgets(2));
     expect(find.textContaining('34'), findsOneWidget);
-    expect(find.text('5K'), findsOneWidget);
+    expect(find.text('500'), findsOneWidget);
     await tester.tap(find.text('خاتم الوحدة'));
     await settle(tester);
     expect(find.text('خاتم الوحدة'), findsNWidgets(2));

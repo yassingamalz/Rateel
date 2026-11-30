@@ -12,6 +12,7 @@ import '../nav/nav_items.dart';
 import '../nav/side_nav.dart';
 import '../theme/rateel_theme.dart';
 import 'challenge_data.dart';
+import '../core/review.dart';
 
 /// Opens screen 12 inside the learning navigator (the side rail stays), from
 /// the streak chip of screen 03 (owner Q1 = B).
@@ -147,6 +148,7 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen>
   @override
   void initState() {
     super.initState();
+    syncChallengeDay(); // a new path after midnight (E2)
     SideNavScaffold.reselected.addListener(_onReselect);
     _back.addListener(
       () => _drag.value =
@@ -447,7 +449,7 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen>
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () => _tap(i),
-        onLongPress: open ? () => _complete(i) : null,
+        onLongPress: open && reviewBuild ? () => _complete(i) : null,
         child: AnimatedBuilder(
           animation: Listenable.merge([pop, _shake]),
           child: RepaintBoundary(child: tile),

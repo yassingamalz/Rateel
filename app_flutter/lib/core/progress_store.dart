@@ -2,9 +2,13 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../badges/badge_data.dart';
+import '../challenges/challenge_data.dart';
 import '../courses/course_data.dart';
+import '../gamification/points.dart';
 import '../lessons/lesson_data.dart';
 import '../units/unit_data.dart';
+import 'review.dart';
 
 /// The learner's progress saved on the device (owner, 2026-11-27): the course
 /// in progress and the course bars, the units of every course, the lessons
@@ -13,8 +17,10 @@ import '../units/unit_data.dart';
 /// courses screen is built. Failures of the storage are ignored: the app keeps
 /// working in memory, as before.
 ///
-/// Not saved yet (mock data, `SCREENS.md`): daily challenges and streak,
-/// points, badges, leaderboard.
+/// Also saved (E2, owner 2026-11-30): the points and their ledger, the
+/// badges' progress, today's daily challenges (with their day: a new path at
+/// midnight). The streak is saved by `PracticeStore`. Not saved yet (mock
+/// data, `SCREENS.md`): the leaderboard.
 class ProgressStore {
   ProgressStore._();
 
@@ -34,10 +40,18 @@ class ProgressStore {
     'lessonDone',
     'completeLesson',
     'openLesson',
+    'points',
+    'pointsTo',
+    'chalDone',
+    'earn',
+    'demo',
   };
 
   static Future<void> load() async {
-    _review = Uri.base.queryParameters.keys.any(_reviewKeys.contains);
+    onPointsChanged = save;
+    onBadgesChanged = save;
+    onChallengesChanged = save;
+    _review = reviewParams.keys.any(_reviewKeys.contains);
     if (_review) return;
     try {
       final p = _prefs = await SharedPreferences.getInstance().timeout(
@@ -55,6 +69,10 @@ class ProgressStore {
     'bars': coursesProgress.bars,
     'units': unitsProgressToJson(),
     'lessons': lessonsDoneToJson(),
+    'points': userPoints.value,
+    'ledger': [for (final a in pointsLedger.value) a.toJson()],
+    'badges': badgesToJson(),
+    'challenges': challengesToJson(),
   };
 
   /// Applies a [snapshot], fitted to the courses, units and lessons in the
@@ -77,6 +95,18 @@ class ProgressStore {
     unitsProgressFromJson(units is Map<String, dynamic> ? units : const {});
     final lessons = json['lessons'];
     lessonsDoneFromJson(lessons is Map<String, dynamic> ? lessons : const {});
+    final points = json['points'];
+    userPoints.value = points is num ? points.toInt().clamp(0, 1 << 30) : 0;
+    final ledger = json['ledger'];
+    pointsLedger.value = [
+      if (ledger is List)
+        for (final e in ledger.take(ledgerLimit))
+          ?PointsActivity.fromJson(e),
+    ];
+    final b = json['badges'];
+    badgesFromJson(b is Map<String, dynamic> ? b : const {});
+    final ch = json['challenges'];
+    challengesFromJson(ch is Map<String, dynamic> ? ch : const {});
     _finishInterrupted();
   }
 

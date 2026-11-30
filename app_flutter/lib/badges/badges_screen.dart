@@ -193,7 +193,7 @@ class _BadgesScreenState extends State<BadgesScreen>
     // (sound, haptics) at 50%.
     await Future<void>.delayed(Duration(milliseconds: 1000));
     if (!mounted) return;
-    badgeProgress[id] = b.total;
+    setBadgeProgress(id, b.total); // reward added to the points (E2)
     Sounds.passed();
     Haptics.success();
     setState(() {});

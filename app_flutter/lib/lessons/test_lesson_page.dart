@@ -17,6 +17,7 @@ import 'reading_data.dart' show readingLight;
 import 'reading_lesson_page.dart' show readingStartLight;
 import 'practice_part.dart';
 import 'test_data.dart';
+import '../gamification/points.dart';
 
 /// Review aids (screen 10): `?testQ=4` opens question 4 (0-based; the earlier
 /// ones answered right), `?testPick=1,2` selects those options,
@@ -560,6 +561,12 @@ class _TestLessonPageState extends State<TestLessonPage>
     // Screen 24 after the results too (owner, 2026-11-27, Q4): 3 stars from
     // 90%, 2 from 70%; the «passed» sound was played by the results.
     final run = _run!;
+    // E2: the points of the test go to the shared points (13).
+    awardPoints(
+      run.points,
+      'اختبار: ${widget.lesson.title}',
+      source: ActivitySource.test,
+    );
     final choice =
         await _shell.currentState?.finish(
           LessonEndResult(

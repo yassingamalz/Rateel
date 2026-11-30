@@ -3,7 +3,11 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rateel/core/app_settings.dart';
 import 'package:rateel/core/progress_store.dart';
+import 'package:rateel/badges/badge_data.dart';
+import 'package:rateel/challenges/challenge_data.dart';
 import 'package:rateel/courses/course_data.dart';
+import 'package:rateel/gamification/points.dart';
+import 'package:rateel/practice/practice_store.dart';
 import 'package:rateel/lessons/lesson_data.dart';
 import 'package:rateel/units/unit_data.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -80,5 +84,65 @@ void main() {
     expect(coursesProgress.current, 0);
     final p = await SharedPreferences.getInstance();
     expect(p.getString('progress.v1'), isNull);
+  });
+
+  test('E2: a new learner starts at 0 points, 0 badges, no challenge', () {
+    expect(userPoints.value, 0);
+    expect(pointsActivities, isEmpty);
+    expect(earnedBadgeCount.value, 0);
+    expect(challengesDone.value, 0);
+  });
+
+  test('E2: points, ledger, badges and challenges survive save + restore', () {
+    awardPoints(40, 'درس: تجربة');
+    setBadgeProgress(2, 1); // «خاتم الوحدة»: earned, +100
+    completeOpenChallenge(); // +50
+    expect(userPoints.value, 190);
+    expect(earnedBadgeCount.value, 1);
+    expect(pointsActivities.length, 3);
+    expect(pointsActivities.first.source, ActivitySource.challenge);
+    expect(pointsSum(PointsKind.bonus), 100);
+
+    final raw = jsonEncode(ProgressStore.snapshot());
+    AppSettings.resetProgress();
+    expect(userPoints.value, 0);
+    expect(earnedBadgeCount.value, 0);
+    expect(challengesDone.value, 0);
+
+    ProgressStore.restore(jsonDecode(raw) as Map<String, dynamic>);
+    expect(userPoints.value, 190);
+    expect(pointsActivities.length, 3);
+    expect(pointsActivities.last.title, 'درس: تجربة');
+    expect(pointsActivities.last.daysAgo, 0);
+    expect(earnedBadgeCount.value, 1);
+    expect(isEarned(badges[1]), isTrue);
+    expect(challengesDone.value, 1);
+  });
+
+  test('E2: a badge reward is paid once; 5K and 1K became 500', () {
+    expect(badges.firstWhere((b) => b.id == 5).rewardPoints, 500);
+    expect(badges.firstWhere((b) => b.id == 8).rewardPoints, 500);
+    setBadgeProgress(1, 5);
+    setBadgeProgress(1, 5);
+    expect(userPoints.value, 50);
+  });
+
+  test('E2: the challenges of another day start again (midnight)', () {
+    final yesterday = PracticeStore.key(
+      PracticeStore.today.subtract(const Duration(days: 1)),
+    );
+    ProgressStore.restore({
+      'challenges': {'day': yesterday, 'done': 4},
+    });
+    expect(challengesDone.value, 0);
+    expect(challengesDay, PracticeStore.key(PracticeStore.today));
+    ProgressStore.restore({
+      'challenges': {'day': PracticeStore.key(PracticeStore.today), 'done': 4},
+    });
+    expect(challengesDone.value, 4);
+    // Still open after midnight: the next check starts a new path.
+    challengesDay = yesterday;
+    syncChallengeDay();
+    expect(challengesDone.value, 0);
   });
 }
