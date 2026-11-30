@@ -59,11 +59,13 @@ first: docs conflict only by appended rows).
 ## Prompt to start the next session
 ```
 Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel), da master. Leggi CLAUDE.md e i file che indica, poi
-docs/flutter/NEXT-SESSION.md (prima sezione) e docs/flutter/LIGHT-THEME.md (§0). Controlla la modalità GitHub (A o B).
-La 13 e il tema chiaro sono in master. Con l'APK 1.0.739 verifichiamo insieme tutte le schermate, in scuro e in chiaro:
-quelle che avevo approvato le confermo, le altre (13, 28, 30, 31, correzioni 24/29, tema chiaro) le approvo o ti dico cosa
-correggere. Registra ogni verdetto nei documenti. Poi le parti chiare della 13. Dopo facciamo gli easy win E1–E5 (E5 dopo il merge della 09). Chiedimi prima di lanciare il critic.
-Parlami in italiano, documenti in inglese.
+docs/flutter/NEXT-SESSION.md (prima sezione) e BACKLOG.md. Controlla la modalità GitHub (A o B). In questa sessione facciamo
+gli easy win E1–E4 su un branch nuovo da master: E1 numero dei badge guadagnati nella barra laterale; E2 salvare sul telefono
+punti, streak e sfide giornaliere con ProgressStore (con l'azzeramento a mezzanotte, e i premi dei badge sommati ai punti);
+E3 strumenti di prova (?earn=, ?section=, pressione lunga che completa) attivi solo nelle build di prova; E4 testo al 110%
+sulle card dei corsi (03) e sulla 14. E5 (le sfide della 12 aprono la 09) solo se la PR #78 è già unita. Prima mostrami il
+piano e aspetta il mio sì; poi analyze, test, catture aggiornate sulla pagina di revisione e l'APK in un unico file.
+Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
 ```
 
 ---
