@@ -812,14 +812,19 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
     ]);
     // Screen 24: points and right answers (the «passed» sound has played).
     final c = _content;
-    // E2: the points of the lesson go to the shared points (13).
-    awardPoints(_points, 'درس: ${widget.lesson.title}');
+    // E2: the points of the lesson go to the shared points (13); full points
+    // the first time only, a review bonus after (owner 2026-11-30).
+    final pts = lessonPoints(widget.lesson.id, _points);
+    awardPoints(
+      pts,
+      lessonPointsTitle('درس', widget.lesson.title, pts, _points),
+    );
     final choice =
         await _shell.currentState?.finish(
           LessonEndResult.answers(
             right: _right,
             total: _nFinds + (c?.questions.length ?? 0),
-            points: _points,
+            points: pts,
             sound: false,
           ),
         ) ??

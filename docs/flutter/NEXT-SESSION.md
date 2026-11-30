@@ -1,4 +1,38 @@
-# Next session (from 2026-11-30 evening: 11 / 27 headers as the 13 level page on `ccr-5f8fcedf-71byeu`)
+# Next session (from 2026-11-30 night: decision page answers, small fixes on `ccr-d9eab658-s7qvvu`)
+
+**State.** `master` has the 11 / 27 headers (PR #98, merged at the owner's «vai»). Branch `ccr-d9eab658-s7qvvu` (from `master`
+41acbcf, pushed, **not merged**, no PR yet) holds the small fixes of the **decision page** https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD
+(owner's standard for questions and priorities, `LESSONS-LEARNED.md`): the owner saved nothing on it and said «vai / fai ora», so
+Claude's «consiglio» answers apply (`DECISIONS.md` 2026-11-30). Done: 25 label gap; full points once per lesson then +5 review
+(`lessonPoints`, saved `pointLessons`); video / reading +5 first time; any finished lesson completes the open «lesson» challenge of 12
+(`lesson_rewards.dart`); profile 29 real points and lessons (rank still mock); empty points tab sentence. `flutter analyze` clean,
+`flutter test` 59 passed. Review page: 25d / 29 / 13pn (dark + light) re-captured, marked NEW, verdicts reset. No critic, no APK.
+
+**Owner, 2026-11-30: «dobbiamo arrivare a fare i video ad un certo punto»** — the lesson videos are where the app work must lead
+(`BACKLOG.md`, Lesson content). Keep the remaining app items short.
+
+**Next (priority list of the decision page, «consiglio» order)**
+1. Owner's verdict on the 6 new captures; PR of this branch when asked.
+2. **APK review build from `master`** (+ this branch once merged) for the phone: 13, 28, 30, 31 and the light theme never seen on the phone.
+3. Screen 09 (PR #78: merge `master` into it, docs conflicts only), phone test, merge, then E5 (12 recitation → 09).
+4. Flames (waiting for the owner's SVGs, prompts F1 / F2).
+5. **Content bank plan** (`docs/content/`, ~1380 draft questions) — plan first, owner's yes before code; ask where the **lesson videos** go.
+6. Notifications; screen sizes + golden tests; light leftovers. Later: 11 / 27 redesigns (owner: not now), emblems, splash, 29 critic.
+Open questions go on the decision page (same layout), never as a bare chat list.
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione), BACKLOG.md e SCREENS.md. Controlla la modalità GitHub (A o B) e se il branch
+ccr-d9eab658-s7qvvu (correzioni dalla pagina decisioni) è già in master. Leggi la pagina decisioni
+(https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD, db plan/owner) e i verdetti della pagina di revisione
+(https://claude.ai/artifact/TFtHCL7w9mUf1xs7wZ1E99). Poi continua dalla lista priorità. Domande nuove: sulla pagina decisioni, con
+le schermate. Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: Next session (from 2026-11-30 evening: 11 / 27 headers as the 13 level page on `ccr-5f8fcedf-71byeu`)
 
 **State.** Branch `ccr-5f8fcedf-71byeu` (from `master` 9a4c7a8, pushed, **not merged**, no PR yet): the top part of **11** and
 **27** is now the 13 level page's (shared `PageHeader`, `lib/core/page_header.dart`; `DECISIONS.md` 2026-11-30). 13 level page

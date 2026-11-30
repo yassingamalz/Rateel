@@ -8,6 +8,8 @@ import '../challenges/challenge_data.dart';
 import '../core/app_settings.dart';
 import '../core/screen_decor.dart';
 import '../core/user_profile.dart';
+import '../gamification/points.dart';
+import '../gamification/progress_rewards.dart';
 import '../leaderboard/leaderboard_data.dart';
 import '../onboarding/onboarding_screen.dart';
 import '../theme/rateel_theme.dart';
@@ -407,8 +409,18 @@ class _ProfileScreenState extends State<ProfileScreen>
             child: _Panel(u: u, p: p),
           ),
         ),
-        tile(0, 'star', 'النقاط', _Number('${me.score}', u: u, p: p)),
-        tile(1, 'book', 'الدروس', _Number('${me.lessons}', u: u, p: p)),
+        // Points and lessons are the learner's real ones (owner 2026-11-30);
+        // the rank stays the mock leaderboard's until a server exists.
+        tile(
+          0,
+          'star',
+          'النقاط',
+          ValueListenableBuilder<int>(
+            valueListenable: userPoints,
+            builder: (context, v, _) => _Number('$v', u: u, p: p),
+          ),
+        ),
+        tile(1, 'book', 'الدروس', _Number('${allLessonsDone()}', u: u, p: p)),
         tile(2, 'medal', 'الترتيب', _Number('$rank', u: u, p: p)),
         tile(
           3,

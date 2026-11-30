@@ -562,10 +562,12 @@ class _TestLessonPageState extends State<TestLessonPage>
     // Screen 24 after the results too (owner, 2026-11-27, Q4): 3 stars from
     // 90%, 2 from 70%; the «passed» sound was played by the results.
     final run = _run!;
-    // E2: the points of the test go to the shared points (13).
+    // E2: the points of the test go to the shared points (13); full points
+    // the first time only, a review bonus after (owner 2026-11-30).
+    final pts = lessonPoints(widget.lesson.id, run.points);
     awardPoints(
-      run.points,
-      'اختبار: ${widget.lesson.title}',
+      pts,
+      lessonPointsTitle('اختبار', widget.lesson.title, pts, run.points),
       source: ActivitySource.test,
     );
     if (run.score >= 100) countFullScoreTest(); // M11
@@ -573,7 +575,7 @@ class _TestLessonPageState extends State<TestLessonPage>
         await _shell.currentState?.finish(
           LessonEndResult(
             stars: LessonEndResult.starsForScore(run.score),
-            points: run.points,
+            points: pts,
             right: run.correctCount,
             total: run.total,
             sound: false,
@@ -1546,7 +1548,8 @@ class _TestLessonPageState extends State<TestLessonPage>
       ),
     );
     Widget label(String s) => Padding(
-      padding: EdgeInsets.only(bottom: u * 0.8, right: u * 0.4),
+      // Owner 2026-11-30: «الشرح:» sat too close to its box; same gap for every label.
+      padding: EdgeInsets.only(bottom: u * 1.6, right: u * 0.4),
       child: Text(
         s,
         textDirection: TextDirection.rtl,

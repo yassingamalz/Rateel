@@ -38,6 +38,9 @@ int lessonsDoneIn(int course, {LessonType? type}) {
   return n;
 }
 
+/// Lessons done in every course (profile 29).
+int allLessonsDone() => _allLessonsDone();
+
 int _allLessonsDone({LessonType? type}) {
   var n = 0;
   for (var c = 0; c < courses.length; c++) {

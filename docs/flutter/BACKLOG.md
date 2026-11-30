@@ -6,7 +6,7 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
 ## Screen 12, daily challenges (approved 2026-11-26)
 - [ ] **Back gesture not intuitive** (owner, 2026-11-26): today the finger dragged to the right closes 12 (plus Android
       back and the courses icon of the rail). Find a clearer way back, still without a button if possible.
-- [ ] **Wire the challenges to real progress** (plan Q3): complete a challenge when the user comes back having done
+- [ ] **Wire the challenges to real progress** (plan Q3; **2026-11-30**: saved with the day and reset at midnight (E2), practice completed by the daily practice, **lesson completed by any finished lesson, repeats included** (owner, decision page); **still open: recitation → 09**): complete a challenge when the user comes back having done
       its activity (lesson, practice, recitation); reset the path at midnight; save challenges and streak; streak +1
       per day with at least one challenge, 0 after a missed day. Today: mock, in memory, completion by long press.
 - [x] Connector between the tiles: **lit only up to the open tile** (as 03/05, as built), decided by the owner 2026-11-27.
@@ -111,9 +111,9 @@ state not listed below is **approved** (dark and light), including 13 (all tabs,
 - [x] **07 video, light** — **done 2026-11-30**: «تخطي» and the round button cream with warm gold rim and dark ink (as the lesson bar), arch recoloured cream / gold-brown in light. Was: the buttons do not match the theme (`07-light`); the «video not available» state must match the
       light theme (`07n-light`, whole panel).
 - [x] **13 card detail sheet, light** (`13d-light`) — **done 2026-11-30**: light arch panel, brown ink, light locked medal, no underline: must match the light theme (whole sheet).
-- [ ] **12 daily challenges, light**: bottom selector in light colours (chat). **Question to the owner (2026-11-30)**: which element? `12d-light` (same bottom part) was approved after this note; nothing changed yet.
+- [x] **Closed 2026-11-30** (owner, decision page: the streak capsule is fine as it is). **12 daily challenges, light**: bottom selector in light colours (chat). **Question to the owner (2026-11-30)**: which element? `12d-light` (same bottom part) was approved after this note; nothing changed yet.
 - [ ] **14 coming soon, light** (future): the dark green panel on the right could be brown.
-- [ ] **25 answer details: the label «الشرح:» is too close to the explanation box below it** (owner, 2026-11-30): more space
+- [x] **Done 2026-11-30**: label gap 0.8u → 1.6u for every label of the answer details. **25 answer details: the label «الشرح:» is too close to the explanation box below it** (owner, 2026-11-30): more space
       between the label and the box (check «إجابتك:» / «الإجابة الصحيحة:» too), at the next layout pass of 25.
 - [x] **25 answer details (dark + light)** — **done 2026-11-30**: arrows beside the card (‹ next, › previous) and swipe (left = next). Was: add a **swipe gesture and arrows** to move between the questions.
 - [x] **Done 2026-11-30 (`PageHeader`), re-captured, verdicts reset.** **11 leaderboard (all tabs) and 27 badges (all states, celebration included), dark + light**: marked to fix without notes;
@@ -121,15 +121,15 @@ state not listed below is **approved** (dark and light), including 13 (all tabs,
       that is the only reason they are not approved.
 - [x] Without verdict at first: owner then **approved 03 with a 4-day streak** (dark + light) and marked **07 video light to fix** (2026-11-30).
 
-- [ ] **30 onboarding, light: avatar selector not clear** (`30-onboarding-light-avatars.jpg`): the selected avatar barely stands
+- [x] (duplicate of the `30a2-light` fix, done 2026-11-30) **30 onboarding, light: avatar selector not clear** (`30-onboarding-light-avatars.jpg`): the selected avatar barely stands
       out (pale gold glow on gold discs). Owner's idea: a **brown ring with a gap** between the ring and the avatar, as the light
       theme. **Show the owner a few suggestions first** (e.g. brown ring + gap; brown ring + small check badge; lifted avatar
       with a gold ring), then build the chosen one.
-- [ ] **Streak flame in the dark theme** (03 chip, 12 capsule): change its colour, or change the icons; **to study**, together
+- [x] (merged into the **Flames** item above, prompts F1 / F2) **Streak flame in the dark theme** (03 chip, 12 capsule): change its colour, or change the icons; **to study**, together
       with the flames redesign of the light theme (App-wide leftovers), one proposal for both themes.
-- [ ] **03 courses: the level pill «مستوى مبتدئ»** (with its outline) **slightly higher** on the card, so it sits well on
+- [x] (duplicate, done 2026-11-30: 1u higher) **03 courses: the level pill «مستوى مبتدئ»** (with its outline) **slightly higher** on the card, so it sits well on
       the card (`03-courses-dark.jpg`, card of the course in progress).
-- [ ] **12 daily challenges, light: the selector at the bottom** (the week / day selector of the streak capsule) in colours that
+- [x] **Closed 2026-11-30** (owner: capsule fine). **12 daily challenges, light: the selector at the bottom** (the week / day selector of the streak capsule) in colours that
       match the rest of the light theme (today dark-theme colours).
 - [x] **Visual review page for the owner** (owner's request; **built 2026-11-29**: https://claude.ai/artifact/TFtHCL7w9mUf1xs7wZ1E99, 29 screens × dark/light from `tools/flutter-review/capture-review.js`; the owner's marks are in its db collections `marks` (shot, kind, x/y/w/h 0–1, note) and `verdicts` (shot → ok / fix); read them with the artifact data tool, re-capture and republish after fixes): one artifact with every screen captured (dark + light, phone
       size, from the web build with the review links), where the owner circles / boxes what to change and writes a note;
@@ -277,12 +277,16 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] **Decide later (owner 2026-11-29): «earned» = green** on 13 (cards, tiles, green tab of the dark cards): keep it or change it.
 - [ ] Screen 13: wire the regenerated SVG emblems for the points tab (activity P15–P18, totals P12–P14) when the owner sends them.
 - [ ] Points: one shared ledger (`userPoints`, `pointsLedger`): **13, the tests (10), listening (22), practice (31), challenges (12)
-      and badge rewards (27) use it and it is saved (2026-11-30, E2)**; still to read it: the leaderboard user (11) and the profile (29).
-      Video / reading lessons (no end card) add no points yet.
+      and badge rewards (27) use it and it is saved (2026-11-30, E2)**; **the profile (29) reads it since 2026-11-30** (points and lessons done;
+      rank still the mock leaderboard's); the leaderboard (11) stays mock until a server exists (owner, decision page). Full points only
+      the first time a lesson is finished, then +5 (review); video / reading +5 the first time, no end card (owner 2026-11-30).
 - [ ] **26 points history lives in 13** (owner, 2026-11-27): the tab «النقاط» (v1 on `claude/flutter-13-achievements-xa7myj`, mock
       ledger) is screen 26; save the points with `ProgressStore` when real points exist.
 
 ## Lesson content (`docs/content/`, branch of the content review)
+- [ ] **Lesson videos** (owner, 2026-11-30: «dobbiamo arrivare a fare i video ad un certo punto»): the real lesson videos (07) are the
+      goal the app work leads to; keep the remaining app items short and plan the video production (`lesson-production`) next to the
+      content bank. Ask the owner where it goes in the priority list.
 - [x] **Check the content against the book PDFs** «التجويد المصور» page by page (Claude, 2026-11-27): transcribe each
       chapter into `docs/content/sources/musawwar/` and compare. **Done: all 22 chapters (2026-11-27).** PDFs download with `https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t`
       (ids in `lesson-production:docs/production/LESSONS-TRACKER.md`).

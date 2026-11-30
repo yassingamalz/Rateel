@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rateel/core/app_settings.dart';
+import 'package:rateel/gamification/points.dart';
 import 'package:rateel/settings/settings_screen.dart';
 
 void main() {
@@ -13,7 +14,10 @@ void main() {
       addTearDown(() {
         AppSettings.light.value = false;
         SettingsScreen.showProfile.value = false;
+        userPoints.value = 0;
       });
+      // Points are the learner's real ones (owner 2026-11-30).
+      userPoints.value = 120;
       await tester.pumpWidget(
         const MaterialApp(
           home: Scaffold(
@@ -32,9 +36,8 @@ void main() {
         'أحمد عبدالرحمن',
         'الرياض',
         'النقاط',
-        '511',
+        '120',
         'الدروس',
-        '14',
         'الترتيب',
         '15',
         'أيام متتالية',
@@ -43,6 +46,8 @@ void main() {
       ]) {
         expect(find.text(t), findsOneWidget, reason: t);
       }
+      // Lessons done and days in a row of a new learner.
+      expect(find.text('0'), findsNWidgets(2));
       // Light theme: same content.
       AppSettings.light.value = true;
       await tester.pumpAndSettle();

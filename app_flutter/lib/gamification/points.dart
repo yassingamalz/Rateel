@@ -141,16 +141,47 @@ void awardPoints(
   if (points == 0) return;
   userPoints.value = math.max(0, userPoints.value + points);
   pointsLedger.value = [
-    PointsActivity(title, points, kind, PracticeStore.key(PracticeStore.today), source),
+    PointsActivity(
+      title,
+      points,
+      kind,
+      PracticeStore.key(PracticeStore.today),
+      source,
+    ),
     ...pointsLedger.value,
   ].take(ledgerLimit).toList();
   onPointsChanged?.call();
 }
 
+/// Lessons whose full points were already given (saved with the progress).
+/// Owner 2026-11-30: full points the first time a lesson is finished, then a
+/// small review bonus ([reviewPoints]), so a lesson cannot be farmed.
+final pointsLessons = <String>{};
+
+/// Points of a lesson finished again (review).
+const reviewPoints = 5;
+
+/// Points of video and reading lessons, which have no end card (owner
+/// 2026-11-30: a few points, the first time only).
+const watchPoints = 5;
+
+/// Points for finishing lesson [id] worth [full]: [full] the first time,
+/// then [repeat] (capped at [full]).
+int lessonPoints(String id, int full, {int repeat = reviewPoints}) {
+  if (full <= 0) return 0;
+  if (pointsLessons.add(id)) return full;
+  return math.min(repeat, full);
+}
+
+/// Ledger title of a finished lesson: «مراجعة» when it was a review.
+String lessonPointsTitle(String prefix, String title, int points, int full) =>
+    points < full ? 'مراجعة: $title' : '$prefix: $title';
+
 /// Back to a new learner (settings «إعادة ضبط التقدم»).
 void resetPoints() {
   userPoints.value = 0;
   pointsLedger.value = const [];
+  pointsLessons.clear();
 }
 
 /// Review aid `?demo=1`: the old mock (511 points and the Angular ledger, the

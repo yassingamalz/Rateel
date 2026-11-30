@@ -104,3 +104,9 @@ commit whenever the owner corrects the way of working. Newest at the bottom of e
   or every `?…` link is ignored (blank captures of the wrong screen). APKs from `build-apk.sh` are review builds unless `--store`.
 - **A new learner starts at zero** (owner, 2026-11-30): points, badges and achievements are real and saved; captures of 13 / 27
   that need the old mock add `?demo=1`.
+- **Questions and priorities for the owner go on a decision page** (owner, 2026-11-30: «tieni standard il modo in cui abbiamo fatto
+  l'artefatto»), never as a bare list in the chat, which the owner found hard to follow. Model: https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD.
+  Each question shows the real app capture it is about (copied from the review page) with a red box on the spot, then «Cosa succede»
+  and «Perché conta» in plain Italian, radio options with Claude's pick marked «consiglio», a note field; beside it the priority list
+  (drag / arrows, fai / dopo / no). Answers are saved in the page's db (`plan/owner`); read them with the artifact data tool. When the
+  owner says «vai» without saving, go with the «consiglio» answers and log them as such.
