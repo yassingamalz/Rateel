@@ -95,7 +95,26 @@ const courses = <Course>[
     title: 'تجويد متقدم',
     description: 'موضوعات متقدمة في علم التجويد والتلاوة المتميزة',
   ),
+  // New courses for the bank topics without a course (owner, decision page
+  // r4, 2026-11-30). Appended so the saved progress keeps its indexes; icon
+  // and card art come from the owner (prompts in
+  // `docs/flutter/prompts/03-courses/images-v2-new-courses.txt`).
+  Course(
+    title: 'لام التعريف',
+    description: 'اللام القمرية واللام الشمسية: متى تظهر ومتى تدغم',
+  ),
+  Course(
+    title: 'رسم المصحف',
+    description: 'تطور كتابة المصحف والفرق بين الرسم العثماني والإملائي',
+  ),
+  Course(
+    title: 'حفظ القرآن الكريم',
+    description: 'أدوات الحفظ وأركانه والأمور المعينة عليه',
+  ),
 ];
+
+/// Index of «تجويد متقدم», the course suggested for the advanced level.
+const advancedCourse = 11;
 
 /// Progress of the courses path (saved on the device, `ProgressStore`): the
 /// course in progress ([current]; the ones before it are completed, the ones
@@ -121,7 +140,7 @@ class CoursesProgress {
 /// intermediate, 2 advanced).
 int? suggestedCourseFor(int level) => switch (level) {
   1 => 3,
-  2 => courses.length - 1,
+  2 => advancedCourse,
   _ => null,
 };
 

@@ -19,7 +19,10 @@ Statuses: editorial_draft 886, blocked_until_example_review 255, draft_pending_b
 | 9 المد اللازم | 3 | 27 | 15 |
 | 10 القلقلة | 2 | 52 | 25 |
 | 11 تجويد متقدم | 19 | 199 | 155 |
-| — no course yet | 11 | 182 | 114 |
+| 12 لام التعريف | 3 | 107 | 46 |
+| 13 رسم المصحف | 3 | 31 | 26 |
+| 14 حفظ القرآن الكريم | 5 | 44 | 42 |
+| — no course yet | 0 | 0 | 0 |
 | — topic not in the crosswalk | 0 | 0 | 0 |
 
 ## Problems (0)

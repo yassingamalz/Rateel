@@ -1,0 +1,603 @@
+{
+"course": 13,
+"title": "رسم المصحف",
+"questions": [
+{
+"id": "U11.L1.Q1",
+"type": "singleChoice",
+"text": "ما وظيفة علامات الضبط؟",
+"correctAnswer": "1",
+"explanation": "تطور ضبط المصحف عبر مراحل تاريخية شملت وسائل تمييز الحروف والحركات وعلامات القراءة، مع بقاء التلقي أساسًا لنقل الأداء.",
+"topicId": "U11.L1",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "المساعدة على معرفة القراءة"
+},
+{
+"id": "2",
+"text": "استبدال التلقي"
+},
+{
+"id": "3",
+"text": "تغيير النص القرآني"
+}
+]
+},
+{
+"id": "U11.L2.Q1",
+"type": "singleChoice",
+"text": "أي نص يعتمد عند عرض الآيات في التطبيق؟",
+"correctAnswer": "1",
+"explanation": "الرسم العثماني له خصائص في كتابة بعض الكلمات تختلف عن الإملاء الحديث. يجب عرض النص القرآني من مصدر مصحف موثوق دون إعادة تهجئته تلقائيًا.",
+"topicId": "U11.L2",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "نص مصحف موثوق بالرسم المعتمد"
+},
+{
+"id": "2",
+"text": "تهجئة يولدها التطبيق"
+},
+{
+"id": "3",
+"text": "نص بلا تحقق"
+}
+]
+},
+{
+"id": "U11.L1.Q2",
+"type": "singleChoice",
+"text": "ما وظيفة نقط الإعجام؟",
+"correctAnswer": "3",
+"explanation": "تمييز الحروف المتشابهة في الرسم؛ تطور ضبط المصحف عبر مراحل شملت وسائل تمييز الحروف بالحروف المعجمة وعلامات الحركات والسكون والشدة والوقف. تدرس المراحل التاريخية من مصادر موثقة، دون الخلط بين الرسم والنقط والضبط.",
+"topicId": "U11.L1",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "تحديد مقدار المد فقط"
+},
+{
+"id": "2",
+"text": "تحديد رقم السورة"
+},
+{
+"id": "3",
+"text": "تمييز الحروف المتشابهة في الرسم"
+}
+]
+},
+{
+"id": "U11.L1.Q3",
+"type": "singleChoice",
+"text": "ما وظيفة علامات الحركات؟",
+"correctAnswer": "2",
+"explanation": "المساعدة على ضبط النطق؛ تطور ضبط المصحف عبر مراحل شملت وسائل تمييز الحروف بالحروف المعجمة وعلامات الحركات والسكون والشدة والوقف. تدرس المراحل التاريخية من مصادر موثقة، دون الخلط بين الرسم والنقط والضبط.",
+"topicId": "U11.L1",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "ترتيب السور"
+},
+{
+"id": "2",
+"text": "المساعدة على ضبط النطق"
+},
+{
+"id": "3",
+"text": "تغيير النص"
+}
+]
+},
+{
+"id": "U11.L1.Q4",
+"type": "singleChoice",
+"text": "هل الرسم والضبط مصطلحان متطابقان؟",
+"correctAnswer": "1",
+"explanation": "لا؛ تطور ضبط المصحف عبر مراحل شملت وسائل تمييز الحروف بالحروف المعجمة وعلامات الحركات والسكون والشدة والوقف. تدرس المراحل التاريخية من مصادر موثقة، دون الخلط بين الرسم والنقط والضبط.",
+"topicId": "U11.L1",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "لا"
+},
+{
+"id": "2",
+"text": "نعم دائمًا"
+},
+{
+"id": "3",
+"text": "كلاهما اسم قارئ"
+}
+]
+},
+{
+"id": "U11.L1.Q5",
+"type": "singleChoice",
+"text": "ما المصدر المناسب لدراسة تطور المصاحف؟",
+"correctAnswer": "3",
+"explanation": "مصاحف موثقة ومراجع تاريخية؛ تطور ضبط المصحف عبر مراحل شملت وسائل تمييز الحروف بالحروف المعجمة وعلامات الحركات والسكون والشدة والوقف. تدرس المراحل التاريخية من مصادر موثقة، دون الخلط بين الرسم والنقط والضبط.",
+"topicId": "U11.L1",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "صور مجهولة المصدر"
+},
+{
+"id": "2",
+"text": "تخمين تواريخ"
+},
+{
+"id": "3",
+"text": "مصاحف موثقة ومراجع تاريخية"
+}
+]
+},
+{
+"id": "U11.L1.Q6",
+"type": "singleChoice",
+"text": "هل يغني وجود العلامات عن تعلم الأداء بالمشافهة؟",
+"correctAnswer": "2",
+"explanation": "لا؛ تطور ضبط المصحف عبر مراحل شملت وسائل تمييز الحروف بالحروف المعجمة وعلامات الحركات والسكون والشدة والوقف. تدرس المراحل التاريخية من مصادر موثقة، دون الخلط بين الرسم والنقط والضبط.",
+"topicId": "U11.L1",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "يغني عن القراءة"
+},
+{
+"id": "2",
+"text": "لا"
+},
+{
+"id": "3",
+"text": "نعم دائمًا"
+}
+]
+},
+{
+"id": "U11.L2.Q2",
+"type": "singleChoice",
+"text": "ما المقصود بالرسم في هذا الباب؟",
+"correctAnswer": "2",
+"explanation": "هيئة كتابة الكلمات؛ تختلف كتابة بعض الكلمات في الرسم العثماني عن الإملاء الحديث. يعرض التطبيق نص الآيات من مصدر موثوق بالرسم والضبط المعتمدين، ولا يستبدله بتحويل إملائي آلي.",
+"topicId": "U11.L2",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "زمن الغنة"
+},
+{
+"id": "2",
+"text": "هيئة كتابة الكلمات"
+},
+{
+"id": "3",
+"text": "سرعة التلاوة"
+}
+]
+},
+{
+"id": "U11.L2.Q3",
+"type": "singleChoice",
+"text": "هل كل كلمة في الرسم العثماني تطابق الإملاء الحديث حرفيًا؟",
+"correctAnswer": "1",
+"explanation": "لا؛ تختلف كتابة بعض الكلمات في الرسم العثماني عن الإملاء الحديث. يعرض التطبيق نص الآيات من مصدر موثوق بالرسم والضبط المعتمدين، ولا يستبدله بتحويل إملائي آلي.",
+"topicId": "U11.L2",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "لا"
+},
+{
+"id": "2",
+"text": "نعم دائمًا"
+},
+{
+"id": "3",
+"text": "لا توجد كلمات مشتركة"
+}
+]
+},
+{
+"id": "U11.L2.Q4",
+"type": "singleChoice",
+"text": "ما المرجع لعرض نص الآيات؟",
+"correctAnswer": "3",
+"explanation": "نص مصحف معتمد؛ تختلف كتابة بعض الكلمات في الرسم العثماني عن الإملاء الحديث. يعرض التطبيق نص الآيات من مصدر موثوق بالرسم والضبط المعتمدين، ولا يستبدله بتحويل إملائي آلي.",
+"topicId": "U11.L2",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "مولد نصوص غير مدقق"
+},
+{
+"id": "2",
+"text": "ذاكرة المستخدم"
+},
+{
+"id": "3",
+"text": "نص مصحف معتمد"
+}
+]
+},
+{
+"id": "U11.L2.Q5",
+"type": "singleChoice",
+"text": "هل يجوز تحويل الرسم تلقائيًا دون تحقق ثم تقديمه كنص المصحف؟",
+"correctAnswer": "2",
+"explanation": "لا؛ تختلف كتابة بعض الكلمات في الرسم العثماني عن الإملاء الحديث. يعرض التطبيق نص الآيات من مصدر موثوق بالرسم والضبط المعتمدين، ولا يستبدله بتحويل إملائي آلي.",
+"topicId": "U11.L2",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "يجب ذلك"
+},
+{
+"id": "2",
+"text": "لا"
+},
+{
+"id": "3",
+"text": "نعم دائمًا"
+}
+]
+},
+{
+"id": "U11.L2.Q6",
+"type": "singleChoice",
+"text": "ما الفرق بين الرسم والضبط؟",
+"correctAnswer": "1",
+"explanation": "الرسم هيئة الكتابة والضبط علامات تعين على القراءة؛ تختلف كتابة بعض الكلمات في الرسم العثماني عن الإملاء الحديث. يعرض التطبيق نص الآيات من مصدر موثوق بالرسم والضبط المعتمدين، ولا يستبدله بتحويل إملائي آلي.",
+"topicId": "U11.L2",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الرسم هيئة الكتابة والضبط علامات تعين على القراءة"
+},
+{
+"id": "2",
+"text": "لا فرق مطلقًا"
+},
+{
+"id": "3",
+"text": "كلاهما اسم سورة"
+}
+]
+},
+{
+"id": "U11.L2.M.I1",
+"type": "trueFalse",
+"text": "الرسم العثماني يطابق الإملاء الحديث في جميع الكلمات.",
+"correctAnswer": "false",
+"explanation": "توجد اختلافات في هيئة كتابة بعض الكلمات.",
+"topicId": "U11.L2",
+"status": "editorial_draft"
+},
+{
+"id": "U11.L1.POOL78.Q1",
+"type": "singleChoice",
+"text": "ما الفرق بين نقطة الباء وعلامة الفتحة؟",
+"correctAnswer": "1",
+"explanation": "التاريخ يحتاج إلى بيانات موثقة، والرسم يختلف عن الضبط.",
+"topicId": "U11.L1",
+"objective": "applied_understanding",
+"difficulty": "intermediate",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الأولى تميز الحرف والثانية تدل على الحركة"
+},
+{
+"id": "2",
+"text": "كلتاهما علامة وقف"
+},
+{
+"id": "3",
+"text": "كلتاهما علامة مد"
+}
+]
+},
+{
+"id": "U11.L1.POOL78.Q2",
+"type": "trueFalse",
+"text": "هل يجوز تأريخ مخطوطة من لونها فقط؟",
+"correctAnswer": "false",
+"explanation": "التاريخ يحتاج إلى بيانات موثقة، والرسم يختلف عن الضبط.",
+"topicId": "U11.L1",
+"objective": "applied_understanding",
+"difficulty": "basic",
+"status": "editorial_draft"
+},
+{
+"id": "U11.L1.POOL78.Q3",
+"type": "multipleChoice",
+"text": "اختر ما يحتاج إليه وصف مخطوطة قرآنية.",
+"correctAnswer": [
+"1",
+"2",
+"3"
+],
+"explanation": "التاريخ يحتاج إلى بيانات موثقة، والرسم يختلف عن الضبط.",
+"topicId": "U11.L1",
+"objective": "applied_understanding",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "مصدر موثق"
+},
+{
+"id": "2",
+"text": "تاريخ أو تقدير علمي منسوب"
+},
+{
+"id": "3",
+"text": "بيانات الحفظ"
+},
+{
+"id": "4",
+"text": "تاريخ مخترع"
+}
+]
+},
+{
+"id": "U11.L2.POOL78.Q1",
+"type": "singleChoice",
+"text": "إذا اختلف الرسم العثماني عن التهجئة التعليمية، أيهما يعرض في بطاقة الآية؟",
+"correctAnswer": "1",
+"explanation": "تلوين النص لا يغير محتواه، ويفصل الشرح الإملائي عن الآية.",
+"topicId": "U11.L2",
+"objective": "applied_understanding",
+"difficulty": "intermediate",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "النص العثماني الموثق"
+},
+{
+"id": "2",
+"text": "التهجئة التلقائية"
+},
+{
+"id": "3",
+"text": "أي صيغة أقصر"
+}
+]
+},
+{
+"id": "U11.L2.POOL78.Q2",
+"type": "trueFalse",
+"text": "هل يجوز عرض مثال إملائي مع تمييزه بوضوح عن نص المصحف؟",
+"correctAnswer": "true",
+"explanation": "تلوين النص لا يغير محتواه، ويفصل الشرح الإملائي عن الآية.",
+"topicId": "U11.L2",
+"objective": "applied_understanding",
+"difficulty": "basic",
+"status": "editorial_draft"
+},
+{
+"id": "U11.L2.POOL78.Q3",
+"type": "singleChoice",
+"text": "ما الذي يجب حفظه عند إضافة تلوين للتجويد؟",
+"correctAnswer": "2",
+"explanation": "تلوين النص لا يغير محتواه، ويفصل الشرح الإملائي عن الآية.",
+"topicId": "U11.L2",
+"objective": "applied_understanding",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "حذف العلامات"
+},
+{
+"id": "2",
+"text": "تسلسل حروف النص وعلاماته المعتمدة"
+},
+{
+"id": "3",
+"text": "لون واحد لجميع الحروف"
+}
+]
+},
+{
+"id": "U11.L1.POOL97.Q8",
+"type": "singleChoice",
+"text": "ما الوصف المناسب للمفهوم الآتي: نقط الباء؟",
+"correctAnswer": "3",
+"explanation": "نقط الإعجام يميز الحروف.",
+"topicId": "U11.L1",
+"objective": "visual_symbol_understanding",
+"difficulty": "basic",
+"variantFamily": "visual-7",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "تحديد المد"
+},
+{
+"id": "2",
+"text": "تحديد موضع الوقف"
+},
+{
+"id": "3",
+"text": "تمييز الحرف من نظائره في الرسم"
+}
+]
+},
+{
+"id": "U11.L1.POOL97.Q9",
+"type": "singleChoice",
+"text": "ما الوصف المناسب للمفهوم الآتي: الفتحة؟",
+"correctAnswer": "2",
+"explanation": "الفتحة علامة ضبط.",
+"topicId": "U11.L1",
+"objective": "visual_symbol_understanding",
+"difficulty": "basic",
+"variantFamily": "visual-8",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "بيان عدد الآيات"
+},
+{
+"id": "2",
+"text": "بيان الحركة"
+},
+{
+"id": "3",
+"text": "تمييز الباء من التاء"
+}
+]
+},
+{
+"id": "U11.L2.POOL97.Q10",
+"type": "singleChoice",
+"text": "ما الوصف المناسب للمفهوم الآتي: مقارنة الرسم العثماني والإملائي؟",
+"correctAnswer": "1",
+"explanation": "الشرح الإملائي مستقل عن النص القرآني.",
+"topicId": "U11.L2",
+"objective": "visual_symbol_understanding",
+"difficulty": "basic",
+"variantFamily": "visual-9",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "المحافظة على نص المصحف الموثق عند عرض الآية"
+},
+{
+"id": "2",
+"text": "تحويل الآية آليًا"
+},
+{
+"id": "3",
+"text": "حذف الحروف المختلفة"
+}
+]
+},
+{
+"id": "U11.BOOK20.POOL99.Q1",
+"type": "singleChoice",
+"text": "من وضع نقط الإعراب في المصحف؟",
+"correctAnswer": "1",
+"explanation": "نقطه بنقاط حمراء.",
+"topicId": "U11.BOOK20",
+"objective": "mushaf_history",
+"difficulty": "intermediate",
+"variantFamily": "review99-U11.BOOK20",
+"status": "draft_pending_book_check",
+"options": [
+{
+"id": "1",
+"text": "أبو الأسود الدؤلي"
+},
+{
+"id": "2",
+"text": "نصر بن عاصم"
+},
+{
+"id": "3",
+"text": "الخليل بن أحمد"
+}
+]
+},
+{
+"id": "U11.BOOK20.POOL99.Q2",
+"type": "singleChoice",
+"text": "من وضع نقط الإعجام للتفريق بين الحروف المتشابهة؟",
+"correctAnswer": "2",
+"explanation": "بخطوط مائلة صغيرة أولًا ثم بالنقاط.",
+"topicId": "U11.BOOK20",
+"objective": "mushaf_history",
+"difficulty": "intermediate",
+"variantFamily": "review99-U11.BOOK20",
+"status": "draft_pending_book_check",
+"options": [
+{
+"id": "1",
+"text": "الخليل بن أحمد"
+},
+{
+"id": "2",
+"text": "نصر بن عاصم الليثي"
+},
+{
+"id": "3",
+"text": "أبو عمرو الداني"
+}
+]
+},
+{
+"id": "U11.BOOK20.POOL99.Q3",
+"type": "singleChoice",
+"text": "من أي كلمة أخذت علامة الشدة؟",
+"correctAnswer": "1",
+"explanation": "رأس الشين من أول كلمة شديد.",
+"topicId": "U11.BOOK20",
+"objective": "mushaf_history",
+"difficulty": "advanced",
+"variantFamily": "review99-U11.BOOK20",
+"status": "draft_pending_book_check",
+"options": [
+{
+"id": "1",
+"text": "شديد"
+},
+{
+"id": "2",
+"text": "شد"
+},
+{
+"id": "3",
+"text": "شين"
+}
+]
+},
+{
+"id": "U11.BOOK20.POOL99.Q4",
+"type": "singleChoice",
+"text": "في كم مسألة ينحصر الفرق بين رسم المصحف والإملاء الحديث؟",
+"correctAnswer": "2",
+"explanation": "الحذف، والزيادة، والإبدال، والمقطوع والموصول، والتاء المبسوطة.",
+"topicId": "U11.BOOK20",
+"objective": "rasm",
+"difficulty": "intermediate",
+"variantFamily": "review99-U11.BOOK20",
+"status": "draft_pending_book_check",
+"options": [
+{
+"id": "1",
+"text": "ثلاث"
+},
+{
+"id": "2",
+"text": "خمس"
+},
+{
+"id": "3",
+"text": "سبع"
+}
+]
+}
+]
+}

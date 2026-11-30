@@ -6,7 +6,8 @@ void main() {
   test('level of 30 → suggested course, open beside the path, saved', () {
     expect(suggestedCourseFor(0), isNull);
     expect(suggestedCourseFor(1), 3);
-    expect(suggestedCourseFor(2), courses.length - 1);
+    expect(suggestedCourseFor(2), advancedCourse);
+    expect(courses[advancedCourse].title, 'تجويد متقدم');
     resetCoursesProgress();
     coursesProgress.suggested = 3;
     expect(coursesProgress.isOpen(0), isTrue);

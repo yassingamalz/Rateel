@@ -280,7 +280,12 @@ class _CourseCardState extends State<CourseCard> {
               stops: [0, 0.45, 0.92],
               colors: [Color(0xFF000000), Color(0xFF000000), Color(0x00000000)],
             ).createShader(r),
-            child: Image.asset(file, fit: BoxFit.contain),
+            // New courses (13–15) have no art yet: nothing.
+            child: Image.asset(
+              file,
+              fit: BoxFit.contain,
+              errorBuilder: (_, _, _) => const SizedBox.shrink(),
+            ),
           ),
         ),
       ),

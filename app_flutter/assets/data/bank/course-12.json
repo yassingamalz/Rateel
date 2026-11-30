@@ -1,0 +1,672 @@
+{
+"course": 12,
+"title": "لام التعريف",
+"questions": [
+{
+"id": "X-LAM-01.Q1",
+"type": "trueFalse",
+"text": "تنطق لام التعريف في القمر.",
+"correctAnswer": "true",
+"explanation": "القاف من الحروف القمرية.",
+"topicId": "X-LAM-01",
+"status": "supplemental_editorial_draft"
+},
+{
+"id": "X-LAM-01.Q2",
+"type": "trueFalse",
+"text": "تسقط لام التعريف لفظًا في كل الكلمات.",
+"correctAnswer": "false",
+"explanation": "تظهر في القمرية وتدغم في الشمسية.",
+"topicId": "X-LAM-01",
+"status": "supplemental_editorial_draft"
+},
+{
+"id": "X-LAM-02.Q1",
+"type": "trueFalse",
+"text": "الفاء من الحروف القمرية.",
+"correctAnswer": "true",
+"explanation": "تظهر اللام في الفلق.",
+"topicId": "X-LAM-02",
+"status": "supplemental_editorial_draft"
+},
+{
+"id": "X-LAM-02.Q2",
+"type": "trueFalse",
+"text": "تدغم اللام في القاف في كلمة القمر.",
+"correctAnswer": "false",
+"explanation": "اللام قمرية مظهرة.",
+"topicId": "X-LAM-02",
+"status": "supplemental_editorial_draft"
+},
+{
+"id": "X-LAM-03.Q1",
+"type": "trueFalse",
+"text": "اللام الشمسية تحذف من كتابة الكلمة.",
+"correctAnswer": "false",
+"explanation": "تبقى في الرسم وتدغم لفظًا.",
+"topicId": "X-LAM-03",
+"status": "supplemental_editorial_draft"
+},
+{
+"id": "X-LAM-03.Q2",
+"type": "trueFalse",
+"text": "الشين من الحروف الشمسية.",
+"correctAnswer": "true",
+"explanation": "تدغم اللام فيها.",
+"topicId": "X-LAM-03",
+"status": "supplemental_editorial_draft"
+},
+{
+"id": "X-LAM-01.Q3",
+"type": "singleChoice",
+"text": "كم حرفًا قمريًا؟",
+"correctAnswer": "2",
+"explanation": "الحروف القمرية والشمسية أربع عشرة لكل مجموعة.",
+"topicId": "X-LAM-01",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "ستة"
+},
+{
+"id": "2",
+"text": "أربعة عشر"
+},
+{
+"id": "3",
+"text": "ثلاثة عشر"
+}
+]
+},
+{
+"id": "X-LAM-01.Q4",
+"type": "singleChoice",
+"text": "كم حرفًا شمسيًا؟",
+"correctAnswer": "1",
+"explanation": "تشمل المجموعة اللام نفسها.",
+"topicId": "X-LAM-01",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "أربعة عشر"
+},
+{
+"id": "2",
+"text": "خمسة عشر"
+},
+{
+"id": "3",
+"text": "ستة وعشرون"
+}
+]
+},
+{
+"id": "X-LAM-01.Q5",
+"type": "singleChoice",
+"text": "ما نوع اللام في القمر؟",
+"correctAnswer": "3",
+"explanation": "تظهر اللام قبل القاف.",
+"topicId": "X-LAM-01",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "شمسية"
+},
+{
+"id": "2",
+"text": "لام فعل"
+},
+{
+"id": "3",
+"text": "قمرية"
+}
+]
+},
+{
+"id": "X-LAM-01.Q6",
+"type": "singleChoice",
+"text": "ما نوع اللام في الشمس؟",
+"correctAnswer": "2",
+"explanation": "تدغم اللام في الشين.",
+"topicId": "X-LAM-01",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "لام فعل"
+},
+{
+"id": "2",
+"text": "شمسية"
+},
+{
+"id": "3",
+"text": "قمرية"
+}
+]
+},
+{
+"id": "X-LAM-02.Q3",
+"type": "singleChoice",
+"text": "أي حرف قمري؟",
+"correctAnswer": "1",
+"explanation": "القاف من الحروف القمرية.",
+"topicId": "X-LAM-02",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "القاف"
+},
+{
+"id": "2",
+"text": "الشين"
+},
+{
+"id": "3",
+"text": "النون"
+}
+]
+},
+{
+"id": "X-LAM-02.Q4",
+"type": "singleChoice",
+"text": "أي كلمة فيها لام قمرية؟",
+"correctAnswer": "3",
+"explanation": "تظهر اللام قبل الفاء.",
+"topicId": "X-LAM-02",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الناس"
+},
+{
+"id": "2",
+"text": "الشمس"
+},
+{
+"id": "3",
+"text": "الفلق"
+}
+]
+},
+{
+"id": "X-LAM-02.Q5",
+"type": "singleChoice",
+"text": "كيف تؤدى اللام القمرية؟",
+"correctAnswer": "2",
+"explanation": "تنطق اللام من مخرجها.",
+"topicId": "X-LAM-02",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "تحذف من الرسم"
+},
+{
+"id": "2",
+"text": "تظهر ساكنة"
+},
+{
+"id": "3",
+"text": "تدغم دائمًا"
+}
+]
+},
+{
+"id": "X-LAM-02.Q6",
+"type": "singleChoice",
+"text": "أي حرف ليس قمريًا؟",
+"correctAnswer": "1",
+"explanation": "الراء من الحروف الشمسية.",
+"topicId": "X-LAM-02",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الراء"
+},
+{
+"id": "2",
+"text": "العين"
+},
+{
+"id": "3",
+"text": "الحاء"
+}
+]
+},
+{
+"id": "X-LAM-03.Q3",
+"type": "singleChoice",
+"text": "أي حرف شمسي؟",
+"correctAnswer": "3",
+"explanation": "الشين من الحروف الشمسية.",
+"topicId": "X-LAM-03",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "القاف"
+},
+{
+"id": "2",
+"text": "الفاء"
+},
+{
+"id": "3",
+"text": "الشين"
+}
+]
+},
+{
+"id": "X-LAM-03.Q4",
+"type": "singleChoice",
+"text": "أي كلمة فيها لام شمسية؟",
+"correctAnswer": "2",
+"explanation": "تدغم اللام في النون.",
+"topicId": "X-LAM-03",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الفلق"
+},
+{
+"id": "2",
+"text": "الناس"
+},
+{
+"id": "3",
+"text": "القمر"
+}
+]
+},
+{
+"id": "X-LAM-03.Q5",
+"type": "singleChoice",
+"text": "ما العلاقة بين اللامين في الليل؟",
+"correctAnswer": "1",
+"explanation": "تلتقي لام التعريف بلام أصلية.",
+"topicId": "X-LAM-03",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "التماثل"
+},
+{
+"id": "2",
+"text": "التباعد"
+},
+{
+"id": "3",
+"text": "التجانس بين حرفين مختلفين"
+}
+]
+},
+{
+"id": "X-LAM-03.Q6",
+"type": "singleChoice",
+"text": "ما العلامة الشائعة للام الشمسية في المصحف؟",
+"correctAnswer": "3",
+"explanation": "يبقى الرسم ويضبط الإدغام.",
+"topicId": "X-LAM-03",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "سكون على اللام وشدة على كل الحروف"
+},
+{
+"id": "2",
+"text": "حذف اللام من الرسم"
+},
+{
+"id": "3",
+"text": "تجريد اللام وتشديد الحرف التالي"
+}
+]
+},
+{
+"id": "X-LAM-02.POOL87.Q1",
+"type": "trueFalse",
+"text": "في الحالة الآتية: لام التعريف قبل الحرف المحدد (ء)، هل الحكم هو اللام القمرية؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف ء من حروف هذا الحكم.",
+"topicId": "X-LAM-02",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "X-LAM-02-membership",
+"status": "editorial_draft"
+},
+{
+"id": "X-LAM-02.POOL87.Q2",
+"type": "trueFalse",
+"text": "في الحالة الآتية: لام التعريف قبل الحرف المحدد (ث)، هل الحكم هو اللام القمرية؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف ث ليس من حروف هذا الحكم.",
+"topicId": "X-LAM-02",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "X-LAM-02-membership",
+"status": "editorial_draft"
+},
+{
+"id": "X-LAM-02.POOL87.Q3",
+"type": "trueFalse",
+"text": "في الحالة الآتية: لام التعريف قبل الحرف المحدد (غ)، هل الحكم هو اللام القمرية؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف غ من حروف هذا الحكم.",
+"topicId": "X-LAM-02",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "X-LAM-02-membership",
+"status": "editorial_draft"
+},
+{
+"id": "X-LAM-02.POOL87.Q4",
+"type": "trueFalse",
+"text": "في الحالة الآتية: لام التعريف قبل الحرف المحدد (ر)، هل الحكم هو اللام القمرية؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف ر ليس من حروف هذا الحكم.",
+"topicId": "X-LAM-02",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "X-LAM-02-membership",
+"status": "editorial_draft"
+},
+{
+"id": "X-LAM-02.POOL87.Q5",
+"type": "trueFalse",
+"text": "في الحالة الآتية: لام التعريف قبل الحرف المحدد (ج)، هل الحكم هو اللام القمرية؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف ج من حروف هذا الحكم.",
+"topicId": "X-LAM-02",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "X-LAM-02-membership",
+"status": "editorial_draft"
+},
+{
+"id": "X-LAM-02.POOL87.Q6",
+"type": "trueFalse",
+"text": "في الحالة الآتية: لام التعريف قبل الحرف المحدد (ض)، هل الحكم هو اللام القمرية؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف ض ليس من حروف هذا الحكم.",
+"topicId": "X-LAM-02",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "X-LAM-02-membership",
+"status": "editorial_draft"
+},
+{
+"id": "X-LAM-02.POOL87.Q7",
+"type": "trueFalse",
+"text": "في الحالة الآتية: لام التعريف قبل الحرف المحدد (و)، هل الحكم هو اللام القمرية؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف و من حروف هذا الحكم.",
+"topicId": "X-LAM-02",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "X-LAM-02-membership",
+"status": "editorial_draft"
+},
+{
+"id": "X-LAM-02.POOL87.Q8",
+"type": "trueFalse",
+"text": "في الحالة الآتية: لام التعريف قبل الحرف المحدد (ن)، هل الحكم هو اللام القمرية؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف ن ليس من حروف هذا الحكم.",
+"topicId": "X-LAM-02",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "X-LAM-02-membership",
+"status": "editorial_draft"
+},
+{
+"id": "X-LAM-02.POOL87.Q9",
+"type": "trueFalse",
+"text": "في الحالة الآتية: لام التعريف قبل الحرف المحدد (ف)، هل الحكم هو اللام القمرية؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف ف من حروف هذا الحكم.",
+"topicId": "X-LAM-02",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "X-LAM-02-membership",
+"status": "editorial_draft"
+},
+{
+"id": "X-LAM-02.POOL87.Q10",
+"type": "trueFalse",
+"text": "في الحالة الآتية: لام التعريف قبل الحرف المحدد (س)، هل الحكم هو اللام القمرية؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف س ليس من حروف هذا الحكم.",
+"topicId": "X-LAM-02",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "X-LAM-02-membership",
+"status": "editorial_draft"
+},
+{
+"id": "X-LAM-02.POOL87.Q11",
+"type": "trueFalse",
+"text": "في الحالة الآتية: لام التعريف قبل الحرف المحدد (ق)، هل الحكم هو اللام القمرية؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف ق من حروف هذا الحكم.",
+"topicId": "X-LAM-02",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "X-LAM-02-membership",
+"status": "editorial_draft"
+},
+{
+"id": "X-LAM-02.POOL87.Q12",
+"type": "trueFalse",
+"text": "في الحالة الآتية: لام التعريف قبل الحرف المحدد (ز)، هل الحكم هو اللام القمرية؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف ز ليس من حروف هذا الحكم.",
+"topicId": "X-LAM-02",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "X-LAM-02-membership",
+"status": "editorial_draft"
+},
+{
+"id": "X-LAM-02.POOL87.Q13",
+"type": "trueFalse",
+"text": "في الحالة الآتية: لام التعريف قبل الحرف المحدد (م)، هل الحكم هو اللام القمرية؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف م من حروف هذا الحكم.",
+"topicId": "X-LAM-02",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "X-LAM-02-membership",
+"status": "editorial_draft"
+},
+{
+"id": "X-LAM-02.POOL87.Q14",
+"type": "trueFalse",
+"text": "في الحالة الآتية: لام التعريف قبل الحرف المحدد (ل)، هل الحكم هو اللام القمرية؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف ل ليس من حروف هذا الحكم.",
+"topicId": "X-LAM-02",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "X-LAM-02-membership",
+"status": "editorial_draft"
+},
+{
+"id": "X-LAM-03.POOL87.Q1",
+"type": "trueFalse",
+"text": "في الحالة الآتية: لام التعريف قبل الحرف المحدد (ط)، هل الحكم هو اللام الشمسية؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف ط من حروف هذا الحكم.",
+"topicId": "X-LAM-03",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "X-LAM-03-membership",
+"status": "editorial_draft"
+},
+{
+"id": "X-LAM-03.POOL87.Q2",
+"type": "trueFalse",
+"text": "في الحالة الآتية: لام التعريف قبل الحرف المحدد (ب)، هل الحكم هو اللام الشمسية؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف ب ليس من حروف هذا الحكم.",
+"topicId": "X-LAM-03",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "X-LAM-03-membership",
+"status": "editorial_draft"
+},
+{
+"id": "X-LAM-03.POOL87.Q3",
+"type": "trueFalse",
+"text": "في الحالة الآتية: لام التعريف قبل الحرف المحدد (ص)، هل الحكم هو اللام الشمسية؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف ص من حروف هذا الحكم.",
+"topicId": "X-LAM-03",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "X-LAM-03-membership",
+"status": "editorial_draft"
+},
+{
+"id": "X-LAM-03.POOL87.Q4",
+"type": "trueFalse",
+"text": "في الحالة الآتية: لام التعريف قبل الحرف المحدد (ح)، هل الحكم هو اللام الشمسية؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف ح ليس من حروف هذا الحكم.",
+"topicId": "X-LAM-03",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "X-LAM-03-membership",
+"status": "editorial_draft"
+},
+{
+"id": "X-LAM-03.POOL87.Q5",
+"type": "trueFalse",
+"text": "في الحالة الآتية: لام التعريف قبل الحرف المحدد (ت)، هل الحكم هو اللام الشمسية؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف ت من حروف هذا الحكم.",
+"topicId": "X-LAM-03",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "X-LAM-03-membership",
+"status": "editorial_draft"
+},
+{
+"id": "X-LAM-03.POOL87.Q6",
+"type": "trueFalse",
+"text": "في الحالة الآتية: لام التعريف قبل الحرف المحدد (ك)، هل الحكم هو اللام الشمسية؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف ك ليس من حروف هذا الحكم.",
+"topicId": "X-LAM-03",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "X-LAM-03-membership",
+"status": "editorial_draft"
+},
+{
+"id": "X-LAM-03.POOL87.Q7",
+"type": "trueFalse",
+"text": "في الحالة الآتية: لام التعريف قبل الحرف المحدد (ذ)، هل الحكم هو اللام الشمسية؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف ذ من حروف هذا الحكم.",
+"topicId": "X-LAM-03",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "X-LAM-03-membership",
+"status": "editorial_draft"
+},
+{
+"id": "X-LAM-03.POOL87.Q8",
+"type": "trueFalse",
+"text": "في الحالة الآتية: لام التعريف قبل الحرف المحدد (خ)، هل الحكم هو اللام الشمسية؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف خ ليس من حروف هذا الحكم.",
+"topicId": "X-LAM-03",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "X-LAM-03-membership",
+"status": "editorial_draft"
+},
+{
+"id": "X-LAM-03.POOL87.Q9",
+"type": "trueFalse",
+"text": "في الحالة الآتية: لام التعريف قبل الحرف المحدد (د)، هل الحكم هو اللام الشمسية؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف د من حروف هذا الحكم.",
+"topicId": "X-LAM-03",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "X-LAM-03-membership",
+"status": "editorial_draft"
+},
+{
+"id": "X-LAM-03.POOL87.Q10",
+"type": "trueFalse",
+"text": "في الحالة الآتية: لام التعريف قبل الحرف المحدد (ع)، هل الحكم هو اللام الشمسية؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف ع ليس من حروف هذا الحكم.",
+"topicId": "X-LAM-03",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "X-LAM-03-membership",
+"status": "editorial_draft"
+},
+{
+"id": "X-LAM-03.POOL87.Q11",
+"type": "trueFalse",
+"text": "في الحالة الآتية: لام التعريف قبل الحرف المحدد (ظ)، هل الحكم هو اللام الشمسية؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف ظ من حروف هذا الحكم.",
+"topicId": "X-LAM-03",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "X-LAM-03-membership",
+"status": "editorial_draft"
+},
+{
+"id": "X-LAM-03.POOL87.Q12",
+"type": "trueFalse",
+"text": "في الحالة الآتية: لام التعريف قبل الحرف المحدد (ي)، هل الحكم هو اللام الشمسية؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف ي ليس من حروف هذا الحكم.",
+"topicId": "X-LAM-03",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "X-LAM-03-membership",
+"status": "editorial_draft"
+},
+{
+"id": "X-LAM-03.POOL87.Q13",
+"type": "trueFalse",
+"text": "في الحالة الآتية: لام التعريف قبل الحرف المحدد (ش)، هل الحكم هو اللام الشمسية؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف ش من حروف هذا الحكم.",
+"topicId": "X-LAM-03",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "X-LAM-03-membership",
+"status": "editorial_draft"
+},
+{
+"id": "X-LAM-03.POOL87.Q14",
+"type": "trueFalse",
+"text": "في الحالة الآتية: لام التعريف قبل الحرف المحدد (هـ)، هل الحكم هو اللام الشمسية؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف هـ ليس من حروف هذا الحكم.",
+"topicId": "X-LAM-03",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "X-LAM-03-membership",
+"status": "editorial_draft"
+}
+]
+}

@@ -1,0 +1,19 @@
+Screen 03, card art for the 3 new courses (owner, decision page r4, 2026-11-30: «fai corsi nuovi e le icone per loro me lo chiedi»).
+The course cards use the «emblem» art set (`app_flutter/assets/ui/course_art/emblem/course_NN.webp`): a gold emblem resting on a
+green-and-gold swoosh, shown translucent on the left of the card. One image per prompt, as the asset rules (one subject, magenta).
+Attach to each prompt: ref-emblem-course-04.png and ref-emblem-course-12.png (this folder) = the style to copy.
+
+=== N13 لام التعريف (course 13) ===
+Use the two attached images as the strict style guide: a single warm metallic gold emblem (highlights #FFD95A, mid #F2B623, shadows #B5850A, soft bevel, no glow halo) resting on a short curved swoosh underneath, the swoosh made of a deep emerald band (#0B5A3A to #043226) with a thin gold edge, exactly like the lips and the open book in the attached images.
+The emblem: a small radiant sun on the left and a crescent moon on the right, side by side, the same height, touching the swoosh. Simple bold shapes, no text, no letters.
+Background: flat pure magenta #FF00FF everywhere outside the emblem and the swoosh (it will be keyed out). Subject large and centred, about 80 % of the width. Output PNG 1024×640. No text, no watermark, no shadow on the background.
+
+=== N14 رسم المصحف (course 14) ===
+Use the two attached images as the strict style guide: a single warm metallic gold emblem (highlights #FFD95A, mid #F2B623, shadows #B5850A, soft bevel, no glow halo) resting on a short curved swoosh underneath, the swoosh made of a deep emerald band (#0B5A3A to #043226) with a thin gold edge, exactly like the lips and the open book in the attached images.
+The emblem: a traditional reed pen (qalam) slanted over a small round inkwell, with one curved calligraphic stroke beside it (an abstract flowing line, not a letter). No text, no readable letters.
+Background: flat pure magenta #FF00FF everywhere outside the emblem and the swoosh (it will be keyed out). Subject large and centred, about 80 % of the width. Output PNG 1024×640. No text, no watermark, no shadow on the background.
+
+=== N15 حفظ القرآن الكريم (course 15) ===
+Use the two attached images as the strict style guide: a single warm metallic gold emblem (highlights #FFD95A, mid #F2B623, shadows #B5850A, soft bevel, no glow halo) resting on a short curved swoosh underneath, the swoosh made of a deep emerald band (#0B5A3A to #043226) with a thin gold edge, exactly like the lips and the open book in the attached images.
+The emblem: a closed book seen slightly from the front with a ribbon bookmark hanging out, and a small heart shape on its cover (memorising by heart). No text, no letters on the cover.
+Background: flat pure magenta #FF00FF everywhere outside the emblem and the swoosh (it will be keyed out). Subject large and centred, about 80 % of the width. Output PNG 1024×640. No text, no watermark, no shadow on the background.
