@@ -399,3 +399,4 @@ Sources `docs/design-assets/icons-white/flat-one-colour/` (originals, `clean/` f
 |---|---|---|---|
 | `ui/glyphs/flat/coin_star.webp` | `coin_star_src.png` (I1) | 13 tab «النقاط» | replaces the drawn coin stack (`_CoinsPainter`) |
 | `ui/glyphs/flat/star.webp`, `book.webp`, `rosette.webp`, `flame.webp` | I2 | 29 stat tiles, all `p.gold` | replace `glyphs/star.svg`, `open_book.webp`, `rank_rosette.webp`, `icons/flame_gold_04.webp` there (kept for other screens) |
+| `ui/course_art/emblem/course_13..15.webp` | `course-art-new-2026-11-30/magenta-v2/` (owner's ChatGPT, prompts N13–N15; rasm + hifz on one sheet, split at the gap) | new courses لام التعريف / رسم المصحف / حفظ القرآن الكريم | magenta keyed with `lesson-production:scripts/assets/key-magenta.py`, trimmed, 320 px WebP; the first transparent set (white haze) is kept in the same folder, not used |
