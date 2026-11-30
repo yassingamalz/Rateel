@@ -1,0 +1,87 @@
+import 'dart:math' as math;
+
+/// One question of the content bank as the app needs it to choose a test
+/// (`assets/data/bank/course-<n>.json`, built by `tools/content/build_bank.py`;
+/// plan `docs/content/APP-INTEGRATION-PLAN.md`, owner r3).
+class BankItem {
+  const BankItem({
+    required this.id,
+    required this.json,
+    this.objective,
+    this.difficulty,
+    this.variantFamily,
+    this.approved = false,
+  });
+
+  factory BankItem.fromJson(Map<String, dynamic> j) => BankItem(
+    id: j['id'] as String,
+    json: j,
+    objective: j['objective'] as String?,
+    difficulty: j['difficulty'] as String?,
+    variantFamily: j['variantFamily'] as String?,
+    approved: j['status'] == 'owner_approved',
+  );
+
+  final String id;
+
+  /// The question in the test schema (`TestContent.parse`).
+  final Map<String, dynamic> json;
+  final String? objective;
+  final String? difficulty;
+  final String? variantFamily;
+
+  /// Only approved questions reach the store build (owner r3 C2).
+  final bool approved;
+}
+
+/// Picks [count] questions for one attempt (owner r3 C4: 10). Rules of
+/// `docs/content/CONTENT-HANDOFF.md`: never two of one variant family, spread
+/// over objectives and difficulties (round robin), unseen first, then the
+/// least recently seen ([lastSeen]: id → attempt number); a small bank allows
+/// repeats rather than a short test. Deterministic for a given [random].
+List<BankItem> pickQuestions(
+  List<BankItem> bank, {
+  required int count,
+  required Map<String, int> lastSeen,
+  required math.Random random,
+  bool includeDrafts = false,
+}) {
+  final pool = [
+    for (final q in bank)
+      if (includeDrafts || q.approved) q,
+  ]..shuffle(random);
+  if (pool.isEmpty) return const [];
+  // Freshness first: unseen (−1), then older attempts.
+  pool.sort((a, b) => (lastSeen[a.id] ?? -1).compareTo(lastSeen[b.id] ?? -1));
+  // Buckets by objective / difficulty, each in freshness order.
+  final buckets = <String, List<BankItem>>{};
+  for (final q in pool) {
+    buckets.putIfAbsent('${q.objective}|${q.difficulty}', () => []).add(q);
+  }
+  final keys = buckets.keys.toList();
+  final picked = <BankItem>[];
+  final families = <String>{};
+  var progress = true;
+  while (picked.length < count && progress) {
+    progress = false;
+    for (final k in keys) {
+      if (picked.length >= count) break;
+      final list = buckets[k]!;
+      final i = list.indexWhere(
+        (q) => q.variantFamily == null || !families.contains(q.variantFamily),
+      );
+      if (i < 0) continue;
+      final q = list.removeAt(i);
+      picked.add(q);
+      if (q.variantFamily != null) families.add(q.variantFamily!);
+      progress = true;
+    }
+  }
+  // Too few distinct families: fill with the freshest left.
+  if (picked.length < count) {
+    final rest = [for (final l in buckets.values) ...l]
+      ..sort((a, b) => (lastSeen[a.id] ?? -1).compareTo(lastSeen[b.id] ?? -1));
+    picked.addAll(rest.take(count - picked.length));
+  }
+  return picked;
+}
