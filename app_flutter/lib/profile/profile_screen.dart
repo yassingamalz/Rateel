@@ -65,9 +65,7 @@ abstract final class ProfMetrics {
   // Quran art: arch 190–480 × 228–440 px.
   static const artDx = -59.6;
   static const artW = 47.0;
-  // Owner 2026-11-30 (review page 29): art 1u lower, the arch tip no longer
-  // touches the card rim (both themes).
-  static const artTop = 26.6;
+  static const artTop = 25.6;
   // Stats panel 105–1590 × 474–822 px.
   static const panelW = 174.1;
   static const panelTop = 55.6;
@@ -1107,19 +1105,24 @@ class _Tile extends StatelessWidget {
       height: u * 5.8,
       // The square webp of a wide glyph is taller than the slot: let it
       // overflow (its top and bottom are transparent).
+      // Owner 2026-11-30 (review page 29): the shorter book sat high; every
+      // glyph now rests on the slot bottom (same base line), both themes.
       child: OverflowBox(
         maxWidth: double.infinity,
         maxHeight: double.infinity,
-        child: Image.asset(
-          'assets/ui/glyphs/flat/$name.webp',
-          // The webp is square (glyph centred): size the square on the
-          // glyph's longer side.
-          width: u * h * math.max(1, ratio),
-          height: u * h * math.max(1, ratio),
-          color: p.gold,
-          colorBlendMode: BlendMode.srcIn,
-          filterQuality: FilterQuality.medium,
-          fit: BoxFit.contain,
+        child: Transform.translate(
+          offset: Offset(0, u * (5.8 - h) / 2),
+          child: Image.asset(
+            'assets/ui/glyphs/flat/$name.webp',
+            // The webp is square (glyph centred): size the square on the
+            // glyph's longer side.
+            width: u * h * math.max(1, ratio),
+            height: u * h * math.max(1, ratio),
+            color: p.gold,
+            colorBlendMode: BlendMode.srcIn,
+            filterQuality: FilterQuality.medium,
+            fit: BoxFit.contain,
+          ),
         ),
       ),
     );
