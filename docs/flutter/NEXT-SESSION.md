@@ -8,7 +8,8 @@ pixel-identical; 11 side tabs, panels and sizes unchanged (owner). `flutter anal
 No critic (owner not asked yet), no APK.
 
 **Next**
-1. Owner's verdict on 11 / 27 on the review page (read `verdicts` / `marks`); PR into `master` when asked.
+1. **Approved by the owner (2026-11-30)**: 11 / 27 headers, ribbon titles, 13 level pages, long level titles. PR of this branch into
+   `master` when the owner asks.
 2. **Open questions to the owner** (the owner reminds them): lesson challenge of 12 completed automatically by any lesson? real points in
    leaderboard 11 and profile 29 (or mock until a backend)? sentence for the empty points history? plan for the content bank
    (`docs/content/`, item 2 of the archived hand-off below); also 12 light «bottom selector», M08 = course 1?, points for repeated lessons?
