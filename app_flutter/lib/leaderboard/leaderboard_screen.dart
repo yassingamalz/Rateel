@@ -6,6 +6,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/haptics.dart';
+import '../core/page_header.dart';
 import '../theme/rateel_theme.dart';
 import 'leaderboard_data.dart';
 
@@ -107,10 +108,9 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
     if (_precached) return;
     _precached = true;
     final assets = <String>[
-      ribbonAsset,
+      ...PageHeader.assets(appPal(context).light),
       for (final m in medals) 'assets/ui/leaderboard/medal_$m.webp',
       for (final p in players) p.avatarAsset,
-      latticeAsset,
       bookAsset,
       ...coinAssets,
     ];
@@ -200,39 +200,23 @@ class _LeaderboardScreenState extends State<LeaderboardScreen>
       builder: (context, box) {
         final m = _Metrics(box.biggest);
         final u = m.u;
-        return DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: RadialGradient(
-              center: Alignment(0, -0.4),
-              radius: 1.2,
-              colors: [_k.leaderBgCentre, _k.leaderBg],
-            ),
-          ),
+        final light = _k.p.light;
+        return ColoredBox(
+          color: _k.leaderBg, // under the background image while it loads
           child: AnimatedBuilder(
             animation: _entry,
             builder: (context, _) => Stack(
               clipBehavior: Clip.none,
               children: [
-                Positioned(
-                  key: const ValueKey('lattice'),
-                  left: 0,
-                  right: 0,
-                  top: 0,
-                  height: u * 19, // reference: full to ≈ 15u, gone by the panel
-                  child: Opacity(
-                    opacity: _iv(0, 0.35),
-                    child: LeaderLattice(u: u),
-                  ),
-                ),
-                Positioned(
-                  key: const ValueKey('ribbon'),
-                  left: (m.size.width - u * 69.8) / 2,
-                  top: u * 2.9 - u * 2 * (1 - _iv(0, 0.3, Curves.easeOutBack)),
-                  width: u * 69.8,
-                  height: u * 13.5,
-                  child: Opacity(
-                    opacity: _iv(0, 0.2),
-                    child: LeaderRibbon(u: u),
+                // Top part as the 13 level page (owner 2026-11-30).
+                Positioned.fill(
+                  key: const ValueKey('header'),
+                  child: PageHeader(
+                    u: u,
+                    light: light,
+                    entry: _entry.value,
+                    title: 'المتصدرين',
+                    titleRef: PageHeader.bandTitle,
                   ),
                 ),
                 Positioned.fromRect(
@@ -1543,8 +1527,14 @@ class LeaderRibbon extends StatelessWidget {
     this.sagScale = 1,
     this.centre,
     this.stretchX = 1,
+    this.titleRef,
   });
   final double u;
+
+  /// Title the arch was tuned on (13's level name): the arch follows the
+  /// band for any title length (shared header, 11 / 27). Null: the arch
+  /// spans [title] itself.
+  final String? titleRef;
 
   /// Title arched in the ribbon (screen 27 reuses the ribbon: «الأوسمة»).
   final String title;
@@ -1587,6 +1577,7 @@ class LeaderRibbon extends StatelessWidget {
             sagScale: sagScale,
             centre: centre ?? titleCenter,
             stretchX: stretchX,
+            titleRef: titleRef,
           ),
         ),
       ],
@@ -1609,8 +1600,10 @@ class _RibbonTitle extends CustomPainter {
     required this.sagScale,
     required this.centre,
     this.stretchX = 1,
+    this.titleRef,
   });
   final String title;
+  final String? titleRef;
   final double u;
   final double dpr;
   final List<Color> colors;
@@ -1663,6 +1656,23 @@ class _RibbonTitle extends CustomPainter {
     }
     final image = _image!;
     final half = tp.width * stretchX / 2;
+    var arcHalf = half;
+    final ref = titleRef;
+    if (ref != null && ref != title) {
+      final rp = TextPainter(
+        text: TextSpan(
+          text: ref,
+          style: TextStyle(
+            fontFamily: 'ReadexPro',
+            fontSize: fs,
+            height: 1.25,
+            fontVariations: const [FontVariation('wght', 680)],
+          ),
+        ),
+        textDirection: TextDirection.rtl,
+      )..layout();
+      arcHalf = rp.width * stretchX / 2;
+    }
     final sag = u * 1.05 * sagScale;
     final cx = size.width / 2;
     final cy = size.height * centre;
@@ -1673,8 +1683,8 @@ class _RibbonTitle extends CustomPainter {
         tb = <Offset>[];
     for (var i = 0; i <= n; i++) {
       final x = (-w / 2 + w * i / n) * stretchX;
-      final dy = sag * (x / half) * (x / half);
-      final ang = math.atan(2 * sag * x / (half * half));
+      final dy = sag * (x / arcHalf) * (x / arcHalf);
+      final ang = math.atan(2 * sag * x / (arcHalf * arcHalf));
       final nrm = Offset(-math.sin(ang), math.cos(ang));
       final p = Offset(cx + x, cy + dy);
       tops.add(p - nrm * (h / 2));
@@ -1718,6 +1728,7 @@ class _RibbonTitle extends CustomPainter {
       old.sagScale != sagScale ||
       old.centre != centre ||
       old.stretchX != stretchX ||
+      old.titleRef != titleRef ||
       old.shadow != shadow ||
       old.colors != colors;
 }

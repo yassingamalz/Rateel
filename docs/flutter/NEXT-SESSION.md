@@ -1,4 +1,30 @@
-# Next session (from 2026-11-30: easy wins E1–E4 done on `ccr-252cd257-79lr51`)
+# Next session (from 2026-11-30 evening: 11 / 27 headers as the 13 level page on `ccr-5f8fcedf-71byeu`)
+
+**State.** Branch `ccr-5f8fcedf-71byeu` (from `master` 9a4c7a8, pushed, **not merged**, no PR yet): the top part of **11** and
+**27** is now the 13 level page's (shared `PageHeader`, `lib/core/page_header.dart`; `DECISIONS.md` 2026-11-30). 13 level page
+pixel-identical; 11 side tabs, panels and sizes unchanged (owner). `flutter analyze` clean, `flutter test` 57 passed. Review page
+(https://claude.ai/artifact/TFtHCL7w9mUf1xs7wZ1E99) republished: the 18 captures of 11 / 27 (dark + light), verdicts reset to
+«to review». No critic (owner not asked yet), no APK.
+
+**Next**
+1. Owner's verdict on 11 / 27 on the review page (read `verdicts` / `marks`); PR into `master` when asked.
+2. **Open questions to the owner** (the owner reminds them): lesson challenge of 12 completed automatically by any lesson? real points in
+   leaderboard 11 and profile 29 (or mock until a backend)? sentence for the empty points history? plan for the content bank
+   (`docs/content/`, item 2 of the archived hand-off below); also 12 light «bottom selector», M08 = course 1?, points for repeated lessons?
+3. Then the earlier list below.
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione) e BACKLOG.md. Controlla la modalità GitHub (A o B). Le intestazioni di 11 / 27
+come la pagina livello 13 sono sul branch ccr-5f8fcedf-71byeu (non ancora in master). Leggi i miei verdetti sulla pagina di
+revisione; poi ti do le risposte alle domande aperte. Prima mostrami il piano e aspetta il mio sì. Chiedimi prima di lanciare
+il critic. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: hand-off of 2026-11-30 (easy wins E1–E4, before the 11 / 27 headers)
 
 **State.** Branch `ccr-252cd257-79lr51` (from `master` 7bf98f5, pushed, **not merged**, no PR yet) holds the easy wins **E1–E4**
 (`DECISIONS.md` 2026-11-30) and the badges / achievements wired to the real progress. A new learner starts from **zero** (owner);
