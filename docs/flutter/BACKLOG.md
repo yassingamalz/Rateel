@@ -62,6 +62,13 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
 - [ ] **Asset standardisation** (owner, 2026-11-26): the references' header assets (mosque, crescent + star, calendar,
       arch, divider) are candidates to regenerate once for the whole app: `ASSET-STYLE-COMPARISON.md`, `ASSETS.md`.
 - [ ] **Style conflicts** to decide at the end of the project, one choice for the whole app: `STYLE-CONFLICTS.md`.
+- [ ] **Do the images slow the app? Image weight study and fix** (owner, 2026-11-30: «tutti questi PNG… fanno rallentare?»). Measured
+      2026-11-30: 245 images, 11 MB on disk, all WebP but 2 PNG (file size is fine). The cost is **decoding**: Flutter decodes each
+      image at its full size, whatever its size on screen: e.g. the 13 star frames are 1024 px (4 MB of RAM each) but shown at ~100 px;
+      all images decoded at full size = ~312 MB, more than the default image cache (100 MB), so screens can re-decode and stutter on
+      low-end phones. Fix (same look): decode at display size (`cacheWidth` / `ResizeImage`, today used in few places), resize the
+      oversized sources (icons ≤ 256 px, frames ≤ 512 px), `precacheImage` per screen, measure on the phone (DevTools, APK profile build).
+      New ChatGPT images (PNG) go through the same pipeline: trimmed, WebP, sized for their use.
 - [ ] **Full-screen PNG / WebP backgrounds: weight study** (owner, 2026-11-28, screen 30): screens that use a whole painted
       background (01 splash, 14 coming soon, 30 onboarding dark + light, 1844×853, 30–110 KB each, decoded ≈ 6 MB of RAM
       per image) instead of code decor. Study whether they make the app heavy (APK size, decode time, memory on low-end
