@@ -8,7 +8,10 @@ together, never tested on the phone yet). Still open: **screen 09** on `flutter/
 first: docs conflict only by appended rows).
 
 **Next steps (owner, 2026-11-29), in this order**
-1. **Owner's verdict on APK 1.0.739, screen by screen, dark and light** (owner, 2026-11-29: «everything I approved is to
+1. **DONE 2026-11-30 on the review page** (118 / 150 approved; the fixes are listed in `BACKLOG.md` «Results of the review
+   page»: flames, 03 pill, 30 light avatar, 02 «?» icon, 07 light, 13 detail light, 12 light selector, 25 swipe, 11 / 27 header).
+   Next: **one branch from `master` with those fixes**, plan first, then re-capture and republish the page. Earlier text:
+   **Owner's verdict on APK 1.0.739, screen by screen, dark and light** (owner, 2026-11-29: «everything I approved is to
    confirm, the rest still to approve»). Go through the list with the owner, record each verdict in `DECISIONS.md` /
    `SCREENS.md`; fixes on a new branch from `master`. **Use the review page** https://claude.ai/artifact/TFtHCL7w9mUf1xs7wZ1E99:
    read its `verdicts` and `marks` (artifact data tool) first; after fixes re-capture with `tools/flutter-review/capture-review.js`
