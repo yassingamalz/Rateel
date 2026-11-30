@@ -364,3 +364,38 @@ as `icon_collection.py`), 512 px webp. Common library.
 Reused: `coming_soon/background.webp` (dark background), `splash/background_light.webp` (light, until A1), `decor/header_arch.svg`,
 `decor/mosque(_light).webp`, `decor/crescent_star.svg`, `splash/emblem(_inner).webp`, `decor/card_pattern.svg`,
 `icons/flame_inner.webp` (coloured with the reference's gradient), `icons_white/question_circle`, `open_book(_brown)`, `checkmark`.
+
+## Screen 13, achievements (owner's ChatGPT assets of 2026-11-29, prompts `prompts/13-achievements/images-v2.txt`, critic v1)
+Shared library group `docs/design-assets/achievements/` (owner, 2026-11-29: «mettere nella libreria comune»): magenta originals,
+transparent keyed PNGs in `keyed/` for other streams, group `README.md`. Keyed with `tools/assets/key-magenta.py`, trimmed, WebP q92
+in `app_flutter/assets/ui/achievements/`. Not tied to 13: gift, coin stack, clipboard, star frames and the light locked medal /
+ribbon are meant for every screen (e.g. the light theme of 27 and 11).
+| File | Source | Used by | Notes |
+|---|---|---|---|
+| `gift.webp` | `a1_gift.png` | 13 points tab: «المكافآت» total, bonus activities | 853×870 |
+| `coin_stack.webp` | `a2_coin_stack.png` | 13 points tab: «المستخدمة» total, spent activities | 884×931 |
+| `clipboard.webp` | `a3_clipboard.png` | 13 points tab: passed-test activities | 757×1024 |
+| `ribbon_light.webp` | `a4_ribbon_light.png` | 13 level page title, light theme | 1024×224; title drawn in code (`pracLTitle`) |
+| `locked_medal_light.webp` | `a5_locked_medal_light.png` | 13 cards, collection tiles, light theme (the detail sheet keeps the dark one) | 959×1024, padlock included |
+| `star_frame_dark.webp`, `star_frame_light.webp` | `a6_star_frame_{dark,light}.png` | 13 points totals, level page row emblems | ten points (the prompt asked for twelve; kept as generated) |
+Re-keyed 2026-11-29 (critic v2) with `tools/assets/key-magenta-solid.py`: interiors opaque in their original colour, magenta pockets
+still keyed. Use it for any asset with large cream / light areas.
+
+### Screen 13 arches and frames (owner's ChatGPT images of 2026-11-29, from reference crops P1–P10 in `prompts/13-achievements/ref-parts/`)
+Originals `docs/design-assets/achievements/p_0N-*.png`, transparent `keyed/`, app `assets/ui/achievements/` (key-magenta-solid).
+| File | Source | Used by |
+|---|---|---|
+| `arch_card_dark.webp`, `arch_card_light.webp` | `p_02-mihrab-dark-reference`, `p_05-mihrab-light` | 13 achievement cards (locked = desaturated in code) |
+| `arch_activity_dark.webp`, `arch_activity_light.webp` | `p_06-tall-mihrab-dark`, `p_07-onion-frame-light` | 13 points tab, activity icons |
+| `star8_dark.webp`, `star8_light.webp` | `p_08`, `p_09` eight-point stars | 13 level page row icons |
+| `arch_card_dark_alt / _v3 / _v4.webp` | `p_01`, `p_03`, `p_04` | spare variants (library) |
+Mosque and ribbon: not regenerated (owner: the current ones are fine for now).
+| `achievements/seal_frame.webp`, `arch_line.webp`, `icon_{quran,gift,coins,clipboard}_{dark,light}.webp` | owner P12–P17 (2026-11-29), see `docs/design-assets/achievements/README.md` | 13 points tab: totals seal + icon, activity arch + icon (replace the 3D gift / coins / clipboard and the star frame there) |
+
+### Flat one-colour icons (owner's ChatGPT PNGs, 2026-11-30; shared library)
+Sources `docs/design-assets/icons-white/flat-one-colour/` (originals, `clean/` full-size white + alpha, `README.md`); prompts I1 / I2 in
+`prompts/icons-points-profile/`. App copies 256 px lossless WebP (`tools/flutter-review/flat-icons.py`), **tinted in code** (`srcIn`).
+| App file | Source | Used in | Notes |
+|---|---|---|---|
+| `ui/glyphs/flat/coin_star.webp` | `coin_star_src.png` (I1) | 13 tab «النقاط» | replaces the drawn coin stack (`_CoinsPainter`) |
+| `ui/glyphs/flat/star.webp`, `book.webp`, `rosette.webp`, `flame.webp` | I2 | 29 stat tiles, all `p.gold` | replace `glyphs/star.svg`, `open_book.webp`, `rank_rosette.webp`, `icons/flame_gold_04.webp` there (kept for other screens) |

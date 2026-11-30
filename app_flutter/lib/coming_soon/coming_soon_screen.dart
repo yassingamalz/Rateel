@@ -24,6 +24,7 @@ class ComingSoonScreen extends StatefulWidget {
 }
 
 const _bg = 'assets/ui/coming_soon/background.webp';
+const _bgLight = 'assets/ui/splash/background_light.webp';
 const _emblem = 'assets/ui/coming_soon/quran_emblem.webp';
 const _frame = 'assets/ui/coming_soon/badge_frame.webp';
 
@@ -71,6 +72,8 @@ const _features = [
 
 class _ComingSoonScreenState extends State<ComingSoonScreen>
     with SingleTickerProviderStateMixin {
+  _SoonPal get _k => _SoonPal.of(context);
+
   late final AnimationController _entry = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1400),
@@ -102,11 +105,10 @@ class _ComingSoonScreenState extends State<ComingSoonScreen>
         curve: Interval(a, b, curve: curve),
       );
 
-  // Settings «حجم الخط» (screen 23) does not apply here: the title and cards are fixed art compositions
-  // sized in u (owner to confirm, 2026-11-26).
+  // Settings «حجم الخط» (screen 23) applies here too (E4, owner 2026-11-30:
+  // 90–110%); the texts stay inside their art boxes.
   @override
-  Widget build(BuildContext context) =>
-      MediaQuery.withNoTextScaling(child: Builder(builder: _build));
+  Widget build(BuildContext context) => _build(context);
 
   Widget _build(BuildContext context) {
     return LayoutBuilder(
@@ -120,12 +122,13 @@ class _ComingSoonScreenState extends State<ComingSoonScreen>
           children: [
             // Owner's background (arcs, girih corners, waves, mosque), drawn
             // over the whole content box as in the reference.
-            const Positioned.fill(
+            Positioned.fill(
               child: RepaintBoundary(
                 child: Image(
-                  image: AssetImage(_bg),
+                  // Light: the light background of 30 / 31 until A1.
+                  image: AssetImage(_k.p.light ? _bgLight : _bg),
                   fit: BoxFit.fill,
-                  color: RateelColors.soonBgTone,
+                  color: _k.soonBgTone,
                   colorBlendMode: BlendMode.modulate,
                 ),
               ),
@@ -179,8 +182,8 @@ class _ComingSoonScreenState extends State<ComingSoonScreen>
       ),
       // Two title lines placed one by one: cream glyphs y 333–407, gold 415–505.
       for (final (top, line, color) in [
-        (37.6, 'ميزات تجويد', RateelColors.soonTitle),
-        (48.95, 'القرآن قريباً', RateelColors.soonTitleGold),
+        (37.6, 'ميزات تجويد', _k.soonTitle),
+        (48.95, 'القرآن قريباً', _k.soonTitleGold),
       ])
         Positioned(
           left: cx - half,
@@ -204,7 +207,7 @@ class _ComingSoonScreenState extends State<ComingSoonScreen>
         top: u * 62.6,
         height: u * 5.2,
         // The reference's ornament is 44 px tall: the shared divider at 1.2×.
-        child: rise(GoldDivider(u: u * 1.2)),
+        child: rise(GoldDivider(u: u * 1.2, copperInLight: true)),
       ),
       Positioned(
         left: cx - half,
@@ -217,7 +220,7 @@ class _ComingSoonScreenState extends State<ComingSoonScreen>
             style: cairo(
               u * 3.95,
               weight: 400,
-              color: RateelColors.soonSubtitle,
+              color: _k.soonSubtitle,
             ).copyWith(height: 1.25),
           ),
         ),
@@ -226,11 +229,12 @@ class _ComingSoonScreenState extends State<ComingSoonScreen>
   }
 
   List<Shadow> _textShadow(double u) => [
-    Shadow(
-      color: const Color(0x66000000),
-      offset: Offset(0, u * 0.3),
-      blurRadius: u * 0.8,
-    ),
+    if (!_k.p.light)
+      Shadow(
+        color: const Color(0x66000000),
+        offset: Offset(0, u * 0.3),
+        blurRadius: u * 0.8,
+      ),
   ];
 
   List<Widget> _cards(double u) {
@@ -282,19 +286,23 @@ class _FeatureCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ck = _SoonPal.of(context);
     final f = feature;
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(u * 4.7),
-        gradient: const LinearGradient(
+        gradient: LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [RateelColors.soonCardTop, RateelColors.soonCardBottom],
+          colors: [ck.soonCardTop, ck.soonCardBottom],
         ),
-        border: Border.all(color: RateelColors.soonCardRim, width: u * 0.3),
+        border: Border.all(color: ck.soonCardRim, width: u * 0.3),
         boxShadow: [
           BoxShadow(
-            color: const Color(0x40000000),
+            color: ck.p.c(
+              const Color(0x40000000),
+              RateelLight.railShade.withValues(alpha: 0.14),
+            ),
             offset: Offset(0, u * 0.6),
             blurRadius: u * 1.6,
           ),
@@ -342,7 +350,8 @@ class _FeatureCard extends StatelessWidget {
               style: cairo(
                 u * 4.9,
                 weight: 700,
-                color: RateelColors.soonTitle,
+                // Card titles: ink in light (critic v1-b).
+                color: ck.p.c(RateelColors.soonTitle, RateelLight.ink),
               ).copyWith(height: 1.2),
             ),
           ),
@@ -356,7 +365,7 @@ class _FeatureCard extends StatelessWidget {
                 width: u * 6.8,
                 height: u * 0.45,
                 decoration: BoxDecoration(
-                  color: RateelColors.soonRule,
+                  color: ck.soonRule,
                   borderRadius: BorderRadius.circular(u * 0.2),
                 ),
               ),
@@ -372,7 +381,7 @@ class _FeatureCard extends StatelessWidget {
               style: cairo(
                 u * 3.3,
                 weight: 400,
-                color: RateelColors.soonText,
+                color: ck.soonText,
               ).copyWith(height: 1.4),
             ),
           ),
@@ -380,4 +389,25 @@ class _FeatureCard extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Colours of this screen in the two themes (LIGHT-THEME.md).
+class _SoonPal {
+  const _SoonPal(this.p);
+
+  factory _SoonPal.of(BuildContext context) => _SoonPal(appPal(context));
+
+  final AppPal p;
+
+  Color get soonTitle => p.c(RateelColors.soonTitle, RateelLight.titleInk);
+  Color get soonTitleGold =>
+      p.c(RateelColors.soonTitleGold, const Color(0xFFAE7A22));
+  Color get soonText => p.c(RateelColors.soonText, RateelLight.inkSoft);
+  Color get soonSubtitle => p.c(RateelColors.soonSubtitle, RateelLight.inkSoft);
+  Color get soonRule => p.c(RateelColors.soonRule, RateelLight.gold);
+  Color get soonCardTop => p.c(RateelColors.soonCardTop, RateelLight.cardTop);
+  Color get soonCardBottom =>
+      p.c(RateelColors.soonCardBottom, RateelLight.cardBottom);
+  Color get soonCardRim => p.c(RateelColors.soonCardRim, RateelLight.cardRim);
+  Color get soonBgTone => p.c(RateelColors.soonBgTone, const Color(0xFFFFFFFF));
 }

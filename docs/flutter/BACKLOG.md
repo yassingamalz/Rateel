@@ -6,7 +6,7 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
 ## Screen 12, daily challenges (approved 2026-11-26)
 - [ ] **Back gesture not intuitive** (owner, 2026-11-26): today the finger dragged to the right closes 12 (plus Android
       back and the courses icon of the rail). Find a clearer way back, still without a button if possible.
-- [ ] **Wire the challenges to real progress** (plan Q3): complete a challenge when the user comes back having done
+- [ ] **Wire the challenges to real progress** (plan Q3; **2026-11-30**: saved with the day and reset at midnight (E2), practice completed by the daily practice, **lesson completed by any finished lesson, repeats included** (owner, decision page); **still open: recitation → 09**): complete a challenge when the user comes back having done
       its activity (lesson, practice, recitation); reset the path at midnight; save challenges and streak; streak +1
       per day with at least one challenge, 0 after a missed day. Today: mock, in memory, completion by long press.
 - [x] Connector between the tiles: **lit only up to the open tile** (as 03/05, as built), decided by the owner 2026-11-27.
@@ -15,6 +15,34 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       (owner 2026-11-28, `flutter/24-29-fixes`).
 
 ## App-wide
+- [x] **11 / 27 headers (owner, 2026-11-30): reuse the ribbon and header already in the 13 level page, no new asset** — **done 2026-11-30** (`PageHeader`, `DECISIONS.md`); waiting for the owner's verdict on the review page.
+- [x] (done 2026-11-30 with the 13 ribbon, no new asset: `PageHeader`) **New title ribbon, dark + light, one style for 11, 27 and the 13 level page** (owner 2026-11-29; the light theme is merged: on a new branch from `master`; **the level page of 13 already has the correct reference**, the owner says which screens get it). **Not only the ribbon: the whole top part (header) of those screens moves toward the
+      13 level page** (owner 2026-11-30: band, title, ornaments and spacing above the content as on the level page):
+      1. crop the ribbon from `screens/13-achievements/redesign-d-level-{dark,light}.webp` (and check it against the 11 / 27
+         redesigns `redesign-2026-11-28-*`); 2. ChatGPT prompt «recreate exactly, empty band», **vector SVG** (flat shapes +
+         gradients, no filters); 3. owner generates; 4. key / clean, shared library `docs/design-assets/` + `ASSETS.md`;
+      5. wire it in `LeaderRibbon` (asset per theme), retune the title curve / centre / size on the new band (measure band
+         centre vs text centre, as on 13), check 11, 27 and 13 together in both themes; 6. comparison sheets, critic only if
+         the owner says yes.
+- [ ] **Build the 11 and 27 redesigns** (ChatGPT set of 2026-11-28, dark + light) on a new branch from `master`: layout, rows,
+      medals, tabs, side panel as the references; 11 keeps the approved tabs «الأصدقاء / المنطقة» unless the owner chooses the
+      redesign's «هذا الأسبوع / هذا الشهر» (ask). Plan first, owner's yes before code.
+- [x] **Light theme for the whole app** (owner, 2026-11-28): **done and approved 2026-11-29** on `flutter/light-theme`
+  (`LIGHT-THEME.md` §0). Leftovers below.
+  - [ ] (owner 2026-11-29) **Flames to redesign**: the streak flames (`icons/flame_gold_*`, 03 chip, 12 capsule, other screens)
+    do not fit the style well; new flame art (SVG, prompts to write). Today in light: pale gold disc + yellow flame (variant D).
+  - [ ] (owner 2026-11-29) Light variants kept for the future (visual references, `screens/light-theme/owner-choices/`):
+    tan panel rims (`?lightRim=tan`), course lock C cream + gold rim + brown padlock (`?courseLock=c`), green padlocks of 05 / 06
+    (`?lightLock=green`).
+  - [x] (done 2026-11-30 for 11 / 27 / 13 level, `PageHeader`) (owner 2026-11-29) **Title ribbon text as on 27** (curved along the ribbon, centred): standardize it on every screen with
+    a ribbon title (11, 13, …).
+  - [ ] (owner 2026-11-29) **Splash 01 in light** (Q6): later, not now.
+  - [ ] (owner 2026-11-29) **07 arch** still dark green inside in light: fix later (asset L4 or code).
+  - [x] (done 2026-11-30) (owner 2026-11-29) **Ribbon of 11 / 27** in light: 13's `ribbon_light.webp` after the merge of 13.
+  - [ ] Still dark in light: lock disc of the course cards (L3), side-menu caps hidden (L2), 12's cream trophy glyph barely
+    visible on the cream locked tile (brown glyph versions?).
+- [ ] **Future direction** (owner, 2026-11-28): after the app is built, (1) an **AI model that recognises the recitation
+  automatically** (09), (2) **building the lessons**, the fundamental thing: real content for every lesson type.
 - [ ] **Screen 28, help / tips overlay**: **v1 built on `flutter/28-help-overlay`** (2026-11-28, reading lesson 08, dark + light,
       «؟» in the 02 pause menu; `screens/28-help-overlay.md` «Build v1»). Still open: owner's phone check, texts of pages 2–3,
       conflicts H1–H4, pages for 07 / 10 / 22 / 31, critic (ask first). Earlier notes (owner 2026-11-27: future improvement). Reference `screens/28-help-overlay/reference.webp`,
@@ -31,9 +59,24 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       activities between them (Angular prototype `guided-lesson`, references `15…21-lezione-guidata-*.webp`); today covered by
       07 + 08 + 10 + 22. Owner's preview on `flutter/15-21-guided-lesson` (APK 1.0.445, from an old `master`, outside the
       process: no plan, verification or critic).
+- [ ] **Icon standardisation, whole app** (owner, 2026-11-30, after the flat icons of 13 / 29): one icon style for every screen.
+      Today the app mixes several families: line SVG icons of the rail / tabs (`ui/nav/`), small `ui/glyphs/` (lock, star, play,
+      check), flat one-colour PNGs (`ui/glyphs/flat/`, new), white icons on magenta (`ui/icons_white/`, 33), gold 3D-ish icons
+      (`ui/icons/`, 28: flames, trophies, documents…), and per-screen icon art (13 achievements, 14 glyphs). Plan when the owner says:
+      (1) inventory sheet of every icon on its screen, grouped by family; (2) the owner picks the family (likely the flat one-colour
+      silhouettes, tinted per theme, for small UI icons; keep illustrated art only for big emblems: medals, course emblems, mosque);
+      (3) ChatGPT prompts in batches (PNG, white on transparent, as I1 / I2), cleaned with `flat-icons.py`, into the shared library;
+      (4) swap screen by screen, re-capture on the review page. Fits with the flames redesign (F1 / F2) and the image weight study.
 - [ ] **Asset standardisation** (owner, 2026-11-26): the references' header assets (mosque, crescent + star, calendar,
       arch, divider) are candidates to regenerate once for the whole app: `ASSET-STYLE-COMPARISON.md`, `ASSETS.md`.
 - [ ] **Style conflicts** to decide at the end of the project, one choice for the whole app: `STYLE-CONFLICTS.md`.
+- [ ] **Do the images slow the app? Image weight study and fix** (owner, 2026-11-30: «tutti questi PNG… fanno rallentare?»). Measured
+      2026-11-30: 245 images, 11 MB on disk, all WebP but 2 PNG (file size is fine). The cost is **decoding**: Flutter decodes each
+      image at its full size, whatever its size on screen: e.g. the 13 star frames are 1024 px (4 MB of RAM each) but shown at ~100 px;
+      all images decoded at full size = ~312 MB, more than the default image cache (100 MB), so screens can re-decode and stutter on
+      low-end phones. Fix (same look): decode at display size (`cacheWidth` / `ResizeImage`, today used in few places), resize the
+      oversized sources (icons ≤ 256 px, frames ≤ 512 px), `precacheImage` per screen, measure on the phone (DevTools, APK profile build).
+      New ChatGPT images (PNG) go through the same pipeline: trimmed, WebP, sized for their use.
 - [ ] **Full-screen PNG / WebP backgrounds: weight study** (owner, 2026-11-28, screen 30): screens that use a whole painted
       background (01 splash, 14 coming soon, 30 onboarding dark + light, 1844×853, 30–110 KB each, decoded ≈ 6 MB of RAM
       per image) instead of code decor. Study whether they make the app heavy (APK size, decode time, memory on low-end
@@ -64,16 +107,72 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       for **1 day**, the popup appears as soon as the user opens any lesson, **skippable** («go to the practice» / «later»,
       which opens the lesson). Still to define: content and look (plan + reference), and whether 12's practice challenges open it.
       References generated by the owner 2026-11-28 on `flutter/31-daily-practice` (library `docs/design-assets/daily-practice/`): plan next, with the owner's go.
-- [ ] **Screens still to build**, numbers in `SCREENS.md`: 09 (v1 built 2026-11-28 on `flutter/09-recitation`), 13, 15–21, 22, and the ones
+- [ ] **Screens still to build**, numbers in `SCREENS.md`: 09 (v2 on `flutter/09-recitation`, PR #78), 13 (merged 2026-11-29), 15–21, 22, and the ones
       added on 2026-11-26 in the agreed order: 24 end of lesson, 25 test results, 26 points history (= tab «النقاط» of 13, owner 2026-11-27),
       27 badges / achievement detail, 28 help overlay, 29 profile, 30 onboarding.
+
+## Owner's phone review of APK 1.0.739 (2026-11-29, screenshots in `screens/owner-review-2026-11-29/`)
+**Results of the review page (2026-11-30, https://claude.ai/artifact/TFtHCL7w9mUf1xs7wZ1E99, db `verdicts` / `marks`):**
+118 of 150 captures approved / confirmed, 29 to fix, 3 without verdict (03 streak 4 dark + light, 07 video light). Every screen and
+state not listed below is **approved** (dark and light), including 13 (all tabs, level pages, level-up), 28, 30 b/c light, 31
+(all states), 24, 22, 10 (question, ok, ko, partial), 25 results / fail, 23, 29, 04, 05, 06, 08. To fix, grouped:
+- [ ] **Flames** (one job; **2026-11-30 the owner approved 10st / 30c as they are on the review page and put flames «dopo» on the decision page**: no longer a review fix, a later redesign) — prompts F1 (dark) / F2 (light) written 2026-11-30 (`prompts/flames/images-v1.txt`, reference crops beside it); waiting for the owner's SVGs: 03 chip in dark «colour too strong in the outline and the flame»; 30c dark «flame a bit darker, the
+      yellow of the logo could work»; 10 streak (dark + light) «change the flame to match the app». Together with the flames
+      redesign of the light theme (one proposal, SVG).
+- [x] **03 courses dark**: level pill «مستوى مبتدئ» slightly higher (chat). **Done 2026-11-30**: 1u higher.
+- [x] **30 onboarding light, avatar selector** (`30a2-light`) — **done 2026-11-30**: ring #EBB248 → #DFA124 as the selected level card, gap 0.8u as dark, warm glow: same colour as the selector of the next page (level cards) and the
+      same gap as in the dark theme (suggestions first).
+- [x] **02 pause menu (dark + light)** — **done 2026-11-30**: «؟» drawn with the restart glyph's stroke and size. Was: the «?» icon (help, 28) has not the same size and look as the other two icons.
+- [x] **07 video, light** — **done 2026-11-30**: «تخطي» and the round button cream with warm gold rim and dark ink (as the lesson bar), arch recoloured cream / gold-brown in light. Was: the buttons do not match the theme (`07-light`); the «video not available» state must match the
+      light theme (`07n-light`, whole panel).
+- [x] **13 card detail sheet, light** (`13d-light`) — **done 2026-11-30**: light arch panel, brown ink, light locked medal, no underline: must match the light theme (whole sheet).
+- [x] **Closed 2026-11-30** (owner, decision page: the streak capsule is fine as it is). **12 daily challenges, light**: bottom selector in light colours (chat). **Question to the owner (2026-11-30)**: which element? `12d-light` (same bottom part) was approved after this note; nothing changed yet.
+- [ ] **14 coming soon, light** (future; owner approved `14-light` as it is, 2026-11-30): the dark green panel on the right could be brown.
+- [x] **Done 2026-11-30**: label gap 0.8u → 1.6u for every label of the answer details. **25 answer details: the label «الشرح:» is too close to the explanation box below it** (owner, 2026-11-30): more space
+      between the label and the box (check «إجابتك:» / «الإجابة الصحيحة:» too), at the next layout pass of 25.
+- [x] **25 answer details (dark + light)** — **done 2026-11-30**: arrows beside the card (‹ next, › previous) and swipe (left = next). Was: add a **swipe gesture and arrows** to move between the questions.
+- [x] **Done 2026-11-30 (`PageHeader`), re-captured, verdicts reset.** **11 leaderboard (all tabs) and 27 badges (all states, celebration included), dark + light**: marked to fix without notes;
+      **confirmed by the owner (2026-11-30): the whole top part (header + ribbon) as the 13 level page** (App-wide items above);
+      that is the only reason they are not approved.
+- [x] Without verdict at first: owner then **approved 03 with a 4-day streak** (dark + light) and marked **07 video light to fix** (2026-11-30).
+
+- [x] (duplicate of the `30a2-light` fix, done 2026-11-30) **30 onboarding, light: avatar selector not clear** (`30-onboarding-light-avatars.jpg`): the selected avatar barely stands
+      out (pale gold glow on gold discs). Owner's idea: a **brown ring with a gap** between the ring and the avatar, as the light
+      theme. **Show the owner a few suggestions first** (e.g. brown ring + gap; brown ring + small check badge; lifted avatar
+      with a gold ring), then build the chosen one.
+- [x] (merged into the **Flames** item above, prompts F1 / F2) **Streak flame in the dark theme** (03 chip, 12 capsule): change its colour, or change the icons; **to study**, together
+      with the flames redesign of the light theme (App-wide leftovers), one proposal for both themes.
+- [x] (duplicate, done 2026-11-30: 1u higher) **03 courses: the level pill «مستوى مبتدئ»** (with its outline) **slightly higher** on the card, so it sits well on
+      the card (`03-courses-dark.jpg`, card of the course in progress).
+- [x] **Closed 2026-11-30** (owner: capsule fine). **12 daily challenges, light: the selector at the bottom** (the week / day selector of the streak capsule) in colours that
+      match the rest of the light theme (today dark-theme colours).
+- [x] **Visual review page for the owner** (owner's request; **built 2026-11-29**: https://claude.ai/artifact/TFtHCL7w9mUf1xs7wZ1E99, 29 screens × dark/light from `tools/flutter-review/capture-review.js`; the owner's marks are in its db collections `marks` (shot, kind, x/y/w/h 0–1, note) and `verdicts` (shot → ok / fix); read them with the artifact data tool, re-capture and republish after fixes): one artifact with every screen captured (dark + light, phone
+      size, from the web build with the review links), where the owner circles / boxes what to change and writes a note;
+      Claude reads the marks back and fixes. Makes the full check of step 1 of `NEXT-SESSION.md` fast. Owner said yes (2026-11-29): the captures must look
+      exactly like the phone APK (see `LESSONS-LEARNED.md`).
+- [ ] **Screen-size check of the whole app** (owner, 2026-11-29): every screen on several screen sizes and ratios (small and
+      large phones, 16:9 to 21:9, tablets 4:3, text size 90–110%), dark + light; list what overflows, is cut or badly scaled, and
+      fix it. Captures for the owner as in the visual review page.
+- [x] **Review captures at the phone's real resolution** (2026-11-29; **done 2026-11-30**, page v2): the first review page used 2000×900; the owner's phone gives
+      2400×1080 (DPR 2.625, 80 px cut-out). Same layout, so the owner's marks (stored as 0–1 fractions) stay valid; re-capture at
+      2400×1080 with `capture-review.js` at the next republish, **not while the owner is reviewing**.
+- [ ] **Golden tests** (owner, 2026-11-29, plan): (1) the **screen-size check**: golden images of every screen on several sizes
+      (small / large phones, 21:9, tablets 4:3, text 90–110%), dark + light, with the app's real fonts and images loaded and
+      plugins (audio, video, shared_preferences) faked; (2) a **golden per approved screen**, so a later change that alters an
+      approved screen fails `flutter test` before the APK goes to the owner. Goldens run on the host renderer, not the phone.
+- [ ] **Screenshots from the APK itself before release** (owner, 2026-11-29, plan): `integration_test` with
+      `binding.takeScreenshot` on a real phone, run by the owner on his PC with the phone on USB (Claude prepares the test and one
+      command), or on Firebase Test Lab (real devices; needs a Google Cloud account). Final check before the release.
+- [ ] **Wire the real data already created on the content branches** (owner): lessons / curriculum from
+      `content/curriculum-production-20261126` and `lesson-production` (owner to confirm which data and which branch) into the
+      app's data instead of the mock lessons (22, 09, 08, 07 sections, 10).
 
 ## Screen 31, daily practice (plan 2026-11-28)
 - [ ] **Session size variable** (owner, 2026-11-28, Q4): v1 is fixed (3 listening + 4 rule questions + 2 ayat, about 5 min);
       later the number and kind of exercises follow the user's progress and use of the app (and the daily goal of 30).
 - [ ] **One branch for all the notifications** (owner, 2026-11-28, Q8): daily reminder of 23, practice reminder of 31, 12's
       challenges; notifications package, Android permission, time from 23.
-- [ ] **Light side rail** (owner, 2026-11-28): when the theme is light the side rail (04) must become light too (31-A light
+- [x] **Light side rail** (owner, 2026-11-28; **done 2026-11-29** with the light theme of the whole app, PR #84): when the theme is light the side rail (04) must become light too (31-A light
       reference: cream tiles, brown icons, gold active disc); today it stays dark on every screen.
 - [ ] Rail redesign with the owner's white icons, headphones for «التدريب», no count bubbles (31 reference; owner
       2026-11-28 Q2: rail 04 kept for now).
@@ -95,7 +194,8 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
 - [ ] Conflicts 09-1…09-5 (`STYLE-CONFLICTS.md`) at the end of the project.
 
 ## Screen 10/10b, test lesson (approved 2026-11-26)
-- [ ] **Long press completes** a course / unit / lesson at once (review aid for testing; owner 2026-11-26: fine for
+- [x] **Long press completes** a course / unit / lesson at once: **review builds only** since 2026-11-30 (E3, `RATEEL_REVIEW`;
+      `build-apk.sh --store` builds without it). Was: review aid for testing (owner 2026-11-26: fine for
       now, **remove before release**): `courses_screen.dart` (onLongPress ≈ l. 384), `units_screen.dart` (≈ l. 452),
       `lessons_screen.dart` (≈ l. 442), and the same on the challenges of 12.
 - [x] **Test sounds to improve**: done 2026-11-27, owner picked **C8 plinkfx checkpoint** (correct) and **P7 plinkfx
@@ -110,13 +210,14 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       notifications package, Android permission, the time chosen in settings.
 - [ ] **Reciter**: today only stored; use it for the audio of the listening lessons (22) and the rules' audio
       examples (08). The 4 names (الحصري، المنشاوي، عبد الباسط، العفاسي) are OK **for now** (owner).
-- [ ] **Light theme** changes only lesson 08 (owner OK for now): every other screen follows it once its light design
+- [x] **Light theme** changes only lesson 08 (owner OK for now; **done 2026-11-29**: every screen has its light theme, PR #84): every other screen follows it once its light design
       exists.
-- [ ] **Text size** 90–110%: course cards and screen 14 do not scale; every new screen must be checked at 110%
+- [x] **Text size** 90–110%: course cards and screen 14 scale too since 2026-11-30 (E4; card texts keep their number of lines,
+      `LinesKeptText`). Was: course cards and screen 14 do not scale; every new screen must be checked at 110%
       (`?textScale=1.1`) and opt out the same way if a fixed art layout breaks.
 - [x] **Reset progress** clears the saved progress too: done 2026-11-27 (`flutter/saved-progress`, `ProgressStore.clear`).
-- [ ] **Saved progress, still in memory only** (Claude, 2026-11-27): daily challenges and streak (12, with their midnight
-      reset), points (22 +10, 13 ledger), badges (27). Save them with `ProgressStore` when their real rules exist.
+- [x] **Saved progress**: done 2026-11-30 (E2): points + ledger, badges, daily challenges with their day (new path at midnight)
+      in `ProgressStore`; the streak was already saved by `PracticeStore`. A new learner starts from 0 (owner); `?demo=1` = old mock.
 - [ ] **Critic of 23**: the owner launches it himself when he wants.
 - [ ] Side rail with 7 items scrolls: check on small / tall phones that the gear is easy to find.
 
@@ -152,32 +253,74 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
 
 ## Screen 27, badges (approved 2026-11-27, merged into `master`; **still has placeholders**)
 Placeholders to replace before release:
-- [ ] **Mock data**: the 12 badges, their requirements, rewards and progress (4 earned, M05 34/50…) are invented (`lib/badges/badge_data.dart`) and live in memory only. Wire them to real progress (lessons, units, tests, streak, recordings): set `badgeEarned.value = id` when a requirement is reached; save progress; M09 needs screen 09 (recordings).
-- [ ] **Rewards** («5K», «100»…) are display only: add the coins to the points when real data exists.
-- [ ] **Rail count bubble** of «الإنجازات» (5) is a demo value: use the number of earned badges.
+- [ ] **Mock data**: **progress is now real and saved (2026-11-30, `progress_rewards.dart`), still to measure: M07 right ghunna answers, M09 recordings (09), M10 repeated lessons**; the list and its requirements are still Claude's. Was: the 12 badges, their requirements, rewards and progress (4 earned, M05 34/50…) are invented (`lib/badges/badge_data.dart`) and live in memory only. Wire them to real progress (lessons, units, tests, streak, recordings): set `badgeEarned.value = id` when a requirement is reached; save progress; M09 needs screen 09 (recordings).
+- [x] **Rewards** are added to the points when a badge is earned (2026-11-30, E2); «5K» and «1K» became 500 (owner).
+- [x] **Rail count bubble** of «الإنجازات» = number of earned badges, no bubble at 0 (2026-11-30, E1).
 - [x] **Celebration sound** of 27: keeps `Sounds.passed`, now P7 plinkfx level-complete (owner, 2026-11-27, with the test sounds).
-- [ ] **Review aids** to remove or keep hidden at release: `?earn=`, `?medals=`, `?section=`.
+- [x] **Review aids** only in review builds (2026-11-30, E3): `?earn=`, `?medals=`, `?section=` and every other review link.
 - [ ] **Unused kit** in the library: `blank_olive`, `blank_gold`, `l1` (locked medal) are spare.
-- [ ] Phone checks at text size 110% (`?textScale=1.1`): the detail panel text.
+- [x] Phone checks at text size 110% (`?textScale=1.1`): the detail panel text fits (2026-11-30, E4 check).
 - [ ] **More variety between the badges** (owner, 2026-11-27): today every medal is the same rosette with a different icon. Generate **other badges in other styles** (other shapes, metals, ribbons, frames), so that the user is curious to see what the next ones look like and wants to earn them. Needs: a plan of the style families (e.g. by level or theme), ChatGPT prompts (pasted in the chat, with the app screenshots and the current medals as style references), the progress-fill kit (empty medal + filled one + padlock) for each style, and a choice of which badge gets which style.
 
 ## Screen 29, profile (v1 on `flutter/29-profile-v2`, 2026-11-27; merged into `master` 2026-11-28, PR #70)
+- [x] **Done 2026-11-30** (owner's PNGs, `assets/ui/glyphs/flat/`, all gold). **Stat icons do not match** (owner, 2026-11-30): today a flat star, an outline book, a 3D rosette and a 3D flame. One family of
+      four single-colour glyphs (star, book, rosette, flame) as the reference: prompt **I2** in `prompts/icons-points-profile/images-v1.txt`;
+      waiting for the owner's SVGs, then wire them in `_Tile._glyph` (gold dark, gold / brown light).
 - [x] **Quran on the wooden stand** and glyphs (A1–A7, ring): owner's assets wired 2026-11-28 (`ASSETS.md`).
 - [ ] **Code items of critic v1** (`screens/29-profile/critic-v1.md`) not solved by the assets: radii, phone width, dividers,
       pill text, light-theme header arch and shadows, conflicts with tokens (owner to decide). Waiting for the owner's go.
 - [ ] **Mock data**: name, avatar, city, points, lessons, rank (leaderboard user), streak (12), starting level «مبتدئ»
       (30 onboarding). Wire to the saved profile (30) and real progress; points and level with 13.
-- [ ] Light theme of the side rail (the profile content follows the light setting, the rail stays dark).
+- [x] Light theme of the side rail (done 2026-11-29, PR #84).
 - [ ] Edit name / avatar (not in the reference): decide with screen 30.
 - [ ] Critic of 29 (phone only, ask the owner first).
 
-## Screen 13, achievements (to do): 27 is part of it
+## Screen 13, achievements (redesign v2 **merged into `master` 2026-11-29** with the light theme; owner's phone verdict pending)
+Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on branch `claude/flutter-13-achievements-xa7myj` (not merged). Hand-off and prompt to resume: `NEXT-SESSION.md`.
+
 **Owner, 2026-11-27: 13 and 27 are different screens.** 13 is the achievements page with the **levels** (points, level, progress bar, tabs الإنجازات / الأوسمة / النقاط / المجموعة, achievement cards; reference `13-traguardi`, copy in `screens/27-badges/ref-13-traguardi.png`). **27 (badges) is reached from 13** (tab «الأوسمة»). Until 13 exists, the rail item «الإنجازات» opens 27 directly; when 13 is built, the rail opens 13 and 27 opens from its «الأوسمة» tab.
-- [ ] Build screen 13 (plan, levels, tabs) and link it to 27.
+- [ ] Screen 13: **v1 built 2026-11-27**, owner review and critic (phone 915×412, ask first) pending. Open: card emblems C1–C5 (placeholders are the medals of 27), tier-tinted frame prompts after C1, level page row emblems/descriptions (units have no description or letter in the data), unit rows do not open the unit yet, reward of a level and points are mock. Earlier note: plan v1 written 2026-11-27 (`screens/13-achievements.md`, 11 questions waiting for the owner; assets P1, P2, C1–C5 to be generated: `prompts/13-achievements/`).
+- [x] Rail item «الإنجازات» opens 13; 27 opens from the tab «الأوسمة» (done 2026-11-27). Still to do: the rail count bubble (5) = earned achievements.
+- [x] **Done 2026-11-30** (owner's PNG `glyphs/flat/coin_star.webp`, `_CoinsPainter` removed). **Points tab icon** (owner, 2026-11-30): the drawn coin stack (`_CoinsPainter`) is a black blob on the selected gold tab, «you cannot
+      tell it is points». New single-colour glyph (coin with a star, same style as the other tab icons): prompt **I1** in
+      `prompts/icons-points-profile/images-v1.txt`; waiting for the owner's SVG, then replace `_CoinsPainter` in `_TabBar`.
+- [ ] Share button of the achievement detail (Angular `achievement-details-modal`): needs a share plugin, not in the first version of 13.
+- [ ] **Screen 13 redesign** (owner 2026-11-28): build on the references `screens/13-achievements/redesign-*-{dark,light}.webp`
+      (plan §11 of `13-achievements.md`), dark + light, app's visual language, ChatGPT skeleton only.
+- [ ] **Many emblems of different natures** (owner 2026-11-28): generate a large, varied set of achievement / badge emblems
+      (not only C1–C5) so the app feels alive; prompts in the chat when we start it. Today 13 uses the medals of 27.
+- [ ] Style conflicts of the 13 redesign: rarity pills colours (blue «نادر», purple «ملحمي», gold «أسطوري») and the red «-20»
+      of the points tab have no token: owner decides (`STYLE-CONFLICTS.md`).
+- [ ] **11 and 27 redesigned by ChatGPT** (2026-11-28, `redesign-2026-11-28-{dark,light}.webp`): use them for the light theme of
+      the whole app (`flutter/light-theme`); 11 shows «هذا الأسبوع / هذا الشهر» instead of the approved «الأصدقاء / المنطقة».
+- [x] **Screen 13 redesign v2 built** (2026-11-28, dark + light, `DECISIONS.md`); owner review, critic (ask first) and APK pending.
+- [ ] Screen 13 redesign leftovers: **gift icon** for «المكافآت» / daily bonus (`redesign-b`, today the trophy; ChatGPT prompt when
+      we do the emblems); **light ribbon** for the level page title (the dark ribbon asset is used in the light theme too);
+      the **detail sheet** of a card and screen **27** (opened from «الأوسمة») are still dark only; the side rail is light since PR #84; 13's light parts still to check against the app's light (NEXT-SESSION).
+- [x] **Screen 13 assets from critic v1**: A1–A6 received and wired 2026-11-29 (A7, A8 optional, not generated). Earlier note (owner generates them; prompts `prompts/13-achievements/images-v2.txt`): A1 gift, A2 coin
+      stack, A3 clipboard with check, A4 light ribbon, A5 light locked medal, A6 star frame dark + light, A7 arch (optional),
+      A8 header mosque (optional). Then wire them (`ASSETS.md`) and re-run the critic (ask first).
+- [ ] Critic v1 of 13, still open: light side rail (high, `flutter/light-theme` or before if the owner asks); hard-coded colours
+      (rarity pills, #F4EAD0, #8E9A55, shadows) to move into `RateelColors`; type scale of the app (conflict 4).
+- [ ] Critic v2 of 13 (7.4), still open: level page row frames with eight points as `redesign-d` (asset A9, prompt in
+      `critic-redesign-v2.md`, only if the owner wants it), brown outline of the light row icons, low items of the report;
+      optional A7 arch, A8 mosque, darker A5.
+- [ ] (owner 2026-11-29: mosque and ribbon fine for now; A9 star done) **Screen 13 asset A8** (header mosque dark + light, one minaret + onion dome on a thin platform): prompt in
+      `critic-redesign-v3.md`; then place it on the bar (platform bottom 19.8u) and remove the stop-gap. Optional A9 (8-point row
+      frame), A10 / A11 (tile arch as art), bar glass rims (critic v3 point 1).
+- [ ] **Decide later (owner 2026-11-29): «earned» = green** on 13 (cards, tiles, green tab of the dark cards): keep it or change it.
+- [ ] Screen 13: wire the regenerated SVG emblems for the points tab (activity P15–P18, totals P12–P14) when the owner sends them.
+- [ ] Points: one shared ledger (`userPoints`, `pointsLedger`): **13, the tests (10), listening (22), practice (31), challenges (12)
+      and badge rewards (27) use it and it is saved (2026-11-30, E2)**; **the profile (29) reads it since 2026-11-30** (points and lessons done;
+      rank still the mock leaderboard's); the leaderboard (11) stays mock until a server exists (owner, decision page). Full points only
+      the first time a lesson is finished, then +5 (review); video / reading +5 the first time, no end card (owner 2026-11-30).
 - [ ] **26 points history lives in 13** (owner, 2026-11-27): the tab «النقاط» (v1 on `claude/flutter-13-achievements-xa7myj`, mock
       ledger) is screen 26; save the points with `ProgressStore` when real points exist.
 
 ## Lesson content (`docs/content/`, branch of the content review)
+- [ ] **Lesson videos** (owner, 2026-11-30: «dobbiamo arrivare a fare i video ad un certo punto»): the real lesson videos (07) are the
+      goal the app work leads to; keep the remaining app items short and plan the video production (`lesson-production`) next to the
+      content bank. Ask the owner where it goes in the priority list.
 - [x] **Check the content against the book PDFs** «التجويد المصور» page by page (Claude, 2026-11-27): transcribe each
       chapter into `docs/content/sources/musawwar/` and compare. **Done: all 22 chapters (2026-11-27).** PDFs download with `https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t`
       (ids in `lesson-production:docs/production/LESSONS-TRACKER.md`).

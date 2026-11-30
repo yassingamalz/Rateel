@@ -7,11 +7,13 @@ import 'package:material_ui/material_ui.dart';
 import '../challenges/daily_challenges_screen.dart';
 import '../core/haptics.dart';
 import '../core/progress_store.dart';
+import '../core/screen_decor.dart';
 import '../theme/rateel_theme.dart';
 import '../units/unit_data.dart';
 import '../units/units_screen.dart';
 import 'course_card.dart';
 import 'course_data.dart';
+import '../core/review.dart';
 
 /// Screen 03, courses / learning paths (docs/flutter/screens/03-courses.md).
 ///
@@ -393,7 +395,8 @@ class _CoursesScreenState extends State<CoursesScreen>
                     number: i + 1,
                     widthU: g.cardW / g.u,
                     heightU: g.cardH / g.u,
-                    onLongPress: () {
+                    // Review aid (E3): review builds only.
+                    onLongPress: !reviewBuild ? null : () {
                       // Demo until screens 05–07 exist: long press on the
                       // course in progress plays the completion sequence.
                       if (i == _current) courseCompleted.value = i;
@@ -434,6 +437,7 @@ class _CoursesScreenState extends State<CoursesScreen>
             half1: half1,
             half2: half2,
             nodePop: nodePop,
+            light: appPal(context).t,
           ),
         ),
       ),
@@ -458,6 +462,9 @@ class _CoursesScreenState extends State<CoursesScreen>
       child: child,
     );
     final cx = g.headerCenterX;
+    // Light theme (LIGHT-THEME.md, 08 family): mosque tinted as 08 / 31,
+    // copper title and divider, no dark title shadow.
+    final p = appPal(context);
     return [
       // Corner ornaments from the owner (2026-11-21, glowing geometric
       // lattice with a frame): the right one runs on under the side rail.
@@ -543,6 +550,8 @@ class _CoursesScreenState extends State<CoursesScreen>
                 child: Image.asset(
                   'assets/ui/decor/mosque.webp',
                   fit: BoxFit.contain,
+                  color: p.light ? RateelLight.mosque : null,
+                  colorBlendMode: p.light ? BlendMode.srcIn : null,
                 ),
               ),
             ),
@@ -560,6 +569,13 @@ class _CoursesScreenState extends State<CoursesScreen>
             child: SvgPicture.asset(
               'assets/ui/decor/crescent_star.svg',
               fit: BoxFit.fill,
+              // Light: the 08 light header colours (critic v1-b).
+              colorFilter: p.light
+                  ? const ColorFilter.mode(
+                      RateelColors.readLCrescent,
+                      BlendMode.srcIn,
+                    )
+                  : null,
             ),
           ),
         ),
@@ -584,6 +600,13 @@ class _CoursesScreenState extends State<CoursesScreen>
               child: SvgPicture.asset(
                 'assets/ui/decor/header_arch.svg',
                 fit: BoxFit.fill,
+                // Light: the 08 light header colours (critic v1-b).
+                colorFilter: p.light
+                    ? const ColorFilter.mode(
+                        RateelColors.readLCopper,
+                        BlendMode.srcIn,
+                      )
+                    : null,
               ),
             ),
           ),
@@ -602,6 +625,13 @@ class _CoursesScreenState extends State<CoursesScreen>
             child: SvgPicture.asset(
               'assets/ui/decor/header_book.svg',
               fit: BoxFit.fill,
+              // Light: the 08 light header colours (critic v1-b).
+              colorFilter: p.light
+                  ? const ColorFilter.mode(
+                      RateelColors.readLBook,
+                      BlendMode.srcIn,
+                    )
+                  : null,
             ),
           ),
         ),
@@ -619,18 +649,25 @@ class _CoursesScreenState extends State<CoursesScreen>
                 Text(
                   'المسارات التعليمية',
                   textDirection: TextDirection.rtl,
-                  style: readex(
-                    g.u * 9.3,
-                    weight: 530,
-                    color: Colors.transparent,
-                  ).copyWith(height: 1, shadows: titleShadows(g.u)),
+                  style:
+                      readex(
+                        g.u * 9.3,
+                        weight: 530,
+                        color: Colors.transparent,
+                      ).copyWith(
+                        height: 1,
+                        shadows: p.light ? null : titleShadows(g.u),
+                      ),
                 ),
                 ShaderMask(
                   blendMode: BlendMode.srcIn,
-                  shaderCallback: (r) => const LinearGradient(
+                  shaderCallback: (r) => LinearGradient(
                     begin: Alignment.topCenter,
                     end: Alignment.bottomCenter,
-                    colors: [titleTop, titleBottom],
+                    colors: [
+                      p.c(titleTop, RateelLight.titleGrad[0]),
+                      p.c(titleBottom, RateelLight.titleGrad[1]),
+                    ],
                   ).createShader(r),
                   child: Text(
                     'المسارات التعليمية',
@@ -638,7 +675,9 @@ class _CoursesScreenState extends State<CoursesScreen>
                     style: readex(
                       g.u * 9.3,
                       weight: 530,
-                      color: Colors.white,
+                      // Base of the gradient mask: the dots outside the
+                      // mask keep it (critic v1-b: white blobs in light).
+                      color: p.c(Colors.white, RateelLight.titleGrad[1]),
                     ).copyWith(height: 1),
                   ),
                 ),
@@ -658,17 +697,19 @@ class _CoursesScreenState extends State<CoursesScreen>
             // Brightest next to the diamond, fading outward.
             child: ShaderMask(
               blendMode: BlendMode.srcIn,
-              shaderCallback: (r) => const LinearGradient(
-                stops: [0, .12, .33, .5, .67, .88, 1],
-                colors: [
-                  Color(0x00B2983A),
-                  Color(0xFFB2983A),
-                  Color(0xFFEFC246),
-                  Color(0xFFF8D053),
-                  Color(0xFFEFC246),
-                  Color(0xFFB2983A),
-                  Color(0x00B2983A),
-                ],
+              shaderCallback: (r) => LinearGradient(
+                stops: const [0, .12, .33, .5, .67, .88, 1],
+                colors: p.light
+                    ? RateelLight.dividerStops
+                    : const [
+                        Color(0x00B2983A),
+                        Color(0xFFB2983A),
+                        Color(0xFFEFC246),
+                        Color(0xFFF8D053),
+                        Color(0xFFEFC246),
+                        Color(0xFFB2983A),
+                        Color(0x00B2983A),
+                      ],
               ).createShader(r),
               child: SvgPicture.asset(
                 'assets/ui/decor/title_divider.svg',
@@ -748,15 +789,22 @@ class _CoursesScreenState extends State<CoursesScreen>
                       vertical: g.u * 1.4,
                     ),
                     decoration: BoxDecoration(
-                      color: RateelColors.cardMid.withValues(alpha: 0.95),
+                      color: appPal(context).c(
+                        RateelColors.cardMid.withValues(alpha: 0.95),
+                        RateelLight.cardMid,
+                      ),
                       borderRadius: BorderRadius.circular(g.u * 3),
                       border: Border.all(
-                        color: RateelColors.cardRim,
+                        color: appPal(context)
+                            .c(RateelColors.cardRim, RateelLight.cardRim),
                         width: g.u * 0.23,
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.35),
+                          color: appPal(context).c(
+                            Colors.black.withValues(alpha: 0.35),
+                            RateelLight.railShade.withValues(alpha: 0.15),
+                          ),
                           blurRadius: g.u * 2,
                           offset: Offset(0, g.u * 0.5),
                         ),
@@ -768,7 +816,8 @@ class _CoursesScreenState extends State<CoursesScreen>
                       style: readex(
                         g.u * 3,
                         weight: 400,
-                        color: RateelColors.label,
+                        color: appPal(context)
+                            .c(RateelColors.label, RateelLight.ink),
                       ),
                     ),
                   ),
@@ -792,45 +841,12 @@ class _DragEverywhere extends MaterialScrollBehavior {
 double _interval(double t, double a, double b) =>
     ((t - a) / (b - a)).clamp(0.0, 1.0);
 
+/// Same as the shared [ScreenBackground] (one style, dark and light).
 class _Background extends StatelessWidget {
   const _Background();
 
   @override
-  Widget build(BuildContext context) {
-    // Static: its own layer, never repainted with the content above.
-    return const RepaintBoundary(
-      child: DecoratedBox(
-        // Slight lift at the bottom edge (reference #002D23).
-        position: DecorationPosition.foreground,
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            stops: [0.85, 1],
-            colors: [Color(0x00002D23), RateelColors.contentLift],
-          ),
-        ),
-        child: _BaseGradient(),
-      ),
-    );
-  }
-}
-
-class _BaseGradient extends StatelessWidget {
-  const _BaseGradient();
-
-  @override
-  Widget build(BuildContext context) {
-    return const DecoratedBox(
-      decoration: BoxDecoration(
-        gradient: RadialGradient(
-          center: Alignment(0, -1.0),
-          radius: 1.2,
-          colors: [RateelColors.contentTop, RateelColors.contentBottom],
-        ),
-      ),
-    );
-  }
+  Widget build(BuildContext context) => const ScreenBackground();
 }
 
 class _ConnectorPainter extends CustomPainter {
@@ -840,9 +856,16 @@ class _ConnectorPainter extends CustomPainter {
     required this.half1,
     required this.half2,
     required this.nodePop,
+    this.light = 0,
   });
 
   final double u;
+
+  /// Theme position (0 dark, 1 light): the unlit track becomes tan on cream.
+  final double light;
+
+  Color get _track =>
+      Color.lerp(RateelColors.progressTrack, RateelLight.track, light)!;
 
   /// Entry: the line draws itself right to left.
   final double draw;
@@ -899,7 +922,7 @@ class _ConnectorPainter extends CustomPainter {
       Offset(left, y),
       Offset(right, y),
       Paint()
-        ..color = RateelColors.progressTrack
+        ..color = _track
         ..strokeWidth = u * 0.35,
     );
     if (half1 > 0) {
@@ -929,10 +952,7 @@ class _ConnectorPainter extends CustomPainter {
     canvas.drawCircle(
       node,
       u * 1.3 * on * pop,
-      Paint()
-        ..color = lit || nodePop > 0.5
-            ? RateelColors.pathNode
-            : RateelColors.progressTrack,
+      Paint()..color = lit || nodePop > 0.5 ? RateelColors.pathNode : _track,
     );
   }
 
@@ -942,6 +962,7 @@ class _ConnectorPainter extends CustomPainter {
       old.half1 != half1 ||
       old.half2 != half2 ||
       old.nodePop != nodePop ||
+      old.light != light ||
       old.u != u;
 }
 

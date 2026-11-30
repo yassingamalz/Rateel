@@ -12,6 +12,7 @@ import '../nav/nav_items.dart';
 import '../nav/side_nav.dart';
 import '../theme/rateel_theme.dart';
 import 'challenge_data.dart';
+import '../core/review.dart';
 
 /// Opens screen 12 inside the learning navigator (the side rail stays), from
 /// the streak chip of screen 03 (owner Q1 = B).
@@ -147,6 +148,7 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen>
   @override
   void initState() {
     super.initState();
+    syncChallengeDay(); // a new path after midnight (E2)
     SideNavScaffold.reselected.addListener(_onReselect);
     _back.addListener(
       () => _drag.value =
@@ -362,6 +364,7 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen>
                 animation: Listenable.merge([_entry, _done]),
                 builder: (context, _) => CustomPaint(
                   painter: _LinePainter(
+                    k: _Chal.of(context),
                     u: u,
                     cx: cx + u * ChalMetrics.pathDx,
                     lit: _litTo(done),
@@ -446,7 +449,7 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen>
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onTap: () => _tap(i),
-        onLongPress: open ? () => _complete(i) : null,
+        onLongPress: open && reviewBuild ? () => _complete(i) : null,
         child: AnimatedBuilder(
           animation: Listenable.merge([pop, _shake]),
           child: RepaintBoundary(child: tile),
@@ -557,7 +560,7 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen>
           animation: _toast,
           builder: (context, _) {
             final t = Curves.easeOutCubic.transform(_toast.value);
-            if (t == 0) return const SizedBox.shrink();
+            if (t == 0) return SizedBox.shrink();
             return Opacity(
               opacity: t,
               child: Transform.translate(
@@ -569,15 +572,22 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen>
                       vertical: u * 1.4,
                     ),
                     decoration: BoxDecoration(
-                      color: RateelColors.cardMid.withValues(alpha: 0.95),
+                      color: appPal(context).c(
+                        RateelColors.cardMid.withValues(alpha: 0.95),
+                        RateelLight.cardMid,
+                      ),
                       borderRadius: BorderRadius.circular(u * 3),
                       border: Border.all(
-                        color: RateelColors.cardRim,
+                        color: appPal(context)
+                            .c(RateelColors.cardRim, RateelLight.cardRim),
                         width: u * 0.23,
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: Colors.black.withValues(alpha: 0.35),
+                          color: appPal(context).c(
+                            Colors.black.withValues(alpha: 0.35),
+                            RateelLight.railShade.withValues(alpha: 0.15),
+                          ),
                           blurRadius: u * 2,
                           offset: Offset(0, u * 0.5),
                         ),
@@ -589,7 +599,8 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen>
                       style: readex(
                         u * 3,
                         weight: 400,
-                        color: RateelColors.label,
+                        color: appPal(context)
+                            .c(RateelColors.label, RateelLight.ink),
                       ),
                     ),
                   ),
@@ -627,6 +638,7 @@ class _Tile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ck = _Chal.of(context);
     final open = state == _TileState.open;
     final r = BorderRadius.circular(u * ChalMetrics.tileRadius);
     final body = Stack(
@@ -640,27 +652,22 @@ class _Tile extends StatelessWidget {
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
               colors: open
-                  ? const [
-                      RateelColors.chalOpenTop,
-                      RateelColors.chalOpenBottom,
-                    ]
-                  : const [
-                      RateelColors.chalTileTop,
-                      RateelColors.chalTileBottom,
-                    ],
+                  ? [ck.chalOpenTop, ck.chalOpenBottom]
+                  : [ck.chalTileTop, ck.chalTileBottom],
             ),
             border: open
                 ? null
-                : Border.all(color: RateelColors.chalRim, width: u * 0.32),
+                : Border.all(color: ck.chalRim, width: u * 0.32),
             boxShadow: [
               BoxShadow(
-                color: RateelColors.chalRim.withValues(
-                  alpha: open ? 0.0 : 0.30,
-                ),
+                color: ck.chalRim.withValues(alpha: open ? 0.0 : 0.30),
                 blurRadius: u * 1.0,
               ),
               BoxShadow(
-                color: Colors.black.withValues(alpha: 0.35),
+                color: appPal(context).c(
+                  Colors.black.withValues(alpha: 0.35),
+                  RateelLight.railShade.withValues(alpha: 0.15),
+                ),
                 offset: Offset(0, u * 0.6),
                 blurRadius: u * 1.4,
               ),
@@ -669,7 +676,10 @@ class _Tile extends StatelessWidget {
         ),
         // Open tile rim in three tones (critic T3): dark gold inside, pale
         // core, warm gold outside, ≈ 0.8u.
-        if (open) CustomPaint(painter: _OpenRimPainter(u: u)),
+        if (open)
+          CustomPaint(
+            painter: _OpenRimPainter(u: u, k: ck),
+          ),
         // Inner light along the rim of the open tile (reference: olive glow
         // inside the edge).
         if (open)
@@ -680,7 +690,7 @@ class _Tile extends StatelessWidget {
                 radius: 0.75,
                 colors: [
                   const Color(0x00000000),
-                  RateelColors.chalRim.withValues(alpha: 0.22),
+                  ck.chalRim.withValues(alpha: 0.22),
                 ],
                 stops: const [0.6, 1],
               ),
@@ -705,7 +715,23 @@ class _Tile extends StatelessWidget {
                     child: SizedBox(
                       width: u * ChalMetrics.iconW * k,
                       height: u * ChalMetrics.iconH * k,
-                      child: Image.asset(challenge.icon, fit: BoxFit.contain),
+                      child: ck.p.light
+                          // Light (critic v1-b): the cream glyphs vanish on
+                          // the cream tile; until brown glyphs exist, cream
+                          // → brown #5E3A17 and the green lines → cream.
+                          ? ColorFiltered(
+                              colorFilter: const ColorFilter.matrix([
+                                -0.668, 0, 0, 0, 263, //
+                                0, -1.175, 0, 0, 339, //
+                                0, 0, -1.595, 0, 304, //
+                                0, 0, 0, 1, 0, //
+                              ]),
+                              child: Image.asset(
+                                challenge.icon,
+                                fit: BoxFit.contain,
+                              ),
+                            )
+                          : Image.asset(challenge.icon, fit: BoxFit.contain),
                     ),
                   ),
                 ),
@@ -733,9 +759,7 @@ class _Tile extends StatelessWidget {
                   borderRadius: r,
                   boxShadow: [
                     BoxShadow(
-                      color: RateelColors.chalRim.withValues(
-                        alpha: 0.55 + 0.2 * b,
-                      ),
+                      color: ck.chalRim.withValues(alpha: 0.55 + 0.2 * b),
                       blurRadius: u * (1.6 + 0.4 * b),
                       spreadRadius: u * 0.3,
                     ),
@@ -761,7 +785,11 @@ class _Tile extends StatelessWidget {
             DecoratedBox(
               decoration: BoxDecoration(
                 borderRadius: r,
-                color: Colors.black.withValues(alpha: 0.5),
+                // Light theme: a soft warm veil (black 50 % turns cream grey).
+                color: ck.p.c(
+                  Colors.black.withValues(alpha: 0.5),
+                  RateelLight.railShade.withValues(alpha: 0.12),
+                ),
               ),
             )
           else
@@ -772,7 +800,10 @@ class _Tile extends StatelessWidget {
                 return DecoratedBox(
                   decoration: BoxDecoration(
                     borderRadius: r,
-                    color: Colors.black.withValues(alpha: 0.5 * (1 - t)),
+                    color: ck.p.c(
+                      Colors.black.withValues(alpha: 0.5 * (1 - t)),
+                      RateelLight.railShade.withValues(alpha: 0.12 * (1 - t)),
+                    ),
                   ),
                 );
               },
@@ -830,7 +861,10 @@ class _Check extends StatelessWidget {
         border: Border.all(color: RateelColors.goldHighlight, width: u * 0.25),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withValues(alpha: 0.4),
+            color: appPal(context).c(
+              Colors.black.withValues(alpha: 0.4),
+              RateelLight.railShade.withValues(alpha: 0.15),
+            ),
             offset: Offset(0, u * 0.3),
             blurRadius: u * 0.8,
           ),
@@ -859,19 +893,20 @@ class _Pill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ck = _Chal.of(context);
     return DecoratedBox(
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(u * ChalMetrics.pillH / 2),
         gradient: open
             ? null
-            : const LinearGradient(
+            : LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [RateelColors.chalPillTop, RateelColors.chalPillBottom],
+                colors: [ck.chalPillTop, ck.chalPillBottom],
               ),
-        color: open ? RateelColors.chalOpenPill : null,
+        color: open ? ck.chalOpenPill : null,
         border: Border.all(
-          color: open ? RateelColors.chalRimLight : RateelColors.chalPillRim,
+          color: open ? ck.chalRimLight : ck.chalPillRim,
           width: u * 0.16,
         ),
       ),
@@ -891,7 +926,7 @@ class _Pill extends StatelessWidget {
                 style: readex(
                   u * ChalMetrics.numberSize,
                   weight: 500,
-                  color: RateelColors.chalText,
+                  color: ck.chalText,
                 ).copyWith(height: 1.0),
               ),
             ),
@@ -912,7 +947,15 @@ class _Pill extends StatelessWidget {
 /// Connector between the tiles: a dim track, lit in gold up to [lit] (tile
 /// index from the first, right tile), with a soft glow.
 class _LinePainter extends CustomPainter {
-  _LinePainter({required this.u, required this.cx, required this.lit});
+  _LinePainter({
+    required this.u,
+    required this.cx,
+    required this.lit,
+    this.k = const _Chal(AppPal(0)),
+  });
+
+  /// Colours of the theme (LIGHT-THEME.md).
+  final _Chal k;
 
   final double u;
   final double cx;
@@ -925,7 +968,7 @@ class _LinePainter extends CustomPainter {
     final n = dailyChallenges.length;
     final t = u * 0.9;
     final track = Paint()
-      ..color = RateelColors.chalLineTrack
+      ..color = k.chalLineTrack
       ..strokeWidth = t
       ..strokeCap = StrokeCap.round;
     canvas.drawLine(Offset(x(0), y), Offset(x(n - 1.0), y), track);
@@ -939,7 +982,7 @@ class _LinePainter extends CustomPainter {
       a,
       b,
       Paint()
-        ..color = RateelColors.chalRim.withValues(alpha: 0.75)
+        ..color = k.chalRim.withValues(alpha: 0.75)
         ..strokeWidth = t * 2.4
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, u * 1.3),
     );
@@ -947,7 +990,7 @@ class _LinePainter extends CustomPainter {
       a,
       b,
       Paint()
-        ..color = RateelColors.chalLine
+        ..color = k.chalLine
         ..strokeWidth = t
         ..strokeCap = StrokeCap.round,
     );
@@ -956,14 +999,15 @@ class _LinePainter extends CustomPainter {
       a.translate(0, -t * 0.25),
       b.translate(0, -t * 0.25),
       Paint()
-        ..color = RateelColors.chalLineEdge
+        ..color = k.chalLineEdge
         ..strokeWidth = t * 0.35
         ..strokeCap = StrokeCap.round,
     );
   }
 
   @override
-  bool shouldRepaint(_LinePainter o) => o.lit != lit || o.u != u || o.cx != cx;
+  bool shouldRepaint(_LinePainter o) =>
+      o.k.p.t != k.p.t || o.lit != lit || o.u != u || o.cx != cx;
 }
 
 class _Header extends StatelessWidget {
@@ -974,6 +1018,7 @@ class _Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ck = _Chal.of(context);
     const m = ChalMetrics.headerDx;
     return IgnorePointer(
       child: Stack(
@@ -996,6 +1041,13 @@ class _Header extends StatelessWidget {
               child: SvgPicture.asset(
                 'assets/ui/decor/header_arch.svg',
                 fit: BoxFit.fill,
+                // Light: the 08 light header colours (critic v1-b).
+                colorFilter: ck.p.light
+                    ? const ColorFilter.mode(
+                        RateelColors.readLCopper,
+                        BlendMode.srcIn,
+                      )
+                    : null,
               ),
             ),
           ),
@@ -1017,9 +1069,11 @@ class _Header extends StatelessWidget {
                   stops: [0.66, 0.80],
                   colors: [Color(0xFF000000), Color(0x00000000)],
                 ).createShader(r),
-                child: const Image(
-                  image: AssetImage(_mosque),
+                child: Image(
+                  image: const AssetImage(_mosque),
                   fit: BoxFit.contain,
+                  color: ck.p.light ? RateelLight.mosque : null,
+                  colorBlendMode: ck.p.light ? BlendMode.srcIn : null,
                 ),
               ),
             ),
@@ -1032,6 +1086,13 @@ class _Header extends StatelessWidget {
             child: SvgPicture.asset(
               'assets/ui/decor/crescent_star.svg',
               fit: BoxFit.fill,
+              // Light: the 08 light header colours (critic v1-b).
+              colorFilter: ck.p.light
+                  ? const ColorFilter.mode(
+                      RateelColors.readLCrescent,
+                      BlendMode.srcIn,
+                    )
+                  : null,
             ),
           ),
           Positioned(
@@ -1052,19 +1113,26 @@ class _Header extends StatelessWidget {
             child: Center(
               child: ShaderMask(
                 blendMode: BlendMode.srcIn,
-                shaderCallback: (r) => const LinearGradient(
+                shaderCallback: (r) => LinearGradient(
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
-                  colors: [titleTop, titleBottom],
+                  colors: [
+                    ck.p.c(titleTop, RateelLight.titleGrad[0]),
+                    ck.p.c(titleBottom, RateelLight.titleGrad[1]),
+                  ],
                 ).createShader(r),
                 child: Text(
                   'رحلة التحديات اليومية',
                   textAlign: TextAlign.center,
-                  style: readex(
-                    u * ChalMetrics.titleSize,
-                    weight: 600,
-                    color: titleCream,
-                  ).copyWith(height: 1.2, shadows: titleShadows(u)),
+                  style:
+                      readex(
+                        u * ChalMetrics.titleSize,
+                        weight: 600,
+                        color: titleCream,
+                      ).copyWith(
+                        height: 1.2,
+                        shadows: ck.p.light ? null : titleShadows(u),
+                      ),
                 ),
               ),
             ),
@@ -1088,7 +1156,7 @@ class _Header extends StatelessWidget {
                 style: readex(
                   u * ChalMetrics.subtitleSize,
                   weight: 400,
-                  color: RateelColors.chalLabel,
+                  color: ck.chalLabel,
                 ).copyWith(height: 1.2),
               ),
             ),
@@ -1109,6 +1177,7 @@ class _Streak extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final ck = _Chal.of(context);
     final ccx = cx + u * ChalMetrics.capsuleDx;
     final cy = u * ChalMetrics.capsuleCy;
     final w = u * ChalMetrics.capsuleW;
@@ -1126,7 +1195,7 @@ class _Streak extends StatelessWidget {
             top: u * (ChalMetrics.sideLineCy - 1.4),
             width: u * ChalMetrics.sideLineW,
             height: u * 2.8,
-            child: const _TitleDivider(),
+            child: _TitleDivider(),
           ),
         Positioned(
           left: ccx - w / 2,
@@ -1136,27 +1205,29 @@ class _Streak extends StatelessWidget {
           child: DecoratedBox(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(h / 2),
-              gradient: const LinearGradient(
+              gradient: LinearGradient(
                 begin: Alignment.topCenter,
                 end: Alignment.bottomCenter,
-                colors: [
-                  RateelColors.chalCapsuleTop,
-                  RateelColors.chalCapsuleBottom,
-                ],
+                colors: [ck.chalCapsuleTop, ck.chalCapsuleBottom],
               ),
               boxShadow: [
                 BoxShadow(
-                  color: RateelColors.chalRim.withValues(alpha: 0.45),
+                  color: ck.chalRim.withValues(alpha: 0.45),
                   blurRadius: u * 1.8,
                 ),
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.35),
+                  color: appPal(context).c(
+                    Colors.black.withValues(alpha: 0.35),
+                    RateelLight.railShade.withValues(alpha: 0.15),
+                  ),
                   offset: Offset(0, u * 0.6),
                   blurRadius: u * 1.4,
                 ),
               ],
             ),
-            child: CustomPaint(painter: _RimPainter(u: u)),
+            child: CustomPaint(
+              painter: _RimPainter(u: u, k: ck),
+            ),
           ),
         ),
         // Flame disc.
@@ -1168,16 +1239,11 @@ class _Streak extends StatelessWidget {
           child: DecoratedBox(
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              gradient: const RadialGradient(
-                colors: [RateelColors.chalDisc, RateelColors.chalDiscEdge],
-              ),
-              border: Border.all(
-                color: RateelColors.chalDiscRim,
-                width: u * 0.36,
-              ),
+              gradient: RadialGradient(colors: [ck.chalDisc, ck.chalDiscEdge]),
+              border: Border.all(color: ck.chalDiscRim, width: u * 0.36),
               boxShadow: [
                 BoxShadow(
-                  color: RateelColors.chalDiscRim.withValues(alpha: 0.4),
+                  color: ck.chalDiscRim.withValues(alpha: 0.4),
                   blurRadius: u * 1.4,
                 ),
               ],
@@ -1185,7 +1251,7 @@ class _Streak extends StatelessWidget {
             child: Center(
               child: SizedBox(
                 height: u * ChalMetrics.flameH,
-                child: const Image(image: AssetImage(_flame)),
+                child: ck.flameImage(),
               ),
             ),
           ),
@@ -1199,7 +1265,7 @@ class _Streak extends StatelessWidget {
               style: readex(
                 u * ChalMetrics.streakNumberSize,
                 weight: 700,
-                color: RateelColors.chalText,
+                color: ck.chalText,
               ).copyWith(height: 1.2),
             ),
           ),
@@ -1212,7 +1278,7 @@ class _Streak extends StatelessWidget {
             style: readex(
               u * ChalMetrics.streakLabelSize,
               weight: 400,
-              color: RateelColors.chalLabel,
+              color: ck.chalLabel,
             ).copyWith(height: 1.2),
           ),
           ChalMetrics.streakLabelCy,
@@ -1235,7 +1301,10 @@ class _Streak extends StatelessWidget {
 /// Bright pale-gold rim of the streak capsule (reference: dark gold outside,
 /// pale core, gold inside).
 class _RimPainter extends CustomPainter {
-  _RimPainter({required this.u});
+  _RimPainter({required this.u, this.k = const _Chal(AppPal(0))});
+
+  /// Colours of the theme (LIGHT-THEME.md).
+  final _Chal k;
 
   final double u;
 
@@ -1253,23 +1322,23 @@ class _RimPainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = w
-        ..color = RateelColors.chalCapsuleRimOuter,
+        ..color = k.chalCapsuleRimOuter,
     );
     canvas.drawRRect(
       r.deflate(w / 2),
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = w * 0.55
-        ..shader = const LinearGradient(
+        ..shader = LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [RateelColors.chalCapsuleRim, RateelColors.chalCapsuleRimLow],
+          colors: [k.chalCapsuleRim, k.chalCapsuleRimLow],
         ).createShader(Offset.zero & size),
     );
   }
 
   @override
-  bool shouldRepaint(_RimPainter o) => o.u != u;
+  bool shouldRepaint(_RimPainter o) => o.k.p.t != k.p.t || o.u != u;
 }
 
 /// Background ornaments from the shared library (owner, 2026-11-25: one
@@ -1337,7 +1406,9 @@ class _Decor extends StatelessWidget {
                 ),
               ),
             Positioned.fill(
-              child: CustomPaint(painter: _WaveEdgePainter(u: u)),
+              child: CustomPaint(
+                painter: _WaveEdgePainter(u: u, k: _Chal.of(context)),
+              ),
             ),
           ],
         ),
@@ -1387,7 +1458,10 @@ class _WaveClipper extends CustomClipper<Path> {
 }
 
 class _WaveEdgePainter extends CustomPainter {
-  _WaveEdgePainter({required this.u});
+  _WaveEdgePainter({required this.u, this.k = const _Chal(AppPal(0))});
+
+  /// Colours of the theme (LIGHT-THEME.md).
+  final _Chal k;
 
   final double u;
 
@@ -1399,13 +1473,13 @@ class _WaveEdgePainter extends CustomPainter {
         Paint()
           ..style = PaintingStyle.stroke
           ..strokeWidth = u * 0.3
-          ..color = RateelColors.chalBandEdge,
+          ..color = k.chalBandEdge,
       );
     }
   }
 
   @override
-  bool shouldRepaint(_WaveEdgePainter o) => o.u != u;
+  bool shouldRepaint(_WaveEdgePainter o) => o.k.p.t != k.p.t || o.u != u;
 }
 
 /// Small streak chip of screen 03 (owner Q1 = B): the flame disc and «n يوم»
@@ -1438,6 +1512,8 @@ class StreakChip extends StatefulWidget {
 }
 
 class _StreakChipState extends State<StreakChip> {
+  _Chal get _k => _Chal.of(context);
+
   bool _down = false;
 
   Widget _tappable(Widget child) => GestureDetector(
@@ -1450,7 +1526,7 @@ class _StreakChipState extends State<StreakChip> {
     },
     child: AnimatedScale(
       scale: _down ? 0.95 : 1,
-      duration: const Duration(milliseconds: 120),
+      duration: Duration(milliseconds: 120),
       child: child,
     ),
   );
@@ -1460,13 +1536,11 @@ class _StreakChipState extends State<StreakChip> {
     height: d,
     decoration: BoxDecoration(
       shape: BoxShape.circle,
-      gradient: const RadialGradient(
-        colors: [RateelColors.chalDisc, RateelColors.chalDiscEdge],
-      ),
-      border: Border.all(color: RateelColors.chalDiscRim, width: u * 0.3),
+      gradient: RadialGradient(colors: [_k.chalDisc, _k.chalDiscEdge]),
+      border: Border.all(color: _k.chalDiscRim, width: u * 0.3),
       boxShadow: [
         BoxShadow(
-          color: RateelColors.chalRim.withValues(alpha: 0.4),
+          color: _k.chalRim.withValues(alpha: 0.4),
           blurRadius: u * 1.4,
         ),
       ],
@@ -1474,7 +1548,7 @@ class _StreakChipState extends State<StreakChip> {
     alignment: Alignment.center,
     child: SizedBox(
       height: d * 0.58,
-      child: const Image(image: AssetImage(_flame)),
+      child: _k.flameImage(),
     ),
   );
 
@@ -1524,21 +1598,15 @@ class _StreakChipState extends State<StreakChip> {
           padding: EdgeInsets.fromLTRB(u * 2.2, u * 1.6, u * 2.2, u * 1.4),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(u * 4),
-            gradient: const LinearGradient(
+            gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [
-                RateelColors.chalCapsuleTop,
-                RateelColors.chalCapsuleBottom,
-              ],
+              colors: [_k.chalCapsuleTop, _k.chalCapsuleBottom],
             ),
-            border: Border.all(
-              color: RateelColors.chalCapsuleRimOuter,
-              width: u * 0.3,
-            ),
+            border: Border.all(color: _k.chalCapsuleRimOuter, width: u * 0.3),
             boxShadow: [
               BoxShadow(
-                color: RateelColors.chalRim.withValues(alpha: 0.35),
+                color: _k.chalRim.withValues(alpha: 0.35),
                 blurRadius: u * 1.2,
               ),
             ],
@@ -1554,7 +1622,7 @@ class _StreakChipState extends State<StreakChip> {
                 style: readex(
                   u * 3.4,
                   weight: 600,
-                  color: RateelColors.chalText,
+                  color: _k.chalText,
                 ).copyWith(height: 1.0),
               ),
               if (widget.label) ...[
@@ -1565,7 +1633,7 @@ class _StreakChipState extends State<StreakChip> {
                   style: readex(
                     u * 2.4,
                     weight: 400,
-                    color: RateelColors.chalLabel,
+                    color: _k.chalLabel,
                   ).copyWith(height: 1.0),
                 ),
               ],
@@ -1592,33 +1660,27 @@ class _StreakChipState extends State<StreakChip> {
       },
       child: AnimatedScale(
         scale: _down ? 0.95 : 1,
-        duration: const Duration(milliseconds: 120),
+        duration: Duration(milliseconds: 120),
         child: Container(
           height: h,
           padding: EdgeInsets.only(left: u * 2.6, right: u * 1.1),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(h / 2),
-            gradient: const LinearGradient(
+            gradient: LinearGradient(
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
-              colors: [
-                RateelColors.chalCapsuleTop,
-                RateelColors.chalCapsuleBottom,
-              ],
+              colors: [_k.chalCapsuleTop, _k.chalCapsuleBottom],
             ),
             boxShadow: [
               BoxShadow(
-                color: RateelColors.chalRim.withValues(alpha: 0.35),
+                color: _k.chalRim.withValues(alpha: 0.35),
                 blurRadius: u * 1.2,
               ),
             ],
           ),
           foregroundDecoration: BoxDecoration(
             borderRadius: BorderRadius.circular(h / 2),
-            border: Border.all(
-              color: RateelColors.chalCapsuleRimOuter,
-              width: u * 0.3,
-            ),
+            border: Border.all(color: _k.chalCapsuleRimOuter, width: u * 0.3),
           ),
           child: Row(
             mainAxisSize: MainAxisSize.min,
@@ -1628,18 +1690,15 @@ class _StreakChipState extends State<StreakChip> {
                 height: d,
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
-                  gradient: const RadialGradient(
-                    colors: [RateelColors.chalDisc, RateelColors.chalDiscEdge],
+                  gradient: RadialGradient(
+                    colors: [_k.chalDisc, _k.chalDiscEdge],
                   ),
-                  border: Border.all(
-                    color: RateelColors.chalDiscRim,
-                    width: u * 0.25,
-                  ),
+                  border: Border.all(color: _k.chalDiscRim, width: u * 0.25),
                 ),
                 alignment: Alignment.center,
                 child: SizedBox(
                   height: u * 3.7,
-                  child: const Image(image: AssetImage(_flame)),
+                  child: _k.flameImage(),
                 ),
               ),
               SizedBox(width: u * 1.6),
@@ -1657,7 +1716,7 @@ class _StreakChipState extends State<StreakChip> {
                         style: readex(
                           u * 3.6,
                           weight: 600,
-                          color: RateelColors.chalText,
+                          color: _k.chalText,
                         ).copyWith(height: 1.0),
                       ),
                       if (widget.label) ...[
@@ -1668,7 +1727,7 @@ class _StreakChipState extends State<StreakChip> {
                           style: readex(
                             u * 2.6,
                             weight: 400,
-                            color: RateelColors.chalLabel,
+                            color: _k.chalLabel,
                           ).copyWith(height: 1.0),
                         ),
                       ],
@@ -1693,17 +1752,19 @@ class _TitleDivider extends StatelessWidget {
   Widget build(BuildContext context) {
     return ShaderMask(
       blendMode: BlendMode.srcIn,
-      shaderCallback: (r) => const LinearGradient(
-        stops: [0, .12, .33, .5, .67, .88, 1],
-        colors: [
-          Color(0x00B2983A),
-          Color(0xFFB2983A),
-          Color(0xFFEFC246),
-          Color(0xFFF8D053),
-          Color(0xFFEFC246),
-          Color(0xFFB2983A),
-          Color(0x00B2983A),
-        ],
+      shaderCallback: (r) => LinearGradient(
+        stops: const [0, .12, .33, .5, .67, .88, 1],
+        colors: appPal(context).light
+            ? RateelLight.dividerStops
+            : const [
+                Color(0x00B2983A),
+                Color(0xFFB2983A),
+                Color(0xFFEFC246),
+                Color(0xFFF8D053),
+                Color(0xFFEFC246),
+                Color(0xFFB2983A),
+                Color(0x00B2983A),
+              ],
       ).createShader(r),
       child: SvgPicture.asset(
         'assets/ui/decor/title_divider.svg',
@@ -1716,7 +1777,10 @@ class _TitleDivider extends StatelessWidget {
 /// Rim of the open tile in three tones (reference: #EBC952→#B47F01 outside,
 /// pale #FDFBD1 core, #E9DD97 inside), ≈ 0.8u.
 class _OpenRimPainter extends CustomPainter {
-  _OpenRimPainter({required this.u});
+  _OpenRimPainter({required this.u, this.k = const _Chal(AppPal(0))});
+
+  /// Colours of the theme (LIGHT-THEME.md).
+  final _Chal k;
 
   final double u;
 
@@ -1732,10 +1796,10 @@ class _OpenRimPainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = w
-        ..shader = const LinearGradient(
+        ..shader = LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [RateelColors.chalOpenRimTop, RateelColors.chalOpenRimBottom],
+          colors: [k.chalOpenRimTop, k.chalOpenRimBottom],
         ).createShader(Offset.zero & size),
     );
     canvas.drawRRect(
@@ -1743,17 +1807,120 @@ class _OpenRimPainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = w * 0.4
-        ..color = RateelColors.chalOpenRimCore,
+        ..color = k.chalOpenRimCore,
     );
     canvas.drawRRect(
       r.deflate(w * 0.92),
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = w * 0.16
-        ..color = RateelColors.chalOpenRimInner,
+        ..color = k.chalOpenRimInner,
     );
   }
 
   @override
-  bool shouldRepaint(_OpenRimPainter o) => o.u != u;
+  bool shouldRepaint(_OpenRimPainter o) => o.k.p.t != k.p.t || o.u != u;
+}
+
+/// Colours of screen 12 in the two themes (LIGHT-THEME.md). Light: the tiles,
+/// pills and capsule of 31 light (`pracL*`), the golds of 30 / 13 light.
+class _Chal {
+  const _Chal(this.p);
+
+  factory _Chal.of(BuildContext context) => _Chal(appPal(context));
+
+  final AppPal p;
+
+  Color get chalRim => p.c(
+    RateelColors.chalRim,
+    RateelLight.tanRims ? RateelLight.cardRim : RateelLight.gold,
+  );
+  Color get chalText => p.c(RateelColors.chalText, RateelLight.ink);
+  Color get chalLabel => p.c(RateelColors.chalLabel, RateelLight.inkSoft);
+  Color get chalDiscRim => p.c(RateelColors.chalDiscRim, RateelLight.gold);
+  // Flame disc: brown in light so the gold flame reads (critic v1-b, the pale
+  // gold disc gave 1.3:1).
+  /// Flame disc in light, variants (owner comparing, `?flame=a|b|c`): a brown
+  /// disc, b pale gold disc + orange flame, c cream disc + orange flame.
+  static String get flame => reviewParam('flame', 'd'); // owner: D (2026-11-29)
+  // d: pale gold disc with the yellow flame (owner comparing).
+  Color get chalDiscEdge => p.c(
+    RateelColors.chalDiscEdge,
+    switch (flame) {
+      'b' || 'd' || 'f' => const Color(0xFFF6DFA5),
+      'e' => const Color(0xFF023823), // app dark green (owner)
+      'c' => RateelColors.pracLDay,
+      _ => const Color(0xFF5E3A17),
+    },
+  );
+  Color get chalDisc => p.c(
+    RateelColors.chalDisc,
+    switch (flame) {
+      'b' || 'd' || 'f' => const Color(0xFFFFF1D2),
+      'e' => const Color(0xFF08472A),
+      'c' => RateelLight.pillFill,
+      _ => const Color(0xFF6B4416),
+    },
+  );
+
+  /// The gold flame, turned orange in light for the b / c discs.
+  Widget flameImage() {
+    const img = Image(image: AssetImage(_flame));
+    if (!p.light || flame == 'a' || flame == 'd' || flame == 'e') return img;
+    if (flame == 'f') {
+      // Dark green flame of the app (owner comparing).
+      return const ColorFiltered(
+        colorFilter: ColorFilter.mode(Color(0xFF0E5A3A), BlendMode.srcIn),
+        child: img,
+      );
+    }
+    return const ColorFiltered(
+      colorFilter: ColorFilter.matrix([
+        0.95, 0, 0, 0, 0, //
+        0, 0.62, 0, 0, 0, //
+        0, 0, 0.3, 0, 0, //
+        0, 0, 0, 1, 0, //
+      ]),
+      child: img,
+    );
+  }
+  Color get chalCapsuleTop =>
+      p.c(RateelColors.chalCapsuleTop, RateelColors.pracLLaterFill);
+  Color get chalCapsuleBottom =>
+      p.c(RateelColors.chalCapsuleBottom, RateelLight.railRowFill);
+  Color get chalCapsuleRimOuter =>
+      p.c(RateelColors.chalCapsuleRimOuter, RateelColors.onbLCheckFill);
+  Color get chalCapsuleRimLow =>
+      p.c(RateelColors.chalCapsuleRimLow, RateelColors.onbLDotOn);
+  Color get chalCapsuleRim =>
+      p.c(RateelColors.chalCapsuleRim, RateelColors.onbLSelRim);
+  Color get chalTileTop =>
+      p.c(RateelColors.chalTileTop, RateelColors.pracLTileTop);
+  Color get chalTileBottom =>
+      p.c(RateelColors.chalTileBottom, RateelColors.pracLTileBottom);
+  Color get chalRimLight =>
+      p.c(RateelColors.chalRimLight, RateelColors.pracLTodayRim);
+  Color get chalPillTop => p.c(RateelColors.chalPillTop, RateelLight.pillFill);
+  Color get chalPillBottom =>
+      p.c(RateelColors.chalPillBottom, RateelColors.pracLDay);
+  Color get chalPillRim => p.c(RateelColors.chalPillRim, RateelLight.gold);
+  Color get chalOpenTop =>
+      p.c(RateelColors.chalOpenTop, const Color(0xFFFFF1D2));
+  Color get chalOpenBottom =>
+      p.c(RateelColors.chalOpenBottom, RateelLight.railRowFill);
+  Color get chalOpenPill =>
+      p.c(RateelColors.chalOpenPill, const Color(0xFFF6DFA5));
+  Color get chalOpenRimTop =>
+      p.c(RateelColors.chalOpenRimTop, RateelLight.rimGoldCore);
+  Color get chalOpenRimBottom =>
+      p.c(RateelColors.chalOpenRimBottom, RateelLight.rimGoldEdge);
+  Color get chalOpenRimCore =>
+      p.c(RateelColors.chalOpenRimCore, RateelLight.rimGoldLight);
+  Color get chalOpenRimInner =>
+      p.c(RateelColors.chalOpenRimInner, RateelColors.pracLTodayRim);
+  Color get chalLine => p.c(RateelColors.chalLine, const Color(0xFFE0A82E));
+  Color get chalLineTrack => p.c(RateelColors.chalLineTrack, RateelLight.track);
+  Color get chalLineEdge =>
+      p.c(RateelColors.chalLineEdge, const Color(0xFFFFF3D2));
+  Color get chalBandEdge => p.c(RateelColors.chalBandEdge, RateelLight.gold);
 }

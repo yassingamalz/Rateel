@@ -1,0 +1,31 @@
+# Points tab icon (13) and profile stat icons (29) — owner 2026-11-30 (chat after the decision-page fixes):
+# «the points tab icon, when selected, is just black: you cannot tell it is points» and «in the profile the icons do not match».
+# v2 (owner, same day): ChatGPT does not make good SVGs, so PNG. Both are asked as ONE-COLOUR WHITE silhouettes on a transparent
+# background: the app tints them per theme and per state (selected tab = dark ink on gold, other tabs = cream / brown) with
+# BlendMode.srcIn, so one image serves dark, light and selected. Claude keys / trims them, converts to WebP at display size.
+
+I1 — points tab icon (13).
+Attach: ref-13-tabs-dark.jpg, ref-13-tabs-light.jpg (today: the black coin stack on the selected gold tab).
+(ref-tab-icon-style.svg is the trophy of the same bar, for Claude's check only: not attached, ChatGPT reads images.)
+
+Create ONE icon as a PNG image for the «points» tab (النقاط) of the attached tab bar of the Rateel app. It must say «points»
+at a glance: a single round coin seen from the front, with a five-point star engraved in its centre (the app shows points with a star
+everywhere), a thin inner ring, and a small side edge at the bottom so it reads as a coin and not as a flat disc. Same visual
+language as the other three tab icons in the attached images (trophy, medal, open book) (match the trophy): rounded
+joins, the same stroke weight and the same overall size and optical weight. Draw it in ONE flat colour, pure white (#FFFFFF), on a
+fully TRANSPARENT background: no gradient, no shadow, no glow, no 3D, no outline of another colour, no text. 1024 x 1024 px, the icon
+centred with about 8% margin. It must stay clear when shrunk to 20 px (the app tints it dark on the gold selected tab and cream /
+brown on the bar).
+
+I2 — profile stat icons (29), one set of four.
+Attach: ref-29-reference-tiles-dark.jpg (the owner's reference: flat gold icons), ref-29-tiles-dark.jpg and ref-29-tiles-light.jpg
+(today: a flat star, an outline book, a 3D rosette and a 3D flame that do not match).
+
+Create a SET of four icons as PNG images, one image each, for the four stat tiles of the attached profile screen of the Rateel
+app, right to left: (1) points = five-point star; (2) lessons = open book; (3) rank = round rosette with two short ribbon tails and a
+small star in the centre; (4) days in a row = a soft three-tongue flame. The four must look like ONE family, as in the owner's
+reference (image 1): flat, solid filled silhouettes with small cut-out details (book pages, rosette ring, inner flame tongue), the
+same line weight for the details, the same height and the same optical weight, so no icon looks bigger, thinner or more 3D than the
+others. Each in ONE flat colour, pure white (#FFFFFF), on a fully TRANSPARENT background (the app colours them gold in the
+dark theme and gold / brown in the light theme): no gradient, no shadow, no glow, no 3D, no text. Each image 1024 x 1024 px, the icon
+centred with the same margin (about 8%) in all four. They must read clearly when shrunk to 30 px.

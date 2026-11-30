@@ -25,6 +25,7 @@ const navItems = <NavItem>[
   NavItem(label: 'القرآن', icon: 'assets/ui/nav/quran.svg', count: 114),
   NavItem(label: 'التدريب', icon: 'assets/ui/nav/training.svg', count: 2),
   NavItem(label: 'المتصدرين', icon: 'assets/ui/nav/leaderboard.svg', count: 15),
+  // Count: the earned badges (`earnedBadgeCount`, E1); the 5 is unused.
   NavItem(label: 'الإنجازات', icon: 'assets/ui/nav/achievements.svg', count: 5),
   NavItem(
     label: 'الشهادات',
@@ -36,6 +37,9 @@ const navItems = <NavItem>[
 
 /// Index of «التدريب» (screen 31).
 const practiceSection = 2;
+
+/// «الإنجازات» (13 / 27): its bubble counts the earned badges (E1).
+const achievementsSection = 4;
 
 /// Index of the settings item.
 const settingsSection = 6;

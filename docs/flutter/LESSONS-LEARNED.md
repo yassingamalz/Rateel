@@ -77,3 +77,39 @@ commit whenever the owner corrects the way of working. Newest at the bottom of e
   (screen 22, 2026-11-26).
 - Amiri Quran sets tall line boxes (harakat): give the verse a box of ~2× the font size and `height` ≈ 1.3, or a
   `FittedBox` silently shrinks it (screen 22).
+- **Appending to a doc from a script: read first, then open for writing** (2026-11-29, screen 13). `open(p,'w').write(open(p).read()+x)`
+  truncates the file before reading it: `DECISIONS.md`, `STYLE-CONFLICTS.md` and `ASSETS.md` were emptied in two commits and rebuilt
+  from the history. After any scripted doc edit, check `git diff --stat` (no large deletions) before committing.
+- **Generated assets are vectors (SVG) from 2026-11-29** (owner). Ask ChatGPT for a clean SVG: flat shapes and linear/radial
+  gradients only, no embedded raster, no filters / blur / masks (flutter_svg ignores them), transparent background. For an
+  element of a reference, crop it from the reference and attach the crop with «recreate exactly» (works better than describing it).
+- **Critic captures go into the repo as JPG (quality 85), not PNG** (2026-11-29): phone captures at ×2.625 are ~1.5 MB each as PNG and
+  made the mode-B patch zip 60 MB (limit 30 MB per file).
+- **Files sent to the owner stay under 30 MB each** (owner, 2026-11-29): a larger zip / bundle is split into parts
+  (`split -b 28M`) with a LEGGIMI on how to join them (`cat` / `copy /b`). **Exception: the APK is always sent as ONE file,
+  never split** (owner, 2026-11-29: «dammelo unico»; APK 1.0.739 was 35 MB and went through as one file).
+- **APK build when Maven Central fails through the proxy** (2026-11-29, APK 1.0.739): Central answered 404 (earlier 429), and the
+  plugin portal redirects there too. Run `tools/flutter-review/build-apk.sh` once (it installs the SDKs and writes the version in
+  `android/local.properties`), then in `app_flutter/android`: `./gradlew assembleRelease --init-script
+  ../../tools/flutter-review/central-mirror.gradle -Ptarget-platform=android-arm64 -Pdart-defines=<base64 of RATEEL_VERSION=1.0.N>`.
+  The init script puts Google's mirror **first** in `pluginManagement` (the plugin portal stays, after it), adds it to
+  `dependencyResolutionManagement` and only **rewrites** Central URLs in project repositories (adding a project repository breaks
+  «prefer settings repositories»). Pass it per build; do not write it into `~/.gradle` (refused by the session's permissions).
+  Check the result with `aapt dump badging` (versionName).
+- **Screenshots for the owner must look like the phone APK** (owner, 2026-11-29). No Android emulator in the cloud container (no
+  KVM): capture the web build at the owner's phone size (the owner's screenshots are **2400×1080**, DPR 2.625, with an
+  **80 px black camera cut-out** on the left: app area ≈ 884×411 logical), same fonts and assets (checked 2026-11-29 on 03 dark:
+  mean difference ~4/255 per pixel against the owner's phone screenshot, layout identical), and say what can still differ (native splash, video player, system bars / camera cut-out, sounds).
+- **Review aids need a review build** (2026-11-30, E3): build the web app for captures with `--dart-define=RATEEL_REVIEW=true`,
+  or every `?…` link is ignored (blank captures of the wrong screen). APKs from `build-apk.sh` are review builds unless `--store`.
+- **A new learner starts at zero** (owner, 2026-11-30): points, badges and achievements are real and saved; captures of 13 / 27
+  that need the old mock add `?demo=1`.
+- **Questions and priorities for the owner go on a decision page** (owner, 2026-11-30: «tieni standard il modo in cui abbiamo fatto
+  l'artefatto»), never as a bare list in the chat, which the owner found hard to follow. Model: https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD.
+  Each question shows the real app capture it is about (copied from the review page) with a red box on the spot, then «Cosa succede»
+  and «Perché conta» in plain Italian, radio options with Claude's pick marked «consiglio», a note field; beside it the priority list
+  (drag / arrows, fai / dopo / no). Answers are saved in the page's db (`plan/owner`); read them with the artifact data tool. When the
+  owner says «vai» without saving, go with the «consiglio» answers and log them as such.
+- **Icons side by side must look the same size** (owner, 2026-11-30): never put icons of different shapes in one box with `contain`
+  (a wide book shrinks, a narrow flame looks light). Give each the same bounding-box area, or measure it against its neighbours on
+  the capture (e.g. the 13 tab icons ~40 px tall at phone size).

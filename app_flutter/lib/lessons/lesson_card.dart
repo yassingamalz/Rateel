@@ -59,6 +59,9 @@ class LessonCard extends StatefulWidget {
 
 class _LessonCardState extends State<LessonCard>
     with SingleTickerProviderStateMixin {
+  /// Theme position (0 dark, 1 light), set at every build (LIGHT-THEME.md).
+  AppPal _p = const AppPal(0);
+
   bool _down = false;
   late final AnimationController _shine = AnimationController(
     vsync: this,
@@ -75,6 +78,7 @@ class _LessonCardState extends State<LessonCard>
 
   @override
   Widget build(BuildContext context) {
+    _p = appPal(context);
     final u = widget.u;
     final size = LessonCard.sizeFor(u);
     final radius = u * 3.2;
@@ -99,6 +103,7 @@ class _LessonCardState extends State<LessonCard>
             child: IgnorePointer(
               child: CustomPaint(
                 painter: _RimPainter(
+                  light: _p.t,
                   u: u,
                   radius: radius,
                   open: widget.unlock,
@@ -171,7 +176,10 @@ class _LessonCardState extends State<LessonCard>
     final glow =
         open * (0.22 + 0.12 * breath) + 0.6 * math.sin(math.pi * widget.flash);
     final shadow = BoxShadow(
-      color: Colors.black.withValues(alpha: 0.4),
+      color: _p.c(
+        Colors.black.withValues(alpha: 0.4),
+        RateelLight.railShade.withValues(alpha: 0.14),
+      ),
       blurRadius: u * 2.2,
       offset: Offset(0, u * 0.6),
     );
@@ -205,8 +213,16 @@ class _LessonCardState extends State<LessonCard>
               begin: Alignment.topCenter,
               end: Alignment.bottomCenter,
               colors: [
-                Color.lerp(RateelColors.origGlass, RateelColors.gold, tint)!,
-                Color.lerp(RateelColors.cardMid, RateelColors.gold, tint)!,
+                Color.lerp(
+                  _p.c(RateelColors.origGlass, RateelLight.cardTop),
+                  RateelColors.gold,
+                  tint,
+                )!,
+                Color.lerp(
+                  _p.c(RateelColors.cardMid, RateelLight.cardBottom),
+                  RateelColors.gold,
+                  tint,
+                )!,
               ],
             ),
           ),
@@ -261,7 +277,16 @@ class _LessonCardState extends State<LessonCard>
             l.title,
             textDirection: TextDirection.rtl,
             maxLines: 1,
-            style: readex(u * 3.4, weight: 600, color: _ink(titleCream)),
+            style: readex(
+              u * 3.4,
+              weight: 600,
+              color: _ink(
+                _p.c(
+                  titleCream,
+                  Color.lerp(RateelLight.ink, RateelLight.lockedInk, _locked)!,
+                ),
+              ),
+            ),
           ),
         ),
       ),
@@ -278,7 +303,7 @@ class _LessonCardState extends State<LessonCard>
           style: readex(
             u * 2.3,
             weight: 380,
-            color: _ink(RateelColors.cream),
+            color: _ink(_p.c(RateelColors.cream, RateelLight.inkSoft)),
           ).copyWith(height: 1.55),
         ),
       ),
@@ -292,7 +317,12 @@ class _LessonCardState extends State<LessonCard>
               CustomPaint(
                 size: Size.square(u * 2.4),
                 painter: _ClockPainter(
-                  _ink(RateelColors.cream.withValues(alpha: 0.75)),
+                  _ink(
+                    _p.c(
+                      RateelColors.cream.withValues(alpha: 0.75),
+                      RateelLight.inkSoft.withValues(alpha: 0.8),
+                    ),
+                  ),
                 ),
               ),
               SizedBox(width: u * 0.9),
@@ -302,7 +332,12 @@ class _LessonCardState extends State<LessonCard>
                 style: readex(
                   u * 2.2,
                   weight: 400,
-                  color: _ink(RateelColors.cream.withValues(alpha: 0.75)),
+                  color: _ink(
+                    _p.c(
+                      RateelColors.cream.withValues(alpha: 0.75),
+                      RateelLight.inkSoft.withValues(alpha: 0.8),
+                    ),
+                  ),
                 ).copyWith(height: 1),
               ),
             ],
@@ -360,7 +395,10 @@ class _LessonCardState extends State<LessonCard>
                 ),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.25),
+              color: _p.c(
+                Colors.black.withValues(alpha: 0.25),
+                RateelLight.railShade.withValues(alpha: 0.15),
+              ),
               blurRadius: u * 0.8,
               offset: Offset(0, u * 0.25),
             ),
@@ -453,12 +491,16 @@ class _LessonCardState extends State<LessonCard>
   Widget _lockedLook(Widget child) {
     final l = _locked;
     if (l == 0) return child;
-    final k = 1 - 0.45 * l;
+    // Light theme: a softer veil (a 45 % darkening turns cream grey).
+    final k = 1 - _p.d(0.45, 0.12) * l;
+    // Light (critic v1-b): a warm veil (toward tan #C9A27A) instead of a
+    // neutral darkening, which turned the cream grey.
+    final w = _p.t * (1 - k);
     return ColorFiltered(
       colorFilter: ColorFilter.matrix([
-        k, 0, 0, 0, 0, //
-        0, k, 0, 0, 0, //
-        0, 0, k, 0, 0, //
+        k, 0, 0, 0, 201 * w, //
+        0, k, 0, 0, 162 * w, //
+        0, 0, k, 0, 122 * w, //
         0, 0, 0, 1, 0, //
       ]),
       child: child,
@@ -492,19 +534,25 @@ class _LessonCardState extends State<LessonCard>
               scale: pop,
               child: onIcon
                   ? SvgPicture.asset(
-                      'assets/ui/units/padlock_$lessonLockColor.svg',
+                      'assets/ui/units/padlock_${_p.light && reviewParam('lightLock', 'gold') == 'gold' ? 'gold' : lessonLockColor}.svg',
                     )
                   : DecoratedBox(
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: RateelColors.pillFill.withValues(alpha: 0.92),
+                        color: _p.c(
+                          RateelColors.pillFill.withValues(alpha: 0.92),
+                          RateelLight.pillFill,
+                        ),
                         border: Border.all(
-                          color: RateelColors.rowRim,
+                          color: _p.c(RateelColors.rowRim, RateelLight.cardRim),
                           width: u * 0.2,
                         ),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.35),
+                            color: _p.c(
+                              Colors.black.withValues(alpha: 0.35),
+                              RateelLight.railShade.withValues(alpha: 0.15),
+                            ),
                             blurRadius: u * 1.2,
                           ),
                         ],
@@ -512,7 +560,7 @@ class _LessonCardState extends State<LessonCard>
                       child: Padding(
                         padding: EdgeInsets.all(s * 0.2),
                         child: SvgPicture.asset(
-                          'assets/ui/units/padlock_$lessonLockColor.svg',
+                          'assets/ui/units/padlock_${_p.light && reviewParam('lightLock', 'gold') == 'gold' ? 'gold' : lessonLockColor}.svg',
                         ),
                       ),
                     ),
@@ -538,8 +586,11 @@ class _RimPainter extends CustomPainter {
     required this.active,
     required this.done,
     required this.border,
+    this.light = 0,
   });
 
+  /// Theme position: the white glass rim becomes the tan card rim on cream.
+  final double light;
   final double u;
   final double radius;
   final double open;
@@ -558,7 +609,11 @@ class _RimPainter extends CustomPainter {
     final lit = active * _seg(open, 0.45, 1);
     // Glass rim (Angular: white 10%), dim gold once done.
     final base = Color.lerp(
-      Colors.white.withValues(alpha: 0.10),
+      Color.lerp(
+        Colors.white.withValues(alpha: 0.10),
+        RateelLight.cardRim,
+        light,
+      ),
       RateelColors.cardRimGold.withValues(alpha: 0.75),
       done,
     )!;
@@ -643,6 +698,7 @@ class _RimPainter extends CustomPainter {
       o.active != active ||
       o.done != done ||
       o.border != border ||
+      o.light != light ||
       o.u != u;
 }
 

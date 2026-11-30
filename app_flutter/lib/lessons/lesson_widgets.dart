@@ -31,12 +31,16 @@ class SkipButton extends StatelessWidget {
     required this.onTap,
     this.completed = false,
     this.light = 0,
+    this.cream = false,
   });
 
   final double u;
   final VoidCallback onTap;
   final bool completed;
   final double light;
+
+  /// Light theme as the lesson bar's buttons ([LessonPill.cream]).
+  final bool cream;
 
   @override
   Widget build(BuildContext context) => LessonPill(
@@ -45,6 +49,7 @@ class SkipButton extends StatelessWidget {
     glyph: completed ? PillGlyph.check : PillGlyph.forward,
     onTap: onTap,
     light: light,
+    cream: cream,
   );
 }
 
@@ -66,7 +71,13 @@ class LessonPill extends StatefulWidget {
     this.leading,
     this.leadingGap = 1.6,
     this.dim = false,
+    this.cream = false,
   });
+
+  /// Light theme with the cream fill, warm gold rim and dark ink of the
+  /// lesson bar's buttons (screen 07, owner 2026-11-30: the beige pill over
+  /// the video did not match the light theme).
+  final bool cream;
 
   /// Space between [leading] and the label, in u.
   final double leadingGap;
@@ -102,12 +113,24 @@ class _LessonPillState extends State<LessonPill> {
   Widget build(BuildContext context) {
     final u = widget.u;
     final l = widget.light;
+    final cream = widget.cream;
     final ink = widget.gold
         ? RateelColors.countText
-        : Color.lerp(titleCream, RateelColors.readLInk, l)!;
+        : Color.lerp(
+            titleCream,
+            cream ? RateelColors.lessonLInk : RateelColors.readLInk,
+            l,
+          )!;
     final rim = widget.dim
         ? Color.lerp(RateelColors.readCounterRim, RateelColors.readLPillRim, l)!
-        : Color.lerp(RateelColors.videoSkipRim, RateelColors.readLPillRim, l)!;
+        : Color.lerp(
+            RateelColors.videoSkipRim,
+            cream ? RateelColors.lessonLRing : RateelColors.readLPillRim,
+            l,
+          )!;
+    final lightFill = cream
+        ? RateelColors.lessonLButton
+        : RateelColors.readLPillFill;
     final h = widget.height;
     return Semantics(
       button: true,
@@ -136,14 +159,10 @@ class _LessonPillState extends State<LessonPill> {
                   : RadialGradient(
                       radius: 1.4,
                       colors: [
-                        Color.lerp(
-                          RateelColors.videoSkipFill,
-                          RateelColors.readLPillFill,
-                          l,
-                        )!,
+                        Color.lerp(RateelColors.videoSkipFill, lightFill, l)!,
                         Color.lerp(
                           RateelColors.videoSkipFillEdge,
-                          RateelColors.readLPillFill,
+                          lightFill,
                           l,
                         )!,
                       ],
@@ -260,7 +279,11 @@ class LessonRoundButton extends StatefulWidget {
     this.plain = false,
     this.glyphSize = 4.1,
     this.compact = false,
+    this.cream = false,
   });
+
+  /// Light theme as the lesson bar's buttons ([LessonPill.cream]).
+  final bool cream;
 
   /// Screen 08 toolbar: thin ring lit at the bottom, faint glow.
   final bool compact;
@@ -294,26 +317,25 @@ class _LessonRoundButtonState extends State<LessonRoundButton> {
     final l = widget.light;
     final plain = widget.plain;
     final compact = widget.compact;
+    final discFill = widget.cream
+        ? RateelColors.lessonLButton
+        : RateelColors.readLDiscFill;
     final fill = plain
         ? [
             Color.lerp(RateelColors.readADiscTop, RateelColors.readLADisc, l)!,
             Color.lerp(RateelColors.readDiscFill, RateelColors.readLADisc, l)!,
           ]
         : [
-            Color.lerp(
-              RateelColors.videoSkipFill,
-              RateelColors.readLDiscFill,
-              l,
-            )!,
-            Color.lerp(
-              RateelColors.videoSkipFillEdge,
-              RateelColors.readLDiscFill,
-              l,
-            )!,
+            Color.lerp(RateelColors.videoSkipFill, discFill, l)!,
+            Color.lerp(RateelColors.videoSkipFillEdge, discFill, l)!,
           ];
     final rim = plain
         ? Color.lerp(RateelColors.readADiscRim, RateelColors.readLADisc, l)!
-        : Color.lerp(RateelColors.videoSkipRim, RateelColors.readLDiscRim, l)!;
+        : Color.lerp(
+            RateelColors.videoSkipRim,
+            widget.cream ? RateelColors.lessonLRing : RateelColors.readLDiscRim,
+            l,
+          )!;
     return Semantics(
       button: true,
       enabled: widget.enabled,
@@ -384,7 +406,13 @@ class _LessonRoundButtonState extends State<LessonRoundButton> {
                         child: CustomPaint(
                           painter: PillGlyphPainter(
                             widget.glyph,
-                            Color.lerp(titleCream, RateelColors.readLInk, l)!,
+                            Color.lerp(
+                              titleCream,
+                              widget.cream
+                                  ? RateelColors.lessonLInk
+                                  : RateelColors.readLInk,
+                              l,
+                            )!,
                           ),
                         ),
                       ),

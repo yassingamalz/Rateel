@@ -70,3 +70,22 @@ normal text colour, so those words take the theme's ink. Every screen that colou
 | Green | #43B76E | الإدغام بغنة، إدغام المتماثلين بغنة، الإقلاب، النون والميم المشددتين، إخفاء شفوي، إخفاء حقيقي |
 | Grey | #AAA4A5 | الإدغام بدون غنة، إدغام المتجانسين، إدغام المتقاربين، المرسوم خلاف اللفظ، همزة الوصل، ألف التفريق، اللام الشمسية |
 
+
+## Light theme (2026-11-29, `LIGHT-THEME.md`), proposed 🟡
+Code: `RateelLight` and `appPal(context)` in `rateel_theme.dart`. The app's `ThemeData` carries the theme position `t`
+(`RateelThemeT`, 0 dark → 1 light, lerped by `MaterialApp`'s theme animation); every app screen mixes its dark and light
+values with `appPal(context).c(dark, light)`, as the lessons do with `LessonPal`. Base: the **08 light family** (Q1, Claude's
+suggestion, owner to confirm); 29 / 30 / 31 / 13 keep their reference values (LT1–LT5).
+
+| Token | Value | Status |
+|---|---|---|
+| Content background | radial `readLBgCentre #F9F1E3` → `readLBgEdge #FBF2E5` | 🟡 |
+| Card | `readLCard*` #FBF3E9 → #FDF6EC, rim #E6D6C2 / side #CBAC93 | 🟡 |
+| Ink / title / copper line | #341E06 / #A17550 / #C99561 | 🟡 |
+| Gold on cream | #D9A441 | 🟡 |
+| Side rail panel | #FEF4E8, 1.2 px edge line #C19C78 on the content side, warm shadow (#8A5A22 14 % / 10 %) | 🟡 (29 / 11 light refs) |
+| Rail tile | fill #FFF7EC, rim 1.4 px #E7D2BC, shadow #8A5A22 10 % blur 1u y 0.3u | 🟡 |
+| Rail icons / menu glyph | brown #5A3210 | 🟡 |
+| Rail active disc | radial #FEDE8C → #F6C962, rim #EDC241, gold glow 45 % | 🟡 |
+| Open menu selected row | fill #FBE7B5, rim #D9A441 + inner #FFF3D2 | 🟡 (no reference) |
+| Count bubbles | unchanged (amber) | 🟡 |

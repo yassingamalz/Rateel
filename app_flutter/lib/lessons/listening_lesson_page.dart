@@ -18,6 +18,7 @@ import 'practice_part.dart';
 import '../practice/practice_reminder.dart' show practiceReminderOpen;
 import 'reading_data.dart' show readingLight, TajweedColors;
 import 'reading_lesson_page.dart' show readingStartLight, ReadMetrics;
+import '../gamification/points.dart';
 
 /// Review aids (screen 22): `?listenQ=2` opens question 2 (0-based),
 /// `?listenPick=0` selects that option, `?listenState=ok|ko` shows the
@@ -356,27 +357,29 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
             ? Future<ListenContent?>.value(injected)
             : ListenContent.load(widget.lesson.id))
         .then((c) {
-      if (!mounted) return;
-      setState(() {
-        _content = c;
-        _loaded = true;
-        if (c != null) _applyReviewAids(c);
-      });
-      if (c != null && listenStartAt == null && listenStartState == null) {
-        // The guide speaks, then the verse plays by itself.
-        Future<void>.delayed(const Duration(milliseconds: 700), () async {
-          // Screen 31-B: wait while the practice reminder is open.
-          while (mounted && practiceReminderOpen.value) {
-            await Future<void>.delayed(const Duration(milliseconds: 200));
-          }
-          if (!mounted || _shell.currentState?.paused == true) return;
-          await _say(c.narration['intro']);
-          if (mounted && _index == 0 && _shell.currentState?.paused != true) {
-            _play();
+          if (!mounted) return;
+          setState(() {
+            _content = c;
+            _loaded = true;
+            if (c != null) _applyReviewAids(c);
+          });
+          if (c != null && listenStartAt == null && listenStartState == null) {
+            // The guide speaks, then the verse plays by itself.
+            Future<void>.delayed(const Duration(milliseconds: 700), () async {
+              // Screen 31-B: wait while the practice reminder is open.
+              while (mounted && practiceReminderOpen.value) {
+                await Future<void>.delayed(const Duration(milliseconds: 200));
+              }
+              if (!mounted || _shell.currentState?.paused == true) return;
+              await _say(c.narration['intro']);
+              if (mounted &&
+                  _index == 0 &&
+                  _shell.currentState?.paused != true) {
+                _play();
+              }
+            });
           }
         });
-      }
-    });
   }
 
   void _applyReviewAids(ListenContent c) {
@@ -809,12 +812,19 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
     ]);
     // Screen 24: points and right answers (the «passed» sound has played).
     final c = _content;
+    // E2: the points of the lesson go to the shared points (13); full points
+    // the first time only, a review bonus after (owner 2026-11-30).
+    final pts = lessonPoints(widget.lesson.id, _points);
+    awardPoints(
+      pts,
+      lessonPointsTitle('درس', widget.lesson.title, pts, _points),
+    );
     final choice =
         await _shell.currentState?.finish(
           LessonEndResult.answers(
             right: _right,
             total: _nFinds + (c?.questions.length ?? 0),
-            points: _points,
+            points: pts,
             sound: false,
           ),
         ) ??
@@ -949,7 +959,8 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
               u: u,
               cx: cx,
               s: ListenMetrics.header,
-              title: widget.practice?.title ??
+              title:
+                  widget.practice?.title ??
                   _content?.title ??
                   widget.lesson.title,
             ),

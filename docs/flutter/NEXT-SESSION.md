@@ -1,32 +1,354 @@
-# Next session (from 2026-11-28, after screen 09 v2)
+# Next session (from 2026-11-30 evening: decision page answers, flat icons, all review captures approved)
 
-**State.** `master` 8feeb31 holds every screen up to 31 and 28. **Screen 09 (recitation practice) v2** is on the local branch
-**`flutter/09-recitation`** (from 8feeb31), handed to the owner as patch zips (mode B). APK 1.0.696 of that branch sent.
-Check whether the branch is on GitHub (`git ls-remote origin flutter/09-recitation`); if not, ask the owner for the patches and
-apply them with `git am` on a new `flutter/09-recitation` from 8feeb31. Do **not** merge into `master` without the owner's request.
+**State.** `master` has the 11 / 27 headers (PR #98). Branch **`ccr-d9eab658-s7qvvu`** (from `master` 41acbcf, pushed, **not merged,
+no PR yet**) holds, all approved by the owner on the review page (every capture of the review page is now approved):
+- decision-page answers (https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD, db `plan/owner`; `DECISIONS.md` 2026-11-30): full points once
+  per lesson then +5 review (`lessonPoints`, saved `pointLessons`); video / reading +5 the first time; any finished lesson completes the
+  open «lesson» challenge of 12; profile 29 real points and lessons (rank still mock); empty points tab sentence b; 25 label gap;
+- owner's **flat one-colour icons** (ChatGPT PNG, tinted in code; shared library `docs/design-assets/icons-white/flat-one-colour/`):
+  coin with a star on the 13 «النقاط» tab, star / book / rosette / flame on the 29 tiles, proportional sizes, one base line.
+`flutter analyze` clean, `flutter test` 59 passed. No critic, no APK yet.
+Owner's standards: questions on the decision page with screenshots (`LESSONS-LEARNED.md`); icons side by side look the same size;
+a review mark whose box misses an element → follow its note or ask. Owner: «dobbiamo arrivare a fare i video» (BACKLOG).
 
-**Next steps**
-1. Check the GitHub mode (`CLAUDE.md`).
-2. Owner's verdict on 09 (phone test: microphone permission, recording, replay, compare, end card 24) and on the proposals
-   Q1–Q10 of `screens/09-recitation.md` (all 🟡). Record approvals in `DECISIONS.md` / `SCREENS.md` / `BACKLOG.md`.
-3. Conflicts 09-1…09-11 stay for the end of the project. Open items in `BACKLOG.md` «Screen 09».
-
-**Gradle mirror (container only, when Maven Central answers 429)**: `~/.gradle/init.d/central-mirror.gradle`
-```
-def MIRROR = 'https://maven-central.storage-download.googleapis.com/maven2/'
-def rewrite = { repos -> repos.withType(MavenArtifactRepository).configureEach { r ->
-  def u = r.url?.toString() ?: ''
-  if (u.contains('repo.maven.apache.org') || u.contains('repo1.maven.org')) { r.url = MIRROR } } }
-settingsEvaluated { s -> rewrite(s.pluginManagement.repositories); rewrite(s.dependencyResolutionManagement.repositories) }
-allprojects { p -> rewrite(p.buildscript.repositories); rewrite(p.repositories) }
-```
+**Next (owner's priority list on the decision page; read `plan/owner` again first)**
+1. PR of `ccr-d9eab658-s7qvvu` into `master` when the owner asks.
+2. **APK review build** of `master` (after the merge) for the phone: 13, 28, 30, 31 and the light theme never seen on the phone.
+3. Screen 09 (PR #78: merge `master` into it, docs conflicts only), phone test, merge, then E5 (12 recitation → 09).
+4. Notifications (23 / 31 / 12), one branch.
+5. Content bank plan (`docs/content/`) — plan first; ask where the lesson videos go.
+6. Screen sizes + golden tests; image weight study (BACKLOG); light leftovers. Later: flames, icon standardisation, 11 / 27
+   redesigns, emblems, splash, 29 critic.
 
 ## Prompt to start the next session
 ```
 Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
-docs/flutter/NEXT-SESSION.md (prima sezione) e seguilo. Controlla la modalità GitHub (A o B). La schermata 09 è sul branch
-flutter/09-recitation (se non è su GitHub ti do le patch). Ti dico il verdetto sull'APK della 09 e sulle proposte Q1–Q10:
-registra le approvazioni e correggi quello che ti chiedo. Parlami in italiano, documenti in inglese.
+docs/flutter/NEXT-SESSION.md (prima sezione), BACKLOG.md e SCREENS.md. Controlla la modalità GitHub (A o B) e se il branch
+ccr-d9eab658-s7qvvu (risposte della pagina decisioni e icone piatte, tutto approvato) è già in master. Leggi la pagina decisioni
+(https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD, db plan/owner) e i verdetti e i segni della pagina di revisione
+(https://claude.ai/artifact/TFtHCL7w9mUf1xs7wZ1E99). Poi aggiorna la pagina decisioni (stesso stile: schermate, «Cosa succede»,
+«Perché conta», consiglio) con cosa manca: voci aperte del backlog raggruppate, domande nuove per me, PR aperte, e la lista
+priorità con quello già fatto segnato. Non cambiare codice finché non ti dico cosa fare. Chiedimi prima di lanciare il critic.
+Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: Next session (from 2026-11-30 evening: 11 / 27 headers as the 13 level page on `ccr-5f8fcedf-71byeu`)
+
+**State.** Branch `ccr-5f8fcedf-71byeu` (from `master` 9a4c7a8, pushed, **not merged**, no PR yet): the top part of **11** and
+**27** is now the 13 level page's (shared `PageHeader`, `lib/core/page_header.dart`; `DECISIONS.md` 2026-11-30). 13 level page
+pixel-identical; 11 side tabs, panels and sizes unchanged (owner). `flutter analyze` clean, `flutter test` 57 passed. Review page
+(https://claude.ai/artifact/TFtHCL7w9mUf1xs7wZ1E99) republished: the 18 captures of 11 / 27 (dark + light), verdicts reset to
+«to review». Then the ribbon titles (owner's notes): arch per title (11 / 13 sag 1.75, 27 1.2, owner's variants 4 / 6) and lifted 0.6u on 11, 27 and 13; re-captured. The owner approved 11 / 27 on the page (second version); 13l / 13l3 to review.
+No critic (owner not asked yet), no APK.
+
+**Next**
+1. **Approved by the owner (2026-11-30)**: 11 / 27 headers, ribbon titles, 13 level pages, long level titles. PR of this branch into
+   `master` when the owner asks.
+2. **Open questions to the owner** (the owner reminds them): lesson challenge of 12 completed automatically by any lesson? real points in
+   leaderboard 11 and profile 29 (or mock until a backend)? sentence for the empty points history? plan for the content bank
+   (`docs/content/`, item 2 of the archived hand-off below); also 12 light «bottom selector», M08 = course 1?, points for repeated lessons?
+3. Then the earlier list below.
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione), BACKLOG.md e SCREENS.md. Controlla la modalità GitHub (A o B) e se il branch
+ccr-5f8fcedf-71byeu (intestazioni 11 / 27 come la pagina livello 13, approvate) è già in master. Leggi anche i verdetti e i segni
+della pagina di revisione (https://claude.ai/artifact/TFtHCL7w9mUf1xs7wZ1E99). Poi fammi un riepilogo di cosa manca da fare:
+voci aperte del backlog raggruppate (codice / asset da generare / contenuti / decisioni mie), domande aperte che aspettano una mia
+risposta, schermate non ancora approvate e PR aperte; con la tua proposta di ordine. Non cambiare codice finché non ti dico cosa
+fare. Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: hand-off of 2026-11-30 (easy wins E1–E4, before the 11 / 27 headers)
+
+**State.** Branch `ccr-252cd257-79lr51` (from `master` 7bf98f5, pushed, **not merged**, no PR yet) holds the easy wins **E1–E4**
+(`DECISIONS.md` 2026-11-30) and the badges / achievements wired to the real progress. A new learner starts from **zero** (owner);
+`?demo=1` loads the old mock. Review links and the completing long press need a **review build**
+(`--dart-define=RATEEL_REVIEW=true`; `build-apk.sh` default, `--store` without). `flutter analyze` clean, `flutter test` 57 passed.
+Review page republished with the new captures (5 new states to approve). APK: review build, **not sent** (owner, 2026-11-30).
+E5 waits for PR #78.
+
+Later the same day: the owner's marks of the review page fixed (03 pill, 02 «؟», 07 light, 13 detail light, 25 arrows + swipe,
+30 light avatars; `DECISIONS.md`), re-captured, verdicts reset to «to review». Flames: prompts F1 / F2 in `prompts/flames/`.
+
+**Merged into `master` (2026-11-30, owner)**: E1–E4, badges on real progress, review-page fixes (all approved on the page).
+**Next: the 11 / 27 headers as the 13 level page** (its ribbon and header, no new asset), plan first.
+
+**Open questions to the owner (2026-11-30)**
+- 12 light «bottom selector»: which element? (`12d-light`, same bottom, was approved after the note.)
+- Lesson challenges of 12: complete the open «lesson» challenge automatically when any lesson is finished (as practice does)?
+- Leaderboard 11 / profile 29: read the real points (the user row would drop to the bottom of the mock list) or keep the mock
+  until a backend exists?
+- M08 = course 1 «النون والميم المشددتان»? Points also for repeated lessons? (🟡 rows in `DECISIONS.md`)
+
+**Next**
+1. Owner's verdict on the new captures; PR of this branch into `master` when asked.
+2. **Wire the content bank** (`docs/content/`, already in `master`): ~1380 draft questions over 95 editorial topics (singleChoice 903,
+   trueFalse 267, matching 88, multipleChoice 45, audio 24, tapVerseSpan 23, visual 22…); none approved yet (editorial_draft,
+   blocked_until_*). Needs a plan and the owner's yes: topic → app course / unit map (curriculum scheme A vs the 12 app courses),
+   a generator to the app's test JSON (`assets/data/test/`), random stratified selection per attempt (`CONTENT-HANDOFF.md`), which
+   statuses are shown (review builds only?), new question types (matching, tap verse) as separate screens.
+3. Then the earlier list below (title ribbon / 11-27 headers, light leftovers, 09…).
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione) e BACKLOG.md. Controlla la modalità GitHub (A o B). Gli easy win E1–E4 sono sul
+branch ccr-252cd257-79lr51 (non ancora in master). Ti do le risposte alle domande aperte; poi il piano per collegare la banca di
+domande di docs/content ai test dell'app. Prima mostrami il piano e aspetta il mio sì. Chiedimi prima di lanciare il critic.
+Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: hand-off of 2026-11-30 morning (before the easy wins)
+
+**State.** `master` holds every screen up to 31, the **light theme of the whole app** (PR #84) and **screen 13 achievements**
+(redesign v2, merged with `master` on its branch, conflicts solved: `badges_screen.dart` keeps 13's public `ArchPanelPainter`
+with its optional colours and the light theme's `_BadgePal`, via a new `pal` parameter; `rateel_theme.dart` keeps both token
+sets). `flutter analyze` clean, `flutter test` 51 passed. **APK 1.0.739** of this `master` sent to the owner (13 + light theme
+together, never tested on the phone yet). Still open: **screen 09** on `flutter/09-recitation`, **PR #78** (merge `master` into it
+first: docs conflict only by appended rows).
+
+**Next steps (owner, 2026-11-29), in this order**
+1. **DONE 2026-11-30 on the review page** (118 / 150 approved; the fixes are listed in `BACKLOG.md` «Results of the review
+   page»: flames, 03 pill, 30 light avatar, 02 «?» icon, 07 light, 13 detail light, 12 light selector, 25 swipe, 11 / 27 header).
+   Next: **one branch from `master` with those fixes**, plan first, then re-capture and republish the page. Earlier text:
+   **Owner's verdict on APK 1.0.739, screen by screen, dark and light** (owner, 2026-11-29: «everything I approved is to
+   confirm, the rest still to approve»). Go through the list with the owner, record each verdict in `DECISIONS.md` /
+   `SCREENS.md`; fixes on a new branch from `master`. **Use the review page** https://claude.ai/artifact/TFtHCL7w9mUf1xs7wZ1E99:
+   read its `verdicts` and `marks` (artifact data tool) first; after fixes re-capture with `tools/flutter-review/capture-review.js`
+   (web build served on 127.0.0.1:8765, 885×412 at DPR 2000/915 + 66 px black cut-out → 2000×900 JPG) and republish.
+   - **Approved before, to confirm** (approved in dark; light theme approved on the review sheets, never on the phone):
+     01 splash, 02 lesson top bar, 03 courses, 04 side rail and menu, 05 units, 06 lessons, 07 video lesson, 08 reading lesson,
+     10 / 10b test lesson with 25 results, 11 leaderboard, 12 daily challenges, 14 coming soon, 22 listening lesson,
+     23 settings, 24 end of lesson, 27 badges, 29 profile.
+   - **Never approved, to approve**: **13 achievements** (with 26 points tab, level page, detail sheet), **28 help overlay**
+     (reading lesson, pause → «؟»), **30 onboarding** (first start; reset progress in 23 to see it again), **31 daily
+     practice** (rail «التدريب», reminder popup), the **24 / 29 fixes** (end card only after test 10 / listening 22; rail icon
+     leaves 29 and the sub-screens), the **light theme on the phone**, and **09 recitation** (not in `master`: its own APK
+     from PR #78 when the owner wants it).
+   - Postponed, nothing to approve now: 15–21 guided lesson.
+2. **Light parts of 13**: its detail sheet light; 11 / 27 ribbon → `achievements/ribbon_light.webp`; check 13's light against the
+   app's light (dark-brown flat titles `titleInk`, gold rims, `appPal`).
+3. **Screen 09**: owner's phone test, then merge PR #78 when asked (E5 below needs it).
+3b. **Screenshot plan** (owner, 2026-11-29): review page for the visual check (reliable: same renderer as the APK, checked
+   against the owner's screenshot); **golden tests** for the screen-size check and to protect approved screens; **screenshots from
+   the APK** (`integration_test` on the owner's phone or Firebase Test Lab) as the last check before release (`BACKLOG.md`).
+4. **Easy wins** (code only, one branch, one APK): **E1** badge count in the rail = earned badges; **E2** save points, streak and
+   daily challenges with `ProgressStore` (also the 27 rewards added to the points); **E3** review aids (`?earn=`, `?section=`,
+   long press that completes) only in review builds; **E4** text size 110% on 03 course cards and 14; **E5** challenges
+   «practice / recitation» of 12 open 09 (after PR #78).
+4b. **Title ribbon and 11 / 27 redesigns** (owner 2026-11-29/30, `BACKLOG.md` App-wide): the **13 level page already has the
+   correct ribbon reference**, and **the whole top part (header) of those screens follows the level page too** (owner 2026-11-30); recreate the ribbon as a vector (dark + light), wire it in `LeaderRibbon` on the screens the owner names
+   (points, leaderboard 11, badges 27…), then the 11 / 27 redesigns. Plan and the owner's yes first, on a new branch from `master`.
+5. **Light-theme leftovers** (`BACKLOG.md` «App-wide»): flames redesigned as SVG; ribbon title as on 27 on every screen; splash 01
+   light (later); 07 arch still dark green; course-card lock disc and side-menu caps; 12's cream trophy glyph on the cream tile;
+   dividers copper (today) or gold: owner's choice.
+6. **Screen 28 help**: texts of pages 2–3, pages for the other lesson types. **15–21 guided lesson**: postponed.
+7. **Mock data to wire**: leaderboard 11, video sections 07, challenges 12, badges and rewards 27, rail counts 04, profile 29.
+8. **Notifications**: one branch for the daily reminder (23), the practice reminder (31) and the challenges (12).
+9. **Audio and content (the fundamental thing, owner)**: reciter of 23 streamed by 22 / 09; real listening and recitation lessons;
+   rules beyond the ghunna (qalqala, madd, ikhfa…); tajweed colours in 08; reading JSON fixes (38 of 45 marks wrong); short
+   narrations 58–70 to expand (`docs/content/`).
+10. **Design**: rail with the owner's white icons; more varied badges (SVG); header asset standardisation; style conflicts at
+    the end (`STYLE-CONFLICTS.md`).
+11. **Critics** (always ask the owner first): 08, final 06, 23, 29, 31.
+12. **Before release**: stable signing key; dead YouTube links (`intro-lesson-2/3`) and the link of `rateel-lezione1-v2.mp4`;
+    loudness normalisation; longer «heartbeat» splash; accounts and sync (server, later).
+13. **Future (owner)**: the AI model that recognises the recitation automatically (09).
+- **Owner only**: rotate the API keys pasted in the chat (Gemini, YouTube, Plainsight); supply the signing key and the YouTube links.
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel), da master. Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione) e BACKLOG.md. Controlla la modalità GitHub (A o B). In questa sessione facciamo
+gli easy win E1–E4 su un branch nuovo da master: E1 numero dei badge guadagnati nella barra laterale; E2 salvare sul telefono
+punti, streak e sfide giornaliere con ProgressStore (con l'azzeramento a mezzanotte, e i premi dei badge sommati ai punti);
+E3 strumenti di prova (?earn=, ?section=, pressione lunga che completa) attivi solo nelle build di prova; E4 testo al 110%
+sulle card dei corsi (03) e sulla 14. E5 (le sfide della 12 aprono la 09) solo se la PR #78 è già unita. Prima mostrami il
+piano e aspetta il mio sì; poi analyze, test, catture aggiornate sulla pagina di revisione e l'APK in un unico file.
+Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: hand-off of 2026-11-29 night (light theme merged into `master`, PR #84, before the merge of 13)
+
+**State.** `master` = `047819c`: the **light theme of the whole app is merged** (PR #84, owner-approved; `LIGHT-THEME.md` §0;
+DECISIONS rows of 2026-11-29). **Screen 13** is complete on `flutter/13-achievements` (`2ab6ae0`, NOT in `master`); APK 1.0.738 was
+sent for the owner's phone test; the commit that logs it (`docs(flutter): log APK 1.0.738`) was sent as a patch
+(`patch-13-apk-log.zip`) and is **not on GitHub yet**: apply it on `flutter/13-achievements` before anything else on 13.
+
+**Next (in this order, owner decides)**
+1. Owner's verdict on 13 → merge `master` into `flutter/13-achievements` (docs conflict only by appended rows: keep every row,
+   the older first; code: 13 touches `leaderboard_screen.dart`, `badges_screen.dart`, `main.dart`, `rateel_theme.dart`, which the
+   light theme changed too: keep both, the light theme's `LeaderPal` / `_BadgePal` palettes and 13's changes), then PR into `master`
+   when asked.
+2. Light parts of 13 (after 1): its detail sheet light; 11 / 27 ribbon → `achievements/ribbon_light.webp`; check 13's light
+   against the app's light (dark-brown flat titles `titleInk`, gold rims, `appPal`).
+3. APK of `master` (light theme) for the phone test.
+4. Light-theme leftovers in `BACKLOG.md` («App-wide»): ribbon title as on 27 everywhere, splash light (Q6), 07 arch, flames to
+   redesign (new SVG art), light SVG assets when needed, kept variants; open choice: dividers copper (today) or gold.
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione) e docs/flutter/LIGHT-THEME.md (§0). Controlla la modalità GitHub (A o B).
+Il tema chiaro è in master. Ti dico il verdetto sulla 13; poi facciamo il merge della 13, le sue parti chiare e l'APK. Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: hand-off of 2026-11-29 afternoon (13 done on its branch, before the light theme)
+
+**State.** `master` = `74c107b` + this hand-off (copied from `flutter/13-achievements` at the owner's request, 2026-11-29; the full
+screen 13 hand-off history is in `NEXT-SESSION.md` on that branch, PR #82). **Screen 13 achievements** (redesign, dark + light) is complete on
+**`flutter/13-achievements`** (`dd72aa2`, pushed by the owner from bundles; NOT merged into `master`). Critic history: v1 6.1 →
+v2 7.4 → v3 7.1 (owner's points) → v4 7.7 → v5 points tab 8.2 / 7.8 (all fixes applied after v5). Owner's ChatGPT assets are
+in the shared library `docs/design-assets/achievements/` (README there), reference crops in `prompts/13-achievements/ref-parts/`.
+**From now on generated assets are vectors (SVG)** (owner, `LESSONS-LEARNED.md`).
+
+**Still open on 13** (`BACKLOG.md` «Screen 13»): APK for the phone test and the owner's verdict; the detail sheet of a card
+and screen 27 are dark only; light side rail → `flutter/light-theme`; «earned» = green to be confirmed later by the owner;
+optional: many emblems of different natures (vectors). Merge `flutter/13-achievements` into `master` only when the owner asks
+(merge `master` into it first if `master` moved; docs conflict only by appended rows).
+
+**Next (owner's plan of 2026-11-28): the light theme for the whole app** on `flutter/light-theme` (study first,
+`docs/flutter/LIGHT-THEME.md`, owner's yes before code). The 11 / 27 redesigns in light are saved as references
+(`screens/11-leaderboard/redesign-2026-11-28-*`, `screens/27-badges/redesign-2026-11-28-*`).
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione). Controlla la modalità GitHub (A o B). La schermata 13 è finita sul branch
+flutter/13-achievements (non ancora in master): prima fammi l'APK di quel branch con tools/flutter-review/build-apk.sh e
+mandamelo, io la provo sul telefono e ti dico se approvarla e unirla in master. Poi iniziamo il tema chiaro di tutta l'app
+sul branch flutter/light-theme: prima studia e scrivi docs/flutter/LIGHT-THEME.md (schermate e pezzi solo scuri, cosa serve,
+asset come vettori SVG con i prompt ChatGPT), mostramelo e aspetta il mio sì prima del codice. Chiedimi prima di lanciare il
+critic. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: hand-off of 2026-11-29 morning (screen 13 redesign v2)
+
+**State.** Screen 13 **redesign v2** (dark + light) is built on **`flutter/13-achievements`** (from `master` 74c107b + the v1 of
+`claude/flutter-13-achievements-xa7myj`; `master` merged in). This session had **no GitHub push (mode B)**: the commits reached the
+owner as **patch files** (`git am` on a branch from `origin/claude/flutter-13-achievements-xa7myj`). Check first whether
+`flutter/13-achievements` is on GitHub (`git ls-remote origin flutter/13-achievements`); if not, ask the owner for the patches.
+
+**Next steps**
+1. Check the GitHub mode (`CLAUDE.md`).
+2. Owner's review of 13 (`screens/13-achievements/compare-redesign-v2-*.jpg`, `phone-redesign-v2.jpg`); Claude's choices to confirm
+   in `DECISIONS.md` (2026-11-28 rows, 🟡); conflicts N5–N8 in `STYLE-CONFLICTS.md`.
+3. Critic only if the owner says yes (phone 915×412); APK when asked (`tools/flutter-review/build-apk.sh`).
+4. Leftovers in `BACKLOG.md` («Screen 13»): gift icon, light ribbon, detail sheet and 27 in the light theme, many emblems of
+   different natures (prompts), then the **light theme of the whole app** on `flutter/light-theme` (prompt below, unchanged).
+
+## Prompt to continue screen 13
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione). Controlla la modalità GitHub (A o B). La schermata 13 ridisegnata (v2, scuro e
+chiaro) è sul branch flutter/13-achievements (se non è su GitHub ti do le patch). Ti dico cosa correggere guardando i confronti;
+chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
+```
+
+---
+## Archive: hand-off of 2026-11-28 (before the screen 13 redesign)
+
+**State.** `master` = `8feeb31`: every screen up to 31, the 24/29 fixes and **screen 28 v1** (PR #77, merged 2026-11-28).
+**Screen 09 (recitation) v2** is on **`flutter/09-recitation`** (4 commits from `8feeb31`, APK 1.0.696), **PR #78 open, not
+merged** (owner's phone test pending; merge only at the owner's request). Owner's verdict still pending on 30, 31, 24/29, 28, 09.
+
+**Next session (owner, 2026-11-28): screen 13 achievements only.** The easy wins below stay in the list and can be done after
+(or alongside, if small).
+- **Screen 13, achievements** (`SCREENS.md` row 13, `BACKLOG.md` «Screen 13»): levels, tabs, the tab «النقاط» = points
+  history 26, the tab «الأوسمة» = badges 27. Start from the v1 on `claude/flutter-13-achievements-xa7myj` (check what it holds,
+  merge `master` into it or restart from `master`); missing the card emblems **C1–C5** (ChatGPT prompts in the chat, one code
+  block each, with the reference images to attach). Write / update the plan `screens/13-achievements.md`, measured on
+  `13-traguardi.webp`, and **ask the owner's yes before code**. Dark + light (light from the confirmed light tokens).
+
+**Then: light theme for the whole app, on its own branch `flutter/light-theme`** (owner, 2026-11-28: not only the side rail).
+1. **Study first**: list every screen and shared piece that today exists **only in the dark theme** (side rail and open menu 04,
+   courses 03, units 05, lessons 06, video 07, test 10, leaderboard 11, challenges 12, coming soon 14, listening 22, settings 23,
+   end of lesson 24, badges 27, profile 29 rail, onboarding 30, daily practice 31 background A1, top bar 02, splash 01…) and
+   what each needs (colours from the confirmed light tokens, light backgrounds / assets as ChatGPT prompts, conflicts).
+   Write it in `docs/flutter/LIGHT-THEME.md` and show it to the owner.
+2. Then convert everything on that one branch, screen by screen, with the owner's yes on the plan; one APK; merge only at the
+   owner's request. Replaces the backlog items «Light side rail», «Light background A1» and «Light theme changes only lesson 08».
+
+- Critic only if the owner says yes; APK for the phone; merge into `master` only at the owner's request.
+
+**Future direction (owner, 2026-11-28).** Once the app itself is built (the screens above and the easy wins), the work moves to:
+1. **An AI model that recognises the recitation automatically** (the automatic evaluation of 09: speech recognition of the
+   user's voice, on the device or on a server, and feedback on the tajweed rules). Study first, then build.
+2. **Building the lessons is the fundamental thing**: real content for every lesson type (reading 08, video 07, test 10,
+   listening 22, recitation 09, daily practice 31), on branch `lesson-production` and its rules
+   (`docs/production/RULES-AND-LESSONS-LEARNED.md`).
+
+**Steps**
+1. Check the GitHub mode (`CLAUDE.md`).
+2. **Easy wins** (owner: «so we win them right away»): small, code only, no new asset, each on its own branch from `master`
+   (or one branch `flutter/easy-wins`), one APK for all of them, merge only at the owner's request. Tick them in `BACKLOG.md`.
+   - **E1. Badge count in the rail**: «الإنجازات» shows the number of earned badges instead of the demo `5`
+     (`lib/nav/nav_items.dart`, `lib/badges/badge_data.dart`).
+   - **E2. Save points, streak and daily challenges on the device**: extend `ProgressStore` (`lib/core/progress_store.dart`,
+     shared_preferences, already saves courses / units / lessons) with the lesson points (22, 24, 10, 09), the streak and the
+     challenges of 12, with their midnight reset. Unlocks the badge rewards (27) added to the points.
+   - **E3. Review aids hidden in the release APK**: `?earn=`, `?medals=`, `?section=`, `?textScale=`, the long press that
+     completes a course / unit / lesson / challenge: active only in debug or review builds (e.g. `kDebugMode` or a
+     `--dart-define=REVIEW=true` used by `tools/flutter-review/build-apk.sh`). Ask the owner whether the review APKs keep them.
+   - **E4. Text size 110%**: course cards (03) and screen 14 follow the text size of 23; check every screen at
+     `?textScale=1.1`, including the 27 detail panel.
+   - **E5. Challenges «practice / recitation» of 12 open screen 09** instead of 14, **after PR #78 is merged**.
+   - **E6. Owner-only quick items** (no code): rotate the API keys pasted in the chat on 2026-11-26 (Gemini, YouTube,
+     Plainsight); supply the **stable signing key** for the APKs (then wire it in the build script, outside the repo); give the
+     new YouTube links for `intro-lesson-2` / `intro-lesson-3` (dead, `SCREENS.md`) and the link of `rateel-lezione1-v2.mp4` (07).
+3. Owner's verdict on the APKs (30, 31, 24/29, 28 = 1.0.695, 09 = 1.0.696); record approvals in `DECISIONS.md` / `SCREENS.md`
+   / `BACKLOG.md`. Merge PR #78 when the owner asks.
+4. **What is missing** (from `BACKLOG.md` / `SCREENS.md`, 2026-11-28), after the easy wins:
+   - **Screens**: **13 achievements** (levels, tabs, points history 26 as the tab «النقاط», link to 27; v1 on
+     `claude/flutter-13-achievements-xa7myj`, missing the card emblems C1–C5): proposed as the next screen. **15–21** guided
+     lesson: postponed by the owner. 28 open points: texts of pages 2–3, conflicts H1–H4, pages for the other lesson types.
+   - **Mock data to wire**: leaderboard (11), video sections (07), challenges (12), badges and rewards (27), rail counts (04),
+     profile (29: name, avatar, city, rank, level).
+   - **Notifications**: one branch for the daily reminder (23), the practice reminder (31) and the challenges (12).
+   - **Audio and content**: reciter of 23 used by 22 / 09 with streaming (everyayah.com or other host); real recitation lessons
+     (09: today only سورة الناس 1–6) and real listening lessons (22: one mock); rule lessons for qalqala, madd, ikhfa…; tajweed
+     colours and rule audio in 08; loudness normalisation of the recitations; «tap the word» question type (22).
+   - **09 leftovers**: automatic evaluation of the recitation (study), keep or drop the recordings (privacy), conflicts 09-1…09-11.
+   - **Design**: light side rail and light theme on every screen; rail redesign with the owner's white icons; light background
+     A1 of 31; more variety between the badges (27); header asset standardisation; weight study of full-screen backgrounds;
+     style conflicts and 30 values (O1–O5) decided at the end (`STYLE-CONFLICTS.md`).
+   - **Critics** (always ask the owner first): 08, final 06, 23 (owner launches it), 29 (and its v1 code items), 31.
+   - **Release**: accounts and sync (server, later); content fixes in the reading JSON (38 of 45 tajweed marks with wrong
+     indexes, rules without definition); weak "app policy" questions and short narrations 58–70 (`docs/content/`); longer
+     «heartbeat» splash (01); frame times of the performance plan.
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel), da master. Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione) e seguilo. Controlla la modalità GitHub (A o B). In questa sessione facciamo
+la schermata 13 Traguardi (livelli, schede, punti 26, badge 27): parti dalla v1 sul branch
+claude/flutter-13-achievements-xa7myj, guarda il riferimento 13-traguardi.webp, scrivi il piano e mostramelo, e dammi i
+prompt ChatGPT per gli emblemi C1–C5 (un blocco di codice ciascuno, con le immagini da allegare). Niente codice senza il
+mio sì sul piano. Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
+```
+
+## Prompt for the light-theme session (after 13)
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel), da master. Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (parte «light theme for the whole app») e seguilo. Controlla la modalità GitHub (A o B).
+Crea il branch flutter/light-theme. Prima studia l'app: fammi la lista di tutte le schermate e i pezzi condivisi che oggi
+esistono solo in tema scuro (barra laterale e menu compresi) e cosa serve a ciascuno per il tema chiaro (colori dai token
+chiari confermati, sfondi o asset nuovi come prompt ChatGPT, conflitti di stile). Scrivila in docs/flutter/LIGHT-THEME.md
+e mostramela. Niente codice senza il mio sì. Poi convertiamo tutto su quel branch. Parlami in italiano, documenti in inglese.
 ```
 
 ---
@@ -539,4 +861,29 @@ ChatGPT (docs/flutter/screens/03-courses/reference.webp), accanto alla navigazio
 Segui la procedura: aggiorna il piano della schermata, dammi i prompt ChatGPT per gli elementi mancanti in
 blocchi copiabili, poi costruisci, fai passare il critico con le misure, e mandami confronto e video.
 Parla con me in italiano.
+```
+
+---
+
+## Archive: hand-off of screen 09 v2 (2026-11-28, branch `flutter/09-recitation`)
+
+**State.** `master` 8feeb31 holds every screen up to 31 and 28. **Screen 09 (recitation practice) v2** is on the local branch
+**`flutter/09-recitation`** (from 8feeb31), handed to the owner as patch zips (mode B). APK 1.0.696 of that branch sent.
+Check whether the branch is on GitHub (`git ls-remote origin flutter/09-recitation`); if not, ask the owner for the patches and
+apply them with `git am` on a new `flutter/09-recitation` from 8feeb31. Do **not** merge into `master` without the owner's request.
+
+**Next steps**
+1. Check the GitHub mode (`CLAUDE.md`).
+2. Owner's verdict on 09 (phone test: microphone permission, recording, replay, compare, end card 24) and on the proposals
+   Q1–Q10 of `screens/09-recitation.md` (all 🟡). Record approvals in `DECISIONS.md` / `SCREENS.md` / `BACKLOG.md`.
+3. Conflicts 09-1…09-11 stay for the end of the project. Open items in `BACKLOG.md` «Screen 09».
+
+**Gradle mirror (container only, when Maven Central answers 429)**: `~/.gradle/init.d/central-mirror.gradle`
+```
+def MIRROR = 'https://maven-central.storage-download.googleapis.com/maven2/'
+def rewrite = { repos -> repos.withType(MavenArtifactRepository).configureEach { r ->
+  def u = r.url?.toString() ?: ''
+  if (u.contains('repo.maven.apache.org') || u.contains('repo1.maven.org')) { r.url = MIRROR } } }
+settingsEvaluated { s -> rewrite(s.pluginManagement.repositories); rewrite(s.dependencyResolutionManagement.repositories) }
+allprojects { p -> rewrite(p.buildscript.repositories); rewrite(p.repositories) }
 ```

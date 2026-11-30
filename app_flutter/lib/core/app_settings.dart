@@ -6,8 +6,12 @@ import '../lessons/lesson_data.dart';
 import '../lessons/reading_data.dart';
 import '../theme/rateel_theme.dart';
 import '../units/unit_data.dart';
+import '../badges/badge_data.dart';
+import '../challenges/challenge_data.dart';
+import '../gamification/points.dart';
 import 'progress_store.dart';
 import '../practice/practice_store.dart';
+import '../achievements/achievement_data.dart';
 
 /// App settings, screen 23 (docs/flutter/screens/23-settings.md).
 ///
@@ -91,6 +95,10 @@ class AppSettings {
     resetCoursesProgress();
     resetUnitsProgress();
     resetLessonsDone();
+    resetPoints();
+    resetBadges();
+    resetAchievements();
+    resetChallenges();
     ProgressStore.clear();
     PracticeStore.clear();
   }

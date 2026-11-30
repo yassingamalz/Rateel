@@ -31,9 +31,8 @@ class Player {
       : _name;
 
   /// 1…10: `assets/ui/leaderboard/avatar_<n>.webp`.
-  int get avatar => isMe && UserProfile.onboarded.value
-      ? UserProfile.avatar.value
-      : _avatar;
+  int get avatar =>
+      isMe && UserProfile.onboarded.value ? UserProfile.avatar.value : _avatar;
   final int score;
   final int lessons;
   final bool isMe;

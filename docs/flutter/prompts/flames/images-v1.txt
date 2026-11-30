@@ -1,0 +1,7 @@
+# Flames of the whole app (owner 2026-11-29 / 30, review page: 03 chip, 30c, 10 streak, 12 capsule), dark + light.
+# Attach: ref-logo-emblem.webp (the gold to use), ref-03-chip-dark.jpg, ref-30c-dark.jpg, ref-10-streak-dark.jpg,
+# ref-12-capsule-dark.jpg, ref-03-chip-light.jpg, ref-12-capsule-light.jpg (all in docs/flutter/prompts/flames/).
+
+F1 (dark theme). Create ONE flame icon as a clean vector SVG, same premium glassy-gamified style as the attached screenshots of the Rateel app (do not invent a new style). Colours: the deep, warm gold of the attached logo emblem (image 1), NOT the bright lemon yellow and NOT the orange of the current flames (images 2-4 show the current flames: too strong / too yellow). A soft three-tongue flame, slightly calmer and darker than today, with a small inner tongue in a lighter gold and a thin darker gold outline. Flat shapes and linear/radial gradients only: no filters, no blur, no masks, no embedded raster, no text. Transparent background, the flame filling a square viewBox 0 0 512 512 with a little margin. It must read well at 20-40 px on a dark green background (#0B3325).
+
+F2 (light theme). Recreate EXACTLY the flame of F1 (same shape and paths), coloured for the LIGHT theme of the same app (images 6-7): warm amber-copper gold deep enough to read on cream (#FBF3E6), darker brown-copper outline, inner tongue in a light warm gold. Same rules: clean vector SVG, flat shapes and linear/radial gradients only, no filters, blur, masks or raster, transparent background, viewBox 0 0 512 512.

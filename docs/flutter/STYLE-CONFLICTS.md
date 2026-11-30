@@ -190,3 +190,23 @@ the end of the project.
 | 09-9 | Background, light | tan #E7D2B4 near the bottom, gold lattice visible | 08 light background and lattice (#FAF1E4) | lesson standard |
 | 09-10 | Crescent and star, mosque | crescent ≈ 40 px higher and 45 px left; mosque taller | standard place of 08/22 | rule of 12 v2 (standard place) |
 | 09-11 | Moon fill and title, light | moon #FBF8EB, title dark brown | 08 light moon button, `readLTitle` copper title | lesson standard |
+## Screen 13, achievements (2026-11-27)
+Built provisionally with the proposals of `screens/13-achievements.md` §6; the owner decides at the end of the project.
+| # | What | Token | Reference | Built |
+|---|---|---|---|---|
+| N1 | Header panel rim | gold rim token | ≈ 3 px gold | `GoldRimPainter` of 11 (reference values, as 11) |
+| N2 | Active tab | flat amber | vertical gold gradient | `setGoldTop → setGoldBottom` as 27 |
+| N3 | «Earned» green (strip, pill, check) | none | bright green ≈ #22C55E | new `achDoneGreen` #2FCB6A, `achDoneStrip` #22B25A |
+| N4 | Card fill | `cardTop → cardMid` | dark green + faint lattice | token, no lattice yet |
+
+## Screen 13 redesign (2026-11-28)
+Built with the reference values of `screens/13-achievements/redesign-*`; the owner decides at the end of the project.
+| # | What | Token | Reference | Built |
+|---|---|---|---|---|
+| N5 | Earned colour (cards, tiles, pill) | none (N3 `achDoneGreen`) | green in `redesign-a`, gold rim on earned tiles in dark `redesign-c` | green everywhere (`achDoneGreen`, light `achLDoneRim` / `achLDoneFill`); **owner chose green, 2026-11-29** |
+| N6 | Rarity pills | none | grey / green / blue / purple / gold | reference hues, darker in the light theme |
+| N7 | «Spent» red | none | ≈ #E8624E dark, red tile in light | `achSpent`, `achLSpent`, `achLSpentFill` |
+| N8 | Light panels and rims of 13 | light tokens of 29 / 31 | warm cream panels, thin gold rims | `achL*` (sampled) with the 31 light tile tokens |
+| N9 | Active tab pill (critic v1) | gold fill flat #EDB120, text on gold #132C1A | gradient + glow (dark); pale gold with brown ink (light) | `achPillTop/Bottom`, `achLPillTop/Bottom`, `achLPillInk` |
+| N10 | Card / panel glows (critic v1) | selected rim glow gold 15 % blur 2u | 25–30 %, blur 1.2–1.5u | 18–30 %, blur 1.2–1.4u |
+| N11 | Type sizes of 13 (critic v1) | labels 4u weight 340 | 2.7–6u, weights 500–700 | as the reference (no app type scale confirmed yet) |

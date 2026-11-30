@@ -2,9 +2,15 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../badges/badge_data.dart';
+import '../challenges/challenge_data.dart';
 import '../courses/course_data.dart';
+import '../gamification/points.dart';
 import '../lessons/lesson_data.dart';
 import '../units/unit_data.dart';
+import 'review.dart';
+import '../gamification/progress_rewards.dart';
+import '../achievements/achievement_data.dart';
 
 /// The learner's progress saved on the device (owner, 2026-11-27): the course
 /// in progress and the course bars, the units of every course, the lessons
@@ -13,8 +19,10 @@ import '../units/unit_data.dart';
 /// courses screen is built. Failures of the storage are ignored: the app keeps
 /// working in memory, as before.
 ///
-/// Not saved yet (mock data, `SCREENS.md`): daily challenges and streak,
-/// points, badges, leaderboard.
+/// Also saved (E2, owner 2026-11-30): the points and their ledger, the
+/// badges' progress, today's daily challenges (with their day: a new path at
+/// midnight). The streak is saved by `PracticeStore`. Not saved yet (mock
+/// data, `SCREENS.md`): the leaderboard.
 class ProgressStore {
   ProgressStore._();
 
@@ -34,10 +42,18 @@ class ProgressStore {
     'lessonDone',
     'completeLesson',
     'openLesson',
+    'points',
+    'pointsTo',
+    'chalDone',
+    'earn',
+    'demo',
   };
 
   static Future<void> load() async {
-    _review = Uri.base.queryParameters.keys.any(_reviewKeys.contains);
+    onPointsChanged = save;
+    onBadgesChanged = save;
+    onChallengesChanged = save;
+    _review = reviewParams.keys.any(_reviewKeys.contains);
     if (_review) return;
     try {
       final p = _prefs = await SharedPreferences.getInstance().timeout(
@@ -47,6 +63,8 @@ class ProgressStore {
       if (raw == null) return;
       restore(jsonDecode(raw) as Map<String, dynamic>);
     } catch (_) {}
+    // Progress made before the badges followed it counts too.
+    updateRewardsFromProgress();
   }
 
   /// The progress as saved (also used by the tests).
@@ -55,6 +73,13 @@ class ProgressStore {
     'bars': coursesProgress.bars,
     'units': unitsProgressToJson(),
     'lessons': lessonsDoneToJson(),
+    'points': userPoints.value,
+    'ledger': [for (final a in pointsLedger.value) a.toJson()],
+    'pointLessons': pointsLessons.toList(),
+    'badges': badgesToJson(),
+    'celebrate': celebrationsToJson(),
+    'achievements': achievementsToJson(),
+    'challenges': challengesToJson(),
   };
 
   /// Applies a [snapshot], fitted to the courses, units and lessons in the
@@ -77,7 +102,41 @@ class ProgressStore {
     unitsProgressFromJson(units is Map<String, dynamic> ? units : const {});
     final lessons = json['lessons'];
     lessonsDoneFromJson(lessons is Map<String, dynamic> ? lessons : const {});
+    final points = json['points'];
+    userPoints.value = points is num ? points.toInt().clamp(0, 1 << 30) : 0;
+    final ledger = json['ledger'];
+    pointsLedger.value = [
+      if (ledger is List)
+        for (final e in ledger.take(ledgerLimit)) ?PointsActivity.fromJson(e),
+    ];
+    // Lessons that already gave their full points; progress saved before
+    // this list existed counts every lesson done (no second full award).
+    final pl = json['pointLessons'];
+    pointsLessons
+      ..clear()
+      ..addAll(pl is List ? pl.whereType<String>() : _doneLessonIds());
+    final b = json['badges'];
+    badgesFromJson(b is Map<String, dynamic> ? b : const {});
+    final cel = json['celebrate'];
+    celebrationsFromJson(cel is Map<String, dynamic> ? cel : const {});
+    final ach = json['achievements'];
+    achievementsFromJson(ach is Map<String, dynamic> ? ach : const {});
+    final ch = json['challenges'];
+    challengesFromJson(ch is Map<String, dynamic> ? ch : const {});
     _finishInterrupted();
+  }
+
+  /// Ids of the lessons done in every unit of the data.
+  static Iterable<String> _doneLessonIds() sync* {
+    for (var c = 0; c < courses.length; c++) {
+      for (final u in unitsOf(c)) {
+        final list = lessonsOf(u.id);
+        final n = lessonsDone(u.id).clamp(0, list.length);
+        for (var i = 0; i < n; i++) {
+          yield list[i].id;
+        }
+      }
+    }
   }
 
   /// The app was closed during a completion sequence (the lessons are saved
@@ -108,11 +167,19 @@ class ProgressStore {
   }
 
   static void save() {
+    // Badges and achievements follow the progress (they may save again).
+    if (!_updating) {
+      _updating = true;
+      updateRewardsFromProgress();
+      _updating = false;
+    }
     if (_review) return;
     _prefs?.setString(_key, jsonEncode(snapshot()));
   }
 
   /// Settings «إعادة ضبط التقدم».
+  static bool _updating = false;
+
   static void clear() {
     if (_review) return;
     _prefs?.remove(_key);
