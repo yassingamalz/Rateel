@@ -1,7 +1,8 @@
 Screen 03, card art for the 3 new courses (owner, decision page r4, 2026-11-30: «fai corsi nuovi e le icone per loro me lo chiedi»).
 The course cards use the «emblem» art set (`app_flutter/assets/ui/course_art/emblem/course_NN.webp`): a gold emblem resting on a
 green-and-gold swoosh, shown translucent on the left of the card. One image per prompt, as the asset rules (one subject, magenta).
-Attach to each prompt: ref-emblem-course-04.png and ref-emblem-course-12.png (this folder) = the style to copy.
+Attach to each prompt: ref-emblem-course-04.png and ref-emblem-course-12.png (this folder) = the style to copy;
+optionally ref-emblem-all-12.png (all 12 emblems on the card green) for the whole family.
 
 === N13 لام التعريف (course 13) ===
 Use the two attached images as the strict style guide: a single warm metallic gold emblem (highlights #FFD95A, mid #F2B623, shadows #B5850A, soft bevel, no glow halo) resting on a short curved swoosh underneath, the swoosh made of a deep emerald band (#0B5A3A to #043226) with a thin gold edge, exactly like the lips and the open book in the attached images.
