@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/haptics.dart';
+import '../gamification/lesson_rewards.dart';
 import '../nav/nav_items.dart';
 import '../nav/side_nav.dart';
 import '../practice/practice_reminder.dart';
@@ -265,6 +266,9 @@ class _LessonsScreenState extends State<LessonsScreen>
       }
     }
     final finished = await opened;
+    // Points of video / reading and the «lesson» challenge of 12, also for a
+    // repeated lesson (owner 2026-11-30).
+    if (finished == true) lessonFinished(_lessons[k]);
     if (!mounted) return;
     if (finished == true && k == _current) await _complete(k);
   }
@@ -467,9 +471,11 @@ class _LessonsScreenState extends State<LessonsScreen>
               // Demo until the lesson screens exist: long press on the lesson
               // in progress plays its completion.
               // Review aid (E3): review builds only.
-              onLongPress: !reviewBuild ? null : () {
-                if (i == _current) _complete(i);
-              },
+              onLongPress: !reviewBuild
+                  ? null
+                  : () {
+                      if (i == _current) _complete(i);
+                    },
             ),
           ),
         ),

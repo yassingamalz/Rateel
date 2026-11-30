@@ -75,6 +75,7 @@ class ProgressStore {
     'lessons': lessonsDoneToJson(),
     'points': userPoints.value,
     'ledger': [for (final a in pointsLedger.value) a.toJson()],
+    'pointLessons': pointsLessons.toList(),
     'badges': badgesToJson(),
     'celebrate': celebrationsToJson(),
     'achievements': achievementsToJson(),
@@ -106,9 +107,14 @@ class ProgressStore {
     final ledger = json['ledger'];
     pointsLedger.value = [
       if (ledger is List)
-        for (final e in ledger.take(ledgerLimit))
-          ?PointsActivity.fromJson(e),
+        for (final e in ledger.take(ledgerLimit)) ?PointsActivity.fromJson(e),
     ];
+    // Lessons that already gave their full points; progress saved before
+    // this list existed counts every lesson done (no second full award).
+    final pl = json['pointLessons'];
+    pointsLessons
+      ..clear()
+      ..addAll(pl is List ? pl.whereType<String>() : _doneLessonIds());
     final b = json['badges'];
     badgesFromJson(b is Map<String, dynamic> ? b : const {});
     final cel = json['celebrate'];
@@ -118,6 +124,19 @@ class ProgressStore {
     final ch = json['challenges'];
     challengesFromJson(ch is Map<String, dynamic> ? ch : const {});
     _finishInterrupted();
+  }
+
+  /// Ids of the lessons done in every unit of the data.
+  static Iterable<String> _doneLessonIds() sync* {
+    for (var c = 0; c < courses.length; c++) {
+      for (final u in unitsOf(c)) {
+        final list = lessonsOf(u.id);
+        final n = lessonsDone(u.id).clamp(0, list.length);
+        for (var i = 0; i < n; i++) {
+          yield list[i].id;
+        }
+      }
+    }
   }
 
   /// The app was closed during a completion sequence (the lessons are saved

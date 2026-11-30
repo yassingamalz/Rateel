@@ -391,3 +391,11 @@ Originals `docs/design-assets/achievements/p_0N-*.png`, transparent `keyed/`, ap
 | `arch_card_dark_alt / _v3 / _v4.webp` | `p_01`, `p_03`, `p_04` | spare variants (library) |
 Mosque and ribbon: not regenerated (owner: the current ones are fine for now).
 | `achievements/seal_frame.webp`, `arch_line.webp`, `icon_{quran,gift,coins,clipboard}_{dark,light}.webp` | owner P12–P17 (2026-11-29), see `docs/design-assets/achievements/README.md` | 13 points tab: totals seal + icon, activity arch + icon (replace the 3D gift / coins / clipboard and the star frame there) |
+
+### Flat one-colour icons (owner's ChatGPT PNGs, 2026-11-30; shared library)
+Sources `docs/design-assets/icons-white/flat-one-colour/` (originals, `clean/` full-size white + alpha, `README.md`); prompts I1 / I2 in
+`prompts/icons-points-profile/`. App copies 256 px lossless WebP (`tools/flutter-review/flat-icons.py`), **tinted in code** (`srcIn`).
+| App file | Source | Used in | Notes |
+|---|---|---|---|
+| `ui/glyphs/flat/coin_star.webp` | `coin_star_src.png` (I1) | 13 tab «النقاط» | replaces the drawn coin stack (`_CoinsPainter`) |
+| `ui/glyphs/flat/star.webp`, `book.webp`, `rosette.webp`, `flame.webp` | I2 | 29 stat tiles, all `p.gold` | replace `glyphs/star.svg`, `open_book.webp`, `rank_rosette.webp`, `icons/flame_gold_04.webp` there (kept for other screens) |

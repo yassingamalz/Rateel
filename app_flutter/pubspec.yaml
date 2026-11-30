@@ -69,6 +69,7 @@ flutter:
     - assets/ui/decor/
     - assets/ui/courses/
     - assets/ui/glyphs/
+    - assets/ui/glyphs/flat/
     - assets/ui/units/
     - assets/ui/lessons/
     - assets/ui/leaderboard/

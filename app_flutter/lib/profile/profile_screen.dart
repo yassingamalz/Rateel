@@ -8,6 +8,8 @@ import '../challenges/challenge_data.dart';
 import '../core/app_settings.dart';
 import '../core/screen_decor.dart';
 import '../core/user_profile.dart';
+import '../gamification/points.dart';
+import '../gamification/progress_rewards.dart';
 import '../leaderboard/leaderboard_data.dart';
 import '../onboarding/onboarding_screen.dart';
 import '../theme/rateel_theme.dart';
@@ -407,8 +409,18 @@ class _ProfileScreenState extends State<ProfileScreen>
             child: _Panel(u: u, p: p),
           ),
         ),
-        tile(0, 'star', 'النقاط', _Number('${me.score}', u: u, p: p)),
-        tile(1, 'book', 'الدروس', _Number('${me.lessons}', u: u, p: p)),
+        // Points and lessons are the learner's real ones (owner 2026-11-30);
+        // the rank stays the mock leaderboard's until a server exists.
+        tile(
+          0,
+          'star',
+          'النقاط',
+          ValueListenableBuilder<int>(
+            valueListenable: userPoints,
+            builder: (context, v, _) => _Number('$v', u: u, p: p),
+          ),
+        ),
+        tile(1, 'book', 'الدروس', _Number('${allLessonsDone()}', u: u, p: p)),
         tile(2, 'medal', 'الترتيب', _Number('$rank', u: u, p: p)),
         tile(
           3,
@@ -1066,28 +1078,54 @@ class _Tile extends StatelessWidget {
   final String label;
   final Widget number;
 
+  /// Height (u) of each flat glyph: the same bounding-box area for the four
+  /// (owner 2026-11-30: «proportional»), so the wide book is not smaller and
+  /// the narrow rosette / flame are not lighter than the star. Width / height
+  /// of the trimmed glyphs: star 1.056, book 1.601, rosette 0.818, flame 0.8.
+  static const _glyphH = {
+    'star': (5.05, 1.056),
+    // Owner 2026-11-30 (review page, 29: «da ingrandire»): book enlarged.
+    'book': (4.8, 1.601),
+    'rosette': (5.73, 0.818),
+    'flame': (5.8, 0.8),
+  };
+
   Widget _glyph() {
-    // Owner's glyphs (2026-11-28), sizes measured on the reference.
-    return switch (glyph) {
-      'star' => SvgPicture.asset(
-        'assets/ui/glyphs/star.svg',
-        height: u * ProfMetrics.iconH * 1.38,
-        colorFilter: ColorFilter.mode(p.gold, BlendMode.srcIn),
-      ),
-      'book' => Image.asset(
-        'assets/ui/glyphs/open_book.webp',
-        width: u * 7.0,
-        height: u * 4.6,
-        fit: BoxFit.fill,
-        color: p.bookGlyph,
-        colorBlendMode: BlendMode.srcIn,
-      ),
-      'medal' => Image.asset(
-        'assets/ui/glyphs/rank_rosette.webp',
-        height: u * 5.9,
-      ),
-      _ => Image.asset('assets/ui/icons/flame_gold_04.webp', height: u * 5.2),
+    // Owner 2026-11-30: one family of one-colour glyphs (ChatGPT PNG,
+    // `assets/ui/glyphs/flat/`), all gold, centred in one 5.8u slot.
+    final name = switch (glyph) {
+      'star' => 'star',
+      'book' => 'book',
+      'medal' => 'rosette',
+      _ => 'flame',
     };
+    final (h, ratio) = _glyphH[name]!;
+    return SizedBox(
+      width: u * 8.0,
+      height: u * 5.8,
+      // The square webp of a wide glyph is taller than the slot: let it
+      // overflow (its top and bottom are transparent).
+      // Owner 2026-11-30 (review page 29): the shorter book sat high; every
+      // glyph now rests on the slot bottom (same base line), both themes.
+      child: OverflowBox(
+        maxWidth: double.infinity,
+        maxHeight: double.infinity,
+        child: Transform.translate(
+          offset: Offset(0, u * (5.8 - h) / 2),
+          child: Image.asset(
+            'assets/ui/glyphs/flat/$name.webp',
+            // The webp is square (glyph centred): size the square on the
+            // glyph's longer side.
+            width: u * h * math.max(1, ratio),
+            height: u * h * math.max(1, ratio),
+            color: p.gold,
+            colorBlendMode: BlendMode.srcIn,
+            filterQuality: FilterQuality.medium,
+            fit: BoxFit.contain,
+          ),
+        ),
+      ),
+    );
   }
 
   @override

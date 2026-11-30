@@ -1,4 +1,40 @@
-# Next session (from 2026-11-30 evening: 11 / 27 headers as the 13 level page on `ccr-5f8fcedf-71byeu`)
+# Next session (from 2026-11-30 evening: decision page answers, flat icons, all review captures approved)
+
+**State.** `master` has the 11 / 27 headers (PR #98). Branch **`ccr-d9eab658-s7qvvu`** (from `master` 41acbcf, pushed, **not merged,
+no PR yet**) holds, all approved by the owner on the review page (every capture of the review page is now approved):
+- decision-page answers (https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD, db `plan/owner`; `DECISIONS.md` 2026-11-30): full points once
+  per lesson then +5 review (`lessonPoints`, saved `pointLessons`); video / reading +5 the first time; any finished lesson completes the
+  open «lesson» challenge of 12; profile 29 real points and lessons (rank still mock); empty points tab sentence b; 25 label gap;
+- owner's **flat one-colour icons** (ChatGPT PNG, tinted in code; shared library `docs/design-assets/icons-white/flat-one-colour/`):
+  coin with a star on the 13 «النقاط» tab, star / book / rosette / flame on the 29 tiles, proportional sizes, one base line.
+`flutter analyze` clean, `flutter test` 59 passed. No critic, no APK yet.
+Owner's standards: questions on the decision page with screenshots (`LESSONS-LEARNED.md`); icons side by side look the same size;
+a review mark whose box misses an element → follow its note or ask. Owner: «dobbiamo arrivare a fare i video» (BACKLOG).
+
+**Next (owner's priority list on the decision page; read `plan/owner` again first)**
+1. PR of `ccr-d9eab658-s7qvvu` into `master` when the owner asks.
+2. **APK review build** of `master` (after the merge) for the phone: 13, 28, 30, 31 and the light theme never seen on the phone.
+3. Screen 09 (PR #78: merge `master` into it, docs conflicts only), phone test, merge, then E5 (12 recitation → 09).
+4. Notifications (23 / 31 / 12), one branch.
+5. Content bank plan (`docs/content/`) — plan first; ask where the lesson videos go.
+6. Screen sizes + golden tests; image weight study (BACKLOG); light leftovers. Later: flames, icon standardisation, 11 / 27
+   redesigns, emblems, splash, 29 critic.
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione), BACKLOG.md e SCREENS.md. Controlla la modalità GitHub (A o B) e se il branch
+ccr-d9eab658-s7qvvu (risposte della pagina decisioni e icone piatte, tutto approvato) è già in master. Leggi la pagina decisioni
+(https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD, db plan/owner) e i verdetti e i segni della pagina di revisione
+(https://claude.ai/artifact/TFtHCL7w9mUf1xs7wZ1E99). Poi aggiorna la pagina decisioni (stesso stile: schermate, «Cosa succede»,
+«Perché conta», consiglio) con cosa manca: voci aperte del backlog raggruppate, domande nuove per me, PR aperte, e la lista
+priorità con quello già fatto segnato. Non cambiare codice finché non ti dico cosa fare. Chiedimi prima di lanciare il critic.
+Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: Next session (from 2026-11-30 evening: 11 / 27 headers as the 13 level page on `ccr-5f8fcedf-71byeu`)
 
 **State.** Branch `ccr-5f8fcedf-71byeu` (from `master` 9a4c7a8, pushed, **not merged**, no PR yet): the top part of **11** and
 **27** is now the 13 level page's (shared `PageHeader`, `lib/core/page_header.dart`; `DECISIONS.md` 2026-11-30). 13 level page
