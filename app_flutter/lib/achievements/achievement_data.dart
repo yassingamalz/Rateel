@@ -9,6 +9,7 @@ library;
 import 'package:flutter/painting.dart';
 
 import '../badges/badge_data.dart';
+import '../gamification/points.dart';
 
 enum Tier { bronze, silver, gold, platinum, diamond }
 
@@ -121,6 +122,36 @@ final Map<int, int> _ownProgress = {
   for (final a in achievements)
     if (a.badgeId == null) a.id: 0,
 };
+
+/// Sets the progress of an achievement that is not a badge; the first time it
+/// reaches its target its reward is added to the points.
+void setAchievementProgress(int id, int value) {
+  final a = achievements.where((e) => e.id == id && e.badgeId == null).firstOrNull;
+  if (a == null) return;
+  final was = (_ownProgress[id] ?? 0) >= a.total;
+  _ownProgress[id] = value.clamp(0, a.total);
+  if (!was && _ownProgress[id]! >= a.total) {
+    awardPoints(a.reward, 'إنجاز ${a.name}', kind: PointsKind.bonus);
+  }
+}
+
+int ownAchievementProgress(int id) => _ownProgress[id] ?? 0;
+
+Map<String, int> achievementsToJson() => {
+  for (final e in _ownProgress.entries)
+    if (e.value > 0) '${e.key}': e.value,
+};
+
+void achievementsFromJson(Map<String, dynamic> j) {
+  for (final a in achievements) {
+    if (a.badgeId != null) continue;
+    final v = j['${a.id}'];
+    _ownProgress[a.id] = v is num ? v.toInt().clamp(0, a.total) : 0;
+  }
+}
+
+/// Back to a new learner (settings «إعادة ضبط التقدم»).
+void resetAchievements() => achievementsFromJson(const {});
 
 /// Review aid `?demo=1`: the old mock progress.
 void loadAchievementsDemo() {

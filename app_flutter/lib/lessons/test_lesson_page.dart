@@ -18,6 +18,7 @@ import 'reading_lesson_page.dart' show readingStartLight;
 import 'practice_part.dart';
 import 'test_data.dart';
 import '../gamification/points.dart';
+import '../gamification/progress_rewards.dart';
 
 /// Review aids (screen 10): `?testQ=4` opens question 4 (0-based; the earlier
 /// ones answered right), `?testPick=1,2` selects those options,
@@ -567,6 +568,7 @@ class _TestLessonPageState extends State<TestLessonPage>
       'اختبار: ${widget.lesson.title}',
       source: ActivitySource.test,
     );
+    if (run.score >= 100) countFullScoreTest(); // M11
     final choice =
         await _shell.currentState?.finish(
           LessonEndResult(

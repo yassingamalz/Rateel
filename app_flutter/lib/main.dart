@@ -8,6 +8,7 @@ import 'achievements/achievements_flow.dart';
 import 'achievements/achievements_screen.dart';
 import 'achievements/level_screen.dart';
 import 'gamification/points.dart';
+import 'gamification/progress_rewards.dart';
 import 'challenges/challenge_data.dart';
 import 'coming_soon/coming_soon_screen.dart';
 import 'core/app_settings.dart';
@@ -210,6 +211,8 @@ Future<void> _initialize(BuildContext context) async {
   await PracticeStore.load();
   // Daily challenges of another day (or `?today=`): a new path.
   syncChallengeDay();
+  // Badges and achievements follow the progress (streak loaded now).
+  updateRewardsFromProgress();
   await HelpStore.load();
   // Review aid (screen 23): `?textScale=1.2` tries the text size setting.
   final ts = double.tryParse(reviewParams['textScale'] ?? '');

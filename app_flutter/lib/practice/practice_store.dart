@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../challenges/challenge_data.dart';
 import '../core/review.dart';
+import '../gamification/progress_rewards.dart';
 
 /// Daily practice (screen 31) saved on the device: the days with a completed
 /// practice, the day the reminder popup was last shown and the first day of
@@ -110,6 +111,7 @@ class PracticeStore {
     }
     _publish();
     _save();
+    updateRewardsFromProgress(); // M06, days in a row
   }
 
   static Future<void> load() async {

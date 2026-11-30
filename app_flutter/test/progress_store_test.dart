@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:rateel/core/app_settings.dart';
@@ -7,6 +8,7 @@ import 'package:rateel/badges/badge_data.dart';
 import 'package:rateel/challenges/challenge_data.dart';
 import 'package:rateel/courses/course_data.dart';
 import 'package:rateel/gamification/points.dart';
+import 'package:rateel/gamification/progress_rewards.dart';
 import 'package:rateel/practice/practice_store.dart';
 import 'package:rateel/lessons/lesson_data.dart';
 import 'package:rateel/units/unit_data.dart';
@@ -144,5 +146,35 @@ void main() {
     challengesDay = yesterday;
     syncChallengeDay();
     expect(challengesDone.value, 0);
+  });
+
+  test('badges and achievements follow the real progress (from zero)', () {
+    final unit0 = unitsOf(0)[0].id;
+    final n = lessonsOf(unit0).length;
+    setLessonsDone(unit0, n);
+    updateRewardsFromProgress();
+    expect(badgeProgress[1], math.min(n, 5));
+    expect(badgeProgress[5], n);
+    // Celebrated on 27 later; the reward is paid once.
+    if (n >= 5) {
+      expect(isEarned(badges[0]), isTrue);
+      expect(badgeCelebrations.containsKey(1), isTrue);
+      final p = userPoints.value;
+      updateRewardsFromProgress();
+      expect(userPoints.value, p);
+    }
+    // Restored from the saved JSON with the pending celebration.
+    final raw = jsonEncode(ProgressStore.snapshot());
+    AppSettings.resetProgress();
+    expect(badgeProgress[1], 0);
+    expect(badgeCelebrations, isEmpty);
+    ProgressStore.restore(jsonDecode(raw) as Map<String, dynamic>);
+    expect(badgeProgress[1], math.min(n, 5));
+  });
+
+  test('a full-score test counts for M11', () {
+    countFullScoreTest();
+    countFullScoreTest();
+    expect(badgeProgress[11], 2);
   });
 }

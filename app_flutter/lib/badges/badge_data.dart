@@ -166,19 +166,49 @@ void setBadgeProgress(int id, int value) {
   final b = badges.where((e) => e.id == id).firstOrNull;
   if (b == null) return;
   final was = isEarned(b);
+  final before = shareOf(b);
   badgeProgress[id] = value.clamp(0, b.total);
   if (!was && isEarned(b)) {
     awardPoints(b.rewardPoints, 'وسام ${b.name}', kind: PointsKind.bonus);
+    // Earned away from screen 27: its celebration plays when 27 opens (or at
+    // once if it is open), from the progress it had.
+    if (!celebrating) {
+      badgeCelebrations[id] = before;
+      badgeEarned.value = id;
+    }
   }
   _recount();
   onBadgesChanged?.call();
 }
+
+/// True while screen 27 itself completes a badge (its own celebration).
+bool celebrating = false;
+
+/// Badges earned but not celebrated yet on screen 27: id → the share the
+/// medal had before (where its fill starts). Saved with the progress.
+final Map<int, double> badgeCelebrations = {};
 
 /// Saved form: `{id: progress}`.
 Map<String, int> badgesToJson() => {
   for (final e in badgeProgress.entries)
     if (e.value > 0) '${e.key}': e.value,
 };
+
+/// Saved form of [badgeCelebrations].
+Map<String, double> celebrationsToJson() => {
+  for (final e in badgeCelebrations.entries) '${e.key}': e.value,
+};
+
+void celebrationsFromJson(Map<String, dynamic> j) {
+  badgeCelebrations.clear();
+  j.forEach((k, v) {
+    final id = int.tryParse(k);
+    if (id != null && v is num) badgeCelebrations[id] = v.toDouble();
+  });
+  if (badgeCelebrations.isNotEmpty) {
+    badgeEarned.value = badgeCelebrations.keys.first;
+  }
+}
 
 void badgesFromJson(Map<String, dynamic> j) {
   for (final b in badges) {
@@ -189,7 +219,11 @@ void badgesFromJson(Map<String, dynamic> j) {
 }
 
 /// Back to a new learner (settings «إعادة ضبط التقدم»).
-void resetBadges() => badgesFromJson(const {});
+void resetBadges() {
+  badgesFromJson(const {});
+  badgeCelebrations.clear();
+  badgeEarned.value = null;
+}
 
 /// Review aid `?demo=1`: the old mock progress (4 earned, M05 34/50…).
 void loadBadgesDemo() {

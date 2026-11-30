@@ -9,6 +9,8 @@ import '../gamification/points.dart';
 import '../lessons/lesson_data.dart';
 import '../units/unit_data.dart';
 import 'review.dart';
+import '../gamification/progress_rewards.dart';
+import '../achievements/achievement_data.dart';
 
 /// The learner's progress saved on the device (owner, 2026-11-27): the course
 /// in progress and the course bars, the units of every course, the lessons
@@ -61,6 +63,8 @@ class ProgressStore {
       if (raw == null) return;
       restore(jsonDecode(raw) as Map<String, dynamic>);
     } catch (_) {}
+    // Progress made before the badges followed it counts too.
+    updateRewardsFromProgress();
   }
 
   /// The progress as saved (also used by the tests).
@@ -72,6 +76,8 @@ class ProgressStore {
     'points': userPoints.value,
     'ledger': [for (final a in pointsLedger.value) a.toJson()],
     'badges': badgesToJson(),
+    'celebrate': celebrationsToJson(),
+    'achievements': achievementsToJson(),
     'challenges': challengesToJson(),
   };
 
@@ -105,6 +111,10 @@ class ProgressStore {
     ];
     final b = json['badges'];
     badgesFromJson(b is Map<String, dynamic> ? b : const {});
+    final cel = json['celebrate'];
+    celebrationsFromJson(cel is Map<String, dynamic> ? cel : const {});
+    final ach = json['achievements'];
+    achievementsFromJson(ach is Map<String, dynamic> ? ach : const {});
     final ch = json['challenges'];
     challengesFromJson(ch is Map<String, dynamic> ? ch : const {});
     _finishInterrupted();
@@ -138,11 +148,19 @@ class ProgressStore {
   }
 
   static void save() {
+    // Badges and achievements follow the progress (they may save again).
+    if (!_updating) {
+      _updating = true;
+      updateRewardsFromProgress();
+      _updating = false;
+    }
     if (_review) return;
     _prefs?.setString(_key, jsonEncode(snapshot()));
   }
 
   /// Settings «إعادة ضبط التقدم».
+  static bool _updating = false;
+
   static void clear() {
     if (_review) return;
     _prefs?.remove(_key);
