@@ -59,6 +59,14 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       activities between them (Angular prototype `guided-lesson`, references `15…21-lezione-guidata-*.webp`); today covered by
       07 + 08 + 10 + 22. Owner's preview on `flutter/15-21-guided-lesson` (APK 1.0.445, from an old `master`, outside the
       process: no plan, verification or critic).
+- [ ] **Icon standardisation, whole app** (owner, 2026-11-30, after the flat icons of 13 / 29): one icon style for every screen.
+      Today the app mixes several families: line SVG icons of the rail / tabs (`ui/nav/`), small `ui/glyphs/` (lock, star, play,
+      check), flat one-colour PNGs (`ui/glyphs/flat/`, new), white icons on magenta (`ui/icons_white/`, 33), gold 3D-ish icons
+      (`ui/icons/`, 28: flames, trophies, documents…), and per-screen icon art (13 achievements, 14 glyphs). Plan when the owner says:
+      (1) inventory sheet of every icon on its screen, grouped by family; (2) the owner picks the family (likely the flat one-colour
+      silhouettes, tinted per theme, for small UI icons; keep illustrated art only for big emblems: medals, course emblems, mosque);
+      (3) ChatGPT prompts in batches (PNG, white on transparent, as I1 / I2), cleaned with `flat-icons.py`, into the shared library;
+      (4) swap screen by screen, re-capture on the review page. Fits with the flames redesign (F1 / F2) and the image weight study.
 - [ ] **Asset standardisation** (owner, 2026-11-26): the references' header assets (mosque, crescent + star, calendar,
       arch, divider) are candidates to regenerate once for the whole app: `ASSET-STYLE-COMPARISON.md`, `ASSETS.md`.
 - [ ] **Style conflicts** to decide at the end of the project, one choice for the whole app: `STYLE-CONFLICTS.md`.
