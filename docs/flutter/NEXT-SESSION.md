@@ -34,7 +34,7 @@ first: docs conflict only by appended rows).
    long press that completes) only in review builds; **E4** text size 110% on 03 course cards and 14; **E5** challenges
    «practice / recitation» of 12 open 09 (after PR #78).
 4b. **Title ribbon and 11 / 27 redesigns** (owner 2026-11-29/30, `BACKLOG.md` App-wide): the **13 level page already has the
-   correct ribbon reference**; recreate it as a vector (dark + light), wire it in `LeaderRibbon` on the screens the owner names
+   correct ribbon reference**, and **the whole top part (header) of those screens follows the level page too** (owner 2026-11-30); recreate the ribbon as a vector (dark + light), wire it in `LeaderRibbon` on the screens the owner names
    (points, leaderboard 11, badges 27…), then the 11 / 27 redesigns. Plan and the owner's yes first, on a new branch from `master`.
 5. **Light-theme leftovers** (`BACKLOG.md` «App-wide»): flames redesigned as SVG; ribbon title as on 27 on every screen; splash 01
    light (later); 07 arch still dark green; course-card lock disc and side-menu caps; 12's cream trophy glyph on the cream tile;

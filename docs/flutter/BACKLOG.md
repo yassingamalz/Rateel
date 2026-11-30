@@ -15,7 +15,8 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       (owner 2026-11-28, `flutter/24-29-fixes`).
 
 ## App-wide
-- [ ] **New title ribbon, dark + light, one style for 11, 27 and the 13 level page** (owner 2026-11-29; the light theme is merged: on a new branch from `master`; **the level page of 13 already has the correct reference**, the owner says which screens get it):
+- [ ] **New title ribbon, dark + light, one style for 11, 27 and the 13 level page** (owner 2026-11-29; the light theme is merged: on a new branch from `master`; **the level page of 13 already has the correct reference**, the owner says which screens get it). **Not only the ribbon: the whole top part (header) of those screens moves toward the
+      13 level page** (owner 2026-11-30: band, title, ornaments and spacing above the content as on the level page):
       1. crop the ribbon from `screens/13-achievements/redesign-d-level-{dark,light}.webp` (and check it against the 11 / 27
          redesigns `redesign-2026-11-28-*`); 2. ChatGPT prompt «recreate exactly, empty band», **vector SVG** (flat shapes +
          gradients, no filters); 3. owner generates; 4. key / clean, shared library `docs/design-assets/` + `ASSETS.md`;
