@@ -7,7 +7,11 @@
 Review page republished with the new captures (5 new states to approve). APK: review build, **not sent** (owner, 2026-11-30).
 E5 waits for PR #78.
 
+Later the same day: the owner's marks of the review page fixed (03 pill, 02 «؟», 07 light, 13 detail light, 25 arrows + swipe,
+30 light avatars; `DECISIONS.md`), re-captured, verdicts reset to «to review». Flames: prompts F1 / F2 in `prompts/flames/`.
+
 **Open questions to the owner (2026-11-30)**
+- 12 light «bottom selector»: which element? (`12d-light`, same bottom, was approved after the note.)
 - Lesson challenges of 12: complete the open «lesson» challenge automatically when any lesson is finished (as practice does)?
 - Leaderboard 11 / profile 29: read the real points (the user row would drop to the bottom of the mock list) or keep the mock
   until a backend exists?
