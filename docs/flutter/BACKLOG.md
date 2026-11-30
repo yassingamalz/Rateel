@@ -15,6 +15,16 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       (owner 2026-11-28, `flutter/24-29-fixes`).
 
 ## App-wide
+- [ ] **New title ribbon, dark + light, one style for 11, 27 and the 13 level page** (owner 2026-11-29; the light theme is merged: on a new branch from `master`; **the level page of 13 already has the correct reference**, the owner says which screens get it):
+      1. crop the ribbon from `screens/13-achievements/redesign-d-level-{dark,light}.webp` (and check it against the 11 / 27
+         redesigns `redesign-2026-11-28-*`); 2. ChatGPT prompt «recreate exactly, empty band», **vector SVG** (flat shapes +
+         gradients, no filters); 3. owner generates; 4. key / clean, shared library `docs/design-assets/` + `ASSETS.md`;
+      5. wire it in `LeaderRibbon` (asset per theme), retune the title curve / centre / size on the new band (measure band
+         centre vs text centre, as on 13), check 11, 27 and 13 together in both themes; 6. comparison sheets, critic only if
+         the owner says yes.
+- [ ] **Build the 11 and 27 redesigns** (ChatGPT set of 2026-11-28, dark + light) on a new branch from `master`: layout, rows,
+      medals, tabs, side panel as the references; 11 keeps the approved tabs «الأصدقاء / المنطقة» unless the owner chooses the
+      redesign's «هذا الأسبوع / هذا الشهر» (ask). Plan first, owner's yes before code.
 - [x] **Light theme for the whole app** (owner, 2026-11-28): **done and approved 2026-11-29** on `flutter/light-theme`
   (`LIGHT-THEME.md` §0). Leftovers below.
   - [ ] (owner 2026-11-29) **Flames to redesign**: the streak flames (`icons/flame_gold_*`, 03 chip, 12 capsule, other screens)
