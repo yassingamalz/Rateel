@@ -4,7 +4,7 @@ One list of the work left for later, so nothing is forgotten. Add a line here (w
 something is postponed; remove it (and log it in `DECISIONS.md`) when it is done. Details live in the linked files.
 
 ## Screen 12, daily challenges (approved 2026-11-26)
-- [ ] **Back gesture not intuitive** (owner, 2026-11-26; **decided 2026-11-30, decision page r2: no button, a small animated arrow shows the swipe the first 2 times**): today the finger dragged to the right closes 12 (plus Android
+- [x] **Back gesture not intuitive** (owner, 2026-11-26; **decided 2026-11-30, decision page r2: no button, a small animated arrow shows the swipe the first 2 times**; **built 2026-11-30**, owner to see): today the finger dragged to the right closes 12 (plus Android
       back and the courses icon of the rail). Find a clearer way back, still without a button if possible.
 - [ ] **Wire the challenges to real progress** (plan Q3; **2026-11-30**: saved with the day and reset at midnight (E2), practice completed by the daily practice, **lesson completed by any finished lesson, repeats included** (owner, decision page); **still open: recitation → 09**): complete a challenge when the user comes back having done
       its activity (lesson, practice, recitation); reset the path at midnight; save challenges and streak; streak +1
@@ -174,7 +174,7 @@ state not listed below is **approved** (dark and light), including 13 (all tabs,
       challenges; notifications package, Android permission, time from 23.
 - [x] **Light side rail** (owner, 2026-11-28; **done 2026-11-29** with the light theme of the whole app, PR #84): when the theme is light the side rail (04) must become light too (31-A light
       reference: cream tiles, brown icons, gold active disc); today it stays dark on every screen.
-- [ ] **Rail count bubbles (owner 2026-11-30, r2): remove the mock counts, keep only real ones** (earned badges; daily challenges left).
+- [x] **Rail count bubbles (owner 2026-11-30, r2): remove the mock counts, keep only real ones** — done 2026-11-30 (practice of today, earned badges).
 - [ ] Rail redesign with the owner's white icons, headphones for «التدريب», no count bubbles (31 reference; owner
       2026-11-28 Q2: rail 04 kept for now).
 - [ ] **Light background A1** of 31 (light version of the 14 background): today the light theme uses the light background of
@@ -260,7 +260,7 @@ Placeholders to replace before release:
 - [ ] **Mock data**: name, avatar, city, points, lessons, rank (leaderboard user), streak (12), starting level «مبتدئ»
       (30 onboarding). Wire to the saved profile (30) and real progress; points and level with 13.
 - [x] Light theme of the side rail (done 2026-11-29, PR #84).
-- [ ] Edit name / avatar (not in the reference): **owner 2026-11-30 (r2): tapping the identity card opens the same name / avatar choice as 30**.
+- [x] Edit name / avatar: **already built 2026-11-28** (tap on the identity card opens step A of 30 prefilled); confirmed by the owner 2026-11-30 (r2).
 - [ ] Critic of 29 (phone only, ask the owner first).
 
 ## Screen 13, achievements (redesign v2 **merged into `master` 2026-11-29** with the light theme; owner's phone verdict pending)

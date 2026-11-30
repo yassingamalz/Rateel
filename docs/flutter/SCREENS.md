@@ -45,7 +45,7 @@ Remember to connect these to real data (backend or app progress) before release.
 | 22 Listening lesson | two mock lessons: the rule lesson «الاستماع: الغنة» (سورة الناس 1–6 + الكوثر 1, then 3 questions) and the quiz «اختبار الاستماع» (الكوثر, 5 questions); Husary, 9 ayat bundled, word times by hand, placed in the unit «النون المشددة» (no lessons in the data) | `app_flutter/assets/data/listening/`, `lib/lessons/lesson_data.dart` (`_mockLessons`) |
 | 27 Badges | the 12 badges (names, requirements, rewards chosen by Claude), their progress (4 earned, M05 34/50…) live in memory only; the celebration is played by `badgeEarned` (review aid `?earn=5`) | `app_flutter/lib/badges/badge_data.dart` |
 | 13 Achievements | points (511), the 5 achievements' progress, the points ledger, rarity of the badges, the level reward (1K × level) live in memory only | `app_flutter/lib/gamification/points.dart`, `lib/achievements/achievement_data.dart` |
-| 04 Side nav | the counts in the rail/menu (30, 114, 2, 15, 5, 3) are the reference's demo values | `app_flutter/lib/nav/nav_items.dart` |
+| 04 Side nav | ~~the counts in the rail/menu (30, 114, 2, 15, 5, 3) are the reference's demo values~~ since 2026-11-30 only real counts (practice of today, earned badges) | `app_flutter/lib/nav/nav_items.dart` |
 
 ## Data problems found (fix in the lesson data before release)
 | Where | Problem |
