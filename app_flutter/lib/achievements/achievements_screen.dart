@@ -942,31 +942,33 @@ class _PagerState extends State<_Pager> {
                 ),
               ),
             ),
-            // «‹» at the left = next page.
-            Positioned(
-              left: u * (widget.arrowLeftCx - 4.0),
-              top: midY - u * 4.0,
-              width: u * 8.0,
-              height: u * 8.0,
-              child: _Arrow(
-                u: u,
-                pointsLeft: true,
-                enabled: _page < _pages - 1,
-                onTap: () => _go(_page + 1),
+            // «‹» at the left = next page (no arrows while the list is empty).
+            if (widget.count > 0)
+              Positioned(
+                left: u * (widget.arrowLeftCx - 4.0),
+                top: midY - u * 4.0,
+                width: u * 8.0,
+                height: u * 8.0,
+                child: _Arrow(
+                  u: u,
+                  pointsLeft: true,
+                  enabled: _page < _pages - 1,
+                  onTap: () => _go(_page + 1),
+                ),
               ),
-            ),
-            Positioned(
-              right: u * (widget.arrowRightCx - 4.0),
-              top: midY - u * 4.0,
-              width: u * 8.0,
-              height: u * 8.0,
-              child: _Arrow(
-                u: u,
-                pointsLeft: false,
-                enabled: _page > 0,
-                onTap: () => _go(_page - 1),
+            if (widget.count > 0)
+              Positioned(
+                right: u * (widget.arrowRightCx - 4.0),
+                top: midY - u * 4.0,
+                width: u * 8.0,
+                height: u * 8.0,
+                child: _Arrow(
+                  u: u,
+                  pointsLeft: false,
+                  enabled: _page > 0,
+                  onTap: () => _go(_page - 1),
+                ),
               ),
-            ),
             if (_pages > 1)
               Positioned(
                 left: 0,
@@ -1934,7 +1936,7 @@ class _SummaryTile extends StatelessWidget {
                       Directionality(
                         textDirection: TextDirection.ltr,
                         child: Text(
-                          '${spent ? '-' : '+'}$value',
+                          value == 0 ? '0' : '${spent ? '-' : '+'}$value', // new learner: «0», no sign
                           style: readex(
                             u * 5.5,
                             weight: 720,
