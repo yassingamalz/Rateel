@@ -15,11 +15,14 @@ Decision page https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD: r6 answered (`p
 ## Prompt to start the next session
 ```
 Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
-docs/flutter/NEXT-SESSION.md (prima sezione), BACKLOG.md e SCREENS.md. Controlla la modalità GitHub (A o B). Chiedimi il
-verdetto sull'APK 1.0.741, poi procedi con la lista priorità della pagina decisioni
-(https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD) sul branch ccr-107e9b9f-zy5v6w (o uno nuovo da master se è già unito). Se ho già approvato domande
-sulla pagina di approvazione (https://claude.ai/artifact/YRv6PM5ir9raEKUYsp4dNV), applica le mie scelte alla banca. La 09
-(PR #78) solo dopo il mio verdetto sul telefono. Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
+docs/flutter/NEXT-SESSION.md (prima sezione), BACKLOG.md e SCREENS.md. Controlla la modalità GitHub (A o B) e se la PR #102 è
+già in master. Poi fammi il quadro di cosa manca in tutto il progetto, non solo l'app: app Flutter (schermate, voci aperte del
+backlog, PR aperte, 09 sul telefono), contenuti (banca domande e pagina di approvazione
+https://claude.ai/artifact/YRv6PM5ir9raEKUYsp4dNV), lezioni video e micro-storie (branch lesson-production e
+docs/stories-episode-catalog-20261123) e la preparazione per i 7 giorni illimitati di Higgsfield (BACKLOG «AI video
+subscription»). Mettilo sulla pagina decisioni (https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD), stesso stile, con le
+schermate, raggruppato, la tua proposta di ordine e le domande per me. Non cambiare codice finché non ti dico cosa fare.
+Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
 ```
 
 ---
