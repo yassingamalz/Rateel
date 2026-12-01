@@ -1,4 +1,36 @@
-# Next session (from 2026-11-30 night: round 4 done — bank tests per course, 3 new courses)
+# Next session (from 2026-12-01: PR #101 merged, M07 / M10 / video sections, decision page round 5)
+
+**State.** `master` has PR #101 (merged 2026-12-01, owner's request). Branch **`ccr-107e9b9f-zy5v6w`** (from `master` 7c07c5b,
+pushed, no PR): badges M07 (right ghunna answers) and M10 (repeated lessons) on real progress, video sections read from the
+lesson data (`Lesson.sections`, none has them yet); logic only, no visual change. analyze clean, 70 tests pass. No APK.
+Approval page of the bank: **no verdict saved** (db `verdicts` empty), nothing applied. PR #78 (09) waits for the phone verdict.
+Decision page https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD **round 5** (db **`plan/r5`**; r4 `plan/r4`…), plans waiting for
+the owner's yes before any visual work: (1) help 28 for 07 / 10 / 22 / 31 (controls + Arabic tip texts on the page),
+(2) texts of 08 help pages 2–3, (3) 07 title over the video in light (brown on dark video; proposed cream with shadow in both
+themes), (4) close the light leftovers already solved (L3 lock, L2 menu, 12 trophy) and keep 07 arch / 31 A1 / 14 panel as asset
+items, (5) screen sizes (6 sizes + text 90/110 %, dark + light) then golden tests, (6) image weight (decode at display size,
+resize oversized sources, precache; before/after captures), (7) order of the new courses 13–15.
+
+**Next**
+1. Read `plan/r5` (answers, notes, order). If nothing is saved and the owner says «vai», use the «consiglio» answers and say so.
+2. Build what was approved, in the owner's order; captures for the owner before APK; ask before any critic.
+3. Approval page verdicts → `docs/content/approvals.json` → `build_bank.py --assets` when the owner has approved questions.
+4. 09 (PR #78) only after the owner's phone verdict; then E5 and M09 (recordings).
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione), BACKLOG.md e SCREENS.md. Controlla la modalità GitHub (A o B). Leggi le mie
+risposte del quinto giro sulla pagina decisioni (https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD, db plan/r5) e procedi con
+quello che ho approvato, nel mio ordine, sul branch ccr-107e9b9f-zy5v6w (o uno nuovo da master se è già unito). Se ho già
+approvato domande sulla pagina di approvazione (https://claude.ai/artifact/YRv6PM5ir9raEKUYsp4dNV), applica le mie scelte alla
+banca. La 09 (PR #78) solo dopo il mio verdetto sul telefono. Chiedimi prima di lanciare il critic. Parlami in italiano,
+documenti in inglese.
+```
+
+---
+
+## Archive: Next session (from 2026-11-30 night: round 4 done — bank tests per course, 3 new courses)
 
 **State.** Branch **`ccr-c53a137b-cuz67c`** (pushed, **no PR**; everything after `master` b315bdd): real rail counts, 12 back hint
 (below the tiles), notifications (two a day), suggested course, **content bank in the tests** (`bank-test-<n>` in every assessment

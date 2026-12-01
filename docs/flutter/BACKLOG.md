@@ -40,12 +40,14 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
   - [ ] (owner 2026-11-29) **07 arch** still dark green inside in light: fix later (asset L4 or code).
   - [x] (done 2026-11-30) (owner 2026-11-29) **Ribbon of 11 / 27** in light: 13's `ribbon_light.webp` after the merge of 13.
   - [ ] Still dark in light: lock disc of the course cards (L3), side-menu caps hidden (L2), 12's cream trophy glyph barely
-    visible on the cream locked tile (brown glyph versions?).
+    visible on the cream locked tile (brown glyph versions?). **2026-12-01: all three look solved in today's captures; owner asked
+    (decision page r5) to close them.** New: the **07 lesson title over the video** uses the light brown ink on the dark video
+    (hard to read); proposed cream with shadow in both themes (r5 Q3).
 - [ ] **Future direction** (owner, 2026-11-28): after the app is built, (1) an **AI model that recognises the recitation
   automatically** (09), (2) **building the lessons**, the fundamental thing: real content for every lesson type.
 - [ ] **Screen 28, help / tips overlay**: **v1 built on `flutter/28-help-overlay`** (2026-11-28, reading lesson 08, dark + light,
       «؟» in the 02 pause menu; `screens/28-help-overlay.md` «Build v1»). Still open: owner's phone check, texts of pages 2–3,
-      conflicts H1–H4, pages for 07 / 10 / 22 / 31, critic (ask first). Earlier notes (owner 2026-11-27: future improvement). Reference `screens/28-help-overlay/reference.webp`,
+      conflicts H1–H4, pages for 07 / 10 / 22 / 31 (**plan on the decision page round 5, 2026-12-01**: controls and Arabic tip texts per lesson type, waiting for the owner's yes), critic (ask first). Earlier notes (owner 2026-11-27: future improvement). Reference `screens/28-help-overlay/reference.webp`,
       notes `screens/28-help-overlay.md`. Owner's answers: shown the **first time** each lesson type opens, then remembered
       (saved); reopened by a small **«؟» button**, a third item «؟ كيف تستخدم الدرس» in the **02 pause menu** next to back / restart (owner 2026-11-27); which lesson first: later
       (it serves every lesson type). Fix of the reference: each tip must describe the control it points at.
