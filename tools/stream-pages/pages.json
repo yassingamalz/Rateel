@@ -37,21 +37,25 @@
   "doc": "answers/r1",
   "md": "docs/flutter/next-steps/screens.md",
   "intro": [
-   "Il filone <b>attivo</b>: le schermate rimaste «per il futuro» le facciamo adesso. Qui vedi cosa manca, i riferimenti e le scelte da fare. Per ogni schermata: piano con le immagini, il tuo «sì», poi il lavoro visivo; il critic solo se lo chiedi.",
-   "Le PR #102, #105, #104 e #100 sono unite in master (1 dicembre)."
+   "Il filone <b>attivo</b>: le schermate rimaste «per il futuro» le facciamo adesso. Per ogni schermata: piano con le immagini, il tuo «sì», poi il lavoro visivo; il critic solo se lo chiedi.",
+   "<b>2 dicembre:</b> ho confrontato l'app di oggi (master, telefono 884×411) con <b>tutti</b> i riferimenti: sotto ogni coppia riferimento | app. Le risposte di questa pagina non risultavano ancora salvate: scegli e premi «Salva»."
   ],
   "stats": [
    [
     "24",
-    "schermate approvate in master, scuro e chiaro"
+    "schermate approvate in master, scuro e chiaro, uguali ai riferimenti"
    ],
    [
     "1",
-    "schermata fatta e da provare: la 09"
+    "schermata fatta e da provare sul telefono: la 09"
    ],
    [
-    "7",
-    "schermate della lezione guidata 15–21 da fare"
+    "7 + 15",
+    "riferimenti della lezione guidata (15–21 e la serie della lezione 10.1)"
+   ],
+   [
+    "2",
+    "voci del menu che aprono ancora «in arrivo»: القرآن e الشهادات"
    ],
    [
     "≈ 470",
@@ -76,6 +80,11 @@
       "d",
       "09 recitazione, sul branch flutter/09-on-102",
       "APK mandato"
+     ],
+     [
+      "d",
+      "Confronto di tutta l'app con i riferimenti",
+      "2 dicembre, sotto"
      ]
     ]
    ],
@@ -85,27 +94,52 @@
      [
       "w",
       "09: tua prova sul telefono",
-      "poi PR, sfida 12 → 09, medaglia M09"
+      "domanda 2; poi PR, sfida 12 → 09, medaglia M09"
      ],
      [
       "y",
-      "15–21 lezione guidata (7 schermate)",
-      "domande 2–3"
+      "15–21 lezione guidata",
+      "domande 3–4"
      ],
      [
       "y",
       "Tipi di domanda nuovi nella 10",
-      "domanda 4"
-     ],
-     [
-      "y",
-      "Stati senza rete ed errori",
       "domanda 5"
      ],
      [
       "y",
-      "Schermate nuove da introdurre",
+      "Stati senza rete ed errori",
       "domanda 6"
+     ],
+     [
+      "y",
+      "Schermate nuove da introdurre",
+      "domanda 7"
+     ]
+    ]
+   ],
+   [
+    "Trovato nel confronto",
+    [
+     [
+      "y",
+      "Profilo 29: utente nuovo con 0 punti ma «الترتيب 15»",
+      "il posto viene dalla classifica finta"
+     ],
+     [
+      "y",
+      "Sfide 12: la sfida di ascolto ha il microfono, nel riferimento le cuffie",
+      ""
+     ],
+     [
+      "w",
+      "07: il video della lezione 1 è un episodio sul «الإقلاب»",
+      "dato sbagliato, serve il video vero (filone video)"
+     ],
+     [
+      "y",
+      "Menu: «القرآن» e «الشهادات» aprono ancora la 14 «in arrivo»",
+      "domanda 7"
      ]
     ]
    ],
@@ -126,6 +160,11 @@
       "y",
       "Icona regalo della 13; pannello 14 marrone nel chiaro",
       ""
+     ],
+     [
+      "y",
+      "Icona cuffie per «التدريب» nella barra laterale",
+      "oggi microfono"
      ],
      [
       "l",
@@ -166,6 +205,35 @@
     ]
    },
    {
+    "id": "r09",
+    "sec": "09 recitazione",
+    "t": "La 09 sul telefono: com'è andata?",
+    "shots": [
+     {
+      "src": "cmp/09.jpg",
+      "cap": "09: riferimento (sinistra) | app (destra), scuro e chiaro"
+     }
+    ],
+    "cosa": "La 09 è fatta sul branch flutter/09-on-102 e l'APK «1.0.741-09-recitazione» te l'ho mandato. Manca il tuo giudizio dal telefono: registrazione, riascolto, il lettore che recita il versetto.",
+    "perche": "Con il tuo sì apro la PR, collego la sfida «recitazione» della 12 alla 09 (oggi apre «in arrivo») e faccio muovere la medaglia M09.",
+    "o": [
+     [
+      "ok",
+      "Va bene: apri la PR e collega 12 e M09",
+      "",
+      1
+     ],
+     [
+      "fix",
+      "Ci sono cose da correggere (scrivile nella nota)"
+     ],
+     [
+      "notyet",
+      "Non l'ho ancora provata"
+     ]
+    ]
+   },
+   {
     "id": "guided",
     "sec": "Lezione guidata 15–21",
     "t": "La lezione guidata come «lettore» dei copioni delle 66 lezioni?",
@@ -200,7 +268,7 @@
       "cap": "21 riepilogo"
      }
     ],
-    "cosa": "I 7 riferimenti (scorri a destra) hanno gli stessi passi dei 66 copioni dei video: inizio, definizione, punti, confronto, ascolto, quiz, riepilogo. Propongo una sola schermata-lettore che legge quei copioni e li mostra passo per passo: chi studia tocca «متابعة», ascolta il versetto e risponde davvero al quiz. Ogni lezione avrebbe così due versioni dalla stessa fonte: il video e la lezione guidata.",
+    "cosa": "I riferimenti 15–21 e la serie 10.1 hanno gli stessi passi dei 66 copioni dei video (11 tipi: inizio, definizione, punti, confronto, ascolto, quiz, riepilogo, livelli, lettere, trasforma, dividi). Propongo una sola schermata-lettore che legge quei copioni e li mostra passo per passo: chi studia tocca «متابعة», ascolta il versetto e risponde davvero al quiz. Ogni lezione avrebbe due versioni dalla stessa fonte: il video e la lezione guidata.",
     "perche": "Niente contenuti scritti due volte; le correzioni dell'insegnante valgono per il video e per la lezione guidata insieme.",
     "o": [
      [
@@ -222,21 +290,29 @@
    {
     "id": "gstyle",
     "sec": "Lezione guidata 15–21",
-    "t": "Riferimenti visivi della lezione guidata",
+    "t": "Quali riferimenti per la lezione guidata?",
     "shots": [
      {
-      "src": "img/18.jpg",
-      "cap": "Riferimento 18 quiz (stile «glassy», come quelli già usati per l'app)"
+      "src": "cmp/g1521.jpg",
+      "cap": "15–21: i 7 riferimenti"
+     },
+     {
+      "src": "cmp/l101.jpg",
+      "cap": "Serie 10.1: 15 schermate, testo grande, barra a segmenti, narratore in basso"
      }
     ],
-    "cosa": "Questi riferimenti sono della stessa serie ChatGPT delle altre schermate dell'app: servono solo per la disposizione, colori e caratteri restano quelli dell'app (barra 02, pannelli ad arco, oro). C'è anche una variante «flat» sul branch lesson-production. Posso partire da questi o scrivere prompt nuovi con le schermate di oggi dell'app.",
-    "perche": "Decide se servono immagini nuove prima del piano.",
+    "cosa": "Ci sono due serie nello stesso stile: 15–21 (7 schermate, alcune vecchie: barra diversa) e la serie della lezione 10.1 (15 schermate, fatte da ChatGPT dalle schermate dell'app, testo grande, barra a segmenti, riga del narratore con «متابعة»). La 10.1 copre quasi tutti gli 11 tipi di passo dei copioni, anche il microfono. Restano dell'app colori, caratteri, barra 02 e pannelli.",
+    "perche": "Decide da quali immagini parte il piano; con la 10.1 non servono immagini nuove per partire.",
     "o": [
      [
-      "glassy",
-      "Parti da questi 7 riferimenti",
+      "l101",
+      "Parti dalla serie 10.1, 15–21 solo per i passi che mancano",
       "",
       1
+     ],
+     [
+      "glassy",
+      "Parti dai 7 riferimenti 15–21"
      ],
      [
       "flat",
@@ -307,25 +383,41 @@
     "sec": "Schermate nuove",
     "t": "Ci sono schermate da introdurre ancora?",
     "multi": true,
-    "shots": [],
-    "cosa": "Confrontando l'app con un'app di studio completa, mancano queste schermate (scegli quelle che vuoi; nessuna è necessaria per la prima versione): fine corso con attestato, pagina dei progressi e statistiche, ricerca di lezioni e regole, glossario delle regole del tajwīd, gestione dei download per l'uso senza rete, informazioni / fonti e crediti (il libro, i recitatori), invito a votare l'app.",
+    "shots": [
+     {
+      "src": "cmp/14.jpg",
+      "cap": "Oggi «القرآن» e «الشهادات» aprono questa pagina"
+     }
+    ],
+    "cosa": "Due voci del menu laterale aprono ancora la 14 «in arrivo»: «القرآن» (lettura del Corano) e «الشهادات» (attestati). Confrontando l'app con un'app di studio completa mancano anche: pagina dei progressi, ricerca, glossario delle regole, download per l'uso senza rete, informazioni / fonti e crediti, invito a votare l'app. Scegli quelle che vuoi; nessuna è necessaria per la prima versione.",
     "perche": "Se ne vuoi qualcuna, la aggiungo all'elenco delle schermate e le preparo con riferimenti nello stesso stile.",
     "o": [
      [
-      "cert",
-      "Fine corso con attestato",
-      "",
-      1
+      "quran",
+      "Lettore del Corano (voce «القرآن»)",
+      "Sure con i colori del tajwīd, tocco su una parola = regola; riusa la lettura 08 e l'audio della 22"
      ],
      [
-      "stats",
-      "Progressi e statistiche"
+      "cert",
+      "Attestati (voce «الشهادات»)",
+      "Attestato a fine corso / livello, da salvare e condividere",
+      1
      ],
      [
       "glossary",
       "Glossario delle regole",
       "Tutte le regole con colore, definizione ed esempio, aperte dalla 08",
       1
+     ],
+     [
+      "about",
+      "Informazioni, fonti e crediti",
+      "Serve anche per lo store: libro, recitatori, avviso AI",
+      1
+     ],
+     [
+      "stats",
+      "Progressi e statistiche"
      ],
      [
       "search",
@@ -336,16 +428,271 @@
       "Download per l'uso senza rete"
      ],
      [
-      "about",
-      "Informazioni, fonti e crediti",
-      "Serve anche per lo store: libro, recitatori, avviso AI",
-      1
-     ],
-     [
       "rate",
       "Invito a votare l'app"
      ]
     ]
+   },
+   {
+    "id": "fixes",
+    "sec": "Piccole correzioni",
+    "t": "Correggo le piccole cose trovate nel confronto?",
+    "multi": true,
+    "shots": [
+     {
+      "src": "cmp/29d.jpg",
+      "cap": "29: «الترتيب 15» con 0 punti"
+     },
+     {
+      "src": "cmp/12.jpg",
+      "cap": "12: sfida di ascolto con il microfono"
+     }
+    ],
+    "cosa": "Nel confronto ho trovato due incongruenze piccole: nel profilo un utente nuovo ha già il posto 15 in classifica (il posto viene dai dati finti della 11); nella 12 la sfida di ascolto ha l'icona del microfono, nel riferimento le cuffie. Anche la barra laterale usa il microfono per «التدريب», mentre il riferimento 31 ha le cuffie.",
+    "perche": "Sono correzioni di pochi minuti, ma cambiano quello che vedi: per questo chiedo prima.",
+    "o": [
+     [
+      "rank",
+      "Profilo: «—» al posto del 15 finché non c'è una classifica vera",
+      "",
+      1
+     ],
+     [
+      "headphones",
+      "Cuffie per la sfida di ascolto della 12",
+      "",
+      1
+     ],
+     [
+      "rail",
+      "Cuffie anche per «التدريب» nella barra laterale",
+      "",
+      1
+     ]
+    ]
+   }
+  ],
+  "compareTitle": "Confronto: riferimento (sinistra) | app oggi (destra)",
+  "compareLead": "Catture della build di master al formato del tuo telefono (884×411, come gli screenshot dell'APK). Le differenze già approvate da te (striscia dei giorni nella 03, risultati del test nella card, ascolto 22 in versione «regola», badge reali) non sono segnate come difetti. Tocca un'immagine per ingrandirla.",
+  "compare": [
+   {
+    "t": "03 Corsi",
+    "src": "cmp/03.jpg",
+    "s": "ok",
+    "n": "Uguale; in più la striscia dei giorni (tua scelta)."
+   },
+   {
+    "t": "04 Menu laterale",
+    "src": "cmp/04.jpg",
+    "s": "ok",
+    "n": "Uguale; contatori reali e voce impostazioni (tue scelte)."
+   },
+   {
+    "t": "05 Unità",
+    "src": "cmp/05.jpg",
+    "s": "ok",
+    "n": ""
+   },
+   {
+    "t": "06 Lezioni",
+    "src": "cmp/06.jpg",
+    "s": "ok",
+    "n": ""
+   },
+   {
+    "t": "07 Video: non disponibile",
+    "src": "cmp/07.jpg",
+    "s": "ok",
+    "n": ""
+   },
+   {
+    "t": "07 Video: in riproduzione",
+    "src": "cmp/07p.jpg",
+    "s": "gap",
+    "n": "Il video della lezione 1 è un episodio sul «الإقلاب» e le 3 sezioni sono finte: mancano i video veri (filone video)."
+   },
+   {
+    "t": "08 Lettura, scuro",
+    "src": "cmp/08d.jpg",
+    "s": "ok",
+    "n": ""
+   },
+   {
+    "t": "08 Lettura, chiaro",
+    "src": "cmp/08l.jpg",
+    "s": "ok",
+    "n": ""
+   },
+   {
+    "t": "10 Test: domanda",
+    "src": "cmp/10.jpg",
+    "s": "ok",
+    "n": ""
+   },
+   {
+    "t": "10 Test: risposta giusta",
+    "src": "cmp/10ok.jpg",
+    "s": "ok",
+    "n": ""
+   },
+   {
+    "t": "10 Test: risposta sbagliata",
+    "src": "cmp/10ko.jpg",
+    "s": "ok",
+    "n": ""
+   },
+   {
+    "t": "25 Risultati: superato",
+    "src": "cmp/25.jpg",
+    "s": "ok",
+    "n": "Risultati dentro la card (approvato da te il 26/11)."
+   },
+   {
+    "t": "25 Risultati: non superato",
+    "src": "cmp/25f.jpg",
+    "s": "ok",
+    "n": ""
+   },
+   {
+    "t": "11 Classifica",
+    "src": "cmp/11.jpg",
+    "s": "ok",
+    "n": "Dati ancora finti (15 giocatori)."
+   },
+   {
+    "t": "12 Sfide giornaliere",
+    "src": "cmp/12.jpg",
+    "s": "gap",
+    "n": "La sfida di ascolto ha il microfono invece delle cuffie."
+   },
+   {
+    "t": "13 Traguardi",
+    "src": "cmp/13.jpg",
+    "s": "ok",
+    "n": "Ridisegno v2 approvato."
+   },
+   {
+    "t": "13 Pagina del livello",
+    "src": "cmp/13l.jpg",
+    "s": "ok",
+    "n": ""
+   },
+   {
+    "t": "14 In arrivo",
+    "src": "cmp/14.jpg",
+    "s": "gap",
+    "n": "Si apre ancora da «القرآن» e «الشهادات»: due schermate vere mancano (domanda 7)."
+   },
+   {
+    "t": "22 Ascolto",
+    "src": "cmp/22.jpg",
+    "s": "ok",
+    "n": "Versione «regola» approvata."
+   },
+   {
+    "t": "24 Fine lezione, scuro",
+    "src": "cmp/24d.jpg",
+    "s": "ok",
+    "n": ""
+   },
+   {
+    "t": "24 Fine lezione, chiaro",
+    "src": "cmp/24l.jpg",
+    "s": "ok",
+    "n": ""
+   },
+   {
+    "t": "27 Badge",
+    "src": "cmp/27.jpg",
+    "s": "ok",
+    "n": ""
+   },
+   {
+    "t": "28 Aiuto",
+    "src": "cmp/28.jpg",
+    "s": "ok",
+    "n": ""
+   },
+   {
+    "t": "29 Profilo, scuro",
+    "src": "cmp/29d.jpg",
+    "s": "gap",
+    "n": "Utente nuovo: 0 punti, 0 lezioni ma «الترتيب 15» (posto preso dalla classifica finta)."
+   },
+   {
+    "t": "29 Profilo, chiaro",
+    "src": "cmp/29l.jpg",
+    "s": "gap",
+    "n": "Stesso «15»."
+   },
+   {
+    "t": "30 Benvenuto",
+    "src": "cmp/30a.jpg",
+    "s": "ok",
+    "n": ""
+   },
+   {
+    "t": "30 Livello",
+    "src": "cmp/30b.jpg",
+    "s": "ok",
+    "n": ""
+   },
+   {
+    "t": "30 Obiettivo, scuro",
+    "src": "cmp/30c.jpg",
+    "s": "ok",
+    "n": ""
+   },
+   {
+    "t": "30 Obiettivo, chiaro",
+    "src": "cmp/30cl.jpg",
+    "s": "ok",
+    "n": ""
+   },
+   {
+    "t": "31 Pratica quotidiana, scuro",
+    "src": "cmp/31.jpg",
+    "s": "ok",
+    "n": "Icona della barra: microfono, nel riferimento cuffie (resto piccolo)."
+   },
+   {
+    "t": "31 Pratica, chiaro",
+    "src": "cmp/31l.jpg",
+    "s": "ok",
+    "n": ""
+   },
+   {
+    "t": "31 Promemoria",
+    "src": "cmp/31r.jpg",
+    "s": "ok",
+    "n": ""
+   },
+   {
+    "t": "23 Impostazioni (nessun riferimento: approvata così)",
+    "src": "cmp/23.jpg",
+    "s": "ok",
+    "n": ""
+   },
+   {
+    "t": "09 Recitazione (branch flutter/09-on-102): riferimento | app, scuro e chiaro",
+    "src": "cmp/09.jpg",
+    "s": "gap",
+    "n": "Fatta, non ancora in master: aspetta la tua prova sul telefono.",
+    "wide": true
+   },
+   {
+    "t": "15–21 Lezione guidata: i 7 riferimenti",
+    "src": "cmp/g1521.jpg",
+    "s": "miss",
+    "n": "Non c'è ancora nell'app.",
+    "wide": true
+   },
+   {
+    "t": "Serie della lezione 10.1 (15 schermate ChatGPT, stesso stile)",
+    "src": "cmp/l101.jpg",
+    "s": "miss",
+    "n": "Copre anche i passi che 15–21 non hanno: livelli, lettere, «trasforma», avviso, ripeti col microfono. Sono gli stessi tipi di passo dei 66 copioni.",
+    "wide": true
    }
   ]
  },

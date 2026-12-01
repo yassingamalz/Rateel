@@ -15,6 +15,15 @@ main{display:block;max-width:980px}
 .links a.me{background:#e2b75a;color:#14261c;font-weight:700}
 .mdfile{font-size:14px;color:var(--soft);margin:18px 0 0}
 code{font-size:.92em;overflow-wrap:anywhere}
+.cmpsec{padding-block:30px 0}
+.cmp{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,30em),1fr));gap:14px}
+.cmp .c{background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:12px 14px}
+.cmp .c.gap{border-color:var(--gold)}.cmp .c.miss{border-color:var(--no)}
+.cmp h3{margin:0 0 8px;font-size:16px;display:flex;gap:8px;align-items:baseline;justify-content:space-between}
+.chip{font-size:12px;font-weight:700;border-radius:8px;padding:1px 8px;white-space:nowrap}
+.chip.ok{background:var(--gobg);color:var(--go)}.chip.gap{background:var(--goldbg);color:var(--gold)}.chip.miss{background:var(--nobg);color:var(--no)}
+.cmp p{margin:8px 0 0;font-size:14px;color:var(--soft)}
+.cmp .wide{grid-column:1/-1}
 """
 PAGES = json.load(open(os.path.join(os.path.dirname(__file__), 'pages.json')))
 
@@ -69,6 +78,14 @@ for slug, p in PAGES.items():
     links = ''.join(f'<a class="{"me" if s == slug else ""}" href="{html.escape(u)}">{html.escape(n)}</a>' for s, n, u in LINKS if u)
     stats = ''.join(f'<div class="stat"><b>{html.escape(b)}</b><span>{html.escape(t)}</span></div>' for b, t in p['stats'])
     intro = ''.join(f'<p>{x}</p>' for x in p['intro'])
+    cmp = ''
+    if p.get('compare'):
+        lab = {'ok': 'come il riferimento', 'gap': 'manca qualcosa', 'miss': 'da fare'}
+        cards = ''.join(
+            f'<div class="c {c["s"]}{" wide" if c.get("wide") else ""}"><h3><span>{html.escape(c["t"])}</span><span class="chip {c["s"]}">{lab[c["s"]]}</span></h3>'
+            f'<a class="shot" href="{html.escape(c["src"])}" target="_blank" rel="noopener"><img src="{html.escape(c["src"])}" alt="" loading="lazy"></a>'
+            + (f'<p>{html.escape(c["n"])}</p>' if c.get('n') else '') + '</div>' for c in p['compare'])
+        cmp = f'<section class="wrap cmpsec"><h2>{html.escape(p["compareTitle"])}</h2><p class="lead">{p["compareLead"]}</p><div class="cmp">{cards}</div></section>'
     data = json.dumps({'tasks': p['tasks'], 'qs': p['qs'], 'doc': p['doc']}, ensure_ascii=False)
     page = f"""<meta charset="utf-8">
 <title>{html.escape(p['title'])}</title>
@@ -86,6 +103,7 @@ for slug, p in PAGES.items():
   <p class="lead">✓ fatto &nbsp;○ da fare (io) &nbsp;◌ aspetta te o l'insegnante &nbsp;– più avanti. Il conteggio è fatto / totale.</p>
   <div class="tasks" id="tasks"></div>
 </section>
+{cmp}
 <main>
   <h2>Domande per te</h2>
   <p class="count" id="qcount"></p>

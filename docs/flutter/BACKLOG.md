@@ -15,6 +15,9 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       (owner 2026-11-28, `flutter/24-29-fixes`).
 
 ## App-wide
+- [ ] **From the 2026-12-02 comparison** (owner to answer on the screens page, `answers/r1`): profile 29 shows «الترتيب 15»
+      for a new learner (mock rank: show «—» until a real leaderboard); headphones for the 12 listening challenge and the rail
+      item «التدريب»; new screens for the rail items «القرآن» (Quran reader) and «الشهادات» (certificates), today 14.
 - [x] **11 / 27 headers (owner, 2026-11-30): reuse the ribbon and header already in the 13 level page, no new asset** — **done 2026-11-30** (`PageHeader`, `DECISIONS.md`); waiting for the owner's verdict on the review page.
 - [x] (done 2026-11-30 with the 13 ribbon, no new asset: `PageHeader`) **New title ribbon, dark + light, one style for 11, 27 and the 13 level page** (owner 2026-11-29; the light theme is merged: on a new branch from `master`; **the level page of 13 already has the correct reference**, the owner says which screens get it). **Not only the ribbon: the whole top part (header) of those screens moves toward the
       13 level page** (owner 2026-11-30: band, title, ornaments and spacing above the content as on the level page):
