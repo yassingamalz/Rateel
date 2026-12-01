@@ -13,6 +13,7 @@ import 'gamification/progress_rewards.dart';
 import 'challenges/challenge_data.dart';
 import 'coming_soon/coming_soon_screen.dart';
 import 'core/app_settings.dart';
+import 'core/phone_frame.dart';
 import 'core/progress_store.dart';
 import 'core/user_profile.dart';
 import 'practice/practice_screen.dart';
@@ -270,7 +271,8 @@ class RateelApp extends StatelessWidget {
                 .copyWith(textScaler: TextScaler.linear(scale)),
             child: Directionality(
               textDirection: TextDirection.rtl,
-              child: child!,
+              // Tablets: the phone's shape, centred (owner r6).
+              child: PhoneFrame(child: child!),
             ),
           ),
         ),
