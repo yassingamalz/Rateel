@@ -12,8 +12,10 @@
 /// completed (Claude's reading of «أحكام النون والميم», to confirm) · M11 full
 /// score in a test (counted by the test page, [countFullScoreTest]) · M12
 /// courses completed. Achievements 2 (lessons done) and 3 (lessons of the
-/// basic course). Not measured yet (BACKLOG): M07 right ghunna answers, M09
-/// recordings (screen 09), M10 repeated lessons.
+/// basic course). M07 right answers about the ghunna ([countGhunnaAnswers],
+/// counted by the test and listening pages) and M10 repeated lessons
+/// ([countRepeatedLesson], counted when a finished lesson closes) since
+/// 2026-12-01. Not measured yet: M09 recordings (screen 09, PR #78).
 library;
 
 import 'dart:math' as math;
@@ -91,3 +93,16 @@ void updateRewardsFromProgress() {
 
 /// A test finished with every answer right (M11, achievement 4).
 void countFullScoreTest() => _up(11, (badgeProgress[11] ?? 0) + 1);
+
+/// Right answers about the ghunna (M07): a test question whose text or
+/// explanation speaks of the ghunna («غنة», «الغنة», «بغنة», «غنّة»…), or a
+/// question of a listening lesson that teaches the ghunna.
+void countGhunnaAnswers(int right) {
+  if (right > 0) _up(7, (badgeProgress[7] ?? 0) + right);
+}
+
+/// True when [text] speaks of the ghunna (M07).
+bool aboutGhunna(String? text) => text != null && text.contains('غن');
+
+/// A lesson already done finished again (M10 «أعد 10 دروس مكتملة»).
+void countRepeatedLesson() => _up(10, (badgeProgress[10] ?? 0) + 1);

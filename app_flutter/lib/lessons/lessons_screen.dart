@@ -265,10 +265,11 @@ class _LessonsScreenState extends State<LessonsScreen>
         SideNavScaffold.goTo.value = practiceSection;
       }
     }
+    final repeated = k < _done;
     final finished = await opened;
     // Points of video / reading and the «lesson» challenge of 12, also for a
     // repeated lesson (owner 2026-11-30).
-    if (finished == true) lessonFinished(_lessons[k]);
+    if (finished == true) lessonFinished(_lessons[k], repeated: repeated);
     if (!mounted) return;
     if (finished == true && k == _current) await _complete(k);
   }

@@ -19,6 +19,7 @@ import '../practice/practice_reminder.dart' show practiceReminderOpen;
 import 'reading_data.dart' show readingLight, TajweedColors;
 import 'reading_lesson_page.dart' show readingStartLight, ReadMetrics;
 import '../gamification/points.dart';
+import '../gamification/progress_rewards.dart';
 
 /// Review aids (screen 22): `?listenQ=2` opens question 2 (0-based),
 /// `?listenPick=0` selects that option, `?listenState=ok|ko` shows the
@@ -819,6 +820,10 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
       pts,
       lessonPointsTitle('درس', widget.lesson.title, pts, _points),
     );
+    // M07: right answers of a lesson that teaches the ghunna.
+    if (aboutGhunna(c?.rule?.name) || aboutGhunna(c?.title)) {
+      countGhunnaAnswers(_right);
+    }
     final choice =
         await _shell.currentState?.finish(
           LessonEndResult.answers(

@@ -22,9 +22,9 @@ double videoStartAt = 0;
 /// Sections of a lesson video (owner, 2026-11-24): the video stops at the end
 /// of each section and the 02 button turns into the pulsing gold play (tap:
 /// next section; the last section completes the lesson by itself); a small
-/// ‹ button restarts the section, or goes to the previous one from its start. The data has no sections yet (MOCK,
-/// `SCREENS.md`): every video is split in [videoSectionCount] equal parts.
-/// Planned data: `sections: [{start, end}]` in seconds per video lesson.
+/// ‹ button restarts the section, or goes to the previous one from its start. Sections come from the lesson data
+/// (`sections: [{start, end}]` in seconds, [Lesson.sections]); a video without them (all of them today, MOCK,
+/// `SCREENS.md`) is split in [videoSectionCount] equal parts.
 int videoSectionCount = 3;
 
 /// Posters: the YouTube thumbnail of the video (network); these two are also
@@ -269,11 +269,38 @@ class _VideoLessonPageState extends State<VideoLessonPage>
     super.dispose();
   }
 
-  int get _sections => videoSectionCount;
-  double _start(int k) => _dur * k / _sections;
-  double _end(int k) => _dur * (k + 1) / _sections;
-  int _sectionAt(double pos) =>
-      _dur <= 0 ? 0 : (pos / _dur * _sections).floor().clamp(0, _sections - 1);
+  /// Section starts of the data that fall inside the video (the first is 0).
+  List<double>? get _marks {
+    final m = widget.lesson.sections;
+    if (m == null || m.isEmpty || _dur <= 0) return null;
+    final inside = [
+      0.0,
+      for (final x in m)
+        if (x > 0.5 && x < _dur - 0.5) x,
+    ];
+    return inside.length > 1 ? inside : null;
+  }
+
+  int get _sections => _marks?.length ?? videoSectionCount;
+  double _start(int k) => _marks?[k] ?? _dur * k / _sections;
+  double _end(int k) {
+    final m = _marks;
+    if (m == null) return _dur * (k + 1) / _sections;
+    return k + 1 < m.length ? m[k + 1] : _dur;
+  }
+
+  int _sectionAt(double pos) {
+    if (_dur <= 0) return 0;
+    final m = _marks;
+    if (m == null) {
+      return (pos / _dur * _sections).floor().clamp(0, _sections - 1);
+    }
+    var k = 0;
+    while (k + 1 < m.length && pos >= m[k + 1]) {
+      k++;
+    }
+    return k;
+  }
 
   /// The capsule counts sections «n/N» (owner, 2026-11-24).
   int get _step => _finishing ? _sections : _section + 1;

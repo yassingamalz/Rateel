@@ -105,7 +105,7 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       with 12 / 31 (daily practice) when they have real rules; level is stored only: suggest the starting course from it (**owner 2026-11-30, r2: highlight the starting course, intermediate / advanced further on, unlock nothing; later a suggested path**).
 - [ ] **Stable signing key** for the APKs, kept outside the repo (owner to supply). **Owner 2026-11-30 (r2): later, before the release**; proposed: key in GitHub Secrets, APK built by GitHub Actions.
 - [ ] Critic of screen 08 and final critic of screen 06 (phone only, ask first).
-- [ ] Screen 07: YouTube link of `rateel-lezione1-v2.mp4` and the real section times.
+- [ ] Screen 07: YouTube link of `rateel-lezione1-v2.mp4` and the real section times (the app reads `sections` from the lesson JSON since 2026-12-01: only the times are missing).
 - [ ] Screen 08: tajweed colours for the ayat (wheel in `DESIGN-SYSTEM.md`), audio example of the rules.
 - [x] **Refresh the app screenshots** used as ChatGPT references (`app-references/`): done 2026-11-27 (12, 22, 23, 10 and
       light added; refresh again after each approved screen).
@@ -250,7 +250,7 @@ state not listed below is **approved** (dark and light), including 13 (all tabs,
 
 ## Screen 27, badges (approved 2026-11-27, merged into `master`; **still has placeholders**)
 Placeholders to replace before release:
-- [ ] **Mock data**: **progress is now real and saved (2026-11-30, `progress_rewards.dart`), still to measure: M07 right ghunna answers, M09 recordings (09), M10 repeated lessons**; the list and its requirements are still Claude's. Was: the 12 badges, their requirements, rewards and progress (4 earned, M05 34/50…) are invented (`lib/badges/badge_data.dart`) and live in memory only. Wire them to real progress (lessons, units, tests, streak, recordings): set `badgeEarned.value = id` when a requirement is reached; save progress; M09 needs screen 09 (recordings).
+- [ ] **Mock data**: **progress is now real and saved (2026-11-30, `progress_rewards.dart`); M07 right ghunna answers and M10 repeated lessons wired 2026-12-01; still to measure: M09 recordings (09)**; the list and its requirements are still Claude's. Was: the 12 badges, their requirements, rewards and progress (4 earned, M05 34/50…) are invented (`lib/badges/badge_data.dart`) and live in memory only. Wire them to real progress (lessons, units, tests, streak, recordings): set `badgeEarned.value = id` when a requirement is reached; save progress; M09 needs screen 09 (recordings).
 - [x] **Rewards** are added to the points when a badge is earned (2026-11-30, E2); «5K» and «1K» became 500 (owner).
 - [x] **Rail count bubble** of «الإنجازات» = number of earned badges, no bubble at 0 (2026-11-30, E1).
 - [x] **Celebration sound** of 27: keeps `Sounds.passed`, now P7 plinkfx level-complete (owner, 2026-11-27, with the test sounds).

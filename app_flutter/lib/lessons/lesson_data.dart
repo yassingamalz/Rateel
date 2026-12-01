@@ -16,6 +16,7 @@ class Lesson {
     required this.type,
     required this.minutes,
     this.videoUrl,
+    this.sections,
   });
 
   final String id;
@@ -28,6 +29,11 @@ class Lesson {
 
   /// YouTube link of a video lesson (null for the other types).
   final String? videoUrl;
+
+  /// Start of every section of a video lesson in seconds (07), from the
+  /// lesson data `sections: [{start, end}]`; null: [videoSectionCount] equal
+  /// parts (MOCK until the real videos have their section times).
+  final List<double>? sections;
 }
 
 /// Lessons of the unit with id [unitId]. Empty for units that have no lessons

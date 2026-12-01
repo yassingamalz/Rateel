@@ -571,6 +571,15 @@ class _TestLessonPageState extends State<TestLessonPage>
       source: ActivitySource.test,
     );
     if (run.score >= 100) countFullScoreTest(); // M11
+    countGhunnaAnswers(
+      run.content.questions
+          .where(
+            (q) =>
+                run.results[q.id] == true &&
+                (aboutGhunna(q.text) || aboutGhunna(q.explanation)),
+          )
+          .length,
+    ); // M07
     final choice =
         await _shell.currentState?.finish(
           LessonEndResult(
@@ -1058,14 +1067,15 @@ class _TestLessonPageState extends State<TestLessonPage>
                 textAlign: TextAlign.right,
                 maxLines: long ? 2 : 1,
                 overflow: long ? TextOverflow.ellipsis : null,
-                style: readex(
-                  u * TestMetrics.qSize * k,
-                  weight: 600,
-                  color: ink,
-                ).copyWith(
-                  height: long ? 1.22 : 1.3,
-                  shadows: p.t > 0.5 ? null : _shadow(u),
-                ),
+                style:
+                    readex(
+                      u * TestMetrics.qSize * k,
+                      weight: 600,
+                      color: ink,
+                    ).copyWith(
+                      height: long ? 1.22 : 1.3,
+                      shadows: p.t > 0.5 ? null : _shadow(u),
+                    ),
               );
               return Align(
                 alignment: Alignment.centerRight,
