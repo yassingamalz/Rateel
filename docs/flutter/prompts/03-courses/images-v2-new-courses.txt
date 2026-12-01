@@ -18,3 +18,13 @@ Background: flat pure magenta #FF00FF everywhere outside the emblem and the swoo
 Use the two attached images as the strict style guide: a single warm metallic gold emblem (highlights #FFD95A, mid #F2B623, shadows #B5850A, soft bevel, no glow halo) resting on a short curved swoosh underneath, the swoosh made of a deep emerald band (#0B5A3A to #043226) with a thin gold edge, exactly like the lips and the open book in the attached images.
 The emblem: a closed book seen slightly from the front with a ribbon bookmark hanging out, and a small heart shape on its cover (memorising by heart). No text, no letters on the cover.
 Background: flat pure magenta #FF00FF everywhere outside the emblem and the swoosh (it will be keyed out). Subject large and centred, about 80 % of the width. Output PNG 1024×640. No text, no watermark, no shadow on the background.
+
+=== v2 (2026-11-30): 13–15 in the style of the regenerated set ===
+The owner regenerated courses 1–12 (`docs/design-assets/course-art-2026-11-30/course-icons-bevel/`). 14 and 15 are now heavier
+(3D, cream fills, glow). Attach: docs/design-assets/course-art-2026-11-30/course-icons-bevel-on-green.jpg (the 12 new emblems) and
+course-icons-bevel/04_lips.png + 12_crowned_quran.png.
+
+=== N13–N15 v2 (one image each, same text, change only «The emblem») ===
+Use the attached images as the strict style guide: the same family as these 12 course emblems — one warm gold emblem with a soft bevel (highlights #FFD95A, mid #F2B623, shadows #B5850A), simple bold shapes, a few pale cream inner fills at most, no glow halo, no heavy 3D, resting on the same short curved swoosh underneath (pale emerald band with a thin gold edge), exactly as in the attached emblems. Same visual weight as the lips and the crowned book.
+The emblem: [N13] the Arabic letters «ال» in bold gold calligraphy / [N14] a reed pen (qalam) slanted over a small sheet with two wavy lines / [N15] a closed book with a ribbon bookmark and a small heart on its cover.
+Background: flat pure magenta #FF00FF everywhere outside the emblem and the swoosh (it will be keyed out). Subject large and centred, about 80 % of the width. Output PNG 1024×1024. No text other than the letters of N13, no watermark, no shadow on the background.
