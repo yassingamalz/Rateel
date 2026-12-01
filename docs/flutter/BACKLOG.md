@@ -321,6 +321,14 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
       `build_bank.py --assets`, regenerate the page's `questions.json`. **Store builds**: `bankTestLesson` shows the bank lesson only in
       review builds today; once a course has enough approved questions (≥ 10), show it in the store build too (an index of approved counts
       per course written by the converter, read at startup). Questions marked «da correggere»: rewrite them in their source batch.
+- [ ] **AI video subscription (Higgsfield), owner's idea 2026-12-01**: produce the lessons and the stories in a 7-day window.
+      Claude's evaluation (chat 2026-12-01): need ≈ 45 lesson videos of ~4 min (22 book chapters, ch. 10 alone = 8; lesson 1 v2
+      is 4:10) ≈ 180 min, and 20 stories × 60 s ≈ 20 min. Public info (Dec 2026): no free 7-day trial; paid plans $19–129 / month
+      with 270–3,000 credits; the 7-day «unlimited» windows of Plus / Ultra cover mainly image models (Nano Banana, Seedream,
+      Flux…), web app only, slower, clip length capped; Kling ≈ 7–14 credits / 5 s, Veo 3.1 ≈ 80 / 8 s. Advice: AI video only for
+      the stories and short illustrative shots, lessons stay voice + exact Arabic text + animated images (the pipeline of
+      `lesson-production`); prepare scripts, source checks, shot lists and prompts **before** subscribing, then use the window for
+      batch generation. Owner to decide.
 - [ ] **Lesson videos** (owner, 2026-11-30: «dobbiamo arrivare a fare i video ad un certo punto»): the real lesson videos (07) are the
       goal the app work leads to; keep the remaining app items short and plan the video production (`lesson-production`) next to the
       content bank. **Owner 2026-11-30 (r2): in parallel, a separate session on `lesson-production`.**
