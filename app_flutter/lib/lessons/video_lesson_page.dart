@@ -934,7 +934,8 @@ class _VideoLessonPageState extends State<VideoLessonPage>
                 u: u,
                 label: 'إعادة المحاولة',
                 glyph: PillGlyph.replay,
-                gold: true,
+                // Same glass pill as «تخطي» (owner 2026-12-02: buttons
+                // match the app in colour, rim and shadow).
                 onTap: _retry,
                 light: appPal(context).t,
                 cream: true,
