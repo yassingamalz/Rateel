@@ -15,12 +15,18 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       (owner 2026-11-28, `flutter/24-29-fixes`).
 
 ## App-wide
+- [ ] **Selector colour in the light theme** (owner 2026-12-02, to try on the phone first, then decide): on the pages with a
+      selected tile (27 badges, certificates, …) the light theme's selection rim / glow should have a different colour (today the
+      same gold rim as dark). APK with the certificates sent for the check.
 - [ ] **Placeholders to fill before the release** (owner, 2026-12-02: «mettili per ora come placeholder»):
       - About page (23 → «عن التطبيق»): row «تواصل معنا» shows «قريبًا» → needs the contact e-mail chosen by the owner;
         row «قيّم التطبيق» shows «قريبًا» → needs the store page link.
       - Rate popup (on the 24 end card of the 3rd finished lesson, once; `core/rate_prompt.dart`): «قيّم التطبيق» only closes
         the card → open the store page (in-app review) when the app is published.
-      - Certificates: no «save / share» yet (needs a share plugin); the certificate is only shown.
+      - Certificates: the certificate itself is a **placeholder composed in code** (owner 2026-12-02: «i certificati in sé non vanno
+        bene, devono essere generati con ChatGPT… saranno stampati in PDF»): template from ChatGPT (prompt R3 in
+        `prompts/missing-screens/images.txt`, cream parchment for print), the app writes name / course / date / lessons on it;
+        **export as PDF** (print / save / share) needs a PDF + share plugin.
 - [x] **From the 2026-12-02 comparison** (owner's r2 «fixes», done 2026-12-02): profile 29 rank «—» until a real leaderboard;
       headphones for the 12 practice challenge and the rail item «التدريب» (raster glyph; **SVG to generate**, prompt in
       `prompts/nav-headphones/`).
