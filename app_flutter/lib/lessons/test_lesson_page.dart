@@ -9,6 +9,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/haptics.dart';
+import '../practice/mistakes_store.dart';
 import '../core/screen_decor.dart';
 import '../core/sounds.dart';
 import '../theme/rateel_theme.dart';
@@ -415,6 +416,8 @@ class _TestLessonPageState extends State<TestLessonPage>
     }
     FocusScope.of(context).unfocus();
     final ok = run.submit(q);
+    // Mistakes review (31): wrong → kept, right → removed (2026-12-02).
+    MistakesStore.answered(q, ok);
     setState(() {});
     if (ok) {
       Sounds.correct();

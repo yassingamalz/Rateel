@@ -17,6 +17,7 @@ import 'core/phone_frame.dart';
 import 'core/progress_store.dart';
 import 'core/user_profile.dart';
 import 'practice/practice_screen.dart';
+import 'practice/mistakes_store.dart';
 import 'practice/practice_session.dart';
 import 'practice/practice_store.dart';
 import 'help/help_store.dart';
@@ -202,6 +203,7 @@ Future<void> main() async {
   onboardingCorner = q['corner'] ?? onboardingCorner;
   onboardingLightDecor = q['lightDecor'] ?? onboardingLightDecor;
   practiceStartPart = int.tryParse(q['practicePart'] ?? '') ?? 0;
+  practiceSeedMistakes = int.tryParse(q['mistakes'] ?? '') ?? 0;
   // Review aids (screen 09): `?reciteVerse=2`, `?reciteState=recording|
   // recorded|denied|playing|all` (fake microphone), `?reciteAt=0.4`, with
   // `?lessons=1,3&openLesson=0`; `?fakeMic=1` records without a microphone.
@@ -247,6 +249,7 @@ Future<void> _initialize(BuildContext context) async {
   // onboarding opens after the splash.
   await UserProfile.load();
   await PracticeStore.load();
+  await MistakesStore.load();
   // Daily challenges of another day (or `?today=`): a new path.
   syncChallengeDay();
   // Badges and achievements follow the progress (streak loaded now).

@@ -12,6 +12,7 @@ import '../challenges/challenge_data.dart';
 import '../gamification/points.dart';
 import 'progress_store.dart';
 import '../practice/practice_store.dart';
+import '../practice/mistakes_store.dart';
 import '../achievements/achievement_data.dart';
 
 /// App settings, screen 23 (docs/flutter/screens/23-settings.md).
@@ -103,6 +104,7 @@ class AppSettings {
     resetChallenges();
     ProgressStore.clear();
     PracticeStore.clear();
+    MistakesStore.clear();
   }
 }
 
