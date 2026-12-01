@@ -113,3 +113,5 @@ commit whenever the owner corrects the way of working. Newest at the bottom of e
 - **Icons side by side must look the same size** (owner, 2026-11-30): never put icons of different shapes in one box with `contain`
   (a wide book shrinks, a narrow flame looks light). Give each the same bounding-box area, or measure it against its neighbours on
   the capture (e.g. the 13 tab icons ~40 px tall at phone size).
+- **Do not re-compare approved screens with their references** (owner, 2026-12-02: «abbiamo già confermato»). When asked what is
+  missing, look for screens that do not exist yet (menu items that open 14, dialogs that should be pages, states never drawn).

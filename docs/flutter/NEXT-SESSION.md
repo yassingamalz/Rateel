@@ -14,7 +14,9 @@ error states; new screens the owner ticked; leftovers.
 **2026-12-02 (session ccr-5ef97cea).** Mode A (push works). Screens page `answers/r1` was empty; the whole app was compared with
 every reference and the page republished with the pairs and 8 questions (order, 09 verdict, guided player, guided references
 incl. the 10.1 series, question types, offline states, new screens incl. Quran reader / certificates, small fixes). Findings:
-`next-steps/screens.md` («Comparison …»). **Next:** read `answers/r1`; then the owner's order (no visual work before the «sì»
+`next-steps/screens.md` («Comparison …»). **Then (owner):** no more comparisons of approved
+screens; guided lesson to the far future; the page now asks about the **missing screens** (doc **`answers/r2`**). **Next:** read
+`answers/r2`; then the owner's order (no visual work before the «sì»
 on each plan; ask before the critic).
 
 ## Prompt to start the next session

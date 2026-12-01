@@ -5,23 +5,27 @@ side of the app (screens), the other streams wait (`README.md`). Workflow per sc
 screenshot sheet → owner's «sì» → build (dark + light, RTL, landscape) → review page captures → critic only if the owner says
 yes → APK.
 
-## Comparison of the whole app with every reference (2026-12-02)
-Web review build of `master` (4de3bed) captured at the owner's phone size (884×411, DPR 2.625) with
-`tools/flutter-review/capture-review.js`; 09 from its v2 compare on `flutter/09-on-102`. Pairs (reference | app) are on the
-screens page (files `cmp/*.jpg`). Result:
-- **Match the reference** (owner-approved deviations not counted): 03, 04, 05, 06, 07 (not available), 08 dark/light, 10, 10b,
-  25 pass/fail, 11, 13, 13 level page, 14, 22, 24 dark/light, 27, 28, 29 layout, 30 a/b/c, 31, 31 reminder; 23 has no reference.
-- **Small gaps found:** 29 shows «الترتيب 15» for a new learner with 0 points (rank from the mock leaderboard); 12 listening
-  challenge uses the mic icon (reference: headphones), same for the rail item «التدريب» (31 reference: headphones); 07 lesson 1
-  plays a YouTube episode about «الإقلاب» (data, lesson-videos stream).
-- **Missing:** 15–21 guided lesson; **two rail items still open 14 «coming soon»: «القرآن» (Quran reader) and «الشهادات»
-  (certificates)**, proposed as new screens; 09 not yet in `master`.
-- **Second reference set for the guided lesson:** `lesson-production:docs/design/glassy-gamified/chatgpt-lesson-10-1/`
-  (15 screens made by ChatGPT from the app screenshots: large type, segmented bar, narrator line with «متابعة»). It covers
-  the step types 15–21 lack (levels, letters, transform, warning, repeat with the mic); the 66 scripts use 11 step types
-  (listen 168, quiz 141, definition 137, compare 103, summary 66, intro 66, levels 61, points 55, letters 52, transform 51,
-  split 17). Proposed: plan the guided player on the 10.1 set, 15–21 only where it lacks a step.
-- Owner's answers on the page (`answers/r1`) were empty on 2026-12-02; page republished with the comparison and 8 questions.
+## Owner, 2026-12-02: missing screens only; guided lesson to the far future
+- **Approved screens are not compared with their references again** (owner: «abbiamo già confermato»). The comparison of
+  2026-12-02 (pairs `cmp/*.jpg` on the page) stays only as a record; its small findings are in question 13 of the page.
+- **15–21 guided lesson: far future** (owner): it is what the videos, reading, listening and test lessons already do.
+- The stream is now **the screens that are missing in the app**. Screens page republished (doc **`answers/r2`**): one question per
+  missing screen (fai adesso / più avanti / non serve), each with the app capture of where it would open (red box).
+
+| Id | Missing screen | Where it opens today | Claude's pick |
+|---|---|---|---|
+| cert | **Certificates** (one per completed course, name from 30, date, score; save / share) | rail «الشهادات» → 14 coming soon | now |
+| quran | **Quran reader** (surah list, tajweed colours, tap a word = rule, audio with the chosen reciter) | rail «القرآن» → 14 | later (14 stays) |
+| offline | **No network / load error** states (shared: icon, line, «retry», «skip for now») | 07 «video not available» only | now |
+| about | **About, sources and credits** page (book, reciters, AI notice, privacy, contact) | 23 «عن التطبيق» = small dialog | now |
+| glossary | **Rules glossary** (all rules: colour, definition, example, audio) | 08 panel shows the lesson's rules only | later |
+| mistakes | **Mistakes review** inside 31 (wrong answers of 10 / 22 come back) | — | later |
+| placement | **Placement test** after 30 for «متوسط / متقدم» | 30 gives a suggested course only | later |
+| rate | Rate-the-app popup | — | later |
+| downloads | Downloads for offline use | — | later |
+| search | Search of lessons and rules | — | no |
+Also on the page: 09 phone verdict (Q1), new question types in 10 (Q12), small fixes (Q13: 29 rank 15, 12 / rail icons, 12
+recitation challenge → 09). Proposed order of the «now» items: 09 → offline → certificates → about → small fixes.
 
 ## Screens still missing or postponed (from `SCREENS.md`, `BACKLOG.md`)
 | # | Screen | Today | References | Size |

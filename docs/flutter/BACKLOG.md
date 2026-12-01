@@ -17,7 +17,7 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
 ## App-wide
 - [ ] **From the 2026-12-02 comparison** (owner to answer on the screens page, `answers/r1`): profile 29 shows «الترتيب 15»
       for a new learner (mock rank: show «—» until a real leaderboard); headphones for the 12 listening challenge and the rail
-      item «التدريب»; new screens for the rail items «القرآن» (Quran reader) and «الشهادات» (certificates), today 14.
+      item «التدريب»; missing screens listed in `next-steps/screens.md` (certificates, Quran reader, offline states, about / credits, glossary, …).
 - [x] **11 / 27 headers (owner, 2026-11-30): reuse the ribbon and header already in the 13 level page, no new asset** — **done 2026-11-30** (`PageHeader`, `DECISIONS.md`); waiting for the owner's verdict on the review page.
 - [x] (done 2026-11-30 with the 13 ribbon, no new asset: `PageHeader`) **New title ribbon, dark + light, one style for 11, 27 and the 13 level page** (owner 2026-11-29; the light theme is merged: on a new branch from `master`; **the level page of 13 already has the correct reference**, the owner says which screens get it). **Not only the ribbon: the whole top part (header) of those screens moves toward the
       13 level page** (owner 2026-11-30: band, title, ornaments and spacing above the content as on the level page):
@@ -60,7 +60,7 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
 - [ ] Screen 24 leftovers: points are counted per lesson but **not saved** (no total yet: 13 / 26);
       the streak tile reads the mock streak of 12 (always shown, at least 1, owner); light buttons vs the reference
       (`STYLE-CONFLICTS.md` E1–E4, decided at the end of the project with the other conflicts); critic not run (ask the owner).
-- [ ] **Screens 15–21, guided lesson** (owner 2026-11-27: future, not now): a mixed lesson, video in sections with other
+- [ ] **Screens 15–21, guided lesson** (owner 2026-11-27: future, not now; **2026-12-02: far future**, covered by 07 / 08 / 22 / 10): a mixed lesson, video in sections with other
       activities between them (Angular prototype `guided-lesson`, references `15…21-lezione-guidata-*.webp`); today covered by
       07 + 08 + 10 + 22. Owner's preview on `flutter/15-21-guided-lesson` (APK 1.0.445, from an old `master`, outside the
       process: no plan, verification or critic).
