@@ -1,4 +1,32 @@
-# Next session (from 2026-12-01: PR #101 merged, M07 / M10 / video sections, decision page round 5)
+# Next session (from 2026-12-01 afternoon: r5 built, APK 1.0.741, decision page round 6)
+
+**State.** Branch **`ccr-107e9b9f-zy5v6w`** (from `master` 7c07c5b = PR #101 merged, pushed, **no PR**): M07 / M10 on real
+progress, video sections from the data, rail icons centred (owner in chat), 07 title cream, «لام التعريف» second (`Course.data`,
+saved progress migrated), help 28 on 07 / 10 / 22 / 31 (`help_host.dart`, `lesson_help_pages.dart`), 58 images shrunk (decoded
+83 → 18 MB, `tools/flutter-review/image-weight/`), screen-size captures (phones fine, 4:3 tablets broken). analyze clean, 86 tests
+pass. **APK 1.0.741 sent** (new container key: the owner may need to uninstall first). Approval page of the bank: no verdict yet.
+Decision page https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD **round 6** (db **`plan/r6`**): tablets (consiglio: phone layout
+framed on tablets), image before / after, frame timing (eye or profile APK).
+
+**Next**
+1. Read `plan/r6`; owner's phone verdict on 1.0.741 (help 28 everywhere, rail, 07 title, course order, 09 still on PR #78).
+2. Tablets as chosen, then the **golden tests** (owner r5: after the size fixes).
+3. Bank approvals → app when the owner has approved questions. 09 only after the phone verdict.
+4. PR of this branch into `master` when the owner asks.
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione), BACKLOG.md e SCREENS.md. Controlla la modalità GitHub (A o B). Leggi le mie
+risposte del sesto giro sulla pagina decisioni (https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD, db plan/r6) e procedi con
+quello che ho approvato sul branch ccr-107e9b9f-zy5v6w (o uno nuovo da master se è già unito). Se ho già approvato domande
+sulla pagina di approvazione (https://claude.ai/artifact/YRv6PM5ir9raEKUYsp4dNV), applica le mie scelte alla banca. La 09
+(PR #78) solo dopo il mio verdetto sul telefono. Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: Next session (from 2026-12-01: PR #101 merged, M07 / M10 / video sections, decision page round 5)
 
 **State.** `master` has PR #101 (merged 2026-12-01, owner's request). Branch **`ccr-107e9b9f-zy5v6w`** (from `master` 7c07c5b,
 pushed, no PR): badges M07 (right ghunna answers) and M10 (repeated lessons) on real progress, video sections read from the

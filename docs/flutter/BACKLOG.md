@@ -81,7 +81,7 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
 - [ ] **Asset standardisation** (owner, 2026-11-26): the references' header assets (mosque, crescent + star, calendar,
       arch, divider) are candidates to regenerate once for the whole app: `ASSET-STYLE-COMPARISON.md`, `ASSETS.md`.
 - [ ] **Style conflicts** to decide at the end of the project, one choice for the whole app: `STYLE-CONFLICTS.md`.
-- [ ] **Do the images slow the app? Image weight study and fix** (owner, 2026-11-30: «tutti questi PNG… fanno rallentare?»). Measured
+- [x] **Do the images slow the app? Image weight study and fix** (**done 2026-12-01**: 58 files shrunk, decoded 83 → 18 MB, `DECISIONS.md`; still to measure on the phone with a profile APK) (owner, 2026-11-30: «tutti questi PNG… fanno rallentare?»). Measured
       2026-11-30: 245 images, 11 MB on disk, all WebP but 2 PNG (file size is fine). The cost is **decoding**: Flutter decodes each
       image at its full size, whatever its size on screen: e.g. the 13 star frames are 1024 px (4 MB of RAM each) but shown at ~100 px;
       all images decoded at full size = ~312 MB, more than the default image cache (100 MB), so screens can re-decode and stutter on
@@ -161,7 +161,7 @@ state not listed below is **approved** (dark and light), including 13 (all tabs,
       size, from the web build with the review links), where the owner circles / boxes what to change and writes a note;
       Claude reads the marks back and fixes. Makes the full check of step 1 of `NEXT-SESSION.md` fast. Owner said yes (2026-11-29): the captures must look
       exactly like the phone APK (see `LESSONS-LEARNED.md`).
-- [ ] **Screen-size check of the whole app** (owner, 2026-11-29): every screen on several screen sizes and ratios (small and
+- [ ] **Screen-size check of the whole app** (owner, 2026-11-29; **captures done 2026-12-01**: phones fine, 4:3 tablets broken, owner to choose the tablet approach on the decision page r6): every screen on several screen sizes and ratios (small and
       large phones, 16:9 to 21:9, tablets 4:3, text size 90–110%), dark + light; list what overflows, is cut or badly scaled, and
       fix it. Captures for the owner as in the visual review page.
 - [x] **Review captures at the phone's real resolution** (2026-11-29; **done 2026-11-30**, page v2): the first review page used 2000×900; the owner's phone gives
