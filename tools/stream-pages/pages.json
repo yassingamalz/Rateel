@@ -1,0 +1,1079 @@
+{
+ "_links": [
+  [
+   "decisions",
+   "Decisioni generali",
+   "https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD"
+  ],
+  [
+   "screens",
+   "Schermate",
+   "https://claude.ai/artifact/H2CX31GUyV2RbLTw4gvoyJ"
+  ],
+  [
+   "release",
+   "Pubblicazione",
+   "https://claude.ai/artifact/TQrwdV3EMbxTHuGm5GzZwT"
+  ],
+  [
+   "responsive",
+   "Tablet",
+   "https://claude.ai/artifact/D3FazPvKSvZSB6hnVtfFwb"
+  ],
+  [
+   "videos",
+   "Video delle lezioni",
+   "https://claude.ai/artifact/7fFvh1ZAc8C2xzgt9sfCJ7"
+  ],
+  [
+   "bank",
+   "Banca delle domande",
+   "https://claude.ai/artifact/3duncWBgW9zf3gnoyLWXmK"
+  ]
+ ],
+ "screens": {
+  "title": "Rateel schermate",
+  "h1": "schermate",
+  "doc": "answers/r1",
+  "md": "docs/flutter/next-steps/screens.md",
+  "intro": [
+   "Il filone <b>attivo</b>: le schermate rimaste «per il futuro» le facciamo adesso. Qui vedi cosa manca, i riferimenti e le scelte da fare. Per ogni schermata: piano con le immagini, il tuo «sì», poi il lavoro visivo; il critic solo se lo chiedi.",
+   "Le PR #102, #105, #104 e #100 sono unite in master (1 dicembre)."
+  ],
+  "stats": [
+   [
+    "24",
+    "schermate approvate in master, scuro e chiaro"
+   ],
+   [
+    "1",
+    "schermata fatta e da provare: la 09"
+   ],
+   [
+    "7",
+    "schermate della lezione guidata 15–21 da fare"
+   ],
+   [
+    "≈ 470",
+    "domande della banca con tipi che l'app non sa ancora mostrare"
+   ]
+  ],
+  "tasks": [
+   [
+    "Fatte",
+    [
+     [
+      "d",
+      "01–08, 10–14, 22–25, 27–31: approvate, scuro e chiaro",
+      ""
+     ],
+     [
+      "d",
+      "26 punti: dentro la 13",
+      ""
+     ],
+     [
+      "d",
+      "09 recitazione, sul branch flutter/09-on-102",
+      "APK mandato"
+     ]
+    ]
+   ],
+   [
+    "Da fare adesso",
+    [
+     [
+      "w",
+      "09: tua prova sul telefono",
+      "poi PR, sfida 12 → 09, medaglia M09"
+     ],
+     [
+      "y",
+      "15–21 lezione guidata (7 schermate)",
+      "domande 2–3"
+     ],
+     [
+      "y",
+      "Tipi di domanda nuovi nella 10",
+      "domanda 4"
+     ],
+     [
+      "y",
+      "Stati senza rete ed errori",
+      "domanda 5"
+     ],
+     [
+      "y",
+      "Schermate nuove da introdurre",
+      "domanda 6"
+     ]
+    ]
+   ],
+   [
+    "Resti piccoli",
+    [
+     [
+      "y",
+      "Interruttore «luce della parola» della 22 nelle impostazioni",
+      ""
+     ],
+     [
+      "y",
+      "Avvio a «battito»: il logo pulsa due volte",
+      ""
+     ],
+     [
+      "y",
+      "Icona regalo della 13; pannello 14 marrone nel chiaro",
+      ""
+     ],
+     [
+      "l",
+      "Ridisegno 11 / 27",
+      "quando lo dici tu"
+     ]
+    ]
+   ]
+  ],
+  "qs": [
+   {
+    "id": "order",
+    "sec": "Ordine",
+    "t": "In che ordine facciamo le schermate?",
+    "shots": [
+     {
+      "src": "shots7/09d.jpg",
+      "cap": "09 recitazione: è già fatta, aspetta la tua prova"
+     }
+    ],
+    "cosa": "Propongo: prima chiudere la 09 (è quasi finita), poi la lezione guidata 15–21, poi i tipi di domanda nuovi nella 10, poi gli stati senza rete e i resti piccoli; il ridisegno di 11 / 27 per ultimo.",
+    "perche": "La 09 sblocca la sfida della 12 e la medaglia M09; la lezione guidata è la parte più grande e cambia il modo di studiare.",
+    "o": [
+     [
+      "prop",
+      "09 → lezione guidata → tipi di domanda → stati → resti → 11 / 27",
+      "",
+      1
+     ],
+     [
+      "guided",
+      "Prima la lezione guidata, la 09 dopo la mia prova"
+     ],
+     [
+      "types",
+      "Prima i tipi di domanda nella 10"
+     ]
+    ]
+   },
+   {
+    "id": "guided",
+    "sec": "Lezione guidata 15–21",
+    "t": "La lezione guidata come «lettore» dei copioni delle 66 lezioni?",
+    "gallery": true,
+    "shots": [
+     {
+      "src": "img/15.jpg",
+      "cap": "15 inizio"
+     },
+     {
+      "src": "img/16.jpg",
+      "cap": "16 concetto"
+     },
+     {
+      "src": "img/17.jpg",
+      "cap": "17 definizione"
+     },
+     {
+      "src": "img/18.jpg",
+      "cap": "18 quiz"
+     },
+     {
+      "src": "img/19.jpg",
+      "cap": "19 confronto"
+     },
+     {
+      "src": "img/20.jpg",
+      "cap": "20 ascolto del versetto"
+     },
+     {
+      "src": "img/21.jpg",
+      "cap": "21 riepilogo"
+     }
+    ],
+    "cosa": "I 7 riferimenti (scorri a destra) hanno gli stessi passi dei 66 copioni dei video: inizio, definizione, punti, confronto, ascolto, quiz, riepilogo. Propongo una sola schermata-lettore che legge quei copioni e li mostra passo per passo: chi studia tocca «متابعة», ascolta il versetto e risponde davvero al quiz. Ogni lezione avrebbe così due versioni dalla stessa fonte: il video e la lezione guidata.",
+    "perche": "Niente contenuti scritti due volte; le correzioni dell'insegnante valgono per il video e per la lezione guidata insieme.",
+    "o": [
+     [
+      "player",
+      "Sì, un lettore dei 66 copioni",
+      "",
+      1
+     ],
+     [
+      "own",
+      "No, contenuti scritti apposta per la lezione guidata"
+     ],
+     [
+      "later",
+      "La lezione guidata ancora più avanti"
+     ]
+    ]
+   },
+   {
+    "id": "gstyle",
+    "sec": "Lezione guidata 15–21",
+    "t": "Riferimenti visivi della lezione guidata",
+    "shots": [
+     {
+      "src": "img/18.jpg",
+      "cap": "Riferimento 18 quiz (stile «glassy», come quelli già usati per l'app)"
+     }
+    ],
+    "cosa": "Questi riferimenti sono della stessa serie ChatGPT delle altre schermate dell'app: servono solo per la disposizione, colori e caratteri restano quelli dell'app (barra 02, pannelli ad arco, oro). C'è anche una variante «flat» sul branch lesson-production. Posso partire da questi o scrivere prompt nuovi con le schermate di oggi dell'app.",
+    "perche": "Decide se servono immagini nuove prima del piano.",
+    "o": [
+     [
+      "glassy",
+      "Parti da questi 7 riferimenti",
+      "",
+      1
+     ],
+     [
+      "flat",
+      "Usa la variante flat"
+     ],
+     [
+      "new",
+      "Scrivi prompt nuovi con le schermate dell'app"
+     ]
+    ]
+   },
+   {
+    "id": "types",
+    "sec": "Test 10",
+    "t": "Quali tipi di domanda nuovi per primi?",
+    "shots": [
+     {
+      "src": "shots7/bk.jpg",
+      "cap": "Test 10 oggi: solo scelta singola, vero / falso, scelta multipla"
+     }
+    ],
+    "cosa": "La banca ha domande che l'app oggi scarta: abbinamento (88), tocca il pezzo del versetto (23), audio a scelta singola (24) e confronto audio (19), riconoscimento visivo (22), risposta scritta (9). Ogni tipo è una nuova disposizione dentro la 10, scuro e chiaro.",
+    "perche": "Più tipi = test meno ripetitivi e più vicini al Corano; l'abbinamento e «tocca il versetto» non hanno bisogno di audio.",
+    "o": [
+     [
+      "text",
+      "Abbinamento e «tocca il versetto» per primi",
+      "",
+      1
+     ],
+     [
+      "audio",
+      "Prima quelle audio"
+     ],
+     [
+      "all",
+      "Tutti insieme"
+     ]
+    ]
+   },
+   {
+    "id": "offline",
+    "sec": "Stati",
+    "t": "Schermate «senza rete» ed errori",
+    "shots": [
+     {
+      "src": "shots5/07-dark.jpg",
+      "cap": "07 video: oggi c'è solo lo stato «video non disponibile»"
+     }
+    ],
+    "cosa": "Video (07) e, più avanti, audio in streaming (22, 09) hanno bisogno di rete. Oggi c'è solo «video non disponibile». Propongo uno stato comune: icona, frase, «riprova», e per i video «guarda più tardi», nello stile dell'app.",
+    "perche": "Senza questi stati l'utente vede schermate vuote o rotelle infinite.",
+    "o": [
+     [
+      "now",
+      "Sì, disegna lo stato comune adesso",
+      "",
+      1
+     ],
+     [
+      "later",
+      "Più avanti, con la pubblicazione"
+     ]
+    ]
+   },
+   {
+    "id": "newscreens",
+    "sec": "Schermate nuove",
+    "t": "Ci sono schermate da introdurre ancora?",
+    "multi": true,
+    "shots": [],
+    "cosa": "Confrontando l'app con un'app di studio completa, mancano queste schermate (scegli quelle che vuoi; nessuna è necessaria per la prima versione): fine corso con attestato, pagina dei progressi e statistiche, ricerca di lezioni e regole, glossario delle regole del tajwīd, gestione dei download per l'uso senza rete, informazioni / fonti e crediti (il libro, i recitatori), invito a votare l'app.",
+    "perche": "Se ne vuoi qualcuna, la aggiungo all'elenco delle schermate e le preparo con riferimenti nello stesso stile.",
+    "o": [
+     [
+      "cert",
+      "Fine corso con attestato",
+      "",
+      1
+     ],
+     [
+      "stats",
+      "Progressi e statistiche"
+     ],
+     [
+      "glossary",
+      "Glossario delle regole",
+      "Tutte le regole con colore, definizione ed esempio, aperte dalla 08",
+      1
+     ],
+     [
+      "search",
+      "Ricerca di lezioni e regole"
+     ],
+     [
+      "downloads",
+      "Download per l'uso senza rete"
+     ],
+     [
+      "about",
+      "Informazioni, fonti e crediti",
+      "Serve anche per lo store: libro, recitatori, avviso AI",
+      1
+     ],
+     [
+      "rate",
+      "Invito a votare l'app"
+     ]
+    ]
+   }
+  ]
+ },
+ "release": {
+  "title": "Rateel pubblicazione",
+  "h1": "pubblicazione",
+  "doc": "answers/r1",
+  "md": "docs/flutter/next-steps/release.md",
+  "intro": [
+   "Filone <b>in attesa</b>: tutto quello che serve tecnicamente per mettere l'app sul Play Store (e poi App Store). Per ora lavoriamo sulle schermate; qui puoi già scegliere."
+  ],
+  "stats": [
+   [
+    "0",
+    "controlli automatici (CI): build e test girano solo nelle sessioni"
+   ],
+   [
+    "0",
+    "segnalazione dei crash e statistiche d'uso"
+   ],
+   [
+    "solo telefono",
+    "dove sono salvati i progressi: niente account"
+   ],
+   [
+    "mai provata",
+    "la versione per lo store sul telefono"
+   ]
+  ],
+  "tasks": [
+   [
+    "Pubblicazione",
+    [
+     [
+      "d",
+      "Versione per lo store separata da quella di prova (interruttore RATEEL_REVIEW)",
+      ""
+     ],
+     [
+      "d",
+      "Golden test di 27 schermate",
+      ""
+     ],
+     [
+      "y",
+      "Chiave di firma fuori dal repo, build con GitHub Actions",
+      ""
+     ],
+     [
+      "y",
+      "CI: analyze, test, build a ogni PR",
+      "domanda 5"
+     ],
+     [
+      "w",
+      "applicationId, nome, icona, versione",
+      "domanda 3"
+     ],
+     [
+      "y",
+      "Privacy policy e «data safety» di Play",
+      ""
+     ],
+     [
+      "y",
+      "Crash reporting",
+      "domanda 2"
+     ],
+     [
+      "w",
+      "Account o no nella prima versione",
+      "domanda 1"
+     ],
+     [
+      "y",
+      "Catture dall'APK su telefono vero prima dell'uscita",
+      ""
+     ],
+     [
+      "l",
+      "iOS",
+      "domanda 4"
+     ]
+    ]
+   ]
+  ],
+  "qs": [
+   {
+    "id": "accounts",
+    "t": "Prima versione: con o senza account?",
+    "shots": [
+     {
+      "src": "shots/11-dark.jpg",
+      "cap": "Classifica 11: oggi 15 giocatori finti"
+     }
+    ],
+    "cosa": "Oggi tutto è salvato sul telefono: chi cambia telefono perde i progressi, e la classifica è finta. Senza account basta il backup automatico di Android. Con account serve un server (per esempio Firebase): accesso Google, progressi sincronizzati, classifica vera, ma anche privacy e costi.",
+    "perche": "Una classifica finta nello store è fuorviante; un server è un lavoro a parte.",
+    "o": [
+     [
+      "none",
+      "Senza account; backup Android; classifica nascosta finché non c'è il server",
+      "",
+      1
+     ],
+     [
+      "fire",
+      "Con account Firebase già nella prima versione"
+     ],
+     [
+      "local",
+      "Senza account, classifica lasciata con la scritta «demo»"
+     ]
+    ]
+   },
+   {
+    "id": "crash",
+    "t": "Segnalazione dei crash",
+    "shots": [],
+    "cosa": "Dopo l'uscita non sapremmo cosa si rompe sui telefoni degli utenti. Firebase Crashlytics è gratuito e servirebbe anche per gli account; Sentry è indipendente da Google.",
+    "perche": "Senza, i bug si scoprono solo dalle recensioni.",
+    "o": [
+     [
+      "crashlytics",
+      "Firebase Crashlytics",
+      "",
+      1
+     ],
+     [
+      "sentry",
+      "Sentry"
+     ],
+     [
+      "none",
+      "Niente per ora"
+     ]
+    ]
+   },
+   {
+    "id": "appid",
+    "t": "Identificativo dell'app sullo store",
+    "shots": [],
+    "cosa": "Oggi è com.novavista.rateel.rateel (la parola ripetuta viene dal modello di Flutter). Dopo il primo caricamento su Play non si può più cambiare.",
+    "perche": "È il nome tecnico per sempre dell'app.",
+    "o": [
+     [
+      "short",
+      "com.novavista.rateel",
+      "",
+      1
+     ],
+     [
+      "keep",
+      "Lascia com.novavista.rateel.rateel"
+     ],
+     [
+      "other",
+      "Un altro (scrivilo nella nota)"
+     ]
+    ]
+   },
+   {
+    "id": "ios",
+    "t": "iPhone (iOS)",
+    "shots": [],
+    "cosa": "La cartella iOS c'è ma l'app non è mai stata compilata per iPhone: servono un Mac (o una macchina macOS in CI) e un account sviluppatore Apple (99 $ l'anno).",
+    "perche": "Decide se prevedere fin da ora test e costi per Apple.",
+    "o": [
+     [
+      "later",
+      "Prima Android, iOS dopo",
+      "",
+      1
+     ],
+     [
+      "now",
+      "Anche iOS subito"
+     ]
+    ]
+   },
+   {
+    "id": "ci",
+    "t": "Controlli automatici su GitHub (CI)",
+    "shots": [],
+    "cosa": "Un flusso GitHub Actions che a ogni PR fa flutter analyze, i test (anche le golden) e una build: così una modifica che rompe una schermata approvata si vede prima dell'APK.",
+    "perche": "Oggi i controlli dipendono dalla sessione che lavora.",
+    "o": [
+     [
+      "yes",
+      "Sì, aggiungilo",
+      "",
+      1
+     ],
+     [
+      "later",
+      "Più avanti"
+     ]
+    ]
+   }
+  ]
+ },
+ "responsive": {
+  "title": "Rateel tablet",
+  "h1": "tablet e schermi",
+  "doc": "answers/r1",
+  "md": "docs/flutter/next-steps/responsive.md",
+  "intro": [
+   "Filone <b>in attesa</b> (tua scelta del giro 8: la cornice per ora, l'adattamento prima della pubblicazione). Qui c'è il piano, pronto per quando lo vuoi."
+  ],
+  "stats": [
+   [
+    "4:3",
+    "tablet: oggi la schermata del telefono in cornice"
+   ],
+   [
+    "16:9 → 21:9",
+    "telefoni controllati dalle golden"
+   ],
+   [
+    "90–110 %",
+    "dimensione del testo controllata"
+   ],
+   [
+    "24",
+    "schermate da adattare"
+   ]
+  ],
+  "tasks": [
+   [
+    "Tablet",
+    [
+     [
+      "d",
+      "Cornice sui tablet, golden dei telefoni",
+      "PR #102, in master"
+     ],
+     [
+      "y",
+      "Foglio di tutte le schermate a 1024×768 senza cornice, scuro e chiaro",
+      ""
+     ],
+     [
+      "y",
+      "Regole per famiglia: griglie, lezioni, pagine con pannello, finestre sovrapposte",
+      ""
+     ],
+     [
+      "y",
+      "Aiuto unico per le misure in lib/core",
+      ""
+     ],
+     [
+      "y",
+      "Golden a misura di tablet per ogni schermata adattata",
+      ""
+     ],
+     [
+      "w",
+      "Quando partire",
+      "domanda 1"
+     ]
+    ]
+   ]
+  ],
+  "qs": [
+   {
+    "id": "when",
+    "t": "Quando adattiamo i tablet?",
+    "shots": [
+     {
+      "src": "shots7/t03.jpg",
+      "cap": "Oggi: cornice con bande sopra e sotto",
+      "box": [
+       [
+        0,
+        0,
+        100,
+        12.5
+       ],
+       [
+        0,
+        87.5,
+        100,
+        12.5
+       ]
+      ]
+     },
+     {
+      "src": "shots6/03-t1024.jpg",
+      "cap": "Senza cornice, prima delle correzioni"
+     }
+    ],
+    "cosa": "Ogni schermata va ridisegnata per il 4:3: titoli su due righe, griglie con più righe, pannelli più alti. Propongo l'ordine 03, 05, 06, poi le lezioni, poi il resto.",
+    "perche": "Costa giorni; la cornice funziona già.",
+    "o": [
+     [
+      "before",
+      "Dopo le schermate nuove, prima della pubblicazione",
+      "",
+      1
+     ],
+     [
+      "now",
+      "Subito, insieme alle schermate nuove"
+     ],
+     [
+      "never",
+      "Lascia la cornice anche nella prima versione"
+     ]
+    ]
+   },
+   {
+    "id": "how",
+    "t": "Come adattare?",
+    "shots": [
+     {
+      "src": "shots6/27-t1024.jpg",
+      "cap": "27 su tablet senza cornice"
+     }
+    ],
+    "cosa": "Due strade: rifare la disposizione (più contenuto visibile, colonne in più) oppure ingrandire la schermata del telefono riempiendo i lati con lo sfondo. La prima è più bella e più lunga.",
+    "perche": "Decide quanto lavoro per ogni schermata.",
+    "o": [
+     [
+      "layout",
+      "Rifare la disposizione",
+      "",
+      1
+     ],
+     [
+      "scale",
+      "Ingrandire e riempire i lati"
+     ]
+    ]
+   }
+  ]
+ },
+ "videos": {
+  "title": "Rateel video lezioni",
+  "h1": "video delle lezioni",
+  "doc": "answers/r1",
+  "md": "docs/flutter/next-steps/lesson-videos.md",
+  "intro": [
+   "Filone <b>in attesa</b>. Un'altra sessione ha scritto dal libro i copioni di tutte le 66 lezioni e ha fatto un video bozza per ognuna (voce gratuita Hamed). Copioni, motore e capitoli ora sono nel repository (cartella lessons-video), gli mp4 no: restano sul branch ccr-8113d18b-mk2r5u."
+  ],
+  "stats": [
+   [
+    "66 / 66",
+    "copioni e video bozza"
+   ],
+   [
+    "1",
+    "lezione approvata: la 10.1 v4"
+   ],
+   [
+    "Orus",
+    "voce scelta (a volte Algenib)"
+   ],
+   [
+    "0",
+    "video rivisti da te o dall'insegnante"
+   ]
+  ],
+  "tasks": [
+   [
+    "Video",
+    [
+     [
+      "d",
+      "Stile 10.1 v4 «morph» approvato",
+      ""
+     ],
+     [
+      "d",
+      "Voce scelta",
+      ""
+     ],
+     [
+      "d",
+      "66 copioni JSON + 66 video bozza",
+      "altra sessione"
+     ],
+     [
+      "d",
+      "Copioni bozza 10.2–10.4 (Markdown) e kit Higgsfield in master",
+      "docs/production"
+     ],
+     [
+      "w",
+      "Guardare i video a campione",
+      "domanda 1"
+     ],
+     [
+      "y",
+      "Una sola fonte dei copioni",
+      "domanda 2"
+     ],
+     [
+      "y",
+      "Voce Orus sulle lezioni approvate",
+      "domanda 3"
+     ],
+     [
+      "y",
+      "Video ospitati e collegati alla 07",
+      "domanda 4"
+     ],
+     [
+      "y",
+      "Passi nuovi «marks» e «mistakes»",
+      ""
+     ],
+     [
+      "w",
+      "Revisione dell'insegnante",
+      ""
+     ]
+    ]
+   ]
+  ],
+  "qs": [
+   {
+    "id": "sample",
+    "t": "Guardi i video bozza?",
+    "video": {
+     "src": "vid/u5l2-preview.mp4",
+     "poster": "vid/u5l2-15.jpg",
+     "cap": "U5.L2 «أحكام النون الساكنة والتنوين», 3:09, anteprima leggera"
+    },
+    "shots": [
+     {
+      "src": "vid/u5l2-125.jpg",
+      "cap": "Domanda passiva"
+     },
+     {
+      "src": "vid/u9l4-80.jpg",
+      "cap": "U9.L4 «الروم والإشمام»"
+     }
+    ],
+    "cosa": "Tutti i 66 usano questo motore. Nessuno li ha ancora controllati.",
+    "perche": "Ora il collo di bottiglia è la revisione, non la scrittura.",
+    "o": [
+     [
+      "sample",
+      "Li guardo a campione (5–6) e ti dico cosa cambiare",
+      "Poi una pagina dei video per me e l'insegnante",
+      1
+     ],
+     [
+      "all",
+      "Li guardo tutti"
+     ],
+     [
+      "teacher",
+      "Prima l'insegnante"
+     ]
+    ]
+   },
+   {
+    "id": "source",
+    "t": "Una sola fonte dei copioni",
+    "shots": [
+     {
+      "src": "vid/u5l2-70.jpg",
+      "cap": "U5.L2: stesso argomento del copione bozza 10.3"
+     }
+    ],
+    "cosa": "I Markdown 10.2–10.4 e i JSON U5.L8 / U5.L2 / U5.L3 trattano le stesse lezioni. Propongo i JSON come unica fonte (il motore li trasforma in video) portandoci le parti in più dei Markdown.",
+    "perche": "Due fonti = correzioni perse.",
+    "o": [
+     [
+      "json",
+      "I 66 JSON",
+      "",
+      1
+     ],
+     [
+      "md",
+      "Markdown per 10.2–10.4, JSON per le altre"
+     ],
+     [
+      "ask",
+      "Prima mostrami le differenze"
+     ]
+    ]
+   },
+   {
+    "id": "voice",
+    "t": "Voce Orus: quando?",
+    "shots": [],
+    "cosa": "Orus richiede una chiave Gemini e ha una quota giornaliera; i tempi del movimento seguono la voce, quindi conviene farlo una volta, sui copioni corretti.",
+    "perche": "Ogni correzione dopo costa quota.",
+    "o": [
+     [
+      "after",
+      "Hamed per le bozze, Orus sulle approvate (chiave come segreto dell'ambiente)",
+      "",
+      1
+     ],
+     [
+      "now",
+      "Subito su tutte"
+     ],
+     [
+      "pc",
+      "Lancio io lo script sul PC"
+     ]
+    ]
+   },
+   {
+    "id": "host",
+    "t": "Dove mettiamo i video finali?",
+    "shots": [
+     {
+      "src": "vid/07-dark.jpg",
+      "cap": "07 nell'app: oggi video e sezioni finti",
+      "box": [
+       [
+        2,
+        8,
+        70,
+        84
+       ]
+      ]
+     }
+    ],
+    "cosa": "YouTube «non in elenco»: la 07 usa già YouTube e i file dei capitoli sono già nel formato «0:00 titolo», che diventano le sezioni della 07. In alternativa uno spazio cloud con un lettore nell'app.",
+    "perche": "Decide come la 07 riceve i video veri.",
+    "o": [
+     [
+      "yt",
+      "YouTube non in elenco",
+      "",
+      1
+     ],
+     [
+      "cloud",
+      "Spazio cloud (es. Firebase Storage)"
+     ]
+    ]
+   },
+   {
+    "id": "reciter",
+    "t": "Il lettore disegnato negli sfondi d'ascolto",
+    "shots": [
+     {
+      "src": "vid/u5l2-70.jpg",
+      "cap": "Lettore di profilo, senza volto",
+      "box": [
+       [
+        74,
+        8,
+        26,
+        92
+       ]
+      ]
+     }
+    ],
+    "cosa": "Rientra nella regola del giro 8 (persone comuni di fianco, mai il Profeta ﷺ, la famiglia, i Compagni).",
+    "perche": "Lo stesso sfondo torna in tutte le lezioni d'ascolto.",
+    "o": [
+     [
+      "ok",
+      "Va bene",
+      "",
+      1
+     ],
+     [
+      "none",
+      "Nelle lezioni nessuna persona"
+     ]
+    ]
+   }
+  ]
+ },
+ "bank": {
+  "title": "Rateel banca domande",
+  "h1": "banca delle domande",
+  "doc": "answers/r1",
+  "md": "docs/flutter/next-steps/question-bank.md",
+  "intro": [
+   "Filone <b>in attesa</b>. 913 domande sono già nell'app (solo nella versione di prova, con «مسودة»); circa 470 aspettano i tipi di domanda nuovi (filone Schermate)."
+  ],
+  "stats": [
+   [
+    "803 / 913",
+    "pulite al controllo automatico"
+   ],
+   [
+    "0",
+    "tuoi verdetti"
+   ],
+   [
+    "0",
+    "note dell'insegnante"
+   ],
+   [
+    "≈ 470",
+    "domande con tipi nuovi"
+   ]
+  ],
+  "tasks": [
+   [
+    "Banca",
+    [
+     [
+      "d",
+      "913 domande convertite, un test per corso nella versione di prova",
+      ""
+     ],
+     [
+      "d",
+      "Controllo automatico: 21 segnali forti",
+      ""
+     ],
+     [
+      "d",
+      "Pagina di approvazione e pagina dell'insegnante",
+      ""
+     ],
+     [
+      "w",
+      "Approvazione",
+      "domanda 1"
+     ],
+     [
+      "w",
+      "Insegnante",
+      "domanda 2"
+     ],
+     [
+      "y",
+      "Verdetti → approvals.json → banca dell'app",
+      ""
+     ],
+     [
+      "y",
+      "Test accesi per gli utenti",
+      "domanda 3"
+     ],
+     [
+      "l",
+      "Tipi nuovi convertiti quando le schermate ci sono",
+      ""
+     ]
+    ]
+   ]
+  ],
+  "qs": [
+   {
+    "id": "block",
+    "t": "Approvare a blocchi per corso?",
+    "shots": [
+     {
+      "src": "shots7/approval.jpg",
+      "cap": "Pagina di approvazione: una alla volta"
+     }
+    ],
+    "cosa": "Leggi 5 domande pulite a caso di un corso; se vanno bene approvi in blocco le pulite di quel corso. Le 21 con segnale forte restano una per una.",
+    "perche": "913 una per una sono troppe.",
+    "o": [
+     [
+      "block",
+      "Sì, a blocchi",
+      "",
+      1
+     ],
+     [
+      "one",
+      "Una per una"
+     ],
+     [
+      "teacher",
+      "Solo l'insegnante"
+     ]
+    ]
+   },
+   {
+    "id": "teacher",
+    "t": "La pagina dell'insegnante",
+    "shots": [],
+    "cosa": "80 voci, 0 note. Posso aggiungere 3 video bozza (regole, makhārij, waqf).",
+    "perche": "Il revisore serve alla banca e ai video.",
+    "o": [
+     [
+      "add",
+      "Aggiungi 3 video; la mando io",
+      "",
+      1
+     ],
+     [
+      "sent",
+      "Già mandata così"
+     ],
+     [
+      "none",
+      "Non ho ancora un insegnante"
+     ]
+    ]
+   },
+   {
+    "id": "threshold",
+    "t": "Quando accendere i test della banca per gli utenti?",
+    "shots": [
+     {
+      "src": "shots7/bk.jpg",
+      "cap": "Test della banca, oggi solo nella versione di prova"
+     }
+    ],
+    "cosa": "Propongo: un corso mostra il suo test della banca nella versione per utenti quando ha almeno 10 domande approvate.",
+    "perche": "Con poche domande il test si ripete subito.",
+    "o": [
+     [
+      "10",
+      "Da 10 approvate",
+      "",
+      1
+     ],
+     [
+      "20",
+      "Da 20"
+     ],
+     [
+      "all",
+      "Solo quando il corso è tutto approvato"
+     ]
+    ]
+   }
+  ]
+ }
+}

@@ -1,4 +1,30 @@
-# Next session (from 2026-12-01 late evening: decision page round 9 published)
+# Next session (from 2026-12-01 night: PRs merged, one page per stream, screens stream active)
+
+**State.** `master` has PRs #102, #105, #104, #100 and this branch's docs (next-step files, stream pages, `lessons-video/` without
+mp4, `docs/production/`). Still outside `master`: `flutter/09-on-102` (09 + #102, APK sent, phone verdict pending; merge `master`
+into it first), the 66 mp4 on `ccr-8113d18b-mk2r5u`. To close: #37, #40, #41, #78.
+**Owner: for now only the screens** (technical / visual app work). Plan: `docs/flutter/next-steps/screens.md`; owner's page
+https://claude.ai/artifact/H2CX31GUyV2RbLTw4gvoyJ (db `answers/r1`). Other streams wait, each with its file and page
+(`docs/flutter/next-steps/README.md`).
+
+**Next.** Read `answers/r1` of the screens page; then, in the owner's order: 09 (phone verdict → PR, E5, M09); 15–21 guided lesson
+(plan with the 7 references + the lesson JSON step types, owner's yes before visual work); new question types in 10; offline /
+error states; new screens the owner ticked; leftovers.
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione), docs/flutter/next-steps/README.md e screens.md, BACKLOG.md e SCREENS.md.
+Controlla la modalità GitHub (A o B). Per ora lavoriamo solo sulle schermate dell'app (parte tecnica e visiva). Leggi le
+mie risposte sulla pagina delle schermate (https://claude.ai/artifact/H2CX31GUyV2RbLTw4gvoyJ, db answers/r1), confronta
+l'app con tutte le schermate di riferimento e dimmi cosa manca ancora e se ci sono schermate da introdurre; aggiorna la
+pagina delle schermate con le immagini. Poi procedi nell'ordine che ho scelto: piano con le schermate e mio sì prima di
+ogni lavoro visivo. Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: Next session (from 2026-12-01 late evening: decision page round 9 published)
 
 **State.** Mode A for reading and pushing (owner merges). Open PRs, none merged: **#102** → **#105** → **#104** → #100; to close
 #37, #40, #41, #78 (09 lives on `flutter/09-on-102`). Branches without PR: `flutter/09-on-102`, `lesson/10-2-meem-sakina`,
