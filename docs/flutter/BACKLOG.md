@@ -10,14 +10,17 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       its activity (lesson, practice, recitation); reset the path at midnight; save challenges and streak; streak +1
       per day with at least one challenge, 0 after a missed day. Today: mock, in memory, completion by long press.
 - [x] Connector between the tiles: **lit only up to the open tile** (as 03/05, as built), decided by the owner 2026-11-27.
-- [ ] Practice / recitation challenges open screen 14 «coming soon» until screen 09 exists.
+- [x] Practice / recitation challenges open screen 14 «coming soon» until screen 09 exists. **Done 2026-12-02 (E5)**: the recitation challenge opens lesson 09 and finishing it completes the challenge.
 - [x] Courses icon of the rail tapped inside the learning section goes back to the courses from 05, 06 and 12 too
       (owner 2026-11-28, `flutter/24-29-fixes`).
 
 ## App-wide
-- [ ] **From the 2026-12-02 comparison** (owner to answer on the screens page, `answers/r1`): profile 29 shows «الترتيب 15»
-      for a new learner (mock rank: show «—» until a real leaderboard); headphones for the 12 listening challenge and the rail
-      item «التدريب»; missing screens listed in `next-steps/screens.md` (certificates, Quran reader, offline states, about / credits, glossary, …).
+- [x] **From the 2026-12-02 comparison** (owner's r2 «fixes», done 2026-12-02): profile 29 rank «—» until a real leaderboard;
+      headphones for the 12 practice challenge and the rail item «التدريب» (raster glyph; **SVG to generate**, prompt in
+      `prompts/nav-headphones/`).
+- [ ] **Missing screens chosen by the owner (r2, 2026-12-02)**: now = offline states, certificates, about / credits, glossary,
+      mistakes review (in 31), placement test, rate popup; later = Quran reader, downloads; no = search. ChatGPT prompts for the
+      references in `prompts/missing-screens/`; plan per screen after the owner's images; missing screens listed in `next-steps/screens.md` (certificates, Quran reader, offline states, about / credits, glossary, …).
 - [x] **11 / 27 headers (owner, 2026-11-30): reuse the ribbon and header already in the 13 level page, no new asset** — **done 2026-11-30** (`PageHeader`, `DECISIONS.md`); waiting for the owner's verdict on the review page.
 - [x] (done 2026-11-30 with the 13 ribbon, no new asset: `PageHeader`) **New title ribbon, dark + light, one style for 11, 27 and the 13 level page** (owner 2026-11-29; the light theme is merged: on a new branch from `master`; **the level page of 13 already has the correct reference**, the owner says which screens get it). **Not only the ribbon: the whole top part (header) of those screens moves toward the
       13 level page** (owner 2026-11-30: band, title, ornaments and spacing above the content as on the level page):
@@ -269,7 +272,7 @@ state not listed below is **approved** (dark and light), including 13 (all tabs,
 
 ## Screen 27, badges (approved 2026-11-27, merged into `master`; **still has placeholders**)
 Placeholders to replace before release:
-- [ ] **Mock data**: **progress is now real and saved (2026-11-30, `progress_rewards.dart`); M07 right ghunna answers and M10 repeated lessons wired 2026-12-01; still to measure: M09 recordings (09)**; the list and its requirements are still Claude's. Was: the 12 badges, their requirements, rewards and progress (4 earned, M05 34/50…) are invented (`lib/badges/badge_data.dart`) and live in memory only. Wire them to real progress (lessons, units, tests, streak, recordings): set `badgeEarned.value = id` when a requirement is reached; save progress; M09 needs screen 09 (recordings).
+- [ ] **Mock data**: **progress is now real and saved (2026-11-30, `progress_rewards.dart`); M07 right ghunna answers and M10 repeated lessons wired 2026-12-01; **M09 recordings measured 2026-12-02** (`countRecording`, one per take saved in 09); was: still to measure: M09 recordings (09)**; the list and its requirements are still Claude's. Was: the 12 badges, their requirements, rewards and progress (4 earned, M05 34/50…) are invented (`lib/badges/badge_data.dart`) and live in memory only. Wire them to real progress (lessons, units, tests, streak, recordings): set `badgeEarned.value = id` when a requirement is reached; save progress; M09 needs screen 09 (recordings).
 - [x] **Rewards** are added to the points when a badge is earned (2026-11-30, E2); «5K» and «1K» became 500 (owner).
 - [x] **Rail count bubble** of «الإنجازات» = number of earned badges, no bubble at 0 (2026-11-30, E1).
 - [x] **Celebration sound** of 27: keeps `Sounds.passed`, now P7 plinkfx level-complete (owner, 2026-11-27, with the test sounds).

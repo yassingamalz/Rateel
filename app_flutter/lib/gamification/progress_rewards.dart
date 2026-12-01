@@ -15,7 +15,8 @@
 /// basic course). M07 right answers about the ghunna ([countGhunnaAnswers],
 /// counted by the test and listening pages) and M10 repeated lessons
 /// ([countRepeatedLesson], counted when a finished lesson closes) since
-/// 2026-12-01. Not measured yet: M09 recordings (screen 09, PR #78).
+/// 2026-12-01. M09 recordings ([countRecording], counted by the recitation
+/// lesson 09 for every take saved) since 2026-12-02.
 library;
 
 import 'dart:math' as math;
@@ -103,6 +104,9 @@ void countGhunnaAnswers(int right) {
 
 /// True when [text] speaks of the ghunna (M07).
 bool aboutGhunna(String? text) => text != null && text.contains('غن');
+
+/// A recitation take saved in lesson 09 (M09 «سجّل 10 تلاوات»).
+void countRecording() => _up(9, (badgeProgress[9] ?? 0) + 1);
 
 /// A lesson already done finished again (M10 «أعد 10 دروس مكتملة»).
 void countRepeatedLesson() => _up(10, (badgeProgress[10] ?? 0) + 1);

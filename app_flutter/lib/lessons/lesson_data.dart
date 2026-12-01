@@ -44,6 +44,16 @@ List<Lesson> lessonsOf(String unitId) {
   return bank == null ? base : [...base, bank];
 }
 
+/// Id of the unit that holds the lesson [lessonId] (null when none does).
+String? unitOfLesson(String lessonId) {
+  for (final m in [_lessonsByUnit, _mockLessons]) {
+    for (final e in m.entries) {
+      if (e.value.any((l) => l.id == lessonId)) return e.key;
+    }
+  }
+  return null;
+}
+
 /// Prefix of the bank-backed test lessons (`TestContent.load`).
 const bankLessonPrefix = 'bank-test-';
 

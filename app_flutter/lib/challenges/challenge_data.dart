@@ -25,7 +25,7 @@ class Challenge {
   /// microphone and trophy from the shared library).
   String get icon => switch (kind) {
     ChallengeKind.lesson => 'assets/ui/icons/document_01.webp',
-    ChallengeKind.practice => 'assets/ui/coming_soon/glyph_microphone.webp',
+    ChallengeKind.practice => 'assets/ui/coming_soon/glyph_headphones.webp',
     ChallengeKind.recitation => 'assets/ui/icons/quran_rehal_01.webp',
     ChallengeKind.trophy => 'assets/ui/icons/trophy_cream_01.webp',
   };

@@ -7,6 +7,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../core/haptics.dart';
 import '../core/sounds.dart';
+import '../gamification/progress_rewards.dart' show countRecording;
 import '../help/help_store.dart';
 import '../help/lesson_help.dart';
 import '../help/recitation_help.dart';
@@ -455,6 +456,7 @@ class _RecitationLessonPageState extends State<RecitationLessonPage>
     }
     final first = !_takes.containsKey(_index);
     Haptics.success();
+    countRecording();
     setState(() {
       _micState = _Mic.idle;
       _takes[_index] = path!;

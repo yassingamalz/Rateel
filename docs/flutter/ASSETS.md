@@ -158,7 +158,7 @@ background). Cleaned: magenta keyed out with colour unmixing, alpha < 12% cleare
 |---|---|---|---|
 | `ui/coming_soon/quran_emblem.webp` | `01_quran_emblem.png` (E1), tone **B** (owner 2026-11-25: gold saturation ×1.3 value ×0.86, green value ×0.72, cream ×0.96) | big emblem above the title | 549×640; `02_quran_emblem_alternative.png` kept as a spare (almost identical) |
 | `ui/coming_soon/badge_frame.webp` | `03_empty_gold_frame.png` (E2) | lobed gold frame of the 4 feature badges | 296×320, filled with #06352A |
-| `ui/coming_soon/glyph_headphones.webp` | `04_headphones.png` (E3) | دروس صوتية | cream glyph, 256 px |
+| `ui/coming_soon/glyph_headphones.webp` | `04_headphones.png` (E3) | دروس صوتية; **since 2026-12-02 also** the 12 practice challenge and the rail item «التدريب» (tinted like the SVGs, 0.72 of the icon box tall, until a headphones SVG exists) | cream glyph, 256 px |
 | `ui/coming_soon/glyph_group.webp` | `05_group.png` (E4) | جلسات جماعية | cream glyph, 256 px |
 | `ui/coming_soon/glyph_certificate.webp` | `06_certificate_seal.png` (E5) | شهادات إتمام | cream seal, green check, 256 px |
 | `ui/coming_soon/glyph_microphone.webp` | `07_microphone.png` (E6) | تدريب النطق | cream glyph, 256 px; its base is tilted by about 1° |

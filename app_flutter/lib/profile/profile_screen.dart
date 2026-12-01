@@ -338,7 +338,6 @@ class _ProfileScreenState extends State<ProfileScreen>
 
   Widget _content(double u, double cx, _Palette p, double ux) {
     final me = players.firstWhere((e) => e.isMe);
-    final rank = players.indexOf(me) + 1;
     final header = _interval(0, 0.5);
     final card = _interval(0.12, 0.62);
     final panel = _interval(0.25, 0.75);
@@ -410,7 +409,8 @@ class _ProfileScreenState extends State<ProfileScreen>
           ),
         ),
         // Points and lessons are the learner's real ones (owner 2026-11-30);
-        // the rank stays the mock leaderboard's until a server exists.
+        // the rank is «—» until a real leaderboard exists (owner 2026-12-02:
+        // the mock leaderboard gave a new learner rank 15).
         tile(
           0,
           'star',
@@ -421,7 +421,7 @@ class _ProfileScreenState extends State<ProfileScreen>
           ),
         ),
         tile(1, 'book', 'الدروس', _Number('${allLessonsDone()}', u: u, p: p)),
-        tile(2, 'medal', 'الترتيب', _Number('$rank', u: u, p: p)),
+        tile(2, 'medal', 'الترتيب', _Number('—', u: u, p: p)),
         tile(
           3,
           'flame',
