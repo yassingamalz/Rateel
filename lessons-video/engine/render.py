@@ -198,7 +198,8 @@ def main():
     asyncio.run(film(html, D, silent, a.fps))
     mix(silent, audio, out, D['total'])
     chapters(D, out[:-4] + '-chapters.txt')
-    os.remove(html)
+    if os.path.exists(html):
+        os.remove(html)
     print('done', out, round(dur(out), 1), 's')
 
 
