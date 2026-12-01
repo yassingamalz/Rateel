@@ -108,6 +108,17 @@ def main():
     courses, topic_course = walk['courses'], walk['topics']
     raw = collect()
     items = [normalise(*r) for r in raw]
+    # Owner's verdicts from the approval page (https://claude.ai/artifact/YRv6PM5ir9raEKUYsp4dNV, db `verdicts`),
+    # exported by Claude to docs/content/approvals.json: {id: {status: ok|fix, note}}. Only «ok» reaches the store build.
+    ap_path = os.path.join(CONTENT, 'approvals.json')
+    approvals = json.load(open(ap_path, encoding='utf-8')) if os.path.exists(ap_path) else {}
+    for i in items:
+        v = approvals.get(i['id'], {}).get('status')
+        if v == 'ok':
+            i['status'] = 'owner_approved'
+        elif v == 'fix':
+            i['status'] = 'owner_to_fix'
+            i['ownerNote'] = approvals[i['id']].get('note', '')
     seen = collections.Counter(i['id'] for i in items)
     by_course = collections.defaultdict(list)
     issues = []
@@ -127,6 +138,8 @@ def main():
              'Statuses: ' + ', '.join(f'{k} {v}' for k, v in statuses.most_common()) + '. **None approved yet.**', '',
              '## Per app course (crosswalk draft, `docs/content/crosswalk.json`)', '',
              '| Course | Topics | Questions (all) | In the app v1 (single / multiple / true-false, no example / media needed) |', '|---|---|---|---|']
+    lines.insert(4, f'Owner approvals: {sum(1 for i in items if i["status"] == "owner_approved")} ok, '
+                    f'{sum(1 for i in items if i["status"] == "owner_to_fix")} to fix (`docs/content/approvals.json`).')
     for c in list(range(len(courses))) + [None, 'unmapped']:
         qs = by_course.get(c, [])
         name = courses[c] if isinstance(c, int) else ('no course yet' if c is None else 'topic not in the crosswalk')
@@ -147,7 +160,8 @@ def main():
         for c in range(len(courses)):
             qs = [{k: v for k, v in q.items() if k not in ('source', 'needsContext')}
                   for q in by_course.get(c, [])
-                  if q['type'] in V1_TYPES and q['id'] not in bad and not q.get('needsContext')]
+                  if q['type'] in V1_TYPES and q['id'] not in bad and not q.get('needsContext')
+                  and q['status'] != 'owner_to_fix']
             with open(os.path.join(out, f'course-{c}.json'), 'w', encoding='utf-8') as fh:
                 json.dump({'course': c, 'title': courses[c], 'questions': qs}, fh, ensure_ascii=False, indent=0)
     print('\n'.join(lines[:24]))

@@ -315,6 +315,10 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
       ledger) is screen 26; save the points with `ProgressStore` when real points exist.
 
 ## Lesson content (`docs/content/`, branch of the content review)
+- [ ] **Bank approvals → app** (2026-12-01): read the approval page (`verdicts`), write `docs/content/approvals.json`, re-run
+      `build_bank.py --assets`, regenerate the page's `questions.json`. **Store builds**: `bankTestLesson` shows the bank lesson only in
+      review builds today; once a course has enough approved questions (≥ 10), show it in the store build too (an index of approved counts
+      per course written by the converter, read at startup). Questions marked «da correggere»: rewrite them in their source batch.
 - [ ] **Lesson videos** (owner, 2026-11-30: «dobbiamo arrivare a fare i video ad un certo punto»): the real lesson videos (07) are the
       goal the app work leads to; keep the remaining app items short and plan the video production (`lesson-production`) next to the
       content bank. **Owner 2026-11-30 (r2): in parallel, a separate session on `lesson-production`.**

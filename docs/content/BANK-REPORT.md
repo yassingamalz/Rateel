@@ -2,6 +2,7 @@
 
 Questions found: **1386**. Types: singleChoice 906, trueFalse 267, matching 88, multipleChoice 45, audioSingleChoice 24, tapVerseSpan 23, visualRecognition 22, textInput 9, ordering 2.
 Statuses: editorial_draft 886, blocked_until_example_review 255, draft_pending_book_check 115, blocked_until_source_review 44, blocked_until_audio_text_and_question_review 24, blocked_until_verified_recordings 19, supplemental_editorial_draft 18, blocked_until_anatomical_asset_review 12, blocked_until_asset_review 10, legacy_reused_pending_review 3. **None approved yet.**
+Owner approvals: 0 ok, 0 to fix (`docs/content/approvals.json`).
 
 ## Per app course (crosswalk draft, `docs/content/crosswalk.json`)
 
