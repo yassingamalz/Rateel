@@ -72,7 +72,14 @@ class LessonPill extends StatefulWidget {
     this.leadingGap = 1.6,
     this.dim = false,
     this.cream = false,
+    this.goldFill = false,
   });
+
+  /// Gold fill on the glass pill: same rim, glow, inner glow and shadows as
+  /// «تخطي», only the colour changes (owner 2026-12-02: the main action
+  /// stands out, «solo il colore»). Unlike [gold], which also has its own
+  /// pale rim and no inner glow.
+  final bool goldFill;
 
   /// Light theme with the cream fill, warm gold rim and dark ink of the
   /// lesson bar's buttons (screen 07, owner 2026-11-30: the beige pill over
@@ -114,7 +121,7 @@ class _LessonPillState extends State<LessonPill> {
     final u = widget.u;
     final l = widget.light;
     final cream = widget.cream;
-    final ink = widget.gold
+    final ink = widget.gold || widget.goldFill
         ? RateelColors.countText
         : Color.lerp(
             titleCream,
@@ -150,7 +157,7 @@ class _LessonPillState extends State<LessonPill> {
           child: DecoratedBox(
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(u * h / 2),
-              gradient: widget.gold
+              gradient: widget.gold || widget.goldFill
                   ? const LinearGradient(
                       begin: Alignment.topCenter,
                       end: Alignment.bottomCenter,
@@ -170,7 +177,13 @@ class _LessonPillState extends State<LessonPill> {
               border: widget.dim
                   ? null
                   : Border.all(
-                      color: widget.gold ? RateelColors.goldHighlight : rim,
+                      color: widget.gold
+                          ? RateelColors.goldHighlight
+                          // The glass rim, a little deeper so that it reads
+                          // on the gold fill as on the green glass.
+                          : widget.goldFill
+                          ? Color.lerp(rim, const Color(0xFF8A5A12), 0.35)!
+                          : rim,
                       width: u * 0.28,
                     ),
               boxShadow: [
