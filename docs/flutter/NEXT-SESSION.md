@@ -1,4 +1,26 @@
-# Next session (from 2026-12-01 night: decision page rounds 7–8 applied)
+# Next session (from 2026-12-01 late evening: decision page round 9 published)
+
+**State.** Mode A for reading and pushing (owner merges). Open PRs, none merged: **#102** → **#105** → **#104** → #100; to close
+#37, #40, #41, #78 (09 lives on `flutter/09-on-102`). Branches without PR: `flutter/09-on-102`, `lesson/10-2-meem-sakina`,
+**`ccr-8113d18b-mk2r5u`** (66 lesson scripts + 66 draft videos, voice Hamed, 1.1 GB of mp4 in git: do not merge the mp4).
+Decision page round 9 published (`plan/r9`, 10 questions); bank approval page 0 verdicts, teacher page 0 notes.
+
+**Next.** Read `plan/r9` and wait for the owner's «procedi»; then follow the r9 priority list (09 PR + E5 / M09, video review and
+one script source, mp4 out of git / hosting, teacher page + 3 videos, bank block approval, Orus on approved lessons, 07 real
+videos, ST02–ST05, Higgsfield kit).
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione), BACKLOG.md e SCREENS.md. Controlla la modalità GitHub (A o B) e quali PR
+ho già unito (#102, #105, #104, #100). Leggi le mie risposte del nono giro sulla pagina decisioni
+(https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD, db plan/r9) e procedi con la lista priorità. Chiedimi prima di lanciare
+il critic. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: Next session (from 2026-12-01 night: decision page rounds 7–8 applied)
 
 **State.** Mode A (push and PR creation work; **merging and closing others' PRs is refused to the session**: the owner
 merges). Open PRs, in merge order: **#102** (r5–r6, approved) → **#105** (test options shuffled, stacked on #102) →
