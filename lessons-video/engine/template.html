@@ -212,10 +212,10 @@ TL.forEach((s, k) => {
     if (s.type === 'split') {
       const dx = 170;
       const A = D.glyphs[s.whole].subs, B = D.glyphs[s.parts[0]].subs.map(d => shift(d, dx)).concat(D.glyphs[s.parts[1]].subs.map(d => shift(d, -dx)));
-      o.mf = morpher(A, B);
+      o.mf = morpher(A, B); o.fit = Math.min(1.05, 640 / Math.max(D.glyphs[s.whole].w, D.glyphs[s.parts[0]].w + D.glyphs[s.parts[1]].w + 2 * dx));
       o.lab = s.partLabels.map((l, i) => T(L, esc(l), '', { left: (640 + (i === 0 ? 1 : -1) * 190 - 100) + 'px', width: '200px', textAlign: 'center', top: '520px', font: '600 26px/1.5 Kufi', color: '#FFD95A' }));
     } else {
-      o.mf = morpher(D.glyphs[s.from].subs, D.glyphs[s.to].subs);
+      o.mf = morpher(D.glyphs[s.from].subs, D.glyphs[s.to].subs); o.fit = Math.min(1.05, 640 / Math.max(D.glyphs[s.from].w, D.glyphs[s.to].w));
       if (s.caption) o.cap = T(L, esc(s.caption), 'c', { top: '520px', font: '600 27px/1.5 Kufi', color: '#FFD95A' });
     }
   } else if (s.type === 'compare') {
@@ -331,7 +331,7 @@ function drawLayer(o, t, out) {
       const a = s.type === 'split' ? rv(s, 'parts', base + 1) : rv(s, 'to', base + 1);
       const q = ease(seg(t, a, a + 1.3));
       if (!out) { setPaths(morphG, o.mf(q), 'url(#mg)'); const born = eout(seg(t, s.start + .2, s.start + .9));
-        morphG.setAttribute('transform', `translate(640,${s.type === 'split' ? 420 : 430}) scale(${(1.05 * born).toFixed(3)})`); $('morph').style.opacity = born.toFixed(3); }
+        morphG.setAttribute('transform', `translate(640,${s.type === 'split' ? 420 : 430}) scale(${(o.fit * born).toFixed(3)})`); $('morph').style.opacity = born.toFixed(3); }
       if (o.lab) o.lab.forEach((e, i) => appear(e, t, rv(s, 'label' + i, a + .8 + i)));
       if (o.cap) appear(o.cap, t, rv(s, 'caption', a + 1)); break; }
     case 'compare': appear(o.link, t, rv(s, 'link', base + 2)); o.items.forEach((e, i) => appear(e, t, rv(s, 'card' + i, base + .3 + i * 1.3))); break;
