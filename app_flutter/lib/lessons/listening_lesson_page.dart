@@ -1,4 +1,8 @@
 import 'dart:async';
+
+import '../help/help_host.dart';
+import '../help/lesson_help_pages.dart';
+
 import 'dart:math' as math;
 import 'dart:ui' as ui;
 
@@ -201,7 +205,22 @@ class ListeningLessonPage extends StatefulWidget {
 }
 
 class _ListeningLessonPageState extends State<ListeningLessonPage>
-    with TickerProviderStateMixin {
+    with TickerProviderStateMixin, LessonHelpHost {
+  // Screen 28 (owner r5): listening 22, or the daily practice 31 (its first
+  // part only opens it by itself).
+  @override
+  String get helpType => widget.practice == null ? 'listen' : 'practice';
+
+  @override
+  void onHelpChanged(bool open) {
+    if (!open) return;
+    _stopVoice();
+    if (_playing.value) {
+      _player.pause();
+      _playing.value = false;
+    }
+  }
+
   final _shell = GlobalKey<LessonShellState>();
   late final _entry = AnimationController(
     vsync: this,
@@ -364,11 +383,18 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
             _loaded = true;
             if (c != null) _applyReviewAids(c);
           });
+          if (c != null && (widget.practice?.offset ?? 0) == 0) {
+            scheduleFirstHelp(
+              delay: const Duration(milliseconds: 450),
+              blocked: () => _left || _finishing,
+            );
+          }
           if (c != null && listenStartAt == null && listenStartState == null) {
             // The guide speaks, then the verse plays by itself.
             Future<void>.delayed(const Duration(milliseconds: 700), () async {
               // Screen 31-B: wait while the practice reminder is open.
-              while (mounted && practiceReminderOpen.value) {
+              // … and while the help (28) is open.
+              while (mounted && (practiceReminderOpen.value || helpOpen)) {
                 await Future<void>.delayed(const Duration(milliseconds: 200));
               }
               if (!mounted || _shell.currentState?.paused == true) return;
@@ -882,7 +908,8 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
       animation: _theme,
       builder: (context, _) {
         final light = Curves.easeInOut.transform(_theme.value);
-        return LessonShell(
+        final c = _content;
+        final shell = LessonShell(
           key: _shell,
           step: (widget.practice?.offset ?? 0) + _answered,
           total: widget.practice?.total ?? math.max(1, _total),
@@ -896,10 +923,21 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
               _playing.value = false;
             }
           },
+          onHelp: c == null ? null : openHelp,
+          onSystemBack: helpHandlesBack,
           child: LayoutBuilder(
             builder: (context, box) =>
                 _page(box, LessonPal(light), box.maxHeight / 100),
           ),
+        );
+        return withHelp(
+          shell,
+          listenHelpPages(
+            rule: c?.rule != null,
+            practice: widget.practice != null,
+          ),
+          light,
+          nextTop: listenHelpNextTop,
         );
       },
     );

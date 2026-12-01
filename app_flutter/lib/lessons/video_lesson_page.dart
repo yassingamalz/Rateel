@@ -1,4 +1,8 @@
 import 'dart:async';
+
+import '../help/help_host.dart';
+import '../help/lesson_help_pages.dart';
+
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -109,7 +113,14 @@ class VideoLessonPage extends StatefulWidget {
 }
 
 class _VideoLessonPageState extends State<VideoLessonPage>
-    with TickerProviderStateMixin {
+    with TickerProviderStateMixin, LessonHelpHost {
+  // Screen 28 (owner r5): the video pauses while the help is open.
+  @override
+  String get helpType => 'video';
+
+  @override
+  void onHelpChanged(bool open) => _onPaused(open);
+
   final _shell = GlobalKey<LessonShellState>();
   late final _entry = AnimationController(
     vsync: this,
@@ -144,6 +155,10 @@ class _VideoLessonPageState extends State<VideoLessonPage>
   @override
   void initState() {
     super.initState();
+    scheduleFirstHelp(
+      delay: const Duration(milliseconds: 1200),
+      blocked: () => _left || _finishing,
+    );
     final url = widget.lesson.videoUrl;
     _videoId = url == null ? null : YoutubePlayerController.convertUrlToId(url);
     if (videoMode == 'none' || _videoId == null) {
@@ -424,6 +439,10 @@ class _VideoLessonPageState extends State<VideoLessonPage>
     // Light theme of the app (LIGHT-THEME.md): the shared bar and the page
     // follow it; the video player itself stays dark (Q5).
     final p = appPal(context);
+    return withHelp(_shellFor(p), videoHelpPages, p.t);
+  }
+
+  Widget _shellFor(AppPal p) {
     return LessonShell(
       key: _shell,
       light: p.t,
@@ -436,6 +455,8 @@ class _VideoLessonPageState extends State<VideoLessonPage>
       onBack: () => _leave(false),
       onRestart: _restart,
       onPausedChanged: _onPaused,
+      onHelp: openHelp,
+      onSystemBack: helpHandlesBack,
       child: LayoutBuilder(
         builder: (context, box) {
           final u = box.maxHeight / 100;

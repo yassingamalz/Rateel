@@ -90,9 +90,14 @@ class LessonHelpOverlay extends StatefulWidget {
     required this.onClose,
     this.light = 0,
     this.startPage = 0,
+    this.nextTop = HelpMetrics.nextTop,
   });
 
   final HelpPages pages;
+
+  /// Top of «التالي» (u); the step dots follow it. Lessons whose own
+  /// controls sit at the bottom centre (10, 22, 31) move it up.
+  final double nextTop;
   final VoidCallback onClose;
 
   /// 0 dark, 1 light (the lesson's theme).
@@ -244,7 +249,7 @@ class _LessonHelpOverlayState extends State<LessonHelpOverlay>
                 ),
                 Positioned(
                   left: w / 2 - u * HelpMetrics.nextW / 2,
-                  top: u * HelpMetrics.nextTop,
+                  top: u * widget.nextTop,
                   width: u * HelpMetrics.nextW,
                   height: u * HelpMetrics.nextH,
                   child: LessonPill(
@@ -273,7 +278,12 @@ class _LessonHelpOverlayState extends State<LessonHelpOverlay>
                 Positioned(
                   left: 0,
                   right: 0,
-                  top: u * (HelpMetrics.dotsY - HelpMetrics.dot),
+                  top:
+                      u *
+                      (HelpMetrics.dotsY -
+                          HelpMetrics.nextTop +
+                          widget.nextTop -
+                          HelpMetrics.dot),
                   height: u * HelpMetrics.dot * 2,
                   child: _Dots(u: u, p: p, count: pages.length, on: _page),
                 ),

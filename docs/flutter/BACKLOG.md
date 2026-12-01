@@ -47,7 +47,7 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
   automatically** (09), (2) **building the lessons**, the fundamental thing: real content for every lesson type.
 - [ ] **Screen 28, help / tips overlay**: **v1 built on `flutter/28-help-overlay`** (2026-11-28, reading lesson 08, dark + light,
       «؟» in the 02 pause menu; `screens/28-help-overlay.md` «Build v1»). Still open: owner's phone check, texts of pages 2–3,
-      conflicts H1–H4, pages for 07 / 10 / 22 / 31 (**plan on the decision page round 5, 2026-12-01**: controls and Arabic tip texts per lesson type, waiting for the owner's yes), critic (ask first). Earlier notes (owner 2026-11-27: future improvement). Reference `screens/28-help-overlay/reference.webp`,
+      conflicts H1–H4, critic (ask first). **Pages for 07 / 10 / 22 / 31 built 2026-12-01** (owner r5), texts of pages 2–3 approved (r5); phone check of all of them in the APK. Earlier notes (owner 2026-11-27: future improvement). Reference `screens/28-help-overlay/reference.webp`,
       notes `screens/28-help-overlay.md`. Owner's answers: shown the **first time** each lesson type opens, then remembered
       (saved); reopened by a small **«؟» button**, a third item «؟ كيف تستخدم الدرس» in the **02 pause menu** next to back / restart (owner 2026-11-27); which lesson first: later
       (it serves every lesson type). Fix of the reference: each tip must describe the control it points at.
