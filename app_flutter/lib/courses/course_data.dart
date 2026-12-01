@@ -16,12 +16,18 @@ String? cardArtSet = 'emblem';
 /// Progress always starts at 0 (owner, 2026-11-20).
 class Course {
   const Course({
+    required this.data,
     required this.title,
     required this.description,
     this.icon,
     this.locked = true,
     this.progress = 0,
   });
+
+  /// Stable index of the course in the data files (units, bank
+  /// `course-<data>.json`, card art `course_<data+1>`): the order on screen
+  /// can change without moving them (owner r5: «لام التعريف» second).
+  final int data;
 
   final String title;
   final String description;
@@ -34,87 +40,115 @@ class Course {
 
 const courses = <Course>[
   Course(
+    data: 0,
     icon: 'assets/ui/courses/course_01.webp',
     title: 'أساسيات التجويد',
     description: 'المبادئ الأساسية للتجويد وقواعد التلاوة الصحيحة للمبتدئين',
     locked: false,
   ),
+  // «لام التعريف» right after the basics (owner, decision page r5).
   Course(
+    data: 12,
+    title: 'لام التعريف',
+    description: 'اللام القمرية واللام الشمسية: متى تظهر ومتى تدغم',
+  ),
+  Course(
+    data: 1,
     icon: 'assets/ui/courses/course_02.svg',
     title: 'النون والميم المشددتان',
     description:
         'دراسة متعمقة لأحكام النون والميم المشددتين في التلاوة القرآنية',
   ),
   Course(
+    data: 2,
     icon: 'assets/ui/courses/course_03.svg',
     title: 'مخارج الحروف',
     description: 'دورة متخصصة في مخارج الحروف العربية وصفاتها',
   ),
   Course(
+    data: 3,
     icon: 'assets/ui/courses/course_04.svg',
     title: 'النون الساكنة والتنوين',
     description: 'دراسة شاملة لأحكام النون الساكنة والتنوين',
   ),
   Course(
+    data: 4,
     icon: 'assets/ui/courses/course_05.svg',
     title: 'الميم الساكنة',
     description: 'تعمق في أحكام الميم الساكنة وتطبيقاتها',
   ),
   Course(
+    data: 5,
     icon: 'assets/ui/courses/course_06.svg',
     title: 'المد الطبيعي',
     description: 'أساسيات المد الطبيعي وقواعده الأساسية',
   ),
   Course(
+    data: 6,
     icon: 'assets/ui/courses/course_07.svg',
     title: 'المد الفرعي',
     description: 'دراسة أنواع المد الفرعي وتطبيقاته',
   ),
   Course(
+    data: 7,
     icon: 'assets/ui/courses/course_08.svg',
     title: 'مد البدل',
     description: 'فهم وتطبيق أحكام مد البدل في التلاوة',
   ),
   Course(
+    data: 8,
     icon: 'assets/ui/courses/course_09.svg',
     title: 'المد العارض للسكون',
     description: 'دراسة المد العارض للسكون وأحكامه',
   ),
   Course(
+    data: 9,
     icon: 'assets/ui/courses/course_10.svg',
     title: 'المد اللازم',
     description: 'تعمق في دراسة أنواع المد اللازم',
   ),
   Course(
+    data: 10,
     icon: 'assets/ui/courses/course_11.svg',
     title: 'القلقلة',
     description: 'دراسة أحكام القلقلة وتطبيقاتها في التلاوة',
   ),
   Course(
+    data: 11,
     icon: 'assets/ui/courses/course_12.svg',
     title: 'تجويد متقدم',
     description: 'موضوعات متقدمة في علم التجويد والتلاوة المتميزة',
   ),
   // New courses for the bank topics without a course (owner, decision page
-  // r4, 2026-11-30). Appended so the saved progress keeps its indexes; icon
-  // and card art come from the owner (prompts in
+  // r4, 2026-11-30; card art from the owner, prompts in
   // `docs/flutter/prompts/03-courses/images-v2-new-courses.txt`).
   Course(
-    title: 'لام التعريف',
-    description: 'اللام القمرية واللام الشمسية: متى تظهر ومتى تدغم',
-  ),
-  Course(
+    data: 13,
     title: 'رسم المصحف',
     description: 'تطور كتابة المصحف والفرق بين الرسم العثماني والإملائي',
   ),
   Course(
+    data: 14,
     title: 'حفظ القرآن الكريم',
     description: 'أدوات الحفظ وأركانه والأمور المعينة عليه',
   ),
 ];
 
+/// Position on screen of the course with data index [data].
+int courseAt(int data) => courses.indexWhere((c) => c.data == data);
+
+/// Order of the saved progress: 1 = before «لام التعريف» moved second
+/// (data order), 2 = today's order ([courses]).
+const courseOrderVersion = 2;
+
+/// Position today of the course saved at [i] in the order of [version].
+int migrateCourseIndex(int i, int version) =>
+    version >= courseOrderVersion || i < 0 || i >= courses.length
+    ? i
+    : courseAt(i);
+
 /// Index of «تجويد متقدم», the course suggested for the advanced level.
-const advancedCourse = 11;
+final advancedCourse = courseAt(11);
 
 /// Progress of the courses path (saved on the device, `ProgressStore`): the
 /// course in progress ([current]; the ones before it are completed, the ones
@@ -139,7 +173,7 @@ class CoursesProgress {
 /// Course suggested for a level of the first start (0 beginner, 1
 /// intermediate, 2 advanced).
 int? suggestedCourseFor(int level) => switch (level) {
-  1 => 3,
+  1 => courseAt(3), // «النون الساكنة والتنوين»
   2 => advancedCourse,
   _ => null,
 };

@@ -40,12 +40,14 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
   - [ ] (owner 2026-11-29) **07 arch** still dark green inside in light: fix later (asset L4 or code).
   - [x] (done 2026-11-30) (owner 2026-11-29) **Ribbon of 11 / 27** in light: 13's `ribbon_light.webp` after the merge of 13.
   - [ ] Still dark in light: lock disc of the course cards (L3), side-menu caps hidden (L2), 12's cream trophy glyph barely
-    visible on the cream locked tile (brown glyph versions?).
+    visible on the cream locked tile (brown glyph versions?). **2026-12-01: all three look solved in today's captures; owner asked
+    (decision page r5) to close them.** New: the **07 lesson title over the video** uses the light brown ink on the dark video
+    (hard to read); proposed cream with shadow in both themes (r5 Q3).
 - [ ] **Future direction** (owner, 2026-11-28): after the app is built, (1) an **AI model that recognises the recitation
   automatically** (09), (2) **building the lessons**, the fundamental thing: real content for every lesson type.
 - [ ] **Screen 28, help / tips overlay**: **v1 built on `flutter/28-help-overlay`** (2026-11-28, reading lesson 08, dark + light,
       «؟» in the 02 pause menu; `screens/28-help-overlay.md` «Build v1»). Still open: owner's phone check, texts of pages 2–3,
-      conflicts H1–H4, pages for 07 / 10 / 22 / 31, critic (ask first). Earlier notes (owner 2026-11-27: future improvement). Reference `screens/28-help-overlay/reference.webp`,
+      conflicts H1–H4, critic (ask first). **Pages for 07 / 10 / 22 / 31 built 2026-12-01** (owner r5), texts of pages 2–3 approved (r5); phone check of all of them in the APK. Earlier notes (owner 2026-11-27: future improvement). Reference `screens/28-help-overlay/reference.webp`,
       notes `screens/28-help-overlay.md`. Owner's answers: shown the **first time** each lesson type opens, then remembered
       (saved); reopened by a small **«؟» button**, a third item «؟ كيف تستخدم الدرس» in the **02 pause menu** next to back / restart (owner 2026-11-27); which lesson first: later
       (it serves every lesson type). Fix of the reference: each tip must describe the control it points at.
@@ -79,7 +81,7 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
 - [ ] **Asset standardisation** (owner, 2026-11-26): the references' header assets (mosque, crescent + star, calendar,
       arch, divider) are candidates to regenerate once for the whole app: `ASSET-STYLE-COMPARISON.md`, `ASSETS.md`.
 - [ ] **Style conflicts** to decide at the end of the project, one choice for the whole app: `STYLE-CONFLICTS.md`.
-- [ ] **Do the images slow the app? Image weight study and fix** (owner, 2026-11-30: «tutti questi PNG… fanno rallentare?»). Measured
+- [x] **Do the images slow the app? Image weight study and fix** (**done 2026-12-01**: 58 files shrunk, decoded 83 → 18 MB, `DECISIONS.md`; still to measure on the phone with a profile APK) (owner, 2026-11-30: «tutti questi PNG… fanno rallentare?»). Measured
       2026-11-30: 245 images, 11 MB on disk, all WebP but 2 PNG (file size is fine). The cost is **decoding**: Flutter decodes each
       image at its full size, whatever its size on screen: e.g. the 13 star frames are 1024 px (4 MB of RAM each) but shown at ~100 px;
       all images decoded at full size = ~312 MB, more than the default image cache (100 MB), so screens can re-decode and stutter on
@@ -106,7 +108,7 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
 - [ ] **Stable signing key** for the APKs, kept outside the repo (owner to supply). **Owner 2026-11-30 (r2): later, before the release**; proposed: key in GitHub Secrets, APK built by GitHub Actions.
 - [ ] **Public Angular keystore in `master`** (Claude, 2026-12-01; decision page r7 Q8): `rateel-key.keystore`, `android/rateel-key.keystore`, `android/keystore.properties` (passwords) are in the public repo. Remove them in a PR when the owner says; the key stays in git history, so it must not sign the Flutter app.
 - [ ] Critic of screen 08 and final critic of screen 06 (phone only, ask first).
-- [ ] Screen 07: YouTube link of `rateel-lezione1-v2.mp4` and the real section times.
+- [ ] Screen 07: YouTube link of `rateel-lezione1-v2.mp4` and the real section times (the app reads `sections` from the lesson JSON since 2026-12-01: only the times are missing).
 - [ ] Screen 08: tajweed colours for the ayat (wheel in `DESIGN-SYSTEM.md`), audio example of the rules.
 - [x] **Refresh the app screenshots** used as ChatGPT references (`app-references/`): done 2026-11-27 (12, 22, 23, 10 and
       light added; refresh again after each approved screen).
@@ -160,13 +162,13 @@ state not listed below is **approved** (dark and light), including 13 (all tabs,
       size, from the web build with the review links), where the owner circles / boxes what to change and writes a note;
       Claude reads the marks back and fixes. Makes the full check of step 1 of `NEXT-SESSION.md` fast. Owner said yes (2026-11-29): the captures must look
       exactly like the phone APK (see `LESSONS-LEARNED.md`).
-- [ ] **Screen-size check of the whole app** (owner, 2026-11-29): every screen on several screen sizes and ratios (small and
+- [x] **Screen-size check of the whole app** (owner, 2026-11-29; **done 2026-12-01**: phones fine, tablets get the phone frame (owner r6), 14 fixed on 16:9; `DECISIONS.md`): every screen on several screen sizes and ratios (small and
       large phones, 16:9 to 21:9, tablets 4:3, text size 90–110%), dark + light; list what overflows, is cut or badly scaled, and
       fix it. Captures for the owner as in the visual review page.
 - [x] **Review captures at the phone's real resolution** (2026-11-29; **done 2026-11-30**, page v2): the first review page used 2000×900; the owner's phone gives
       2400×1080 (DPR 2.625, 80 px cut-out). Same layout, so the owner's marks (stored as 0–1 fractions) stay valid; re-capture at
       2400×1080 with `capture-review.js` at the next republish, **not while the owner is reviewing**.
-- [ ] **Golden tests** (owner, 2026-11-29, plan): (1) the **screen-size check**: golden images of every screen on several sizes
+- [ ] **Golden tests** (owner, 2026-11-29, plan; **27 goldens 2026-12-01**: 03 / 14 / 31 / 11 / 13 / 23 / 27 / 29 / 12, phone dark + light, tablet dark; still to add: lessons 07 / 08 / 10 / 22 (content loads unevenly in the test binding: load the JSON before pumping), 30, 24): (1) the **screen-size check**: golden images of every screen on several sizes
       (small / large phones, 21:9, tablets 4:3, text 90–110%), dark + light, with the app's real fonts and images loaded and
       plugins (audio, video, shared_preferences) faked; (2) a **golden per approved screen**, so a later change that alters an
       approved screen fails `flutter test` before the APK goes to the owner. Goldens run on the host renderer, not the phone.
@@ -251,7 +253,7 @@ state not listed below is **approved** (dark and light), including 13 (all tabs,
 
 ## Screen 27, badges (approved 2026-11-27, merged into `master`; **still has placeholders**)
 Placeholders to replace before release:
-- [ ] **Mock data**: **progress is now real and saved (2026-11-30, `progress_rewards.dart`), still to measure: M07 right ghunna answers, M09 recordings (09), M10 repeated lessons**; the list and its requirements are still Claude's. Was: the 12 badges, their requirements, rewards and progress (4 earned, M05 34/50…) are invented (`lib/badges/badge_data.dart`) and live in memory only. Wire them to real progress (lessons, units, tests, streak, recordings): set `badgeEarned.value = id` when a requirement is reached; save progress; M09 needs screen 09 (recordings).
+- [ ] **Mock data**: **progress is now real and saved (2026-11-30, `progress_rewards.dart`); M07 right ghunna answers and M10 repeated lessons wired 2026-12-01; still to measure: M09 recordings (09)**; the list and its requirements are still Claude's. Was: the 12 badges, their requirements, rewards and progress (4 earned, M05 34/50…) are invented (`lib/badges/badge_data.dart`) and live in memory only. Wire them to real progress (lessons, units, tests, streak, recordings): set `badgeEarned.value = id` when a requirement is reached; save progress; M09 needs screen 09 (recordings).
 - [x] **Rewards** are added to the points when a badge is earned (2026-11-30, E2); «5K» and «1K» became 500 (owner).
 - [x] **Rail count bubble** of «الإنجازات» = number of earned badges, no bubble at 0 (2026-11-30, E1).
 - [x] **Celebration sound** of 27: keeps `Sounds.passed`, now P7 plinkfx level-complete (owner, 2026-11-27, with the test sounds).
@@ -320,6 +322,15 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
       `build_bank.py --assets`, regenerate the page's `questions.json`. **Store builds**: `bankTestLesson` shows the bank lesson only in
       review builds today; once a course has enough approved questions (≥ 10), show it in the store build too (an index of approved counts
       per course written by the converter, read at startup). Questions marked «da correggere»: rewrite them in their source batch.
+- [ ] **AI video subscription (Higgsfield), owner's idea 2026-12-01**: produce the lessons and the stories in the 7 unlimited days.
+      Facts (Dec 2026, Higgsfield blog / pricing): a paid Plus, Max or Ultra plan gives **7 days of unlimited generation**
+      (new users also get 1 free unlimited day), models include Kling 3.0 (720p), Seedance 2.0, Wan 2.7, Nano Banana 2; **web app
+      only** (no MCP / CLI: every generation is a manual click), standard (slower) queue, short clips. Need: ≈ 45 lesson videos of
+      ~4 min (≈ 180 min) and 20 stories × 60 s (≈ 150–200 clips). Claude's advice: in 7 days the generation fits — every lesson
+      image (≈ 600) and every story clip, plus a few illustrative shots per lesson — but only if **everything is ready before
+      subscribing**: story scripts with checked sources, lesson scripts, shot lists, one prompt per shot, reference images, voice
+      chosen. Lessons stay voice + exact Arabic text + animated images (AI video gets Arabic text wrong and draws faces). Owner to
+      decide; prep work in a `lesson-production` session.
 - [ ] **Lesson videos** (owner, 2026-11-30: «dobbiamo arrivare a fare i video ad un certo punto»): the real lesson videos (07) are the
       goal the app work leads to; keep the remaining app items short and plan the video production (`lesson-production`) next to the
       content bank. **Owner 2026-11-30 (r2): in parallel, a separate session on `lesson-production`.**

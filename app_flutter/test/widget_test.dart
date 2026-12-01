@@ -104,8 +104,9 @@ void main() {
     for (var i = 0; i < 10; i++) {
       await settle(tester);
     }
-    // Course 2 is now in progress: tapping it no longer asks to finish course 1.
-    await tester.tap(find.text('النون والميم المشددتان'));
+    // Course 2 («لام التعريف», owner r5) is now in progress: tapping it no
+    // longer asks to finish course 1.
+    await tester.tap(find.text('لام التعريف'));
     await settle(tester);
     expect(find.textContaining('أولًا'), findsNothing);
     // It opens the units screen (05).
@@ -547,6 +548,8 @@ void main() {
   testWidgets('test lesson: select, confirm, feedback, next (screen 10)', (
     tester,
   ) async {
+    shuffleTestOptions = false; // taps options by position
+    addTearDown(() => shuffleTestOptions = true);
     tester.view.physicalSize = const Size(1844, 853);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);

@@ -1,4 +1,8 @@
 import 'dart:async';
+
+import '../help/help_host.dart';
+import '../help/lesson_help_pages.dart';
+
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
@@ -22,9 +26,9 @@ double videoStartAt = 0;
 /// Sections of a lesson video (owner, 2026-11-24): the video stops at the end
 /// of each section and the 02 button turns into the pulsing gold play (tap:
 /// next section; the last section completes the lesson by itself); a small
-/// ‹ button restarts the section, or goes to the previous one from its start. The data has no sections yet (MOCK,
-/// `SCREENS.md`): every video is split in [videoSectionCount] equal parts.
-/// Planned data: `sections: [{start, end}]` in seconds per video lesson.
+/// ‹ button restarts the section, or goes to the previous one from its start. Sections come from the lesson data
+/// (`sections: [{start, end}]` in seconds, [Lesson.sections]); a video without them (all of them today, MOCK,
+/// `SCREENS.md`) is split in [videoSectionCount] equal parts.
 int videoSectionCount = 3;
 
 /// Posters: the YouTube thumbnail of the video (network); these two are also
@@ -109,7 +113,14 @@ class VideoLessonPage extends StatefulWidget {
 }
 
 class _VideoLessonPageState extends State<VideoLessonPage>
-    with TickerProviderStateMixin {
+    with TickerProviderStateMixin, LessonHelpHost {
+  // Screen 28 (owner r5): the video pauses while the help is open.
+  @override
+  String get helpType => 'video';
+
+  @override
+  void onHelpChanged(bool open) => _onPaused(open);
+
   final _shell = GlobalKey<LessonShellState>();
   late final _entry = AnimationController(
     vsync: this,
@@ -144,6 +155,10 @@ class _VideoLessonPageState extends State<VideoLessonPage>
   @override
   void initState() {
     super.initState();
+    scheduleFirstHelp(
+      delay: const Duration(milliseconds: 1200),
+      blocked: () => _left || _finishing,
+    );
     final url = widget.lesson.videoUrl;
     _videoId = url == null ? null : YoutubePlayerController.convertUrlToId(url);
     if (videoMode == 'none' || _videoId == null) {
@@ -269,11 +284,38 @@ class _VideoLessonPageState extends State<VideoLessonPage>
     super.dispose();
   }
 
-  int get _sections => videoSectionCount;
-  double _start(int k) => _dur * k / _sections;
-  double _end(int k) => _dur * (k + 1) / _sections;
-  int _sectionAt(double pos) =>
-      _dur <= 0 ? 0 : (pos / _dur * _sections).floor().clamp(0, _sections - 1);
+  /// Section starts of the data that fall inside the video (the first is 0).
+  List<double>? get _marks {
+    final m = widget.lesson.sections;
+    if (m == null || m.isEmpty || _dur <= 0) return null;
+    final inside = [
+      0.0,
+      for (final x in m)
+        if (x > 0.5 && x < _dur - 0.5) x,
+    ];
+    return inside.length > 1 ? inside : null;
+  }
+
+  int get _sections => _marks?.length ?? videoSectionCount;
+  double _start(int k) => _marks?[k] ?? _dur * k / _sections;
+  double _end(int k) {
+    final m = _marks;
+    if (m == null) return _dur * (k + 1) / _sections;
+    return k + 1 < m.length ? m[k + 1] : _dur;
+  }
+
+  int _sectionAt(double pos) {
+    if (_dur <= 0) return 0;
+    final m = _marks;
+    if (m == null) {
+      return (pos / _dur * _sections).floor().clamp(0, _sections - 1);
+    }
+    var k = 0;
+    while (k + 1 < m.length && pos >= m[k + 1]) {
+      k++;
+    }
+    return k;
+  }
 
   /// The capsule counts sections «n/N» (owner, 2026-11-24).
   int get _step => _finishing ? _sections : _section + 1;
@@ -397,6 +439,10 @@ class _VideoLessonPageState extends State<VideoLessonPage>
     // Light theme of the app (LIGHT-THEME.md): the shared bar and the page
     // follow it; the video player itself stays dark (Q5).
     final p = appPal(context);
+    return withHelp(_shellFor(p), videoHelpPages, p.t);
+  }
+
+  Widget _shellFor(AppPal p) {
     return LessonShell(
       key: _shell,
       light: p.t,
@@ -409,6 +455,8 @@ class _VideoLessonPageState extends State<VideoLessonPage>
       onBack: () => _leave(false),
       onRestart: _restart,
       onPausedChanged: _onPaused,
+      onHelp: openHelp,
+      onSystemBack: helpHandlesBack,
       child: LayoutBuilder(
         builder: (context, box) {
           final u = box.maxHeight / 100;
@@ -824,14 +872,13 @@ class _VideoLessonPageState extends State<VideoLessonPage>
               textDirection: TextDirection.rtl,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style:
-                  readex(
-                    u * VideoMetrics.playTitleSize,
-                    weight: 560,
-                    color: appPal(context).c(titleCream, RateelLight.ink),
-                  ).copyWith(
-                    shadows: appPal(context).light ? null : titleShadows(u),
-                  ),
+              style: readex(
+                u * VideoMetrics.playTitleSize,
+                weight: 560,
+                // Over the video in both themes: cream with its shadow
+                // (owner, decision page r5, 2026-12-01).
+                color: titleCream,
+              ).copyWith(shadows: titleShadows(u)),
             ),
           ),
         ),

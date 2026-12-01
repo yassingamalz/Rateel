@@ -23,6 +23,12 @@ def q(s):
     return "'" + str(s).replace('\\', '\\\\').replace("'", "\\'") + "'"
 
 
+def sections(v):
+    # Video sections (screen 07): [{"start": s, "end": e}, ...] or [start, ...] in seconds; the app keeps the starts.
+    starts = [float(x['start'] if isinstance(x, dict) else x) for x in v]
+    return 'const [' + ', '.join(f'{x:g}' if x != int(x) else f'{int(x)}.0' for x in starts) + ']'
+
+
 out = [
     '// Generated from src/assets/data/lessons/*/*.json (Angular app). Do not edit by hand:',
     '// python3 tools/flutter-review/gen_lesson_data.py',
@@ -42,7 +48,8 @@ for f in sorted(glob.glob('src/assets/data/lessons/*/*.json')):
         out.append(
             f"    Lesson(id: {q(l['id'])}, title: {q(l['title'])}, description: {q(l.get('description', ''))}, "
             f"type: LessonType.{TYPES[l['type']]}, minutes: {int(l.get('duration') or 0)}"
-            + (f", videoUrl: {q(l['videoUrl'])}" if l.get('videoUrl') else '') + '),')
+            + (f", videoUrl: {q(l['videoUrl'])}" if l.get('videoUrl') else '')
+            + (f", sections: {sections(l['sections'])}" if l.get('sections') else '') + '),')
     out.append('  ],')
 out.append('};')
 with open('app_flutter/lib/lessons/lesson_data_gen.dart', 'w', encoding='utf-8') as fh:

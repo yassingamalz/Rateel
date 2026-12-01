@@ -133,7 +133,7 @@ class _ComingSoonScreenState extends State<ComingSoonScreen>
                 ),
               ),
             ),
-            ..._cards(u),
+            ..._cards(u, w),
             ..._right(u, rightCx),
           ],
         );
@@ -237,23 +237,37 @@ class _ComingSoonScreenState extends State<ComingSoonScreen>
       ),
   ];
 
-  List<Widget> _cards(double u) {
+  List<Widget> _cards(double u, double w) {
     // Reference boxes: columns x 84–552 and 579–1045, rows y 77–414 and
     // 440–777 (px at 853).
     const lefts = [67.9, 9.85]; // RTL: first card on the right
     const tops = [9.0, 51.6];
+    // Narrower screens (16:9; 2026-12-01 size check): the grid shrinks as a
+    // whole, centred on its rows, so it stays clear of the title column
+    // (its left edge is 67.6u from the right, 3u gap).
+    const gridL = 9.85, gridW = 67.9 + 54.7 - 9.85, gridT = 9.0;
+    const gridH = 51.6 + 39.5 - 9.0;
+    final room = w / u - 67.6 - 3 - gridL;
+    final s = (room / gridW).clamp(0.6, 1.0);
+    final dy = gridH * (1 - s) / 2;
     return [
       for (var i = 0; i < 4; i++)
         Positioned(
-          left: u * lefts[i % 2],
-          top: u * tops[i ~/ 2],
-          width: u * 54.7,
-          height: u * 39.5,
-          child: _rising(
-            i,
-            u,
-            RepaintBoundary(
-              child: _FeatureCard(feature: _features[i], u: u),
+          left: u * (gridL + (lefts[i % 2] - gridL) * s),
+          top: u * (gridT + dy + (tops[i ~/ 2] - gridT) * s),
+          width: u * 54.7 * s,
+          height: u * 39.5 * s,
+          child: FittedBox(
+            child: SizedBox(
+              width: u * 54.7,
+              height: u * 39.5,
+              child: _rising(
+                i,
+                u,
+                RepaintBoundary(
+                  child: _FeatureCard(feature: _features[i], u: u),
+                ),
+              ),
             ),
           ),
         ),

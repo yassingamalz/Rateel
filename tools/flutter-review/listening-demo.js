@@ -23,7 +23,7 @@ const { chromium } = require('playwright');
   if (mode === 'rule') {
     // Each ayah plays by itself (ghunna letters green, every word lit in turn) → «التالي» → … → 3 «find» questions
     // (tap the word, then its letter; the second one with a wrong letter).
-    await p.goto('http://localhost:8765/?lessons=1,1&openLesson=0&logAudio=1' + (process.env.EXTRA || ''), { waitUntil: 'networkidle' });
+    await p.goto('http://localhost:8765/?lessons=2,1&openLesson=0&logAudio=1' + (process.env.EXTRA || ''), { waitUntil: 'networkidle' });
     await w(+(process.env.FIRST || 13500));
     // SHORT=1: only the first three ayat (a quick look at the word light).
     if (process.env.SHORT) { for (const ms of [5800, 5800]) { await confirm(); await w(ms); } await c.close(); await b.close(); require('fs').writeFileSync(d + '/audio-events.json', JSON.stringify(events)); return; }
@@ -37,7 +37,7 @@ const { chromium } = require('playwright');
       await letter(k); await w(900); await confirm(); await w(4500); await confirm(); await w(8500);
     }
   } else {
-    await p.goto('http://localhost:8765/?lessons=1,1&openLesson=1&logAudio=1', { waitUntil: 'networkidle' });
+    await p.goto('http://localhost:8765/?lessons=2,1&openLesson=1&logAudio=1', { waitUntil: 'networkidle' });
     await w(10500);
     await pill(1); await w(700); await pill(0); await w(900); await confirm(); await w(4500); await confirm(); await w(7500);
     await pill(2); await w(900); await confirm(); await w(4500); await confirm(); await w(3500);

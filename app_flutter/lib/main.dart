@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter/scheduler.dart' show timeDilation;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,6 +13,7 @@ import 'gamification/progress_rewards.dart';
 import 'challenges/challenge_data.dart';
 import 'coming_soon/coming_soon_screen.dart';
 import 'core/app_settings.dart';
+import 'core/phone_frame.dart';
 import 'core/progress_store.dart';
 import 'core/user_profile.dart';
 import 'practice/practice_screen.dart';
@@ -35,6 +37,7 @@ import 'lessons/lesson_data.dart';
 import 'lessons/lesson_page.dart';
 import 'lessons/listening_lesson_page.dart';
 import 'lessons/reading_lesson_page.dart';
+import 'lessons/test_data.dart' show shuffleTestOptions;
 import 'lessons/test_lesson_page.dart';
 import 'lessons/video_lesson_page.dart';
 import 'units/unit_data.dart';
@@ -46,6 +49,15 @@ Future<void> main() async {
   // Review aid: `?slow=10` (web) plays every animation 10× slower.
   final slow = double.tryParse(reviewParams['slow'] ?? '');
   if (slow != null && slow > 0) timeDilation = slow;
+  // Image weight study (BACKLOG): `?imgLog=1` in a profile / debug build logs
+  // every painted image with its decoded and its on-screen size (pixels).
+  if (!kReleaseMode && reviewParams['imgLog'] == '1') {
+    debugOnPaintImage = (i) => debugPrint(
+      'IMG|${i.source}|${i.imageSize.width.round()}x'
+      '${i.imageSize.height.round()}|${i.displaySize.width.round()}x'
+      '${i.displaySize.height.round()}',
+    );
+  }
   // Review aid: `?complete=0` plays the completion of course 0 on start
   // (the lesson flow sets this when screens 05–07 exist).
   courseCompleted.value = int.tryParse(
@@ -122,8 +134,14 @@ Future<void> main() async {
   ];
   testStartState = q['testState'];
   testStartRight = int.tryParse(q['testRight'] ?? '');
+  // Options in the authored order while a review link drives the test (r8).
+  if (q.containsKey('testQ') ||
+      q.containsKey('testPick') ||
+      q.containsKey('testState')) {
+    shuffleTestOptions = false;
+  }
   // Review aids (screen 22): `?listenQ=2&listenPick=0&listenState=ok|ko`,
-  // `?listenAt=0.4` (with `?lessons=1,2&openLesson=0`).
+  // `?listenAt=0.4` (with `?lessons=2,1&openLesson=0`).
   listenStartQuestion = int.tryParse(q['listenQ'] ?? '') ?? 0;
   listenStartPick = int.tryParse(q['listenPick'] ?? '');
   listenStartState = q['listenState'];
@@ -260,7 +278,8 @@ class RateelApp extends StatelessWidget {
                 .copyWith(textScaler: TextScaler.linear(scale)),
             child: Directionality(
               textDirection: TextDirection.rtl,
-              child: child!,
+              // Tablets: the phone's shape, centred (owner r6).
+              child: PhoneFrame(child: child!),
             ),
           ),
         ),

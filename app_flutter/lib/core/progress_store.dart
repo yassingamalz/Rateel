@@ -1,4 +1,5 @@
 import '../lessons/question_bank.dart';
+
 import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
@@ -70,6 +71,7 @@ class ProgressStore {
 
   /// The progress as saved (also used by the tests).
   static Map<String, Object> snapshot() => {
+    'order': courseOrderVersion,
     'course': coursesProgress.current,
     'suggested': ?coursesProgress.suggested,
     'bars': coursesProgress.bars,
@@ -89,25 +91,39 @@ class ProgressStore {
   /// data today; values that do not fit are dropped.
   static void restore(Map<String, dynamic> json) {
     final cp = CoursesProgress();
+    // Progress saved before «لام التعريف» moved second (owner r5): course
+    // positions are moved to today's order (a course now placed before the
+    // saved one counts as passed, as on the path).
+    final order = json['order'];
+    final version = order is num ? order.toInt() : 1;
+    int at(int i) => migrateCourseIndex(i, version);
     final course = json['course'];
     if (course is num) {
-      cp.current = course.toInt().clamp(0, courses.length - 1);
+      cp.current = at(course.toInt()).clamp(0, courses.length - 1);
     }
     final sg = json['suggested'];
     if (sg is num) {
-      final v = sg.toInt();
+      final v = at(sg.toInt());
       if (v > cp.current && v < courses.length) cp.suggested = v;
     }
     final bars = json['bars'];
     if (bars is List) {
       for (var i = 0; i < cp.bars.length && i < bars.length; i++) {
         final v = bars[i];
-        if (v is num) cp.bars[i] = v.toDouble().clamp(0.0, 1.0);
+        final j = at(i);
+        if (v is num && j >= 0) cp.bars[j] = v.toDouble().clamp(0.0, 1.0);
       }
     }
     coursesProgress = cp;
     final units = json['units'];
-    unitsProgressFromJson(units is Map<String, dynamic> ? units : const {});
+    unitsProgressFromJson(
+      units is Map<String, dynamic>
+          ? {
+              for (final e in units.entries)
+                '${at(int.tryParse(e.key) ?? -1)}': e.value,
+            }
+          : const {},
+    );
     final lessons = json['lessons'];
     lessonsDoneFromJson(lessons is Map<String, dynamic> ? lessons : const {});
     final points = json['points'];

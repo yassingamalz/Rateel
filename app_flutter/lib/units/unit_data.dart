@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 
+import '../courses/course_data.dart';
+
 part 'unit_data_gen.dart';
 
 /// Unit types used in the data (`src/assets/data/units/*.json`).
@@ -13,9 +15,12 @@ class Unit {
   final UnitType type;
 }
 
-/// Units of course [course] (index into `courses`). Empty for courses that
-/// have no units file yet (08–11): the screen shows «قريبًا».
-List<Unit> unitsOf(int course) => _unitsByCourse[course] ?? const [];
+/// Units of course [course] (position in `courses`; the data is keyed by
+/// `Course.data`). Empty for courses that have no units file yet: the screen
+/// shows «قريبًا».
+List<Unit> unitsOf(int course) => course < 0 || course >= courses.length
+    ? const []
+    : _unitsByCourse[courses[course].data] ?? const [];
 
 /// Progress of the units of one course, kept for the session (the real
 /// storage comes with the lesson flow). The unit at [current] is in progress,
