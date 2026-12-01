@@ -1,4 +1,31 @@
-# Next session (from 2026-11-30 night: round 4 done — bank tests per course, 3 new courses)
+# Next session (from 2026-12-01 evening: decision page round 7 applied with the «consiglio» answers)
+
+**State.** Mode A. Open PRs: **#102** (r5–r6, to merge: the session's merge call was refused, the owner merges or asks in
+chat), **#78** (09; superseded by branch `flutter/09-on-102` = #78 + #102, APK «1.0.741-09-recitazione» sent), **#103**
+(remove the public Angular keystore), **#104** (stories in master + ST01 script v1, no figures), #100 / #37 / #40 / #41
+(to merge / close when the owner confirms). Bank: pre-check done, approval page shows the flags, 0 verdicts yet. Teacher
+page https://claude.ai/artifact/N5JotkxjYBXiVxqLLGofBA (db `review`). Lesson 10.2 draft script + Higgsfield kit on
+`lesson/10-2-meem-sakina`. Decision page https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD round 7 (`plan/r7`, empty).
+
+**Next**
+1. Owner: merge #102 (then #103, #104), phone verdict on the 09 APK, verdict on the 10.1 v4 video (r7 Q5).
+2. After #102: PR of `flutter/09-on-102` (replaces #78), then E5 (12 recitation → 09) and M09.
+3. Bank: read `verdicts` (approval page) → `approvals.json` → `build_bank.py --assets`; teacher's `review` notes.
+4. Option shuffle in 10 (owner to decide); scripts 10.3–10.8 once the 10.1 style and the 10.2 draft are approved.
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione), BACKLOG.md e SCREENS.md. Controlla la modalità GitHub (A o B) e quali PR
+sono già in master (#102, #103, #104). Leggi la pagina decisioni (https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD, db
+plan/r7), i verdetti della pagina di approvazione (https://claude.ai/artifact/YRv6PM5ir9raEKUYsp4dNV) e le note
+dell'insegnante (https://claude.ai/artifact/N5JotkxjYBXiVxqLLGofBA, db review), poi procedi. Chiedimi prima di lanciare
+il critic. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: Next session (from 2026-11-30 night: round 4 done — bank tests per course, 3 new courses)
 
 **State.** Branch **`ccr-c53a137b-cuz67c`** (pushed, **no PR**; everything after `master` b315bdd): real rail counts, 12 back hint
 (below the tiles), notifications (two a day), suggested course, **content bank in the tests** (`bank-test-<n>` in every assessment
