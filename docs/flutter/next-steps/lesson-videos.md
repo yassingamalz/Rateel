@@ -1,0 +1,14 @@
+# Next steps: lesson videos (waiting; the owner works on the screens first)
+
+**State 2026-12-01:** style 10.1 v4 «morph» approved (r7); voice **Orus**, sometimes Algenib (r8). Branch
+`ccr-8113d18b-mk2r5u` (another session): `lessons-video/` with the spec, the engine, **66 lesson scripts (JSON, from the book)
+and 66 draft videos** (free voice Hamed, 2–4 min, chapter files in YouTube format), **1.1 GB of mp4 committed**. Markdown drafts
+10.2–10.4 on `lesson/10-2-meem-sakina`. Nobody has reviewed the 66 yet. Questions are on the decision page round 9.
+
+1. Owner watches a sample (5–6), notes for the engine; then a video review page for the owner and the teacher.
+2. One script source: the 66 JSON (port the extra parts of the Markdown drafts: muṣḥaf marks, mistakes cards).
+3. mp4 out of git (keep scripts, engine, chapters; videos are rebuilt); PR of the branch without the mp4.
+4. Voice Orus only on approved scripts (Gemini key as an environment secret, daily quota).
+5. Hosting: unlisted YouTube proposed; chapters = the 07 sections (`sections: [{start, end}]` in the lesson data).
+6. Wire into the app: needs the **single curriculum map** (app courses / units ↔ curriculum U0–U12, 66 topics).
+7. Higgsfield only for stories and a few organic lesson shots, when its kit is green.
