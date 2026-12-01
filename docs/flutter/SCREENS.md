@@ -70,3 +70,14 @@ each one gets its reference from the app screenshots (`docs/flutter/app-referenc
 | 30 | Onboarding (first start: name, level, goal) | not in Angular; owner's references `screens/30-onboarding/reference-{a-welcome,b-level,c-goal}-{dark,light}.webp` (2026-11-28), branch `flutter/30-onboarding` | **v5 built** on `flutter/30-onboarding` (2026-11-28): no account, `UserProfile` saved on the device, name/avatar to 29 and 11, goal in 23; reference values (STYLE-CONFLICTS O1–O5); **merged into `master`** 2026-11-28 (PR #72) |
 | 31 | **Daily practice** (owner, 2026-11-26: «ci siamo dimenticati»): a short daily session mixing what was learnt; the listening quiz of 22 (v5) is one of its exercises | owner's references `screens/31-daily-practice/reference-{a-practice,b-reminder}-{dark,light}.webp` (2026-11-28), branch `flutter/31-daily-practice` | **own screen of the rail item «التدريب»** (owner, 2026-11-27; today it opens 14), with a phone reminder and an in-app popup after 1 day away (details in `DECISIONS.md` / `BACKLOG.md`); also a **practice edition** after several rules; v2 built, **merged into `master`** 2026-11-28 (PR #74), owner's phone test pending |
 Not a new screen: unit / course completion celebrations, already inside 03/05.
+
+## Missing screens built from the existing pieces (owner, 2026-12-02)
+| Screen | Where | State |
+|---|---|---|
+| Offline / load error | 07 (video) | approved 2026-12-02 |
+| About, sources and credits | 23 → «عن التطبيق» | approved 2026-12-02 (contact / rate rows placeholders) |
+| Rate the app | 24 end card, 3rd finished lesson | approved 2026-12-02 (button placeholder) |
+| Mistakes review | 31, tile «أخطاء» + part «مراجعة الأخطاء» | approved 2026-12-02 (tests only; listening later) |
+| Certificates | rail «الشهادات» | built 2026-12-02, owner's verdict pending |
+| Placement test, rules glossary | 30, 08 | next |
+

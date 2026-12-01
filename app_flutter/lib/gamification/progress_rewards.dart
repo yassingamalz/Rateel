@@ -23,6 +23,7 @@ import 'dart:math' as math;
 
 import '../achievements/achievement_data.dart';
 import '../badges/badge_data.dart';
+import '../certificates/certificate_store.dart';
 import '../courses/course_data.dart';
 import '../lessons/lesson_data.dart';
 import '../practice/practice_store.dart';
@@ -88,6 +89,10 @@ void updateRewardsFromProgress() {
   _up(6, PracticeStore.streak);
   _up(8, coursesDone.contains(courseAt(1)) ? 1 : 0);
   _up(12, coursesDone.length);
+  // Certificates (2026-12-02): the date of each completed course.
+  for (final c in coursesDone) {
+    CertificateStore.earned(courses[c].data);
+  }
   _upOwn(2, lessons);
   _upOwn(3, lessonsDoneIn(0));
 }

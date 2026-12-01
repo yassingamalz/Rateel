@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'badges/badge_data.dart';
+import 'badges/badges_screen.dart' show CertificatesScreen;
 import 'achievements/achievement_data.dart';
 import 'achievements/achievements_flow.dart';
 import 'achievements/achievements_screen.dart';
@@ -18,6 +19,7 @@ import 'core/progress_store.dart';
 import 'core/user_profile.dart';
 import 'practice/practice_screen.dart';
 import 'practice/mistakes_store.dart';
+import 'certificates/certificate_store.dart';
 import 'practice/practice_session.dart';
 import 'practice/practice_store.dart';
 import 'help/help_store.dart';
@@ -204,6 +206,11 @@ Future<void> main() async {
   onboardingLightDecor = q['lightDecor'] ?? onboardingLightDecor;
   practiceStartPart = int.tryParse(q['practicePart'] ?? '') ?? 0;
   practiceSeedMistakes = int.tryParse(q['mistakes'] ?? '') ?? 0;
+  // Review aid (certificates, 2026-12-02): `?section=5&certs=0,12`.
+  CertificateStore.forced = {
+    for (final s in (q['certs'] ?? '').split(','))
+      if (int.tryParse(s) != null) int.parse(s),
+  };
   // Review aids (screen 09): `?reciteVerse=2`, `?reciteState=recording|
   // recorded|denied|playing|all` (fake microphone), `?reciteAt=0.4`, with
   // `?lessons=1,3&openLesson=0`; `?fakeMic=1` records without a microphone.
@@ -250,6 +257,7 @@ Future<void> _initialize(BuildContext context) async {
   await UserProfile.load();
   await PracticeStore.load();
   await MistakesStore.load();
+  await CertificateStore.load();
   // Daily challenges of another day (or `?today=`): a new path.
   syncChallengeDay();
   // Badges and achievements follow the progress (streak loaded now).
@@ -390,7 +398,9 @@ class _Home extends StatelessWidget {
         4 => const AchievementsFlow(),
         practiceSection => const PracticeScreen(),
         // Sections not built yet: coming soon (screen 14, as Angular).
-        1 || 5 => const ComingSoonScreen(),
+        // «الشهادات» (2026-12-02): the certificates; «القرآن» still 14.
+        5 => const CertificatesScreen(),
+        1 => const ComingSoonScreen(),
         settingsSection => const SettingsScreen(),
         _ => SectionPlaceholder(index: selected),
       },
