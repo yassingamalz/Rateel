@@ -1,0 +1,7 @@
+build/
+videos/
+logs/
+logs-*.txt
+audio/
+quran/*.mp3
+engine/.page-*.html
