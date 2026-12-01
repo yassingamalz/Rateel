@@ -189,6 +189,11 @@ Future<void> main() async {
     SideNavScaffold.startSection = settingsSection;
     SettingsScreen.showProfile.value = true;
   }
+  // Review aid (about page, 2026-12-02): `?about=1` opens it.
+  if (q['about'] == '1') {
+    SideNavScaffold.startSection = settingsSection;
+    SettingsScreen.showAbout.value = true;
+  }
   // Review aids (screen 30): `?onboarding=1` opens the first start,
   // `?step=b|c`, `?emblemL=none|green|dark` (light emblem fill).
   onboardingStartStep = q['step'];
