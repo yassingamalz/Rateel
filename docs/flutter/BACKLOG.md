@@ -167,7 +167,7 @@ state not listed below is **approved** (dark and light), including 13 (all tabs,
 - [x] **Review captures at the phone's real resolution** (2026-11-29; **done 2026-11-30**, page v2): the first review page used 2000×900; the owner's phone gives
       2400×1080 (DPR 2.625, 80 px cut-out). Same layout, so the owner's marks (stored as 0–1 fractions) stay valid; re-capture at
       2400×1080 with `capture-review.js` at the next republish, **not while the owner is reviewing**.
-- [ ] **Golden tests** (owner, 2026-11-29, plan; **first 18 goldens 2026-12-01**: 03 / 14 / 31 / 11 / 13 / 23, phone dark + light, tablet dark; still to add: lessons 07 / 08 / 10 / 22, 12, 27, 29, 30, 24): (1) the **screen-size check**: golden images of every screen on several sizes
+- [ ] **Golden tests** (owner, 2026-11-29, plan; **27 goldens 2026-12-01**: 03 / 14 / 31 / 11 / 13 / 23 / 27 / 29 / 12, phone dark + light, tablet dark; still to add: lessons 07 / 08 / 10 / 22 (content loads unevenly in the test binding: load the JSON before pumping), 30, 24): (1) the **screen-size check**: golden images of every screen on several sizes
       (small / large phones, 21:9, tablets 4:3, text 90–110%), dark + light, with the app's real fonts and images loaded and
       plugins (audio, video, shared_preferences) faked; (2) a **golden per approved screen**, so a later change that alters an
       approved screen fails `flutter test` before the APK goes to the owner. Goldens run on the host renderer, not the phone.
