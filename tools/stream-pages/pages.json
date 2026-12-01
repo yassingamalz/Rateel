@@ -37,26 +37,25 @@
   "doc": "answers/r2",
   "md": "docs/flutter/next-steps/screens.md",
   "intro": [
-   "Il filone <b>attivo</b>: le schermate che <b>mancano</b> nell'app. Le schermate approvate restano come sono (niente più confronti). La lezione guidata 15–21 va al futuro lontano: la coprono già video, lettura, ascolto e test.",
-   "Per ogni schermata mancante: dove si aprirebbe nell'app (riquadro rosso), cosa sarebbe, e la tua scelta: <b>fai adesso</b>, <b>più avanti</b> o <b>non serve</b>. Poi piano con le immagini e il tuo «sì» prima del lavoro visivo.",
-   "Ordine che propongo per le «fai adesso»: <b>09</b> (dopo la tua prova) → <b>senza rete</b> → <b>attestati</b> → <b>informazioni e crediti</b> → piccole correzioni. Se vuoi un altro ordine, scrivilo nelle note in fondo."
+   "Il filone <b>attivo</b>: le schermate che <b>mancano</b>. Le tue risposte del 2 dicembre sono applicate (sotto restano visibili).",
+   "<b>Fatto:</b> 09 nel branch con la sfida 12 → 09 e la medaglia M09, PR <b>#107</b> (da unire dopo la tua prova sul telefono); profilo «—»; cuffie nella 12 e nella barra. <b>Adesso tocca a te:</b> generare con ChatGPT i riferimenti delle schermate nuove (prompt in chat e in <code>docs/flutter/prompts/missing-screens/</code>). Poi piano per ognuna e il tuo «sì»."
   ],
   "stats": [
    [
-    "24",
-    "schermate approvate in master"
+    "1",
+    "PR aperta: #107 (09 + correzioni)"
+   ],
+   [
+    "7",
+    "schermate nuove da fare: senza rete, attestati, informazioni, glossario, ripasso errori, test di livello, voto"
+   ],
+   [
+    "8",
+    "prompt ChatGPT da generare (7 schermate + icona cuffie)"
    ],
    [
     "2",
-    "voci del menu che aprono ancora «in arrivo»: القرآن e الشهادات"
-   ],
-   [
-    "10",
-    "schermate mancanti proposte qui sotto"
-   ],
-   [
-    "1",
-    "schermata fatta e da provare sul telefono: la 09"
+    "rimandate: Corano, download"
    ]
   ],
   "tasks": [
@@ -65,73 +64,83 @@
     [
      [
       "d",
-      "01–08, 10–14, 22–25, 27–31: approvate, scuro e chiaro",
+      "09 nel branch, sfida 12 → 09 (E5), medaglia M09",
+      "PR #107"
+     ],
+     [
+      "d",
+      "Profilo: posto «—»",
       ""
      ],
      [
       "d",
-      "09 recitazione, sul branch flutter/09-on-102",
-      "APK mandato"
+      "Cuffie nella sfida della 12 e nella barra laterale",
+      "icona SVG definitiva: prompt N1"
+     ],
+     [
+      "d",
+      "Prompt ChatGPT dei riferimenti",
+      "R1–R8, N1"
      ]
     ]
    ],
    [
-    "Da decidere qui",
+    "Aspetta te",
     [
      [
       "w",
-      "09: tua prova sul telefono",
-      "domanda 1"
+      "09: prova sul telefono, poi unisci la PR #107",
+      ""
      ],
      [
       "w",
-      "Schermate mancanti: una domanda per ognuna",
-      "domande 2–11"
+      "Riferimenti ChatGPT: R1 senza rete, R2–R3 attestati, R4 informazioni",
+      "prima queste"
      ],
      [
       "w",
-      "Tipi di domanda nuovi nella 10",
-      "domanda 12"
+      "R5 glossario, R6 ripasso errori, R7 test di livello, R8 voto",
+      ""
      ],
      [
       "w",
-      "Piccole correzioni",
-      "domanda 13"
+      "N1 icona cuffie SVG",
+      ""
      ]
     ]
    ],
    [
-    "Resti piccoli",
+    "Poi (io)",
     [
      [
       "y",
-      "Interruttore «luce della parola» della 22 nelle impostazioni",
+      "Piano di ogni schermata con le tue immagini, poi il tuo «sì»",
       ""
      ],
      [
       "y",
-      "Avvio a «battito»: il logo pulsa due volte",
-      ""
-     ],
+      "Tipi di domanda nella 10: abbinamento e «tocca il versetto», poi altri giocosi",
+      "piano con le schermate della 10"
+     ]
+    ]
+   ],
+   [
+    "Più avanti",
+    [
      [
-      "y",
-      "Icona regalo della 13; pannello 14 marrone nel chiaro",
+      "l",
+      "Lettore del Corano (la voce resta «in arrivo»)",
       ""
      ],
      [
       "l",
-      "Ridisegno 11 / 27",
-      "quando lo dici tu"
-     ]
-    ]
-   ],
-   [
-    "Futuro lontano",
-    [
+      "Download per l'uso senza rete",
+      ""
+     ],
      [
       "l",
       "15–21 lezione guidata",
-      "già coperta da video, lettura, ascolto e test (tua decisione, 2 dicembre)"
+      "futuro lontano"
      ]
     ]
    ]

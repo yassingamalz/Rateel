@@ -19,6 +19,12 @@ screens; guided lesson to the far future; the page now asks about the **missing 
 `answers/r2`; then the owner's order (no visual work before the «sì»
 on each plan; ask before the critic).
 
+**2026-12-02, later.** Owner's `answers/r2` applied: 09 + E5 + M09 + fixes in **PR #107** (merge after the owner's phone check of
+09; then close #78). ChatGPT prompts R1–R8 (missing screens) and N1 (rail headphones SVG) in `prompts/missing-screens/` (zip of
+the attachments sent). **Next:** when the owner sends the images, plan per screen (R1 offline → R2/R3 certificates → R4 about →
+R5 glossary → R6 mistakes → R7 placement → R8 rate), «sì» before building; question types in 10 (matching, tap the verse, then
+playful ones) need their own plan.
+
 ## Prompt to start the next session
 ```
 Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi

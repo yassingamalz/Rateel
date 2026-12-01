@@ -24,6 +24,8 @@ yes → APK.
 | rate | Rate-the-app popup | — | later |
 | downloads | Downloads for offline use | — | later |
 | search | Search of lessons and rules | — | no |
+**Owner's answers (r2, 2026-12-02):** now = offline, certificates (template by ChatGPT), about, glossary, mistakes, placement,
+rate; later = quran, downloads; no = search; fixes all done; 09 in PR #107. Prompts: `prompts/missing-screens/images.txt`.
 Also on the page: 09 phone verdict (Q1), new question types in 10 (Q12), small fixes (Q13: 29 rank 15, 12 / rail icons, 12
 recitation challenge → 09). Proposed order of the «now» items: 09 → offline → certificates → about → small fixes.
 
