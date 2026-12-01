@@ -38,6 +38,8 @@ import 'lessons/lesson_page.dart';
 import 'lessons/listening_lesson_page.dart';
 import 'lessons/reading_lesson_page.dart';
 import 'lessons/test_data.dart' show shuffleTestOptions;
+import 'lessons/recitation_lesson_page.dart';
+import 'lessons/recitation_recorder.dart';
 import 'lessons/test_lesson_page.dart';
 import 'lessons/video_lesson_page.dart';
 import 'units/unit_data.dart';
@@ -194,6 +196,15 @@ Future<void> main() async {
   onboardingCorner = q['corner'] ?? onboardingCorner;
   onboardingLightDecor = q['lightDecor'] ?? onboardingLightDecor;
   practiceStartPart = int.tryParse(q['practicePart'] ?? '') ?? 0;
+  // Review aids (screen 09): `?reciteVerse=2`, `?reciteState=recording|
+  // recorded|denied|playing|all` (fake microphone), `?reciteAt=0.4`, with
+  // `?lessons=1,3&openLesson=0`; `?fakeMic=1` records without a microphone.
+  reciteStartVerse = int.tryParse(q['reciteVerse'] ?? '') ?? 0;
+  reciteStartState = q['reciteState'];
+  reciteStartAt = double.tryParse(q['reciteAt'] ?? '');
+  if (reciteStartState != null || q['fakeMic'] == '1') {
+    recitationRecorderFactory = FakeRecorder.new;
+  }
   // Review aids (screen 28): `?help=1` opens the help of the lesson every
   // time (nothing saved), `?helpPage=n` on page n.
   HelpStore.force = q['help'] == '1';

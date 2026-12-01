@@ -1071,3 +1071,28 @@ Segui la procedura: aggiorna il piano della schermata, dammi i prompt ChatGPT pe
 blocchi copiabili, poi costruisci, fai passare il critico con le misure, e mandami confronto e video.
 Parla con me in italiano.
 ```
+
+---
+
+## Archive: hand-off of screen 09 v2 (2026-11-28, branch `flutter/09-recitation`)
+
+**State.** `master` 8feeb31 holds every screen up to 31 and 28. **Screen 09 (recitation practice) v2** is on the local branch
+**`flutter/09-recitation`** (from 8feeb31), handed to the owner as patch zips (mode B). APK 1.0.696 of that branch sent.
+Check whether the branch is on GitHub (`git ls-remote origin flutter/09-recitation`); if not, ask the owner for the patches and
+apply them with `git am` on a new `flutter/09-recitation` from 8feeb31. Do **not** merge into `master` without the owner's request.
+
+**Next steps**
+1. Check the GitHub mode (`CLAUDE.md`).
+2. Owner's verdict on 09 (phone test: microphone permission, recording, replay, compare, end card 24) and on the proposals
+   Q1–Q10 of `screens/09-recitation.md` (all 🟡). Record approvals in `DECISIONS.md` / `SCREENS.md` / `BACKLOG.md`.
+3. Conflicts 09-1…09-11 stay for the end of the project. Open items in `BACKLOG.md` «Screen 09».
+
+**Gradle mirror (container only, when Maven Central answers 429)**: `~/.gradle/init.d/central-mirror.gradle`
+```
+def MIRROR = 'https://maven-central.storage-download.googleapis.com/maven2/'
+def rewrite = { repos -> repos.withType(MavenArtifactRepository).configureEach { r ->
+  def u = r.url?.toString() ?: ''
+  if (u.contains('repo.maven.apache.org') || u.contains('repo1.maven.org')) { r.url = MIRROR } } }
+settingsEvaluated { s -> rewrite(s.pluginManagement.repositories); rewrite(s.dependencyResolutionManagement.repositories) }
+allprojects { p -> rewrite(p.buildscript.repositories); rewrite(p.repositories) }
+```

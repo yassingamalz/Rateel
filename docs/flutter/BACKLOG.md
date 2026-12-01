@@ -196,6 +196,19 @@ state not listed below is **approved** (dark and light), including 13 (all tabs,
       30 (`splash/background_light.webp`, other arc); prompt in `prompts/31-daily-practice/images-v1.txt`, owner to decide.
 - [ ] 31 critic not run (ask the owner); phone check of the popup and of the session (APK).
 
+## Screen 09, recitation practice (v1 2026-11-28, `flutter/09-recitation`)
+- [ ] Owner's phone test of v1 (microphone permission, recording quality, replay, compare) and confirmation of the proposals
+      Q1–Q10 (`screens/09-recitation.md`).
+- [ ] **Automatic evaluation** of the recitation (owner's question Q4, v1 = no): study an on-device or server recogniser for
+      Quranic recitation (word recognition, tajweed hints); until then the student compares with the reciter.
+- [ ] **Real recitation data** for the practice lessons (today only `practical-lesson-1` = سورة الناس 1–6, mock from 22); the
+      pronunciation lessons (مخارج الحروف…) still open the placeholder lesson.
+- [ ] Reciter of the settings (23) for the reciter card (today Husary only, bundled), with the streaming of 22.
+- [ ] Points of 09 (+10 per ayah) not saved (with 13 / 26); recordings are not kept after the lesson (privacy: decide if they
+      should be saved, e.g. to hear progress).
+- [ ] Challenges of 12 «practice / recitation» can open 09 now (they open 14 until now).
+- [ ] Conflicts 09-1…09-5 (`STYLE-CONFLICTS.md`) at the end of the project.
+
 ## Screen 10/10b, test lesson (approved 2026-11-26)
 - [x] **Long press completes** a course / unit / lesson at once: **review builds only** since 2026-11-30 (E3, `RATEEL_REVIEW`;
       `build-apk.sh --store` builds without it). Was: review aid for testing (owner 2026-11-26: fine for
