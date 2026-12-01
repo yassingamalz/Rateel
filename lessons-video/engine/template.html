@@ -84,10 +84,10 @@ function heroLayout(s) {
     case 'points': { const h = 70 + n * 72; return [R(640, 380, 940, h, 30), R(640, 380, 940, h, 30, 0), R(640, 380, 940, h, 30, 0)]; }
     case 'letters': { const rows = s.letters.length > 8 ? 2 : 1; const h = rows * 112 + 50; const w = Math.min(8, s.letters.length) * 112 + 70;
       return [R(640, 360, Math.max(w, 300), h, h / 2), R(640, 360, w, h, h / 2, 0), R(640, 360, w, h, h / 2, 0)]; }
-    case 'split': case 'transform': return [R(640, 350, 760, 300, 150), R(640, 350, 760, 300, 150, 0), R(640, 350, 760, 300, 150, 0)];
+    case 'split': case 'transform': return [R(640, 370, 780, 340, 170), R(640, 370, 780, 340, 170, 0), R(640, 370, 780, 340, 170, 0)];
     case 'compare': { const m = s.cards.length; const w = m === 3 ? 330 : 420, g = m === 3 ? 360 : 470; const xs = m === 3 ? [640 + g, 640, 640 - g] : [640 + g / 2, 640 - g / 2, 640 - g / 2];
       return [R(xs[0], 400, w, 330, 34), R(xs[1], 400, w, 330, 34), R(xs[2], 400, w, 330, 34, m === 3 ? 1 : 0)]; }
-    case 'levels': { const h = 80 + n * 66; return [R(640, 400, 940, h, 30), R(640, 400, 940, h, 30, 0), R(640, 400, 940, h, 30, 0)]; }
+    case 'levels': { const h = 80 + n * (s.levels.some(l => l.text) ? 78 : 66); return [R(640, 400, 940, h, 30), R(640, 400, 940, h, 30, 0), R(640, 400, 940, h, 30, 0)]; }
     case 'listen': return [R(470, 400, 700, 190, 34), R(470, 400, 700, 190, 34, 0), R(470, 400, 700, 190, 34, 0)];
     case 'quiz': return [R(640, 190, 1060, 104, 52), R(640, 190, 1060, 104, 52, 0), R(640, 190, 1060, 104, 52, 0)];
     case 'summary': { const h = 70 + s.points.length * 74; return [R(560, 395, 820, h, 30), R(560, 395, 820, h, 30, 0), R(560, 395, 820, h, 30, 0)]; }
@@ -213,10 +213,10 @@ TL.forEach((s, k) => {
       const dx = 170;
       const A = D.glyphs[s.whole].subs, B = D.glyphs[s.parts[0]].subs.map(d => shift(d, dx)).concat(D.glyphs[s.parts[1]].subs.map(d => shift(d, -dx)));
       o.mf = morpher(A, B); o.fit = Math.min(1.05, 640 / Math.max(D.glyphs[s.whole].w, D.glyphs[s.parts[0]].w + D.glyphs[s.parts[1]].w + 2 * dx));
-      o.lab = s.partLabels.map((l, i) => T(L, esc(l), '', { left: (640 + (i === 0 ? 1 : -1) * 190 - 100) + 'px', width: '200px', textAlign: 'center', top: '520px', font: '600 26px/1.5 Kufi', color: '#FFD95A' }));
+      o.lab = s.partLabels.map((l, i) => T(L, esc(l), '', { left: (640 + (i === 0 ? 1 : -1) * 190 - 100) + 'px', width: '200px', textAlign: 'center', top: '552px', font: '600 26px/1.5 Kufi', color: '#FFD95A' }));
     } else {
       o.mf = morpher(D.glyphs[s.from].subs, D.glyphs[s.to].subs); o.fit = Math.min(1.05, 640 / Math.max(D.glyphs[s.from].w, D.glyphs[s.to].w));
-      if (s.caption) o.cap = T(L, esc(s.caption), 'c', { top: '520px', font: '600 27px/1.5 Kufi', color: '#FFD95A' });
+      if (s.caption) o.cap = T(L, esc(s.caption), 'c', { top: '552px', font: '600 27px/1.5 Kufi', color: '#FFD95A' });
     }
   } else if (s.type === 'compare') {
     o.link = T(L, esc(s.link), 'c', { top: '150px', font: '600 28px/1.5 Kufi', color: '#FFD95A' });
@@ -228,8 +228,8 @@ TL.forEach((s, k) => {
       o.items.push(box); });
   } else if (s.type === 'levels') {
     o.sent = T(L, esc(s.sentence), 'c', { top: (g.y - g.h / 2 - 70) + 'px', font: '600 27px/1.5 Kufi', color: '#FFD95A', whiteSpace: 'normal', padding: '0 180px' });
-    const n = s.levels.length, top = g.y - g.h / 2 + 46, right = 640 + g.w / 2 - 40, maxW = 560;
-    s.levels.forEach((lv, i) => { const y = top + i * 66;
+    const n = s.levels.length, top = g.y - g.h / 2 + 46, right = 640 + g.w / 2 - 40, maxW = 560, rh = s.levels.some(l => l.text) ? 78 : 66;
+    s.levels.forEach((lv, i) => { const y = top + i * rh;
       const ti = T(L, esc(lv.title), '', { right: (1280 - right) + 'px', top: (y - 6) + 'px', font: '600 25px/1.5 Kufi', width: '180px', textAlign: 'right' });
       const tr = el('div', 'bart', null, L); Object.assign(tr.style, { right: (1280 - right + 200) + 'px', top: (y + 4) + 'px', width: maxW + 'px' });
       const bar = el('div', 'bar', null, L); const w = maxW * (n - i) / n; Object.assign(bar.style, { right: (1280 - right + 200) + 'px', top: (y + 4) + 'px', width: w + 'px' });
@@ -331,7 +331,7 @@ function drawLayer(o, t, out) {
       const a = s.type === 'split' ? rv(s, 'parts', base + 1) : rv(s, 'to', base + 1);
       const q = ease(seg(t, a, a + 1.3));
       if (!out) { setPaths(morphG, o.mf(q), 'url(#mg)'); const born = eout(seg(t, s.start + .2, s.start + .9));
-        morphG.setAttribute('transform', `translate(640,${s.type === 'split' ? 420 : 430}) scale(${(o.fit * born).toFixed(3)})`); $('morph').style.opacity = born.toFixed(3); }
+        morphG.setAttribute('transform', `translate(640,410) scale(${(o.fit * born).toFixed(3)})`); $('morph').style.opacity = born.toFixed(3); }
       if (o.lab) o.lab.forEach((e, i) => appear(e, t, rv(s, 'label' + i, a + .8 + i)));
       if (o.cap) appear(o.cap, t, rv(s, 'caption', a + 1)); break; }
     case 'compare': appear(o.link, t, rv(s, 'link', base + 2)); o.items.forEach((e, i) => appear(e, t, rv(s, 'card' + i, base + .3 + i * 1.3))); break;
