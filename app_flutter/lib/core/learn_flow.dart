@@ -22,6 +22,10 @@ class LearnFlow extends StatefulWidget {
   /// Review aid: `?challenges=1` (web) opens the daily challenges (screen 12).
   static bool startChallenges = false;
 
+  /// A tapped notification (12's challenges left): open 12 above the courses.
+  /// Before the section exists (cold start) it opens with the section.
+  static final openChallenges = ValueNotifier<int>(0);
+
   @override
   State<LearnFlow> createState() => _LearnFlowState();
 }
@@ -33,10 +37,19 @@ class _LearnFlowState extends State<LearnFlow> {
   void initState() {
     super.initState();
     SideNavScaffold.reselected.addListener(_onReselect);
+    LearnFlow.openChallenges.addListener(_onOpenChallenges);
+  }
+
+  void _onOpenChallenges() {
+    final nav = _nav.currentState;
+    if (nav == null) return;
+    nav.popUntil((r) => r.isFirst);
+    nav.push(dailyChallengesRoute());
   }
 
   @override
   void dispose() {
+    LearnFlow.openChallenges.removeListener(_onOpenChallenges);
     SideNavScaffold.reselected.removeListener(_onReselect);
     super.dispose();
   }

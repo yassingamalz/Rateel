@@ -13,6 +13,7 @@ import '../nav/side_nav.dart';
 import '../theme/rateel_theme.dart';
 import 'challenge_data.dart';
 import '../core/review.dart';
+import '../help/help_store.dart';
 
 /// Opens screen 12 inside the learning navigator (the side rail stays), from
 /// the streak chip of screen 03 (owner Q1 = B).
@@ -141,6 +142,25 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen>
   String _toastText = '';
   int _shaking = -1;
 
+  /// Back hint (owner, decision page r2, 2026-11-30): no button; the first 2
+  /// times 12 opens, chevrons at the left edge slide to the right, the way
+  /// the finger closes the page. Remembered with the help overlays (28).
+  late final AnimationController _hint = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 1300),
+  );
+  static const _hintKeys = ['challenges.backHint.1', 'challenges.backHint.2'];
+
+  Future<void> _playHint() async {
+    final key = _hintKeys.where(HelpStore.shouldShow).firstOrNull;
+    if (key == null && reviewParam('backHint', '') != '1') return;
+    if (key != null) HelpStore.markSeen(key);
+    for (var n = 0; n < 2 && mounted && !_leaving; n++) {
+      await _hint.forward(from: 0);
+    }
+    if (mounted) _hint.value = 0;
+  }
+
   /// Index of the challenge whose completion is playing (null: none).
   int? _completing;
   bool _precached = false;
@@ -155,7 +175,9 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen>
           _settleFrom * (1 - Curves.easeOut.transform(_back.value)),
     );
     _entry.addStatusListener((s) {
-      if (s == AnimationStatus.completed) _breath.repeat(reverse: true);
+      if (s != AnimationStatus.completed) return;
+      _breath.repeat(reverse: true);
+      _playHint();
     });
   }
 
@@ -191,6 +213,7 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen>
     _done.dispose();
     _shake.dispose();
     _toast.dispose();
+    _hint.dispose();
     super.dispose();
   }
 
@@ -281,7 +304,11 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen>
         // of the width or on a fling (same direction that closes the menu).
         return GestureDetector(
           behavior: HitTestBehavior.translucent,
-          onHorizontalDragStart: (_) => _back.stop(),
+          onHorizontalDragStart: (_) {
+            _back.stop();
+            _hint.stop();
+            _hint.value = 0;
+          },
           onHorizontalDragUpdate: (d) =>
               _drag.value = (_drag.value + d.delta.dx).clamp(0.0, w),
           onHorizontalDragEnd: (d) => _endDrag(w, d.primaryVelocity ?? 0),
@@ -386,6 +413,7 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen>
           ),
           _coinFlight(u, cx),
           _toastLayer(u),
+          _hintLayer(u),
         ],
       ),
     );
@@ -544,6 +572,48 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen>
         child: Transform.translate(
           offset: Offset(0, u * 4 * (1 - a.value)),
           child: child,
+        ),
+      ),
+    );
+  }
+
+  /// Three chevrons at the left edge, lit one after the other while they
+  /// slide 3u to the right (2 passes, then gone).
+  Widget _hintLayer(double u) {
+    final gold = appPal(context).c(RateelColors.gold, RateelLight.goldDeep);
+    return Positioned(
+      key: const ValueKey('backHint'),
+      // Left edge, below the tiles (they end ≈ 65u), clear of the capsule.
+      left: u * 2.5,
+      top: u * 70,
+      child: IgnorePointer(
+        child: AnimatedBuilder(
+          animation: _hint,
+          builder: (context, _) {
+            final v = _hint.value;
+            if (v == 0) return const SizedBox.shrink();
+            return Transform.translate(
+              offset: Offset(u * 3 * Curves.easeInOut.transform(v), 0),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                textDirection: TextDirection.ltr,
+                children: [
+                  for (var i = 0; i < 3; i++)
+                    Opacity(
+                      opacity: math.sin(
+                        ((v * 1.6 - i * 0.3).clamp(0.0, 1.0)) * math.pi,
+                      ).clamp(0.0, 1.0),
+                      child: Icon(
+                        Icons.chevron_right_rounded,
+                        size: u * 7,
+                        color: gold,
+                        shadows: [Shadow(color: gold, blurRadius: u * 2)],
+                      ),
+                    ),
+                ],
+              ),
+            );
+          },
         ),
       ),
     );

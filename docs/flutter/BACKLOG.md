@@ -4,7 +4,7 @@ One list of the work left for later, so nothing is forgotten. Add a line here (w
 something is postponed; remove it (and log it in `DECISIONS.md`) when it is done. Details live in the linked files.
 
 ## Screen 12, daily challenges (approved 2026-11-26)
-- [ ] **Back gesture not intuitive** (owner, 2026-11-26): today the finger dragged to the right closes 12 (plus Android
+- [x] **Back gesture not intuitive** (owner, 2026-11-26; **decided 2026-11-30, decision page r2: no button, a small animated arrow shows the swipe the first 2 times**; **built 2026-11-30**, owner to see): today the finger dragged to the right closes 12 (plus Android
       back and the courses icon of the rail). Find a clearer way back, still without a button if possible.
 - [ ] **Wire the challenges to real progress** (plan Q3; **2026-11-30**: saved with the day and reset at midnight (E2), practice completed by the daily practice, **lesson completed by any finished lesson, repeats included** (owner, decision page); **still open: recitation → 09**): complete a challenge when the user comes back having done
       its activity (lesson, practice, recitation); reset the path at midnight; save challenges and streak; streak +1
@@ -67,6 +67,15 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       silhouettes, tinted per theme, for small UI icons; keep illustrated art only for big emblems: medals, course emblems, mosque);
       (3) ChatGPT prompts in batches (PNG, white on transparent, as I1 / I2), cleaned with `flat-icons.py`, into the shared library;
       (4) swap screen by screen, re-capture on the review page. Fits with the flames redesign (F1 / F2) and the image weight study.
+- [ ] **Course card art (emblem set), poor quality to regenerate** — **1–12 regenerated 2026-11-30** (owner's set `course-art-2026-11-30/course-icons-bevel/`: checkerboard and grainy swooshes gone); **still open: 14 / 15 style** (3D, heavier) to match the new 1–12 and 13; **owner 2026-11-30: keep what we have now, maybe generate later** (prompts N13–N15 v2 ready in `prompts/03-courses/images-v2-new-courses.txt`) (owner, 2026-11-30: «quelle con qualità scarse nel backlog»;
+      sheet of all 15 on the card green: `docs/design-assets/course-art-new-2026-11-30/emblem-set-15-on-green.jpg`):
+      - **checkerboard baked in** (the transparency grid of the source drawn into the image): 01 open book (pages), 12 book with
+        crown (pages), 03 speaking head (inside the stroke); visible at the card's 45 % opacity on the bright pages.
+      - **fuzzy / checkered green swooshes** under most emblems (01, 02, 03, 06, 07, 08, 10…): grainy edges instead of a clean band.
+      - **14 رسم المصحف and 15 حفظ القرآن** (new, 2026-11-30): a different style, full 3D objects with cream fills and a warm glow,
+        much heavier than the flat gold line emblems; 13 لام التعريف fits the set (as 02 / 05).
+      Fix: one ChatGPT set for all 15 (flat gold glyph + clean emerald / gold swoosh, magenta, one per image), keyed with
+      `key-magenta.py`; or at least 01, 03, 12, 14, 15. Prompts to write when the owner says.
 - [ ] **Asset standardisation** (owner, 2026-11-26): the references' header assets (mosque, crescent + star, calendar,
       arch, divider) are candidates to regenerate once for the whole app: `ASSET-STYLE-COMPARISON.md`, `ASSETS.md`.
 - [ ] **Style conflicts** to decide at the end of the project, one choice for the whole app: `STYLE-CONFLICTS.md`.
@@ -93,8 +102,8 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       leaderboard (11) real and keep progress across phones.
       Plan v1 approved 2026-11-28; **v1 built** (`screens/30-onboarding.md`). Light emblem B chosen (2026-11-28). Still open: phone check
       of the keyboard lift, critic v2 (ask first). Daily goal is stored only: use it
-      with 12 / 31 (daily practice) when they have real rules; level is stored only: suggest the starting course from it.
-- [ ] **Stable signing key** for the APKs, kept outside the repo (owner to supply).
+      with 12 / 31 (daily practice) when they have real rules; level is stored only: suggest the starting course from it (**owner 2026-11-30, r2: highlight the starting course, intermediate / advanced further on, unlock nothing; later a suggested path**).
+- [ ] **Stable signing key** for the APKs, kept outside the repo (owner to supply). **Owner 2026-11-30 (r2): later, before the release**; proposed: key in GitHub Secrets, APK built by GitHub Actions.
 - [ ] Critic of screen 08 and final critic of screen 06 (phone only, ask first).
 - [ ] Screen 07: YouTube link of `rateel-lezione1-v2.mp4` and the real section times.
 - [ ] Screen 08: tajweed colours for the ayat (wheel in `DESIGN-SYSTEM.md`), audio example of the rules.
@@ -170,10 +179,11 @@ state not listed below is **approved** (dark and light), including 13 (all tabs,
 ## Screen 31, daily practice (plan 2026-11-28)
 - [ ] **Session size variable** (owner, 2026-11-28, Q4): v1 is fixed (3 listening + 4 rule questions + 2 ayat, about 5 min);
       later the number and kind of exercises follow the user's progress and use of the app (and the daily goal of 30).
-- [ ] **One branch for all the notifications** (owner, 2026-11-28, Q8): daily reminder of 23, practice reminder of 31, 12's
+- [x] **Notifications built 2026-11-30** (r3: two a day, `reminders.dart`; owner's phone check and texts pending). Was: **One branch for all the notifications** (owner, 2026-11-28, Q8): daily reminder of 23, practice reminder of 31, 12's
       challenges; notifications package, Android permission, time from 23.
 - [x] **Light side rail** (owner, 2026-11-28; **done 2026-11-29** with the light theme of the whole app, PR #84): when the theme is light the side rail (04) must become light too (31-A light
       reference: cream tiles, brown icons, gold active disc); today it stays dark on every screen.
+- [x] **Rail count bubbles (owner 2026-11-30, r2): remove the mock counts, keep only real ones** — done 2026-11-30 (practice of today, earned badges).
 - [ ] Rail redesign with the owner's white icons, headphones for «التدريب», no count bubbles (31 reference; owner
       2026-11-28 Q2: rail 04 kept for now).
 - [ ] **Light background A1** of 31 (light version of the 14 background): today the light theme uses the light background of
@@ -259,7 +269,7 @@ Placeholders to replace before release:
 - [ ] **Mock data**: name, avatar, city, points, lessons, rank (leaderboard user), streak (12), starting level «مبتدئ»
       (30 onboarding). Wire to the saved profile (30) and real progress; points and level with 13.
 - [x] Light theme of the side rail (done 2026-11-29, PR #84).
-- [ ] Edit name / avatar (not in the reference): decide with screen 30.
+- [x] Edit name / avatar: **already built 2026-11-28** (tap on the identity card opens step A of 30 prefilled); confirmed by the owner 2026-11-30 (r2).
 - [ ] Critic of 29 (phone only, ask the owner first).
 
 ## Screen 13, achievements (redesign v2 **merged into `master` 2026-11-29** with the light theme; owner's phone verdict pending)
@@ -295,7 +305,7 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] (owner 2026-11-29: mosque and ribbon fine for now; A9 star done) **Screen 13 asset A8** (header mosque dark + light, one minaret + onion dome on a thin platform): prompt in
       `critic-redesign-v3.md`; then place it on the bar (platform bottom 19.8u) and remove the stop-gap. Optional A9 (8-point row
       frame), A10 / A11 (tile arch as art), bar glass rims (critic v3 point 1).
-- [ ] **Decide later (owner 2026-11-29): «earned» = green** on 13 (cards, tiles, green tab of the dark cards): keep it or change it.
+- [x] **Decided 2026-11-30 (r2): keep the green.** Was: **Decide later (owner 2026-11-29): «earned» = green** on 13 (cards, tiles, green tab of the dark cards): keep it or change it.
 - [ ] Screen 13: wire the regenerated SVG emblems for the points tab (activity P15–P18, totals P12–P14) when the owner sends them.
 - [ ] Points: one shared ledger (`userPoints`, `pointsLedger`): **13, the tests (10), listening (22), practice (31), challenges (12)
       and badge rewards (27) use it and it is saved (2026-11-30, E2)**; **the profile (29) reads it since 2026-11-30** (points and lessons done;
@@ -305,9 +315,13 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
       ledger) is screen 26; save the points with `ProgressStore` when real points exist.
 
 ## Lesson content (`docs/content/`, branch of the content review)
+- [ ] **Bank approvals → app** (2026-12-01): read the approval page (`verdicts`), write `docs/content/approvals.json`, re-run
+      `build_bank.py --assets`, regenerate the page's `questions.json`. **Store builds**: `bankTestLesson` shows the bank lesson only in
+      review builds today; once a course has enough approved questions (≥ 10), show it in the store build too (an index of approved counts
+      per course written by the converter, read at startup). Questions marked «da correggere»: rewrite them in their source batch.
 - [ ] **Lesson videos** (owner, 2026-11-30: «dobbiamo arrivare a fare i video ad un certo punto»): the real lesson videos (07) are the
       goal the app work leads to; keep the remaining app items short and plan the video production (`lesson-production`) next to the
-      content bank. Ask the owner where it goes in the priority list.
+      content bank. **Owner 2026-11-30 (r2): in parallel, a separate session on `lesson-production`.**
 - [x] **Check the content against the book PDFs** «التجويد المصور» page by page (Claude, 2026-11-27): transcribe each
       chapter into `docs/content/sources/musawwar/` and compare. **Done: all 22 chapters (2026-11-27).** PDFs download with `https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t`
       (ids in `lesson-production:docs/production/LESSONS-TRACKER.md`).

@@ -1,0 +1,1325 @@
+{
+"course": 0,
+"title": "أساسيات التجويد",
+"questions": [
+{
+"id": "U0.L1.Q1",
+"type": "singleChoice",
+"text": "ما العمل الذي تشير إليه الآية؟",
+"correctAnswer": "1",
+"explanation": "القرآن كلام الله تعالى المنزل على محمد ﷺ، المتعبّد بتلاوته.",
+"topicId": "U0.L1",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "ترتيل القرآن"
+},
+{
+"id": "2",
+"text": "ترك القراءة"
+},
+{
+"id": "3",
+"text": "الإسراع دون مراعاة الحروف"
+}
+]
+},
+{
+"id": "U0.L2.Q1",
+"type": "singleChoice",
+"text": "ما معنى التجويد لغةً؟",
+"correctAnswer": "1",
+"explanation": "التجويد لغةً التحسين، واصطلاحًا إعطاء الحروف حقوقها ومستحقاتها وإخراجها من مخارجها.",
+"topicId": "U0.L2",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "التحسين"
+},
+{
+"id": "2",
+"text": "الحفظ"
+},
+{
+"id": "3",
+"text": "السرعة"
+}
+]
+},
+{
+"id": "U0.L3.Q1",
+"type": "singleChoice",
+"text": "ما ثمرة تعلم التجويد؟",
+"correctAnswer": "1",
+"explanation": "يهدف تعلم التجويد إلى صون اللسان عن الخطأ في تلاوة القرآن. ويُفرّق في الحكم بين العلم النظري وتصحيح الأداء، مع تفصيل مراتب الأخطاء عند أهل العلم.",
+"topicId": "U0.L3",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "صون اللسان عن الخطأ"
+},
+{
+"id": "2",
+"text": "رفع سرعة القراءة فقط"
+},
+{
+"id": "3",
+"text": "تغيير ألفاظ القرآن"
+}
+]
+},
+{
+"id": "U0.L4.Q1",
+"type": "singleChoice",
+"text": "ما الصيغة المشهورة للاستعاذة؟",
+"correctAnswer": "1",
+"explanation": "يستعيذ القارئ بالله من الشيطان الرجيم عند إرادة قراءة القرآن.",
+"topicId": "U0.L4",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "أعوذ بالله من الشيطان الرجيم"
+},
+{
+"id": "2",
+"text": "الحمد لله رب العالمين"
+},
+{
+"id": "3",
+"text": "سبحان الله"
+}
+]
+},
+{
+"id": "U0.L5.Q1",
+"type": "singleChoice",
+"text": "أي سورة لا تبدأ بالبسملة؟",
+"correctAnswer": "1",
+"explanation": "تقال البسملة عند ابتداء السور إلا سورة التوبة، وللوصل بين السور أوجه مضبوطة تُدرس بالتلقي.",
+"topicId": "U0.L5",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "التوبة"
+},
+{
+"id": "2",
+"text": "الفاتحة"
+},
+{
+"id": "3",
+"text": "الإخلاص"
+}
+]
+},
+{
+"id": "U0.L1.Q2",
+"type": "singleChoice",
+"text": "على من أنزل القرآن؟",
+"correctAnswer": "3",
+"explanation": "محمد ﷺ؛ القرآن كلام الله المنزل على محمد ﷺ، المتعبد بتلاوته. نتعلم قراءته بتدبر وتصحيح اللفظ والتلقي.",
+"topicId": "U0.L1",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "موسى عليه السلام"
+},
+{
+"id": "2",
+"text": "عيسى عليه السلام"
+},
+{
+"id": "3",
+"text": "محمد ﷺ"
+}
+]
+},
+{
+"id": "U0.L1.Q3",
+"type": "singleChoice",
+"text": "ما المقصود بالتعبد بتلاوته؟",
+"correctAnswer": "2",
+"explanation": "أن تلاوته عبادة؛ القرآن كلام الله المنزل على محمد ﷺ، المتعبد بتلاوته. نتعلم قراءته بتدبر وتصحيح اللفظ والتلقي.",
+"topicId": "U0.L1",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "أن الحفظ يغني عن التلاوة"
+},
+{
+"id": "2",
+"text": "أن تلاوته عبادة"
+},
+{
+"id": "3",
+"text": "أن القراءة مجرد تمرين لغوي"
+}
+]
+},
+{
+"id": "U0.L1.Q4",
+"type": "singleChoice",
+"text": "ما الأدب المناسب عند تعلم التلاوة؟",
+"correctAnswer": "1",
+"explanation": "الإنصات والتعلم؛ القرآن كلام الله المنزل على محمد ﷺ، المتعبد بتلاوته. نتعلم قراءته بتدبر وتصحيح اللفظ والتلقي.",
+"topicId": "U0.L1",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الإنصات والتعلم"
+},
+{
+"id": "2",
+"text": "الاستهزاء بالأخطاء"
+},
+{
+"id": "3",
+"text": "تعمد تغيير الحروف"
+}
+]
+},
+{
+"id": "U0.L1.Q5",
+"type": "singleChoice",
+"text": "ماذا نتعلم من الأمر بالترتيل؟",
+"correctAnswer": "3",
+"explanation": "العناية بأداء القراءة؛ القرآن كلام الله المنزل على محمد ﷺ، المتعبد بتلاوته. نتعلم قراءته بتدبر وتصحيح اللفظ والتلقي.",
+"topicId": "U0.L1",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "ترك الحركات"
+},
+{
+"id": "2",
+"text": "الإسراع بلا ضبط"
+},
+{
+"id": "3",
+"text": "العناية بأداء القراءة"
+}
+]
+},
+{
+"id": "U0.L1.Q6",
+"type": "singleChoice",
+"text": "هل يغني معرفة أسماء القواعد عن تصحيح الأداء؟",
+"correctAnswer": "2",
+"explanation": "لا، يحتاج الأداء إلى تدريب؛ القرآن كلام الله المنزل على محمد ﷺ، المتعبد بتلاوته. نتعلم قراءته بتدبر وتصحيح اللفظ والتلقي.",
+"topicId": "U0.L1",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "لا حاجة إلى الاستماع"
+},
+{
+"id": "2",
+"text": "لا، يحتاج الأداء إلى تدريب"
+},
+{
+"id": "3",
+"text": "نعم دائمًا"
+}
+]
+},
+{
+"id": "U0.L2.Q2",
+"type": "singleChoice",
+"text": "ما المخرج؟",
+"correctAnswer": "2",
+"explanation": "موضع خروج الحرف؛ التجويد تحسين الأداء بإخراج الحروف من مخارجها وإعطائها حقوقها ومستحقاتها. المخرج موضع خروج الحرف، والحق صفاته اللازمة، والمستحق ما ينشأ عنها من أحكام.",
+"topicId": "U0.L2",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "اسم السورة"
+},
+{
+"id": "2",
+"text": "موضع خروج الحرف"
+},
+{
+"id": "3",
+"text": "زمن القراءة"
+}
+]
+},
+{
+"id": "U0.L2.Q3",
+"type": "singleChoice",
+"text": "ما حق الحرف؟",
+"correctAnswer": "1",
+"explanation": "صفاته اللازمة؛ التجويد تحسين الأداء بإخراج الحروف من مخارجها وإعطائها حقوقها ومستحقاتها. المخرج موضع خروج الحرف، والحق صفاته اللازمة، والمستحق ما ينشأ عنها من أحكام.",
+"topicId": "U0.L2",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "صفاته اللازمة"
+},
+{
+"id": "2",
+"text": "عدد كلمات الآية"
+},
+{
+"id": "3",
+"text": "موضع الوقف فقط"
+}
+]
+},
+{
+"id": "U0.L2.Q4",
+"type": "singleChoice",
+"text": "أي مما يلي حكم يدرس في التجويد؟",
+"correctAnswer": "3",
+"explanation": "الإخفاء؛ التجويد تحسين الأداء بإخراج الحروف من مخارجها وإعطائها حقوقها ومستحقاتها. المخرج موضع خروج الحرف، والحق صفاته اللازمة، والمستحق ما ينشأ عنها من أحكام.",
+"topicId": "U0.L2",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الإعراب وحده"
+},
+{
+"id": "2",
+"text": "ترتيب السور"
+},
+{
+"id": "3",
+"text": "الإخفاء"
+}
+]
+},
+{
+"id": "U0.L2.Q5",
+"type": "singleChoice",
+"text": "ما الهدف من ضبط الحركة في أَنْعَمْتَ؟",
+"correctAnswer": "2",
+"explanation": "المحافظة على اللفظ الصحيح؛ التجويد تحسين الأداء بإخراج الحروف من مخارجها وإعطائها حقوقها ومستحقاتها. المخرج موضع خروج الحرف، والحق صفاته اللازمة، والمستحق ما ينشأ عنها من أحكام.",
+"topicId": "U0.L2",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "زيادة حرف مد"
+},
+{
+"id": "2",
+"text": "المحافظة على اللفظ الصحيح"
+},
+{
+"id": "3",
+"text": "تبديل المخاطب"
+}
+]
+},
+{
+"id": "U0.L2.Q6",
+"type": "singleChoice",
+"text": "كيف يجمع الطالب بين النظرية والتطبيق؟",
+"correctAnswer": "1",
+"explanation": "يفهم القاعدة ويتدرب على أدائها؛ التجويد تحسين الأداء بإخراج الحروف من مخارجها وإعطائها حقوقها ومستحقاتها. المخرج موضع خروج الحرف، والحق صفاته اللازمة، والمستحق ما ينشأ عنها من أحكام.",
+"topicId": "U0.L2",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "يفهم القاعدة ويتدرب على أدائها"
+},
+{
+"id": "2",
+"text": "يحفظ المصطلح دون قراءة"
+},
+{
+"id": "3",
+"text": "يكتفي بتغيير سرعة القراءة"
+}
+]
+},
+{
+"id": "U0.L3.Q2",
+"type": "singleChoice",
+"text": "ما اللحن الجلي؟",
+"correctAnswer": "1",
+"explanation": "خطأ ظاهر في اللفظ كاستبدال حرف أو حركة؛ الغاية صيانة اللسان عن الخطأ في القرآن. يميز العلماء بين تعلم اصطلاحات العلم وتصحيح التلاوة، وبين الأخطاء الجلية والخفية، وفي أحكام مراتبها تفصيل.",
+"topicId": "U0.L3",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "خطأ ظاهر في اللفظ كاستبدال حرف أو حركة"
+},
+{
+"id": "2",
+"text": "اسم نوع من المد"
+},
+{
+"id": "3",
+"text": "علامة وقف"
+}
+]
+},
+{
+"id": "U0.L3.Q3",
+"type": "singleChoice",
+"text": "ما اللحن الخفي؟",
+"correctAnswer": "3",
+"explanation": "خلل دقيق في الأداء؛ الغاية صيانة اللسان عن الخطأ في القرآن. يميز العلماء بين تعلم اصطلاحات العلم وتصحيح التلاوة، وبين الأخطاء الجلية والخفية، وفي أحكام مراتبها تفصيل.",
+"topicId": "U0.L3",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "اسم سورة"
+},
+{
+"id": "2",
+"text": "تغيير ترتيب المصحف"
+},
+{
+"id": "3",
+"text": "خلل دقيق في الأداء"
+}
+]
+},
+{
+"id": "U0.L3.Q4",
+"type": "singleChoice",
+"text": "هل يلزم أن يغير كل لحن جلي المعنى؟",
+"correctAnswer": "2",
+"explanation": "لا، قد يغيره وقد لا يغيره؛ الغاية صيانة اللسان عن الخطأ في القرآن. يميز العلماء بين تعلم اصطلاحات العلم وتصحيح التلاوة، وبين الأخطاء الجلية والخفية، وفي أحكام مراتبها تفصيل.",
+"topicId": "U0.L3",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "لا يمكن أن يغيره"
+},
+{
+"id": "2",
+"text": "لا، قد يغيره وقد لا يغيره"
+},
+{
+"id": "3",
+"text": "نعم دائمًا"
+}
+]
+},
+{
+"id": "U0.L3.Q5",
+"type": "singleChoice",
+"text": "هل معرفة المصطلحات وحدها تكفي لإتقان الأداء؟",
+"correctAnswer": "1",
+"explanation": "لا؛ الغاية صيانة اللسان عن الخطأ في القرآن. يميز العلماء بين تعلم اصطلاحات العلم وتصحيح التلاوة، وبين الأخطاء الجلية والخفية، وفي أحكام مراتبها تفصيل.",
+"topicId": "U0.L3",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "لا"
+},
+{
+"id": "2",
+"text": "نعم دائمًا"
+},
+{
+"id": "3",
+"text": "تكفي إذا قرأ بسرعة"
+}
+]
+},
+{
+"id": "U0.L3.Q6",
+"type": "singleChoice",
+"text": "كيف يصحح المبتدئ أخطاءه؟",
+"correctAnswer": "3",
+"explanation": "بالتلقي والتدريب المتدرج؛ الغاية صيانة اللسان عن الخطأ في القرآن. يميز العلماء بين تعلم اصطلاحات العلم وتصحيح التلاوة، وبين الأخطاء الجلية والخفية، وفي أحكام مراتبها تفصيل.",
+"topicId": "U0.L3",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "بتعمد الخطأ في التلاوة"
+},
+{
+"id": "2",
+"text": "بترك المراجعة"
+},
+{
+"id": "3",
+"text": "بالتلقي والتدريب المتدرج"
+}
+]
+},
+{
+"id": "U0.L4.Q2",
+"type": "singleChoice",
+"text": "متى تشرع الاستعاذة في سياق التلاوة؟",
+"correctAnswer": "3",
+"explanation": "عند إرادة القراءة؛ يستعيذ القارئ بالله من الشيطان الرجيم عند إرادة التلاوة. من أشهر الصيغ أعوذ بالله من الشيطان الرجيم، وتدرس أحوال الجهر والإسرار وأوجه البدء بالتلقي.",
+"topicId": "U0.L4",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "بعد كل حرف"
+},
+{
+"id": "2",
+"text": "بدل كل آية"
+},
+{
+"id": "3",
+"text": "عند إرادة القراءة"
+}
+]
+},
+{
+"id": "U0.L4.Q3",
+"type": "singleChoice",
+"text": "ممن نستعيذ؟",
+"correctAnswer": "2",
+"explanation": "من الشيطان الرجيم؛ يستعيذ القارئ بالله من الشيطان الرجيم عند إرادة التلاوة. من أشهر الصيغ أعوذ بالله من الشيطان الرجيم، وتدرس أحوال الجهر والإسرار وأوجه البدء بالتلقي.",
+"topicId": "U0.L4",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "من الترتيل"
+},
+{
+"id": "2",
+"text": "من الشيطان الرجيم"
+},
+{
+"id": "3",
+"text": "من القرآن"
+}
+]
+},
+{
+"id": "U0.L4.Q4",
+"type": "singleChoice",
+"text": "بمن نستعيذ؟",
+"correctAnswer": "1",
+"explanation": "بالله؛ يستعيذ القارئ بالله من الشيطان الرجيم عند إرادة التلاوة. من أشهر الصيغ أعوذ بالله من الشيطان الرجيم، وتدرس أحوال الجهر والإسرار وأوجه البدء بالتلقي.",
+"topicId": "U0.L4",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "بالله"
+},
+{
+"id": "2",
+"text": "بالمصحف وحده"
+},
+{
+"id": "3",
+"text": "بالقارئ"
+}
+]
+},
+{
+"id": "U0.L4.Q5",
+"type": "singleChoice",
+"text": "هل صيغة الاستعاذة المشهورة هي البسملة؟",
+"correctAnswer": "3",
+"explanation": "لا، لكل منهما صيغة؛ يستعيذ القارئ بالله من الشيطان الرجيم عند إرادة التلاوة. من أشهر الصيغ أعوذ بالله من الشيطان الرجيم، وتدرس أحوال الجهر والإسرار وأوجه البدء بالتلقي.",
+"topicId": "U0.L4",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "نعم"
+},
+{
+"id": "2",
+"text": "هما كلمة واحدة"
+},
+{
+"id": "3",
+"text": "لا، لكل منهما صيغة"
+}
+]
+},
+{
+"id": "U0.L4.Q6",
+"type": "singleChoice",
+"text": "كيف يتعلم القارئ أوجه البدء؟",
+"correctAnswer": "2",
+"explanation": "بالتلقي مع معرفة القواعد؛ يستعيذ القارئ بالله من الشيطان الرجيم عند إرادة التلاوة. من أشهر الصيغ أعوذ بالله من الشيطان الرجيم، وتدرس أحوال الجهر والإسرار وأوجه البدء بالتلقي.",
+"topicId": "U0.L4",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "بحذف الاستعاذة من الشرح"
+},
+{
+"id": "2",
+"text": "بالتلقي مع معرفة القواعد"
+},
+{
+"id": "3",
+"text": "بخلط الكلمات"
+}
+]
+},
+{
+"id": "U0.L5.Q2",
+"type": "singleChoice",
+"text": "ما صيغة البسملة؟",
+"correctAnswer": "2",
+"explanation": "بسم الله الرحمن الرحيم؛ تبدأ السور بالبسملة عند الابتداء من أولها إلا براءة. بين السور غير الأنفال وبراءة ثلاثة أوجه مشهورة بالبسملة، ولا يوصل آخر السورة بالبسملة ثم يوقف عليها. للأجزاء الوسطى وأول براءة تفصيل.",
+"topicId": "U0.L5",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "سبحان الله"
+},
+{
+"id": "2",
+"text": "بسم الله الرحمن الرحيم"
+},
+{
+"id": "3",
+"text": "أعوذ بالله من الشيطان الرجيم"
+}
+]
+},
+{
+"id": "U0.L5.Q3",
+"type": "singleChoice",
+"text": "ما الاسم الآخر لسورة التوبة؟",
+"correctAnswer": "1",
+"explanation": "براءة؛ تبدأ السور بالبسملة عند الابتداء من أولها إلا براءة. بين السور غير الأنفال وبراءة ثلاثة أوجه مشهورة بالبسملة، ولا يوصل آخر السورة بالبسملة ثم يوقف عليها. للأجزاء الوسطى وأول براءة تفصيل.",
+"topicId": "U0.L5",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "براءة"
+},
+{
+"id": "2",
+"text": "الأنفال"
+},
+{
+"id": "3",
+"text": "الفلق"
+}
+]
+},
+{
+"id": "U0.L5.Q4",
+"type": "singleChoice",
+"text": "أين وردت البسملة ضمن آية في سورة النمل؟",
+"correctAnswer": "3",
+"explanation": "الآية 30؛ تبدأ السور بالبسملة عند الابتداء من أولها إلا براءة. بين السور غير الأنفال وبراءة ثلاثة أوجه مشهورة بالبسملة، ولا يوصل آخر السورة بالبسملة ثم يوقف عليها. للأجزاء الوسطى وأول براءة تفصيل.",
+"topicId": "U0.L5",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الآية 1"
+},
+{
+"id": "2",
+"text": "الآية 100"
+},
+{
+"id": "3",
+"text": "الآية 30"
+}
+]
+},
+{
+"id": "U0.L5.Q5",
+"type": "singleChoice",
+"text": "أي وجه لا يؤدى بين السور بالبسملة؟",
+"correctAnswer": "2",
+"explanation": "وصل آخر السورة بالبسملة ثم الوقف عليها؛ تبدأ السور بالبسملة عند الابتداء من أولها إلا براءة. بين السور غير الأنفال وبراءة ثلاثة أوجه مشهورة بالبسملة، ولا يوصل آخر السورة بالبسملة ثم يوقف عليها. للأجزاء الوسطى وأول براءة تفصيل.",
+"topicId": "U0.L5",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "قطع آخر السورة ووصل البسملة بأول التالية"
+},
+{
+"id": "2",
+"text": "وصل آخر السورة بالبسملة ثم الوقف عليها"
+},
+{
+"id": "3",
+"text": "قطع الجميع"
+}
+]
+},
+{
+"id": "U0.L5.Q6",
+"type": "singleChoice",
+"text": "هل أحكام البدء من وسط السورة مطابقة دائمًا للبدء من أولها؟",
+"correctAnswer": "1",
+"explanation": "لا، فيها تفصيل؛ تبدأ السور بالبسملة عند الابتداء من أولها إلا براءة. بين السور غير الأنفال وبراءة ثلاثة أوجه مشهورة بالبسملة، ولا يوصل آخر السورة بالبسملة ثم يوقف عليها. للأجزاء الوسطى وأول براءة تفصيل.",
+"topicId": "U0.L5",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "لا، فيها تفصيل"
+},
+{
+"id": "2",
+"text": "نعم بلا استثناء"
+},
+{
+"id": "3",
+"text": "لا توجد أحكام"
+}
+]
+},
+{
+"id": "X-REC-01.Q1",
+"type": "trueFalse",
+"text": "الحدر يسمح بإسقاط الحروف أو الحركات.",
+"correctAnswer": "false",
+"explanation": "تبقى أحكام التلاوة محفوظة.",
+"topicId": "X-REC-01",
+"status": "supplemental_editorial_draft"
+},
+{
+"id": "X-REC-01.Q2",
+"type": "trueFalse",
+"text": "التدوير مرتبة وسطى في السرعة.",
+"correctAnswer": "true",
+"explanation": "بين التحقيق والحدر.",
+"topicId": "X-REC-01",
+"status": "supplemental_editorial_draft"
+},
+{
+"id": "U0.L1.M.I1",
+"type": "multipleChoice",
+"text": "اختر ما يعين على التلاوة المتقنة.",
+"correctAnswer": [
+"1",
+"2"
+],
+"explanation": "السماع والتصحيح يعينان على إتقان الأداء.",
+"topicId": "U0.L1",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الإنصات إلى قارئ متقن"
+},
+{
+"id": "2",
+"text": "المراجعة مع معلم"
+},
+{
+"id": "3",
+"text": "تعمد تغيير الحروف"
+}
+]
+},
+{
+"id": "U0.L3.M.I1",
+"type": "trueFalse",
+"text": "قد يقع اللحن الجلي دون أن يتغير المعنى.",
+"correctAnswer": "true",
+"explanation": "اللحن الجلي خلل ظاهر وقد يغير المعنى أو لا يغيره.",
+"topicId": "U0.L3",
+"status": "editorial_draft"
+},
+{
+"id": "U0.L5.M.I1",
+"type": "multipleChoice",
+"text": "اختر أوجه الانتقال الجائزة بالبسملة بين سورتين في الحالة المعتادة.",
+"correctAnswer": [
+"1",
+"2",
+"3"
+],
+"explanation": "الوجه الرابع يوهم أن البسملة خاتمة للسورة الأولى.",
+"topicId": "U0.L5",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "قطع الجميع"
+},
+{
+"id": "2",
+"text": "وصل الجميع"
+},
+{
+"id": "3",
+"text": "قطع آخر الأولى ووصل البسملة بالتالية"
+},
+{
+"id": "4",
+"text": "وصل آخر الأولى بالبسملة ثم الوقف عليها"
+}
+]
+},
+{
+"id": "X-REC-01.Q3",
+"type": "singleChoice",
+"text": "ما المرتبة المتأنية من مراتب السرعة المذكورة؟",
+"correctAnswer": "2",
+"explanation": "التحقيق قراءة بتأنٍ مع ضبط الأداء.",
+"topicId": "X-REC-01",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "التدوير"
+},
+{
+"id": "2",
+"text": "التحقيق"
+},
+{
+"id": "3",
+"text": "الحدر"
+}
+]
+},
+{
+"id": "X-REC-01.Q4",
+"type": "singleChoice",
+"text": "ما المرتبة الأسرع؟",
+"correctAnswer": "1",
+"explanation": "الحدر أسرع مع المحافظة على الأحكام.",
+"topicId": "X-REC-01",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الحدر"
+},
+{
+"id": "2",
+"text": "التحقيق"
+},
+{
+"id": "3",
+"text": "التدوير"
+}
+]
+},
+{
+"id": "X-REC-01.Q5",
+"type": "singleChoice",
+"text": "ما الذي يبقى عند تغيير سرعة التلاوة؟",
+"correctAnswer": "3",
+"explanation": "تراعى مراتب الأحكام مع السرعة.",
+"topicId": "X-REC-01",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "زمن ثابت بالثواني لكل حرف"
+},
+{
+"id": "2",
+"text": "إسقاط الغنة"
+},
+{
+"id": "3",
+"text": "التناسب بين الأزمنة وضبط الحروف"
+}
+]
+},
+{
+"id": "X-REC-01.Q6",
+"type": "singleChoice",
+"text": "كيف نقارن السرعات؟",
+"correctAnswer": "2",
+"explanation": "المقارنة تحتاج أداءً حقيقيًا معتمدًا.",
+"topicId": "X-REC-01",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "بحذف المدود"
+},
+{
+"id": "2",
+"text": "بنماذج متقنة لنفس المقطع"
+},
+{
+"id": "3",
+"text": "بتسريع تسجيل آلي دون مراجعة"
+}
+]
+},
+{
+"id": "U0.L1.POOL76.Q1",
+"type": "singleChoice",
+"text": "ما الذي يميّز تلاوة القرآن عن مجرد تدريب على النطق؟",
+"correctAnswer": "2",
+"explanation": "القراءة المتأنية وسماع النموذج الصحيح يساعدان على التعلم.",
+"topicId": "U0.L1",
+"objective": "applied_understanding",
+"difficulty": "intermediate",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "أنها تغني عن فهم المعنى"
+},
+{
+"id": "2",
+"text": "أنها عبادة مع العناية بصحة القراءة"
+},
+{
+"id": "3",
+"text": "أنها مسابقة سرعة فقط"
+}
+]
+},
+{
+"id": "U0.L1.POOL76.Q2",
+"type": "multipleChoice",
+"text": "اختر سلوكين يعينان على التلاوة.",
+"correctAnswer": [
+"1",
+"2"
+],
+"explanation": "القراءة المتأنية وسماع النموذج الصحيح يساعدان على التعلم.",
+"topicId": "U0.L1",
+"objective": "applied_understanding",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الإنصات"
+},
+{
+"id": "2",
+"text": "مراجعة الأخطاء"
+},
+{
+"id": "3",
+"text": "تعمد تغيير الألفاظ"
+}
+]
+},
+{
+"id": "U0.L1.POOL76.Q3",
+"type": "singleChoice",
+"text": "إذا قرأ المتعلم ببطء ليصحح أداءه فهل ينافي ذلك تعلم الترتيل؟",
+"correctAnswer": "3",
+"explanation": "القراءة المتأنية وسماع النموذج الصحيح يساعدان على التعلم.",
+"topicId": "U0.L1",
+"objective": "applied_understanding",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "نعم دائمًا"
+},
+{
+"id": "2",
+"text": "يلزم الإسراع"
+},
+{
+"id": "3",
+"text": "لا، التدرج مفيد"
+}
+]
+},
+{
+"id": "U0.L2.POOL76.Q1",
+"type": "singleChoice",
+"text": "إذا أخطأ الطالب في موضع طرف اللسان فأي جانب يراجع أولًا؟",
+"correctAnswer": "2",
+"explanation": "الفرق بين المخرج والصفة والحكم يساعد على تشخيص الخطأ.",
+"topicId": "U0.L2",
+"objective": "applied_understanding",
+"difficulty": "intermediate",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "أسماء السور"
+},
+{
+"id": "2",
+"text": "المخرج"
+},
+{
+"id": "3",
+"text": "عدد الآيات"
+}
+]
+},
+{
+"id": "U0.L2.POOL76.Q2",
+"type": "singleChoice",
+"text": "إذا صح موضع الحرف وبقي خلل في جريان الصوت فأي جانب يراجع؟",
+"correctAnswer": "1",
+"explanation": "الفرق بين المخرج والصفة والحكم يساعد على تشخيص الخطأ.",
+"topicId": "U0.L2",
+"objective": "applied_understanding",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الصفة"
+},
+{
+"id": "2",
+"text": "ترتيب المصحف"
+},
+{
+"id": "3",
+"text": "رقم الآية"
+}
+]
+},
+{
+"id": "U0.L3.POOL76.Q1",
+"type": "singleChoice",
+"text": "في تدريب غير قرآني استبدل الطالب ضَ بـ ظَ. ما نوع الخلل؟",
+"correctAnswer": "2",
+"explanation": "تصحيح الخطأ الظاهر يبدأ بتحديد نوعه ثم التدريب.",
+"topicId": "U0.L3",
+"objective": "applied_understanding",
+"difficulty": "intermediate",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "اختلاف خط"
+},
+{
+"id": "2",
+"text": "تبديل حرف"
+},
+{
+"id": "3",
+"text": "اختيار سرعة"
+}
+]
+},
+{
+"id": "U0.L3.POOL76.Q2",
+"type": "singleChoice",
+"text": "في تمرين الحركة قرأ بُ بدل بَ. ماذا يراجع؟",
+"correctAnswer": "1",
+"explanation": "تصحيح الخطأ الظاهر يبدأ بتحديد نوعه ثم التدريب.",
+"topicId": "U0.L3",
+"objective": "applied_understanding",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الحركة"
+},
+{
+"id": "2",
+"text": "عدد الحروف"
+},
+{
+"id": "3",
+"text": "علامة الوقف"
+}
+]
+},
+{
+"id": "U0.L3.POOL76.Q3",
+"type": "multipleChoice",
+"text": "اختر إجراءات التصحيح.",
+"correctAnswer": [
+"1",
+"2"
+],
+"explanation": "تصحيح الخطأ الظاهر يبدأ بتحديد نوعه ثم التدريب.",
+"topicId": "U0.L3",
+"objective": "applied_understanding",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "سماع النموذج"
+},
+{
+"id": "2",
+"text": "تكرار الأداء بعد التصحيح"
+},
+{
+"id": "3",
+"text": "تجاهل الخطأ"
+}
+]
+},
+{
+"id": "U0.L4.POOL76.Q1",
+"type": "singleChoice",
+"text": "في بداية مجلس التلاوة ما الصيغة التي يتعلمها الطالب أولًا؟",
+"correctAnswer": "2",
+"explanation": "تتعلم أحوال الاستعاذة والجهر بها والإسرار بها بالتلقي.",
+"topicId": "U0.L4",
+"objective": "applied_understanding",
+"difficulty": "intermediate",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "سبحان ربي الأعلى"
+},
+{
+"id": "2",
+"text": "أعوذ بالله من الشيطان الرجيم"
+},
+{
+"id": "3",
+"text": "الحمد لله رب العالمين"
+}
+]
+},
+{
+"id": "U0.L4.POOL76.Q2",
+"type": "singleChoice",
+"text": "ما الفرق بين الاستعاذة والبسملة؟",
+"correctAnswer": "1",
+"explanation": "تتعلم أحوال الاستعاذة والجهر بها والإسرار بها بالتلقي.",
+"topicId": "U0.L4",
+"objective": "applied_understanding",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "لكل منهما لفظ ومعنى وموضع"
+},
+{
+"id": "2",
+"text": "هما لفظ واحد"
+},
+{
+"id": "3",
+"text": "كلتاهما اسم سورة"
+}
+]
+},
+{
+"id": "U0.L4.POOL76.Q3",
+"type": "trueFalse",
+"text": "الاستعاذة طلب العوذ بالله من الشيطان الرجيم.",
+"correctAnswer": "true",
+"explanation": "تتعلم أحوال الاستعاذة والجهر بها والإسرار بها بالتلقي.",
+"topicId": "U0.L4",
+"objective": "applied_understanding",
+"difficulty": "basic",
+"status": "editorial_draft"
+},
+{
+"id": "U0.L5.POOL76.Q1",
+"type": "singleChoice",
+"text": "يريد القارئ الانتقال من سورة غير الأنفال إلى سورة ليست التوبة بالبسملة. أي ترتيب يختار؟",
+"correctAnswer": "2",
+"explanation": "أوجه البسملة تتعلق بموضع الابتداء والانتقال.",
+"topicId": "U0.L5",
+"objective": "applied_understanding",
+"difficulty": "intermediate",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "حذف آخر كلمة من الأولى"
+},
+{
+"id": "2",
+"text": "الوقف على آخر الأولى ثم وصل البسملة بأول التالية"
+},
+{
+"id": "3",
+"text": "وصل آخر الأولى بالبسملة ثم الوقف عليها"
+}
+]
+},
+{
+"id": "U0.L5.POOL76.Q2",
+"type": "singleChoice",
+"text": "هل يستعمل حكم أول السورة نفسه آليًا عند البدء من وسطها؟",
+"correctAnswer": "1",
+"explanation": "أوجه البسملة تتعلق بموضع الابتداء والانتقال.",
+"topicId": "U0.L5",
+"objective": "applied_understanding",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "لا، يراجع التفصيل"
+},
+{
+"id": "2",
+"text": "نعم دائمًا"
+},
+{
+"id": "3",
+"text": "يحذف كل افتتاح"
+}
+]
+},
+{
+"id": "U0.L4.AWJUH.POOL99.Q1",
+"type": "singleChoice",
+"text": "كم وجهًا عند الابتداء بأول السورة بالاستعاذة والبسملة؟",
+"correctAnswer": "2",
+"explanation": "الأوجه الأربعة جائزة.",
+"topicId": "U0.L4.AWJUH",
+"objective": "istiadha_awjuh",
+"difficulty": "intermediate",
+"variantFamily": "review99-U0.L4.AWJUH",
+"status": "draft_pending_book_check",
+"options": [
+{
+"id": "1",
+"text": "ثلاثة"
+},
+{
+"id": "2",
+"text": "أربعة"
+},
+{
+"id": "3",
+"text": "وجهان"
+}
+]
+},
+{
+"id": "U0.L4.AWJUH.POOL99.Q2",
+"type": "singleChoice",
+"text": "أي وجه ممنوع بين سورتين بالبسملة؟",
+"correctAnswer": "3",
+"explanation": "لأنه يوهم أن البسملة من آخر السورة.",
+"topicId": "U0.L4.AWJUH",
+"objective": "basmala_awjuh",
+"difficulty": "intermediate",
+"variantFamily": "review99-U0.L4.AWJUH",
+"status": "draft_pending_book_check",
+"options": [
+{
+"id": "1",
+"text": "قطع الجميع"
+},
+{
+"id": "2",
+"text": "وصل الجميع"
+},
+{
+"id": "3",
+"text": "وصل آخر السورة بالبسملة والوقف عليها"
+}
+]
+},
+{
+"id": "U0.L4.AWJUH.POOL99.Q3",
+"type": "multipleChoice",
+"text": "اختر الأوجه بين الأنفال والتوبة.",
+"correctAnswer": [
+"1",
+"2",
+"3"
+],
+"explanation": "لا بسملة في أول التوبة.",
+"topicId": "U0.L4.AWJUH",
+"objective": "basmala_awjuh",
+"difficulty": "advanced",
+"variantFamily": "review99-U0.L4.AWJUH",
+"status": "draft_pending_book_check",
+"options": [
+{
+"id": "1",
+"text": "الوقف"
+},
+{
+"id": "2",
+"text": "السكت"
+},
+{
+"id": "3",
+"text": "الوصل"
+},
+{
+"id": "4",
+"text": "البسملة"
+}
+]
+},
+{
+"id": "U0.L4.AWJUH.POOL99.Q4",
+"type": "trueFalse",
+"text": "يجوز عند الابتداء بأول السورة وصل الاستعاذة بالبسملة ثم الوقف ثم البدء بالسورة.",
+"correctAnswer": "true",
+"explanation": "وصل الأول بالثاني وقطع الثالث.",
+"topicId": "U0.L4.AWJUH",
+"objective": "istiadha_awjuh",
+"difficulty": "intermediate",
+"variantFamily": "review99-U0.L4.AWJUH",
+"status": "draft_pending_book_check"
+},
+{
+"id": "U0.L4.AWJUH.POOL99.Q5",
+"type": "singleChoice",
+"text": "إذا ابتدأ القارئ من وسط سورة بآية تبدأ بضمير يعود على الله تعالى، فما الأولى؟",
+"correctAnswer": "1",
+"explanation": "تتعين البسملة نحو إليه يرد علم الساعة.",
+"topicId": "U0.L4.AWJUH",
+"objective": "basmala_mid",
+"difficulty": "advanced",
+"variantFamily": "review99-U0.L4.AWJUH",
+"status": "draft_pending_book_check",
+"options": [
+{
+"id": "1",
+"text": "البسملة"
+},
+{
+"id": "2",
+"text": "ترك البسملة"
+},
+{
+"id": "3",
+"text": "ترك الاستعاذة"
+}
+]
+},
+{
+"id": "U0.L4.AWJUH.POOL99.Q6",
+"type": "trueFalse",
+"text": "إذا ابتدأ القارئ من وسط السورة سقطت عنه الاستعاذة.",
+"correctAnswer": "false",
+"explanation": "الاستعاذة لا بد منها، والقارئ مخير في البسملة.",
+"topicId": "U0.L4.AWJUH",
+"objective": "istiadha_awjuh",
+"difficulty": "intermediate",
+"variantFamily": "review99-U0.L4.AWJUH",
+"status": "draft_pending_book_check"
+}
+]
+}

@@ -1,3 +1,4 @@
+import '../lessons/question_bank.dart';
 import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
@@ -70,6 +71,7 @@ class ProgressStore {
   /// The progress as saved (also used by the tests).
   static Map<String, Object> snapshot() => {
     'course': coursesProgress.current,
+    'suggested': ?coursesProgress.suggested,
     'bars': coursesProgress.bars,
     'units': unitsProgressToJson(),
     'lessons': lessonsDoneToJson(),
@@ -80,6 +82,7 @@ class ProgressStore {
     'celebrate': celebrationsToJson(),
     'achievements': achievementsToJson(),
     'challenges': challengesToJson(),
+    'bank': bankHistoryToJson(),
   };
 
   /// Applies a [snapshot], fitted to the courses, units and lessons in the
@@ -89,6 +92,11 @@ class ProgressStore {
     final course = json['course'];
     if (course is num) {
       cp.current = course.toInt().clamp(0, courses.length - 1);
+    }
+    final sg = json['suggested'];
+    if (sg is num) {
+      final v = sg.toInt();
+      if (v > cp.current && v < courses.length) cp.suggested = v;
     }
     final bars = json['bars'];
     if (bars is List) {
@@ -121,6 +129,8 @@ class ProgressStore {
     celebrationsFromJson(cel is Map<String, dynamic> ? cel : const {});
     final ach = json['achievements'];
     achievementsFromJson(ach is Map<String, dynamic> ? ach : const {});
+    final bk = json['bank'];
+    bankHistoryFromJson(bk is Map<String, dynamic> ? bk : const {});
     final ch = json['challenges'];
     challengesFromJson(ch is Map<String, dynamic> ? ch : const {});
     _finishInterrupted();

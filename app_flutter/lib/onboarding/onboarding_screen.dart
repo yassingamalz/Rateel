@@ -120,7 +120,9 @@ String onboardingLightDecor = 'image';
 const _texts = [
   ('أهلاً بك في رتّل', 'لنتعرّف عليك قبل أن نبدأ'),
   ('ما مستواك في التجويد؟', 'سنقترح عليك البداية المناسبة'),
-  ('ما هدفك اليومي؟', 'يمكنك تغييره لاحقاً من الإعدادات'),
+  // The second line also says why the phone then asks for notifications
+  // (owner r3).
+  ('ما هدفك اليومي؟', 'سنذكّرك به كل يوم، ويمكنك تغييره من الإعدادات'),
 ];
 const _levelLines = [
   'أبدأ من الصفر',

@@ -1,0 +1,1741 @@
+{
+"course": 4,
+"title": "الميم الساكنة",
+"questions": [
+{
+"id": "U5.L8.Q1",
+"type": "singleChoice",
+"text": "كم حكمًا للميم الساكنة؟",
+"correctAnswer": "1",
+"explanation": "للميم الساكنة ثلاثة أحكام: الإخفاء الشفوي عند الباء، والإدغام الشفوي عند الميم، والإظهار الشفوي عند بقية الحروف.",
+"topicId": "U5.L8",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "ثلاثة"
+},
+{
+"id": "2",
+"text": "أربعة"
+},
+{
+"id": "3",
+"text": "خمسة"
+}
+]
+},
+{
+"id": "U5.L9.Q1",
+"type": "singleChoice",
+"text": "ما حرف الإخفاء الشفوي؟",
+"correctAnswer": "1",
+"explanation": "تخفى الميم الساكنة عند الباء مع غنة، ويؤخذ ضبط أداء الشفتين بالمشافهة.",
+"topicId": "U5.L9",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الباء"
+},
+{
+"id": "2",
+"text": "الفاء"
+},
+{
+"id": "3",
+"text": "الواو"
+}
+]
+},
+{
+"id": "U5.L10.Q1",
+"type": "singleChoice",
+"text": "ما الحكم في الميم الساكنة قبل الميم؟",
+"correctAnswer": "1",
+"explanation": "إذا تلت الميم الساكنة ميم متحركة في الوصل أدغمت الأولى في الثانية مع غنة.",
+"topicId": "U5.L10",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الإدغام الشفوي"
+},
+{
+"id": "2",
+"text": "الإظهار الشفوي"
+},
+{
+"id": "3",
+"text": "الإقلاب"
+}
+]
+},
+{
+"id": "U5.L11.Q1",
+"type": "singleChoice",
+"text": "أي حرف يوجب الإظهار الشفوي بعد الميم الساكنة؟",
+"correctAnswer": "1",
+"explanation": "تظهر الميم الساكنة قبل جميع الحروف غير الباء والميم، ويعتنى بإظهارها عند الفاء والواو.",
+"topicId": "U5.L11",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الفاء"
+},
+{
+"id": "2",
+"text": "الباء"
+},
+{
+"id": "3",
+"text": "الميم"
+}
+]
+},
+{
+"id": "U5.L12.Q1",
+"type": "singleChoice",
+"text": "ماذا نسمي حرفين اتفقا في المخرج والصفات؟",
+"correctAnswer": "1",
+"explanation": "تصنف علاقة الحرفين بحسب المخرج والصفات إلى تماثل وتجانس وتقارب وتباعد. ويختلف حكم الإدغام بحسب الرواية وحال الحرفين.",
+"topicId": "U5.L12",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "متماثلين"
+},
+{
+"id": "2",
+"text": "متباعدين"
+},
+{
+"id": "3",
+"text": "مختلفين في المخرج"
+}
+]
+},
+{
+"id": "U5.L8.Q2",
+"type": "singleChoice",
+"text": "ما حكم الميم الساكنة قبل الباء؟",
+"correctAnswer": "2",
+"explanation": "الإخفاء الشفوي؛ تحدد أحكام الميم الساكنة بحسب الحرف الذي يليها عند الوصل: باء للإخفاء، وميم للإدغام، وبقية الحروف للإظهار. ويشمل الإظهار ستة وعشرين حرفًا.",
+"topicId": "U5.L8",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الإدغام الشفوي"
+},
+{
+"id": "2",
+"text": "الإخفاء الشفوي"
+},
+{
+"id": "3",
+"text": "الإظهار الشفوي"
+}
+]
+},
+{
+"id": "U5.L8.Q3",
+"type": "singleChoice",
+"text": "ما حكم الميم الساكنة قبل الميم؟",
+"correctAnswer": "1",
+"explanation": "الإدغام الشفوي؛ تحدد أحكام الميم الساكنة بحسب الحرف الذي يليها عند الوصل: باء للإخفاء، وميم للإدغام، وبقية الحروف للإظهار. ويشمل الإظهار ستة وعشرين حرفًا.",
+"topicId": "U5.L8",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الإدغام الشفوي"
+},
+{
+"id": "2",
+"text": "الإقلاب"
+},
+{
+"id": "3",
+"text": "الإظهار الحلقي"
+}
+]
+},
+{
+"id": "U5.L8.Q4",
+"type": "singleChoice",
+"text": "ما حكم الميم الساكنة قبل الغين؟",
+"correctAnswer": "3",
+"explanation": "الإظهار الشفوي؛ تحدد أحكام الميم الساكنة بحسب الحرف الذي يليها عند الوصل: باء للإخفاء، وميم للإدغام، وبقية الحروف للإظهار. ويشمل الإظهار ستة وعشرين حرفًا.",
+"topicId": "U5.L8",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الإدغام الشفوي"
+},
+{
+"id": "2",
+"text": "الإخفاء الشفوي"
+},
+{
+"id": "3",
+"text": "الإظهار الشفوي"
+}
+]
+},
+{
+"id": "U5.L8.Q5",
+"type": "singleChoice",
+"text": "كم حرفًا للإظهار الشفوي؟",
+"correctAnswer": "2",
+"explanation": "ستة وعشرون؛ تحدد أحكام الميم الساكنة بحسب الحرف الذي يليها عند الوصل: باء للإخفاء، وميم للإدغام، وبقية الحروف للإظهار. ويشمل الإظهار ستة وعشرين حرفًا.",
+"topicId": "U5.L8",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "خمسة عشر"
+},
+{
+"id": "2",
+"text": "ستة وعشرون"
+},
+{
+"id": "3",
+"text": "ستة"
+}
+]
+},
+{
+"id": "U5.L8.Q6",
+"type": "singleChoice",
+"text": "ما الحرف الذي ننظر إليه لتحديد الحكم عند الوصل؟",
+"correctAnswer": "1",
+"explanation": "الحرف الذي يلي الميم الساكنة؛ تحدد أحكام الميم الساكنة بحسب الحرف الذي يليها عند الوصل: باء للإخفاء، وميم للإدغام، وبقية الحروف للإظهار. ويشمل الإظهار ستة وعشرين حرفًا.",
+"topicId": "U5.L8",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الحرف الذي يلي الميم الساكنة"
+},
+{
+"id": "2",
+"text": "الحرف الأول في السورة"
+},
+{
+"id": "3",
+"text": "الحرف السابق وحده"
+}
+]
+},
+{
+"id": "U5.L9.Q2",
+"type": "singleChoice",
+"text": "ما الحرف التالي في الإخفاء الشفوي؟",
+"correctAnswer": "1",
+"explanation": "الباء؛ تخفى الميم الساكنة قبل الباء مع غنة. يتعلم الطالب هيئة أداء الشفتين وزمن الغنة بالتلقي، دون ضغط متكلف أو فصل بين الحرفين.",
+"topicId": "U5.L9",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الباء"
+},
+{
+"id": "2",
+"text": "الفاء"
+},
+{
+"id": "3",
+"text": "الواو"
+}
+]
+},
+{
+"id": "U5.L9.Q3",
+"type": "singleChoice",
+"text": "ما الصفة المصاحبة للإخفاء الشفوي؟",
+"correctAnswer": "3",
+"explanation": "الغنة؛ تخفى الميم الساكنة قبل الباء مع غنة. يتعلم الطالب هيئة أداء الشفتين وزمن الغنة بالتلقي، دون ضغط متكلف أو فصل بين الحرفين.",
+"topicId": "U5.L9",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "القلقلة"
+},
+{
+"id": "2",
+"text": "الصفير"
+},
+{
+"id": "3",
+"text": "الغنة"
+}
+]
+},
+{
+"id": "U5.L9.Q4",
+"type": "singleChoice",
+"text": "أي مقطع يتضمن إخفاء شفويًا؟",
+"correctAnswer": "2",
+"explanation": "تَرْمِيهِمْ بِحِجَارَةٍ؛ تخفى الميم الساكنة قبل الباء مع غنة. يتعلم الطالب هيئة أداء الشفتين وزمن الغنة بالتلقي، دون ضغط متكلف أو فصل بين الحرفين.",
+"topicId": "U5.L9",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "وَآمَنَهُمْ مِنْ"
+},
+{
+"id": "2",
+"text": "تَرْمِيهِمْ بِحِجَارَةٍ"
+},
+{
+"id": "3",
+"text": "عَلَيْهِمْ غَيْرِ"
+}
+]
+},
+{
+"id": "U5.L9.Q5",
+"type": "singleChoice",
+"text": "ما الفرق بين الإقلاب والإخفاء الشفوي من جهة الحرف الأصلي؟",
+"correctAnswer": "1",
+"explanation": "الإقلاب للنون أو التنوين، والإخفاء الشفوي للميم؛ تخفى الميم الساكنة قبل الباء مع غنة. يتعلم الطالب هيئة أداء الشفتين وزمن الغنة بالتلقي، دون ضغط متكلف أو فصل بين الحرفين.",
+"topicId": "U5.L9",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الإقلاب للنون أو التنوين، والإخفاء الشفوي للميم"
+},
+{
+"id": "2",
+"text": "كلاهما يبدأ بحرف راء"
+},
+{
+"id": "3",
+"text": "الإخفاء الشفوي للنون فقط"
+}
+]
+},
+{
+"id": "U5.L9.Q6",
+"type": "singleChoice",
+"text": "كيف نتعلم هيئة الشفتين؟",
+"correctAnswer": "3",
+"explanation": "بالمشاهدة والتلقي من قارئ متقن؛ تخفى الميم الساكنة قبل الباء مع غنة. يتعلم الطالب هيئة أداء الشفتين وزمن الغنة بالتلقي، دون ضغط متكلف أو فصل بين الحرفين.",
+"topicId": "U5.L9",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "بإغلاق الفم بقوة"
+},
+{
+"id": "2",
+"text": "بحذف الميم"
+},
+{
+"id": "3",
+"text": "بالمشاهدة والتلقي من قارئ متقن"
+}
+]
+},
+{
+"id": "U5.L10.Q2",
+"type": "singleChoice",
+"text": "ما الحرف التالي في الإدغام الشفوي؟",
+"correctAnswer": "3",
+"explanation": "الميم؛ تدغم الميم الساكنة في الميم المتحركة بعدها عند الوصل فتصيران ميمًا مشددة مع غنة. ويسمى إدغام المتماثلين الصغير في هذا السياق.",
+"topicId": "U5.L10",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الباء"
+},
+{
+"id": "2",
+"text": "الفاء"
+},
+{
+"id": "3",
+"text": "الميم"
+}
+]
+},
+{
+"id": "U5.L10.Q3",
+"type": "singleChoice",
+"text": "إلى ماذا تصير الميمان عند الإدغام؟",
+"correctAnswer": "2",
+"explanation": "ميم مشددة مع غنة؛ تدغم الميم الساكنة في الميم المتحركة بعدها عند الوصل فتصيران ميمًا مشددة مع غنة. ويسمى إدغام المتماثلين الصغير في هذا السياق.",
+"topicId": "U5.L10",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "باء مشددة"
+},
+{
+"id": "2",
+"text": "ميم مشددة مع غنة"
+},
+{
+"id": "3",
+"text": "ميم ساكنة بلا غنة"
+}
+]
+},
+{
+"id": "U5.L10.Q4",
+"type": "singleChoice",
+"text": "ما الحكم في لَكُمْ مَا عند الوصل؟",
+"correctAnswer": "1",
+"explanation": "الإدغام الشفوي؛ تدغم الميم الساكنة في الميم المتحركة بعدها عند الوصل فتصيران ميمًا مشددة مع غنة. ويسمى إدغام المتماثلين الصغير في هذا السياق.",
+"topicId": "U5.L10",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الإدغام الشفوي"
+},
+{
+"id": "2",
+"text": "الإخفاء الشفوي"
+},
+{
+"id": "3",
+"text": "الإظهار الحلقي"
+}
+]
+},
+{
+"id": "U5.L10.Q5",
+"type": "singleChoice",
+"text": "لماذا يسمى إدغام متماثلين؟",
+"correctAnswer": "3",
+"explanation": "لأن الحرفين ميمان؛ تدغم الميم الساكنة في الميم المتحركة بعدها عند الوصل فتصيران ميمًا مشددة مع غنة. ويسمى إدغام المتماثلين الصغير في هذا السياق.",
+"topicId": "U5.L10",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "لأن الحرفين مختلفان في المخرج"
+},
+{
+"id": "2",
+"text": "لأن أحد الحرفين باء"
+},
+{
+"id": "3",
+"text": "لأن الحرفين ميمان"
+}
+]
+},
+{
+"id": "U5.L10.Q6",
+"type": "singleChoice",
+"text": "هل يتحقق الإدغام بين الكلمتين عند الوقف على الأولى؟",
+"correctAnswer": "2",
+"explanation": "لا، يتحقق حال الوصل؛ تدغم الميم الساكنة في الميم المتحركة بعدها عند الوصل فتصيران ميمًا مشددة مع غنة. ويسمى إدغام المتماثلين الصغير في هذا السياق.",
+"topicId": "U5.L10",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "يتحول إلى إقلاب"
+},
+{
+"id": "2",
+"text": "لا، يتحقق حال الوصل"
+},
+{
+"id": "3",
+"text": "نعم دائمًا"
+}
+]
+},
+{
+"id": "U5.L11.Q2",
+"type": "singleChoice",
+"text": "أي حرف من حروف الإظهار الشفوي؟",
+"correctAnswer": "2",
+"explanation": "الفاء؛ تظهر الميم الساكنة إذا تلاها حرف غير الباء والميم. ويعتنى ببيانها خصوصًا عند الفاء والواو لتقارب المخرج، مع بقاء الغنة الأصلية للميم دون إطالة زائدة.",
+"topicId": "U5.L11",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الميم"
+},
+{
+"id": "2",
+"text": "الفاء"
+},
+{
+"id": "3",
+"text": "الباء"
+}
+]
+},
+{
+"id": "U5.L11.Q3",
+"type": "singleChoice",
+"text": "ما الحكم في كَيْدَهُمْ فِي عند الوصل؟",
+"correctAnswer": "1",
+"explanation": "الإظهار الشفوي؛ تظهر الميم الساكنة إذا تلاها حرف غير الباء والميم. ويعتنى ببيانها خصوصًا عند الفاء والواو لتقارب المخرج، مع بقاء الغنة الأصلية للميم دون إطالة زائدة.",
+"topicId": "U5.L11",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الإظهار الشفوي"
+},
+{
+"id": "2",
+"text": "الإخفاء الشفوي"
+},
+{
+"id": "3",
+"text": "الإدغام الشفوي"
+}
+]
+},
+{
+"id": "U5.L11.Q4",
+"type": "singleChoice",
+"text": "عند أي حرفين ينبغي مزيد العناية ببيان الميم؟",
+"correctAnswer": "3",
+"explanation": "الفاء والواو؛ تظهر الميم الساكنة إذا تلاها حرف غير الباء والميم. ويعتنى ببيانها خصوصًا عند الفاء والواو لتقارب المخرج، مع بقاء الغنة الأصلية للميم دون إطالة زائدة.",
+"topicId": "U5.L11",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الباء والميم"
+},
+{
+"id": "2",
+"text": "اللام والراء فقط"
+},
+{
+"id": "3",
+"text": "الفاء والواو"
+}
+]
+},
+{
+"id": "U5.L11.Q5",
+"type": "singleChoice",
+"text": "ما الحكم في عَلَيْهِمْ غَيْرِ؟",
+"correctAnswer": "2",
+"explanation": "الإظهار الشفوي؛ تظهر الميم الساكنة إذا تلاها حرف غير الباء والميم. ويعتنى ببيانها خصوصًا عند الفاء والواو لتقارب المخرج، مع بقاء الغنة الأصلية للميم دون إطالة زائدة.",
+"topicId": "U5.L11",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الإقلاب"
+},
+{
+"id": "2",
+"text": "الإظهار الشفوي"
+},
+{
+"id": "3",
+"text": "الإخفاء الحقيقي"
+}
+]
+},
+{
+"id": "U5.L11.Q6",
+"type": "singleChoice",
+"text": "هل يعني الإظهار حذف صفة الغنة الأصلية للميم؟",
+"correctAnswer": "1",
+"explanation": "لا، تظهر الميم دون إطالة زائدة؛ تظهر الميم الساكنة إذا تلاها حرف غير الباء والميم. ويعتنى ببيانها خصوصًا عند الفاء والواو لتقارب المخرج، مع بقاء الغنة الأصلية للميم دون إطالة زائدة.",
+"topicId": "U5.L11",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "لا، تظهر الميم دون إطالة زائدة"
+},
+{
+"id": "2",
+"text": "نعم، تحذف الصفة"
+},
+{
+"id": "3",
+"text": "تتحول الميم إلى نون"
+}
+]
+},
+{
+"id": "U5.L12.Q2",
+"type": "singleChoice",
+"text": "كيف نعرف المتماثلين؟",
+"correctAnswer": "1",
+"explanation": "اتفاقهما في المخرج والصفات؛ المتماثلان حرفان اتفقا في المخرج والصفات؛ والمتجانسان اتفقا في المخرج واختلفا في الصفات؛ والمتقاربان تقاربا في المخرج والصفات؛ والمتباعدان تباعدا في المخرج والصفات (التجويد المصور ص 239، 245). لا يلزم الإدغام في كل موضع، بل يتبع النقل.",
+"topicId": "U5.L12",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "اتفاقهما في المخرج والصفات"
+},
+{
+"id": "2",
+"text": "اختلافهما في المخرج والصفات دائمًا"
+},
+{
+"id": "3",
+"text": "اتفاقهما في الحركة فقط"
+}
+]
+},
+{
+"id": "U5.L12.Q3",
+"type": "singleChoice",
+"text": "ما تعريف المتجانسين في هذا التصنيف؟",
+"correctAnswer": "3",
+"explanation": "اتحاد المخرج واختلاف الصفات؛ المتماثلان حرفان اتفقا في المخرج والصفات؛ والمتجانسان اتفقا في المخرج واختلفا في الصفات؛ والمتقاربان تقاربا في المخرج والصفات؛ والمتباعدان تباعدا في المخرج والصفات (التجويد المصور ص 239، 245). لا يلزم الإدغام في كل موضع، بل يتبع النقل.",
+"topicId": "U5.L12",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "اتحاد الصفات والمخرج جميعًا"
+},
+{
+"id": "2",
+"text": "التباعد في المخرج فقط"
+},
+{
+"id": "3",
+"text": "اتحاد المخرج واختلاف الصفات"
+}
+]
+},
+{
+"id": "U5.L12.Q4",
+"type": "singleChoice",
+"text": "ما العلاقة بين الباءين في اضرب بعصاك؟",
+"correctAnswer": "2",
+"explanation": "التماثل؛ المتماثلان حرفان اتفقا في المخرج والصفات؛ والمتجانسان اتفقا في المخرج واختلفا في الصفات؛ والمتقاربان تقاربا في المخرج والصفات؛ والمتباعدان تباعدا في المخرج والصفات (التجويد المصور ص 239، 245). لا يلزم الإدغام في كل موضع، بل يتبع النقل.",
+"topicId": "U5.L12",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "التجانس بين حرفين مختلفين"
+},
+{
+"id": "2",
+"text": "التماثل"
+},
+{
+"id": "3",
+"text": "التباعد"
+}
+]
+},
+{
+"id": "U5.L12.Q5",
+"type": "singleChoice",
+"text": "هل يدغم كل حرفين متقاربين وجوبًا؟",
+"correctAnswer": "1",
+"explanation": "لا، يرجع إلى الرواية والطريق؛ المتماثلان حرفان اتفقا في المخرج والصفات؛ والمتجانسان اتفقا في المخرج واختلفا في الصفات؛ والمتقاربان تقاربا في المخرج والصفات؛ والمتباعدان تباعدا في المخرج والصفات (التجويد المصور ص 239، 245). لا يلزم الإدغام في كل موضع، بل يتبع النقل.",
+"topicId": "U5.L12",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "لا، يرجع إلى الرواية والطريق"
+},
+{
+"id": "2",
+"text": "نعم بلا استثناء"
+},
+{
+"id": "3",
+"text": "لا يوجد إدغام بينهما قط"
+}
+]
+},
+{
+"id": "U5.L12.Q6",
+"type": "singleChoice",
+"text": "ماذا يسمى الإدغام إذا كان الأول ساكنًا والثاني متحركًا؟",
+"correctAnswer": "3",
+"explanation": "الإدغام الصغير؛ المتماثلان حرفان اتفقا في المخرج والصفات؛ والمتجانسان اتفقا في المخرج واختلفا في الصفات؛ والمتقاربان تقاربا في المخرج والصفات؛ والمتباعدان تباعدا في المخرج والصفات (التجويد المصور ص 239، 245). لا يلزم الإدغام في كل موضع، بل يتبع النقل.",
+"topicId": "U5.L12",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الإدغام الكبير"
+},
+{
+"id": "2",
+"text": "الإظهار المطلق"
+},
+{
+"id": "3",
+"text": "الإدغام الصغير"
+}
+]
+},
+{
+"id": "X-IDG-01.Q1",
+"type": "trueFalse",
+"text": "الإدغام الصغير يكون الأول فيه ساكنًا والثاني متحركًا.",
+"correctAnswer": "true",
+"explanation": "هذا وصف الإدغام الصغير.",
+"topicId": "X-IDG-01",
+"status": "supplemental_editorial_draft"
+},
+{
+"id": "X-IDG-01.Q2",
+"type": "trueFalse",
+"text": "كل إدغام يلزم أن يكون معه غنة.",
+"correctAnswer": "false",
+"explanation": "الغنة ليست ملازمة لكل إدغام.",
+"topicId": "X-IDG-01",
+"status": "supplemental_editorial_draft"
+},
+{
+"id": "X-IDG-02.Q1",
+"type": "trueFalse",
+"text": "الباءان في اضرب بعصاك متماثلان.",
+"correctAnswer": "true",
+"explanation": "هما الحرف نفسه.",
+"topicId": "X-IDG-02",
+"status": "supplemental_editorial_draft"
+},
+{
+"id": "X-IDG-02.Q2",
+"type": "trueFalse",
+"text": "كل واوين متتاليتين تدغمان دون النظر إلى نوع الأولى.",
+"correctAnswer": "false",
+"explanation": "الواو المدية لها مخرج وحكم مختلفان.",
+"topicId": "X-IDG-02",
+"status": "supplemental_editorial_draft"
+},
+{
+"id": "X-IDG-03.Q1",
+"type": "trueFalse",
+"text": "في إدغام الطاء في التاء تبقى صفة الإطباق.",
+"correctAnswer": "true",
+"explanation": "هو إدغام ناقص.",
+"topicId": "X-IDG-03",
+"status": "supplemental_editorial_draft"
+},
+{
+"id": "X-IDG-03.Q2",
+"type": "trueFalse",
+"text": "المتجانسان متفقان في جميع الصفات بالضرورة.",
+"correctAnswer": "false",
+"explanation": "يتفقان في المخرج ويختلفان في بعض الصفات.",
+"topicId": "X-IDG-03",
+"status": "supplemental_editorial_draft"
+},
+{
+"id": "X-IDG-04.Q1",
+"type": "trueFalse",
+"text": "يدغم كل حرفين متقاربين في رواية حفص.",
+"correctAnswer": "false",
+"explanation": "يتبع الحكم الرواية والموضع.",
+"topicId": "X-IDG-04",
+"status": "supplemental_editorial_draft"
+},
+{
+"id": "X-IDG-04.Q2",
+"type": "trueFalse",
+"text": "في قل رب مثال لام قبل راء.",
+"correctAnswer": "true",
+"explanation": "يدرس وجه الأداء في الوصل.",
+"topicId": "X-IDG-04",
+"status": "supplemental_editorial_draft"
+},
+{
+"id": "X-IDG-05.Q1",
+"type": "trueFalse",
+"text": "كل حرفين متباعدين يدغمان.",
+"correctAnswer": "false",
+"explanation": "الأصل في هذا الباب الإظهار.",
+"topicId": "X-IDG-05",
+"status": "supplemental_editorial_draft"
+},
+{
+"id": "X-IDG-05.Q2",
+"type": "trueFalse",
+"text": "يمكن الاستعانة بعلامات المصحف بعد معرفة اصطلاحها.",
+"correctAnswer": "true",
+"explanation": "الضبط يساعد على فهم الأداء ولا يغني عن التلقي.",
+"topicId": "X-IDG-05",
+"status": "supplemental_editorial_draft"
+},
+{
+"id": "U5.L9.M.I1",
+"type": "trueFalse",
+"text": "الميم قبل الباء في الوصل من الإخفاء الشفوي.",
+"correctAnswer": "true",
+"explanation": "تخفى الميم مع غنة.",
+"topicId": "U5.L9",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L11.M.I1",
+"type": "multipleChoice",
+"text": "اختر الحروف التي تظهر الميم قبلها.",
+"correctAnswer": [
+"1",
+"2",
+"3"
+],
+"explanation": "تظهر الميم قبل غير الباء والميم.",
+"topicId": "U5.L11",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "ف"
+},
+{
+"id": "2",
+"text": "و"
+},
+{
+"id": "3",
+"text": "غ"
+},
+{
+"id": "4",
+"text": "ب"
+},
+{
+"id": "5",
+"text": "م"
+}
+]
+},
+{
+"id": "X-IDG-01.Q3",
+"type": "singleChoice",
+"text": "اختر وصف الإدغام الصغير.",
+"correctAnswer": "1",
+"explanation": "الإدغام الصغير في هذا الباب يكون بين ساكن ومتحرك.",
+"topicId": "X-IDG-01",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الأول ساكن والثاني متحرك"
+},
+{
+"id": "2",
+"text": "الأول متحرك والثاني ساكن"
+},
+{
+"id": "3",
+"text": "كلاهما متحرك"
+}
+]
+},
+{
+"id": "X-IDG-01.Q4",
+"type": "singleChoice",
+"text": "ما الفرق بين الإدغام الكامل والناقص؟",
+"correctAnswer": "3",
+"explanation": "يدرس بقاء الصفة بحسب الموضع.",
+"topicId": "X-IDG-01",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الكامل لا يلتقي فيه حرفان"
+},
+{
+"id": "2",
+"text": "الناقص هو الوقف فقط"
+},
+{
+"id": "3",
+"text": "الناقص تبقى فيه صفة من الأول"
+}
+]
+},
+{
+"id": "X-IDG-01.Q5",
+"type": "singleChoice",
+"text": "أي مثال يجتمع فيه حرفا باء؟",
+"correctAnswer": "2",
+"explanation": "الباء الساكنة تلتقي بالباء التالية.",
+"topicId": "X-IDG-01",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "من شر"
+},
+{
+"id": "2",
+"text": "اضرب بعصاك"
+},
+{
+"id": "3",
+"text": "من خوف"
+}
+]
+},
+{
+"id": "X-IDG-01.Q6",
+"type": "singleChoice",
+"text": "كيف نحدد وجه الإدغام؟",
+"correctAnswer": "1",
+"explanation": "الحكم منقول وليس قياسًا مطلقًا.",
+"topicId": "X-IDG-01",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "بالرواية والتلقي"
+},
+{
+"id": "2",
+"text": "بحذف كل ساكن"
+},
+{
+"id": "3",
+"text": "بالاختيار الشخصي"
+}
+]
+},
+{
+"id": "X-IDG-02.Q3",
+"type": "singleChoice",
+"text": "ما تعريف المتماثلين؟",
+"correctAnswer": "3",
+"explanation": "هما الحرف نفسه في المثال المعتاد.",
+"topicId": "X-IDG-02",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "اختلاف جميع الصفات"
+},
+{
+"id": "2",
+"text": "تقارب الحركة فقط"
+},
+{
+"id": "3",
+"text": "اتفاق المخرج والصفات"
+}
+]
+},
+{
+"id": "X-IDG-02.Q4",
+"type": "singleChoice",
+"text": "ما العلاقة بين الكافين في يدرككم؟",
+"correctAnswer": "2",
+"explanation": "الكاف الأولى والثانية متماثلتان.",
+"topicId": "X-IDG-02",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "التباعد"
+},
+{
+"id": "2",
+"text": "التماثل"
+},
+{
+"id": "3",
+"text": "التجانس"
+}
+]
+},
+{
+"id": "X-IDG-02.Q5",
+"type": "singleChoice",
+"text": "ما الذي يراعى عند التقاء واو مدية بواو غير مدية؟",
+"correctAnswer": "1",
+"explanation": "لا تعمم قاعدة الإدغام على حرف المد.",
+"topicId": "X-IDG-02",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "اختلاف نوع الواوين ومخرجيهما"
+},
+{
+"id": "2",
+"text": "إدغامهما دائمًا"
+},
+{
+"id": "3",
+"text": "حذفهما"
+}
+]
+},
+{
+"id": "X-IDG-02.Q6",
+"type": "singleChoice",
+"text": "ما شرط الإدغام الصغير في المواضع المروية؟",
+"correctAnswer": "3",
+"explanation": "يلتقي الحرفان في الوصل.",
+"topicId": "X-IDG-02",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "تحرك الأول فقط"
+},
+{
+"id": "2",
+"text": "وقف القراءة بين الحرفين"
+},
+{
+"id": "3",
+"text": "سكون الأول وتحرك الثاني"
+}
+]
+},
+{
+"id": "X-IDG-03.Q3",
+"type": "singleChoice",
+"text": "ما تعريف المتجانسين؟",
+"correctAnswer": "2",
+"explanation": "المخرج مشترك والصفات تختلف.",
+"topicId": "X-IDG-03",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "اختلاف الحركات فقط"
+},
+{
+"id": "2",
+"text": "اتحاد المخرج واختلاف بعض الصفات"
+},
+{
+"id": "3",
+"text": "اتحاد جميع الصفات"
+}
+]
+},
+{
+"id": "X-IDG-03.Q4",
+"type": "singleChoice",
+"text": "ما الحرف الأول في إذ ظلمتم؟",
+"correctAnswer": "1",
+"explanation": "الذال تلتقي بالظاء.",
+"topicId": "X-IDG-03",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الذال"
+},
+{
+"id": "2",
+"text": "الدال"
+},
+{
+"id": "3",
+"text": "الزاي"
+}
+]
+},
+{
+"id": "X-IDG-03.Q5",
+"type": "singleChoice",
+"text": "ما الصفة الباقية عند إدغام الطاء في التاء؟",
+"correctAnswer": "3",
+"explanation": "تبقى صفة الإطباق في الإدغام الناقص.",
+"topicId": "X-IDG-03",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الصفير"
+},
+{
+"id": "2",
+"text": "الغنة"
+},
+{
+"id": "3",
+"text": "الإطباق"
+}
+]
+},
+{
+"id": "X-IDG-03.Q6",
+"type": "singleChoice",
+"text": "ما المثال الذي يلتقي فيه الباء بالميم؟",
+"correctAnswer": "2",
+"explanation": "يضبط وجهه وفق الطريق المعتمد.",
+"topicId": "X-IDG-03",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "بسطت"
+},
+{
+"id": "2",
+"text": "اركب معنا"
+},
+{
+"id": "3",
+"text": "قد تبين"
+}
+]
+},
+{
+"id": "X-IDG-04.Q3",
+"type": "singleChoice",
+"text": "أي حرف يلي اللام في قل رب؟",
+"correctAnswer": "1",
+"explanation": "اللام والراء متقاربان في هذا التصنيف.",
+"topicId": "X-IDG-04",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الراء"
+},
+{
+"id": "2",
+"text": "الميم"
+},
+{
+"id": "3",
+"text": "الباء"
+}
+]
+},
+{
+"id": "X-IDG-04.Q4",
+"type": "singleChoice",
+"text": "ما الحرفان في نخلقكم عند موضع الالتقاء؟",
+"correctAnswer": "3",
+"explanation": "تلتقي القاف بالكاف في هذا المثال.",
+"topicId": "X-IDG-04",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "القاف والميم"
+},
+{
+"id": "2",
+"text": "اللام والراء"
+},
+{
+"id": "3",
+"text": "القاف والكاف"
+}
+]
+},
+{
+"id": "X-IDG-04.Q5",
+"type": "singleChoice",
+"text": "هل كل تقارب يوجب الإدغام؟",
+"correctAnswer": "2",
+"explanation": "تراعى الرواية والطريق.",
+"topicId": "X-IDG-04",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "التقارب يمنع كل إدغام"
+},
+{
+"id": "2",
+"text": "لا، الحكم يتبع النقل"
+},
+{
+"id": "3",
+"text": "نعم دائمًا"
+}
+]
+},
+{
+"id": "X-IDG-04.Q6",
+"type": "singleChoice",
+"text": "ما الأداء لحفص في فقد ضل في المثال المذكور؟",
+"correctAnswer": "1",
+"explanation": "تظهر الدال قبل الضاد في هذا الموضع.",
+"topicId": "X-IDG-04",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الإظهار"
+},
+{
+"id": "2",
+"text": "الإقلاب"
+},
+{
+"id": "3",
+"text": "الإدغام الشفوي"
+}
+]
+},
+{
+"id": "X-IDG-05.Q3",
+"type": "singleChoice",
+"text": "ما الحرف التالي للنون في من آمن؟",
+"correctAnswer": "3",
+"explanation": "الهمزة من حروف الإظهار الحلقي.",
+"topicId": "X-IDG-05",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الباء"
+},
+{
+"id": "2",
+"text": "الراء"
+},
+{
+"id": "3",
+"text": "الهمزة"
+}
+]
+},
+{
+"id": "X-IDG-05.Q4",
+"type": "singleChoice",
+"text": "ما العلامة الشائعة للإدغام الكامل في ضبط المصحف؟",
+"correctAnswer": "2",
+"explanation": "يراجع اصطلاح الطبعة المعتمدة.",
+"topicId": "X-IDG-05",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "علامة مد على كل حرف"
+},
+{
+"id": "2",
+"text": "تجريد الأول من السكون وتشديد التالي"
+},
+{
+"id": "3",
+"text": "تنوين الحرفين"
+}
+]
+},
+{
+"id": "X-IDG-05.Q5",
+"type": "singleChoice",
+"text": "كيف نتعلم قراءة علامات الإدغام؟",
+"correctAnswer": "1",
+"explanation": "الضبط مساعد على معرفة الأداء.",
+"topicId": "X-IDG-05",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "من المصحف المعتمد مع التلقي"
+},
+{
+"id": "2",
+"text": "من لون الغلاف"
+},
+{
+"id": "3",
+"text": "بتغيير النص"
+}
+]
+},
+{
+"id": "X-IDG-05.Q6",
+"type": "singleChoice",
+"text": "ما الأصل في الحرفين المتباعدين في هذا الباب؟",
+"correctAnswer": "3",
+"explanation": "يراعى التصنيف والموضع المروي.",
+"topicId": "X-IDG-05",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الإقلاب دائمًا"
+},
+{
+"id": "2",
+"text": "الإدغام بلا استثناء"
+},
+{
+"id": "3",
+"text": "الإظهار"
+}
+]
+},
+{
+"id": "U5.L9.POOL73.Q1",
+"type": "singleChoice",
+"text": "ما الحكم في هم بمؤمنين؟",
+"correctAnswer": "1",
+"explanation": "الإجابة الصحيحة: الإخفاء الشفوي.",
+"topicId": "U5.L9",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الإخفاء الشفوي"
+},
+{
+"id": "2",
+"text": "الإقلاب"
+},
+{
+"id": "3",
+"text": "الإظهار الشفوي"
+}
+]
+},
+{
+"id": "U5.L9.POOL73.Q2",
+"type": "singleChoice",
+"text": "أي حرف يلي الميم الساكنة في أتحدثونهم بما؟",
+"correctAnswer": "3",
+"explanation": "الإجابة الصحيحة: الباء.",
+"topicId": "U5.L9",
+"objective": "rule_recognition_application",
+"difficulty": "intermediate",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الميم"
+},
+{
+"id": "2",
+"text": "الواو"
+},
+{
+"id": "3",
+"text": "الباء"
+}
+]
+},
+{
+"id": "U5.L9.POOL73.Q3",
+"type": "trueFalse",
+"text": "الإخفاء الشفوي خاص بالميم الساكنة قبل الباء عند الوصل.",
+"correctAnswer": "true",
+"explanation": "راجع القاعدة والمثال مع المعلم.",
+"topicId": "U5.L9",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L9.POOL73.Q4",
+"type": "singleChoice",
+"text": "ما الصفة التي تصاحب هذا الحكم؟",
+"correctAnswer": "1",
+"explanation": "الإجابة الصحيحة: الغنة.",
+"topicId": "U5.L9",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الغنة"
+},
+{
+"id": "2",
+"text": "الصفير"
+},
+{
+"id": "3",
+"text": "الاستطالة"
+}
+]
+},
+{
+"id": "U5.L10.POOL73.Q1",
+"type": "singleChoice",
+"text": "ما الحكم في قلوبهم مرض عند الوصل؟",
+"correctAnswer": "3",
+"explanation": "الإجابة الصحيحة: إدغام شفوي.",
+"topicId": "U5.L10",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "إخفاء شفوي"
+},
+{
+"id": "2",
+"text": "إظهار شفوي"
+},
+{
+"id": "3",
+"text": "إدغام شفوي"
+}
+]
+},
+{
+"id": "U5.L10.POOL73.Q2",
+"type": "singleChoice",
+"text": "أي مثال ليس إدغامًا شفويًا؟",
+"correctAnswer": "2",
+"explanation": "الإجابة الصحيحة: ربهم يومئذ.",
+"topicId": "U5.L10",
+"objective": "rule_recognition_application",
+"difficulty": "intermediate",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "قلوبهم مرض"
+},
+{
+"id": "2",
+"text": "ربهم يومئذ"
+},
+{
+"id": "3",
+"text": "لكم ما"
+}
+]
+},
+{
+"id": "U5.L10.POOL73.Q3",
+"type": "trueFalse",
+"text": "الميمان المدغمتان تؤديان ميمًا مشددة مع غنة.",
+"correctAnswer": "true",
+"explanation": "راجع القاعدة والمثال مع المعلم.",
+"topicId": "U5.L10",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L10.POOL73.Q4",
+"type": "singleChoice",
+"text": "ما العلاقة بين الميمين؟",
+"correctAnswer": "3",
+"explanation": "الإجابة الصحيحة: التماثل.",
+"topicId": "U5.L10",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "التباعد"
+},
+{
+"id": "2",
+"text": "التجانس بين حرفين مختلفين"
+},
+{
+"id": "3",
+"text": "التماثل"
+}
+]
+},
+{
+"id": "U5.L11.POOL73.Q1",
+"type": "singleChoice",
+"text": "ما الحكم في لكم دينكم عند الوصل؟",
+"correctAnswer": "2",
+"explanation": "الإجابة الصحيحة: إظهار شفوي.",
+"topicId": "U5.L11",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "إدغام شفوي"
+},
+{
+"id": "2",
+"text": "إظهار شفوي"
+},
+{
+"id": "3",
+"text": "إخفاء شفوي"
+}
+]
+},
+{
+"id": "U5.L11.POOL73.Q2",
+"type": "singleChoice",
+"text": "أي مثال يتضمن إظهار الميم قبل الواو؟",
+"correctAnswer": "1",
+"explanation": "الإجابة الصحيحة: قلوبهم وعلى.",
+"topicId": "U5.L11",
+"objective": "rule_recognition_application",
+"difficulty": "intermediate",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "قلوبهم وعلى"
+},
+{
+"id": "2",
+"text": "كيدهم في"
+},
+{
+"id": "3",
+"text": "عليهم غير"
+}
+]
+},
+{
+"id": "U5.L11.POOL73.Q3",
+"type": "trueFalse",
+"text": "الميم قبل الفاء من الإظهار الشفوي لا الإخفاء.",
+"correctAnswer": "true",
+"explanation": "راجع القاعدة والمثال مع المعلم.",
+"topicId": "U5.L11",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L11.POOL73.Q4",
+"type": "singleChoice",
+"text": "ما الحرف الذي يلي الميم في عليهم غير؟",
+"correctAnswer": "2",
+"explanation": "الإجابة الصحيحة: الغين.",
+"topicId": "U5.L11",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الياء"
+},
+{
+"id": "2",
+"text": "الغين"
+},
+{
+"id": "3",
+"text": "الراء"
+}
+]
+},
+{
+"id": "U5.L8.POOL79.Q2",
+"type": "singleChoice",
+"text": "ما الحكم في الميم الساكنة إذا تلاها حرف راء؟",
+"correctAnswer": "1",
+"explanation": "للميم الساكنة ثلاثة أحكام عند الوصل.",
+"topicId": "U5.L8",
+"objective": "applied_understanding",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الإظهار الشفوي"
+},
+{
+"id": "2",
+"text": "الإخفاء الشفوي"
+},
+{
+"id": "3",
+"text": "الإقلاب"
+}
+]
+},
+{
+"id": "U5.L8.POOL79.Q3",
+"type": "trueFalse",
+"text": "تتغير أحكام الميم الساكنة بحسب الحرف التالي.",
+"correctAnswer": "true",
+"explanation": "للميم الساكنة ثلاثة أحكام عند الوصل.",
+"topicId": "U5.L8",
+"objective": "applied_understanding",
+"difficulty": "basic",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L12.POOL79.Q1",
+"type": "singleChoice",
+"text": "إذا اتحد الحرفان في المخرج والصفات فهما ...",
+"correctAnswer": "1",
+"explanation": "الحكم العملي يتبع النقل وليس العلاقة وحدها.",
+"topicId": "U5.L12",
+"objective": "applied_understanding",
+"difficulty": "intermediate",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "متماثلان"
+},
+{
+"id": "2",
+"text": "متباعدان"
+},
+{
+"id": "3",
+"text": "متجانسان مختلفان"
+}
+]
+},
+{
+"id": "U5.L12.POOL79.Q2",
+"type": "singleChoice",
+"text": "إذا اشترك حرفان في المخرج واختلفا في بعض الصفات فما التصنيف؟",
+"correctAnswer": "3",
+"explanation": "الحكم العملي يتبع النقل وليس العلاقة وحدها.",
+"topicId": "U5.L12",
+"objective": "applied_understanding",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "متماثلان"
+},
+{
+"id": "2",
+"text": "متباعدان بالضرورة"
+},
+{
+"id": "3",
+"text": "متجانسان"
+}
+]
+},
+{
+"id": "U5.L12.POOL79.Q3",
+"type": "trueFalse",
+"text": "هل معرفة العلاقة وحدها تكفي لإيجاب الإدغام في كل موضع؟",
+"correctAnswer": "false",
+"explanation": "الحكم العملي يتبع النقل وليس العلاقة وحدها.",
+"topicId": "U5.L12",
+"objective": "applied_understanding",
+"difficulty": "basic",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L11.POOL87.Q1",
+"type": "trueFalse",
+"text": "في الحالة الآتية: الميم الساكنة قبل الحرف المحدد عند الوصل (ف)، هل الحكم هو الإظهار الشفوي؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف ف من حروف هذا الحكم.",
+"topicId": "U5.L11",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L11-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L11.POOL87.Q2",
+"type": "trueFalse",
+"text": "في الحالة الآتية: الميم الساكنة قبل الحرف المحدد عند الوصل (م)، هل الحكم هو الإظهار الشفوي؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف م ليس من حروف هذا الحكم.",
+"topicId": "U5.L11",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L11-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L11.POOL87.Q3",
+"type": "trueFalse",
+"text": "في الحالة الآتية: الميم الساكنة قبل الحرف المحدد عند الوصل (غ)، هل الحكم هو الإظهار الشفوي؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف غ من حروف هذا الحكم.",
+"topicId": "U5.L11",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L11-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L11.POOL87.Q4",
+"type": "trueFalse",
+"text": "في الحالة الآتية: الميم الساكنة قبل الحرف المحدد عند الوصل (م)، هل الحكم هو الإظهار الشفوي؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف م ليس من حروف هذا الحكم.",
+"topicId": "U5.L11",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L11-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L11.POOL87.Q5",
+"type": "trueFalse",
+"text": "في الحالة الآتية: الميم الساكنة قبل الحرف المحدد عند الوصل (ق)، هل الحكم هو الإظهار الشفوي؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف ق من حروف هذا الحكم.",
+"topicId": "U5.L11",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L11-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L11.POOL87.Q6",
+"type": "trueFalse",
+"text": "في الحالة الآتية: الميم الساكنة قبل الحرف المحدد عند الوصل (م)، هل الحكم هو الإظهار الشفوي؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف م ليس من حروف هذا الحكم.",
+"topicId": "U5.L11",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L11-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L11.POOL87.Q7",
+"type": "trueFalse",
+"text": "في الحالة الآتية: الميم الساكنة قبل الحرف المحدد عند الوصل (ح)، هل الحكم هو الإظهار الشفوي؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف ح من حروف هذا الحكم.",
+"topicId": "U5.L11",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L11-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L11.POOL87.Q8",
+"type": "trueFalse",
+"text": "في الحالة الآتية: الميم الساكنة قبل الحرف المحدد عند الوصل (م)، هل الحكم هو الإظهار الشفوي؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف م ليس من حروف هذا الحكم.",
+"topicId": "U5.L11",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L11-membership",
+"status": "editorial_draft"
+}
+]
+}

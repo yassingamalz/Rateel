@@ -1,0 +1,990 @@
+{
+"course": 6,
+"title": "المد الفرعي",
+"questions": [
+{
+"id": "U6.L2.Q1",
+"type": "singleChoice",
+"text": "أين يقع الهمز في المد المتصل؟",
+"correctAnswer": "1",
+"explanation": "يأتي الهمز بعد حرف المد في الكلمة نفسها. ويضبط مقدار المد بحسب طريق القراءة وحالة الوصل والوقف.",
+"topicId": "U6.L2",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "بعد المد في الكلمة نفسها"
+},
+{
+"id": "2",
+"text": "في الكلمة التالية"
+},
+{
+"id": "3",
+"text": "قبل المد دائمًا"
+}
+]
+},
+{
+"id": "U6.L3.Q1",
+"type": "singleChoice",
+"text": "متى يتحقق المد المنفصل؟",
+"correctAnswer": "1",
+"explanation": "يأتي حرف المد في آخر كلمة والهمز في أول الكلمة التالية حال الوصل، ويختلف المقدار باختلاف الطريق.",
+"topicId": "U6.L3",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "عند وصل حرف المد بهمزة الكلمة التالية"
+},
+{
+"id": "2",
+"text": "عند كل وقف"
+},
+{
+"id": "3",
+"text": "عند سكون أصلي داخل كلمة"
+}
+]
+},
+{
+"id": "U6.L7.Q1",
+"type": "singleChoice",
+"text": "ما حركة الحرف قبل واو اللين؟",
+"correctAnswer": "1",
+"explanation": "حرفا اللين واو وياء ساكنتان قبلهما فتح. وعند الوقف على حرف بعدهما يدرس المد العارض للين وأوجهه.",
+"topicId": "U6.L7",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الفتحة"
+},
+{
+"id": "2",
+"text": "الكسرة"
+},
+{
+"id": "3",
+"text": "الضمة"
+}
+]
+},
+{
+"id": "U6.L2.Q2",
+"type": "singleChoice",
+"text": "ما سبب المد المتصل؟",
+"correctAnswer": "2",
+"explanation": "همز بعد حرف المد في الكلمة نفسها؛ المد الواجب المتصل هو وقوع همزة بعد حرف المد في الكلمة نفسها. يلتزم القارئ المقدار المروي في الطريق المعتمد ولا يخلط الأوجه.",
+"topicId": "U6.L2",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "سكون عارض"
+},
+{
+"id": "2",
+"text": "همز بعد حرف المد في الكلمة نفسها"
+},
+{
+"id": "3",
+"text": "همز قبل حرف المد"
+}
+]
+},
+{
+"id": "U6.L2.Q3",
+"type": "singleChoice",
+"text": "أي كلمة مثال للمتصل؟",
+"correctAnswer": "1",
+"explanation": "جَاءَ؛ المد الواجب المتصل هو وقوع همزة بعد حرف المد في الكلمة نفسها. يلتزم القارئ المقدار المروي في الطريق المعتمد ولا يخلط الأوجه.",
+"topicId": "U6.L2",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "جَاءَ"
+},
+{
+"id": "2",
+"text": "قُلْ"
+},
+{
+"id": "3",
+"text": "مِنْ"
+}
+]
+},
+{
+"id": "U6.L2.Q4",
+"type": "singleChoice",
+"text": "هل يقع حرف المد والهمز في كلمتين في المتصل؟",
+"correctAnswer": "3",
+"explanation": "لا، في كلمة واحدة؛ المد الواجب المتصل هو وقوع همزة بعد حرف المد في الكلمة نفسها. يلتزم القارئ المقدار المروي في الطريق المعتمد ولا يخلط الأوجه.",
+"topicId": "U6.L2",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "نعم دائمًا"
+},
+{
+"id": "2",
+"text": "لا يوجد همز فيه"
+},
+{
+"id": "3",
+"text": "لا، في كلمة واحدة"
+}
+]
+},
+{
+"id": "U6.L2.Q5",
+"type": "singleChoice",
+"text": "ما الحرف الذي يلي الألف في جَاءَ؟",
+"correctAnswer": "2",
+"explanation": "الهمزة؛ المد الواجب المتصل هو وقوع همزة بعد حرف المد في الكلمة نفسها. يلتزم القارئ المقدار المروي في الطريق المعتمد ولا يخلط الأوجه.",
+"topicId": "U6.L2",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الميم"
+},
+{
+"id": "2",
+"text": "الهمزة"
+},
+{
+"id": "3",
+"text": "اللام"
+}
+]
+},
+{
+"id": "U6.L2.Q6",
+"type": "singleChoice",
+"text": "كيف يختار القارئ مقدار المد؟",
+"correctAnswer": "1",
+"explanation": "يلتزم الوجه المروي في الطريق المعتمد؛ المد الواجب المتصل هو وقوع همزة بعد حرف المد في الكلمة نفسها. يلتزم القارئ المقدار المروي في الطريق المعتمد ولا يخلط الأوجه.",
+"topicId": "U6.L2",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "يلتزم الوجه المروي في الطريق المعتمد"
+},
+{
+"id": "2",
+"text": "يختار عددًا عشوائيًا"
+},
+{
+"id": "3",
+"text": "يقصر كل متصل إلى حركة واحدة"
+}
+]
+},
+{
+"id": "U6.L3.Q2",
+"type": "singleChoice",
+"text": "أين يقع حرف المد في المنفصل؟",
+"correctAnswer": "1",
+"explanation": "آخر الكلمة الأولى؛ يقع المد المنفصل عند الوصل إذا انتهت كلمة بحرف مد وبدأت التالية بهمزة قطع. عند الوقف على الكلمة الأولى يزول سبب الانفصال، ويطبق حكم الوقف المناسب.",
+"topicId": "U6.L3",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "آخر الكلمة الأولى"
+},
+{
+"id": "2",
+"text": "وسط الكلمة الثانية"
+},
+{
+"id": "3",
+"text": "بعد الهمزة في الكلمة نفسها"
+}
+]
+},
+{
+"id": "U6.L3.Q3",
+"type": "singleChoice",
+"text": "ما نوع الهمزة التالية؟",
+"correctAnswer": "3",
+"explanation": "همزة قطع؛ يقع المد المنفصل عند الوصل إذا انتهت كلمة بحرف مد وبدأت التالية بهمزة قطع. عند الوقف على الكلمة الأولى يزول سبب الانفصال، ويطبق حكم الوقف المناسب.",
+"topicId": "U6.L3",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "همزة وصل ساقطة في الوصل"
+},
+{
+"id": "2",
+"text": "لا توجد همزة"
+},
+{
+"id": "3",
+"text": "همزة قطع"
+}
+]
+},
+{
+"id": "U6.L3.Q4",
+"type": "singleChoice",
+"text": "ما الحكم في إِنَّا أَعْطَيْنَاكَ عند الوصل؟",
+"correctAnswer": "2",
+"explanation": "مد منفصل؛ يقع المد المنفصل عند الوصل إذا انتهت كلمة بحرف مد وبدأت التالية بهمزة قطع. عند الوقف على الكلمة الأولى يزول سبب الانفصال، ويطبق حكم الوقف المناسب.",
+"topicId": "U6.L3",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "مد عوض"
+},
+{
+"id": "2",
+"text": "مد منفصل"
+},
+{
+"id": "3",
+"text": "مد لازم"
+}
+]
+},
+{
+"id": "U6.L3.Q5",
+"type": "singleChoice",
+"text": "ماذا يحدث لسبب المد المنفصل إذا وقفنا على إِنَّا؟",
+"correctAnswer": "1",
+"explanation": "يزول سبب الهمز التالي؛ يقع المد المنفصل عند الوصل إذا انتهت كلمة بحرف مد وبدأت التالية بهمزة قطع. عند الوقف على الكلمة الأولى يزول سبب الانفصال، ويطبق حكم الوقف المناسب.",
+"topicId": "U6.L3",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "يزول سبب الهمز التالي"
+},
+{
+"id": "2",
+"text": "يتحول إلى سكون أصلي"
+},
+{
+"id": "3",
+"text": "يبقى الاتصال بالكلمة التالية"
+}
+]
+},
+{
+"id": "U6.L3.Q6",
+"type": "singleChoice",
+"text": "ما الفرق بين المتصل والمنفصل؟",
+"correctAnswer": "3",
+"explanation": "المتصل في كلمة والمنفصل بين كلمتين؛ يقع المد المنفصل عند الوصل إذا انتهت كلمة بحرف مد وبدأت التالية بهمزة قطع. عند الوقف على الكلمة الأولى يزول سبب الانفصال، ويطبق حكم الوقف المناسب.",
+"topicId": "U6.L3",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "كلاهما بلا همز"
+},
+{
+"id": "2",
+"text": "المنفصل خاص بالوقف فقط"
+},
+{
+"id": "3",
+"text": "المتصل في كلمة والمنفصل بين كلمتين"
+}
+]
+},
+{
+"id": "U6.L7.Q2",
+"type": "singleChoice",
+"text": "ما شرط حرف اللين؟",
+"correctAnswer": "3",
+"explanation": "واو أو ياء ساكنة قبلها فتح؛ حرفا اللين الواو والياء الساكنتان المفتوح ما قبلهما. عند الوقف بالسكون المحض على حرف بعدهما، من الأوجه المعتادة حركتان وأربع وست، مع مراعاة تفاصيل الوقف.",
+"topicId": "U6.L7",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "واو أو ياء متحركة"
+},
+{
+"id": "2",
+"text": "ألف قبلها ضم"
+},
+{
+"id": "3",
+"text": "واو أو ياء ساكنة قبلها فتح"
+}
+]
+},
+{
+"id": "U6.L7.Q3",
+"type": "singleChoice",
+"text": "ما حرف اللين في خَوْفٍ؟",
+"correctAnswer": "2",
+"explanation": "الواو؛ حرفا اللين الواو والياء الساكنتان المفتوح ما قبلهما. عند الوقف بالسكون المحض على حرف بعدهما، من الأوجه المعتادة حركتان وأربع وست، مع مراعاة تفاصيل الوقف.",
+"topicId": "U6.L7",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الفاء"
+},
+{
+"id": "2",
+"text": "الواو"
+},
+{
+"id": "3",
+"text": "الخاء"
+}
+]
+},
+{
+"id": "U6.L7.Q4",
+"type": "singleChoice",
+"text": "ما حرف اللين في الْبَيْتِ؟",
+"correctAnswer": "1",
+"explanation": "الياء؛ حرفا اللين الواو والياء الساكنتان المفتوح ما قبلهما. عند الوقف بالسكون المحض على حرف بعدهما، من الأوجه المعتادة حركتان وأربع وست، مع مراعاة تفاصيل الوقف.",
+"topicId": "U6.L7",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الياء"
+},
+{
+"id": "2",
+"text": "الباء"
+},
+{
+"id": "3",
+"text": "التاء"
+}
+]
+},
+{
+"id": "U6.L7.Q5",
+"type": "singleChoice",
+"text": "ما الأوجه المعتادة عند الوقف بالسكون المحض على خَوْفٍ؟",
+"correctAnswer": "3",
+"explanation": "حركتان أو أربع أو ست؛ حرفا اللين الواو والياء الساكنتان المفتوح ما قبلهما. عند الوقف بالسكون المحض على حرف بعدهما، من الأوجه المعتادة حركتان وأربع وست، مع مراعاة تفاصيل الوقف.",
+"topicId": "U6.L7",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "خمس فقط"
+},
+{
+"id": "2",
+"text": "مد لازم ست دائمًا"
+},
+{
+"id": "3",
+"text": "حركتان أو أربع أو ست"
+}
+]
+},
+{
+"id": "U6.L7.Q6",
+"type": "singleChoice",
+"text": "هل واو اللين في خَوْفٍ واو مد طبيعي؟",
+"correctAnswer": "2",
+"explanation": "لا، ما قبلها مفتوح؛ حرفا اللين الواو والياء الساكنتان المفتوح ما قبلهما. عند الوقف بالسكون المحض على حرف بعدهما، من الأوجه المعتادة حركتان وأربع وست، مع مراعاة تفاصيل الوقف.",
+"topicId": "U6.L7",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "هي همزة"
+},
+{
+"id": "2",
+"text": "لا، ما قبلها مفتوح"
+},
+{
+"id": "3",
+"text": "نعم دائمًا"
+}
+]
+},
+{
+"id": "U6.L2.M.I1",
+"type": "trueFalse",
+"text": "في المد المتصل تقع الهمزة بعد المد في الكلمة نفسها.",
+"correctAnswer": "true",
+"explanation": "هذا هو سبب المد المتصل.",
+"topicId": "U6.L2",
+"status": "editorial_draft"
+},
+{
+"id": "U6.L3.M.I1",
+"type": "trueFalse",
+"text": "في المد المنفصل يقع حرف المد في الكلمة الأولى والهمزة في التالية.",
+"correctAnswer": "true",
+"explanation": "يتحقق السبب عند الوصل.",
+"topicId": "U6.L3",
+"status": "editorial_draft"
+},
+{
+"id": "U6.L7.M.I1",
+"type": "multipleChoice",
+"text": "اختر شرطي حرف اللين.",
+"correctAnswer": [
+"1",
+"2"
+],
+"explanation": "حرف اللين ساكن قبله فتح.",
+"topicId": "U6.L7",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "واو أو ياء ساكنة"
+},
+{
+"id": "2",
+"text": "فتح ما قبلها"
+},
+{
+"id": "3",
+"text": "ضم ما قبلها دائمًا"
+}
+]
+},
+{
+"id": "U6.L2.POOL74.Q1",
+"type": "singleChoice",
+"text": "ما حرف المد في سُوءًا؟",
+"correctAnswer": "2",
+"explanation": "الإجابة الصحيحة: الواو.",
+"topicId": "U6.L2",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الألف"
+},
+{
+"id": "2",
+"text": "الواو"
+},
+{
+"id": "3",
+"text": "الياء"
+}
+]
+},
+{
+"id": "U6.L2.POOL74.Q2",
+"type": "singleChoice",
+"text": "أي كلمة فيها همز بعد الألف؟",
+"correctAnswer": "1",
+"explanation": "الإجابة الصحيحة: جاء.",
+"topicId": "U6.L2",
+"objective": "rule_recognition_application",
+"difficulty": "intermediate",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "جاء"
+},
+{
+"id": "2",
+"text": "قال"
+},
+{
+"id": "3",
+"text": "كان"
+}
+]
+},
+{
+"id": "U6.L2.POOL74.Q3",
+"type": "trueFalse",
+"text": "وجود الهمز بعد حرف المد في الكلمة نفسها سبب للمد المتصل.",
+"correctAnswer": "true",
+"explanation": "الإجابة: صحيح. راجع القاعدة مع المعلم.",
+"topicId": "U6.L2",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft"
+},
+{
+"id": "U6.L2.POOL74.Q4",
+"type": "singleChoice",
+"text": "أي مثال لا يتضمن مدًا متصلًا؟",
+"correctAnswer": "2",
+"explanation": "الإجابة الصحيحة: قال.",
+"topicId": "U6.L2",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "السماء"
+},
+{
+"id": "2",
+"text": "قال"
+},
+{
+"id": "3",
+"text": "جاء"
+}
+]
+},
+{
+"id": "U6.L3.POOL74.Q1",
+"type": "singleChoice",
+"text": "أي حرف مد قبل الهمزة في وفي أنفسكم؟",
+"correctAnswer": "1",
+"explanation": "الإجابة الصحيحة: الياء.",
+"topicId": "U6.L3",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الياء"
+},
+{
+"id": "2",
+"text": "الواو"
+},
+{
+"id": "3",
+"text": "الألف"
+}
+]
+},
+{
+"id": "U6.L3.POOL74.Q2",
+"type": "singleChoice",
+"text": "ما نوع المد عند وصل قالوا آمنا؟",
+"correctAnswer": "3",
+"explanation": "الإجابة الصحيحة: منفصل.",
+"topicId": "U6.L3",
+"objective": "rule_recognition_application",
+"difficulty": "intermediate",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "متصل"
+},
+{
+"id": "2",
+"text": "لازم"
+},
+{
+"id": "3",
+"text": "منفصل"
+}
+]
+},
+{
+"id": "U6.L3.POOL74.Q3",
+"type": "trueFalse",
+"text": "عند الوقف على الكلمة الأولى يزول سبب الانفصال.",
+"correctAnswer": "true",
+"explanation": "الإجابة: صحيح. راجع القاعدة مع المعلم.",
+"topicId": "U6.L3",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft"
+},
+{
+"id": "U6.L3.POOL74.Q4",
+"type": "singleChoice",
+"text": "ما حرف المد في إنا قبل أعطيناك؟",
+"correctAnswer": "1",
+"explanation": "الإجابة الصحيحة: الألف.",
+"topicId": "U6.L3",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الألف"
+},
+{
+"id": "2",
+"text": "الياء"
+},
+{
+"id": "3",
+"text": "الواو"
+}
+]
+},
+{
+"id": "U6.L7.POOL74.Q1",
+"type": "singleChoice",
+"text": "أي كلمة تحتوي على ياء مدية لا ياء لين؟",
+"correctAnswer": "3",
+"explanation": "الإجابة الصحيحة: نستعين.",
+"topicId": "U6.L7",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "البيت"
+},
+{
+"id": "2",
+"text": "قريش"
+},
+{
+"id": "3",
+"text": "نستعين"
+}
+]
+},
+{
+"id": "U6.L7.POOL74.Q2",
+"type": "singleChoice",
+"text": "ما حركة الحرف قبل الواو في خوف؟",
+"correctAnswer": "2",
+"explanation": "الإجابة الصحيحة: الفتحة.",
+"topicId": "U6.L7",
+"objective": "rule_recognition_application",
+"difficulty": "intermediate",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الضمة"
+},
+{
+"id": "2",
+"text": "الفتحة"
+},
+{
+"id": "3",
+"text": "الكسرة"
+}
+]
+},
+{
+"id": "U6.L7.POOL74.Q3",
+"type": "trueFalse",
+"text": "حرف اللين ساكن وقبله فتح.",
+"correctAnswer": "true",
+"explanation": "الإجابة: صحيح. راجع القاعدة مع المعلم.",
+"topicId": "U6.L7",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft"
+},
+{
+"id": "U6.L7.POOL74.Q4",
+"type": "singleChoice",
+"text": "ما حرف اللين في قريش؟",
+"correctAnswer": "3",
+"explanation": "الإجابة الصحيحة: الياء.",
+"topicId": "U6.L7",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الواو"
+},
+{
+"id": "2",
+"text": "الألف"
+},
+{
+"id": "3",
+"text": "الياء"
+}
+]
+},
+{
+"id": "U6.SUMMARY.POOL99.Q1",
+"type": "singleChoice",
+"text": "ما مقدار المد المنفصل لحفص من طريق الشاطبية؟",
+"correctAnswer": "2",
+"explanation": "القصر في المنفصل ليس من طريق الشاطبية.",
+"topicId": "U6.SUMMARY",
+"objective": "madd_amounts",
+"difficulty": "intermediate",
+"variantFamily": "review99-U6.SUMMARY",
+"status": "draft_pending_book_check",
+"options": [
+{
+"id": "1",
+"text": "حركتان فقط"
+},
+{
+"id": "2",
+"text": "أربع أو خمس"
+},
+{
+"id": "3",
+"text": "ست فقط"
+}
+]
+},
+{
+"id": "U6.SUMMARY.POOL99.Q2",
+"type": "singleChoice",
+"text": "أي المدود أقوى سببًا؟",
+"correctAnswer": "3",
+"explanation": "اللازم أقوى المدود.",
+"topicId": "U6.SUMMARY",
+"objective": "madd_hierarchy",
+"difficulty": "intermediate",
+"variantFamily": "review99-U6.SUMMARY",
+"status": "draft_pending_book_check",
+"options": [
+{
+"id": "1",
+"text": "المنفصل"
+},
+{
+"id": "2",
+"text": "البدل"
+},
+{
+"id": "3",
+"text": "اللازم"
+}
+]
+},
+{
+"id": "U6.SUMMARY.POOL99.Q3",
+"type": "singleChoice",
+"text": "ما مقدار الصلة الكبرى لحفص من طريق الشاطبية؟",
+"correctAnswer": "2",
+"explanation": "تلحق بالمنفصل.",
+"topicId": "U6.SUMMARY",
+"objective": "madd_amounts",
+"difficulty": "intermediate",
+"variantFamily": "review99-U6.SUMMARY",
+"status": "draft_pending_book_check",
+"options": [
+{
+"id": "1",
+"text": "حركتان"
+},
+{
+"id": "2",
+"text": "أربع أو خمس كالمنفصل"
+},
+{
+"id": "3",
+"text": "ست حركات"
+}
+]
+},
+{
+"id": "U6.SUMMARY.POOL99.Q4",
+"type": "trueFalse",
+"text": "يجوز في المد المتصل ست حركات عند الوقف على همز متطرف كالسماء.",
+"correctAnswer": "true",
+"explanation": "مع جواز التوسط وفويقه.",
+"topicId": "U6.SUMMARY",
+"objective": "madd_amounts",
+"difficulty": "advanced",
+"variantFamily": "review99-U6.SUMMARY",
+"status": "draft_pending_book_check"
+},
+{
+"id": "U6.SUMMARY.POOL99.Q5",
+"type": "trueFalse",
+"text": "المد المنفصل أقوى من المد المتصل.",
+"correctAnswer": "false",
+"explanation": "المتصل أقوى لاجتماع حرف المد والهمز في كلمة.",
+"topicId": "U6.SUMMARY",
+"objective": "madd_hierarchy",
+"difficulty": "intermediate",
+"variantFamily": "review99-U6.SUMMARY",
+"status": "draft_pending_book_check"
+},
+{
+"id": "U6.SUMMARY.POOL99.Q6",
+"type": "singleChoice",
+"text": "إذا مد القارئ المتصل أربع حركات فبكم يمد المنفصل؟",
+"correctAnswer": "2",
+"explanation": "توسط المنفصل يكون مع توسط المتصل فقط.",
+"topicId": "U6.SUMMARY",
+"objective": "madd_amounts",
+"difficulty": "intermediate",
+"variantFamily": "review99-U6.SUMMARY",
+"status": "draft_pending_book_check",
+"options": [
+{
+"id": "1",
+"text": "حركتين"
+},
+{
+"id": "2",
+"text": "أربع"
+},
+{
+"id": "3",
+"text": "خمس"
+}
+]
+},
+{
+"id": "U6.SUMMARY.POOL99.Q7",
+"type": "singleChoice",
+"text": "إذا وقف القارئ على العارض بست حركات فما الجائز له في اللين في التلاوة نفسها؟",
+"correctAnswer": "2",
+"explanation": "يكون اللين مساويًا للعارض أو أقل منه.",
+"topicId": "U6.SUMMARY",
+"objective": "madd_meeting",
+"difficulty": "advanced",
+"variantFamily": "review99-U6.SUMMARY",
+"status": "draft_pending_book_check",
+"options": [
+{
+"id": "1",
+"text": "ست فقط"
+},
+{
+"id": "2",
+"text": "حركتان أو أربع أو ست"
+},
+{
+"id": "3",
+"text": "ثمان"
+}
+]
+},
+{
+"id": "U6.SUMMARY.POOL99.Q8",
+"type": "singleChoice",
+"text": "ما الأولى في المد العارض للسكون عند القراءة بالحدر؟",
+"correctAnswer": "1",
+"explanation": "القصر في الحدر والتوسط في التدوير والطول في التحقيق.",
+"topicId": "U6.SUMMARY",
+"objective": "madd_speed",
+"difficulty": "intermediate",
+"variantFamily": "review99-U6.SUMMARY",
+"status": "draft_pending_book_check",
+"options": [
+{
+"id": "1",
+"text": "القصر"
+},
+{
+"id": "2",
+"text": "التوسط"
+},
+{
+"id": "3",
+"text": "الطول"
+}
+]
+},
+{
+"id": "U6.SUMMARY.POOL99.Q9",
+"type": "trueFalse",
+"text": "يجوز للقارئ أن يغير مقدار العارض من وقف إلى وقف في التلاوة الواحدة.",
+"correctAnswer": "false",
+"explanation": "يستمر على المقدار الذي ابتدأ به.",
+"topicId": "U6.SUMMARY",
+"objective": "madd_speed",
+"difficulty": "intermediate",
+"variantFamily": "review99-U6.SUMMARY",
+"status": "draft_pending_book_check"
+},
+{
+"id": "U6.SUMMARY.POOL99.Q10",
+"type": "singleChoice",
+"text": "في رِئَاءَ النَّاسِ اجتمع المتصل والبدل على حرف واحد، فما الذي يعمل؟",
+"correctAnswer": "2",
+"explanation": "يعمل الأقوى ويهمل الأضعف.",
+"topicId": "U6.SUMMARY",
+"objective": "madd_meeting",
+"difficulty": "advanced",
+"variantFamily": "review99-U6.SUMMARY",
+"status": "draft_pending_book_check",
+"options": [
+{
+"id": "1",
+"text": "البدل"
+},
+{
+"id": "2",
+"text": "المتصل"
+},
+{
+"id": "3",
+"text": "كلاهما بحركتين"
+}
+]
+},
+{
+"id": "U6.BOOK11.POOL99.Q1",
+"type": "singleChoice",
+"text": "ما الخطأ في الوقف على غَفُورًا بلفظ غفوراء؟",
+"correctAnswer": "2",
+"explanation": "يوقف بألف ممدودة حركتين بلا همز.",
+"topicId": "U6.BOOK11",
+"objective": "madd_errors",
+"difficulty": "beginner",
+"variantFamily": "review99-U6.BOOK11",
+"status": "draft_pending_book_check",
+"options": [
+{
+"id": "1",
+"text": "تقصير المد"
+},
+{
+"id": "2",
+"text": "ختم صوت المد بهمزة"
+},
+{
+"id": "3",
+"text": "إظهار الغنة"
+}
+]
+},
+{
+"id": "U6.BOOK11.POOL99.Q3",
+"type": "trueFalse",
+"text": "خلط صوت حرف المد بالغنة في نحو النَّاسِ ونَسْتَعِينُ من الأداء الصحيح.",
+"correctAnswer": "false",
+"explanation": "من الأخطاء الشائعة.",
+"topicId": "U6.BOOK11",
+"objective": "madd_errors",
+"difficulty": "intermediate",
+"variantFamily": "review99-U6.BOOK11",
+"status": "draft_pending_book_check"
+},
+{
+"id": "U6.BOOK11.POOL99.Q4",
+"type": "trueFalse",
+"text": "الإفراط في تطويل المتصل واللازم مما نهى عنه الأئمة.",
+"correctAnswer": "true",
+"explanation": "يلتزم المقدار المقرر.",
+"topicId": "U6.BOOK11",
+"objective": "madd_errors",
+"difficulty": "beginner",
+"variantFamily": "review99-U6.BOOK11",
+"status": "draft_pending_book_check"
+}
+]
+}
