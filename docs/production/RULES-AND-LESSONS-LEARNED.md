@@ -15,6 +15,8 @@ while producing lesson 1 («مُقَدِّمَةٌ فِي عِلْمِ التَ�
    (22 PDF chapters, links in the tracker). Every lesson is based on its chapter. Do not invent
    rulings or content that is not in the source.
 3. **Voice: free voice first, Google later.**
+   - **Owner 2026-12-01 (decision page r8): the style is confirmed (10.1 v4 «morph»); the Google voice is Orus**, with
+     Algenib allowed now and then («può essere da volte a volte Algenib»).
    - Produce lessons with a **free voice** until the owner confirms the graphic style.
    - Switch to the **Google (Gemini TTS) voice** only after the graphic style is confirmed.
    - For now the Google voice is **male only**. The owner chooses which sample (from
