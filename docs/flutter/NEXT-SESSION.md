@@ -18,9 +18,14 @@ PR #78 (09) has `master` merged in, waiting for the phone test. Decision page db
 ## Prompt to start the next session
 ```
 Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
-docs/flutter/NEXT-SESSION.md (prima sezione), BACKLOG.md e SCREENS.md. Controlla la modalità GitHub (A o B). Ti do il mio
-verdetto sugli APK; poi procedi con la lista priorità della pagina decisioni (https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD).
-Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
+docs/flutter/NEXT-SESSION.md (prima sezione), BACKLOG.md e SCREENS.md. Controlla la modalità GitHub (A o B). Unisci in master la
+PR #101 (notifiche, corso consigliato, banca nei test, corsi nuovi, illustrazioni dei corsi) e lavora su un branch nuovo da master.
+Poi procedi con la lista priorità della pagina decisioni (https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD, db plan/r4):
+aiuto 28 per le altre lezioni (07, 10, 22, 31) e testi delle pagine 2–3, poi controllo su più schermi + golden test, peso delle
+immagini, resti del tema chiaro, dati finti (sezioni dei video 07, medaglie M07 / M09 / M10). Se ho già approvato domande sulla
+pagina di approvazione (https://claude.ai/artifact/YRv6PM5ir9raEKUYsp4dNV), applica le mie scelte alla banca. La 09 (PR #78) solo
+dopo il mio verdetto sul telefono. Le domande per me vanno sulla pagina decisioni, con le schermate. Piano e mio sì prima del
+lavoro visivo; chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
 ```
 
 ---
