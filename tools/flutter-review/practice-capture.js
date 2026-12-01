@@ -5,7 +5,7 @@
 const {chromium}=require('playwright');(async()=>{const d=process.argv[2],tag=process.argv[3]||'v1',extra=process.argv[4]||'';
 const b=await chromium.launch();
 const base='today=2026-11-24&practiceDays=1,2,3,4';
-const states={a:`section=2&${base}`,b:`lessons=1,1&lessonDone=2&openLesson=1&remind=1&today=2026-11-24&practiceDays=2,3`};
+const states={a:`section=2&${base}`,b:`lessons=2,1&lessonDone=2&openLesson=1&remind=1&today=2026-11-24&practiceDays=2,3`};
 for (const [st,q] of Object.entries(states))
 for (const theme of ['dark','light'])
 for (const [W,H,dpr,suf] of [[1844,853,1,''],[915,412,2.625,'-phone']]) {

@@ -60,7 +60,7 @@ for ref in HEAD $(git -C "$ROOT" for-each-ref --format='%(refname)' refs/remotes
   if [ "$n" -ge "$CODE" ]; then CODE=$((n + 1)); fi
   # Versions already shipped to the phone, as logged in DECISIONS.md ("APK 1.0.N").
   shipped=$(git -C "$ROOT" show "$ref:docs/flutter/DECISIONS.md" 2>/dev/null \
-    | grep -oE 'APK 1\.0\.[0-9]+' | grep -oE '[0-9]+$' | sort -n | tail -1 || true)
+    | grep -oE 'APKs? «?1\.0\.[0-9]+' | grep -oE '[0-9]+$' | sort -n | tail -1 || true)
   if [ -n "$shipped" ] && [ "$shipped" -ge "$CODE" ]; then CODE=$((shipped + 1)); fi
 done
 echo "== flutter build apk (release, arm64), version 1.0.$CODE ($CODE), review aids: $REVIEW"

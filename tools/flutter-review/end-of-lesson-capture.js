@@ -3,7 +3,7 @@
 const { chromium } = require('playwright');
 (async () => {
   const d = process.argv[2];
-  const base = 'lessons=1,1&openLesson=0&listenAt=0.6&streak=4';
+  const base = 'lessons=2,1&openLesson=0&listenAt=0.6&streak=4';
   const all = {
     'end-dark': [base + '&end=3', 1844, 853, 1],
     'end-light': [base + '&end=3&readTheme=light', 1844, 853, 1],

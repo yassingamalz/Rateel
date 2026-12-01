@@ -564,13 +564,10 @@ class _SideNavScaffoldState extends State<SideNavScaffold>
 
   Widget _icon(_Geometry g, double t, int i, double active) {
     final activeness = (1 - (active - i).abs()).clamp(0.0, 1.0);
-    // Idle icons shift right/down to leave room for their count bubble; the
-    // settings gear has no bubble and stays centred in its tile.
-    final railC =
-        g.railCenter(i.toDouble()) +
-        (navItems[i].count == null
-            ? Offset.zero
-            : Offset(g.u * 0.95, g.u * 0.5) * (1 - activeness));
+    // Every icon sits in the centre of its tile (owner 2026-12-01: the idle
+    // ones were shifted right/down for the reference's count bubbles, which
+    // are gone since only real counts are shown).
+    final railC = g.railCenter(i.toDouble());
     final c = Offset.lerp(railC, g.rowIconCenter(i.toDouble()), t)!;
     final size = lerpDouble(
       g.u * 6.8,

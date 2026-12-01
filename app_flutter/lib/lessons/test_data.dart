@@ -88,8 +88,10 @@ class TestContent {
   /// A test of course [course] from the content bank (owner r3 C4: 10
   /// questions, 70 %): new questions each attempt (`pickQuestions`), drafts
   /// only in review builds. Null when the bank has nothing to show.
+  /// [course] is the data index (`Course.data`, file `course-<n>.json`).
   static Future<TestContent?> loadBank(int course, {int count = 10}) async {
-    if (course < 0 || course >= courses.length) return null;
+    final at = courseAt(course);
+    if (at < 0) return null;
     try {
       final raw = await rootBundle.loadString(
         'assets/data/bank/course-$course.json',
@@ -112,7 +114,7 @@ class TestContent {
         bankSeen[q.id] = bankAttempts;
       }
       final t = parse({
-        'title': 'اختبار ${courses[course].title}',
+        'title': 'اختبار ${courses[at].title}',
         'description': 'عشرة أسئلة من بنك الأسئلة',
         'passingScore': 70,
         'questions': [for (final q in picked) q.json],
