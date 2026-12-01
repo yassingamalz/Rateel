@@ -104,6 +104,7 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       of the keyboard lift, critic v2 (ask first). Daily goal is stored only: use it
       with 12 / 31 (daily practice) when they have real rules; level is stored only: suggest the starting course from it (**owner 2026-11-30, r2: highlight the starting course, intermediate / advanced further on, unlock nothing; later a suggested path**).
 - [ ] **Stable signing key** for the APKs, kept outside the repo (owner to supply). **Owner 2026-11-30 (r2): later, before the release**; proposed: key in GitHub Secrets, APK built by GitHub Actions.
+- [ ] **Public Angular keystore in `master`** (Claude, 2026-12-01; decision page r7 Q8): `rateel-key.keystore`, `android/rateel-key.keystore`, `android/keystore.properties` (passwords) are in the public repo. Remove them in a PR when the owner says; the key stays in git history, so it must not sign the Flutter app.
 - [ ] Critic of screen 08 and final critic of screen 06 (phone only, ask first).
 - [ ] Screen 07: YouTube link of `rateel-lezione1-v2.mp4` and the real section times.
 - [ ] Screen 08: tajweed colours for the ayat (wheel in `DESIGN-SYSTEM.md`), audio example of the rules.
