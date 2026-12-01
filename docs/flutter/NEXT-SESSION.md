@@ -85,6 +85,35 @@ il critic. Parlami in italiano, documenti in inglese.
 
 ---
 
+## Archive: Next session (from 2026-12-01 evening: r6 built — tablets framed, 14 on 16:9, 27 goldens)
+
+**State.** Branch **`ccr-107e9b9f-zy5v6w`** (from `master` 7c07c5b = PR #101 merged, pushed, **no PR**): everything of r5
+(help 28 on 07 / 10 / 22 / 31, rail icons centred, 07 title cream, «لام التعريف» second, M07 / M10, image weight 83 → 18 MB)
+and of r6: **tablets get the phone frame** (`lib/core/phone_frame.dart`), 14's card grid shrinks on 16:9, **27 golden tests**
+(`test/golden/`, regenerate with `flutter test --update-goldens test/golden` after an approved visual change). analyze clean,
+113 tests pass. APK 1.0.741 sent (before the r6 work; phones unchanged except 14 on 16:9). Bank approval page: no verdict yet.
+Decision page https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD: r6 answered (`plan/r6`), nothing new asked.
+
+**Next**
+1. Owner's phone verdict on 1.0.741; PR of this branch into `master` when asked.
+2. Open «fai» items: light leftovers (assets, owner keeps them open), bank approvals → app (when verdicts exist), 09 after the
+   phone verdict (PR #78), videos (separate `lesson-production` session). Goldens for the lessons (BACKLOG).
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione), BACKLOG.md e SCREENS.md. Controlla la modalità GitHub (A o B) e se la PR #102 è
+già in master. Poi fammi il quadro di cosa manca in tutto il progetto, non solo l'app: app Flutter (schermate, voci aperte del
+backlog, PR aperte, 09 sul telefono), contenuti (banca domande e pagina di approvazione
+https://claude.ai/artifact/YRv6PM5ir9raEKUYsp4dNV), lezioni video e micro-storie (branch lesson-production e
+docs/stories-episode-catalog-20261123) e la preparazione per i 7 giorni illimitati di Higgsfield (BACKLOG «AI video
+subscription»). Mettilo sulla pagina decisioni (https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD), stesso stile, con le
+schermate, raggruppato, la tua proposta di ordine e le domande per me. Non cambiare codice finché non ti dico cosa fare.
+Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
+```
+
+---
+
 ## Archive: Next session (from 2026-11-30 night: round 4 done — bank tests per course, 3 new courses)
 
 **State.** Branch **`ccr-c53a137b-cuz67c`** (pushed, **no PR**; everything after `master` b315bdd): real rail counts, 12 back hint
