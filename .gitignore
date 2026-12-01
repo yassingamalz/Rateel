@@ -40,3 +40,7 @@ testem.log
 # System files
 .DS_Store
 Thumbs.db
+
+# Signing keys never go in the repository (2026-12-01).
+*.keystore
+*.jks
