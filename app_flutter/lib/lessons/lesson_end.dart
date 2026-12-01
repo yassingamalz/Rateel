@@ -134,6 +134,9 @@ const _emptyStars = [
 ];
 // Single earned star: core box 41–567 × 13–564 of 609×578.
 const _oneW = 609.0, _oneH = 578.0;
+
+/// «Rate the app» card: title, divider and line moved down (in u).
+const _rateDrop = 2.4;
 const _oneCore = Rect.fromLTRB(41, 13, 567, 564);
 
 class LessonEndOverlay extends StatefulWidget {
@@ -340,7 +343,9 @@ class _LessonEndOverlayState extends State<LessonEndOverlay>
               Positioned(
                 left: u * 4,
                 right: u * 4,
-                top: u * (_M.titleCentre - _M.titleSize),
+                // The shadda of «رتّل» clears the stars' arc and the ر the divider
+                // (owner 2026-12-02): title and divider 2.4u lower than on 24.
+                top: u * (_M.titleCentre + _rateDrop - _M.titleSize),
                 height: u * _M.titleSize * 2,
                 child: Center(
                   child: FittedBox(
@@ -360,14 +365,14 @@ class _LessonEndOverlayState extends State<LessonEndOverlay>
               Positioned(
                 left: (u * _M.cardW - u * _M.dividerW) / 2,
                 width: u * _M.dividerW,
-                top: u * (_M.dividerCentre - 2),
+                top: u * (_M.dividerCentre + _rateDrop + 1.4 - 2),
                 height: u * 4,
                 child: tintedDivider(p, GoldDivider(u: u, diamond: 1.15)),
               ),
               Positioned(
                 left: u * 8,
                 right: u * 8,
-                top: u * _M.tilesTop,
+                top: u * (_M.tilesTop + _rateDrop),
                 height: u * _M.tileH,
                 child: Center(
                   child: Text(
