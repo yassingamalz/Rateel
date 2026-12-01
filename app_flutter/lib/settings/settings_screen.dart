@@ -486,9 +486,10 @@ class _RowFrame extends StatelessWidget {
 }
 
 /// Rows of «عن التطبيق» (owner 2026-12-02): version, sources, reciter, AI,
-/// privacy. Contact and «rate the app» wait for the owner's e-mail and the
-/// store page.
-const _aboutRows = 5;
+/// privacy, and two PLACEHOLDERS (owner: «mettili per ora come
+/// placeholder», BACKLOG): contact (needs the owner's e-mail) and «rate the
+/// app» (needs the store page).
+const _aboutRows = 7;
 
 class _AboutRow extends StatelessWidget {
   const _AboutRow({required this.index, required this.u});
@@ -534,6 +535,20 @@ class _AboutRow extends StatelessWidget {
         'الذكاء الاصطناعي',
         'صوت الشرح في بعض الدروس وبعض الرسوم مولَّدة بالذكاء الاصطناعي، '
             'وتُراجَع قبل نشرها. أما تلاوات القرآن فهي بأصوات القرّاء.',
+      ),
+      5 => (
+        Icons.mail_outline_rounded,
+        'تواصل معنا',
+        'قريبًا',
+        'تواصل معنا',
+        'سنضيف قريبًا طريقة للتواصل معنا لإرسال ملاحظاتك واقتراحاتك.',
+      ),
+      6 => (
+        Icons.star_outline_rounded,
+        'قيّم التطبيق',
+        'قريبًا',
+        'قيّم التطبيق',
+        'سيتاح تقييم رتّل بعد نشره في المتجر. شكرًا لك!',
       ),
       _ => (
         Icons.shield_outlined,

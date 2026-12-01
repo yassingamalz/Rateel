@@ -43,6 +43,7 @@ import 'lessons/recitation_recorder.dart';
 import 'lessons/test_lesson_page.dart';
 import 'lessons/video_lesson_page.dart';
 import 'units/unit_data.dart';
+import 'core/rate_prompt.dart';
 import 'core/review.dart';
 import 'core/reminders.dart';
 
@@ -213,6 +214,8 @@ Future<void> main() async {
   // Review aids (screen 28): `?help=1` opens the help of the lesson every
   // time (nothing saved), `?helpPage=n` on page n.
   HelpStore.force = q['help'] == '1';
+  // Review aid (rate the app, 2026-12-02): `?rate=1&end=3` asks on the end card.
+  RatePrompt.force = q['rate'] == '1';
   HelpStore.startPage = int.tryParse(q['helpPage'] ?? '') ?? 0;
   final earn = int.tryParse(q['earn'] ?? '');
   if (earn != null) badgeEarned.value = earn;
@@ -249,6 +252,7 @@ Future<void> _initialize(BuildContext context) async {
   // Badges and achievements follow the progress (streak loaded now).
   updateRewardsFromProgress();
   await HelpStore.load();
+  await RatePrompt.load();
   // Phone reminders of the practice (31) and the challenges (12), r3.
   await Reminders.init();
   // Review aid (screen 23): `?textScale=1.2` tries the text size setting.
