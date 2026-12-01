@@ -67,7 +67,7 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       silhouettes, tinted per theme, for small UI icons; keep illustrated art only for big emblems: medals, course emblems, mosque);
       (3) ChatGPT prompts in batches (PNG, white on transparent, as I1 / I2), cleaned with `flat-icons.py`, into the shared library;
       (4) swap screen by screen, re-capture on the review page. Fits with the flames redesign (F1 / F2) and the image weight study.
-- [ ] **Course card art (emblem set), poor quality to regenerate** (owner, 2026-11-30: «quelle con qualità scarse nel backlog»;
+- [ ] **Course card art (emblem set), poor quality to regenerate** — **1–12 regenerated 2026-11-30** (owner's set `course-art-2026-11-30/course-icons-bevel/`: checkerboard and grainy swooshes gone); **still open: 14 / 15 style** (3D, heavier) to match the new 1–12 and 13 (owner, 2026-11-30: «quelle con qualità scarse nel backlog»;
       sheet of all 15 on the card green: `docs/design-assets/course-art-new-2026-11-30/emblem-set-15-on-green.jpg`):
       - **checkerboard baked in** (the transparency grid of the source drawn into the image): 01 open book (pages), 12 book with
         crown (pages), 03 speaking head (inside the stroke); visible at the card's 45 % opacity on the bright pages.
