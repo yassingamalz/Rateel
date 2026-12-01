@@ -851,14 +851,13 @@ class _VideoLessonPageState extends State<VideoLessonPage>
               textDirection: TextDirection.rtl,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style:
-                  readex(
-                    u * VideoMetrics.playTitleSize,
-                    weight: 560,
-                    color: appPal(context).c(titleCream, RateelLight.ink),
-                  ).copyWith(
-                    shadows: appPal(context).light ? null : titleShadows(u),
-                  ),
+              style: readex(
+                u * VideoMetrics.playTitleSize,
+                weight: 560,
+                // Over the video in both themes: cream with its shadow
+                // (owner, decision page r5, 2026-12-01).
+                color: titleCream,
+              ).copyWith(shadows: titleShadows(u)),
             ),
           ),
         ),

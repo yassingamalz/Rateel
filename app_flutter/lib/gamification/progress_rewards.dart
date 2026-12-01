@@ -82,10 +82,10 @@ void updateRewardsFromProgress() {
   _up(1, lessons);
   _up(2, _unitsDone());
   _up(3, _allLessonsDone(type: LessonType.listen));
-  _up(4, coursesDone.contains(2) ? 1 : 0);
+  _up(4, coursesDone.contains(courseAt(2)) ? 1 : 0);
   _up(5, lessonsDoneIn(0));
   _up(6, PracticeStore.streak);
-  _up(8, coursesDone.contains(1) ? 1 : 0);
+  _up(8, coursesDone.contains(courseAt(1)) ? 1 : 0);
   _up(12, coursesDone.length);
   _upOwn(2, lessons);
   _upOwn(3, lessonsDoneIn(0));

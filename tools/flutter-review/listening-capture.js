@@ -18,7 +18,7 @@ const { chromium } = require('playwright');
   for (const [W, H, dpr, suf] of sizes) for (const name of pick) {
     const p = await b.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: dpr });
     const q = all[name].startsWith('L0') ? 'openLesson=0' + all[name].slice(2) : 'openLesson=1&' + all[name];
-    await p.goto(`http://localhost:8765/?lessons=1,1&${q}`, { waitUntil: 'networkidle' });
+    await p.goto(`http://localhost:8765/?lessons=2,1&${q}`, { waitUntil: 'networkidle' });
     await p.waitForTimeout(5000);
     await p.screenshot({ path: `${d}/capture-${tag}-${name}${suf}.png` });
     await p.close();

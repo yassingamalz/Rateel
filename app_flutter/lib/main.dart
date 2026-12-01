@@ -123,7 +123,7 @@ Future<void> main() async {
   testStartState = q['testState'];
   testStartRight = int.tryParse(q['testRight'] ?? '');
   // Review aids (screen 22): `?listenQ=2&listenPick=0&listenState=ok|ko`,
-  // `?listenAt=0.4` (with `?lessons=1,2&openLesson=0`).
+  // `?listenAt=0.4` (with `?lessons=2,1&openLesson=0`).
   listenStartQuestion = int.tryParse(q['listenQ'] ?? '') ?? 0;
   listenStartPick = int.tryParse(q['listenPick'] ?? '');
   listenStartState = q['listenState'];

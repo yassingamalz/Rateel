@@ -412,7 +412,7 @@ class _CoursesScreenState extends State<CoursesScreen>
                         ? 'مقترح لك'
                         : 'مستوى مبتدئ',
                     artSet: cardArtSet,
-                    number: i + 1,
+                    number: courses[i].data + 1,
                     widthU: g.cardW / g.u,
                     heightU: g.cardH / g.u,
                     // Review aid (E3): review builds only.

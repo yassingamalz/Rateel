@@ -56,7 +56,7 @@ Lesson? bankTestLesson(String unitId) {
     for (final u in unitsOf(c)) {
       if (u.id == unitId && u.type == UnitType.test) {
         return Lesson(
-          id: '$bankLessonPrefix$c',
+          id: '$bankLessonPrefix${courses[c].data}',
           title: 'اختبار ${courses[c].title}',
           description: 'عشرة أسئلة من بنك الأسئلة، تتغير في كل محاولة',
           type: LessonType.test,
