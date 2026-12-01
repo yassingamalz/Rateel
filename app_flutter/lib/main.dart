@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter/scheduler.dart' show timeDilation;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -46,6 +47,15 @@ Future<void> main() async {
   // Review aid: `?slow=10` (web) plays every animation 10× slower.
   final slow = double.tryParse(reviewParams['slow'] ?? '');
   if (slow != null && slow > 0) timeDilation = slow;
+  // Image weight study (BACKLOG): `?imgLog=1` in a profile / debug build logs
+  // every painted image with its decoded and its on-screen size (pixels).
+  if (!kReleaseMode && reviewParams['imgLog'] == '1') {
+    debugOnPaintImage = (i) => debugPrint(
+      'IMG|${i.source}|${i.imageSize.width.round()}x'
+      '${i.imageSize.height.round()}|${i.displaySize.width.round()}x'
+      '${i.displaySize.height.round()}',
+    );
+  }
   // Review aid: `?complete=0` plays the completion of course 0 on start
   // (the lesson flow sets this when screens 05–07 exist).
   courseCompleted.value = int.tryParse(

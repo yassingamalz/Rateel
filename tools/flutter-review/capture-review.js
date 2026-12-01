@@ -98,7 +98,7 @@ const profile = JSON.stringify({ onboarded: true, name: 'Yassin', avatar: 5, lev
       const ctx = await browser.newContext({ viewport: { width: 884, height: 411 }, deviceScaleFactor: DPR, hasTouch: true });
       if (!o.fresh) {
         await ctx.addInitScript((p) => {
-          try { localStorage.setItem('flutter.profile.v1', JSON.stringify(p)); localStorage.setItem('flutter.help.seen.v1', '["reading"]'); } catch (e) {}
+          try { localStorage.setItem('flutter.profile.v1', JSON.stringify(p)); localStorage.setItem('flutter.help.seen.v1', '["reading","video","test","listen","practice"]'); } catch (e) {}
         }, profile);
       }
       const page = await ctx.newPage();
