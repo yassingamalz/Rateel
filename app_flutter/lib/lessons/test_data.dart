@@ -79,7 +79,10 @@ class TestContent {
       final raw = await rootBundle.loadString(
         'assets/data/test/$lessonId.json',
       );
-      return parse(jsonDecode(raw) as Map<String, dynamic>);
+      return parse(
+        jsonDecode(raw) as Map<String, dynamic>,
+        shuffle: shuffleTestOptions ? math.Random() : null,
+      );
     } catch (_) {
       return null;
     }
@@ -118,7 +121,7 @@ class TestContent {
         'description': 'عشرة أسئلة من بنك الأسئلة',
         'passingScore': 70,
         'questions': [for (final q in picked) q.json],
-      });
+      }, shuffle: shuffleTestOptions ? math.Random() : null);
       if (t == null) return null;
       return TestContent(
         title: t.title,
@@ -135,7 +138,11 @@ class TestContent {
     }
   }
 
-  static TestContent? parse(Map<String, dynamic> j) {
+  /// [shuffle]: the choices of single / multiple-choice questions come in a
+  /// new order (owner, decision page r8: in the bank the right answer was the
+  /// first option in 260 of 649 questions). Option ids stay, so marking does
+  /// not change. True / false keeps «صحيح» then «خطأ».
+  static TestContent? parse(Map<String, dynamic> j, {math.Random? shuffle}) {
     final qs = <TestQuestion>[];
     for (final q in (j['questions'] as List? ?? const [])) {
       final m = q as Map<String, dynamic>;
@@ -148,27 +155,29 @@ class TestContent {
       };
       if (type == null) continue; // matching: not in the data
       final ca = m['correctAnswer'];
-      qs.add(
-        TestQuestion(
-          id: m['id'] as String,
-          text: (m['text'] as String).trim(),
-          type: type,
-          options: type == QuestionType.trueFalse
-              ? const [TestOption('true', 'صحيح'), TestOption('false', 'خطأ')]
-              : [
-                  for (final o in (m['options'] as List? ?? const []))
-                    TestOption(
-                      (o as Map<String, dynamic>)['id'] as String,
-                      o['text'] as String,
-                    ),
-                ],
-          correct: ca is List
-              ? [for (final c in ca) '$c']
-              : [if (ca != null) '$ca'],
-          explanation: m['explanation'] as String?,
-          hint: m['hint'] as String?,
-        ),
+      final question = TestQuestion(
+        id: m['id'] as String,
+        text: (m['text'] as String).trim(),
+        type: type,
+        options: type == QuestionType.trueFalse
+            ? const [TestOption('true', 'صحيح'), TestOption('false', 'خطأ')]
+            : [
+                for (final o in (m['options'] as List? ?? const []))
+                  TestOption(
+                    (o as Map<String, dynamic>)['id'] as String,
+                    o['text'] as String,
+                  ),
+              ],
+        correct: ca is List
+            ? [for (final c in ca) '$c']
+            : [if (ca != null) '$ca'],
+        explanation: m['explanation'] as String?,
+        hint: m['hint'] as String?,
       );
+      if (shuffle != null && type != QuestionType.trueFalse) {
+        question.options.shuffle(shuffle);
+      }
+      qs.add(question);
     }
     if (qs.isEmpty) return null;
     return TestContent(
@@ -179,6 +188,10 @@ class TestContent {
     );
   }
 }
+
+/// Off while a review link drives the test (`?testQ`, `?testPick`,
+/// `?testState`): captures and goldens pick options by position.
+bool shuffleTestOptions = true;
 
 /// State of one run of the test, with the Angular rules
 /// (`assessment-service.service.ts`): 10 points per correct answer plus a
