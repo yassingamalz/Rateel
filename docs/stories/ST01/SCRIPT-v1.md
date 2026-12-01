@@ -3,7 +3,7 @@
 **Status:** draft, 2026-12-01 (Claude, decision page round 7: pilot story before the Higgsfield week). **Not approved.**
 Needs: the owner's ✅, a qualified religious reviewer, and the quoted sentences checked word by word against the
 printed Ṣaḥīḥ al-Bukhārī (the online check was not possible from this session).
-**Rule (owner, r7):** no human figures; the voice tells, the image shows places, light and objects (`../VISUAL-BIBLE.md`).
+**Rule (owner, r7–r8):** no people in ST01 (it is the revelation itself); the voice tells, the image shows places, light and objects (`../VISUAL-BIBLE.md`).
 **Target:** 55 s. Narration in Arabic (free voice until the voice is chosen); the Quran is **recited by a reciter**
 (al-Ḥuṣarī), never by the synthetic voice; Quranic text on screen is typeset by code from the quran.com Uthmani text,
 never drawn by the AI.

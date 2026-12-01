@@ -5,14 +5,16 @@
 **Date:** 2026-11-23  
 **Duration:** each episode **≤60 seconds**. Artwork 16:9 landscape master; vertical crops only after shot approval.
 
-## Owner decision 2026-12-01: no human figures (decision page round 7, Q6)
+## Owner decision 2026-12-01: who may appear (decision page rounds 7–8)
 
-**No people in any story scene**: landscapes, architecture, light, objects and writing carry the image; the voice
-carries the story. This replaces «sparse figures» and the «optional anonymous traveler» below. Reasons: a figure at
-Ḥirāʾ or with Khadīja is read as the Prophet ﷺ whatever the caption says; AI models drift to faces. Drafts with a figure
-(`ST01/assets/SC02-hira-twilight.webp`, `SC04-illumination-with-traveler-draft.webp`, `SC01-early-concept.webp`) are
-**rejected** as shots and kept only as research frames. A qualified religious reviewer may later allow distant figures
-in non-sacred scenes (markets, schools of recitation); until then, none.
+- **Never** the Prophet ﷺ, his family (Khadīja and the others), the Companions, angels; nobody in the scenes of
+  revelation, of the Prophet's life or of the Companions (in practice **ST01–ST08 have no people**).
+- **Ordinary people may appear** in other scenes (e.g. a teacher and pupils in a reading school, ST09; a scribe adding the
+  vowel dots, ST12): **from the side or from the back, faceless or with the face out of frame, small or cropped**,
+  dignified and still (round 8 Q2, owner: «persone di fianco, ma non il Profeta»).
+- Drafts that put a person where the revelation happens (`ST01/assets/SC01-early-concept.webp`,
+  `SC02-hira-twilight.webp`, `SC04-illumination-with-traveler-draft.webp`) are **rejected** as shots and kept only as
+  research frames; ST01 needs new figure-free start images (prompts in `ST01/SCRIPT-v1.md`, «Shots»).
 
 ## Visual intention
 
