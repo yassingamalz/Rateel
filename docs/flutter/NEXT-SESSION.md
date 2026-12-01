@@ -1,4 +1,42 @@
-# Next session (from 2026-12-01 evening: decision page round 7 applied with the «consiglio» answers)
+# Next session (from 2026-12-01 night: decision page rounds 7–8 applied)
+
+**State.** Mode A (push and PR creation work; **merging and closing others' PRs is refused to the session**: the owner
+merges). Open PRs, in merge order: **#102** (r5–r6, approved) → **#105** (test options shuffled, stacked on #102) →
+**#104** (stories in master, ST01 script v1, who may appear) → #100; to close: #37, #40, #41, #78 (replaced by branch
+`flutter/09-on-102` = 09 + #102, APK «1.0.741-09-recitazione» sent, phone verdict pending). Branches without PR:
+`flutter/09-on-102`, `lesson/10-2-meem-sakina` (draft scripts 10.2–10.4, `HIGGSFIELD-KIT.md`, voice Orus in the rules).
+Pages: decisions https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD (r8 answered, `plan/r8`), bank approval
+https://claude.ai/artifact/YRv6PM5ir9raEKUYsp4dNV (flags, filter «Pulite», 0 verdicts), teacher
+https://claude.ai/artifact/N5JotkxjYBXiVxqLLGofBA (80 items, db `review`, 0 notes).
+
+**Next steps (owner's r8 order)**
+1. Check which PRs the owner merged; after #102: rebase / PR of `flutter/09-on-102` (if the phone verdict is OK), then E5
+   (12 recitation → 09) and M09.
+2. Bank: read `verdicts` → `docs/content/approvals.json` → `build_bank.py --assets`; teacher's `review` notes → fix the
+   scripts / questions.
+3. 10.2 video (engine of 10.1 v4, voice Orus) once the teacher has reviewed it; new step types `marks`, `mistakes`.
+4. Scripts 10.5–10.8 from the book (same format), then the other chapters.
+5. ST01: owner's new figure-free images (prompts given in chat) → shot list; scripts ST02–ST05 with sources.
+6. Higgsfield kit until all green (`HIGGSFIELD-KIT.md`).
+7. Real videos in 07: **ask the owner where to host them** (YouTube or other) and the section times.
+8. Later (owner «dopo»): tablets adapted, lesson goldens, question types with examples / media, AI recitation, real audio,
+   light leftovers, icons / flames, emblems, splash, 29 critic, 11 / 27 redesign, release.
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione), BACKLOG.md e SCREENS.md. Controlla la modalità GitHub (A o B) e quali PR
+ho già unito (#102, #105, #104, #100). Leggi la pagina decisioni (https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD, db
+plan/r8), i verdetti della pagina di approvazione (https://claude.ai/artifact/YRv6PM5ir9raEKUYsp4dNV, db verdicts) e le
+note dell'insegnante (https://claude.ai/artifact/N5JotkxjYBXiVxqLLGofBA, db review). Poi fammi la lista delle attività
+dei prossimi passi (app, banca, video delle lezioni, storie, Higgsfield), con quello già fatto segnato, e mettila sulla
+pagina decisioni come nuovo giro, stesso stile, con le schermate e le domande per me. Non cambiare codice finché non ti
+dico «procedi». Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: Next session (from 2026-12-01 evening: decision page round 7 applied with the «consiglio» answers)
 
 **State.** Mode A. Open PRs: **#102** (r5–r6, to merge: the session's merge call was refused, the owner merges or asks in
 chat), **#78** (09; superseded by branch `flutter/09-on-102` = #78 + #102, APK «1.0.741-09-recitazione» sent), **#103**
