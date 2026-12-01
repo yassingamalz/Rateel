@@ -548,6 +548,8 @@ void main() {
   testWidgets('test lesson: select, confirm, feedback, next (screen 10)', (
     tester,
   ) async {
+    shuffleTestOptions = false; // taps options by position
+    addTearDown(() => shuffleTestOptions = true);
     tester.view.physicalSize = const Size(1844, 853);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);

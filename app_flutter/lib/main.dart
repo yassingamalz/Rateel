@@ -37,6 +37,7 @@ import 'lessons/lesson_data.dart';
 import 'lessons/lesson_page.dart';
 import 'lessons/listening_lesson_page.dart';
 import 'lessons/reading_lesson_page.dart';
+import 'lessons/test_data.dart' show shuffleTestOptions;
 import 'lessons/test_lesson_page.dart';
 import 'lessons/video_lesson_page.dart';
 import 'units/unit_data.dart';
@@ -133,6 +134,12 @@ Future<void> main() async {
   ];
   testStartState = q['testState'];
   testStartRight = int.tryParse(q['testRight'] ?? '');
+  // Options in the authored order while a review link drives the test (r8).
+  if (q.containsKey('testQ') ||
+      q.containsKey('testPick') ||
+      q.containsKey('testState')) {
+    shuffleTestOptions = false;
+  }
   // Review aids (screen 22): `?listenQ=2&listenPick=0&listenState=ok|ko`,
   // `?listenAt=0.4` (with `?lessons=2,1&openLesson=0`).
   listenStartQuestion = int.tryParse(q['listenQ'] ?? '') ?? 0;
