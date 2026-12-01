@@ -1,0 +1,633 @@
+{
+"course": 1,
+"title": "النون والميم المشددتان",
+"questions": [
+{
+"id": "s07-quiz-hukm",
+"type": "singleChoice",
+"text": "مَاذَا نَفْعَلُ بِالْغُنَّةِ فِي النُّونِ وَالْمِيمِ الْمُشَدَّدَتَيْنِ؟",
+"correctAnswer": "a",
+"explanation": "يَجِبُ تَطْوِيلُ الْغُنَّةِ فِيهِمَا أَكْمَلَ مَا تَكُونُ، وَصْلًا وَوَقْفًا.",
+"topicId": "U5.L1",
+"status": "legacy_reused_pending_review",
+"options": [
+{
+"id": "a",
+"text": "نُطِيلُهَا أَكْمَلَ مَا تَكُونُ"
+},
+{
+"id": "b",
+"text": "نَحْذِفُهَا"
+},
+{
+"id": "c",
+"text": "نُقَصِّرُهَا"
+}
+]
+},
+{
+"id": "s11-quiz-meem",
+"type": "singleChoice",
+"text": "فِي أَيِّ كَلِمَةٍ مِيمٌ مُشَدَّدَةٌ؟",
+"correctAnswer": "a",
+"explanation": "فِي «حَمَّالَةَ» مِيمٌ مُشَدَّدَةٌ، وَفِي «الْجِنَّةِ» نُونٌ مُشَدَّدَةٌ، وَ«سَلَّمَ» لَيْسَ فِيهَا نُونٌ وَلَا مِيمٌ.",
+"topicId": "U5.L1",
+"status": "legacy_reused_pending_review",
+"options": [
+{
+"id": "a",
+"text": "حَمَّالَةَ"
+},
+{
+"id": "b",
+"text": "ٱلْجِنَّةِ"
+},
+{
+"id": "c",
+"text": "سَلَّمَ"
+}
+]
+},
+{
+"id": "s14-quiz-level",
+"type": "singleChoice",
+"text": "مَا مَرْتَبَةُ الْغُنَّةِ فِي النُّونِ وَالْمِيمِ الْمُشَدَّدَتَيْنِ؟",
+"correctAnswer": "a",
+"explanation": "تَكُونُ الْغُنَّةُ أَكْمَلَ مَا تَكُونُ فِي النُّونِ وَالْمِيمِ الْمُشَدَّدَتَيْنِ.",
+"topicId": "U5.L1",
+"status": "legacy_reused_pending_review",
+"options": [
+{
+"id": "a",
+"text": "أَكْمَلُ"
+},
+{
+"id": "b",
+"text": "نَاقِصَةٌ"
+},
+{
+"id": "c",
+"text": "أَنْقَصُ"
+}
+]
+},
+{
+"id": "U5.L1.Q1",
+"type": "singleChoice",
+"text": "مِنْ أَيْنَ يَخْرُجُ صَوْتُ الْغُنَّةِ؟",
+"correctAnswer": "2",
+"explanation": "الْغُنَّةُ صَوْتٌ يَخْرُجُ مِنَ الْخَيْشُومِ.",
+"topicId": "U5.L1",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "مِنَ الْحَلْقِ"
+},
+{
+"id": "2",
+"text": "مِنَ الْخَيْشُومِ"
+},
+{
+"id": "3",
+"text": "مِنْ طَرَفِ اللِّسَانِ"
+}
+]
+},
+{
+"id": "U5.L1.Q2",
+"type": "singleChoice",
+"text": "مَا تَرْكِيبُ النُّونِ الْمُشَدَّدَةِ؟",
+"correctAnswer": "1",
+"explanation": "الْحَرْفُ الْمُشَدَّدُ حَرْفَانِ: أَوَّلُهُمَا سَاكِنٌ وَثَانِيهِمَا مُتَحَرِّكٌ.",
+"topicId": "U5.L1",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "نُونٌ سَاكِنَةٌ ثُمَّ نُونٌ مُتَحَرِّكَةٌ"
+},
+{
+"id": "2",
+"text": "نُونٌ مُتَحَرِّكَةٌ ثُمَّ نُونٌ سَاكِنَةٌ"
+},
+{
+"id": "3",
+"text": "نُونٌ وَمِيمٌ"
+}
+]
+},
+{
+"id": "U5.L1.Q3",
+"type": "singleChoice",
+"text": "مَا مَرْتَبَةُ الْغُنَّةِ فِي النُّونِ وَالْمِيمِ الْمُشَدَّدَتَيْنِ؟",
+"correctAnswer": "3",
+"explanation": "تَكُونُ الْغُنَّةُ فِي هَاتَيْنِ الْحَالَتَيْنِ فِي أَكْمَلِ مَرَاتِبِهَا.",
+"topicId": "U5.L1",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "نَاقِصَةٌ"
+},
+{
+"id": "2",
+"text": "أَنْقَصُ"
+},
+{
+"id": "3",
+"text": "أَكْمَلُ مَا تَكُونُ"
+}
+]
+},
+{
+"id": "U5.L1.Q4",
+"type": "singleChoice",
+"text": "مَتَى نُطِيلُ الْغُنَّةَ فِيهِمَا؟",
+"correctAnswer": "2",
+"explanation": "الْحُكْمُ ثَابِتٌ وَصْلًا وَوَقْفًا.",
+"topicId": "U5.L1",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "وَصْلًا فَقَطْ"
+},
+{
+"id": "2",
+"text": "وَصْلًا وَوَقْفًا"
+},
+{
+"id": "3",
+"text": "وَقْفًا فَقَطْ"
+}
+]
+},
+{
+"id": "U5.L1.Q5",
+"type": "multipleChoice",
+"text": "اخْتَرِ الْكَلِمَاتِ الَّتِي فِيهَا نُونٌ مُشَدَّدَةٌ.",
+"correctAnswer": [
+"1",
+"3"
+],
+"explanation": "فِي الْجِنَّةِ وَالنَّاسِ نُونٌ مُشَدَّدَةٌ؛ أَمَّا حَمَّالَةَ فَفِيهَا مِيمٌ مُشَدَّدَةٌ.",
+"topicId": "U5.L1",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الْجِنَّةِ"
+},
+{
+"id": "2",
+"text": "حَمَّالَةَ"
+},
+{
+"id": "3",
+"text": "النَّاسِ"
+},
+{
+"id": "4",
+"text": "سَلَّمَ"
+}
+]
+},
+{
+"id": "U5.L1.Q6",
+"type": "singleChoice",
+"text": "أَيُّ كَلِمَةٍ فِيهَا مِيمٌ مُشَدَّدَةٌ؟",
+"correctAnswer": "3",
+"explanation": "فِي الْيَمِّ مِيمٌ مُشَدَّدَةٌ.",
+"topicId": "U5.L1",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "سَلَّمَ"
+},
+{
+"id": "2",
+"text": "وَلَكِنَّ"
+},
+{
+"id": "3",
+"text": "الْيَمِّ"
+}
+]
+},
+{
+"id": "U5.L1.Q7",
+"type": "trueFalse",
+"text": "يَخْتَلِفُ أَصْلُ حُكْمِ الْغُنَّةِ بَيْنَ النُّونِ وَالْمِيمِ الْمُشَدَّدَتَيْنِ.",
+"correctAnswer": "false",
+"explanation": "حُكْمُهُمَا وَاحِدٌ فِي مَرْتَبَةِ الْغُنَّةِ.",
+"topicId": "U5.L1",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L1.Q8",
+"type": "trueFalse",
+"text": "الْغُنَّةُ لَا تَثْبُتُ لِلنُّونِ وَالْمِيمِ إِلَّا عِنْدَ التَّشْدِيدِ.",
+"correctAnswer": "false",
+"explanation": "الْغُنَّةُ صِفَةٌ لَازِمَةٌ لِلنُّونِ وَالْمِيمِ، وَتَخْتَلِفُ مَرَاتِبُهَا.",
+"topicId": "U5.L1",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L1.Q9",
+"type": "singleChoice",
+"text": "مَا الْخَطَأُ عِنْدَ نُطْقِ مِيمٍ مُشَدَّدَةٍ؟",
+"correctAnswer": "2",
+"explanation": "لَا تُحْذَفُ الْغُنَّةُ مِنَ الْمِيمِ الْمُشَدَّدَةِ.",
+"topicId": "U5.L1",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "إِعْطَاؤُهَا غُنَّتَهَا"
+},
+{
+"id": "2",
+"text": "حَذْفُ الْغُنَّةِ"
+},
+{
+"id": "3",
+"text": "الِاسْتِمَاعُ إِلَى قَارِئٍ مُتْقِنٍ"
+}
+]
+},
+{
+"id": "U5.L1.Q10",
+"type": "singleChoice",
+"text": "إِذَا زَادَتْ سُرْعَةُ التِّلَاوَةِ، فَمَاذَا نُرَاعِي؟",
+"correctAnswer": "3",
+"explanation": "تُرَاعَى مَرَاتِبُ الْغُنَنِ وَتَنَاسُبُهَا بِحَسَبِ سُرْعَةِ التِّلَاوَةِ.",
+"topicId": "U5.L1",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "حَذْفَ الْغُنَّةِ"
+},
+{
+"id": "2",
+"text": "تَثْبِيتَ زَمَنٍ بِالثَّوَانِي لِكُلِّ قِرَاءَةٍ"
+},
+{
+"id": "3",
+"text": "التَّنَاسُبَ بَيْنَ أَزْمِنَةِ الْغُنَنِ"
+}
+]
+},
+{
+"id": "U3.L10.Q1",
+"type": "singleChoice",
+"text": "أي حرفين تلازمهما الغنة؟",
+"correctAnswer": "1",
+"explanation": "الغنة صوت يخرج من الخيشوم، ملازم للنون والميم، وتتفاوت مراتبه بحسب حال الحرف.",
+"topicId": "U3.L10",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "النون والميم"
+},
+{
+"id": "2",
+"text": "الراء واللام"
+},
+{
+"id": "3",
+"text": "القاف والكاف"
+}
+]
+},
+{
+"id": "U3.L10.Q2",
+"type": "singleChoice",
+"text": "هل الغنة صفة لازمة للنون والميم؟",
+"correctAnswer": "3",
+"explanation": "نعم؛ الغنة صوت ملازم للنون والميم يخرج من الخيشوم، وتتفاوت مراتبه بحسب حال الحرف. وتدرس مراتبها بالتلقي والمقارنة.",
+"topicId": "U3.L10",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "لا إلا في الوقف"
+},
+{
+"id": "2",
+"text": "هي صفة للراء"
+},
+{
+"id": "3",
+"text": "نعم"
+}
+]
+},
+{
+"id": "U3.L10.Q3",
+"type": "singleChoice",
+"text": "أي مرتبة للنون والميم المشددتين؟",
+"correctAnswer": "2",
+"explanation": "أكمل ما تكون؛ الغنة صوت ملازم للنون والميم يخرج من الخيشوم، وتتفاوت مراتبه بحسب حال الحرف. وتدرس مراتبها بالتلقي والمقارنة.",
+"topicId": "U3.L10",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "لا غنة"
+},
+{
+"id": "2",
+"text": "أكمل ما تكون"
+},
+{
+"id": "3",
+"text": "أنقص ما تكون"
+}
+]
+},
+{
+"id": "U3.L10.Q4",
+"type": "singleChoice",
+"text": "هل تتغير أزمنة الغنة بحسب سرعة التلاوة؟",
+"correctAnswer": "1",
+"explanation": "نعم مع حفظ التناسب؛ الغنة صوت ملازم للنون والميم يخرج من الخيشوم، وتتفاوت مراتبه بحسب حال الحرف. وتدرس مراتبها بالتلقي والمقارنة.",
+"topicId": "U3.L10",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "نعم مع حفظ التناسب"
+},
+{
+"id": "2",
+"text": "لا، زمن ثابت بالثواني"
+},
+{
+"id": "3",
+"text": "تلغى عند الحدر"
+}
+]
+},
+{
+"id": "U3.L10.Q5",
+"type": "singleChoice",
+"text": "ما الفرق بين مخرج النون ومخرج غنتها؟",
+"correctAnswer": "3",
+"explanation": "مخرج النون من اللسان وغنتها من الخيشوم؛ الغنة صوت ملازم للنون والميم يخرج من الخيشوم، وتتفاوت مراتبه بحسب حال الحرف. وتدرس مراتبها بالتلقي والمقارنة.",
+"topicId": "U3.L10",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "كلاهما من الشفتين"
+},
+{
+"id": "2",
+"text": "كلاهما من الجوف"
+},
+{
+"id": "3",
+"text": "مخرج النون من اللسان وغنتها من الخيشوم"
+}
+]
+},
+{
+"id": "U3.L10.Q6",
+"type": "singleChoice",
+"text": "هل تؤدى الغنة بالمبالغة في الضغط على الأنف؟",
+"correctAnswer": "2",
+"explanation": "لا، تؤدى بالتلقي دون تكلف؛ الغنة صوت ملازم للنون والميم يخرج من الخيشوم، وتتفاوت مراتبه بحسب حال الحرف. وتدرس مراتبها بالتلقي والمقارنة.",
+"topicId": "U3.L10",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "لا صوت فيها"
+},
+{
+"id": "2",
+"text": "لا، تؤدى بالتلقي دون تكلف"
+},
+{
+"id": "3",
+"text": "نعم دائمًا"
+}
+]
+},
+{
+"id": "U5.L1.POOL73.Q1",
+"type": "singleChoice",
+"text": "ما الحرف المشدد المصحوب بالغنة في عَمَّ؟",
+"correctAnswer": "3",
+"explanation": "الإجابة الصحيحة: الميم.",
+"topicId": "U5.L1",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "العين"
+},
+{
+"id": "2",
+"text": "النون"
+},
+{
+"id": "3",
+"text": "الميم"
+}
+]
+},
+{
+"id": "U5.L1.POOL73.Q2",
+"type": "singleChoice",
+"text": "أي كلمة لا تحتوي على نون أو ميم مشددة؟",
+"correctAnswer": "2",
+"explanation": "الإجابة الصحيحة: الصمد.",
+"topicId": "U5.L1",
+"objective": "rule_recognition_application",
+"difficulty": "intermediate",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الناس"
+},
+{
+"id": "2",
+"text": "الصمد"
+},
+{
+"id": "3",
+"text": "عم"
+}
+]
+},
+{
+"id": "U5.L1.POOL73.Q3",
+"type": "trueFalse",
+"text": "عند الوقف على فِيهِنَّ تبقى الغنة في النون المشددة.",
+"correctAnswer": "true",
+"explanation": "راجع القاعدة والمثال مع المعلم.",
+"topicId": "U5.L1",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L1.POOL73.Q4",
+"type": "singleChoice",
+"text": "حدد الحرف المقصود في النَّبَإِ.",
+"correctAnswer": "3",
+"explanation": "الإجابة الصحيحة: النون.",
+"topicId": "U5.L1",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الباء"
+},
+{
+"id": "2",
+"text": "الهمزة"
+},
+{
+"id": "3",
+"text": "النون"
+}
+]
+},
+{
+"id": "U3.L10.POOL79.Q1",
+"type": "singleChoice",
+"text": "أي نموذج يوضح اختلاف مراتب الغنة؟",
+"correctAnswer": "1",
+"explanation": "الغنة لازمة للنون والميم وتختلف مراتبها.",
+"topicId": "U3.L10",
+"objective": "applied_understanding",
+"difficulty": "intermediate",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "نَ ونَّ"
+},
+{
+"id": "2",
+"text": "قَ وكَ"
+},
+{
+"id": "3",
+"text": "سَ وصَ"
+}
+]
+},
+{
+"id": "U3.L10.POOL79.Q2",
+"type": "trueFalse",
+"text": "هل الميم المتحركة خالية من أصل الغنة؟",
+"correctAnswer": "false",
+"explanation": "الغنة لازمة للنون والميم وتختلف مراتبها.",
+"topicId": "U3.L10",
+"objective": "applied_understanding",
+"difficulty": "basic",
+"status": "editorial_draft"
+},
+{
+"id": "U3.L10.POOL79.Q3",
+"type": "singleChoice",
+"text": "ما الذي يجب الحفاظ عليه عند زيادة سرعة التلاوة؟",
+"correctAnswer": "2",
+"explanation": "الغنة لازمة للنون والميم وتختلف مراتبها.",
+"topicId": "U3.L10",
+"objective": "applied_understanding",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "حذف الغنة"
+},
+{
+"id": "2",
+"text": "التناسب بين أزمنة الغنن"
+},
+{
+"id": "3",
+"text": "ثوان ثابتة لكل حرف"
+}
+]
+},
+{
+"id": "U3.L10.LEVELS.POOL99.Q3",
+"type": "singleChoice",
+"text": "أي موضع غنته أنقص ما تكون؟",
+"correctAnswer": "3",
+"explanation": "أدنى المراتب.",
+"topicId": "U3.L10.LEVELS",
+"objective": "ghunna_levels",
+"difficulty": "intermediate",
+"variantFamily": "review99-U3.L10.LEVELS",
+"status": "draft_pending_book_check",
+"options": [
+{
+"id": "1",
+"text": "النون المشددة"
+},
+{
+"id": "2",
+"text": "النون المخفاة"
+},
+{
+"id": "3",
+"text": "النون المتحركة المخففة"
+}
+]
+},
+{
+"id": "U3.L10.LEVELS.POOL99.Q4",
+"type": "trueFalse",
+"text": "الغنة في الإقلاب من مرتبة الكاملة.",
+"correctAnswer": "true",
+"explanation": "الإقلاب إخفاء للميم المقلوبة.",
+"topicId": "U3.L10.LEVELS",
+"objective": "ghunna_levels",
+"difficulty": "advanced",
+"variantFamily": "review99-U3.L10.LEVELS",
+"status": "draft_pending_book_check"
+},
+{
+"id": "U3.L10.LEVELS.POOL99.Q5",
+"type": "singleChoice",
+"text": "ما مرتبة الغنة في فَمَنْ يَعْمَلْ عند الوصل؟",
+"correctAnswer": "1",
+"explanation": "النون المدغمة غنتها أكمل ما تكون، ومنه الإدغام في الياء والواو.",
+"topicId": "U3.L10.LEVELS",
+"objective": "ghunna_levels",
+"difficulty": "advanced",
+"variantFamily": "review99-U3.L10.LEVELS",
+"status": "draft_pending_book_check",
+"options": [
+{
+"id": "1",
+"text": "أكمل ما تكون"
+},
+{
+"id": "2",
+"text": "كاملة"
+},
+{
+"id": "3",
+"text": "ناقصة"
+}
+]
+}
+]
+}

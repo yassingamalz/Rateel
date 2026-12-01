@@ -1,4 +1,124 @@
-# Next session (from 2026-11-30 evening: decision page answers, flat icons, all review captures approved)
+# Next session (from 2026-12-01 evening: r6 built — tablets framed, 14 on 16:9, 27 goldens)
+
+**State.** Branch **`ccr-107e9b9f-zy5v6w`** (from `master` 7c07c5b = PR #101 merged, pushed, **no PR**): everything of r5
+(help 28 on 07 / 10 / 22 / 31, rail icons centred, 07 title cream, «لام التعريف» second, M07 / M10, image weight 83 → 18 MB)
+and of r6: **tablets get the phone frame** (`lib/core/phone_frame.dart`), 14's card grid shrinks on 16:9, **27 golden tests**
+(`test/golden/`, regenerate with `flutter test --update-goldens test/golden` after an approved visual change). analyze clean,
+113 tests pass. APK 1.0.741 sent (before the r6 work; phones unchanged except 14 on 16:9). Bank approval page: no verdict yet.
+Decision page https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD: r6 answered (`plan/r6`), nothing new asked.
+
+**Next**
+1. Owner's phone verdict on 1.0.741; PR of this branch into `master` when asked.
+2. Open «fai» items: light leftovers (assets, owner keeps them open), bank approvals → app (when verdicts exist), 09 after the
+   phone verdict (PR #78), videos (separate `lesson-production` session). Goldens for the lessons (BACKLOG).
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione), BACKLOG.md e SCREENS.md. Controlla la modalità GitHub (A o B) e se la PR #102 è
+già in master. Poi fammi il quadro di cosa manca in tutto il progetto, non solo l'app: app Flutter (schermate, voci aperte del
+backlog, PR aperte, 09 sul telefono), contenuti (banca domande e pagina di approvazione
+https://claude.ai/artifact/YRv6PM5ir9raEKUYsp4dNV), lezioni video e micro-storie (branch lesson-production e
+docs/stories-episode-catalog-20261123) e la preparazione per i 7 giorni illimitati di Higgsfield (BACKLOG «AI video
+subscription»). Mettilo sulla pagina decisioni (https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD), stesso stile, con le
+schermate, raggruppato, la tua proposta di ordine e le domande per me. Non cambiare codice finché non ti dico cosa fare.
+Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: Next session (from 2026-12-01: PR #101 merged, M07 / M10 / video sections, decision page round 5)
+
+**State.** `master` has PR #101 (merged 2026-12-01, owner's request). Branch **`ccr-107e9b9f-zy5v6w`** (from `master` 7c07c5b,
+pushed, no PR): badges M07 (right ghunna answers) and M10 (repeated lessons) on real progress, video sections read from the
+lesson data (`Lesson.sections`, none has them yet); logic only, no visual change. analyze clean, 70 tests pass. No APK.
+Approval page of the bank: **no verdict saved** (db `verdicts` empty), nothing applied. PR #78 (09) waits for the phone verdict.
+Decision page https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD **round 5** (db **`plan/r5`**; r4 `plan/r4`…), plans waiting for
+the owner's yes before any visual work: (1) help 28 for 07 / 10 / 22 / 31 (controls + Arabic tip texts on the page),
+(2) texts of 08 help pages 2–3, (3) 07 title over the video in light (brown on dark video; proposed cream with shadow in both
+themes), (4) close the light leftovers already solved (L3 lock, L2 menu, 12 trophy) and keep 07 arch / 31 A1 / 14 panel as asset
+items, (5) screen sizes (6 sizes + text 90/110 %, dark + light) then golden tests, (6) image weight (decode at display size,
+resize oversized sources, precache; before/after captures), (7) order of the new courses 13–15.
+
+**Next**
+1. Read `plan/r5` (answers, notes, order). If nothing is saved and the owner says «vai», use the «consiglio» answers and say so.
+2. Build what was approved, in the owner's order; captures for the owner before APK; ask before any critic.
+3. Approval page verdicts → `docs/content/approvals.json` → `build_bank.py --assets` when the owner has approved questions.
+4. 09 (PR #78) only after the owner's phone verdict; then E5 and M09 (recordings).
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione), BACKLOG.md e SCREENS.md. Controlla la modalità GitHub (A o B). Leggi le mie
+risposte del quinto giro sulla pagina decisioni (https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD, db plan/r5) e procedi con
+quello che ho approvato, nel mio ordine, sul branch ccr-107e9b9f-zy5v6w (o uno nuovo da master se è già unito). Se ho già
+approvato domande sulla pagina di approvazione (https://claude.ai/artifact/YRv6PM5ir9raEKUYsp4dNV), applica le mie scelte alla
+banca. La 09 (PR #78) solo dopo il mio verdetto sul telefono. Chiedimi prima di lanciare il critic. Parlami in italiano,
+documenti in inglese.
+```
+
+---
+
+## Archive: Next session (from 2026-11-30 night: round 4 done — bank tests per course, 3 new courses)
+
+**State.** Branch **`ccr-c53a137b-cuz67c`** (pushed, **no PR**; everything after `master` b315bdd): real rail counts, 12 back hint
+(below the tiles), notifications (two a day), suggested course, **content bank in the tests** (`bank-test-<n>` in every assessment
+unit, review builds only, «مسودة», unseen first, 799 questions in `assets/data/bank/`), **3 new courses** 13–15 (no art yet:
+prompts N13–N15 in `prompts/03-courses/images-v2-new-courses.txt`). analyze clean, 68 tests pass. APK «1.0.740-banca» sent.
+PR #78 (09) has `master` merged in, waiting for the phone test. Decision page db: r4 answered (`plan/r4`).
+
+**Next**
+1. Owner's phone verdict (09, notifications, 12 hint, suggested course, bank tests, new courses); PRs into `master` when asked.
+2. Owner's art for the new courses (N13–N15) → key the magenta, trim, `course_art/emblem/course_13..15.webp`; ask the course order.
+3. **Bank approvals**: the approval page exists (https://claude.ai/artifact/YRv6PM5ir9raEKUYsp4dNV, db `verdicts`); read the owner's
+   verdicts → `docs/content/approvals.json` → `build_bank.py --assets` (BACKLOG «Bank approvals → app»). Course art 1–12 regenerated
+   (owner's set); 13–15 kept as they are (owner: maybe later).
+   4. Videos: separate session on `lesson-production`. 5. Help 28 (pages for 07 / 10 / 22 / 31, texts 2–3). 6. Screen sizes + golden
+   tests, image weight, light leftovers, mock data (07 sections, M07 / M09 / M10).
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione), BACKLOG.md e SCREENS.md. Controlla la modalità GitHub (A o B). Unisci in master la
+PR #101 (notifiche, corso consigliato, banca nei test, corsi nuovi, illustrazioni dei corsi) e lavora su un branch nuovo da master.
+Poi procedi con la lista priorità della pagina decisioni (https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD, db plan/r4):
+aiuto 28 per le altre lezioni (07, 10, 22, 31) e testi delle pagine 2–3, poi controllo su più schermi + golden test, peso delle
+immagini, resti del tema chiaro, dati finti (sezioni dei video 07, medaglie M07 / M09 / M10). Se ho già approvato domande sulla
+pagina di approvazione (https://claude.ai/artifact/YRv6PM5ir9raEKUYsp4dNV), applica le mie scelte alla banca. La 09 (PR #78) solo
+dopo il mio verdetto sul telefono. Le domande per me vanno sulla pagina decisioni, con le schermate. Piano e mio sì prima del
+lavoro visivo; chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: Next session (from 2026-11-30 night: decision page round 4, notifications, suggested course, bank step 1)
+
+**State.** Branch **`ccr-c53a137b-cuz67c`** (from `master` b315bdd, pushed, **no PR**): real rail counts, 12 back hint,
+**notifications** (`lib/core/reminders.dart`, two a day, plugin 22.3.3), **suggested course** from the 30 level, content bank
+converter + report + crosswalk draft + selector (not wired). `flutter analyze` clean, tests pass. APK «1.0.740-notifiche» sent
+(review build). `flutter/09-recitation` (PR #78): `master` merged in, waiting for the owner's phone test. Decision page
+https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD round 4 (db **`plan/r4`**; r3 `plan/r3`, r2 `plan/r2`, r1 `plan/owner`):
+notification texts, crosswalk, topics without a course, one bank-backed test lesson per course.
+
+**Next (owner's priority list, `plan/r3` order)**
+1. Read `plan/r4`. Owner's phone verdict: notifications (permission at the end of 30, a reminder 2 min ahead via 23, tap),
+   12 hint, rail, suggested course, 09. PR of this branch / of #78 into `master` when asked.
+2. Bank step 2 (after r4): fix the crosswalk, `build_bank.py --assets`, one test lesson per assessment unit, `pickQuestions` in 10
+   with drafts + «مسودة» in review builds, seen history in `ProgressStore`; then the approval page (r3 C3).
+3. Videos: separate session on `lesson-production` (owner r2). 4. Help 28 for 07 / 10 / 22 / 31 + texts of pages 2–3 (now «fai»).
+5. Screen sizes + golden tests, image weight, light leftovers, mock data (07 sections, M07 / M09 / M10).
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione), BACKLOG.md e SCREENS.md. Controlla la modalità GitHub (A o B). Leggi le mie
+risposte del quarto giro sulla pagina decisioni (https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD, db plan/r4) e procedi con
+la lista priorità. Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: Next session (from 2026-11-30 evening: decision page answers, flat icons, all review captures approved)
 
 **State.** `master` has the 11 / 27 headers (PR #98). Branch **`ccr-d9eab658-s7qvvu`** (from `master` 41acbcf, pushed, **not merged,
 no PR yet**) holds, all approved by the owner on the review page (every capture of the review page is now approved):

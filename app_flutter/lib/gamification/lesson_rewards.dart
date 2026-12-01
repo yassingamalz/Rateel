@@ -10,9 +10,12 @@ library;
 import '../challenges/challenge_data.dart';
 import '../lessons/lesson_data.dart';
 import 'points.dart';
+import 'progress_rewards.dart';
 
-/// Called by the lessons screen (06) when [lesson] closes finished.
-void lessonFinished(Lesson lesson) {
+/// Called by the lessons screen (06) when [lesson] closes finished;
+/// [repeated]: the lesson was already done (M10).
+void lessonFinished(Lesson lesson, {bool repeated = false}) {
+  if (repeated) countRepeatedLesson();
   if (lesson.type == LessonType.video || lesson.type == LessonType.read) {
     final pts = lessonPoints(lesson.id, watchPoints, repeat: 0);
     awardPoints(pts, 'درس: ${lesson.title}');

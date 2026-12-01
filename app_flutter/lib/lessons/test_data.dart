@@ -1,6 +1,13 @@
 import 'dart:convert';
 
+import 'dart:math' as math;
+
 import 'package:flutter/services.dart' show rootBundle;
+
+import '../core/review.dart';
+import '../courses/course_data.dart';
+import 'lesson_data.dart' show bankLessonPrefix;
+import 'question_bank.dart';
 
 /// Question types of the Angular assessment (`assessment-lesson.types.ts`).
 enum QuestionType { single, multiple, trueFalse, text }
@@ -46,7 +53,12 @@ class TestContent {
     required this.description,
     required this.passingScore,
     required this.questions,
+    this.drafts = const {},
   });
+
+  /// Ids of the bank questions not approved yet: the question shows «مسودة»
+  /// (review builds only, owner r3 C2).
+  final Set<String> drafts;
 
   final String title;
   final String description;
@@ -58,11 +70,66 @@ class TestContent {
   /// Null when the lesson has no test file (Angular: «عذراً، لا يمكن تحميل
   /// محتوى الاختبار»).
   static Future<TestContent?> load(String lessonId) async {
+    if (lessonId.startsWith(bankLessonPrefix)) {
+      return loadBank(
+        int.tryParse(lessonId.substring(bankLessonPrefix.length)) ?? -1,
+      );
+    }
     try {
       final raw = await rootBundle.loadString(
         'assets/data/test/$lessonId.json',
       );
       return parse(jsonDecode(raw) as Map<String, dynamic>);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// A test of course [course] from the content bank (owner r3 C4: 10
+  /// questions, 70 %): new questions each attempt (`pickQuestions`), drafts
+  /// only in review builds. Null when the bank has nothing to show.
+  /// [course] is the data index (`Course.data`, file `course-<n>.json`).
+  static Future<TestContent?> loadBank(int course, {int count = 10}) async {
+    final at = courseAt(course);
+    if (at < 0) return null;
+    try {
+      final raw = await rootBundle.loadString(
+        'assets/data/bank/course-$course.json',
+      );
+      final j = jsonDecode(raw) as Map<String, dynamic>;
+      final bank = [
+        for (final q in (j['questions'] as List? ?? const []))
+          BankItem.fromJson(q as Map<String, dynamic>),
+      ];
+      final picked = pickQuestions(
+        bank,
+        count: count,
+        lastSeen: bankSeen,
+        random: math.Random(),
+        includeDrafts: reviewBuild,
+      );
+      if (picked.isEmpty) return null;
+      bankAttempts++;
+      for (final q in picked) {
+        bankSeen[q.id] = bankAttempts;
+      }
+      final t = parse({
+        'title': 'اختبار ${courses[at].title}',
+        'description': 'عشرة أسئلة من بنك الأسئلة',
+        'passingScore': 70,
+        'questions': [for (final q in picked) q.json],
+      });
+      if (t == null) return null;
+      return TestContent(
+        title: t.title,
+        description: t.description,
+        passingScore: t.passingScore,
+        questions: t.questions,
+        drafts: {
+          for (final q in picked)
+            if (!q.approved) q.id,
+        },
+      );
     } catch (_) {
       return null;
     }

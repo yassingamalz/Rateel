@@ -1,0 +1,2121 @@
+{
+"course": 3,
+"title": "النون الساكنة والتنوين",
+"questions": [
+{
+"id": "U5.L2.Q1",
+"type": "singleChoice",
+"text": "كم حكمًا للنون الساكنة والتنوين؟",
+"correctAnswer": "1",
+"explanation": "للنون الساكنة والتنوين عند الوصل أربعة أحكام بحسب الحرف التالي: الإظهار والإدغام والإقلاب والإخفاء.",
+"topicId": "U5.L2",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "أربعة"
+},
+{
+"id": "2",
+"text": "ثلاثة"
+},
+{
+"id": "3",
+"text": "خمسة"
+}
+]
+},
+{
+"id": "U5.L3.Q1",
+"type": "singleChoice",
+"text": "أي حرف يوجب الإظهار الحلقي بعد النون الساكنة؟",
+"correctAnswer": "1",
+"explanation": "تظهر النون الساكنة أو التنوين عند الهمزة والهاء والعين والحاء والغين والخاء دون غنة زائدة.",
+"topicId": "U5.L3",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الهمزة"
+},
+{
+"id": "2",
+"text": "الباء"
+},
+{
+"id": "3",
+"text": "الميم"
+}
+]
+},
+{
+"id": "U5.L4.Q1",
+"type": "singleChoice",
+"text": "أي مجموعة لحروف الإدغام بغنة؟",
+"correctAnswer": "1",
+"explanation": "تدغم النون الساكنة أو التنوين في الحرف التالي عند الوصل إذا كان من حروف ينمو وفق شروط الحكم واستثناءاته. أما نحو الدنيا وبنيان فلا يدغم داخل الكلمة.",
+"topicId": "U5.L4",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "ي ن م و"
+},
+{
+"id": "2",
+"text": "ل ر"
+},
+{
+"id": "3",
+"text": "ء ه ع ح غ خ"
+}
+]
+},
+{
+"id": "U5.L5.Q1",
+"type": "singleChoice",
+"text": "أي حرف من حروف الإدغام بغير غنة؟",
+"correctAnswer": "1",
+"explanation": "تدغم النون الساكنة أو التنوين في اللام أو الراء عند الوصل دون غنة الإدغام، مع مراعاة مواضع السكت في الرواية والطريق.",
+"topicId": "U5.L5",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "اللام"
+},
+{
+"id": "2",
+"text": "الميم"
+},
+{
+"id": "3",
+"text": "الباء"
+}
+]
+},
+{
+"id": "U5.L6.Q1",
+"type": "singleChoice",
+"text": "ما حرف الإقلاب؟",
+"correctAnswer": "1",
+"explanation": "عند الباء تقلب النون الساكنة أو التنوين ميمًا مخفاة مع غنة.",
+"topicId": "U5.L6",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الباء"
+},
+{
+"id": "2",
+"text": "النون"
+},
+{
+"id": "3",
+"text": "اللام"
+}
+]
+},
+{
+"id": "U5.L7.Q1",
+"type": "singleChoice",
+"text": "ما الحكم عند النون الساكنة قبل الشين؟",
+"correctAnswer": "1",
+"explanation": "تخفى النون الساكنة أو التنوين عند خمسة عشر حرفًا، بين الإظهار والإدغام مع غنة ودون تشديد الحرف التالي.",
+"topicId": "U5.L7",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الإخفاء الحقيقي"
+},
+{
+"id": "2",
+"text": "الإقلاب"
+},
+{
+"id": "3",
+"text": "الإظهار الحلقي"
+}
+]
+},
+{
+"id": "U5.L2.Q2",
+"type": "singleChoice",
+"text": "ما التنوين في النطق عند الوصل؟",
+"correctAnswer": "2",
+"explanation": "نون ساكنة زائدة في آخر الاسم؛ النون الساكنة نون ثابتة في اللفظ والخط في الأصل، والتنوين نون ساكنة زائدة تلحق آخر الاسم لفظًا في الوصل لا خطًا. ينظر القارئ إلى الحرف التالي لتحديد الحكم عند الوصل.",
+"topicId": "U5.L2",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "حرف مد"
+},
+{
+"id": "2",
+"text": "نون ساكنة زائدة في آخر الاسم"
+},
+{
+"id": "3",
+"text": "ميم ساكنة"
+}
+]
+},
+{
+"id": "U5.L2.Q3",
+"type": "singleChoice",
+"text": "ما الذي يحدد حكم النون الساكنة؟",
+"correctAnswer": "1",
+"explanation": "الحرف الذي يليها؛ النون الساكنة نون ثابتة في اللفظ والخط في الأصل، والتنوين نون ساكنة زائدة تلحق آخر الاسم لفظًا في الوصل لا خطًا. ينظر القارئ إلى الحرف التالي لتحديد الحكم عند الوصل.",
+"topicId": "U5.L2",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الحرف الذي يليها"
+},
+{
+"id": "2",
+"text": "عدد حروف السورة"
+},
+{
+"id": "3",
+"text": "حركة أول الكلمة السابقة"
+}
+]
+},
+{
+"id": "U5.L2.Q4",
+"type": "singleChoice",
+"text": "أي الأحكام يكون عند الباء؟",
+"correctAnswer": "3",
+"explanation": "الإقلاب؛ النون الساكنة نون ثابتة في اللفظ والخط في الأصل، والتنوين نون ساكنة زائدة تلحق آخر الاسم لفظًا في الوصل لا خطًا. ينظر القارئ إلى الحرف التالي لتحديد الحكم عند الوصل.",
+"topicId": "U5.L2",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الإظهار الحلقي"
+},
+{
+"id": "2",
+"text": "الإدغام بلا غنة"
+},
+{
+"id": "3",
+"text": "الإقلاب"
+}
+]
+},
+{
+"id": "U5.L2.Q5",
+"type": "singleChoice",
+"text": "أي حكم يقع في مِنْ شَرِّ؟",
+"correctAnswer": "2",
+"explanation": "الإخفاء الحقيقي؛ النون الساكنة نون ثابتة في اللفظ والخط في الأصل، والتنوين نون ساكنة زائدة تلحق آخر الاسم لفظًا في الوصل لا خطًا. ينظر القارئ إلى الحرف التالي لتحديد الحكم عند الوصل.",
+"topicId": "U5.L2",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الإظهار"
+},
+{
+"id": "2",
+"text": "الإخفاء الحقيقي"
+},
+{
+"id": "3",
+"text": "الإقلاب"
+}
+]
+},
+{
+"id": "U5.L2.Q6",
+"type": "singleChoice",
+"text": "هل يبقى صوت التنوين نونًا عند الوقف المعتاد على الاسم؟",
+"correctAnswer": "1",
+"explanation": "لا، تراعى أحكام الوقف بحسب نوع التنوين؛ النون الساكنة نون ثابتة في اللفظ والخط في الأصل، والتنوين نون ساكنة زائدة تلحق آخر الاسم لفظًا في الوصل لا خطًا. ينظر القارئ إلى الحرف التالي لتحديد الحكم عند الوصل.",
+"topicId": "U5.L2",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "لا، تراعى أحكام الوقف بحسب نوع التنوين"
+},
+{
+"id": "2",
+"text": "نعم دائمًا"
+},
+{
+"id": "3",
+"text": "يتحول دائمًا إلى ميم"
+}
+]
+},
+{
+"id": "U5.L3.Q2",
+"type": "singleChoice",
+"text": "أي مجموعة تضم حروف الإظهار الحلقي كلها؟",
+"correctAnswer": "1",
+"explanation": "ء هـ ع ح غ خ؛ حروف الإظهار ستة: ء هـ ع ح غ خ. تتحقق النون من مخرجها دون زيادة غنة الحكم، مع بقاء صفتها الأصلية؛ ويقع الإظهار في كلمة أو كلمتين، وكذلك بعد التنوين عند الوصل.",
+"topicId": "U5.L3",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "ء هـ ع ح غ خ"
+},
+{
+"id": "2",
+"text": "ي ر م ل و ن"
+},
+{
+"id": "3",
+"text": "ص ذ ث ك ج"
+}
+]
+},
+{
+"id": "U5.L3.Q3",
+"type": "singleChoice",
+"text": "ما الحكم في مِنْ عَيْنٍ؟",
+"correctAnswer": "3",
+"explanation": "الإظهار الحلقي؛ حروف الإظهار ستة: ء هـ ع ح غ خ. تتحقق النون من مخرجها دون زيادة غنة الحكم، مع بقاء صفتها الأصلية؛ ويقع الإظهار في كلمة أو كلمتين، وكذلك بعد التنوين عند الوصل.",
+"topicId": "U5.L3",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الإخفاء الحقيقي"
+},
+{
+"id": "2",
+"text": "الإقلاب"
+},
+{
+"id": "3",
+"text": "الإظهار الحلقي"
+}
+]
+},
+{
+"id": "U5.L3.Q4",
+"type": "singleChoice",
+"text": "أي حرف من حروف الإظهار من أدنى الحلق؟",
+"correctAnswer": "2",
+"explanation": "الخاء؛ حروف الإظهار ستة: ء هـ ع ح غ خ. تتحقق النون من مخرجها دون زيادة غنة الحكم، مع بقاء صفتها الأصلية؛ ويقع الإظهار في كلمة أو كلمتين، وكذلك بعد التنوين عند الوصل.",
+"topicId": "U5.L3",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الهمزة"
+},
+{
+"id": "2",
+"text": "الخاء"
+},
+{
+"id": "3",
+"text": "العين"
+}
+]
+},
+{
+"id": "U5.L3.Q5",
+"type": "singleChoice",
+"text": "في غَاسِقٍ إِذَا عند الوصل ما الحكم على التنوين؟",
+"correctAnswer": "1",
+"explanation": "الإظهار الحلقي؛ حروف الإظهار ستة: ء هـ ع ح غ خ. تتحقق النون من مخرجها دون زيادة غنة الحكم، مع بقاء صفتها الأصلية؛ ويقع الإظهار في كلمة أو كلمتين، وكذلك بعد التنوين عند الوصل.",
+"topicId": "U5.L3",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الإظهار الحلقي"
+},
+{
+"id": "2",
+"text": "الإدغام الشفوي"
+},
+{
+"id": "3",
+"text": "الإقلاب"
+}
+]
+},
+{
+"id": "U5.L3.Q6",
+"type": "singleChoice",
+"text": "كيف تؤدى النون في الإظهار؟",
+"correctAnswer": "3",
+"explanation": "تبين من مخرجها بلا زيادة غنة الحكم؛ حروف الإظهار ستة: ء هـ ع ح غ خ. تتحقق النون من مخرجها دون زيادة غنة الحكم، مع بقاء صفتها الأصلية؛ ويقع الإظهار في كلمة أو كلمتين، وكذلك بعد التنوين عند الوصل.",
+"topicId": "U5.L3",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "تقلب ميمًا"
+},
+{
+"id": "2",
+"text": "تدغم في الحرف التالي"
+},
+{
+"id": "3",
+"text": "تبين من مخرجها بلا زيادة غنة الحكم"
+}
+]
+},
+{
+"id": "U5.L4.Q2",
+"type": "singleChoice",
+"text": "أي حرف من حروف الإدغام بغنة؟",
+"correctAnswer": "3",
+"explanation": "الياء؛ حروف الإدغام بغنة مجموعة في ينمو. يقع إدغام النون الساكنة في الحرف التالي بين كلمتين عند تحقق شروطه، وكذلك التنوين. تستثنى كلمات الإظهار المطلق، وتراعى أحكام الرواية والطريق في المواضع الخاصة.",
+"topicId": "U5.L4",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الراء"
+},
+{
+"id": "2",
+"text": "الحاء"
+},
+{
+"id": "3",
+"text": "الياء"
+}
+]
+},
+{
+"id": "U5.L4.Q3",
+"type": "singleChoice",
+"text": "ما الحكم في فَمَنْ يَعْمَلْ عند الوصل؟",
+"correctAnswer": "2",
+"explanation": "الإدغام بغنة؛ حروف الإدغام بغنة مجموعة في ينمو. يقع إدغام النون الساكنة في الحرف التالي بين كلمتين عند تحقق شروطه، وكذلك التنوين. تستثنى كلمات الإظهار المطلق، وتراعى أحكام الرواية والطريق في المواضع الخاصة.",
+"topicId": "U5.L4",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الإقلاب"
+},
+{
+"id": "2",
+"text": "الإدغام بغنة"
+},
+{
+"id": "3",
+"text": "الإظهار الحلقي"
+}
+]
+},
+{
+"id": "U5.L4.Q4",
+"type": "singleChoice",
+"text": "لماذا لا تدغم النون في ياء كلمة الدنيا؟",
+"correctAnswer": "1",
+"explanation": "لأنهما في كلمة واحدة من مواضع الإظهار المطلق؛ حروف الإدغام بغنة مجموعة في ينمو. يقع إدغام النون الساكنة في الحرف التالي بين كلمتين عند تحقق شروطه، وكذلك التنوين. تستثنى كلمات الإظهار المطلق، وتراعى أحكام الرواية والطريق في المواضع الخاصة.",
+"topicId": "U5.L4",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "لأنهما في كلمة واحدة من مواضع الإظهار المطلق"
+},
+{
+"id": "2",
+"text": "لأن الياء حرف حلقي"
+},
+{
+"id": "3",
+"text": "لأن النون متحركة"
+}
+]
+},
+{
+"id": "U5.L4.Q5",
+"type": "singleChoice",
+"text": "أي مثال يمثل إدغامًا بغير غنة لا بغنة؟",
+"correctAnswer": "3",
+"explanation": "مِنْ رَبِّهِمْ؛ حروف الإدغام بغنة مجموعة في ينمو. يقع إدغام النون الساكنة في الحرف التالي بين كلمتين عند تحقق شروطه، وكذلك التنوين. تستثنى كلمات الإظهار المطلق، وتراعى أحكام الرواية والطريق في المواضع الخاصة.",
+"topicId": "U5.L4",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "فَمَنْ يَعْمَلْ"
+},
+{
+"id": "2",
+"text": "الدُّنْيَا"
+},
+{
+"id": "3",
+"text": "مِنْ رَبِّهِمْ"
+}
+]
+},
+{
+"id": "U5.L4.Q6",
+"type": "singleChoice",
+"text": "هل يلزم إدغام النون في كل ياء تليها دون استثناء؟",
+"correctAnswer": "2",
+"explanation": "لا، تراعى شروط الحكم ومواضع الرواية؛ حروف الإدغام بغنة مجموعة في ينمو. يقع إدغام النون الساكنة في الحرف التالي بين كلمتين عند تحقق شروطه، وكذلك التنوين. تستثنى كلمات الإظهار المطلق، وتراعى أحكام الرواية والطريق في المواضع الخاصة.",
+"topicId": "U5.L4",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "لا تدغم في الياء مطلقًا"
+},
+{
+"id": "2",
+"text": "لا، تراعى شروط الحكم ومواضع الرواية"
+},
+{
+"id": "3",
+"text": "نعم دائمًا"
+}
+]
+},
+{
+"id": "U5.L5.Q2",
+"type": "singleChoice",
+"text": "ما حرفا الإدغام بغير غنة؟",
+"correctAnswer": "2",
+"explanation": "اللام والراء؛ عند اللام والراء تدغم النون الساكنة أو التنوين حال الوصل دون غنة الإدغام، مع مراعاة السكت والأوجه المروية في مواضعها.",
+"topicId": "U5.L5",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الباء والميم"
+},
+{
+"id": "2",
+"text": "اللام والراء"
+},
+{
+"id": "3",
+"text": "الياء والواو"
+}
+]
+},
+{
+"id": "U5.L5.Q3",
+"type": "singleChoice",
+"text": "ما الحكم في يَكُنْ لَهُ عند الوصل؟",
+"correctAnswer": "1",
+"explanation": "الإدغام بغير غنة؛ عند اللام والراء تدغم النون الساكنة أو التنوين حال الوصل دون غنة الإدغام، مع مراعاة السكت والأوجه المروية في مواضعها.",
+"topicId": "U5.L5",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الإدغام بغير غنة"
+},
+{
+"id": "2",
+"text": "الإخفاء"
+},
+{
+"id": "3",
+"text": "الإقلاب"
+}
+]
+},
+{
+"id": "U5.L5.Q4",
+"type": "singleChoice",
+"text": "ما الحكم في مِنْ رَبِّهِمْ عند الوصل؟",
+"correctAnswer": "3",
+"explanation": "الإدغام بغير غنة؛ عند اللام والراء تدغم النون الساكنة أو التنوين حال الوصل دون غنة الإدغام، مع مراعاة السكت والأوجه المروية في مواضعها.",
+"topicId": "U5.L5",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الإظهار الحلقي"
+},
+{
+"id": "2",
+"text": "الإخفاء الشفوي"
+},
+{
+"id": "3",
+"text": "الإدغام بغير غنة"
+}
+]
+},
+{
+"id": "U5.L5.Q5",
+"type": "singleChoice",
+"text": "أي حرف لا يدخل في مجموعة الإدغام بغير غنة؟",
+"correctAnswer": "2",
+"explanation": "الميم؛ عند اللام والراء تدغم النون الساكنة أو التنوين حال الوصل دون غنة الإدغام، مع مراعاة السكت والأوجه المروية في مواضعها.",
+"topicId": "U5.L5",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "اللام"
+},
+{
+"id": "2",
+"text": "الميم"
+},
+{
+"id": "3",
+"text": "الراء"
+}
+]
+},
+{
+"id": "U5.L5.Q6",
+"type": "singleChoice",
+"text": "هل يشمل هذا الحكم كل التقاء حرفين في القرآن؟",
+"correctAnswer": "1",
+"explanation": "لا، موضوعه النون الساكنة والتنوين قبل اللام أو الراء بشروطه؛ عند اللام والراء تدغم النون الساكنة أو التنوين حال الوصل دون غنة الإدغام، مع مراعاة السكت والأوجه المروية في مواضعها.",
+"topicId": "U5.L5",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "لا، موضوعه النون الساكنة والتنوين قبل اللام أو الراء بشروطه"
+},
+{
+"id": "2",
+"text": "نعم بلا استثناء"
+},
+{
+"id": "3",
+"text": "يختص بالميم فقط"
+}
+]
+},
+{
+"id": "U5.L6.Q2",
+"type": "singleChoice",
+"text": "إلى أي حرف تقلب النون في الإقلاب؟",
+"correctAnswer": "1",
+"explanation": "ميم مخفاة؛ تقلب النون الساكنة أو التنوين قبل الباء ميمًا مخفاة مع غنة. تظهر في المصحف علامة ميم صغيرة في مواضع الحكم وفق ضبط الطبعة.",
+"topicId": "U5.L6",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "ميم مخفاة"
+},
+{
+"id": "2",
+"text": "لام مشددة"
+},
+{
+"id": "3",
+"text": "باء مشددة"
+}
+]
+},
+{
+"id": "U5.L6.Q3",
+"type": "singleChoice",
+"text": "ما الحرف التالي الذي يوجب الإقلاب؟",
+"correctAnswer": "3",
+"explanation": "الباء؛ تقلب النون الساكنة أو التنوين قبل الباء ميمًا مخفاة مع غنة. تظهر في المصحف علامة ميم صغيرة في مواضع الحكم وفق ضبط الطبعة.",
+"topicId": "U5.L6",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الفاء"
+},
+{
+"id": "2",
+"text": "العين"
+},
+{
+"id": "3",
+"text": "الباء"
+}
+]
+},
+{
+"id": "U5.L6.Q4",
+"type": "singleChoice",
+"text": "ما الحكم في أَنْبِئْهُمْ؟",
+"correctAnswer": "2",
+"explanation": "الإقلاب؛ تقلب النون الساكنة أو التنوين قبل الباء ميمًا مخفاة مع غنة. تظهر في المصحف علامة ميم صغيرة في مواضع الحكم وفق ضبط الطبعة.",
+"topicId": "U5.L6",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الإدغام بلا غنة"
+},
+{
+"id": "2",
+"text": "الإقلاب"
+},
+{
+"id": "3",
+"text": "الإظهار"
+}
+]
+},
+{
+"id": "U5.L6.Q5",
+"type": "singleChoice",
+"text": "هل يختص الإقلاب بالنون داخل كلمة؟",
+"correctAnswer": "1",
+"explanation": "لا، يشمل النون والتنوين قبل الباء عند تحقق الوصل؛ تقلب النون الساكنة أو التنوين قبل الباء ميمًا مخفاة مع غنة. تظهر في المصحف علامة ميم صغيرة في مواضع الحكم وفق ضبط الطبعة.",
+"topicId": "U5.L6",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "لا، يشمل النون والتنوين قبل الباء عند تحقق الوصل"
+},
+{
+"id": "2",
+"text": "نعم فقط"
+},
+{
+"id": "3",
+"text": "يختص بالتنوين فقط"
+}
+]
+},
+{
+"id": "U5.L6.Q6",
+"type": "singleChoice",
+"text": "ما الصفة المصاحبة للميم المخفاة هنا؟",
+"correctAnswer": "3",
+"explanation": "الغنة؛ تقلب النون الساكنة أو التنوين قبل الباء ميمًا مخفاة مع غنة. تظهر في المصحف علامة ميم صغيرة في مواضع الحكم وفق ضبط الطبعة.",
+"topicId": "U5.L6",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "القلقلة"
+},
+{
+"id": "2",
+"text": "الصفير"
+},
+{
+"id": "3",
+"text": "الغنة"
+}
+]
+},
+{
+"id": "U5.L7.Q2",
+"type": "singleChoice",
+"text": "كم عدد حروف الإخفاء الحقيقي؟",
+"correctAnswer": "3",
+"explanation": "خمسة عشر؛ حروف الإخفاء خمسة عشر: ص ذ ث ك ج ش ق س د ط ز ف ت ض ظ. تؤدى النون أو التنوين بين الإظهار والإدغام مع غنة دون تشديد الحرف التالي بسبب الإخفاء.",
+"topicId": "U5.L7",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "ستة"
+},
+{
+"id": "2",
+"text": "أربعة"
+},
+{
+"id": "3",
+"text": "خمسة عشر"
+}
+]
+},
+{
+"id": "U5.L7.Q3",
+"type": "singleChoice",
+"text": "أي الحروف التالية من حروف الإخفاء؟",
+"correctAnswer": "2",
+"explanation": "الشين؛ حروف الإخفاء خمسة عشر: ص ذ ث ك ج ش ق س د ط ز ف ت ض ظ. تؤدى النون أو التنوين بين الإظهار والإدغام مع غنة دون تشديد الحرف التالي بسبب الإخفاء.",
+"topicId": "U5.L7",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "العين"
+},
+{
+"id": "2",
+"text": "الشين"
+},
+{
+"id": "3",
+"text": "الباء"
+}
+]
+},
+{
+"id": "U5.L7.Q4",
+"type": "singleChoice",
+"text": "ما الحكم في أَنْزَلْنَاهُ؟",
+"correctAnswer": "1",
+"explanation": "الإخفاء الحقيقي؛ حروف الإخفاء خمسة عشر: ص ذ ث ك ج ش ق س د ط ز ف ت ض ظ. تؤدى النون أو التنوين بين الإظهار والإدغام مع غنة دون تشديد الحرف التالي بسبب الإخفاء.",
+"topicId": "U5.L7",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الإخفاء الحقيقي"
+},
+{
+"id": "2",
+"text": "الإقلاب"
+},
+{
+"id": "3",
+"text": "الإظهار الحلقي"
+}
+]
+},
+{
+"id": "U5.L7.Q5",
+"type": "singleChoice",
+"text": "ما الحكم في يَتِيمًا ذَا عند الوصل؟",
+"correctAnswer": "3",
+"explanation": "الإخفاء الحقيقي؛ حروف الإخفاء خمسة عشر: ص ذ ث ك ج ش ق س د ط ز ف ت ض ظ. تؤدى النون أو التنوين بين الإظهار والإدغام مع غنة دون تشديد الحرف التالي بسبب الإخفاء.",
+"topicId": "U5.L7",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الإدغام بغير غنة"
+},
+{
+"id": "2",
+"text": "الإظهار الشفوي"
+},
+{
+"id": "3",
+"text": "الإخفاء الحقيقي"
+}
+]
+},
+{
+"id": "U5.L7.Q6",
+"type": "singleChoice",
+"text": "هل يشدد الحرف التالي بسبب الإخفاء؟",
+"correctAnswer": "2",
+"explanation": "لا؛ حروف الإخفاء خمسة عشر: ص ذ ث ك ج ش ق س د ط ز ف ت ض ظ. تؤدى النون أو التنوين بين الإظهار والإدغام مع غنة دون تشديد الحرف التالي بسبب الإخفاء.",
+"topicId": "U5.L7",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "فقط قبل الشين"
+},
+{
+"id": "2",
+"text": "لا"
+},
+{
+"id": "3",
+"text": "نعم دائمًا"
+}
+]
+},
+{
+"id": "U5.L3.M.I1",
+"type": "multipleChoice",
+"text": "اختر حروف الإظهار الحلقي.",
+"correctAnswer": [
+"1",
+"2",
+"3",
+"4",
+"5",
+"6"
+],
+"explanation": "هذه الحروف الستة حلقية.",
+"topicId": "U5.L3",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "ء"
+},
+{
+"id": "2",
+"text": "هـ"
+},
+{
+"id": "3",
+"text": "ع"
+},
+{
+"id": "4",
+"text": "ح"
+},
+{
+"id": "5",
+"text": "غ"
+},
+{
+"id": "6",
+"text": "خ"
+},
+{
+"id": "7",
+"text": "ب"
+}
+]
+},
+{
+"id": "U5.L4.M.I1",
+"type": "trueFalse",
+"text": "تدغم النون في ياء الدنيا عند حفص.",
+"correctAnswer": "false",
+"explanation": "الدنيا من أمثلة الإظهار المطلق.",
+"topicId": "U5.L4",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L5.M.I1",
+"type": "multipleChoice",
+"text": "اختر حرفي الإدغام بغير غنة.",
+"correctAnswer": [
+"1",
+"2"
+],
+"explanation": "اللام والراء حرفا الإدغام بغير غنة.",
+"topicId": "U5.L5",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "ل"
+},
+{
+"id": "2",
+"text": "ر"
+},
+{
+"id": "3",
+"text": "م"
+},
+{
+"id": "4",
+"text": "و"
+}
+]
+},
+{
+"id": "U5.L7.M.I1",
+"type": "multipleChoice",
+"text": "اختر الحروف التي يخفى عندها النون.",
+"correctAnswer": [
+"1",
+"2",
+"3",
+"4"
+],
+"explanation": "الشين والزاي والقاف والثاء من حروف الإخفاء.",
+"topicId": "U5.L7",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "ش"
+},
+{
+"id": "2",
+"text": "ز"
+},
+{
+"id": "3",
+"text": "ق"
+},
+{
+"id": "4",
+"text": "ث"
+},
+{
+"id": "5",
+"text": "ء"
+},
+{
+"id": "6",
+"text": "ب"
+}
+]
+},
+{
+"id": "U5.L3.POOL73.Q1",
+"type": "singleChoice",
+"text": "ما حكم التنوين عند وصل عذاب أليم؟",
+"correctAnswer": "1",
+"explanation": "الإجابة الصحيحة: الإظهار الحلقي.",
+"topicId": "U5.L3",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الإظهار الحلقي"
+},
+{
+"id": "2",
+"text": "الإقلاب"
+},
+{
+"id": "3",
+"text": "الإخفاء الحقيقي"
+}
+]
+},
+{
+"id": "U5.L3.POOL73.Q2",
+"type": "singleChoice",
+"text": "أي مثال للإظهار داخل كلمة؟",
+"correctAnswer": "3",
+"explanation": "الإجابة الصحيحة: منها.",
+"topicId": "U5.L3",
+"objective": "rule_recognition_application",
+"difficulty": "intermediate",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "من هاد"
+},
+{
+"id": "2",
+"text": "عذاب عظيم"
+},
+{
+"id": "3",
+"text": "منها"
+}
+]
+},
+{
+"id": "U5.L3.POOL73.Q3",
+"type": "trueFalse",
+"text": "الهاء من حروف الإظهار الحلقي.",
+"correctAnswer": "true",
+"explanation": "راجع القاعدة والمثال مع المعلم.",
+"topicId": "U5.L3",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L3.POOL73.Q4",
+"type": "singleChoice",
+"text": "ما الحرف التالي للنون في من هاد؟",
+"correctAnswer": "1",
+"explanation": "الإجابة الصحيحة: الهاء.",
+"topicId": "U5.L3",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الهاء"
+},
+{
+"id": "2",
+"text": "الدال"
+},
+{
+"id": "3",
+"text": "الألف"
+}
+]
+},
+{
+"id": "U5.L4.POOL73.Q1",
+"type": "singleChoice",
+"text": "ما حكم النون عند وصل من ولي؟",
+"correctAnswer": "3",
+"explanation": "الإجابة الصحيحة: إدغام بغنة.",
+"topicId": "U5.L4",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "إظهار حلقي"
+},
+{
+"id": "2",
+"text": "إقلاب"
+},
+{
+"id": "3",
+"text": "إدغام بغنة"
+}
+]
+},
+{
+"id": "U5.L4.POOL73.Q2",
+"type": "singleChoice",
+"text": "أي مثال ليس إدغامًا بغنة؟",
+"correctAnswer": "2",
+"explanation": "الإجابة الصحيحة: من ربهم.",
+"topicId": "U5.L4",
+"objective": "rule_recognition_application",
+"difficulty": "intermediate",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "من ولي"
+},
+{
+"id": "2",
+"text": "من ربهم"
+},
+{
+"id": "3",
+"text": "من نعمة"
+}
+]
+},
+{
+"id": "U5.L4.POOL73.Q3",
+"type": "trueFalse",
+"text": "النون من حروف الإدغام بغنة.",
+"correctAnswer": "true",
+"explanation": "راجع القاعدة والمثال مع المعلم.",
+"topicId": "U5.L4",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L4.POOL73.Q4",
+"type": "singleChoice",
+"text": "ما حرف الإدغام في من نفسك؟",
+"correctAnswer": "3",
+"explanation": "الإجابة الصحيحة: النون.",
+"topicId": "U5.L4",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الفاء"
+},
+{
+"id": "2",
+"text": "الكاف"
+},
+{
+"id": "3",
+"text": "النون"
+}
+]
+},
+{
+"id": "U5.L5.POOL73.Q1",
+"type": "singleChoice",
+"text": "ما الحكم في هدى للمتقين عند الوصل؟",
+"correctAnswer": "2",
+"explanation": "الإجابة الصحيحة: إدغام بغير غنة.",
+"topicId": "U5.L5",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "إظهار شفوي"
+},
+{
+"id": "2",
+"text": "إدغام بغير غنة"
+},
+{
+"id": "3",
+"text": "إخفاء حقيقي"
+}
+]
+},
+{
+"id": "U5.L5.POOL73.Q2",
+"type": "singleChoice",
+"text": "ما حرف الإدغام في ويل لكل؟",
+"correctAnswer": "1",
+"explanation": "الإجابة الصحيحة: اللام.",
+"topicId": "U5.L5",
+"objective": "rule_recognition_application",
+"difficulty": "intermediate",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "اللام"
+},
+{
+"id": "2",
+"text": "الكاف"
+},
+{
+"id": "3",
+"text": "الياء"
+}
+]
+},
+{
+"id": "U5.L5.POOL73.Q3",
+"type": "trueFalse",
+"text": "في من رزق تدغم النون في الراء عند الوصل في هذا الموضع.",
+"correctAnswer": "true",
+"explanation": "راجع القاعدة والمثال مع المعلم.",
+"topicId": "U5.L5",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L5.POOL73.Q4",
+"type": "singleChoice",
+"text": "أي مجموعة تضم حرفي الإدغام بغير غنة؟",
+"correctAnswer": "2",
+"explanation": "الإجابة الصحيحة: ل ر.",
+"topicId": "U5.L5",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "ب ف"
+},
+{
+"id": "2",
+"text": "ل ر"
+},
+{
+"id": "3",
+"text": "م ن"
+}
+]
+},
+{
+"id": "U5.L6.POOL73.Q1",
+"type": "singleChoice",
+"text": "ما حكم التنوين في فاسق بنبإ؟",
+"correctAnswer": "1",
+"explanation": "الإجابة الصحيحة: الإقلاب.",
+"topicId": "U5.L6",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الإقلاب"
+},
+{
+"id": "2",
+"text": "الإظهار"
+},
+{
+"id": "3",
+"text": "الإدغام"
+}
+]
+},
+{
+"id": "U5.L6.POOL73.Q2",
+"type": "singleChoice",
+"text": "أي مثال للإقلاب داخل كلمة؟",
+"correctAnswer": "3",
+"explanation": "الإجابة الصحيحة: أنبئوني.",
+"topicId": "U5.L6",
+"objective": "rule_recognition_application",
+"difficulty": "intermediate",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "من بعد"
+},
+{
+"id": "2",
+"text": "سميع بصير"
+},
+{
+"id": "3",
+"text": "أنبئوني"
+}
+]
+},
+{
+"id": "U5.L6.POOL73.Q3",
+"type": "trueFalse",
+"text": "الإقلاب قبل الباء يشمل التنوين في الوصل.",
+"correctAnswer": "true",
+"explanation": "راجع القاعدة والمثال مع المعلم.",
+"topicId": "U5.L6",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L6.POOL73.Q4",
+"type": "singleChoice",
+"text": "ما الصوت الذي تؤدى به النون في الإقلاب؟",
+"correctAnswer": "1",
+"explanation": "الإجابة الصحيحة: ميم مخفاة مع غنة.",
+"topicId": "U5.L6",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "ميم مخفاة مع غنة"
+},
+{
+"id": "2",
+"text": "لام مشددة"
+},
+{
+"id": "3",
+"text": "نون مظهرة بلا حكم"
+}
+]
+},
+{
+"id": "U5.L7.POOL73.Q1",
+"type": "singleChoice",
+"text": "ما الحكم في من تحتها؟",
+"correctAnswer": "3",
+"explanation": "الإجابة الصحيحة: الإخفاء الحقيقي.",
+"topicId": "U5.L7",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الإقلاب"
+},
+{
+"id": "2",
+"text": "الإظهار الحلقي"
+},
+{
+"id": "3",
+"text": "الإخفاء الحقيقي"
+}
+]
+},
+{
+"id": "U5.L7.POOL73.Q2",
+"type": "singleChoice",
+"text": "ما الحرف الذي يلي النون الساكنة في أندادًا؟",
+"correctAnswer": "2",
+"explanation": "الإجابة الصحيحة: الدال.",
+"topicId": "U5.L7",
+"objective": "rule_recognition_application",
+"difficulty": "intermediate",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الذال"
+},
+{
+"id": "2",
+"text": "الدال"
+},
+{
+"id": "3",
+"text": "الألف"
+}
+]
+},
+{
+"id": "U5.L7.POOL73.Q3",
+"type": "trueFalse",
+"text": "النون المتحركة في مِنَ الصَّوَاعِقِ ليست مثالًا للنون الساكنة المخفاة.",
+"correctAnswer": "true",
+"explanation": "راجع القاعدة والمثال مع المعلم.",
+"topicId": "U5.L7",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L7.POOL73.Q4",
+"type": "singleChoice",
+"text": "ما حكم من قبلكم عند الوصل؟",
+"correctAnswer": "3",
+"explanation": "الإجابة الصحيحة: الإخفاء الحقيقي.",
+"topicId": "U5.L7",
+"objective": "rule_recognition_application",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الإدغام بلا غنة"
+},
+{
+"id": "2",
+"text": "الإقلاب"
+},
+{
+"id": "3",
+"text": "الإخفاء الحقيقي"
+}
+]
+},
+{
+"id": "U5.L2.POOL79.Q1",
+"type": "singleChoice",
+"text": "أي حكم يشترك فيه التنوين والنون الساكنة قبل الباء؟",
+"correctAnswer": "2",
+"explanation": "التصنيف يتبع الحرف التالي للنون أو التنوين.",
+"topicId": "U5.L2",
+"objective": "applied_understanding",
+"difficulty": "intermediate",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الإدغام الشفوي"
+},
+{
+"id": "2",
+"text": "الإقلاب"
+},
+{
+"id": "3",
+"text": "الإخفاء الشفوي"
+}
+]
+},
+{
+"id": "U5.L2.POOL79.Q3",
+"type": "singleChoice",
+"text": "أي مثال يحتوي نونًا ساكنة داخل كلمة؟",
+"correctAnswer": "3",
+"explanation": "التصنيف يتبع الحرف التالي للنون أو التنوين.",
+"topicId": "U5.L2",
+"objective": "applied_understanding",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "من شر"
+},
+{
+"id": "2",
+"text": "عذاب أليم"
+},
+{
+"id": "3",
+"text": "أنزلناه"
+}
+]
+},
+{
+"id": "U5.L7.POOL85.S1",
+"type": "trueFalse",
+"text": "الحرف ص من حروف الإخفاء الحقيقي.",
+"correctAnswer": "true",
+"explanation": "حروف الإخفاء خمسة عشر.",
+"topicId": "U5.L7",
+"objective": "alphabet_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L7-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L7.POOL85.S2",
+"type": "trueFalse",
+"text": "الحرف ذ من حروف الإخفاء الحقيقي.",
+"correctAnswer": "true",
+"explanation": "حروف الإخفاء خمسة عشر.",
+"topicId": "U5.L7",
+"objective": "alphabet_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L7-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L7.POOL85.S3",
+"type": "trueFalse",
+"text": "الحرف ث من حروف الإخفاء الحقيقي.",
+"correctAnswer": "true",
+"explanation": "حروف الإخفاء خمسة عشر.",
+"topicId": "U5.L7",
+"objective": "alphabet_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L7-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L7.POOL85.S4",
+"type": "trueFalse",
+"text": "الحرف ك من حروف الإخفاء الحقيقي.",
+"correctAnswer": "true",
+"explanation": "حروف الإخفاء خمسة عشر.",
+"topicId": "U5.L7",
+"objective": "alphabet_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L7-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L7.POOL85.S5",
+"type": "trueFalse",
+"text": "الحرف ج من حروف الإخفاء الحقيقي.",
+"correctAnswer": "true",
+"explanation": "حروف الإخفاء خمسة عشر.",
+"topicId": "U5.L7",
+"objective": "alphabet_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L7-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L7.POOL85.S6",
+"type": "trueFalse",
+"text": "الحرف ش من حروف الإخفاء الحقيقي.",
+"correctAnswer": "true",
+"explanation": "حروف الإخفاء خمسة عشر.",
+"topicId": "U5.L7",
+"objective": "alphabet_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L7-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L7.POOL85.S7",
+"type": "trueFalse",
+"text": "الحرف ق من حروف الإخفاء الحقيقي.",
+"correctAnswer": "true",
+"explanation": "حروف الإخفاء خمسة عشر.",
+"topicId": "U5.L7",
+"objective": "alphabet_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L7-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L7.POOL85.S8",
+"type": "trueFalse",
+"text": "الحرف س من حروف الإخفاء الحقيقي.",
+"correctAnswer": "true",
+"explanation": "حروف الإخفاء خمسة عشر.",
+"topicId": "U5.L7",
+"objective": "alphabet_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L7-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L7.POOL85.S9",
+"type": "trueFalse",
+"text": "الحرف د من حروف الإخفاء الحقيقي.",
+"correctAnswer": "true",
+"explanation": "حروف الإخفاء خمسة عشر.",
+"topicId": "U5.L7",
+"objective": "alphabet_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L7-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L7.POOL85.S10",
+"type": "trueFalse",
+"text": "الحرف ط من حروف الإخفاء الحقيقي.",
+"correctAnswer": "true",
+"explanation": "حروف الإخفاء خمسة عشر.",
+"topicId": "U5.L7",
+"objective": "alphabet_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L7-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L7.POOL85.S11",
+"type": "trueFalse",
+"text": "الحرف ز من حروف الإخفاء الحقيقي.",
+"correctAnswer": "true",
+"explanation": "حروف الإخفاء خمسة عشر.",
+"topicId": "U5.L7",
+"objective": "alphabet_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L7-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L7.POOL85.S12",
+"type": "trueFalse",
+"text": "الحرف ف من حروف الإخفاء الحقيقي.",
+"correctAnswer": "true",
+"explanation": "حروف الإخفاء خمسة عشر.",
+"topicId": "U5.L7",
+"objective": "alphabet_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L7-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L7.POOL85.S13",
+"type": "trueFalse",
+"text": "الحرف ت من حروف الإخفاء الحقيقي.",
+"correctAnswer": "true",
+"explanation": "حروف الإخفاء خمسة عشر.",
+"topicId": "U5.L7",
+"objective": "alphabet_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L7-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L7.POOL85.S14",
+"type": "trueFalse",
+"text": "الحرف ض من حروف الإخفاء الحقيقي.",
+"correctAnswer": "true",
+"explanation": "حروف الإخفاء خمسة عشر.",
+"topicId": "U5.L7",
+"objective": "alphabet_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L7-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L7.POOL85.S15",
+"type": "trueFalse",
+"text": "الحرف ظ من حروف الإخفاء الحقيقي.",
+"correctAnswer": "true",
+"explanation": "حروف الإخفاء خمسة عشر.",
+"topicId": "U5.L7",
+"objective": "alphabet_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L7-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L7.POOL87.Q1",
+"type": "trueFalse",
+"text": "في الحالة الآتية: النون الساكنة قبل الحرف المحدد في نموذج تعليمي عند الوصل (ص)، هل الحكم هو الإخفاء الحقيقي؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف ص من حروف هذا الحكم.",
+"topicId": "U5.L7",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L7-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L7.POOL87.Q2",
+"type": "trueFalse",
+"text": "في الحالة الآتية: النون الساكنة قبل الحرف المحدد في نموذج تعليمي عند الوصل (هـ)، هل الحكم هو الإخفاء الحقيقي؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف هـ ليس من حروف هذا الحكم.",
+"topicId": "U5.L7",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L7-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L7.POOL87.Q3",
+"type": "trueFalse",
+"text": "في الحالة الآتية: النون الساكنة قبل الحرف المحدد في نموذج تعليمي عند الوصل (ث)، هل الحكم هو الإخفاء الحقيقي؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف ث من حروف هذا الحكم.",
+"topicId": "U5.L7",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L7-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L7.POOL87.Q4",
+"type": "trueFalse",
+"text": "في الحالة الآتية: النون الساكنة قبل الحرف المحدد في نموذج تعليمي عند الوصل (ح)، هل الحكم هو الإخفاء الحقيقي؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف ح ليس من حروف هذا الحكم.",
+"topicId": "U5.L7",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L7-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L7.POOL87.Q5",
+"type": "trueFalse",
+"text": "في الحالة الآتية: النون الساكنة قبل الحرف المحدد في نموذج تعليمي عند الوصل (ج)، هل الحكم هو الإخفاء الحقيقي؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف ج من حروف هذا الحكم.",
+"topicId": "U5.L7",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L7-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L7.POOL87.Q6",
+"type": "trueFalse",
+"text": "في الحالة الآتية: النون الساكنة قبل الحرف المحدد في نموذج تعليمي عند الوصل (خ)، هل الحكم هو الإخفاء الحقيقي؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف خ ليس من حروف هذا الحكم.",
+"topicId": "U5.L7",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L7-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L7.POOL87.Q7",
+"type": "trueFalse",
+"text": "في الحالة الآتية: النون الساكنة قبل الحرف المحدد في نموذج تعليمي عند الوصل (ق)، هل الحكم هو الإخفاء الحقيقي؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف ق من حروف هذا الحكم.",
+"topicId": "U5.L7",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L7-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L7.POOL87.Q8",
+"type": "trueFalse",
+"text": "في الحالة الآتية: النون الساكنة قبل الحرف المحدد في نموذج تعليمي عند الوصل (ل)، هل الحكم هو الإخفاء الحقيقي؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف ل ليس من حروف هذا الحكم.",
+"topicId": "U5.L7",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L7-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L7.POOL87.Q9",
+"type": "trueFalse",
+"text": "في الحالة الآتية: النون الساكنة قبل الحرف المحدد في نموذج تعليمي عند الوصل (د)، هل الحكم هو الإخفاء الحقيقي؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف د من حروف هذا الحكم.",
+"topicId": "U5.L7",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L7-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L7.POOL87.Q10",
+"type": "trueFalse",
+"text": "في الحالة الآتية: النون الساكنة قبل الحرف المحدد في نموذج تعليمي عند الوصل (ي)، هل الحكم هو الإخفاء الحقيقي؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف ي ليس من حروف هذا الحكم.",
+"topicId": "U5.L7",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L7-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L7.POOL87.Q11",
+"type": "trueFalse",
+"text": "في الحالة الآتية: النون الساكنة قبل الحرف المحدد في نموذج تعليمي عند الوصل (ز)، هل الحكم هو الإخفاء الحقيقي؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف ز من حروف هذا الحكم.",
+"topicId": "U5.L7",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L7-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L7.POOL87.Q12",
+"type": "trueFalse",
+"text": "في الحالة الآتية: النون الساكنة قبل الحرف المحدد في نموذج تعليمي عند الوصل (م)، هل الحكم هو الإخفاء الحقيقي؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف م ليس من حروف هذا الحكم.",
+"topicId": "U5.L7",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L7-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L7.POOL87.Q13",
+"type": "trueFalse",
+"text": "في الحالة الآتية: النون الساكنة قبل الحرف المحدد في نموذج تعليمي عند الوصل (ت)، هل الحكم هو الإخفاء الحقيقي؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف ت من حروف هذا الحكم.",
+"topicId": "U5.L7",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L7-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L7.POOL87.Q14",
+"type": "trueFalse",
+"text": "في الحالة الآتية: النون الساكنة قبل الحرف المحدد في نموذج تعليمي عند الوصل (ء)، هل الحكم هو الإخفاء الحقيقي؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف ء ليس من حروف هذا الحكم.",
+"topicId": "U5.L7",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L7-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L7.POOL87.Q15",
+"type": "trueFalse",
+"text": "في الحالة الآتية: النون الساكنة قبل الحرف المحدد في نموذج تعليمي عند الوصل (ظ)، هل الحكم هو الإخفاء الحقيقي؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف ظ من حروف هذا الحكم.",
+"topicId": "U5.L7",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L7-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L3.POOL87.Q1",
+"type": "trueFalse",
+"text": "في الحالة الآتية: النون الساكنة قبل الحرف المحدد في نموذج تعليمي عند الوصل (ء)، هل الحكم هو الإظهار الحلقي؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف ء من حروف هذا الحكم.",
+"topicId": "U5.L3",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L3-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L3.POOL87.Q2",
+"type": "trueFalse",
+"text": "في الحالة الآتية: النون الساكنة قبل الحرف المحدد في نموذج تعليمي عند الوصل (ب)، هل الحكم هو الإظهار الحلقي؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف ب ليس من حروف هذا الحكم.",
+"topicId": "U5.L3",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L3-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L3.POOL87.Q3",
+"type": "trueFalse",
+"text": "في الحالة الآتية: النون الساكنة قبل الحرف المحدد في نموذج تعليمي عند الوصل (ع)، هل الحكم هو الإظهار الحلقي؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف ع من حروف هذا الحكم.",
+"topicId": "U5.L3",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L3-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L3.POOL87.Q4",
+"type": "trueFalse",
+"text": "في الحالة الآتية: النون الساكنة قبل الحرف المحدد في نموذج تعليمي عند الوصل (ر)، هل الحكم هو الإظهار الحلقي؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف ر ليس من حروف هذا الحكم.",
+"topicId": "U5.L3",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L3-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L3.POOL87.Q5",
+"type": "trueFalse",
+"text": "في الحالة الآتية: النون الساكنة قبل الحرف المحدد في نموذج تعليمي عند الوصل (غ)، هل الحكم هو الإظهار الحلقي؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف غ من حروف هذا الحكم.",
+"topicId": "U5.L3",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L3-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L3.POOL87.Q6",
+"type": "trueFalse",
+"text": "في الحالة الآتية: النون الساكنة قبل الحرف المحدد في نموذج تعليمي عند الوصل (ك)، هل الحكم هو الإظهار الحلقي؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف ك ليس من حروف هذا الحكم.",
+"topicId": "U5.L3",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L3-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L4.POOL87.Q1",
+"type": "trueFalse",
+"text": "في الحالة الآتية: النون الساكنة في آخر كلمة قبل الحرف المحدد في كلمة تالية مع تحقق الشروط وانتفاء الاستثناءات (ي)، هل الحكم هو الإدغام بغنة؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف ي من حروف هذا الحكم.",
+"topicId": "U5.L4",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L4-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L4.POOL87.Q2",
+"type": "trueFalse",
+"text": "في الحالة الآتية: النون الساكنة في آخر كلمة قبل الحرف المحدد في كلمة تالية مع تحقق الشروط وانتفاء الاستثناءات (ر)، هل الحكم هو الإدغام بغنة؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف ر ليس من حروف هذا الحكم.",
+"topicId": "U5.L4",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L4-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L4.POOL87.Q3",
+"type": "trueFalse",
+"text": "في الحالة الآتية: النون الساكنة في آخر كلمة قبل الحرف المحدد في كلمة تالية مع تحقق الشروط وانتفاء الاستثناءات (م)، هل الحكم هو الإدغام بغنة؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف م من حروف هذا الحكم.",
+"topicId": "U5.L4",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L4-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L4.POOL87.Q4",
+"type": "trueFalse",
+"text": "في الحالة الآتية: النون الساكنة في آخر كلمة قبل الحرف المحدد في كلمة تالية مع تحقق الشروط وانتفاء الاستثناءات (ح)، هل الحكم هو الإدغام بغنة؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف ح ليس من حروف هذا الحكم.",
+"topicId": "U5.L4",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L4-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L4.POOL87.Q5",
+"type": "trueFalse",
+"text": "في الحالة الآتية: النون الساكنة في آخر كلمة قبل الحرف المحدد في كلمة تالية مع تحقق الشروط وانتفاء الاستثناءات (ي)، هل الحكم هو الإدغام بغنة؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف ي من حروف هذا الحكم.",
+"topicId": "U5.L4",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L4-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L4.POOL87.Q6",
+"type": "trueFalse",
+"text": "في الحالة الآتية: النون الساكنة في آخر كلمة قبل الحرف المحدد في كلمة تالية مع تحقق الشروط وانتفاء الاستثناءات (ق)، هل الحكم هو الإدغام بغنة؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف ق ليس من حروف هذا الحكم.",
+"topicId": "U5.L4",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L4-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L5.POOL87.Q1",
+"type": "trueFalse",
+"text": "في الحالة الآتية: النون الساكنة في آخر كلمة قبل الحرف المحدد في كلمة تالية مع تحقق الشروط وانتفاء السكت (ل)، هل الحكم هو الإدغام بغير غنة؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف ل من حروف هذا الحكم.",
+"topicId": "U5.L5",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L5-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L5.POOL87.Q2",
+"type": "trueFalse",
+"text": "في الحالة الآتية: النون الساكنة في آخر كلمة قبل الحرف المحدد في كلمة تالية مع تحقق الشروط وانتفاء السكت (ن)، هل الحكم هو الإدغام بغير غنة؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف ن ليس من حروف هذا الحكم.",
+"topicId": "U5.L5",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L5-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L5.POOL87.Q3",
+"type": "trueFalse",
+"text": "في الحالة الآتية: النون الساكنة في آخر كلمة قبل الحرف المحدد في كلمة تالية مع تحقق الشروط وانتفاء السكت (ل)، هل الحكم هو الإدغام بغير غنة؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف ل من حروف هذا الحكم.",
+"topicId": "U5.L5",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L5-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L5.POOL87.Q4",
+"type": "trueFalse",
+"text": "في الحالة الآتية: النون الساكنة في آخر كلمة قبل الحرف المحدد في كلمة تالية مع تحقق الشروط وانتفاء السكت (و)، هل الحكم هو الإدغام بغير غنة؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف و ليس من حروف هذا الحكم.",
+"topicId": "U5.L5",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L5-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L5.POOL87.Q5",
+"type": "trueFalse",
+"text": "في الحالة الآتية: النون الساكنة في آخر كلمة قبل الحرف المحدد في كلمة تالية مع تحقق الشروط وانتفاء السكت (ل)، هل الحكم هو الإدغام بغير غنة؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف ل من حروف هذا الحكم.",
+"topicId": "U5.L5",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L5-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.L5.POOL87.Q6",
+"type": "trueFalse",
+"text": "في الحالة الآتية: النون الساكنة في آخر كلمة قبل الحرف المحدد في كلمة تالية مع تحقق الشروط وانتفاء السكت (ح)، هل الحكم هو الإدغام بغير غنة؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف ح ليس من حروف هذا الحكم.",
+"topicId": "U5.L5",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U5.L5-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U5.BOOK10.POOL99.Q3",
+"type": "singleChoice",
+"text": "ما صفة الغنة في الإخفاء قبل السين كما في الْإِنْسَانُ؟",
+"correctAnswer": "2",
+"explanation": "تبقى مرققة لأن السين مرققة.",
+"topicId": "U5.BOOK10",
+"objective": "ikhfa_tafkhim",
+"difficulty": "intermediate",
+"variantFamily": "review99-U5.BOOK10",
+"status": "draft_pending_book_check",
+"options": [
+{
+"id": "1",
+"text": "مفخمة"
+},
+{
+"id": "2",
+"text": "مرققة"
+}
+]
+},
+{
+"id": "U5.BOOK10.POOL99.Q4",
+"type": "singleChoice",
+"text": "كيف تكون الشفتان عند الإخفاء الشفوي والإقلاب؟",
+"correctAnswer": "2",
+"explanation": "ترك الفرجة أمر محدث، والكز تكلف.",
+"topicId": "U5.BOOK10",
+"objective": "lips",
+"difficulty": "intermediate",
+"variantFamily": "review99-U5.BOOK10",
+"status": "draft_pending_book_check",
+"options": [
+{
+"id": "1",
+"text": "منفرجتين قليلًا"
+},
+{
+"id": "2",
+"text": "منطبقتين دون فرجة ولا كز"
+},
+{
+"id": "3",
+"text": "مضغوطتين بقوة"
+}
+]
+},
+{
+"id": "U5.BOOK10.POOL99.Q5",
+"type": "trueFalse",
+"text": "جعل الفم على هيئة واحدة عند جميع حروف الإخفاء أداء صحيح.",
+"correctAnswer": "false",
+"explanation": "يتهيأ الفم على مخرج الحرف الآتي.",
+"topicId": "U5.BOOK10",
+"objective": "noon_errors",
+"difficulty": "intermediate",
+"variantFamily": "review99-U5.BOOK10",
+"status": "draft_pending_book_check"
+},
+{
+"id": "U5.BOOK10.POOL99.Q6",
+"type": "trueFalse",
+"text": "من الأخطاء إخفاء الميم الساكنة قبل الفاء.",
+"correctAnswer": "true",
+"explanation": "تظهر الميم قبل الفاء والواو.",
+"topicId": "U5.BOOK10",
+"objective": "meem_errors",
+"difficulty": "beginner",
+"variantFamily": "review99-U5.BOOK10",
+"status": "draft_pending_book_check"
+},
+{
+"id": "U5.BOOK10.POOL99.Q7",
+"type": "multipleChoice",
+"text": "اختر من أبرز أخطاء النون الساكنة والتنوين.",
+"correctAnswer": [
+"1",
+"2",
+"3"
+],
+"explanation": "إظهارهما عند الحاء هو الصواب.",
+"topicId": "U5.BOOK10",
+"objective": "noon_errors",
+"difficulty": "intermediate",
+"variantFamily": "review99-U5.BOOK10",
+"status": "draft_pending_book_check",
+"options": [
+{
+"id": "1",
+"text": "إدغامهما في الواو والياء بغير غنة"
+},
+{
+"id": "2",
+"text": "إخفاؤهما عند الغين والخاء"
+},
+{
+"id": "3",
+"text": "تطويل الغنة زيادة عن المطلوب"
+},
+{
+"id": "4",
+"text": "إظهارهما عند الحاء"
+}
+]
+}
+]
+}

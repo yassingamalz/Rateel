@@ -1,4 +1,8 @@
 import 'dart:async';
+
+import '../help/help_host.dart';
+import '../help/lesson_help_pages.dart';
+
 import 'dart:math' as math;
 
 import 'package:flutter_svg/flutter_svg.dart';
@@ -172,7 +176,11 @@ class TestLessonPage extends StatefulWidget {
 }
 
 class _TestLessonPageState extends State<TestLessonPage>
-    with TickerProviderStateMixin {
+    with TickerProviderStateMixin, LessonHelpHost {
+  // Screen 28 (owner r5); not opened by itself inside the daily practice.
+  @override
+  String get helpType => 'test';
+
   final _shell = GlobalKey<LessonShellState>();
   late final _entry = AnimationController(
     vsync: this,
@@ -249,6 +257,9 @@ class _TestLessonPageState extends State<TestLessonPage>
               _applyReviewAids();
             }
           });
+          if (c != null && widget.practice == null) {
+            scheduleFirstHelp(blocked: () => _left || _finishing);
+          }
         });
   }
 
@@ -571,6 +582,15 @@ class _TestLessonPageState extends State<TestLessonPage>
       source: ActivitySource.test,
     );
     if (run.score >= 100) countFullScoreTest(); // M11
+    countGhunnaAnswers(
+      run.content.questions
+          .where(
+            (q) =>
+                run.results[q.id] == true &&
+                (aboutGhunna(q.text) || aboutGhunna(q.explanation)),
+          )
+          .length,
+    ); // M07
     final choice =
         await _shell.currentState?.finish(
           LessonEndResult(
@@ -635,17 +655,25 @@ class _TestLessonPageState extends State<TestLessonPage>
       builder: (context, _) {
         final light = Curves.easeInOut.transform(_theme.value);
         final run = _run;
-        return LessonShell(
+        final shell = LessonShell(
           key: _shell,
           step: (widget.practice?.offset ?? 0) + (run?.answered ?? 0),
           total: widget.practice?.total ?? run?.total ?? 1,
           light: light,
           onBack: () => _leave(false),
           onRestart: _restart,
+          onHelp: run == null ? null : openHelp,
+          onSystemBack: helpHandlesBack,
           child: LayoutBuilder(
             builder: (context, box) =>
                 _page(box, LessonPal(light), box.maxHeight / 100),
           ),
+        );
+        return withHelp(
+          shell,
+          testHelpPages(run?.total ?? 10),
+          light,
+          nextTop: testHelpNextTop,
         );
       },
     );
@@ -1023,20 +1051,31 @@ class _TestLessonPageState extends State<TestLessonPage>
           left: u * (TestMetrics.pillLeft + TestMetrics.pillW + 3),
           top: u * (TestMetrics.qCy - 4),
           height: u * 8,
-          child: Align(
-            alignment: Alignment.centerRight,
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              alignment: Alignment.centerRight,
-              child: Text.rich(
+          // Long questions (content bank, up to ~140 letters) wrap on two
+          // lines at 75 % instead of shrinking on one (2026-11-30).
+          child: Builder(
+            builder: (context) {
+              final long = q.text.length > 55;
+              final k = long ? 0.75 : 1.0;
+              final text = Text.rich(
                 TextSpan(
                   children: [
                     TextSpan(text: q.text),
+                    // Bank question not approved yet (review builds).
+                    if (run.content.drafts.contains(q.id))
+                      TextSpan(
+                        text: '  مسودة',
+                        style: readex(
+                          u * TestMetrics.qSize * 0.7,
+                          weight: 600,
+                          color: p.c(RateelColors.gold, RateelLight.goldDeep),
+                        ),
+                      ),
                     if (q.type == QuestionType.multiple)
                       TextSpan(
                         text: ' (اختر أكثر من إجابة)',
                         style: readex(
-                          u * TestMetrics.qSize * 0.92,
+                          u * TestMetrics.qSize * 0.92 * k,
                           weight: 400,
                           color: ink.withValues(alpha: 0.85),
                         ),
@@ -1044,14 +1083,30 @@ class _TestLessonPageState extends State<TestLessonPage>
                   ],
                 ),
                 textDirection: TextDirection.rtl,
-                maxLines: 1,
-                style: readex(
-                  u * TestMetrics.qSize,
-                  weight: 600,
-                  color: ink,
-                ).copyWith(height: 1.3, shadows: p.t > 0.5 ? null : _shadow(u)),
-              ),
-            ),
+                textAlign: TextAlign.right,
+                maxLines: long ? 2 : 1,
+                overflow: long ? TextOverflow.ellipsis : null,
+                style:
+                    readex(
+                      u * TestMetrics.qSize * k,
+                      weight: 600,
+                      color: ink,
+                    ).copyWith(
+                      height: long ? 1.22 : 1.3,
+                      shadows: p.t > 0.5 ? null : _shadow(u),
+                    ),
+              );
+              return Align(
+                alignment: Alignment.centerRight,
+                child: long
+                    ? text
+                    : FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerRight,
+                        child: text,
+                      ),
+              );
+            },
           ),
         ),
         Positioned(

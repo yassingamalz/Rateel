@@ -52,10 +52,10 @@ const shots = [
   ['25', '25', 'Test: risultati (superato)', T + '&testState=results'],
   ['25f', '25', 'Test: non superato', T + '&testState=fail'],
   ['25d', '25', 'Test: dettagli delle risposte', T + '&testState=details'],
-  ['22', '22', 'Ascolto: ascolto del versetto', 'lessons=1,1&openLesson=0&listenAt=0.6'],
-  ['22q', '22', 'Ascolto: domanda', 'lessons=1,1&openLesson=1&listenQ=0'],
-  ['22ok', '22', 'Ascolto: risposta giusta', 'lessons=1,1&openLesson=1&listenQ=0&listenPick=0&listenState=ok'],
-  ['22ko', '22', 'Ascolto: risposta sbagliata', 'lessons=1,1&openLesson=1&listenQ=0&listenPick=1&listenState=ko'],
+  ['22', '22', 'Ascolto: ascolto del versetto', 'lessons=2,1&openLesson=0&listenAt=0.6'],
+  ['22q', '22', 'Ascolto: domanda', 'lessons=2,1&openLesson=1&listenQ=0'],
+  ['22ok', '22', 'Ascolto: risposta giusta', 'lessons=2,1&openLesson=1&listenQ=0&listenPick=0&listenState=ok'],
+  ['22ko', '22', 'Ascolto: risposta sbagliata', 'lessons=2,1&openLesson=1&listenQ=0&listenPick=1&listenState=ko'],
   ['24', '24', 'Fine lezione: 3 stelle', T + '&end=3'],
   ['24b', '24', 'Fine lezione: 2 stelle', T + '&end=2'],
   ['24c', '24', 'Fine lezione: 1 stella', T + '&end=1'],
@@ -98,7 +98,7 @@ const profile = JSON.stringify({ onboarded: true, name: 'Yassin', avatar: 5, lev
       const ctx = await browser.newContext({ viewport: { width: 884, height: 411 }, deviceScaleFactor: DPR, hasTouch: true });
       if (!o.fresh) {
         await ctx.addInitScript((p) => {
-          try { localStorage.setItem('flutter.profile.v1', JSON.stringify(p)); localStorage.setItem('flutter.help.seen.v1', '["reading"]'); } catch (e) {}
+          try { localStorage.setItem('flutter.profile.v1', JSON.stringify(p)); localStorage.setItem('flutter.help.seen.v1', '["reading","video","test","listen","practice"]'); } catch (e) {}
         }, profile);
       }
       const page = await ctx.newPage();

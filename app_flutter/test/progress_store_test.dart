@@ -25,8 +25,8 @@ void main() {
     coursesProgress.current = 1;
     coursesProgress.bars[0] = 1;
     coursesProgress.bars[1] = 0.25;
-    unitsProgressOf(1).current = 1;
-    unitsProgressOf(1).progress[1] = 0.5;
+    unitsProgressOf(2).current = 1;
+    unitsProgressOf(2).progress[1] = 0.5;
     setLessonsDone(unit0, 2);
 
     final raw = jsonEncode(ProgressStore.snapshot());
@@ -38,10 +38,38 @@ void main() {
     expect(coursesProgress.current, 1);
     expect(coursesProgress.bars[0], 1);
     expect(coursesProgress.bars[1], 0.25);
-    expect(unitsProgressOf(1).current, 1);
-    expect(unitsProgressOf(1).progress[1], 0.5);
+    expect(unitsProgressOf(2).current, 1);
+    expect(unitsProgressOf(2).progress[1], 0.5);
     expect(lessonsDone(unit0), 2);
   });
+
+  test(
+    'progress saved before «لام التعريف» moved second follows its course',
+    () {
+      ProgressStore.restore({
+        'course': 1, // «النون والميم المشددتان» in the old order
+        'suggested': 3,
+        'bars': [1, 0.5, 0, 0.25],
+        'units': {
+          '1': {
+            'current': 1,
+            'progress': [1, 0.5],
+          },
+        },
+      });
+      expect(courses[coursesProgress.current].title, 'النون والميم المشددتان');
+      expect(
+        courses[coursesProgress.suggested!].title,
+        'النون الساكنة والتنوين',
+      );
+      expect(coursesProgress.bars[0], 1);
+      expect(coursesProgress.bars[2], 0.5);
+      expect(coursesProgress.bars[4], 0.25);
+      expect(unitsProgressOf(2).current, 1);
+      expect(unitsProgressOf(2).progress[1], 0.5);
+      expect(ProgressStore.snapshot()['order'], courseOrderVersion);
+    },
+  );
 
   test('saved values that no longer fit the data are dropped or clamped', () {
     final unit0 = unitsOf(0)[0].id;
@@ -78,7 +106,7 @@ void main() {
 
   test('reset clears the saved progress too', () async {
     SharedPreferences.setMockInitialValues({
-      'progress.v1': jsonEncode({'course': 1}),
+      'progress.v1': jsonEncode({'order': courseOrderVersion, 'course': 1}),
     });
     await ProgressStore.load();
     expect(coursesProgress.current, 1);

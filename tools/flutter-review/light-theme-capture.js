@@ -9,11 +9,11 @@ const all={
  '10-test':['lessons=0,4&openLesson=0&testQ=3&testPick=1',7000],
  '11-leaderboard':['section=3',7000],'12-challenges':['challenges=1&chalDone=3&streak=4',7000],
  '14-coming-soon':['section=1',7000],
- '22-listening':['lessons=1,1&openLesson=0&listenAt=0.6',8000],
- '23-settings':['section=6',7000],'24-end':['lessons=1,1&openLesson=0&listenAt=0.6&end=3',9000],
+ '22-listening':['lessons=2,1&openLesson=0&listenAt=0.6',8000],
+ '23-settings':['section=6',7000],'24-end':['lessons=2,1&openLesson=0&listenAt=0.6&end=3',9000],
  '27-badges':['section=4',7000],'28-help':['lessons=0,1&openLesson=0&help=1',8000],
  '29-profile':['profile=1',7000],'30-onboarding':['onboarding=1',8000],
- '31-practice':['section=2',7000],'31-reminder':['lessons=1,1&lessonDone=2&openLesson=1&remind=1',9000],
+ '31-practice':['section=2',7000],'31-reminder':['lessons=2,1&lessonDone=2&openLesson=1&remind=1',9000],
 };
 const pick=process.argv[3]?process.argv[3].split(','):Object.keys(all);
 const b=await chromium.launch();

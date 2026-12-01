@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kReleaseMode;
 import 'package:flutter/scheduler.dart' show timeDilation;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
@@ -12,6 +13,7 @@ import 'gamification/progress_rewards.dart';
 import 'challenges/challenge_data.dart';
 import 'coming_soon/coming_soon_screen.dart';
 import 'core/app_settings.dart';
+import 'core/phone_frame.dart';
 import 'core/progress_store.dart';
 import 'core/user_profile.dart';
 import 'practice/practice_screen.dart';
@@ -41,12 +43,22 @@ import 'lessons/test_lesson_page.dart';
 import 'lessons/video_lesson_page.dart';
 import 'units/unit_data.dart';
 import 'core/review.dart';
+import 'core/reminders.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   // Review aid: `?slow=10` (web) plays every animation 10× slower.
   final slow = double.tryParse(reviewParams['slow'] ?? '');
   if (slow != null && slow > 0) timeDilation = slow;
+  // Image weight study (BACKLOG): `?imgLog=1` in a profile / debug build logs
+  // every painted image with its decoded and its on-screen size (pixels).
+  if (!kReleaseMode && reviewParams['imgLog'] == '1') {
+    debugOnPaintImage = (i) => debugPrint(
+      'IMG|${i.source}|${i.imageSize.width.round()}x'
+      '${i.imageSize.height.round()}|${i.displaySize.width.round()}x'
+      '${i.displaySize.height.round()}',
+    );
+  }
   // Review aid: `?complete=0` plays the completion of course 0 on start
   // (the lesson flow sets this when screens 05–07 exist).
   courseCompleted.value = int.tryParse(
@@ -124,7 +136,7 @@ Future<void> main() async {
   testStartState = q['testState'];
   testStartRight = int.tryParse(q['testRight'] ?? '');
   // Review aids (screen 22): `?listenQ=2&listenPick=0&listenState=ok|ko`,
-  // `?listenAt=0.4` (with `?lessons=1,2&openLesson=0`).
+  // `?listenAt=0.4` (with `?lessons=2,1&openLesson=0`).
   listenStartQuestion = int.tryParse(q['listenQ'] ?? '') ?? 0;
   listenStartPick = int.tryParse(q['listenPick'] ?? '');
   listenStartState = q['listenState'];
@@ -225,6 +237,8 @@ Future<void> _initialize(BuildContext context) async {
   // Badges and achievements follow the progress (streak loaded now).
   updateRewardsFromProgress();
   await HelpStore.load();
+  // Phone reminders of the practice (31) and the challenges (12), r3.
+  await Reminders.init();
   // Review aid (screen 23): `?textScale=1.2` tries the text size setting.
   final ts = double.tryParse(reviewParams['textScale'] ?? '');
   if (ts != null) AppSettings.textScale.value = ts;
@@ -268,7 +282,8 @@ class RateelApp extends StatelessWidget {
                 .copyWith(textScaler: TextScaler.linear(scale)),
             child: Directionality(
               textDirection: TextDirection.rtl,
-              child: child!,
+              // Tablets: the phone's shape, centred (owner r6).
+              child: PhoneFrame(child: child!),
             ),
           ),
         ),
@@ -290,7 +305,41 @@ class _RootState extends State<_Root> {
   late bool _onboarding = UserProfile.review || !UserProfile.onboarded.value;
 
   // Back to the front after midnight: today's challenges start again (E2).
-  final _life = AppLifecycleListener(onResume: syncChallengeDay);
+  // Leaving or coming back plans the phone reminders again (r3).
+  final _life = AppLifecycleListener(
+    onResume: () {
+      syncChallengeDay();
+      Reminders.reschedule();
+    },
+    onPause: Reminders.reschedule,
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    // A notification that started the app opens its activity.
+    if (!_onboarding) {
+      WidgetsBinding.instance.addPostFrameCallback(
+        (_) => Reminders.openPending(),
+      );
+    }
+  }
+
+  /// End of the first start (owner r3: the permission is asked here, after
+  /// the daily goal). Refused: the reminder switch of 23 turns off.
+  Future<void> _onboarded() async {
+    setState(() => _onboarding = false);
+    if (UserProfile.review) return;
+    // Intermediate / advanced: the suggested course opens beside the path.
+    final s = suggestedCourseFor(UserProfile.level.value);
+    if (s != null && s > coursesProgress.current) {
+      coursesProgress.suggested = s;
+      ProgressStore.save();
+    }
+    if (!await Reminders.requestPermission()) {
+      AppSettings.reminder.value = false;
+    }
+  }
 
   @override
   void dispose() {
@@ -304,7 +353,7 @@ class _RootState extends State<_Root> {
     child: _onboarding
         ? OnboardingScreen(
             key: const ValueKey('onboarding'),
-            onDone: () => setState(() => _onboarding = false),
+            onDone: _onboarded,
           )
         : const _Home(key: ValueKey('home')),
   );

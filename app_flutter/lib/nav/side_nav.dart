@@ -564,13 +564,10 @@ class _SideNavScaffoldState extends State<SideNavScaffold>
 
   Widget _icon(_Geometry g, double t, int i, double active) {
     final activeness = (1 - (active - i).abs()).clamp(0.0, 1.0);
-    // Idle icons shift right/down to leave room for their count bubble; the
-    // settings gear has no bubble and stays centred in its tile.
-    final railC =
-        g.railCenter(i.toDouble()) +
-        (navItems[i].count == null
-            ? Offset.zero
-            : Offset(g.u * 0.95, g.u * 0.5) * (1 - activeness));
+    // Every icon sits in the centre of its tile (owner 2026-12-01: the idle
+    // ones were shifted right/down for the reference's count bubbles, which
+    // are gone since only real counts are shown).
+    final railC = g.railCenter(i.toDouble());
     final c = Offset.lerp(railC, g.rowIconCenter(i.toDouble()), t)!;
     final size = lerpDouble(
       g.u * 6.8,
@@ -603,17 +600,19 @@ class _SideNavScaffoldState extends State<SideNavScaffold>
   }
 
   Widget _bubble(_Geometry g, double t, int i, double active) {
-    final item = navItems[i];
     // «التدريب» (screen 31, owner Q12): «1» while today's practice is not
     // done, no bubble after.
     // «الإنجازات» (E1, owner 2026-11-30): the number of earned badges, no
     // bubble before the first one.
     final earned = earnedBadgeCount.value;
+    // The other counts were the reference's demo values: no bubble (owner,
+    // decision page r2, 2026-11-30: «keep only the real counts»). Their
+    // `count` keeps the layout of a tile with a bubble slot.
     final count = i == practiceSection
         ? (PracticeStore.doneToday ? null : 1)
         : i == achievementsSection
         ? (earned > 0 ? earned : null)
-        : item.count;
+        : null;
     if (count == null) return const SizedBox.shrink();
     final threeDigits = count >= 100;
     final activeness = (1 - (active - i).abs()).clamp(0.0, 1.0);

@@ -104,8 +104,9 @@ void main() {
     for (var i = 0; i < 10; i++) {
       await settle(tester);
     }
-    // Course 2 is now in progress: tapping it no longer asks to finish course 1.
-    await tester.tap(find.text('النون والميم المشددتان'));
+    // Course 2 («لام التعريف», owner r5) is now in progress: tapping it no
+    // longer asks to finish course 1.
+    await tester.tap(find.text('لام التعريف'));
     await settle(tester);
     expect(find.textContaining('أولًا'), findsNothing);
     // It opens the units screen (05).

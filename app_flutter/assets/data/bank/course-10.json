@@ -1,0 +1,453 @@
+{
+"course": 10,
+"title": "القلقلة",
+"questions": [
+{
+"id": "U3.L8.Q1",
+"type": "singleChoice",
+"text": "أي حرف في خَوْفٍ حرف لين؟",
+"correctAnswer": "1",
+"explanation": "الصفير في الصاد والزاي والسين. والقلقلة في قطب جد عند سكون الحرف. وحرفا اللين الواو والياء الساكنتان المفتوح ما قبلهما.",
+"topicId": "U3.L8",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الواو"
+},
+{
+"id": "2",
+"text": "الخاء"
+},
+{
+"id": "3",
+"text": "الفاء"
+}
+]
+},
+{
+"id": "U3.L8.Q2",
+"type": "singleChoice",
+"text": "ما حروف الصفير؟",
+"correctAnswer": "2",
+"explanation": "الصاد والزاي والسين؛ الصفير في ص ز س، والقلقلة في قطب جد عند سكون الحرف، واللين في الواو والياء الساكنتين بعد فتح.",
+"topicId": "U3.L8",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الميم والنون"
+},
+{
+"id": "2",
+"text": "الصاد والزاي والسين"
+},
+{
+"id": "3",
+"text": "القاف والطاء والباء"
+}
+]
+},
+{
+"id": "U3.L8.Q3",
+"type": "singleChoice",
+"text": "ما مجموعة حروف القلقلة؟",
+"correctAnswer": "1",
+"explanation": "قطب جد؛ الصفير في ص ز س، والقلقلة في قطب جد عند سكون الحرف، واللين في الواو والياء الساكنتين بعد فتح.",
+"topicId": "U3.L8",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "قطب جد"
+},
+{
+"id": "2",
+"text": "خص ضغط قظ"
+},
+{
+"id": "3",
+"text": "لن عمر"
+}
+]
+},
+{
+"id": "U3.L8.Q4",
+"type": "singleChoice",
+"text": "متى تظهر القلقلة في أصل الحكم؟",
+"correctAnswer": "3",
+"explanation": "عند سكون حرف القلقلة؛ الصفير في ص ز س، والقلقلة في قطب جد عند سكون الحرف، واللين في الواو والياء الساكنتين بعد فتح.",
+"topicId": "U3.L8",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "عند كل حركة"
+},
+{
+"id": "2",
+"text": "عند حرف مد فقط"
+},
+{
+"id": "3",
+"text": "عند سكون حرف القلقلة"
+}
+]
+},
+{
+"id": "U3.L8.Q5",
+"type": "singleChoice",
+"text": "ما حرف اللين في خوف؟",
+"correctAnswer": "2",
+"explanation": "الواو؛ الصفير في ص ز س، والقلقلة في قطب جد عند سكون الحرف، واللين في الواو والياء الساكنتين بعد فتح.",
+"topicId": "U3.L8",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الخاء"
+},
+{
+"id": "2",
+"text": "الواو"
+},
+{
+"id": "3",
+"text": "الفاء"
+}
+]
+},
+{
+"id": "U3.L8.Q6",
+"type": "singleChoice",
+"text": "هل ينبغي إضافة حركة كاملة إلى حرف القلقلة؟",
+"correctAnswer": "1",
+"explanation": "لا؛ الصفير في ص ز س، والقلقلة في قطب جد عند سكون الحرف، واللين في الواو والياء الساكنتين بعد فتح.",
+"topicId": "U3.L8",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "لا"
+},
+{
+"id": "2",
+"text": "نعم دائمًا"
+},
+{
+"id": "3",
+"text": "تضاف ألف"
+}
+]
+},
+{
+"id": "U3.L8.M.I1",
+"type": "multipleChoice",
+"text": "اختر حروف القلقلة.",
+"correctAnswer": [
+"1",
+"2",
+"3",
+"4",
+"5"
+],
+"explanation": "تجمع في قطب جد.",
+"topicId": "U3.L8",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "ق"
+},
+{
+"id": "2",
+"text": "ط"
+},
+{
+"id": "3",
+"text": "ب"
+},
+{
+"id": "4",
+"text": "ج"
+},
+{
+"id": "5",
+"text": "د"
+},
+{
+"id": "6",
+"text": "ر"
+}
+]
+},
+{
+"id": "U3.L8.POOL75.Q1",
+"type": "singleChoice",
+"text": "أي حرف يجتمع فيه الاستعلاء والصفير؟",
+"correctAnswer": "2",
+"explanation": "الإجابة الصحيحة: الصاد.",
+"topicId": "U3.L8",
+"objective": "articulation_attribute_recognition",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الزاي"
+},
+{
+"id": "2",
+"text": "الصاد"
+},
+{
+"id": "3",
+"text": "السين"
+}
+]
+},
+{
+"id": "U3.L8.POOL75.Q2",
+"type": "singleChoice",
+"text": "أي حرف من حروف القلقلة؟",
+"correctAnswer": "1",
+"explanation": "الإجابة الصحيحة: الطاء.",
+"topicId": "U3.L8",
+"objective": "articulation_attribute_recognition",
+"difficulty": "intermediate",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "الطاء"
+},
+{
+"id": "2",
+"text": "الظاء"
+},
+{
+"id": "3",
+"text": "الضاد"
+}
+]
+},
+{
+"id": "U3.L8.POOL75.Q3",
+"type": "trueFalse",
+"text": "تضاف حركة كاملة بعد حرف القلقلة الساكن.",
+"correctAnswer": "false",
+"explanation": "الإجابة: خطأ.",
+"topicId": "U3.L8",
+"objective": "articulation_attribute_recognition",
+"difficulty": "basic",
+"status": "editorial_draft"
+},
+{
+"id": "U3.L8.POOL75.Q4",
+"type": "singleChoice",
+"text": "أي تركيب يضم حرف لين؟",
+"correctAnswer": "2",
+"explanation": "الإجابة الصحيحة: خَوْف.",
+"topicId": "U3.L8",
+"objective": "articulation_attribute_recognition",
+"difficulty": "basic",
+"status": "editorial_draft",
+"options": [
+{
+"id": "1",
+"text": "بِي"
+},
+{
+"id": "2",
+"text": "خَوْف"
+},
+{
+"id": "3",
+"text": "بُو"
+}
+]
+},
+{
+"id": "U3.L8.POOL86.S1",
+"type": "trueFalse",
+"text": "الحرف ق من حروف القلقلة.",
+"correctAnswer": "true",
+"explanation": "حروف القلقلة مجموعة في قطب جد.",
+"topicId": "U3.L8",
+"objective": "alphabet_membership",
+"difficulty": "basic",
+"variantFamily": "U3.L8-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U3.L8.POOL86.S2",
+"type": "trueFalse",
+"text": "الحرف ط من حروف القلقلة.",
+"correctAnswer": "true",
+"explanation": "حروف القلقلة مجموعة في قطب جد.",
+"topicId": "U3.L8",
+"objective": "alphabet_membership",
+"difficulty": "basic",
+"variantFamily": "U3.L8-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U3.L8.POOL86.S3",
+"type": "trueFalse",
+"text": "الحرف ب من حروف القلقلة.",
+"correctAnswer": "true",
+"explanation": "حروف القلقلة مجموعة في قطب جد.",
+"topicId": "U3.L8",
+"objective": "alphabet_membership",
+"difficulty": "basic",
+"variantFamily": "U3.L8-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U3.L8.POOL86.S4",
+"type": "trueFalse",
+"text": "الحرف ج من حروف القلقلة.",
+"correctAnswer": "true",
+"explanation": "حروف القلقلة مجموعة في قطب جد.",
+"topicId": "U3.L8",
+"objective": "alphabet_membership",
+"difficulty": "basic",
+"variantFamily": "U3.L8-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U3.L8.POOL86.S5",
+"type": "trueFalse",
+"text": "الحرف د من حروف القلقلة.",
+"correctAnswer": "true",
+"explanation": "حروف القلقلة مجموعة في قطب جد.",
+"topicId": "U3.L8",
+"objective": "alphabet_membership",
+"difficulty": "basic",
+"variantFamily": "U3.L8-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U3.L8.POOL87.Q1",
+"type": "trueFalse",
+"text": "في الحالة الآتية: الحرف الساكن المستقل غير المدغم في نموذج تعليمي (ق)، هل الحكم هو القلقلة؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف ق من حروف هذا الحكم.",
+"topicId": "U3.L8",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U3.L8-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U3.L8.POOL87.Q2",
+"type": "trueFalse",
+"text": "في الحالة الآتية: الحرف الساكن المستقل غير المدغم في نموذج تعليمي (ك)، هل الحكم هو القلقلة؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف ك ليس من حروف هذا الحكم.",
+"topicId": "U3.L8",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U3.L8-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U3.L8.POOL87.Q3",
+"type": "trueFalse",
+"text": "في الحالة الآتية: الحرف الساكن المستقل غير المدغم في نموذج تعليمي (ب)، هل الحكم هو القلقلة؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف ب من حروف هذا الحكم.",
+"topicId": "U3.L8",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U3.L8-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U3.L8.POOL87.Q4",
+"type": "trueFalse",
+"text": "في الحالة الآتية: الحرف الساكن المستقل غير المدغم في نموذج تعليمي (ظ)، هل الحكم هو القلقلة؟",
+"correctAnswer": "false",
+"explanation": "لا، الحرف ظ ليس من حروف هذا الحكم.",
+"topicId": "U3.L8",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U3.L8-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U3.L8.POOL87.Q5",
+"type": "trueFalse",
+"text": "في الحالة الآتية: الحرف الساكن المستقل غير المدغم في نموذج تعليمي (د)، هل الحكم هو القلقلة؟",
+"correctAnswer": "true",
+"explanation": "نعم، الحرف د من حروف هذا الحكم.",
+"topicId": "U3.L8",
+"objective": "letter_rule_membership",
+"difficulty": "basic",
+"variantFamily": "U3.L8-membership",
+"status": "editorial_draft"
+},
+{
+"id": "U3.L8.QLQ.POOL99.Q3",
+"type": "trueFalse",
+"text": "يزيد التشديد وضوح القلقلة عند الوقف، فالقلقلة في الْحَجِّ أوضح منها في بَهِيجٍ.",
+"correctAnswer": "false",
+"explanation": "لا أثر للتشديد؛ القلقلة للحرف الثاني، فهما سواء.",
+"topicId": "U3.L8.QLQ",
+"objective": "qalqala_level",
+"difficulty": "advanced",
+"variantFamily": "review99-U3.L8.QLQ",
+"status": "draft_pending_book_check"
+},
+{
+"id": "U3.L8.QLQ.POOL99.Q4",
+"type": "trueFalse",
+"text": "لا يقلقل حرف القلقلة إذا أدغم في مثله أو مجانسه نحو قَدْ دَخَلُوا.",
+"correctAnswer": "true",
+"explanation": "لو قلقل لانفك الإدغام.",
+"topicId": "U3.L8.QLQ",
+"objective": "qalqala_level",
+"difficulty": "intermediate",
+"variantFamily": "review99-U3.L8.QLQ",
+"status": "draft_pending_book_check"
+},
+{
+"id": "U3.L8.QLQ.POOL99.Q5",
+"type": "singleChoice",
+"text": "ما مراتب القلقلة؟",
+"correctAnswer": "1",
+"explanation": "كبرى عند الوقف، وصغرى وسط الكلمة أو الكلام.",
+"topicId": "U3.L8.QLQ",
+"objective": "qalqala_level",
+"difficulty": "beginner",
+"variantFamily": "review99-U3.L8.QLQ",
+"status": "draft_pending_book_check",
+"options": [
+{
+"id": "1",
+"text": "مرتبتان: كبرى وصغرى"
+},
+{
+"id": "2",
+"text": "ثلاث مراتب"
+},
+{
+"id": "3",
+"text": "مرتبة واحدة"
+}
+]
+},
+{
+"id": "U3.L8.QLQ.POOL99.Q6",
+"type": "trueFalse",
+"text": "تتحقق القلقلة في حرف القلقلة المتحرك.",
+"correctAnswer": "false",
+"explanation": "القلقلة عند السكون.",
+"topicId": "U3.L8.QLQ",
+"objective": "qalqala_level",
+"difficulty": "beginner",
+"variantFamily": "review99-U3.L8.QLQ",
+"status": "draft_pending_book_check"
+}
+]
+}

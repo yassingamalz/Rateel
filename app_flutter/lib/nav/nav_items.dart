@@ -19,7 +19,9 @@ class NavItem {
 /// Six sections, same order in the closed rail and the open menu (owner, 2026-11-20),
 /// plus the settings gear at the bottom (screen 23, owner 2026-11-25: the rail
 /// scrolls when it does not fit).
-/// Counts are the demo values from the references until real data is wired.
+/// Counts: only «التدريب» (practice of today left) and «الإنجازات» (earned
+/// badges) show a bubble; the other values are the references' demo numbers,
+/// kept only as «this tile has a bubble slot» for the layout (owner, r2).
 const navItems = <NavItem>[
   NavItem(label: 'الدروس', icon: 'assets/ui/nav/lessons.svg', count: 30),
   NavItem(label: 'القرآن', icon: 'assets/ui/nav/quran.svg', count: 114),
