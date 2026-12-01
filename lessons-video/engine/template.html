@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Rateel morph lesson</title>
+<style>
+@font-face { font-family: Kufi; src: url(fonts/noto-kufi-arabic-400.woff2); font-weight: 400; }
+@font-face { font-family: Kufi; src: url(fonts/noto-kufi-arabic-600.woff2); font-weight: 600; }
+@font-face { font-family: Kufi; src: url(fonts/noto-kufi-arabic-700.woff2); font-weight: 700; }
+@font-face { font-family: AQ; src: url(fonts/amiri-quran-arabic.woff2); }
+:root { --gold: #F7BC15; --gold2: #FFD95A; --goldd: #B5850A; --cream: #F6EBCB; --g0: #02271E; --g1: #043226; --dim: #9fb8ad; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1280px; height: 720px; overflow: hidden; background: var(--g0); }
+body { font-family: Kufi, sans-serif; color: var(--cream); position: relative; }
+.abs { position: absolute; }
+#bg0, #bg1 { position: absolute; inset: -40px; background-size: cover; background-position: center; will-change: opacity; }
+#shade { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(2,34,26,.35), rgba(1,18,14,.82)); }
+#ribbon { position: absolute; left: 0; top: 0; }
+.glass { position: absolute; border: 1.5px solid rgba(247,188,21,.55); background: linear-gradient(160deg, rgba(10,70,52,.62), rgba(3,34,26,.72));
+  box-shadow: 0 0 40px rgba(247,188,21,.10), inset 0 1px 0 rgba(255,230,160,.18); }
+.layer { position: absolute; inset: 0; pointer-events: none; }
+.t { position: absolute; white-space: nowrap; transform-origin: 50% 50%; }
+.c { left: 0; right: 0; text-align: center; }
+.chip { position: absolute; left: 50%; top: 34px; height: 44px; padding: 0 26px; border-radius: 22px; transform: translateX(-50%);
+  border: 1.5px solid rgba(247,188,21,.7); background: rgba(4,40,31,.8); color: var(--gold2); font: 600 21px/42px Kufi; white-space: nowrap; }
+#cap { position: absolute; left: 90px; right: 90px; bottom: 26px; height: 58px; border-radius: 29px; background: rgba(2,24,18,.72);
+  border: 1px solid rgba(247,188,21,.25); text-align: center; font: 400 23px/56px Kufi; white-space: nowrap; overflow: hidden; }
+#cap span { transition: none; }
+.q { font-family: AQ, serif; }
+.gold { color: var(--gold); }
+.bullet { display: inline-block; width: 12px; height: 12px; border-radius: 6px; background: var(--gold); margin-left: 16px; vertical-align: middle; box-shadow: 0 0 10px var(--gold); }
+.num { display: inline-block; width: 40px; height: 40px; border-radius: 20px; border: 1.5px solid var(--gold); color: var(--gold2);
+  font: 600 20px/38px Kufi; text-align: center; margin-left: 16px; vertical-align: middle; }
+.lchip { position: absolute; width: 92px; height: 92px; border-radius: 46px; border: 1.5px solid rgba(247,188,21,.75);
+  background: radial-gradient(circle at 50% 35%, rgba(30,110,80,.9), rgba(3,40,30,.95)); text-align: center; font: 52px/96px AQ; color: var(--gold2);
+  box-shadow: 0 0 24px rgba(247,188,21,.25); }
+.pill { position: absolute; height: 64px; border-radius: 32px; border: 1.5px solid rgba(247,188,21,.6); background: rgba(4,44,33,.85);
+  font: 600 24px/62px Kufi; text-align: center; white-space: nowrap; padding: 0 28px; }
+.bar { position: absolute; height: 26px; border-radius: 13px; background: linear-gradient(90deg, var(--goldd), var(--gold), var(--gold2)); box-shadow: 0 0 18px rgba(247,188,21,.35); }
+.bart { position: absolute; height: 26px; border-radius: 13px; background: rgba(43,71,61,.8); }
+svg.glyph { position: absolute; left: 0; top: 0; overflow: visible; }
+</style>
+</head>
+<body>
+<div id="bg0"></div><div id="bg1"></div><div id="shade"></div>
+<svg id="ribbon" width="1280" height="720"></svg>
+<div id="heroA" class="glass"></div><div id="heroB" class="glass"></div><div id="heroC" class="glass"></div>
+<div id="layers"></div>
+<svg id="morph" class="glyph" width="1280" height="720"></svg>
+<svg id="motif" class="glyph" width="1280" height="720"></svg>
+<div id="chip" class="chip"></div><div id="chip2" class="chip"></div>
+<div id="cap"></div>
+<script src="vendor/flubber.min.js"></script>
+<script>
+const D = __DATA__;
+const TL = D.TL;
+// ---------------------------------------------------------------- helpers
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => (x = clamp(x), x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+const eout = x => 1 - Math.pow(1 - clamp(x), 3);
+const lerp = (a, b, k) => a + (b - a) * k;
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const $ = id => document.getElementById(id);
+const el = (tag, cls, html, parent) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; (parent || document.body).appendChild(e); return e; };
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const arNum = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+// appear: opacity / rise / blur from time a (0.5 s), optional exit at b
+function appear(e, t, a, b, dy = 14) {
+  const i = eout(seg(t, a, a + .5)), o = b == null ? 1 : 1 - seg(t, b, b + .4);
+  const k = Math.min(i, o);
+  e.style.opacity = k.toFixed(3);
+  e.style.filter = k > .99 ? 'none' : `blur(${((1 - k) * 8).toFixed(1)}px)`;
+  e.style.transform = (e._base || '') + ` translateY(${((1 - i) * dy).toFixed(1)}px)`;
+}
+function stepAt(t) { let k = 0; while (k + 1 < TL.length && TL[k + 1].start <= t) k++; return k; }
+
+// ---------------------------------------------------------------- layouts of the hero glass (centre x, y, w, h, radius)
+const R = (x, y, w, h, r, o = 1) => ({ x, y, w, h, r, o });
+function heroLayout(s) {
+  const n = (s.items || s.points || s.levels || []).length;
+  switch (s.type) {
+    case 'intro': return [R(640, 420, 560, 6, 3), R(640, 420, 560, 6, 3, 0), R(640, 420, 560, 6, 3, 0)];
+    case 'definition': return [R(640, 410, 920, s.note ? 230 : 180, 30), R(640, 410, 920, 180, 30, 0), R(640, 410, 920, 180, 30, 0)];
+    case 'points': { const h = 70 + n * 72; return [R(640, 380, 940, h, 30), R(640, 380, 940, h, 30, 0), R(640, 380, 940, h, 30, 0)]; }
+    case 'letters': { const rows = s.letters.length > 8 ? 2 : 1; const h = rows * 112 + 50; const w = Math.min(8, s.letters.length) * 112 + 70;
+      return [R(640, 360, Math.max(w, 300), h, h / 2), R(640, 360, w, h, h / 2, 0), R(640, 360, w, h, h / 2, 0)]; }
+    case 'split': case 'transform': return [R(640, 370, 780, 340, 170), R(640, 370, 780, 340, 170, 0), R(640, 370, 780, 340, 170, 0)];
+    case 'compare': { const m = s.cards.length; const w = m === 3 ? 330 : 420, g = m === 3 ? 360 : 470; const xs = m === 3 ? [640 + g, 640, 640 - g] : [640 + g / 2, 640 - g / 2, 640 - g / 2];
+      return [R(xs[0], 400, w, 330, 34), R(xs[1], 400, w, 330, 34), R(xs[2], 400, w, 330, 34, m === 3 ? 1 : 0)]; }
+    case 'levels': { const h = 80 + n * (s.levels.some(l => l.text) ? 78 : 66); return [R(640, 400, 940, h, 30), R(640, 400, 940, h, 30, 0), R(640, 400, 940, h, 30, 0)]; }
+    case 'listen': return [R(470, 400, 700, 190, 34), R(470, 400, 700, 190, 34, 0), R(470, 400, 700, 190, 34, 0)];
+    case 'quiz': return [R(640, 190, 1060, 104, 52), R(640, 190, 1060, 104, 52, 0), R(640, 190, 1060, 104, 52, 0)];
+    case 'summary': { const h = 70 + s.points.length * 74; return [R(560, 395, 820, h, 30), R(560, 395, 820, h, 30, 0), R(560, 395, 820, h, 30, 0)]; }
+  }
+  return [R(640, 400, 900, 220, 30), R(640, 400, 900, 220, 30, 0), R(640, 400, 900, 220, 30, 0)];
+}
+const LAY = TL.map(heroLayout);
+function placeHero(e, g) {
+  e.style.left = (g.x - g.w / 2).toFixed(1) + 'px'; e.style.top = (g.y - g.h / 2).toFixed(1) + 'px';
+  e.style.width = g.w.toFixed(1) + 'px'; e.style.height = g.h.toFixed(1) + 'px'; e.style.borderRadius = g.r.toFixed(1) + 'px';
+  e.style.opacity = g.o.toFixed(3);
+}
+const mixG = (a, b, k) => ({ x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k), w: lerp(a.w, b.w, k), h: lerp(a.h, b.h, k), r: lerp(a.r, b.r, k), o: lerp(a.o, b.o, k) });
+
+// ---------------------------------------------------------------- backgrounds
+const CONTENT_BG = ['i04', 'i18', 'i17'];
+let ci = 0, li = 0;
+const MOOD = TL.map((s, i) => s.type === 'intro' ? 'i03' : s.type === 'summary' ? 'i19' : s.type === 'listen' ? (['i07', 'i13'][li++ % 2]) :
+  s.type === 'quiz' ? 'i16' : (i > 0 && TL[i - 1].type !== 'listen' && TL[i - 1].type !== 'quiz' && TL[i - 1].type !== 'intro' ? null : CONTENT_BG[ci++ % 3]));
+for (let i = 0; i < MOOD.length; i++) if (!MOOD[i]) MOOD[i] = MOOD[i - 1];
+function bg(t, k) {
+  const cur = MOOD[k], prev = k > 0 ? MOOD[k - 1] : cur, p = ease(seg(t, TL[k].start - .2, TL[k].start + 1.4));
+  const z = 1.06 + .035 * Math.sin(t / 7.5), dx = 14 * Math.sin(t / 11), dy = 8 * Math.cos(t / 13);
+  const tr = `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) scale(${z.toFixed(4)})`;
+  const b0 = $('bg0'), b1 = $('bg1');
+  if (b0._img !== prev) { b0.style.backgroundImage = `url(img/${prev}.jpg)`; b0._img = prev; }
+  if (b1._img !== cur) { b1.style.backgroundImage = `url(img/${cur}.jpg)`; b1._img = cur; }
+  b0.style.transform = b1.style.transform = tr;
+  b0.style.opacity = 1; b1.style.opacity = (prev === cur ? 1 : p).toFixed(3);
+  const lis = TL[k].type === 'listen' ? 1 : 0, lisP = k > 0 && TL[k - 1].type === 'listen' ? 1 : 0;
+  $('shade').style.opacity = (1 - .45 * lerp(lisP, lis, p)).toFixed(3);
+}
+// ---------------------------------------------------------------- endless gold ribbon (the thread that never cuts)
+const RIB = [];
+for (let i = 0; i < 3; i++) { const p = document.createElementNS('http://www.w3.org/2000/svg', 'path'); p.setAttribute('fill', 'none');
+  p.setAttribute('stroke', i === 0 ? '#FFD95A' : '#F7BC15'); p.setAttribute('stroke-width', i === 0 ? 2.2 : 1.2); p.setAttribute('stroke-linecap', 'round');
+  p.style.filter = 'drop-shadow(0 0 6px rgba(247,188,21,.8))'; $('ribbon').appendChild(p); RIB.push(p); }
+function ribbon(t, k) {
+  const s = TL[k], y0 = s.type === 'listen' ? 560 : s.type === 'intro' ? 470 : 600;
+  const prev = k > 0 ? (TL[k - 1].type === 'listen' ? 560 : TL[k - 1].type === 'intro' ? 470 : 600) : y0;
+  const yb = lerp(prev, y0, ease(seg(t, s.start, s.start + 1.2)));
+  RIB.forEach((p, i) => {
+    let d = '';
+    for (let x = -20; x <= 1300; x += 20) {
+      const y = yb + i * 9 + 18 * Math.sin(x / 170 + t * .55 + i * .9) + 9 * Math.sin(x / 63 - t * .8 + i);
+      d += (x === -20 ? 'M' : 'L') + x + ' ' + y.toFixed(1);
+    }
+    p.setAttribute('d', d); p.style.opacity = (i === 0 ? .55 : .25).toString();
+  });
+}
+
+// ---------------------------------------------------------------- glyph paths (HarfBuzz outlines) and morphs
+const SVGNS = 'http://www.w3.org/2000/svg';
+const shift = (d, dx) => d.replace(/(-?\d+\.?\d*)[ ,](-?\d+\.?\d*)/g, (m, x, y) => (parseFloat(x) + dx).toFixed(1) + ' ' + y);
+const centroid = d => { const n = d.match(/-?\d+\.?\d*/g).map(Number); let sx = 0, sy = 0, c = 0; for (let i = 0; i + 1 < n.length; i += 2) { sx += n[i]; sy += n[i + 1]; c++; } return [sx / c, sy / c]; };
+const dot = ([x, y]) => `M${x - .5} ${y - .5}L${x + .5} ${y - .5}L${x} ${y + .5}Z`;
+function morpher(A, B) {   // lists of subpaths -> function(k) -> list of d strings
+  A = A.slice(); B = B.slice();
+  const byX = (a, b) => centroid(b)[0] - centroid(a)[0];
+  A.sort(byX); B.sort(byX);
+  while (A.length < B.length) A.push(dot(centroid(B[A.length])));
+  while (B.length < A.length) B.push(dot(centroid(A[B.length])));
+  const f = A.map((a, i) => flubber.interpolate(a, B[i], { maxSegmentLength: 5 }));
+  return k => f.map(g => g(k));
+}
+function glyphGroup(svg) { const g = document.createElementNS(SVGNS, 'g'); svg.appendChild(g); return g; }
+function setPaths(g, ds, fill) {
+  while (g.childNodes.length < ds.length) { const p = document.createElementNS(SVGNS, 'path'); g.appendChild(p); }
+  for (let i = 0; i < g.childNodes.length; i++) { const p = g.childNodes[i]; p.setAttribute('d', ds[i] || ''); p.setAttribute('fill', fill); }
+}
+
+// motif: the lesson's letters, a small badge that travels through the whole lesson
+const MOT = D.motif.map(m => D.glyphs[m]).filter(Boolean);
+const motG = MOT.map(() => glyphGroup($('motif')));
+MOT.forEach((g, i) => setPaths(motG[i], g.subs, 'url(#gg)'));
+$('motif').insertAdjacentHTML('afterbegin', '<defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE38A"/><stop offset=".6" stop-color="#F7BC15"/><stop offset="1" stop-color="#B5850A"/></linearGradient></defs>');
+$('motif').style.filter = 'drop-shadow(0 0 10px rgba(247,188,21,.55))';
+function motifPos(s) {
+  const n = MOT.length;
+  if (s.type === 'intro') return { x: 640, y: 225, sc: .62, gap: 150, o: 1 };
+  if (s.type === 'summary') return { x: 1100, y: 420, sc: .55, gap: 120, o: 1 };
+  if (s.type === 'split' || s.type === 'transform') return { x: 1190, y: 70, sc: .2, gap: 46, o: 0 };
+  return { x: 1185 - (n - 1) * 23, y: 80, sc: .22, gap: 46, o: .95 };
+}
+function motif(t, k) {
+  if (!MOT.length) return;
+  const a = motifPos(TL[Math.max(0, k - 1)]), b = motifPos(TL[k]), p = ease(seg(t, TL[k].start, TL[k].start + 1.1));
+  const m = { x: lerp(a.x, b.x, p), y: lerp(a.y, b.y, p), sc: lerp(a.sc, b.sc, p), gap: lerp(a.gap, b.gap, p), o: lerp(a.o, b.o, p) };
+  const intro = TL[0];
+  const born = eout(seg(t, intro.na - .3, intro.na + .9));
+  MOT.forEach((g, i) => {
+    const x = m.x + ((MOT.length - 1) / 2 - i) * m.gap;   // RTL: first motif on the right
+    const bob = 3 * Math.sin(t * 1.3 + i);
+    motG[i].setAttribute('transform', `translate(${x.toFixed(1)},${(m.y + bob).toFixed(1)}) scale(${(m.sc * (.6 + .4 * born)).toFixed(4)})`);
+  });
+  $('motif').style.opacity = (m.o * born).toFixed(3);
+}
+
+// ---------------------------------------------------------------- per-step layers
+const LAYERS = [];
+function T(parent, html, cls, css) { const e = el('div', 't ' + (cls || ''), html, parent); if (css) Object.assign(e.style, css); return e; }
+TL.forEach((s, k) => {
+  const L = el('div', 'layer', null, $('layers')); L.style.opacity = 0; const o = { L, s, items: [] }; LAYERS.push(o);
+  const g = LAY[k][0];
+  if (s.type === 'intro') {
+    o.title = T(L, esc(s.title), 'c', { top: '318px', font: '700 50px/1.5 Kufi', color: '#F6EBCB', textShadow: '0 0 24px rgba(247,188,21,.35)' });
+    o.sub = T(L, esc(s.subtitle || D.badge), 'c', { top: '440px', font: '400 24px/1.5 Kufi', color: '#FFD95A' });
+  } else if (s.type === 'definition') {
+    o.term = T(L, esc(s.term), 'c', { top: '150px', font: '700 64px/1.5 Kufi', color: '#F7BC15', textShadow: '0 0 30px rgba(247,188,21,.5)' });
+    o.sent = T(L, esc(s.sentence), 'c', { top: (g.y - (s.note ? 62 : 28)) + 'px', font: '600 31px/1.6 Kufi', whiteSpace: 'normal', padding: '0 220px' });
+    if (s.note) o.note = T(L, esc(s.note), 'c', { top: (g.y + 28) + 'px', font: '400 23px/1.6 Kufi', color: '#cfe0d6', whiteSpace: 'normal', padding: '0 220px' });
+  } else if (s.type === 'points') {
+    const top = g.y - g.h / 2 + 50;
+    s.items.forEach((it, i) => o.items.push(T(L, '<span class="bullet"></span>' + esc(it), '', { right: (640 - g.w / 2 + 50) + 'px', top: (top + i * 72) + 'px', font: '600 27px/1.6 Kufi' })));
+  } else if (s.type === 'letters') {
+    const n = s.letters.length, per = n > 8 ? Math.ceil(n / 2) : n;
+    s.letters.forEach((ch, i) => { const r = Math.floor(i / per), c = i % per, cnt = r === 0 ? per : n - per;
+      const x = 640 + ((cnt - 1) / 2 - c) * 112, y = g.y - (n > 8 ? 56 : 0) + r * 112;
+      const e = el('div', 'lchip', esc(ch), L); e.style.left = (x - 46) + 'px'; e.style.top = (y - 46) + 'px'; e._x = x; e._y = y; o.items.push(e); });
+    if (s.caption) o.cap = T(L, esc(s.caption), 'c', { top: (g.y + g.h / 2 + 22) + 'px', font: '600 26px/1.6 Kufi', color: '#FFD95A' });
+  } else if (s.type === 'split' || s.type === 'transform') {
+    if (s.type === 'split') {
+      const dx = 170;
+      const A = D.glyphs[s.whole].subs, B = D.glyphs[s.parts[0]].subs.map(d => shift(d, dx)).concat(D.glyphs[s.parts[1]].subs.map(d => shift(d, -dx)));
+      o.mf = morpher(A, B); o.fit = Math.min(1.05, 640 / Math.max(D.glyphs[s.whole].w, D.glyphs[s.parts[0]].w + D.glyphs[s.parts[1]].w + 2 * dx));
+      o.lab = s.partLabels.map((l, i) => T(L, esc(l), '', { left: (640 + (i === 0 ? 1 : -1) * 190 - 100) + 'px', width: '200px', textAlign: 'center', top: '552px', font: '600 26px/1.5 Kufi', color: '#FFD95A' }));
+    } else {
+      o.mf = morpher(D.glyphs[s.from].subs, D.glyphs[s.to].subs); o.fit = Math.min(1.05, 640 / Math.max(D.glyphs[s.from].w, D.glyphs[s.to].w));
+      if (s.caption) o.cap = T(L, esc(s.caption), 'c', { top: '552px', font: '600 27px/1.5 Kufi', color: '#FFD95A' });
+    }
+  } else if (s.type === 'compare') {
+    o.link = T(L, esc(s.link), 'c', { top: '150px', font: '600 28px/1.5 Kufi', color: '#FFD95A' });
+    s.cards.forEach((c, i) => { const h = LAY[k][i]; const box = el('div', 't', null, L);
+      Object.assign(box.style, { left: (h.x - h.w / 2) + 'px', top: (h.y - h.h / 2) + 'px', width: h.w + 'px', height: h.h + 'px', textAlign: 'center', whiteSpace: 'normal' });
+      box.innerHTML = `<div class="q" style="font-size:84px;line-height:130px;color:#F7BC15;text-shadow:0 0 20px rgba(247,188,21,.5)">${esc(c.glyph || '')}</div>
+        <div style="font:600 25px/1.5 Kufi">${esc(c.title)}</div><div style="font:400 21px/1.6 Kufi;color:#FFD95A;margin-top:8px;padding:0 16px">${esc(c.verdict)}</div>
+        <div class="q" style="font-size:30px;line-height:1.7;color:#cfe0d6;margin-top:6px">${(c.examples || []).map(esc).join(' · ')}</div>`;
+      o.items.push(box); });
+  } else if (s.type === 'levels') {
+    o.sent = T(L, esc(s.sentence), 'c', { top: (g.y - g.h / 2 - 70) + 'px', font: '600 27px/1.5 Kufi', color: '#FFD95A', whiteSpace: 'normal', padding: '0 180px' });
+    const n = s.levels.length, top = g.y - g.h / 2 + 46, right = 640 + g.w / 2 - 40, maxW = 560, rh = s.levels.some(l => l.text) ? 78 : 66;
+    s.levels.forEach((lv, i) => { const y = top + i * rh;
+      const ti = T(L, esc(lv.title), '', { right: (1280 - right) + 'px', top: (y - 6) + 'px', font: '600 25px/1.5 Kufi', width: '180px', textAlign: 'right' });
+      const tr = el('div', 'bart', null, L); Object.assign(tr.style, { right: (1280 - right + 200) + 'px', top: (y + 4) + 'px', width: maxW + 'px' });
+      const bar = el('div', 'bar', null, L); const w = maxW * (n - i) / n; Object.assign(bar.style, { right: (1280 - right + 200) + 'px', top: (y + 4) + 'px', width: w + 'px' });
+      const tx = lv.text ? T(L, esc(lv.text), '', { right: (1280 - right) + 'px', top: (y + 30) + 'px', font: '400 15px/1.3 Kufi', color: '#cfe0d6', width: '190px', textAlign: 'right', whiteSpace: 'normal' }) : null;
+      o.items.push({ ti, tr, bar, tx, w }); });
+  } else if (s.type === 'listen') {
+    const v = s.verseData, box = el('div', 't', null, L);
+    Object.assign(box.style, { left: (g.x - g.w / 2) + 'px', width: g.w + 'px', top: (g.y - 62) + 'px', textAlign: 'center', whiteSpace: 'normal' });
+    o.vw = v.words.map((w, i) => { const sp = el('span', 'q', esc(w), box); Object.assign(sp.style, { fontSize: v.words.join(' ').length > 40 ? '40px' : '52px', lineHeight: '1.9', padding: '0 7px', display: 'inline-block', position: 'relative' }); sp._pos = v.positions[i];
+      if (v.focus.includes(v.positions[i])) { const u = el('span', '', null, sp); Object.assign(u.style, { position: 'absolute', left: '10%', right: '10%', bottom: '6px', height: '4px', borderRadius: '2px', background: '#F7BC15', boxShadow: '0 0 10px #F7BC15', transformOrigin: 'right' }); sp._u = u; }
+      return sp; });
+    const sn = D.suras[String(parseInt(v.sura))] || '';
+    o.ref = T(L, 'سُورَةُ ' + esc(sn) + ' · ' + arNum(v.sura.split(':')[1]), '', { left: (g.x - 200) + 'px', width: '400px', textAlign: 'center', top: (g.y + 56) + 'px', font: '400 19px/1.5 Kufi', color: '#cfe0d6' });
+  } else if (s.type === 'quiz') {
+    o.qt = T(L, esc(s.question), 'c', { top: '166px', font: '600 29px/1.6 Kufi', padding: '0 140px', whiteSpace: 'normal' });
+    const n = s.options.length, ws = 300, gap = 30, tot = n * ws + (n - 1) * gap;
+    s.options.forEach((op, i) => { const e = el('div', 'pill' + (s.quran ? ' q' : ''), esc(op.text), L);
+      Object.assign(e.style, { width: ws + 'px', left: (640 + tot / 2 - ws - i * (ws + gap)) + 'px', top: '340px' }); if (s.quran) e.style.font = '34px/62px AQ'; e._ok = op.id === s.correctId; o.items.push(e); });
+    o.think = T(L, 'تَوَقَّفْ وَفَكِّرْ', 'c', { top: '470px', font: '600 26px/1.5 Kufi', color: '#FFD95A' });
+    o.ring = el('div', '', '<svg width="70" height="70"><circle cx="35" cy="35" r="30" fill="none" stroke="rgba(247,188,21,.25)" stroke-width="5"/><circle id="rg' + k + '" cx="35" cy="35" r="30" fill="none" stroke="#F7BC15" stroke-width="5" stroke-linecap="round" stroke-dasharray="188.5" transform="rotate(-90 35 35)"/></svg>', L);
+    Object.assign(o.ring.style, { position: 'absolute', left: '605px', top: '520px' });
+    o.expl = T(L, '<span style="color:#F7BC15">✓ </span>' + esc(s.explanation), 'c', { top: '450px', font: '400 25px/1.7 Kufi', padding: '0 160px', whiteSpace: 'normal' });
+  } else if (s.type === 'summary') {
+    o.title = T(L, esc(s.title), '', { left: (g.x - g.w / 2) + 'px', width: g.w + 'px', textAlign: 'center', top: (g.y - g.h / 2 - 78) + 'px', font: '700 36px/1.5 Kufi', color: '#F7BC15' });
+    const top = g.y - g.h / 2 + 46;
+    s.points.forEach((p, i) => o.items.push(T(L, `<span class="num">${arNum(i + 1)}</span>` + esc(p), '', { right: (1280 - (g.x + g.w / 2) + 36) + 'px', top: (top + i * 74) + 'px', font: '600 24px/1.6 Kufi', maxWidth: (g.w - 70) + 'px', overflow: 'hidden' })));
+  }
+});
+const morphG = glyphGroup($('morph'));
+$('morph').insertAdjacentHTML('afterbegin', '<defs><linearGradient id="mg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE38A"/><stop offset=".6" stop-color="#F7BC15"/><stop offset="1" stop-color="#B5850A"/></linearGradient></defs>');
+$('morph').style.filter = 'drop-shadow(0 0 14px rgba(247,188,21,.55))';
+
+// ---------------------------------------------------------------- captions: the narration, paged, word by word
+TL.forEach(s => { const pages = []; let cur = [];
+  s.words.forEach((w, i) => { cur.push(i); const end = /[.،:؟!؛]$/.test(w); if (cur.length >= 11 || (end && cur.length >= 5)) { pages.push(cur); cur = []; } });
+  if (cur.length) pages.push(cur); s.pages = pages; });
+let capKey = '';
+function caption(t, k) {
+  const s = TL[k], c = $('cap');
+  let wi = -1; for (let i = 0; i < s.wt.length; i++) if (s.wt[i] <= t) wi = i;
+  const on = t >= s.na - .15 && t <= s.nend + .5;
+  const pi = Math.max(0, s.pages.findIndex(p => p.includes(Math.max(0, wi))));
+  const page = s.pages[pi] || [];
+  const key = k + ':' + pi + ':' + wi;
+  if (key !== capKey) {
+    c.innerHTML = page.map(i => `<span style="color:${i <= wi ? '#FFD95A' : 'rgba(246,235,203,.5)'}">${esc(s.words[i])}</span>`).join(' ');
+    capKey = key;
+  }
+  c.style.opacity = (on ? 1 : .0).toString();
+}
+
+// ---------------------------------------------------------------- the frame
+function seek(t) {
+  const k = stepAt(t), s = TL[k], nx = TL[k + 1];
+  bg(t, k); ribbon(t, k); motif(t, k); caption(t, k);
+  // hero glass morph
+  const p = ease(seg(t, s.start - .1, s.start + .95));
+  const A = k > 0 ? LAY[k - 1] : LAY[0], B = LAY[k];
+  ['heroA', 'heroB', 'heroC'].forEach((id, i) => {
+    let g = mixG(A[i], B[i], p);
+    if (k === 0) { const a0 = Math.min(s.rv.title ?? s.na, s.start + 1.2); const born = eout(seg(t, a0 + .3, a0 + 1.5)); g = { ...g, w: g.w * born + 1 }; }
+    if (i > 0 && g.o < .02) g.o = 0;
+    placeHero($(id), g);
+  });
+  // chips (label) cross-fade
+  const lab = s.type === 'quiz' ? 'سُؤَالٌ' : s.type === 'intro' ? '' : (s.label || '');
+  const plab = k > 0 ? (TL[k - 1].type === 'quiz' ? 'سُؤَالٌ' : TL[k - 1].type === 'intro' ? '' : (TL[k - 1].label || '')) : '';
+  const c1 = $('chip'), c2 = $('chip2'), cp = ease(seg(t, s.start, s.start + .6));
+  if (c1.textContent !== plab) c1.textContent = plab; if (c2.textContent !== lab) c2.textContent = lab;
+  const same = plab === lab;
+  c1.style.opacity = plab ? (same ? 1 : 1 - cp).toFixed(3) : 0; c2.style.opacity = lab ? (same ? 0 : cp).toFixed(3) : 0;
+  c1.style.filter = same ? 'none' : `blur(${(cp * 6).toFixed(1)}px)`; c2.style.filter = same ? 'none' : `blur(${((1 - cp) * 6).toFixed(1)}px)`;
+  // layers: current (and the previous one fading out)
+  setPaths(morphG, [], 'none');
+  LAYERS.forEach((o, i) => {
+    if (i !== k && i !== k - 1) { o.L.style.opacity = 0; return; }
+    const out = i === k - 1;
+    const op = out ? 1 - seg(t, s.start - .05, s.start + .45) : seg(t, s.start + .15, s.start + .6);
+    o.L.style.opacity = op.toFixed(3);
+    o.L.style.filter = op > .99 ? 'none' : `blur(${((1 - op) * 7).toFixed(1)}px)`;
+    if (op <= 0) return;
+    drawLayer(o, out ? Math.min(t, s.start) : t, out);
+  });
+}
+function rv(s, key, def) { return s.rv && s.rv[key] != null ? s.rv[key] : def; }
+function drawLayer(o, t, out) {
+  const s = o.s, k = TL.indexOf(s), base = s.na;
+  switch (s.type) {
+    case 'intro': { const a = Math.min(rv(s, 'title', base), s.start + 1.2); appear(o.title, t, a); appear(o.sub, t, a + .9); break; }
+    case 'definition':
+      appear(o.term, t, Math.min(rv(s, 'term', base), s.start + .4)); appear(o.sent, t, rv(s, 'sentence', base + .5)); if (o.note) appear(o.note, t, rv(s, 'note', base + 1.5)); break;
+    case 'points': o.items.forEach((e, i) => appear(e, t, rv(s, 'item' + i, base + .6 + i * 1.2))); break;
+    case 'letters': {
+      const a = rv(s, 'letters', base + .3); const g = LAY[k][0];
+      o.items.forEach((e, i) => { const q = eout(seg(t, a + i * .13, a + i * .13 + .55));
+        e.style.opacity = q.toFixed(3); e.style.transform = `translate(${((1 - q) * (g.x - e._x)).toFixed(1)}px,${((1 - q) * (g.y - e._y)).toFixed(1)}px) scale(${(.3 + .7 * q).toFixed(3)})`; });
+      if (o.cap) appear(o.cap, t, rv(s, 'caption', a + .8)); break; }
+    case 'split': case 'transform': {
+      const a = s.type === 'split' ? rv(s, 'parts', base + 1) : rv(s, 'to', base + 1);
+      const q = ease(seg(t, a, a + 1.3));
+      if (!out) { setPaths(morphG, o.mf(q), 'url(#mg)'); const born = eout(seg(t, s.start + .2, s.start + .9));
+        morphG.setAttribute('transform', `translate(640,410) scale(${(o.fit * born).toFixed(3)})`); $('morph').style.opacity = born.toFixed(3); }
+      if (o.lab) o.lab.forEach((e, i) => appear(e, t, rv(s, 'label' + i, a + .8 + i)));
+      if (o.cap) appear(o.cap, t, rv(s, 'caption', a + 1)); break; }
+    case 'compare': appear(o.link, t, rv(s, 'link', base + 2)); o.items.forEach((e, i) => appear(e, t, rv(s, 'card' + i, base + .3 + i * 1.3))); break;
+    case 'levels':
+      appear(o.sent, t, s.start + .4);
+      o.items.forEach((it, i) => { const a = rv(s, 'level' + i, base + .5 + i * 1); appear(it.ti, t, a); appear(it.tr, t, a);
+        const q = ease(seg(t, a, a + .9)); it.bar.style.width = (it.w * q).toFixed(1) + 'px'; it.bar.style.opacity = q > 0 ? 1 : 0;
+        const hl = s.highlight === i ? ease(seg(t, rv(s, 'highlight', 1e9), rv(s, 'highlight', 1e9) + .6)) : 0;
+        it.bar.style.boxShadow = `0 0 ${18 + 26 * hl}px rgba(255,217,90,${.35 + .5 * hl})`; it.ti.style.color = hl > .5 ? '#F7BC15' : '';
+        if (it.tx) appear(it.tx, t, a + .7); });
+      break;
+    case 'listen': {
+      const v = s.verseData;
+      o.vw.forEach((sp, i) => { appear(sp, t, s.start + .5 + i * .12);
+        const sg = v.seg.find(x => x[0] === sp._pos); const on = sg && t >= sg[1] && t < sg[2] + .15;
+        const done = sg && t >= sg[2];
+        sp.style.color = on ? '#FFE38A' : (v.focus.includes(sp._pos) ? '#F7BC15' : (done ? '#F6EBCB' : 'rgba(246,235,203,.8)'));
+        sp.style.textShadow = on ? '0 0 22px rgba(247,188,21,.9)' : 'none';
+        if (sp._u) { const q = sg ? clamp((t - sg[1]) / Math.max(.2, sg[2] - sg[1])) : 0; sp._u.style.transform = `scaleX(${q.toFixed(3)})`; } });
+      appear(o.ref, t, s.start + 1); break; }
+    case 'quiz': {
+      appear(o.qt, t, s.start + .4);
+      o.items.forEach((e, i) => { appear(e, t, Math.min(s.nend - .4, s.na + 1) + i * .25);
+        const ans = seg(t, s.answer, s.answer + .5);
+        e.style.background = e._ok && ans > 0 ? `rgba(247,188,21,${(.95 * ans).toFixed(3)})` : 'rgba(4,44,33,.85)';
+        e.style.color = e._ok && ans > .5 ? '#02271E' : '';
+        if (!e._ok) e.style.opacity = (parseFloat(e.style.opacity) * (1 - .6 * ans)).toFixed(3);
+        if (e._ok) e._base = `scale(${(1 + .06 * Math.sin(Math.PI * ans)).toFixed(3)})`; });
+      appear(o.think, t, s.think, s.answer); appear(o.ring, t, s.think, s.answer);
+      const rg = document.getElementById('rg' + k); if (rg) rg.setAttribute('stroke-dashoffset', (188.5 * seg(t, s.think, s.answer)).toFixed(1));
+      appear(o.expl, t, s.answer + .5); break; }
+    case 'summary':
+      appear(o.title, t, s.start + .5);
+      o.items.forEach((e, i) => appear(e, t, rv(s, 'point' + i, base + 2 + i * 3))); break;
+  }
+}
+window.seek = seek;
+window.VIDEO = { w: 1280, h: 720, duration: D.total };
+Promise.all([document.fonts.load('700 40px Kufi'), document.fonts.load('600 40px Kufi'), document.fonts.load('400 40px Kufi'), document.fonts.load('40px AQ', 'بِسْمِ')])
+  .then(() => Promise.all(['i03','i04','i07','i13','i16','i17','i18','i19'].map(n => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = `img/${n}.jpg`; }))))
+  .then(() => { seek(0); window.READY = true; });
+</script>
+</body>
+</html>
