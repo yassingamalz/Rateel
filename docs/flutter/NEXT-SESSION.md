@@ -9,9 +9,10 @@ PR #78 (09) has `master` merged in, waiting for the phone test. Decision page db
 **Next**
 1. Owner's phone verdict (09, notifications, 12 hint, suggested course, bank tests, new courses); PRs into `master` when asked.
 2. Owner's art for the new courses (N13–N15) → key the magenta, trim, `course_art/emblem/course_13..15.webp`; ask the course order.
-3. **Approval page** for the bank (r3 C3): every question with topic, source, answer and explanation; ok / fix + note; the
-   verdicts set `status: owner_approved` in a file the converter reads (never in the source batches by hand).
-4. Videos: separate session on `lesson-production`. 5. Help 28 (pages for 07 / 10 / 22 / 31, texts 2–3). 6. Screen sizes + golden
+3. **Bank approvals**: the approval page exists (https://claude.ai/artifact/YRv6PM5ir9raEKUYsp4dNV, db `verdicts`); read the owner's
+   verdicts → `docs/content/approvals.json` → `build_bank.py --assets` (BACKLOG «Bank approvals → app»). Course art 1–12 regenerated
+   (owner's set); 13–15 kept as they are (owner: maybe later).
+   4. Videos: separate session on `lesson-production`. 5. Help 28 (pages for 07 / 10 / 22 / 31, texts 2–3). 6. Screen sizes + golden
    tests, image weight, light leftovers, mock data (07 sections, M07 / M09 / M10).
 
 ## Prompt to start the next session
