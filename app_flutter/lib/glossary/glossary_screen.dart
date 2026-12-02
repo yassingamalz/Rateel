@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import '../core/tashkeel.dart';
+
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 
@@ -37,15 +39,17 @@ class GlossaryRule {
 
   factory GlossaryRule.fromJson(Map<String, dynamic> j) => GlossaryRule(
     id: j['id'] as String,
-    title: j['title'] as String,
-    section: j['section'] as String? ?? '',
+    title: lessonText(j['title'] as String),
+    section: lessonText(j['section'] as String? ?? ''),
     colour: _colour(j['colour'] as String?),
     term: j['term'] as String?,
-    sentence: j['sentence'] as String?,
-    note: j['note'] as String?,
+    sentence: lessonTextOrNull(j['sentence'] as String?),
+    note: lessonTextOrNull(j['note'] as String?),
     letters: [for (final s in (j['letters'] as List? ?? const [])) '$s'],
     examples: [for (final s in (j['examples'] as List? ?? const [])) '$s'],
-    points: [for (final s in (j['points'] as List? ?? const [])) '$s'],
+    points: [
+      for (final s in (j['points'] as List? ?? const [])) lessonText('$s'),
+    ],
   );
 
   final String id;

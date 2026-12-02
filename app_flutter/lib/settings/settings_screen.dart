@@ -40,7 +40,7 @@ const _badgeLine = 'assets/ui/reading/badge_line.webp';
 
 /// Row pitch on the reference: 95.5 px.
 const _rowH = 11.2;
-const _rowCount = 10;
+const _rowCount = 11;
 
 class _SettingsScreenState extends State<SettingsScreen>
     with SingleTickerProviderStateMixin {
@@ -318,7 +318,22 @@ class _Row extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ck = _SetPal.of(context);
-    final (glyph, label, control) = switch (index) {
+    // Row 3 is «التشكيل» (owner, 2026-12-02); the rows after it keep their
+    // old numbers in the switches below.
+    final k = index < 3 ? index : (index == 3 ? -1 : index - 1);
+    final (glyph, label, control) = switch (k) {
+      -1 => (
+        Text(
+          'بَ',
+          style: readex(
+            u * 4.6,
+            weight: 600,
+            color: ck.iconCream,
+          ).copyWith(height: 1),
+        ),
+        'التشكيل',
+        _Toggle(u: u, value: AppSettings.tashkeel),
+      ),
       0 => (_icon(Icons.person_rounded, 1), 'الملف الشخصي', _Chevron(u: u)),
       1 => (_icon(Icons.nightlight_round, 0.9), 'المظهر', _ThemeSwitch(u: u)),
       2 => (
@@ -368,7 +383,7 @@ class _Row extends StatelessWidget {
         _ResetButton(u: u),
       ),
     };
-    final tap = switch (index) {
+    final tap = switch (k) {
       0 => () => SettingsScreen.showProfile.value = true,
       7 => () => _pickGoal(context, u),
       8 => () {

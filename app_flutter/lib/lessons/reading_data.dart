@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import '../core/tashkeel.dart';
+
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 
@@ -40,7 +42,10 @@ class ReadingContent {
         for (final v in j['verses'] as List) _verse(v as Map<String, dynamic>),
       ];
       if (verses.isEmpty) return null;
-      return ReadingContent(title: j['title'] as String, verses: verses);
+      return ReadingContent(
+        title: lessonText(j['title'] as String),
+        verses: verses,
+      );
     } catch (_) {
       return null;
     }
@@ -50,12 +55,12 @@ class ReadingContent {
   /// words, e.g. «لاوة الط» for «الطهارة»): the mark's own text is looked up in
   /// the sentence instead (from the end of the previous mark).
   static ReadingVerse _verse(Map<String, dynamic> v) {
-    final text = v['text'] as String;
+    final text = lessonText(v['text'] as String);
     final marks = <ReadingMark>[];
     var from = 0;
     for (final m in (v['marks'] as List? ?? const [])) {
       final mm = m as Map<String, dynamic>;
-      final t = (mm['text'] as String?)?.trim() ?? '';
+      final t = lessonText((mm['text'] as String?)?.trim() ?? '');
       final rule = mm['ruleId'] as String? ?? '';
       if (t.isEmpty) continue;
       var at = text.indexOf(t, from);

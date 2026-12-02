@@ -125,6 +125,8 @@ def main():
                         'options': st['options'],
                         'correctAnswer': st['correctId'],
                         'explanation': st.get('explanation'),
+                        # Options are Quranic words: their tashkeel stays (owner 2026-12-02).
+                        'quran': bool(st.get('quran')),
                     })
                     continue
                 cards.extend(cards_of(st.get('narration', '')))
