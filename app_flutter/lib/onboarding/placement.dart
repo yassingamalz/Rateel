@@ -61,12 +61,15 @@ Future<PlacementResult?> runPlacement(BuildContext context) async {
     passingScore: 0,
     questions: [for (final (_, qs) in parts) ...qs],
   );
-  final part = PracticePart(
-    offset: 0,
-    total: content.questions.length,
-    title: 'اختبار تحديد المستوى',
-    test: content,
-  )..keepMistakes = false;
+  final part =
+      PracticePart(
+          offset: 0,
+          total: content.questions.length,
+          title: 'اختبار تحديد المستوى',
+          test: content,
+        )
+        ..keepMistakes = false
+        ..scored = false;
   const lesson = Lesson(
     id: 'placement',
     title: 'اختبار تحديد المستوى',

@@ -422,7 +422,7 @@ class _TestLessonPageState extends State<TestLessonPage>
     if (ok) {
       Sounds.correct();
       Haptics.success();
-      if (run.streak > 1) {
+      if (run.streak > 1 && (widget.practice?.scored ?? true)) {
         Future<void>.delayed(const Duration(milliseconds: 450), () {
           if (!mounted) return;
           Sounds.streak();
@@ -1018,6 +1018,7 @@ class _TestLessonPageState extends State<TestLessonPage>
                 partial: run.isPartial(q),
                 points: run.earned[q.id] ?? 0,
                 streak: run.streaks[q.id] ?? 0,
+                scored: widget.practice?.scored ?? true,
                 correctText: run.correctText(q),
                 explanation: q.explanation,
                 last: run.finished,
@@ -1113,22 +1114,23 @@ class _TestLessonPageState extends State<TestLessonPage>
             },
           ),
         ),
-        Positioned(
-          left: u * TestMetrics.pillLeft,
-          top: u * (TestMetrics.pillCy - TestMetrics.pillH / 2),
-          width: u * TestMetrics.pillW,
-          height: u * TestMetrics.pillH,
-          child: _PointsPill(
-            u: u,
-            p: p,
-            points: answered
-                ? (ok == true || run.isPartial(q)
-                      ? run.earned[q.id] ?? 0
-                      : run.stakes[q.id] ?? 0)
-                : run.nextPoints,
-            state: run.isPartial(q) ? true : ok,
+        if (widget.practice?.scored ?? true)
+          Positioned(
+            left: u * TestMetrics.pillLeft,
+            top: u * (TestMetrics.pillCy - TestMetrics.pillH / 2),
+            width: u * TestMetrics.pillW,
+            height: u * TestMetrics.pillH,
+            child: _PointsPill(
+              u: u,
+              p: p,
+              points: answered
+                  ? (ok == true || run.isPartial(q)
+                        ? run.earned[q.id] ?? 0
+                        : run.stakes[q.id] ?? 0)
+                  : run.nextPoints,
+              state: run.isPartial(q) ? true : ok,
+            ),
           ),
-        ),
         Positioned(
           left: 0,
           right: 0,
@@ -2764,7 +2766,11 @@ class _FeedbackBar extends StatelessWidget {
     required this.explanation,
     required this.last,
     required this.onNext,
+    this.scored = true,
   });
+
+  /// Points and streak shown (not in the placement test).
+  final bool scored;
 
   /// Correct answers in a row up to this one (Angular: shown from 2).
   final int streak;
@@ -2878,7 +2884,7 @@ class _FeedbackBar extends StatelessWidget {
                               ),
                         ),
                         SizedBox(width: u * 3),
-                        if (ok || partial) ...[
+                        if ((ok || partial) && scored) ...[
                           SvgPicture.asset(
                             'assets/ui/glyphs/star.svg',
                             width: u * 3.4,

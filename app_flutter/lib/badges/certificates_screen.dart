@@ -524,138 +524,150 @@ Future<void> _showCertificate(BuildContext context, _Cert cert) {
         child: child,
       ),
     ),
-    pageBuilder: (context, a, b) => GestureDetector(
-      onTap: () => Navigator.of(context).pop(),
-      child: LayoutBuilder(
-        builder: (context, box) {
-          final u = box.maxHeight / 100;
-          return Center(
-            child: SizedBox(
-              width: u * 88 * _CertificateCard.aspect,
-              height: u * 88,
-              child: _CertificateCard(u: u, cert: cert, light: light),
-            ),
-          );
-        },
-      ),
+    pageBuilder: (context, a, b) => Material(
+      type: MaterialType.transparency,
+      child: _CertificateView(cert: cert, light: light),
     ),
   );
 }
 
-/// The certificate: the owner's ChatGPT template (2026-12-02,
-/// `docs/design-assets/certificates/certificate-template-chatgpt.png`, 1491×1055)
-/// with the learner's name, the course, the date and the lessons written on
-/// its empty lines (positions measured on the template, as fractions).
-class _CertificateCard extends StatelessWidget {
-  const _CertificateCard({
-    required this.u,
-    required this.cert,
-    required this.light,
-  });
+/// The certificate over the veil, with «تحميل الشهادة» (PDF, A4 landscape at
+/// 300 dpi, shared / saved through the phone's sheet) and «إغلاق».
+class _CertificateView extends StatefulWidget {
+  const _CertificateView({required this.cert, required this.light});
 
-  final double u;
   final _Cert cert;
   final bool light;
 
-  static const asset = 'assets/ui/certificates/certificate.webp';
-  static const aspect = 1491 / 1055;
+  @override
+  State<_CertificateView> createState() => _CertificateViewState();
+}
 
-  /// Ink of the template's title (#0E371A).
-  static const ink = Color(0xFF0E371A);
+class _CertificateViewState extends State<_CertificateView> {
+  final _art = GlobalKey();
+  bool _busy = false;
+
+  Future<void> _download() async {
+    if (_busy) return;
+    setState(() => _busy = true);
+    Haptics.tap();
+    try {
+      final boundary =
+          _art.currentContext!.findRenderObject()! as RenderRepaintBoundary;
+      // A4 landscape at 300 dpi: 3508 px wide.
+      final img = await boundary.toImage(pixelRatio: certificateExportRatio);
+      final png = (await img.toByteData(format: ui.ImageByteFormat.png))!.buffer
+          .asUint8List();
+      final pdf = await certificatePdf(png);
+      await SharePlus.instance.share(
+        ShareParams(
+          files: [
+            XFile.fromData(
+              pdf,
+              mimeType: 'application/pdf',
+              name: 'rateel-certificate.pdf',
+            ),
+          ],
+          fileNameOverrides: ['rateel-certificate.pdf'],
+        ),
+      );
+    } catch (_) {
+      Haptics.denied();
+    }
+    if (mounted) setState(() => _busy = false);
+  }
 
   @override
   Widget build(BuildContext context) {
+    final cert = widget.cert;
     final name = UserProfile.name.value.trim();
-    return Material(
-      type: MaterialType.transparency,
-      child: Center(
-        child: AspectRatio(
-          aspectRatio: aspect,
-          child: LayoutBuilder(
-            builder: (context, box) {
-              final w = box.maxWidth, h = box.maxHeight;
-              // A line of text centred on (cx, cy) as fractions, at most
-              // [maxW] of the width, [size] of the height.
-              Widget field(
-                double cx,
-                double cy,
-                double maxW,
-                double size,
-                String text, {
-                double weight = 700,
-              }) => Positioned(
-                left: w * (cx - maxW / 2),
-                width: w * maxW,
-                top: h * (cy - size * 0.8),
-                height: h * size * 1.6,
-                child: Center(
-                  child: FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      text,
-                      textDirection: TextDirection.rtl,
-                      style: readex(
-                        h * size,
-                        weight: weight,
-                        color: ink,
-                      ).copyWith(height: 1.2),
-                    ),
-                  ),
-                ),
-              );
-              return DecoratedBox(
+    final p = LessonPal(widget.light ? 1 : 0);
+    return LayoutBuilder(
+      builder: (context, box) {
+        final u = box.maxHeight / 100;
+        final h = u * 76;
+        final w = h * CertificateArt.width / CertificateArt.height;
+        return Stack(
+          children: [
+            // A tap outside the certificate and the buttons closes it.
+            Positioned.fill(
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onTap: () => Navigator.of(context).pop(),
+              ),
+            ),
+            Positioned(
+              left: (box.maxWidth - w) / 2,
+              top: u * 4,
+              width: w,
+              height: h,
+              child: DecoratedBox(
                 decoration: BoxDecoration(
                   boxShadow: [
                     BoxShadow(
                       color: Colors.black.withValues(
-                        alpha: light ? 0.18 : 0.45,
+                        alpha: widget.light ? 0.18 : 0.45,
                       ),
                       blurRadius: u * 3,
                       offset: Offset(0, u * 0.8),
                     ),
                   ],
                 ),
-                child: Stack(
-                  fit: StackFit.expand,
-                  children: [
-                    Image.asset(
-                      asset,
-                      fit: BoxFit.fill,
-                      filterQuality: FilterQuality.medium,
+                child: FittedBox(
+                  child: RepaintBoundary(
+                    key: _art,
+                    child: CertificateArt(
+                      name: name.isEmpty ? 'المتعلّم' : name,
+                      course: cert.course.title,
+                      date: arabicDate(cert.date ?? DateTime.now()),
+                      lessons: '${cert.lessons}',
                     ),
-                    // Name over its line (y 578 px), course over its line (731),
-                    // date (right) and lessons (left) over the lines at 920.
-                    field(
-                      0.5,
-                      0.517,
-                      0.62,
-                      0.045,
-                      name.isEmpty ? 'المتعلّم' : name,
-                    ),
-                    field(0.5, 0.658, 0.62, 0.036, cert.course.title),
-                    field(
-                      0.762,
-                      0.85,
-                      0.17,
-                      0.028,
-                      arabicDate(cert.date ?? DateTime.now()),
-                      weight: 600,
-                    ),
-                    field(
-                      0.244,
-                      0.85,
-                      0.17,
-                      0.03,
-                      '${cert.lessons}',
-                      weight: 600,
-                    ),
-                  ],
+                  ),
                 ),
-              );
-            },
-          ),
-        ),
-      ),
+              ),
+            ),
+            Positioned(
+              left: 0,
+              right: 0,
+              top: u * 84,
+              height: u * 10.4,
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                textDirection: TextDirection.rtl,
+                children: [
+                  SizedBox(
+                    width: u * 46,
+                    child: Opacity(
+                      opacity: _busy ? 0.6 : 1,
+                      child: LessonButton(
+                        u: u,
+                        p: p,
+                        label: 'تحميل الشهادة',
+                        glyph: LessonBtnGlyph.arrow,
+                        height: 10.4,
+                        onTap: _download,
+                      ),
+                    ),
+                  ),
+                  SizedBox(width: u * 4),
+                  SizedBox(
+                    width: u * 30,
+                    child: LessonButton(
+                      u: u,
+                      p: p,
+                      label: 'إغلاق',
+                      glyph: LessonBtnGlyph.none,
+                      tone: LessonTone.green,
+                      height: 10.4,
+                      onTap: () => Navigator.of(context).pop(),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }

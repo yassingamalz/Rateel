@@ -25,8 +25,9 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
         row «قيّم التطبيق» shows «قريبًا» → needs the store page link.
       - Rate popup (on the 24 end card of the 3rd finished lesson, once; `core/rate_prompt.dart`): «قيّم التطبيق» only closes
         the card → open the store page (in-app review) when the app is published.
-      - Certificates: **template from ChatGPT in place (2026-12-02)**, 1491×1055: ask for the A4 300 dpi / SVG version before the
-        PDF export. Was: the certificate itself is a **placeholder composed in code** (owner 2026-12-02: «i certificati in sé non vanno
+      - Certificates: **done 2026-12-02**: drawn in code after the template (vector) with the app's logo, «تحميل الشهادة» = PDF A4
+        300 dpi via the share sheet; check on the phone that saving / printing works; an SVG of the app logo would sharpen it in print.
+        Was: the certificate itself is a **placeholder composed in code** (owner 2026-12-02: «i certificati in sé non vanno
         bene, devono essere generati con ChatGPT… saranno stampati in PDF»): template from ChatGPT (prompt R3 in
         `prompts/missing-screens/images.txt`, cream parchment for print), the app writes name / course / date / lessons on it;
         **export as PDF** (print / save / share) needs a PDF + share plugin.

@@ -32,4 +32,8 @@ class PracticePart {
   /// Wrong answers go to the mistakes review of 31 (off for the placement
   /// test: its questions are of courses not studied yet).
   bool keepMistakes = true;
+
+  /// Points, stars and streaks shown (off for the placement test, owner
+  /// 2026-12-02: «non devono avere delle stelle»).
+  bool scored = true;
 }
