@@ -3,10 +3,11 @@
 **State.** Mode A. Open PRs, merge in order: **#107** → **#108** (glossary) → **#109** (`claude/rateel-glossary-ui-fixes-we0lj6`:
 placement test without right / wrong until the end, «+10» clear of the play button in 22 / 31, light listening word coloured).
 Screens page https://claude.ai/artifact/H2CX31GUyV2RbLTw4gvoyJ round 4 (doc **`answers/r4`**; r3 applied): ChatGPT prompts
-P1–P4 for the level-up celebration and the flame, verdict on the gold flame of 10. No APK until the owner asks. New question types → bank stream (`next-steps/question-bank.md`).
+P1–P4 for the level-up celebration and the flame, verdict on the gold flame of 10 and on the listening mistakes in the 31
+review (built). No APK until the owner asks. New question types → bank stream (`next-steps/question-bank.md`).
 
-**Next.** Read `answers/r3`; build the approved level-up celebration and flame fixes (captures dark + light, phone size, on the
-page); listening (22) mistakes in the 31 review; one APK. Questions for the owner only on the stream page.
+**Next.** Read `answers/r4`; when the owner sends the ChatGPT images: level-up celebration (after the end card / challenge /
+practice), new flame if asked; captures dark + light on the page; APK only when asked. Questions for the owner only on the stream page.
 
 ## Prompt to start the next session
 ```

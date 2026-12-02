@@ -1,20 +1,34 @@
 import 'dart:convert';
+import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../lessons/listening_data.dart';
 import '../lessons/test_data.dart';
 
 /// Mistakes review (owner 2026-12-02, missing screens): every test question
 /// answered wrong (10, bank tests, the rules part of 31) is kept, oldest
 /// first, and comes back in the daily practice (31, part «أخطاء») until it is
 /// answered right. Saved on the device as the whole question, so that it
-/// comes back also when its lesson is not open. Listening questions (22) are
-/// not kept yet (BACKLOG).
+/// comes back also when its lesson is not open. Listening questions (22, the
+/// listening part of 31) are kept too (2026-12-02), as a key (ayah, asked
+/// word, prompt) found again in the listening data; the «find the word»
+/// pages of the rule lessons are not kept (BACKLOG).
 class MistakesStore {
   MistakesStore._();
 
   static const _key = 'mistakes.v1';
+  static const _listenKey = 'mistakes.listen.v1';
+
+  /// Listening questions of one session.
+  static const listenPerSession = 2;
+
+  /// Listening mistakes: `ayahId|word|prompt`, oldest first.
+  static final _listen = <String>[];
+
+  static String listenKey(ListenQuestion q) =>
+      '${q.ayah.id}|${q.word}|${q.prompt}';
 
   /// Kept at most (the oldest go first).
   static const max = 40;
@@ -41,8 +55,54 @@ class MistakesStore {
           if (q != null) _list.add(q);
         }
       }
+      _listen
+        ..clear()
+        ..addAll(p.getStringList(_listenKey) ?? const []);
     } catch (_) {}
-    count.value = _list.length;
+    _count();
+  }
+
+  static void _count() => count.value = _list.length + _listen.length;
+
+  /// Questions of today's review (the 31 tile «أخطاء»).
+  static int get sessionCount =>
+      math.min(_list.length, perSession) +
+      math.min(_listen.length, listenPerSession);
+
+  /// A listening question was answered: wrong → kept, right → removed.
+  static void answeredListen(ListenQuestion q, bool right) {
+    final k = listenKey(q);
+    final had = _listen.contains(k);
+    if (right == !had) return;
+    if (right) {
+      _listen.remove(k);
+    } else {
+      _listen.add(k);
+      while (_listen.length > max) {
+        _listen.removeAt(0);
+      }
+    }
+    _count();
+    try {
+      _prefs?.setStringList(_listenKey, List.of(_listen));
+    } catch (_) {}
+  }
+
+  /// Today's listening review: the kept keys found in [pool] (oldest first).
+  static List<ListenQuestion> listenSession(Iterable<ListenQuestion> pool) {
+    final byKey = {for (final q in pool) listenKey(q): q};
+    return [
+      for (final k in _listen)
+        if (byKey[k] != null) byKey[k]!,
+    ].take(listenPerSession).toList();
+  }
+
+  /// Review aid `?mistakes=3`: listening mistakes from [from] as well.
+  static void debugSeedListen(List<ListenQuestion> from) {
+    _listen
+      ..clear()
+      ..addAll(from.map(listenKey));
+    _count();
   }
 
   /// A test question was answered: wrong → kept, right → removed.
@@ -58,7 +118,7 @@ class MistakesStore {
         _list.removeAt(0);
       }
     }
-    count.value = _list.length;
+    _count();
     _save();
   }
 
@@ -68,8 +128,12 @@ class MistakesStore {
   /// Settings «إعادة ضبط التقدم».
   static void clear() {
     _list.clear();
+    _listen.clear();
     count.value = 0;
     _save();
+    try {
+      _prefs?.remove(_listenKey);
+    } catch (_) {}
   }
 
   /// Review aid `?mistakes=3`: that many questions of [from] as mistakes.
@@ -77,7 +141,7 @@ class MistakesStore {
     _list
       ..clear()
       ..addAll(from);
-    count.value = _list.length;
+    _count();
   }
 
   static void _save() {

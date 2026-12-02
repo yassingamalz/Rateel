@@ -18,6 +18,7 @@ import 'lesson_end.dart';
 import 'lesson_shell.dart';
 import 'lesson_widgets.dart';
 import 'listening_data.dart';
+import '../practice/mistakes_store.dart';
 import 'practice_part.dart';
 import '../practice/practice_reminder.dart' show practiceReminderOpen;
 import 'reading_data.dart' show readingLight, TajweedColors;
@@ -713,6 +714,10 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
       return;
     }
     final ok = q.options[pick] == q.correct;
+    // Mistakes review (31): wrong → kept, right → removed (2026-12-02).
+    if (widget.practice?.keepMistakes ?? true) {
+      MistakesStore.answeredListen(q, ok);
+    }
     setState(() {
       _ok = ok;
       _answered++;

@@ -841,9 +841,7 @@ class _TestLessonPageState extends State<TestLessonPage>
               p: p,
               number: i + 1,
               current: i == _index && _phase == _Phase.question,
-              result: _reveal
-                  ? run.results[run.content.questions[i].id]
-                  : null,
+              result: _reveal ? run.results[run.content.questions[i].id] : null,
               partial: run.isPartial(run.content.questions[i]),
               locked: !run.isUnlocked(i),
               onTap: () => _goTo(i),

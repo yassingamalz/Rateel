@@ -38,7 +38,7 @@
   "md": "docs/flutter/next-steps/screens.md",
   "intro": [
    "Il filone <b>attivo</b>: le schermate. <b>Le tue risposte del giro 3 sono applicate:</b> le tre correzioni approvate (PR #109); APK solo quando lo chiedi tu.",
-   "<b>Festa del livello:</b> da fare con ChatGPT: qui sotto i prompt P1–P2 con le immagini da allegare. <b>Fiamma della 10:</b> l'ho rifatta con la fiamma d'oro già usata nell'app (12, 30, 31); se preferisci una nuova, prompt P3–P4. <b>Poi io:</b> gli errori dell'ascolto (22) nel ripasso della 31."
+   "<b>Festa del livello:</b> da fare con ChatGPT: qui sotto i prompt P1–P2 con le immagini da allegare. <b>Fiamma della 10:</b> l'ho rifatta con la fiamma d'oro già usata nell'app (12, 30, 31); se preferisci una nuova, prompt P3–P4. <b>Fatto anche:</b> gli errori dell'ascolto (22 e la parte d'ascolto della 31) tornano nel ripasso della 31 (domanda 2)."
   ],
   "stats": [
    [
@@ -50,8 +50,8 @@
     "prompt ChatGPT da generare: festa del livello (2), fiamma (2, se vuoi)"
    ],
    [
-    "1",
-    "domanda per te: la fiamma d'oro"
+    "2",
+    "domande per te: la fiamma d'oro, il ripasso con l'ascolto"
    ],
    [
     "0",
@@ -81,6 +81,11 @@
       "d",
       "Prompt ChatGPT P1–P4 con le immagini da allegare",
       ""
+     ],
+     [
+      "d",
+      "Ripasso: anche gli errori dell'ascolto nella 31",
+      "da approvare: domanda 2"
      ]
     ]
    ],
@@ -107,11 +112,6 @@
    [
     "Poi (io)",
     [
-     [
-      "y",
-      "Ripasso: anche gli errori dell'ascolto (22) nella 31",
-      "adesso"
-     ],
      [
       "y",
       "Festa del livello con le tue immagini, dopo la lezione / sfida / pratica",
@@ -188,6 +188,60 @@
      [
       "chatgpt",
       "La rifaccio con ChatGPT (P3, P4) e ti mando le immagini"
+     ],
+     [
+      "fix",
+      "Altro (scrivilo nella nota)"
+     ]
+    ]
+   },
+   {
+    "id": "listenreview",
+    "sec": "Ripasso degli errori (31)",
+    "t": "Gli errori dell'ascolto nel ripasso: va bene così?",
+    "gallery": true,
+    "shots": [
+     {
+      "src": "new5/tile-d.jpg",
+      "cap": "31: «أخطاء 5 أسئلة» = 3 dei test + 2 dell'ascolto",
+      "box": [
+       32,
+       49,
+       13,
+       27
+      ]
+     },
+     {
+      "src": "new5/listen-d.jpg",
+      "cap": "Nella sessione: parte «مراجعة الأخطاء» con la domanda d'ascolto sbagliata",
+      "box": [
+       38,
+       10,
+       24,
+       13
+      ]
+     },
+     {
+      "src": "new5/tile-l.jpg",
+      "cap": "Chiaro"
+     },
+     {
+      "src": "new5/listen-l.jpg",
+      "cap": "Chiaro"
+     }
+    ],
+    "cosa": "Ogni domanda d'ascolto sbagliata (lezione 22 e parte d'ascolto della 31) viene tenuta sul telefono e torna nella pratica quotidiana, fino a 2 per sessione, dopo quelle dei test (fino a 3), finché non la indovini. Le pagine «trova la parola» delle lezioni con regola non sono incluse per ora.",
+    "perche": "Era l'ultimo pezzo del ripasso degli errori che avevi scelto.",
+    "o": [
+     [
+      "ok",
+      "Va bene così",
+      "",
+      1
+     ],
+     [
+      "more",
+      "Includi anche «trova la parola» delle lezioni con regola"
      ],
      [
       "fix",

@@ -47,7 +47,18 @@ Future<void> seedPracticeMistakes() async {
   final tests = await _pool(LessonType.test, TestContent.load);
   final tq = [for (final c in tests) ...c.questions];
   MistakesStore.debugSeed(tq.take(n).toList());
+  final listening = await _pool(LessonType.listen, ListenContent.load);
+  MistakesStore.debugSeedListen(
+    [for (final c in listening) ...c.questions].take(2).toList(),
+  );
 }
+
+/// Every listening lesson's content (the listening mistakes can come from
+/// lessons not completed in path order).
+Future<List<ListenContent>> _allListening() async => [
+  for (final l in _lessons(LessonType.listen))
+    ?(await ListenContent.load(l.$1.id)),
+];
 
 Route<bool> practiceSessionRoute() =>
     lessonRoute<bool>((context) => const _SessionHost());
@@ -88,7 +99,7 @@ List<E> _pick<E>(List<E> from, int n, math.Random r) =>
     (List.of(from)..shuffle(r)).take(n).toList();
 
 class _Plan {
-  _Plan(this.listen, this.test, this.mistakes, this.read);
+  _Plan(this.listen, this.test, this.mistakes, this.read, this.listenMistakes);
 
   final ListenContent? listen;
   final TestContent? test;
@@ -96,6 +107,9 @@ class _Plan {
   /// Mistakes review (2026-12-02): up to 3 questions answered wrong before.
   final TestContent? mistakes;
   final ListenContent? read;
+
+  /// Listening mistakes (2026-12-02): up to 2 listening questions wrong before.
+  final ListenContent? listenMistakes;
 }
 
 Future<_Plan> _plan() async {
@@ -147,7 +161,19 @@ Future<_Plan> _plan() async {
           passingScore: 0,
           questions: wrong,
         );
-  return _Plan(listen, test, mistakes, read);
+  ListenContent? listenMistakes;
+  final all = await _allListening();
+  final lq = MistakesStore.listenSession([for (final c in all) ...c.questions]);
+  if (lq.isNotEmpty && all.isNotEmpty) {
+    final c = all.first;
+    listenMistakes = ListenContent(
+      title: 'تدريب اليوم',
+      reciter: c.reciter,
+      points: c.points,
+      questions: lq,
+    );
+  }
+  return _Plan(listen, test, mistakes, read, listenMistakes);
 }
 
 class _SessionHost extends StatefulWidget {
@@ -188,7 +214,10 @@ class _SessionHostState extends State<_SessionHost> {
   Future<void> _run() async {
     final plan = await _plan();
     if (!mounted) return;
-    final steps = practiceTotal + (plan.mistakes?.questions.length ?? 0);
+    final steps =
+        practiceTotal +
+        (plan.mistakes?.questions.length ?? 0) +
+        (plan.listenMistakes?.questions.length ?? 0);
     setState(() => _total = steps);
     const placeholder = Lesson(
       id: 'daily-practice',
@@ -236,6 +265,13 @@ class _SessionHostState extends State<_SessionHost> {
       null,
       plan.mistakes,
       true,
+      title: 'مراجعة الأخطاء',
+    );
+    add(
+      plan.listenMistakes?.questions.length ?? 0,
+      plan.listenMistakes,
+      null,
+      false,
       title: 'مراجعة الأخطاء',
     );
     add(plan.read?.steps.length ?? 0, plan.read, null, false);
