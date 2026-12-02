@@ -6,7 +6,7 @@ so Claude's picks were built; items 2, 5, 6, 7 later (BACKLOG «Screens page rou
 https://claude.ai/artifact/H2CX31GUyV2RbLTw4gvoyJ round 12 (doc **`answers/r12`**): splash approved (r11); selection rim now thin lighter copper (A), owner picks A / B / C
 (`?selRim=soft|thin|strong`), captures `next-steps/screens-r12/`. No PR yet, no APK until the owner asks.
 
-**Done after r12.** Owner picked A (no change); branch merged into `master` by PR at the owner's request; APK sent. Nothing open for
+**Done after r12.** Owner picked A (no change); branch merged into `master` by PR **#110** at the owner's request; **APK 1.0.904** sent. Nothing open for
 the screens stream: only «later» items (BACKLOG «Screens page round 10 leftovers», placeholders with the owner's data).
 
 **Next.** Ask the owner which stream comes next (release, tablets, lesson videos, bank) on its stream page.
