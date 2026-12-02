@@ -1,4 +1,4 @@
-# Next session (from 2026-12-02, night: round 10 leftovers built, verdict on page round 11)
+# Next session (from 2026-12-02, night: round 10–12 done, merged, APK sent)
 
 **State.** Mode A. Branch `claude/rateel-flutter-screens-a9mtd3` (from `master` after #107–#109): light selection rim in copper
 (27, certificates; `?selRim=gold` = old) and the splash heartbeat (two beats in 2 s). r10 had no saved answers; owner said «vai»,
@@ -6,14 +6,17 @@ so Claude's picks were built; items 2, 5, 6, 7 later (BACKLOG «Screens page rou
 https://claude.ai/artifact/H2CX31GUyV2RbLTw4gvoyJ round 12 (doc **`answers/r12`**): splash approved (r11); selection rim now thin lighter copper (A), owner picks A / B / C
 (`?selRim=soft|thin|strong`), captures `next-steps/screens-r12/`. No PR yet, no APK until the owner asks.
 
-**Next.** Read `answers/r12` (A = nothing to change; B / C = change the default in `_SelectionRim`); adjust if asked; PR + merge only when the owner asks; APK only when asked.
+**Done after r12.** Owner picked A (no change); branch merged into `master` by PR at the owner's request; APK sent. Nothing open for
+the screens stream: only «later» items (BACKLOG «Screens page round 10 leftovers», placeholders with the owner's data).
+
+**Next.** Ask the owner which stream comes next (release, tablets, lesson videos, bank) on its stream page.
 
 ## Prompt to start the next session
 ```
 Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
 docs/flutter/NEXT-SESSION.md (prima sezione), docs/flutter/next-steps/screens.md, BACKLOG.md e SCREENS.md. Controlla la
-modalità GitHub (A o B). Continua sul branch claude/rateel-flutter-screens-a9mtd3. Leggi le mie risposte sulla pagina delle
-schermate (https://claude.ai/artifact/H2CX31GUyV2RbLTw4gvoyJ, db answers/r12) e procedi. Catture (scuro e chiaro, misura
+modalità GitHub (A o B). Le schermate sono finite per ora (solo cose «più avanti»): lavora su un branch nuovo da master e
+chiedimi sulla pagina del filone quale filone fare adesso. Catture (scuro e chiaro, misura
 telefono) sulla pagina e in chat; l'APK solo quando lo chiedo. Le domande per me vanno sulla pagina. Chiedimi prima di
 lanciare il critic. Parlami in italiano, documenti in inglese.
 ```

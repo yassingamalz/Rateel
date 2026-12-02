@@ -98,3 +98,4 @@ r10 had no saved answers; owner «vai» → Claude's picks built: light selectio
 
 ## Round 12 (2026-12-02, `answers/r12`)
 r11: splash ✅; selection «troppo forte» → thin lighter copper (A) in the app, B / C for comparison (`?selRim=`). Page asks A / B / C. Captures `screens-r12/`.
+r12: owner picked **A** (already in the app). PR + merge into `master` at the owner's request; APK sent.
