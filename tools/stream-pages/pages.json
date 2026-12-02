@@ -34,24 +34,24 @@
  "screens": {
   "title": "Rateel schermate",
   "h1": "schermate",
-  "doc": "answers/r9",
+  "doc": "answers/r10",
   "md": "docs/flutter/next-steps/screens.md",
   "intro": [
-   "Il filone <b>attivo</b>: le schermate. <b>Giro 8 applicato:</b> lanterna, festa del livello e icone delle risposte approvate; nel chiaro le icone erano troppo pallide sul crema: ora sono più calde e si leggono (sotto). APK quando lo chiedi.",
-   "Restano i piccoli lavori «più avanti»: dimmi qui sotto quali fare adesso."
+   "Il filone <b>attivo</b>: le schermate. <b>Giro 9 applicato:</b> icone nel chiaro approvate; le PR #107, #108 e #109 sono unite in master. Qui sotto le <b>foto dei piccoli lavori rimasti</b>, uno per domanda: scegli «adesso», «più avanti» o «non serve». Li farà la prossima sessione (il prompt è in fondo e in <code>docs/flutter/NEXT-SESSION.md</code>).",
+   "APK quando lo chiedi."
   ],
   "stats": [
    [
-    "3",
-    "PR aperte da unire in ordine: #107 → #108 → #109"
-   ],
-   [
-    "1",
-    "cosa da giudicare: icone nel chiaro"
+    "0",
+    "PR aperte di questo filone (#107, #108, #109 unite)"
    ],
    [
     "7",
-    "piccoli lavori rimasti da scegliere"
+    "piccoli lavori da scegliere"
+   ],
+   [
+    "128",
+    "test automatici che passano"
    ],
    [
     "0",
@@ -64,23 +64,13 @@
     [
      [
       "d",
-      "Schermate mancanti e glossario",
-      "PR #107, #108"
+      "Schermate mancanti, glossario, correzioni del telefono, ripasso con l'ascolto",
+      "unite in master"
      ],
      [
       "d",
-      "Correzioni della prova sul telefono, ripasso con l'ascolto",
-      "PR #109"
-     ],
-     [
-      "d",
-      "Lanterna «نور الاستمرار», festa del livello, icone delle risposte",
-      "approvati (giro 8)"
-     ],
-     [
-      "d",
-      "Icone delle risposte più leggibili nel chiaro",
-      "da giudicare"
+      "Lanterna «نور الاستمرار», festa del livello, icone delle risposte (anche nel chiaro)",
+      "approvate, unite"
      ]
     ]
    ],
@@ -89,27 +79,22 @@
     [
      [
       "w",
-      "Icone nel chiaro",
-      "domanda 1"
+      "Scegliere i piccoli lavori",
+      "domande 1–7"
      ],
      [
       "w",
-      "Quali piccoli lavori fare adesso",
-      "domanda 2"
-     ],
-     [
-      "w",
-      "Unire le PR in ordine: #107, #108, #109",
-      ""
+      "Dati per i segnaposto: e-mail, link dello store",
+      "domanda 7"
      ]
     ]
    ],
    [
-    "Poi (io)",
+    "Prossima sessione",
     [
      [
       "y",
-      "I piccoli lavori che scegli",
+      "I piccoli lavori scelti, con catture prima dell'APK",
       ""
      ],
      [
@@ -124,22 +109,12 @@
     [
      [
       "l",
-      "Segnaposto: e-mail di contatto, link dello store",
-      "prima della pubblicazione"
-     ],
-     [
-      "l",
-      "Colore della selezione nel chiaro",
-      "lo provi tu sul telefono"
-     ],
-     [
-      "l",
-      "Piccoli resti: interruttore «luce parola» 22, battito splash, regalo 13, pannello 14 chiaro, cuffie SVG",
+      "Lettore del Corano, download, 15–21 lezione guidata",
       ""
      ],
      [
       "l",
-      "Lettore del Corano, download, 15–21 lezione guidata",
+      "Tipi di domanda nuovi: filone Banca",
       ""
      ]
     ]
@@ -147,66 +122,278 @@
   ],
   "qs": [
    {
-    "id": "iconslight",
-    "sec": "Da giudicare",
-    "t": "Le icone delle risposte di fila nel tema chiaro",
+    "id": "selector",
+    "sec": "Piccoli lavori",
+    "t": "1. Colore della selezione nel chiaro (27 medaglie, attestati)",
+    "gallery": true,
     "shots": [
      {
-      "src": "r8/risposte-variazioni-chiaro.jpg",
-      "cap": "Chiaro: banner (sinistra) e chip (destra) con 2, 3, 4, 5 risposte di fila"
+      "src": "r10/1-selezione-27-chiaro.jpg",
+      "cap": "27 chiaro: la tessera scelta ha lo stesso bordo d'oro dello scuro",
+      "box": [
+       37,
+       30,
+       10,
+       25
+      ]
+     },
+     {
+      "src": "r10/1-selezione-27-scuro.jpg",
+      "cap": "27 scuro"
+     },
+     {
+      "src": "r10/1-selezione-attestati-chiaro.jpg",
+      "cap": "Attestati, chiaro"
      }
     ],
-    "cosa": "Sul crema l'oro chiaro delle icone spariva (la coda della stella cadente non si vedeva). Ora nel solo tema chiaro le icone sono un oro più caldo e il disco del medaglione un crema più profondo; lo scuro non cambia.",
-    "perche": "Le hai chieste nel chiaro: le confermi o le correggo.",
+    "cosa": "Nel chiaro la tessera selezionata usa lo stesso bordo dorato dello scuro. Avevi detto di provarlo sul telefono e poi decidere un altro colore (per esempio un bordo più caldo o verde).",
+    "perche": "Se sul telefono si vede poco, cambio solo il colore del bordo nel chiaro.",
     "o": [
      [
-      "ok",
-      "Va bene così",
+      "now",
+      "Adesso",
       "",
       1
      ],
      [
-      "fix",
-      "Da correggere (nota)"
+      "later",
+      "Più avanti",
+      "",
+      0
+     ],
+     [
+      "no",
+      "Non serve",
+      "",
+      0
      ]
     ]
    },
    {
-    "id": "leftovers",
-    "sec": "Piccoli lavori rimasti",
-    "t": "Quali piccoli lavori faccio adesso?",
-    "multi": true,
-    "shots": [],
-    "cosa": "Dal backlog delle schermate restano: (1) colore della selezione nel chiaro (27, attestati), che dovevi provare sul telefono; (2) interruttore «luce parola» della 22 nelle impostazioni; (3) battito del logo nello splash (01); (4) icona del regalo nella 13; (5) pannello marrone della 14 nel chiaro; (6) icona cuffie della barra laterale in SVG (serve il prompt N1); (7) segnaposto e-mail e link dello store (servono i tuoi dati).",
-    "perche": "Sono piccoli: li faccio nell'ordine che scegli, ognuno con le catture prima dell'APK.",
+    "id": "wordlight",
+    "sec": "Piccoli lavori",
+    "t": "2. Interruttore «luce della parola» dell'ascolto (22) nelle impostazioni",
+    "gallery": false,
+    "shots": [
+     {
+      "src": "r10/2-luce-parola-lettere.jpg",
+      "cap": "Oggi: le lettere si illuminano (la tua scelta)"
+     },
+     {
+      "src": "r10/2-luce-parola-riquadro.jpg",
+      "cap": "Alternativa: riquadro di luce intorno alla parola"
+     }
+    ],
+    "cosa": "Due modi di seguire la parola recitata: le lettere che si illuminano (scelto da te, oggi l'unico) o un riquadro di luce. Proposta: una riga nelle impostazioni (23) per scegliere.",
+    "perche": "Alcuni studenti seguono meglio con il riquadro.",
     "o": [
      [
-      "selector",
-      "Colore della selezione nel chiaro"
+      "now",
+      "Adesso",
+      "",
+      0
      ],
      [
-      "wordlight",
-      "Interruttore «luce parola» (22)"
+      "later",
+      "Più avanti",
+      "",
+      1
      ],
      [
-      "splash",
-      "Battito del logo nello splash"
+      "no",
+      "Non serve",
+      "",
+      0
+     ]
+    ]
+   },
+   {
+    "id": "splash",
+    "sec": "Piccoli lavori",
+    "t": "3. Splash più lungo, con il logo che «batte» due volte",
+    "gallery": false,
+    "shots": [
+     {
+      "src": "r10/3-splash-fotogrammi.jpg",
+      "cap": "Fotogrammi ogni 0,25 s: il logo resta solo mezzo secondo"
+     },
+     {
+      "src": "r10/3-splash.jpg",
+      "cap": "Lo splash di oggi"
+     }
+    ],
+    "cosa": "All'avvio il logo «رتّل» si vede per circa mezzo secondo, poi entrano i corsi. Proposta: il logo si illumina due volte come un battito, poi la dissolvenza (circa 2 secondi in tutto).",
+    "perche": "Un inizio più calmo; avevi detto che oggi è troppo veloce.",
+    "o": [
+     [
+      "now",
+      "Adesso",
+      "",
+      1
      ],
      [
-      "gift",
-      "Icona del regalo (13)"
+      "later",
+      "Più avanti",
+      "",
+      0
      ],
      [
-      "panel14",
-      "Pannello della 14 nel chiaro"
+      "no",
+      "Non serve",
+      "",
+      0
+     ]
+    ]
+   },
+   {
+    "id": "gift",
+    "sec": "Piccoli lavori",
+    "t": "4. Icona del regalo nella 13",
+    "gallery": false,
+    "shots": [
+     {
+      "src": "r10/4-regalo-13.jpg",
+      "cap": "13, scheda punti: «المكافآت» e «مكافأة يومية» hanno già il regalo",
+      "box": [
+       66,
+       24,
+       16,
+       8
+      ]
+     }
+    ],
+    "cosa": "Nel backlog c'era «icona del regalo al posto del trofeo» per i bonus: guardando l'app, la scheda dei punti ha già il regalo su «المكافآت» e sulla «مكافأة يومية». Credo sia già fatto.",
+    "perche": "Se intendevi un altro punto della 13, scrivilo nella nota.",
+    "o": [
+     [
+      "now",
+      "Adesso",
+      "",
+      0
      ],
      [
-      "rail",
-      "Cuffie della barra in SVG (prompt N1)"
+      "later",
+      "Più avanti",
+      "",
+      0
      ],
      [
-      "placeholders",
-      "Segnaposto e-mail / store (scrivili nella nota)"
+      "no",
+      "Non serve",
+      "",
+      1
+     ]
+    ]
+   },
+   {
+    "id": "panel14",
+    "sec": "Piccoli lavori",
+    "t": "5. Pagina «in arrivo» (14) nel chiaro",
+    "gallery": false,
+    "shots": [
+     {
+      "src": "r10/5-pagina-14-chiaro.jpg",
+      "cap": "14 chiaro (voce «القرآن»)"
+     },
+     {
+      "src": "r10/5-pagina-14-scuro.jpg",
+      "cap": "14 scuro"
+     }
+    ],
+    "cosa": "Avevi approvato la 14 chiara com'è, con l'idea futura di un pannello marrone al posto del verde scuro. Guarda se nel chiaro ti serve ancora.",
+    "perche": "Piccolo ritocco di colore.",
+    "o": [
+     [
+      "now",
+      "Adesso",
+      "",
+      0
+     ],
+     [
+      "later",
+      "Più avanti",
+      "",
+      1
+     ],
+     [
+      "no",
+      "Non serve",
+      "",
+      0
+     ]
+    ]
+   },
+   {
+    "id": "rail",
+    "sec": "Piccoli lavori",
+    "t": "6. Cuffie della barra laterale come icona vettoriale",
+    "gallery": false,
+    "shots": [
+     {
+      "src": "r10/6-barra-cuffie.jpg",
+      "cap": "Barra laterale: le cuffie di «التدريب» sono un'immagine, le altre icone sono vettoriali"
+     }
+    ],
+    "cosa": "Le cuffie della voce «التدريب» sono un'immagine raster; le altre icone della barra sono SVG e si vedono più nitide. Serve il prompt N1 (in docs/flutter/prompts/nav-headphones/) da generare con ChatGPT.",
+    "perche": "Nitidezza uguale alle altre icone.",
+    "o": [
+     [
+      "now",
+      "Adesso",
+      "",
+      0
+     ],
+     [
+      "later",
+      "Più avanti",
+      "",
+      1
+     ],
+     [
+      "no",
+      "Non serve",
+      "",
+      0
+     ]
+    ]
+   },
+   {
+    "id": "placeholders",
+    "sec": "Piccoli lavori",
+    "t": "7. Segnaposto: e-mail di contatto e link dello store",
+    "gallery": false,
+    "shots": [
+     {
+      "src": "r10/7-informazioni-segnaposto.jpg",
+      "cap": "Informazioni (23 → «عن التطبيق»): «تواصل معنا» e «قيّم التطبيق» dicono «قريبًا»",
+      "box": [
+       24,
+       74,
+       73,
+       16
+      ]
+     }
+    ],
+    "cosa": "Due righe aspettano i tuoi dati: l'e-mail per «تواصل معنا» e il link dello store per «قيّم التطبيق» (anche il popup del voto). Scrivili nella nota quando li hai.",
+    "perche": "Servono prima della pubblicazione.",
+    "o": [
+     [
+      "now",
+      "Adesso",
+      "",
+      0
+     ],
+     [
+      "later",
+      "Più avanti",
+      "",
+      1
+     ],
+     [
+      "no",
+      "Non serve",
+      "",
+      0
      ]
     ]
    }

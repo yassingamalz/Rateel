@@ -88,3 +88,7 @@ the owner's verdict; APK only when asked.
 ## 2026-12-02, owner's notes on «نور الاستمرار» and the level-up
 Lantern = days streak on 03 (built); answers streak = gold chain (built); level-up: tuned, waiting for the skyline strip (P5).
 Captures `screens-r7/`.
+
+## Round 10 (2026-12-02, `answers/r10`)
+All of this stream's work up to r9 approved and merged (#107, #108, #109). The page now asks, with a capture each, which small
+leftovers to do (selector colour, word-light switch, splash heartbeat, gift icon, 14 panel, rail SVG, placeholders): next session.
