@@ -1049,12 +1049,19 @@ class _SelectionGlowPainter extends CustomPainter {
     this.k = const _BadgePal(AppPal(0)),
     required this.u,
     required this.radius,
+    this.halo,
+    this.inner,
   });
   final double u;
   final double radius;
 
+  /// Light theme: halo outside the rim and glow inside (null = the gold).
+  final Color? halo;
+  final Color? inner;
+
   @override
   void paint(Canvas canvas, Size size) {
+    final haloC = halo ?? RateelColors.gold;
     final rr = RRect.fromRectAndRadius(
       Offset.zero & size,
       Radius.circular(radius),
@@ -1069,13 +1076,13 @@ class _SelectionGlowPainter extends CustomPainter {
     canvas.drawRRect(
       rr,
       Paint()
-        ..color = RateelColors.gold.withValues(alpha: 0.34)
+        ..color = haloC.withValues(alpha: halo == null ? 0.34 : 0.45)
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, u * 1.0),
     );
     canvas.drawRRect(
       rr.inflate(u * 0.6),
       Paint()
-        ..color = RateelColors.gold.withValues(alpha: 0.14)
+        ..color = haloC.withValues(alpha: halo == null ? 0.14 : 0.22)
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, u * 2.2),
     );
     canvas.restore();
@@ -1086,7 +1093,7 @@ class _SelectionGlowPainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = u * 1.6
-        ..color = k.badgeTileGlow.withValues(alpha: 0.85)
+        ..color = (inner ?? k.badgeTileGlow).withValues(alpha: 0.85)
         ..maskFilter = MaskFilter.blur(BlurStyle.normal, u * 1.2),
     );
     canvas.restore();
@@ -1094,7 +1101,7 @@ class _SelectionGlowPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_SelectionGlowPainter old) =>
-      old.u != u || old.radius != radius;
+      old.u != u || old.radius != radius || old.halo != halo;
 }
 
 /// Gold rim and glow of the selected tile (reference: ≈ 4 px bright rim, soft
@@ -1106,6 +1113,21 @@ class _SelectionRim extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Light theme (owner r10, BACKLOG «Selector colour in the light theme»):
+    // the pale gold rim faded on cream, so the selected tile gets a warm
+    // copper rim with an amber halo. `?selRim=gold` shows the old gold rim.
+    if (appPal(context).light && reviewParam('selRim', 'copper') != 'gold') {
+      return CustomPaint(
+        painter: _SelectionGlowPainter(
+          k: _BadgePal.of(context),
+          u: u,
+          radius: radius,
+          halo: RateelLight.selHalo,
+          inner: RateelLight.selInner,
+        ),
+        foregroundPainter: _LightSelectionRimPainter(u: u, radius: radius),
+      );
+    }
     return CustomPaint(
       painter: _SelectionGlowPainter(
         k: _BadgePal.of(context),
@@ -1120,6 +1142,34 @@ class _SelectionRim extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Copper rim of the selected tile in the light theme: dark brown edge, warm
+/// copper core and a thin amber light, the same three strokes as the gold rim.
+class _LightSelectionRimPainter extends CustomPainter {
+  _LightSelectionRimPainter({required this.u, required this.radius});
+  final double u;
+  final double radius;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = u * 0.5;
+    final r1 = RRect.fromRectAndRadius(
+      (Offset.zero & size).deflate(w / 2),
+      Radius.circular(radius - w / 2),
+    );
+    Paint stroke(double width, Color c) => Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = width
+      ..color = c;
+    canvas.drawRRect(r1, stroke(w, RateelLight.selRimEdge));
+    canvas.drawRRect(r1, stroke(w * 0.62, RateelLight.selRimCore));
+    canvas.drawRRect(r1, stroke(w * 0.22, RateelLight.selRimLight));
+  }
+
+  @override
+  bool shouldRepaint(_LightSelectionRimPainter old) =>
+      old.u != u || old.radius != radius;
 }
 
 // ------------------------------------------------------------ left panel

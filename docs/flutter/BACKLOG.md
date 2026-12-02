@@ -38,7 +38,7 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       new question types of 10, the bank build must keep them first (content stream).
 - [x] **Golden 31 depends on the weekday** (fixed 2026-12-02: `PracticeStore.debugToday` = 2026-12-01 in the golden test) (Claude, 2026-12-02): the «today» disc of the week panel moves with the real date, so
       `31-practice` goldens fail on another day. Fix the date in the golden test (PracticeStore.today override).
-- [ ] **Selector colour in the light theme** (owner 2026-12-02, to try on the phone first, then decide): on the pages with a
+- [x] **Selector colour in the light theme** (done 2026-12-02, r10 «vai»: copper rim + amber halo, `?selRim=gold` = old; owner's verdict on page r11) (owner 2026-12-02, to try on the phone first, then decide): on the pages with a
       selected tile (27 badges, certificates, …) the light theme's selection rim / glow should have a different colour (today the
       same gold rim as dark). APK with the certificates sent for the check.
 - [ ] **Placeholders to fill before the release** (owner, 2026-12-02: «mettili per ora come placeholder»):
@@ -299,7 +299,7 @@ state not listed below is **approved** (dark and light), including 13 (all tabs,
 
 ## Screen 01, splash (merged into `master` 2026-11-26)
 - [x] Owner review on a physical phone, including the native launch handoff: **OK** (owner, 2026-11-27).
-- [ ] **Longer splash, heartbeat** (owner, 2026-11-27, future): today it is a little fast. Let the «رتل» logo light up
+- [x] **Longer splash, heartbeat** (done 2026-12-02, r10 «vai»: two glow + scale beats in a 2 s cycle, bar 1.8 + 0.2 s, fade 0.45 s; owner's verdict on page r11) (owner, 2026-11-27, future): today it is a little fast. Let the «رتل» logo light up
       (glow pulse) **at least twice**, like a heartbeat, before the fade into the courses, so the start feels calm and
       deliberate. Motion only (`lib/splash/startup_screen.dart`, `_glow`), same look.
 - [ ] Small differences from `01-avvio.webp` seen at the merge check (Claude, 2026-11-26): the gold divider is
@@ -395,3 +395,10 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] Rewrite or drop the weak "app policy" questions and expand the 3-line narrations 58–70 into full lesson scripts
       (`REVIEW-2026-11-27.md`, «Still open»).
 - [x] Optional tashil/ibdal (آلذكرين، آلآن، آلله) written from the book ch. 19 (pool 99, 2026-11-27); الاسم is in ch. 15 p. 471.
+
+## Screens page round 10 leftovers (owner «vai» 2026-12-02, no answers saved → Claude's picks)
+- [ ] 22 «word light» switch in 23 (later).
+- [ ] 14 brown panel in light (later).
+- [ ] Rail headphones as SVG, prompt N1 (later).
+- [ ] Placeholders: contact e-mail, store link (owner's data; see «Placeholders to fill before the release»).
+- [x] 13 gift icon: already done (r10 Q4, no change).
