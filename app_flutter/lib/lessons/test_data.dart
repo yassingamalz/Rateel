@@ -6,6 +6,7 @@ import 'package:flutter/services.dart' show rootBundle;
 
 import '../core/review.dart';
 import '../courses/course_data.dart';
+import 'answer_rules.dart';
 import 'lesson_data.dart' show bankLessonPrefix;
 import 'question_bank.dart';
 
@@ -28,6 +29,7 @@ class TestQuestion {
     required this.correct,
     this.explanation,
     this.hint,
+    this.answerRule,
   });
 
   final String id;
@@ -42,6 +44,10 @@ class TestQuestion {
   final List<String> correct;
   final String? explanation;
   final String? hint;
+
+  /// Text questions: the rule an open answer is checked against
+  /// (`answer_rules.dart`, e.g. «idgham»), besides the listed answers.
+  final String? answerRule;
 }
 
 /// A test lesson (screen 10), from the Angular data
@@ -173,6 +179,7 @@ class TestContent {
             : [if (ca != null) '$ca'],
         explanation: m['explanation'] as String?,
         hint: m['hint'] as String?,
+        answerRule: m['answerRule'] as String?,
       );
       if (shuffle != null && type != QuestionType.trueFalse) {
         question.options.shuffle(shuffle);
@@ -283,7 +290,10 @@ class TestRun {
   bool _isCorrect(TestQuestion q) {
     final s = selected[q.id] ?? const [];
     if (q.type == QuestionType.text) {
-      return s.isNotEmpty && q.correct.any((c) => _norm(c) == _norm(s.first));
+      if (s.isEmpty) return false;
+      if (q.correct.any((c) => _norm(c) == _norm(s.first))) return true;
+      final rule = q.answerRule;
+      return rule != null && (fitsAnswerRule(rule, s.first) ?? false);
     }
     if (q.type == QuestionType.multiple) {
       return s.length == q.correct.length && q.correct.every(s.contains);

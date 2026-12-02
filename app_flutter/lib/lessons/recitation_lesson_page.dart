@@ -18,6 +18,7 @@ import 'lesson_end.dart';
 import 'lesson_shell.dart';
 import 'lesson_widgets.dart';
 import 'listening_data.dart';
+import 'listening_lesson_page.dart' show HarakatDots;
 import 'reading_data.dart' show readingLight, TajweedColors;
 import 'reading_lesson_page.dart' show readingStartLight, ReadMetrics;
 import 'recitation_data.dart';
@@ -200,6 +201,12 @@ class _RecitationLessonPageState extends State<RecitationLessonPage>
   final _level = ValueNotifier<double>(0);
   final _seconds = ValueNotifier<int>(0);
   final _lit = ValueNotifier<int>(-1);
+
+  /// Position of the reciter's audio (ms): drives the harakat dots over the
+  /// rule letter (owner, 2026-12-02: the 22 dots here too, to follow the
+  /// length of the ghunna / madd while الحصري recites). Back to 0 when the
+  /// reciter starts again or the ayah changes; the dots stay lit in between.
+  final _reciterPos = ValueNotifier<int>(0);
   final _audio = ValueNotifier<_Audio>(_Audio.none);
   final _watch = Stopwatch();
 
@@ -269,6 +276,7 @@ class _RecitationLessonPageState extends State<RecitationLessonPage>
           final s = _step;
           if (s != null && _audio.value != _Audio.mine) {
             _lit.value = s.ayah.wordAt(d.inMilliseconds);
+            _reciterPos.value = d.inMilliseconds;
           }
         }),
       )
@@ -298,7 +306,9 @@ class _RecitationLessonPageState extends State<RecitationLessonPage>
     final at = reciteStartAt;
     if (at != null) {
       final a = c.steps[_index].ayah;
-      _lit.value = a.wordAt((a.durationMs * at).round());
+      final ms = (a.durationMs * at).round();
+      _lit.value = a.wordAt(ms);
+      _reciterPos.value = ms;
     }
     switch (reciteStartState) {
       case 'recording':
@@ -364,6 +374,7 @@ class _RecitationLessonPageState extends State<RecitationLessonPage>
     _level.dispose();
     _seconds.dispose();
     _lit.dispose();
+    _reciterPos.dispose();
     _audio.dispose();
     _entry.dispose();
     _theme.dispose();
@@ -500,6 +511,7 @@ class _RecitationLessonPageState extends State<RecitationLessonPage>
     final done = _reciterDone = Completer<void>();
     try {
       await _reciter.stop();
+      _reciterPos.value = 0;
       await _reciter.play(AssetSource(s.ayah.audio));
     } catch (_) {
       if (!done.isCompleted) done.complete();
@@ -567,6 +579,7 @@ class _RecitationLessonPageState extends State<RecitationLessonPage>
     setState(() {
       _dir = to > _index ? 1 : -1;
       _index = to;
+      _reciterPos.value = 0;
       if (_micState != _Mic.denied) _micState = _Mic.idle;
     });
     _nudge
@@ -604,6 +617,7 @@ class _RecitationLessonPageState extends State<RecitationLessonPage>
       _points = 0;
       _dir = -1;
       _index = 0;
+      _reciterPos.value = 0;
       _micState = _Mic.idle;
     });
     _swap.forward(from: 0);
@@ -1045,7 +1059,7 @@ class _RecitationLessonPageState extends State<RecitationLessonPage>
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text.rich(word(i, w.text), textDirection: TextDirection.rtl),
+                _withHarakat(p, u, word(i, w.text), s.markOf(i)),
                 AnimatedContainer(
                   duration: const Duration(milliseconds: 180),
                   height: math.max(1.0, u * 0.28),
@@ -1066,6 +1080,37 @@ class _RecitationLessonPageState extends State<RecitationLessonPage>
             ),
           ),
         ],
+      ],
+    );
+  }
+
+  /// The word, and over its rule letter the 22 harakat dots (one per haraka,
+  /// ghunna = 2) that light up in turn while الحصري holds the rule.
+  Widget _withHarakat(LessonPal p, double u, InlineSpan span, ListenMark? m) {
+    final text = Text.rich(span, textDirection: TextDirection.rtl);
+    if (m == null || m.harakat == 0 || m.holdStart == null) return text;
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        text,
+        Positioned.fill(
+          child: IgnorePointer(
+            child: CustomPaint(
+              painter: HarakatDots(
+                span: span,
+                verseSize: ReciteMetrics.verseSize,
+                mark: m,
+                pos: _reciterPos,
+                u: u,
+                colour: _ruleColour,
+                dim: p
+                    .c(RateelColors.leaderText, RateelColors.readLInk)
+                    .withValues(alpha: 0.22),
+                light: p.t > 0.5,
+              ),
+            ),
+          ),
+        ),
       ],
     );
   }

@@ -80,7 +80,13 @@ Future<void> showLevelUpIfAny(BuildContext context) async {
     await nav.push<void>(
       PageRouteBuilder<void>(
         transitionDuration: const Duration(milliseconds: 260),
-        pageBuilder: (context, a, b) => LevelScreen(level: level),
+        // The root navigator has no Material above the page: without one
+        // every Text shows Flutter's yellow «missing Material» underline
+        // (owner, 2026-12-02, after «عرض المستوى»).
+        pageBuilder: (context, a, b) => Material(
+          type: MaterialType.transparency,
+          child: LevelScreen(level: level),
+        ),
         transitionsBuilder: (context, a, b, child) =>
             FadeTransition(opacity: a, child: child),
       ),
