@@ -34,11 +34,11 @@
  "screens": {
   "title": "Rateel schermate",
   "h1": "schermate",
-  "doc": "answers/r4",
+  "doc": "answers/r5",
   "md": "docs/flutter/next-steps/screens.md",
   "intro": [
-   "Il filone <b>attivo</b>: le schermate. <b>Le tue risposte del giro 3 sono applicate:</b> le tre correzioni approvate (PR #109); APK solo quando lo chiedi tu.",
-   "<b>Festa del livello:</b> da fare con ChatGPT: qui sotto i prompt P1–P2 con le immagini da allegare. <b>Fiamma della 10:</b> l'ho rifatta con la fiamma d'oro già usata nell'app (12, 30, 31); se preferisci una nuova, prompt P3–P4. <b>Fatto anche:</b> gli errori dell'ascolto (22 e la parte d'ascolto della 31) tornano nel ripasso della 31 (domanda 2)."
+   "Il filone <b>attivo</b>: le schermate. <b>Giro 4 applicato:</b> ripasso con l'ascolto approvato; la fiamma la rifai con ChatGPT (P3–P4); la festa del livello (P1–P2) comparirà <b>solo quando torni alla pagina delle lezioni</b>, mai sopra una lezione video o altro; le stelle di fine lezione restano solo per le lezioni con domande e la pratica (già così).",
+   "<b>Tocca a te:</b> generare P1–P2 (festa) e P3–P4 (fiamma) con ChatGPT e mandarmi le immagini in chat (le foto da allegare te le ho mandate in chat). Nessuna domanda nuova in questo giro."
   ],
   "stats": [
    [
@@ -47,11 +47,11 @@
    ],
    [
     "4",
-    "prompt ChatGPT da generare: festa del livello (2), fiamma (2, se vuoi)"
+    "prompt ChatGPT da generare: festa del livello (P1, P2), fiamma (P3, P4)"
    ],
    [
-    "2",
-    "domande per te: la fiamma d'oro, il ripasso con l'ascolto"
+    "0",
+    "domande nuove"
    ],
    [
     "0",
@@ -69,23 +69,23 @@
      ],
      [
       "d",
-      "Test di livello senza giusto/sbagliato; «+10» staccato dal play; parola colorata nel chiaro",
+      "Test di livello, play e «+10», parola colorata nel chiaro",
       "PR #109, approvate"
      ],
      [
       "d",
-      "Fiamma della 10 in oro (fiamma dell'app)",
-      "da approvare: domanda 1"
-     ],
-     [
-      "d",
-      "Prompt ChatGPT P1–P4 con le immagini da allegare",
-      ""
-     ],
-     [
-      "d",
       "Ripasso: anche gli errori dell'ascolto nella 31",
-      "da approvare: domanda 2"
+      "PR #109, approvato"
+     ],
+     [
+      "d",
+      "Fiamma della 10 in oro (provvisoria)",
+      "la rifai con ChatGPT"
+     ],
+     [
+      "d",
+      "Prompt ChatGPT P1–P4, foto mandate in chat",
+      ""
      ]
     ]
    ],
@@ -99,13 +99,13 @@
      ],
      [
       "w",
-      "Generare con ChatGPT la festa del livello (P1, P2)",
+      "ChatGPT: festa del livello (P1, P2)",
       "mandami le immagini"
      ],
      [
       "w",
-      "Fiamma: va bene l'oro o nuova con ChatGPT (P3, P4)",
-      "domanda 1"
+      "ChatGPT: fiamma (P3, P4)",
+      "mandami le immagini"
      ]
     ]
    ],
@@ -114,7 +114,12 @@
     [
      [
       "y",
-      "Festa del livello con le tue immagini, dopo la lezione / sfida / pratica",
+      "Festa del livello con le tue immagini: solo sulla pagina delle lezioni, dopo che hai finito",
+      ""
+     ],
+     [
+      "y",
+      "Fiamma nuova nella 10 con le tue immagini",
       ""
      ],
      [
@@ -150,106 +155,7 @@
     ]
    ]
   ],
-  "qs": [
-   {
-    "id": "flamegold",
-    "sec": "Fiamma della 10",
-    "t": "La fiamma d'oro va bene?",
-    "shots": [
-     {
-      "src": "new4/flame-gold-d.jpg",
-      "cap": "Adesso, scuro: banner e chip con la fiamma d'oro dell'app",
-      "box": [
-       34,
-       29,
-       32,
-       17
-      ]
-     },
-     {
-      "src": "new4/flame-gold-l.jpg",
-      "cap": "Adesso, chiaro"
-     },
-     {
-      "src": "new3/flame-10-banner.jpg",
-      "cap": "Prima: fiamme arancioni"
-     }
-    ],
-    "gallery": true,
-    "cosa": "Le fiamme della 10 erano le uniche arancioni. Ora banner e chip usano la fiamma d'oro della 12, della 30 e della 31; il medaglione è un disco verde (crema nel chiaro) con il bordo d'oro, disegnato nel codice.",
-    "perche": "Così la fiamma è la stessa in tutta l'app senza immagini nuove. Se la vuoi più bella, i prompt P3–P4 sono qui sopra.",
-    "o": [
-     [
-      "ok",
-      "Va bene così",
-      "",
-      1
-     ],
-     [
-      "chatgpt",
-      "La rifaccio con ChatGPT (P3, P4) e ti mando le immagini"
-     ],
-     [
-      "fix",
-      "Altro (scrivilo nella nota)"
-     ]
-    ]
-   },
-   {
-    "id": "listenreview",
-    "sec": "Ripasso degli errori (31)",
-    "t": "Gli errori dell'ascolto nel ripasso: va bene così?",
-    "gallery": true,
-    "shots": [
-     {
-      "src": "new5/tile-d.jpg",
-      "cap": "31: «أخطاء 5 أسئلة» = 3 dei test + 2 dell'ascolto",
-      "box": [
-       32,
-       49,
-       13,
-       27
-      ]
-     },
-     {
-      "src": "new5/listen-d.jpg",
-      "cap": "Nella sessione: parte «مراجعة الأخطاء» con la domanda d'ascolto sbagliata",
-      "box": [
-       38,
-       10,
-       24,
-       13
-      ]
-     },
-     {
-      "src": "new5/tile-l.jpg",
-      "cap": "Chiaro"
-     },
-     {
-      "src": "new5/listen-l.jpg",
-      "cap": "Chiaro"
-     }
-    ],
-    "cosa": "Ogni domanda d'ascolto sbagliata (lezione 22 e parte d'ascolto della 31) viene tenuta sul telefono e torna nella pratica quotidiana, fino a 2 per sessione, dopo quelle dei test (fino a 3), finché non la indovini. Le pagine «trova la parola» delle lezioni con regola non sono incluse per ora.",
-    "perche": "Era l'ultimo pezzo del ripasso degli errori che avevi scelto.",
-    "o": [
-     [
-      "ok",
-      "Va bene così",
-      "",
-      1
-     ],
-     [
-      "more",
-      "Includi anche «trova la parola» delle lezioni con regola"
-     ],
-     [
-      "fix",
-      "Altro (scrivilo nella nota)"
-     ]
-    ]
-   }
-  ],
+  "qs": [],
   "prompts": [
    {
     "t": "P1 Level-up celebration, dark",

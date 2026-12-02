@@ -2,19 +2,18 @@
 
 **State.** Mode A. Open PRs, merge in order: **#107** → **#108** (glossary) → **#109** (`claude/rateel-glossary-ui-fixes-we0lj6`:
 placement test without right / wrong until the end, «+10» clear of the play button in 22 / 31, light listening word coloured).
-Screens page https://claude.ai/artifact/H2CX31GUyV2RbLTw4gvoyJ round 4 (doc **`answers/r4`**; r3 applied): ChatGPT prompts
-P1–P4 for the level-up celebration and the flame, verdict on the gold flame of 10 and on the listening mistakes in the 31
-review (built). No APK until the owner asks. New question types → bank stream (`next-steps/question-bank.md`).
+Screens page https://claude.ai/artifact/H2CX31GUyV2RbLTw4gvoyJ round 5 (doc **`answers/r5`**, no questions; r4 applied): the
+owner generates P1–P4 with ChatGPT (level-up celebration, new flame); listening review approved. No APK until the owner asks. New question types → bank stream (`next-steps/question-bank.md`).
 
-**Next.** Read `answers/r4`; when the owner sends the ChatGPT images: level-up celebration (after the end card / challenge /
-practice), new flame if asked; captures dark + light on the page; APK only when asked. Questions for the owner only on the stream page.
+**Next.** When the owner sends the ChatGPT images: level-up celebration **only on the lessons page (06)**, once back from the
+lesson (never over a lesson); new flame in 10; captures dark + light on the page; APK only when asked. Questions for the owner only on the stream page.
 
 ## Prompt to start the next session
 ```
 Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
 docs/flutter/NEXT-SESSION.md (prima sezione), docs/flutter/next-steps/screens.md, BACKLOG.md e SCREENS.md. Controlla la
 modalità GitHub (A o B) e quali PR ho unito (#107, #108, #109). Leggi le mie risposte sulla pagina delle schermate
-(https://claude.ai/artifact/H2CX31GUyV2RbLTw4gvoyJ, db answers/r4) e procedi. Le domande per me vanno sulla pagina, con le
+(https://claude.ai/artifact/H2CX31GUyV2RbLTw4gvoyJ, db answers/r5) e procedi. Le domande per me vanno sulla pagina, con le
 catture. Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
 ```
 

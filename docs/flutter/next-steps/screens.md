@@ -75,3 +75,7 @@ also in 22 / 31; the 10 banner covers the question text; the «+🔥🔥🔥» c
 ## Round 4 (2026-12-02, `answers/r4`)
 r3 applied: fixes approved; level-up via ChatGPT (P1–P2, `prompts/levelup-flame/`), after the end card; 10 streak flame in the
 app's gold (P3–P4 optional); no APK until the owner asks. Waiting: owner's ChatGPT images, verdict on the gold flame.
+
+## Round 5 (2026-12-02, `answers/r5`, no questions)
+r4 applied: listening review approved; flame → ChatGPT (P3–P4); level-up only on the lessons page (06), never over a lesson; end
+stars only after question lessons and practice. Waiting for the owner's ChatGPT images (attachments sent in the chat).

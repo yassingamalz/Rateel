@@ -30,8 +30,9 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
          listening lesson (22) and similar screens. Leave space between them. **Built 2026-12-02**: the explanation line is
          centred with a side inset that stops 3.5u before the play button (`_explainInset`; long lines scale down). Owner's
          verdict pending.
-      Item 1: owner generates it with ChatGPT (prompts P1–P2, `prompts/levelup-flame/`), shown after the end card. Item 2: 10 flame
-      now the app's gold flame (built 2026-12-02, verdict on the page r4; P3–P4 if a new one is wanted).
+      Item 1: owner generates it with ChatGPT (prompts P1–P2, `prompts/levelup-flame/`); shown **only on the lessons page (06)** once
+      the learner is back from the lesson, never over a lesson (owner r4). Item 2: 10 flame
+      now the app's gold flame as a stopgap; owner makes a new one with ChatGPT (P3–P4, r4).
       Also from the session (**bank stream now**, owner 2026-12-02): the bank files in the app hold only single / multiple / true-false questions (649 / 35 / 229);
       the other types (matching 88, tap the verse 23, audio, visual, text input) are dropped by `build_bank.py`: to build the
       new question types of 10, the bank build must keep them first (content stream).
