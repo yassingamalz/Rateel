@@ -4,7 +4,7 @@
 - **PR #107** (`ccr-5ef97cea-azis8l` → `master`): 09 + E5 / M09, fixes, offline 07, about, rate popup, mistakes review,
   certificates (drawn in code, logo, green stamp, Ruqaa / Amiri, PDF download), placement test. APK 1.0.903 sent. Merge after
   the owner's phone check of 09 and of the PDF download; then close #78.
-- **PR of `flutter/glossary`** (stacked on #107: merge #107 first): rules glossary «أحكام التجويد» (55 rules from the lesson
+- **PR #108** (`flutter/glossary` → `master`, stacked on #107: merge #107 first): rules glossary «أحكام التجويد» (55 rules from the lesson
   scripts, `tools/content/build_glossary.py`), opened by «كل الأحكام» in the 08 panel.
 - Screens page https://claude.ai/artifact/H2CX31GUyV2RbLTw4gvoyJ (answers `answers/r2`, all applied).
 
@@ -26,7 +26,7 @@ families (`LESSONS-LEARNED.md`); text never touches lines; ask before the critic
 Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
 docs/flutter/NEXT-SESSION.md (prima sezione), docs/flutter/next-steps/screens.md, BACKLOG.md (soprattutto «Owner's phone
 check of APK 1.0.903» e «Placeholders») e SCREENS.md. Controlla la modalità GitHub (A o B) e se ho già unito le PR #107 e
-quella del glossario. Lavora su un branch nuovo da flutter/glossary (o da master se le PR sono unite). Procedi nell'ordine di
+#108 (glossario). Lavora su un branch nuovo da flutter/glossary (o da master se le PR sono unite). Procedi nell'ordine di
 NEXT-SESSION: prima le correzioni del mio test sul telefono (test di livello con giusto/sbagliato dopo ogni risposta, play e
 badge verde che si toccano in 31 e 22, evidenziatore dell'ascolto più visibile nel chiaro, schermata di festa quando si sale
 di livello, fiamma delle risposte consecutive: chiedimi gli screenshot), poi i tipi di domanda nuovi nella 10 (abbinamento e
