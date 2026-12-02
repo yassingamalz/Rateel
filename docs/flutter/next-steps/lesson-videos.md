@@ -12,3 +12,15 @@ and 66 draft videos** (free voice Hamed, 2–4 min, chapter files in YouTube for
 5. Hosting: unlisted YouTube proposed; chapters = the 07 sections (`sections: [{start, end}]` in the lesson data).
 6. Wire into the app: needs the **single curriculum map** (app courses / units ↔ curriculum U0–U12, 66 topics).
 7. Higgsfield only for stories and a few organic lesson shots, when its kit is green.
+
+## 2026-12-02: direction from the ChatGPT illustrations
+- Owner sent 22 ChatGPT illustrations (emerald + gold, golden light = sound, faceless head cutaways for the nasal
+  passage, landscape metaphors: river, ripples, domes, twin paths). «Forse è lo stile o la direction che mi piace di più»;
+  no text in them: the engine overlays the Arabic. Prompts still to be made systematic.
+- ChatGPT's own idea is on branch `design/lesson-motion-nun-meem` (owner's account, 2026-11-30): **only a README**; its
+  archive (21 illustrations, 2 storyboard boards, 7 GIFs, `manifest.json`) was never pushed. Ask the owner for it.
+- Generation: **zero cost** (owner): Google Flow + a Chrome batch extension (ZAPI FLOW). Gemini API key (env
+  `plainsight`) works for Nano Banana but is paid (no free tier for image models). Automation later: Flow → motion
+  (Veo) or Higgsfield once the stills exist.
+- Colours: lessons need not use the app palette (owner); proposal: one palette per unit, fixed grammar. Test in
+  `lessons-video/prompts/palette-test/`.
