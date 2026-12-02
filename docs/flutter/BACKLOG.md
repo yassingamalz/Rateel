@@ -20,10 +20,16 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
          appear wherever the learner is (today the level-up animation plays only on the 13 page).
       2. **Flame of consecutive right answers** (streak chip «🔥 n إجابات متتالية» of 10 / 22 / 31): to fix in every lesson of that
          type (owner's screenshots to attach: what exactly is wrong).
-      3. **Listening lesson, light theme**: the highlighter of the word being heard must be much more visible.
+      3. **Listening lesson, light theme**: the highlighter of the word being heard must be much more visible. **Built
+         2026-12-02** (branch `claude/rateel-glossary-ui-fixes-we0lj6`): amber marker behind the recited word + deep copper ink
+         (`RateelColors.listenMarkerLight`); dark unchanged. Owner's verdict pending.
       4. **Placement test**: after each answer the learner must see whether it was right or wrong (not only at the end).
       5. **Daily practice (31), listening part, right answer**: the play button and the green badge touch; the same in the
-         listening lesson (22) and similar screens. Leave space between them.
+         listening lesson (22) and similar screens. Leave space between them. **Built 2026-12-02**: the explanation line is
+         centred with a side inset that stops 3.5u before the play button (`_explainInset`; long lines scale down). Owner's
+         verdict pending.
+      Placement (4): the review build of 2026-12-02 shows the right / wrong bar after each answer (captures sent): asked the
+      owner what the phone showed.
       Also from the session: the bank files in the app hold only single / multiple / true-false questions (649 / 35 / 229);
       the other types (matching 88, tap the verse 23, audio, visual, text input) are dropped by `build_bank.py`: to build the
       new question types of 10, the bank build must keep them first (content stream).

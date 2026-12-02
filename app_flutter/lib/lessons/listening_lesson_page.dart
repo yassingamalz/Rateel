@@ -943,6 +943,9 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
     );
   }
 
+  /// Side inset of the explanation line (set by [_page]).
+  double _explainInset = 0;
+
   Widget _page(BoxConstraints box, LessonPal p, double u) {
     final w = box.maxWidth;
     final cx = w / 2;
@@ -982,6 +985,13 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
         radius: u * ListenMetrics.playD / 2,
       ),
     };
+    // The explanation line keeps clear of the play button on its left
+    // (owner's phone check of 1.0.903: «+10 نقطة» touched it): its box is
+    // centred and stops 3.5u before the button (symmetric, so it stays under
+    // the verse).
+    _explainInset = listenPlayPos == 'b'
+        ? math.max(u * 8, playRect.right + u * 3.5)
+        : u * 8;
     final pending = _find != null
         ? _fLetterOk == null
         : step == null && _ok == null;
@@ -1484,9 +1494,15 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
     }
 
     // Glow mode: the recited word's letters light up themselves.
-    final glowInk = Color.lerp(gold, Colors.white, p.t > 0.5 ? 0 : 0.3)!;
-    List<Shadow>? glowShadows() => p.t > 0.5
-        ? [Shadow(color: gold.withValues(alpha: 0.55), blurRadius: u * 1.4)]
+    // Light theme (owner's phone check of 1.0.903: «much more visible»): the
+    // recited word gets a real highlighter, an amber marker behind it
+    // ([boxOn] / [box]), and deep copper ink instead of a pale glow.
+    final light = p.t > 0.5;
+    final glowInk = light
+        ? Color.lerp(gold, Colors.black, 0.28)!
+        : Color.lerp(gold, Colors.white, 0.3)!;
+    List<Shadow>? glowShadows() => light
+        ? null
         : [
             Shadow(color: gold.withValues(alpha: 0.95), blurRadius: u * 1.0),
             Shadow(color: gold.withValues(alpha: 0.6), blurRadius: u * 2.8),
@@ -1562,9 +1578,14 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
       return RateelColors.listenWord;
     }
 
+    // The light theme's highlighter on the recited word (glow mode).
+    bool marker(int i) =>
+        light && _glow && i == lit && (fm == null || _fWordOk == null);
+
     bool boxOn(int i) =>
         listenLitAll ||
         (i == lit && !_glow) ||
+        marker(i) ||
         (fm != null &&
             ((_fWordOk == null && i == _fWord) ||
                 (_fWordOk != null && (i == fm.word || i == _fWord))));
@@ -1588,11 +1609,15 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
                   : EdgeInsets.fromLTRB(u * 3.4, u * 0.4, u * 1.8, u * 3.2),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(u * 1.6),
-                color: box(i).withValues(
-                  alpha: boxOn(i) ? 0.18 * (1 - p.t) + 0.2 * p.t : 0,
-                ),
+                color: marker(i)
+                    ? RateelColors.listenMarkerLight
+                    : box(i).withValues(
+                        alpha: boxOn(i) ? 0.18 * (1 - p.t) + 0.2 * p.t : 0,
+                      ),
                 border: Border.all(
-                  color: box(i).withValues(alpha: boxOn(i) ? 0.55 : 0),
+                  color: marker(i)
+                      ? RateelColors.listenMarkerLightRim
+                      : box(i).withValues(alpha: boxOn(i) ? 0.55 : 0),
                   width: math.max(1, u * 0.18),
                 ),
                 boxShadow: [
@@ -1770,7 +1795,7 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
     final ink = p.c(RateelColors.leaderText, RateelColors.readLInk);
     return Center(
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: u * 8),
+        padding: EdgeInsets.symmetric(horizontal: _explainInset),
         child: FittedBox(
           fit: BoxFit.scaleDown,
           child: Row(
