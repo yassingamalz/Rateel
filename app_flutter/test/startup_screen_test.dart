@@ -25,14 +25,14 @@ void main() {
         ),
       );
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 900));
+      await tester.pump(const Duration(milliseconds: 1200));
       expect(find.text('60%'), findsOneWidget);
       expect(find.text('courses'), findsNothing);
       await tester.pump(const Duration(seconds: 3));
       expect(find.text('90%'), findsOneWidget);
       ready.complete();
       await tester.pump();
-      await tester.pump(const Duration(milliseconds: 150));
+      await tester.pump(const Duration(milliseconds: 200));
       await tester.pumpAndSettle();
       expect(find.text('courses'), findsOneWidget);
       expect(find.text('جارٍ تحميل المحتوى…'), findsNothing);
@@ -59,8 +59,8 @@ void main() {
     expect(find.text('courses'), findsNothing);
     await tester.tap(find.text('إعادة المحاولة'));
     await tester.pump();
-    await tester.pump(const Duration(milliseconds: 1350));
-    await tester.pump(const Duration(milliseconds: 150));
+    await tester.pump(const Duration(milliseconds: 1800));
+    await tester.pump(const Duration(milliseconds: 200));
     await tester.pumpAndSettle();
     expect(starts, 2);
     expect(find.text('courses'), findsOneWidget);

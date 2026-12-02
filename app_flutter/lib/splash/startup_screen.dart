@@ -23,10 +23,38 @@ class StartupScreen extends StatefulWidget {
 class _StartupScreenState extends State<StartupScreen>
     with TickerProviderStateMixin {
   late final _progress = AnimationController(vsync: this);
-  late final _glow = AnimationController(
+  // Heartbeat (owner 2026-11-27, r10): two glow pulses in one 2 s cycle,
+  // matching the loading bar; repeats only if startup takes longer.
+  late final _beat = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 750),
+    duration: const Duration(milliseconds: _cycleMs),
   );
+  late final Animation<double> _glow = _beat.drive(
+    TweenSequence<double>([
+      _seg(.38, .38, 6),
+      _seg(.38, 1, 12),
+      _seg(1, .5, 16),
+      _seg(.5, 1, 12),
+      _seg(1, .38, 24),
+      _seg(.38, .38, 30),
+    ]),
+  );
+  late final Animation<double> _pulse = _beat.drive(
+    TweenSequence<double>([
+      _seg(1, 1, 6),
+      _seg(1, 1.035, 12),
+      _seg(1.035, 1, 16),
+      _seg(1, 1.035, 12),
+      _seg(1.035, 1, 24),
+      _seg(1, 1, 30),
+    ]),
+  );
+  static const _cycleMs = 2000;
+  static TweenSequenceItem<double> _seg(double a, double b, double w) =>
+      TweenSequenceItem(
+        tween: Tween(begin: a, end: b).chain(CurveTween(curve: Curves.easeInOut)),
+        weight: w,
+      );
   bool _failed = false;
   bool _ready = false;
   bool _dismissed = false;
@@ -43,21 +71,21 @@ class _StartupScreenState extends State<StartupScreen>
     if (_failed) setState(() => _failed = false);
     _progress.reset();
     final motion = !MediaQuery.disableAnimationsOf(context);
-    if (motion) _glow.repeat(reverse: true);
+    if (motion) _beat.repeat();
     try {
       // Hold below 100% on slow devices. The final segment belongs to success.
       await Future.wait([
         _progress
-            .animateTo(.9, duration: Duration(milliseconds: motion ? 1350 : 0))
+            .animateTo(.9, duration: Duration(milliseconds: motion ? 1800 : 0))
             .orCancel,
         widget.initialize(context),
       ], eagerError: true);
       if (!mounted) return;
       await _progress
-          .animateTo(1, duration: Duration(milliseconds: motion ? 150 : 0))
+          .animateTo(1, duration: Duration(milliseconds: motion ? 200 : 0))
           .orCancel;
       if (!mounted) return;
-      _glow.stop();
+      _beat.stop();
       setState(() {
         _ready = true;
         _dismissed = !motion;
@@ -74,14 +102,14 @@ class _StartupScreenState extends State<StartupScreen>
         ),
       );
       _progress.stop();
-      _glow.stop();
+      _beat.stop();
       setState(() => _failed = true);
     }
   }
 
   @override
   void dispose() {
-    _glow.dispose();
+    _beat.dispose();
     _progress.dispose();
     super.dispose();
   }
@@ -94,7 +122,7 @@ class _StartupScreenState extends State<StartupScreen>
       if (!_dismissed)
         AnimatedOpacity(
           opacity: _ready ? 0 : 1,
-          duration: const Duration(milliseconds: 300),
+          duration: const Duration(milliseconds: 450),
           onEnd: () {
             if (_ready) setState(() => _dismissed = true);
           },
@@ -125,7 +153,7 @@ class _StartupScreenState extends State<StartupScreen>
                             width: 570,
                             height: 504,
                             child: FadeTransition(
-                              opacity: _glow.drive(Tween(begin: .38, end: 1.0)),
+                              opacity: _glow,
                               child: const RepaintBoundary(
                                 child: DecoratedBox(
                                   decoration: BoxDecoration(
@@ -142,13 +170,16 @@ class _StartupScreenState extends State<StartupScreen>
                               ),
                             ),
                           ),
-                          const Positioned(
+                          Positioned(
                             top: 31,
                             width: 312,
                             height: 322,
-                            child: Image(
-                              image: AssetImage('$_art/emblem.webp'),
-                              excludeFromSemantics: true,
+                            child: ScaleTransition(
+                              scale: _pulse,
+                              child: const Image(
+                                image: AssetImage('$_art/emblem.webp'),
+                                excludeFromSemantics: true,
+                              ),
                             ),
                           ),
                           const Positioned(

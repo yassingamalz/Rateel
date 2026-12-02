@@ -92,3 +92,10 @@ Captures `screens-r7/`.
 ## Round 10 (2026-12-02, `answers/r10`)
 All of this stream's work up to r9 approved and merged (#107, #108, #109). The page now asks, with a capture each, which small
 leftovers to do (selector colour, word-light switch, splash heartbeat, gift icon, 14 panel, rail SVG, placeholders): next session.
+
+## Round 11 (2026-12-02, `answers/r11`)
+r10 had no saved answers; owner «vai» → Claude's picks built: light selection rim in copper (27, certificates) and the splash heartbeat (two beats, 2 s). Others later (2 word light, 5 panel 14, 6 rail SVG, 7 placeholders); 4 gift already done. Captures `screens-r11/`; the page asks the verdict. APK only when asked.
+
+## Round 12 (2026-12-02, `answers/r12`)
+r11: splash ✅; selection «troppo forte» → thin lighter copper (A) in the app, B / C for comparison (`?selRim=`). Page asks A / B / C. Captures `screens-r12/`.
+r12: owner picked **A** (already in the app). PR + merge into `master` at the owner's request; APK sent.

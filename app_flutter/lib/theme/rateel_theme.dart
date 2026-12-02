@@ -958,6 +958,15 @@ class RateelLight {
   static const railIcon = Color(0xFF5A3210); // brown icons
   static const railActiveCentre = Color(0xFFFEDE8C); // pale gold disc
   static const railActiveEdge = Color(0xFFF6C962);
+  // Selected tile of 27 / certificates (owner r10): copper rim, amber halo.
+  static const selRimEdge = Color(0xFF7A4A1C);
+  static const selRimCore = Color(0xFFB8732E);
+  static const selRimLight = Color(0xFFF2C17A);
+  static const selHalo = Color(0xFFD08A2E);
+  static const selInner = Color(0xFFF3CF94);
+  // Owner r11 «troppo forte»: lighter copper for the default thin rim.
+  static const selSoftEdge = Color(0xFFA9773F);
+  static const selSoftCore = Color(0xFFCB9353);
   static const railActiveRim = Color(0xFFEDC241);
   static const railRowFill = Color(0xFFFBE7B5); // selected row, open menu
   static const railRowRim = Color(0xFFD9A441);
