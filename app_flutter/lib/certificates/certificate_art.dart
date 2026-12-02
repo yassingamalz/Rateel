@@ -19,6 +19,8 @@ import 'ink_stamp.dart';
 /// with its green ribbons.
 enum CertStamp { none, date, seal }
 
+enum CertFont { readex, ruqaa, amiri, mixed }
+
 class CertificateArt extends StatelessWidget {
   const CertificateArt({
     super.key,
@@ -26,8 +28,17 @@ class CertificateArt extends StatelessWidget {
     required this.course,
     required this.date,
     required this.lessons,
-    this.stamp = CertStamp.none,
+    this.stamp = CertStamp.date,
+    this.font = CertFont.mixed,
   });
+
+  /// Ruqaa for the big lines (title, name, course) in [CertFont.mixed].
+  bool _ruqaa(bool big) =>
+      font == CertFont.ruqaa || (font == CertFont.mixed && big);
+
+  /// Lettering of the texts (owner 2026-12-02: «più stylish»): the
+  /// calligraphic Aref Ruqaa, the naskh Amiri, or the app's Readex Pro.
+  final CertFont font;
 
   /// The ink stamp (owner 2026-12-02, to choose): none, over the date, or in
   /// place of the gold seal.
@@ -59,6 +70,8 @@ class CertificateArt extends StatelessWidget {
       double size, {
       double maxW = 900,
       double weight = 700,
+      bool fancy = true,
+      bool big = false,
     }) => Positioned(
       left: cx - maxW / 2,
       width: maxW,
@@ -70,11 +83,21 @@ class CertificateArt extends StatelessWidget {
           child: Text(
             s,
             textDirection: TextDirection.rtl,
-            style: readex(
-              size,
-              weight: weight,
-              color: green,
-            ).copyWith(height: 1.2),
+            style: fancy && font != CertFont.readex
+                ? TextStyle(
+                    fontFamily: _ruqaa(big) ? 'ArefRuqaa' : 'Amiri',
+                    fontSize: size * (_ruqaa(big) ? 1.12 : 1.08),
+                    fontWeight: weight >= 650
+                        ? FontWeight.w700
+                        : FontWeight.w400,
+                    color: green,
+                    height: 1.35,
+                  )
+                : readex(
+                    size,
+                    weight: weight,
+                    color: green,
+                  ).copyWith(height: 1.2),
           ),
         ),
       ),
@@ -118,15 +141,15 @@ class CertificateArt extends StatelessWidget {
                 ],
               ),
             ),
-            text('شهادة إتمام', 745.5, 330, 104, weight: 800),
+            text('شهادة إتمام', 745.5, 318, 104, weight: 800, big: true),
             text('تشهد رتّل بأنّ', 745.5, 474, 42, weight: 600),
-            text(name, 745.5, 540, 48, maxW: 940),
-            text('أتمّ بنجاح مسار', 745.5, 640, 42, weight: 600),
-            text(course, 745.5, 692, 40, maxW: 940),
+            text(name, 745.5, 538, 48, maxW: 940, big: true),
+            text('أتمّ بنجاح مسار', 745.5, 626, 40, weight: 600),
+            text(course, 745.5, 690, 36, maxW: 940, big: true),
             text('التاريخ', 1136, 843, 38, maxW: 260),
-            text(date, 1136, 893, 30, maxW: 250, weight: 600),
+            text(date, 1136, 893, 30, maxW: 250, weight: 600, fancy: false),
             text('عدد الدروس', 364, 843, 38, maxW: 260),
-            text(lessons, 364, 893, 32, maxW: 250, weight: 600),
+            text(lessons, 364, 893, 32, maxW: 250, weight: 600, fancy: false),
             // «رتّل» on the seal.
             if (stamp != CertStamp.seal)
               text('رتّل', 745.5, 868, 50, maxW: 120, weight: 800),
@@ -140,11 +163,12 @@ class CertificateArt extends StatelessWidget {
               ),
             if (stamp == CertStamp.date)
               const Positioned(
-                left: 1205,
-                top: 760,
-                width: 190,
+                // Over the end of the date line, as the owner's pick (B).
+                left: 1122,
+                top: 770,
+                width: 196,
                 height: 190,
-                child: InkStamp(size: 190),
+                child: InkStamp(size: 196),
               ),
           ],
         ),
