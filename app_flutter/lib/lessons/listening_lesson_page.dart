@@ -599,12 +599,13 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
   }
 
   void _replayRuleWord({String? voice}) {
-    final w = _ayah!.words[_fMark!.word];
+    // The whole ayah plays again, not the word alone (owner, 2026-12-02:
+    // «si ripete per intero l'aya, in modo tale che si ascolta per bene»).
     final page = _index;
     Future<void>.delayed(const Duration(milliseconds: 650), () async {
       if (voice != null) await _say(voice);
       if (mounted && _isFind && _index == page) {
-        _play(fromMs: w.startMs, toMs: w.endMs + 150);
+        _play();
       }
     });
   }
@@ -737,13 +738,13 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
       _shake.forward(from: 0);
     }
     _fb.forward(from: 0);
-    // The guide answers, then the asked word plays again.
-    final w = q.ayah.words[q.word];
+    // The guide answers, then the whole ayah plays again (owner,
+    // 2026-12-02: the reciter's ayah is heard in full, not the word alone).
     final page = _index;
     Future<void>.delayed(const Duration(milliseconds: 650), () async {
       await _say(_feedbackLine(ok));
       if (mounted && _ok != null && _index == page) {
-        _play(fromMs: w.startMs, toMs: w.endMs + 150);
+        _play();
       }
     });
   }
@@ -1688,8 +1689,9 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
         Positioned.fill(
           child: IgnorePointer(
             child: CustomPaint(
-              painter: _HarakatDots(
+              painter: HarakatDots(
                 span: span,
+                verseSize: ListenMetrics.verseSize,
                 mark: m,
                 pos: _pos,
                 u: u,
@@ -2449,10 +2451,12 @@ class _InkTextPainter extends CustomPainter {
 
 /// Dots of the harakat over a rule letter: dim until the rule is held, then
 /// one lights up per haraka (rule colour, small halo); they stay lit until the
-/// ayah starts again. Repaints with the audio position only.
-class _HarakatDots extends CustomPainter {
-  _HarakatDots({
+/// ayah starts again. Repaints with the audio position only. Shared with the
+/// recitation lesson (25), whose verse is drawn the same way.
+class HarakatDots extends CustomPainter {
+  HarakatDots({
     required this.span,
+    required this.verseSize,
     required this.mark,
     required this.pos,
     required this.u,
@@ -2462,6 +2466,9 @@ class _HarakatDots extends CustomPainter {
   }) : super(repaint: pos);
 
   final InlineSpan span;
+
+  /// The verse font size in u (the dots sit about one size above the line).
+  final double verseSize;
   final ListenMark mark;
   final ValueNotifier<int> pos;
   final double u;
@@ -2491,7 +2498,7 @@ class _HarakatDots extends CustomPainter {
     // font size above the baseline in Amiri Quran).
     final lm = tp.computeLineMetrics();
     final base = lm.isEmpty ? r.bottom : lm.first.baseline;
-    final y = base - u * ListenMetrics.verseSize * 1.24;
+    final y = base - u * verseSize * 1.24;
     final x0 = r.center.dx - gap * (n - 1) / 2;
     for (var k = 0; k < n; k++) {
       final on = now >= start + step * k && now > 0;
@@ -2514,6 +2521,10 @@ class _HarakatDots extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_HarakatDots o) =>
-      o.mark != mark || o.u != u || o.colour != colour || o.span != span;
+  bool shouldRepaint(HarakatDots o) =>
+      o.mark != mark ||
+      o.u != u ||
+      o.colour != colour ||
+      o.span != span ||
+      o.verseSize != verseSize;
 }
