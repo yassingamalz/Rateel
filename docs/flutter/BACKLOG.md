@@ -31,7 +31,7 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
          centred with a side inset that stops 3.5u before the play button (`_explainInset`; long lines scale down). Owner's
          verdict pending.
       Item 1: **built 2026-12-02** from the owner's ChatGPT references (`gamification/level_up.dart`), only on the lessons page 06;
-      owner: not close enough to the reference → waiting for the skyline strip (prompt P5), then retune. Item 2: 10 flame
+      owner: not close enough → P5 images (medal without ribbon, skyline) applied 2026-12-02; verdict pending. Item 2: 10 flame
       owner 2026-12-02: «نور الاستمرار» = the **days** streak on 03 (lantern filling, built); answers in a row = the gold chain icon (built); verdict pending.
       Also from the session (**bank stream now**, owner 2026-12-02): the bank files in the app hold only single / multiple / true-false questions (649 / 35 / 229);
       the other types (matching 88, tap the verse 23, audio, visual, text input) are dropped by `build_bank.py`: to build the

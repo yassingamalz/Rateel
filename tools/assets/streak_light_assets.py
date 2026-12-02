@@ -48,3 +48,15 @@ cw, ch = icons.width / 4, icons.height / 3
 for n, name in enumerate(names):
     r, c = divmod(n, 4)
     save(icons.crop((round(c * cw), round(r * ch), round((c + 1) * cw), round((r + 1) * ch))), 'icon_' + name, 256)
+
+# Level-up (owner's ChatGPT images of 2026-12-02, P5 and the medal without ribbon).
+LU = os.path.join(ROOT, 'docs/design-assets/level-up')
+OUTL = os.path.join(ROOT, 'app_flutter/assets/ui/level_up')
+os.makedirs(OUTL, exist_ok=True)
+for src, name, cap in (('01_medal_magenta.png', 'medal', 768),
+                       ('03_skyline_light_magenta.png', 'skyline_light', 1600),
+                       ('04_skyline_dark_magenta.png', 'skyline_dark', 1600)):
+    k = km.key_magenta(Image.open(os.path.join(LU, src)))
+    k.thumbnail((cap, cap), Image.LANCZOS)
+    k.save(os.path.join(OUTL, name + '.webp'), 'WEBP', quality=90, method=6)
+    print(name, k.size)

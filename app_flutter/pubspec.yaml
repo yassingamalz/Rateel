@@ -92,6 +92,7 @@ flutter:
     - assets/ui/icons/
     - assets/ui/icons_white/
     - assets/ui/streak/
+    - assets/ui/level_up/
     - assets/data/reading/
     - assets/data/test/
     - assets/data/bank/

@@ -415,4 +415,6 @@ Sources in `docs/design-assets/streak-light/` (magenta) and `docs/design-assets/
 | `ui/streak/star_stage_1…5.webp` | `03_star_stages_magenta.png` | 10 streak chip: stage = answers in a row (cap 5) | empty green → full light with rays |
 | `ui/streak/icon_flame.webp` | `04_icons_sheet_magenta.png` (1) | 24 end card tile «يوم متتالي» (was the orange `test/flame.webp`) | gold flame |
 | `ui/streak/icon_shooting_star, stars_chain, chevrons_up, stars_growing, tasbih, girih_rosette, growth_chart, quran_rehal, laurel_star, chain_link, mountain_flag .webp` | same sheet (2–12) | spares (gamification: badges, levels, streaks) | 256 px |
+| `ui/level_up/medal.webp` | `level-up/01_medal_magenta.png` (P5 round) | level-up medal (no ribbon) | disc centre 0.50 / 0.46, 0.57 wide; `02_medal_white.png` source only |
+| `ui/level_up/skyline_dark.webp`, `skyline_light.webp` | `level-up/04_…`, `03_skyline_light_magenta.png` (P5) | level-up card: mosques on the hill, full card width | bottom faded into the card in code |
 | — | `level-up/levelup-ref-{dark,light}.png` | reference of the level-up celebration (`gamification/level_up.dart`) | drawn in code with the 13 medal `badges/blank_gold.webp`, card / buttons of 24, lattice, `mosque_v2_*` |

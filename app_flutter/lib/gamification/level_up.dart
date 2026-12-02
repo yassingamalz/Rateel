@@ -9,8 +9,7 @@ import '../core/haptics.dart';
 import '../core/sounds.dart';
 import '../lessons/lesson_decor.dart';
 import '../lessons/reading_lesson_page.dart' show ReadMetrics;
-import '../lessons/test_lesson_page.dart'
-    show LessonButton, LessonBtnGlyph;
+import '../lessons/test_lesson_page.dart' show LessonButton, LessonBtnGlyph;
 import '../lessons/lesson_widgets.dart' show LessonPill;
 import '../theme/rateel_theme.dart';
 import 'points.dart';
@@ -97,7 +96,7 @@ class LevelUpMetrics {
   static const medalTop = 3.2;
   static const raysCy = 22.0;
   static const raysR = 62.0;
-  static const cardW = 104.0;
+  static const cardW = 106.0;
   static const cardTop = 33.0;
   static const cardH = 59.0;
   static const cardRadius = 4.6;
@@ -107,9 +106,7 @@ class LevelUpMetrics {
   static const levelSize = 5.3;
   static const lineCy = 27.6;
   static const lineSize = 3.8;
-  static const mosqueW = 60.0;
-  static const mosqueH = 12.5;
-  static const mosqueBottom = 17.2; // from the card bottom
+  static const skylineBottom = 11.0; // from the card bottom
   static const buttonsBottom = 5.0;
   static const buttonH = 10.6;
   static const nextW = 39.9;
@@ -213,7 +210,7 @@ class _LevelUpOverlayState extends State<LevelUpOverlay>
                       left: cx - u * _M.medalW / 2,
                       top: u * _M.medalTop,
                       width: u * _M.medalW,
-                      height: u * _M.medalW * 512 / 487,
+                      height: u * _M.medalW * 664 / 768,
                       child: Opacity(
                         opacity: medal.clamp(0.0, 1.0),
                         child: Transform.scale(
@@ -229,7 +226,24 @@ class _LevelUpOverlayState extends State<LevelUpOverlay>
                       height: u * _M.cardH,
                       child: Opacity(
                         opacity: card,
-                        child: _card(p, u, points, next),
+                        child: DecoratedBox(
+                          // Light theme: the reference's warm gold halo.
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(
+                              u * _M.cardRadius,
+                            ),
+                            boxShadow: [
+                              if (p.t > 0)
+                                BoxShadow(
+                                  color: const Color(0xFFF2C24E)
+                                      .withValues(alpha: 0.55 * p.t),
+                                  blurRadius: u * 4.5,
+                                  spreadRadius: u * 0.9,
+                                ),
+                            ],
+                          ),
+                          child: _card(p, u, points, next),
+                        ),
                       ),
                     ),
                   ],
@@ -288,32 +302,26 @@ class _LevelUpOverlayState extends State<LevelUpOverlay>
                 ),
               ),
             ),
-            // Mosque skyline over a soft hill, above the buttons.
-            Positioned(
-              left: u * (_M.cardW - _M.mosqueW) / 2,
-              width: u * _M.mosqueW,
-              height: u * _M.mosqueH,
-              bottom: u * _M.mosqueBottom,
-              child: Opacity(
-                opacity: p.d(0.55, 0.5),
-                child: Image.asset(
-                  p.t > 0.5
-                      ? 'assets/ui/decor/mosque_v2_light.webp'
-                      : 'assets/ui/decor/mosque_v2_dark.webp',
-                  fit: BoxFit.contain,
-                ),
-              ),
-            ),
+            // The owner's skyline on its hill (P5), the width of the card,
+            // fading into the card at its bottom edge.
             Positioned(
               left: 0,
               right: 0,
-              bottom: u * (_M.mosqueBottom - 3.6),
-              height: u * 5,
-              child: CustomPaint(
-                painter: _HillPainter(
-                  fill: p.c(const Color(0xFF0E3A27), const Color(0xFFF8ECD4)),
-                  line: gold.withValues(alpha: p.d(0.45, 0.55)),
-                  u: u,
+              height: u * _M.cardW * 161 / 1024,
+              bottom: u * _M.skylineBottom,
+              child: ShaderMask(
+                blendMode: BlendMode.dstIn,
+                shaderCallback: (r) => const LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [Color(0xFF000000), Color(0x00000000)],
+                  stops: [0.72, 1.0],
+                ).createShader(r),
+                child: Image.asset(
+                  p.t > 0.5
+                      ? 'assets/ui/level_up/skyline_light.webp'
+                      : 'assets/ui/level_up/skyline_dark.webp',
+                  fit: BoxFit.fill,
                 ),
               ),
             ),
@@ -375,8 +383,8 @@ class _LevelUpOverlayState extends State<LevelUpOverlay>
   }
 }
 
-/// The library's gold medal (13) with the new level on its disc (centre at
-/// 0.5 / 0.40 of the image, 0.62 wide, as `_MedalNumber` of 13).
+/// The owner's level-up medal (no ribbon, 2026-12-02) with the new level on
+/// its disc.
 class _Medal extends StatelessWidget {
   const _Medal({required this.u, required this.level});
 
@@ -388,9 +396,9 @@ class _Medal extends StatelessWidget {
     fit: StackFit.expand,
     children: [
       Align(
-        alignment: const Alignment(0, -0.2),
+        alignment: const Alignment(0, -0.08),
         child: FractionallySizedBox(
-          widthFactor: 0.7,
+          widthFactor: 0.66,
           child: AspectRatio(
             aspectRatio: 1,
             child: DecoratedBox(
@@ -409,14 +417,16 @@ class _Medal extends StatelessWidget {
         ),
       ),
       Image.asset(
-        'assets/ui/badges/blank_gold.webp',
+        'assets/ui/level_up/medal.webp',
         fit: BoxFit.contain,
         filterQuality: FilterQuality.medium,
       ),
       Align(
-        alignment: const Alignment(0, -0.2),
+        // The owner's medal without ribbon: disc centre 0.50 / 0.46 of the
+        // image, 0.57 wide.
+        alignment: const Alignment(0, -0.08),
         child: FractionallySizedBox(
-          widthFactor: 0.62,
+          widthFactor: 0.57,
           child: AspectRatio(
             aspectRatio: 1,
             child: Center(
@@ -497,45 +507,4 @@ class _RaysPainter extends CustomPainter {
   @override
   bool shouldRepaint(_RaysPainter o) =>
       o.radius != radius || o.colour != colour || o.strength != strength;
-}
-
-/// The soft hill under the mosque skyline (reference: a gentle arc with a
-/// thin gold line), filling down to the card's bottom.
-class _HillPainter extends CustomPainter {
-  _HillPainter({required this.fill, required this.line, required this.u});
-
-  final Color fill;
-  final Color line;
-  final double u;
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final path = Path()
-      ..moveTo(0, size.height * 0.75)
-      ..quadraticBezierTo(
-        size.width / 2,
-        -size.height * 0.25,
-        size.width,
-        size.height * 0.75,
-      );
-    canvas.drawPath(
-      Path.from(path)
-        ..lineTo(size.width, size.height)
-        ..lineTo(0, size.height)
-        ..close(),
-      Paint()..color = fill.withValues(alpha: 0.0),
-    );
-    canvas.drawPath(
-      path,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = math.max(1, u * 0.22)
-        ..shader = LinearGradient(
-          colors: [line.withValues(alpha: 0), line, line.withValues(alpha: 0)],
-        ).createShader(Offset.zero & size),
-    );
-  }
-
-  @override
-  bool shouldRepaint(_HillPainter o) => o.fill != fill || o.line != line;
 }
