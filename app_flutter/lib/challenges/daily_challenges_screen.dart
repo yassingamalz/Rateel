@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../coming_soon/coming_soon_screen.dart';
 import '../core/haptics.dart';
+import '../core/streak_lantern.dart';
 import '../core/screen_decor.dart';
 import '../core/sounds.dart';
 import '../gamification/lesson_rewards.dart';
@@ -1344,7 +1345,7 @@ class _Streak extends StatelessWidget {
           ValueListenableBuilder<int>(
             valueListenable: dailyStreak,
             builder: (context, days, _) => Text(
-              '$days يوم',
+              streakDaysLabel(days),
               textDirection: TextDirection.rtl,
               style: readex(
                 u * ChalMetrics.streakNumberSize,
@@ -1698,7 +1699,7 @@ class _StreakChipState extends State<StreakChip> {
               _flameDisc(u, u * 7.5),
               SizedBox(height: u * 1.0),
               Text(
-                '$days يوم',
+                streakDaysLabel(days),
                 textDirection: TextDirection.rtl,
                 style: readex(
                   u * 3.4,
@@ -1709,7 +1710,7 @@ class _StreakChipState extends State<StreakChip> {
               if (widget.label) ...[
                 SizedBox(height: u * 0.7),
                 Text(
-                  'الاستمرارية',
+                  'نور الاستمرار',
                   textDirection: TextDirection.rtl,
                   style: readex(
                     u * 2.4,
@@ -1730,7 +1731,6 @@ class _StreakChipState extends State<StreakChip> {
     final u = widget.u * widget.scale;
     if (widget.shape != 'pill') return _tappable(_compact(u));
     final h = u * (widget.label ? 10.4 : 8.4);
-    final d = u * 6.2;
     return GestureDetector(
       onTapDown: (_) => setState(() => _down = true),
       onTapCancel: () => setState(() => _down = false),
@@ -1744,7 +1744,8 @@ class _StreakChipState extends State<StreakChip> {
         duration: Duration(milliseconds: 120),
         child: Container(
           height: h,
-          padding: EdgeInsets.only(left: u * 2.6, right: u * 1.1),
+          // Room around the lantern (owner r7: it touched the rim).
+          padding: EdgeInsets.only(left: u * 2.6, right: u * 2.2),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(h / 2),
             gradient: LinearGradient(
@@ -1766,18 +1767,12 @@ class _StreakChipState extends State<StreakChip> {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Container(
-                width: d,
-                height: d,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: RadialGradient(
-                    colors: [_k.chalDisc, _k.chalDiscEdge],
-                  ),
-                  border: Border.all(color: _k.chalDiscRim, width: u * 0.25),
-                ),
-                alignment: Alignment.center,
-                child: SizedBox(height: u * 3.7, child: _k.flameImage()),
+              // «نور الاستمرار» (owner 2026-12-02): the lantern fills with
+              // light as the days in a row grow (was the flame disc).
+              ValueListenableBuilder<int>(
+                valueListenable: dailyStreak,
+                builder: (context, days, _) =>
+                    StreakLantern(days: days, height: h * 0.7),
               ),
               SizedBox(width: u * 1.6),
               ValueListenableBuilder<int>(
@@ -1789,7 +1784,7 @@ class _StreakChipState extends State<StreakChip> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '$days يوم',
+                        streakDaysLabel(days),
                         textDirection: TextDirection.rtl,
                         style: readex(
                           u * 3.6,
@@ -1800,7 +1795,7 @@ class _StreakChipState extends State<StreakChip> {
                       if (widget.label) ...[
                         SizedBox(height: u * 0.9),
                         Text(
-                          'الاستمرارية',
+                          'نور الاستمرار',
                           textDirection: TextDirection.rtl,
                           style: readex(
                             u * 2.6,

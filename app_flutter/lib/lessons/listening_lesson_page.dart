@@ -18,6 +18,7 @@ import 'lesson_end.dart';
 import 'lesson_shell.dart';
 import 'lesson_widgets.dart';
 import 'listening_data.dart';
+import '../practice/mistakes_store.dart';
 import 'practice_part.dart';
 import '../practice/practice_reminder.dart' show practiceReminderOpen;
 import 'reading_data.dart' show readingLight, TajweedColors;
@@ -713,6 +714,10 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
       return;
     }
     final ok = q.options[pick] == q.correct;
+    // Mistakes review (31): wrong → kept, right → removed (2026-12-02).
+    if (widget.practice?.keepMistakes ?? true) {
+      MistakesStore.answeredListen(q, ok);
+    }
     setState(() {
       _ok = ok;
       _answered++;
@@ -943,6 +948,9 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
     );
   }
 
+  /// Side inset of the explanation line (set by [_page]).
+  double _explainInset = 0;
+
   Widget _page(BoxConstraints box, LessonPal p, double u) {
     final w = box.maxWidth;
     final cx = w / 2;
@@ -982,6 +990,13 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
         radius: u * ListenMetrics.playD / 2,
       ),
     };
+    // The explanation line keeps clear of the play button on its left
+    // (owner's phone check of 1.0.903: «+10 نقطة» touched it): its box is
+    // centred and stops 3.5u before the button (symmetric, so it stays under
+    // the verse).
+    _explainInset = listenPlayPos == 'b'
+        ? math.max(u * 8, playRect.right + u * 3.5)
+        : u * 8;
     final pending = _find != null
         ? _fLetterOk == null
         : step == null && _ok == null;
@@ -1484,9 +1499,20 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
     }
 
     // Glow mode: the recited word's letters light up themselves.
-    final glowInk = Color.lerp(gold, Colors.white, p.t > 0.5 ? 0 : 0.3)!;
-    List<Shadow>? glowShadows() => p.t > 0.5
-        ? [Shadow(color: gold.withValues(alpha: 0.55), blurRadius: u * 1.4)]
+    // Light theme (owner's phone check of 1.0.903: «much more visible»; then
+    // «la parola viene colorata», no marker): the recited word itself turns a
+    // vivid amber with a soft warm halo, as the dark theme lights it gold.
+    final light = p.t > 0.5;
+    final glowInk = light
+        ? RateelColors.listenLitLight
+        : Color.lerp(gold, Colors.white, 0.3)!;
+    List<Shadow>? glowShadows() => light
+        ? [
+            Shadow(
+              color: RateelColors.listenLitLight.withValues(alpha: 0.45),
+              blurRadius: u * 1.2,
+            ),
+          ]
         : [
             Shadow(color: gold.withValues(alpha: 0.95), blurRadius: u * 1.0),
             Shadow(color: gold.withValues(alpha: 0.6), blurRadius: u * 2.8),
@@ -1770,7 +1796,7 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
     final ink = p.c(RateelColors.leaderText, RateelColors.readLInk);
     return Center(
       child: Padding(
-        padding: EdgeInsets.symmetric(horizontal: u * 8),
+        padding: EdgeInsets.symmetric(horizontal: _explainInset),
         child: FittedBox(
           fit: BoxFit.scaleDown,
           child: Row(

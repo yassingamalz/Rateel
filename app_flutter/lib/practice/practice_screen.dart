@@ -1049,9 +1049,7 @@ class _SessionCard extends StatelessWidget {
       if (MistakesStore.count.value > 0)
         (
           'أخطاء',
-          arabicQuestions(
-            math.min(MistakesStore.count.value, MistakesStore.perSession),
-          ),
+          arabicQuestions(MistakesStore.sessionCount),
           _TileGlyph.mistakes,
         ),
     ];
@@ -1244,9 +1242,7 @@ class _Tile extends StatelessWidget {
                 width: gh * aspect,
                 height: gh,
                 child: asset.isEmpty
-                    ? FittedBox(
-                        child: Icon(Icons.replay_rounded, color: tint),
-                      )
+                    ? FittedBox(child: Icon(Icons.replay_rounded, color: tint))
                     : Image.asset(asset, fit: BoxFit.contain, color: tint),
               ),
               _centredText(

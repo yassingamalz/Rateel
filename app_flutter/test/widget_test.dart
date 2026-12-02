@@ -1,3 +1,4 @@
+import 'package:rateel/gamification/level_up.dart';
 import 'package:rateel/core/review.dart';
 import 'package:rateel/core/user_profile.dart';
 import 'package:rateel/lessons/test_lesson_page.dart';
@@ -44,6 +45,8 @@ void main() {
   setUp(() {
     reviewBuild = true;
     AppSettings.resetProgress();
+    // The level-up celebration has its own test (level_up_test.dart).
+    LevelUpStore.seen = 0;
   });
 
   testWidgets('side nav opens and closes', (tester) async {

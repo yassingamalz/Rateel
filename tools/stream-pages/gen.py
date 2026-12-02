@@ -24,6 +24,14 @@ code{font-size:.92em;overflow-wrap:anywhere}
 .chip.ok{background:var(--gobg);color:var(--go)}.chip.gap{background:var(--goldbg);color:var(--gold)}.chip.miss{background:var(--nobg);color:var(--no)}
 .cmp p{margin:8px 0 0;font-size:14px;color:var(--soft)}
 .cmp .wide{grid-column:1/-1}
+.prsec{padding-block:30px 0}
+.pm{background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:14px 16px;margin-bottom:14px}
+.pm h3{margin:0 0 6px;font-size:17px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.pm pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border:1px solid var(--edge);border-radius:10px;padding:10px 12px;font:13px/1.5 ui-monospace,Menlo,monospace;margin:8px 0 0;max-height:22em;overflow:auto}
+.att{display:flex;flex-wrap:wrap;gap:8px}
+.att a{display:block;width:150px;font-size:12px;color:var(--soft);text-decoration:none}
+.att img{display:block;width:150px;height:72px;object-fit:cover;border-radius:8px;border:1px solid var(--edge);background:#000}
+.cp{min-height:34px;padding:0 14px;border-radius:17px;border:1.5px solid var(--gold);background:transparent;color:var(--gold);font-weight:700;font-size:14px}
 """
 PAGES = json.load(open(os.path.join(os.path.dirname(__file__), 'pages.json')))
 
@@ -58,6 +66,7 @@ $("save").addEventListener("click",async()=>{
  try{await ref.set({answers:st.answers,notes:st.notes,general:st.general,savedAt:new Date().toISOString()});dirty=false;$("status").textContent="Salvato "+new Date().toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"});}
  catch(err){$("status").textContent="Non salvato: "+(err&&err.code||"errore");}
  $("save").disabled=false;});
+document.querySelectorAll(".cp").forEach(b=>b.addEventListener("click",async()=>{const t=document.getElementById(b.dataset.p).textContent;try{await navigator.clipboard.writeText(t);b.textContent="Copiato";}catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.p));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent="Selezionato: copia";}setTimeout(()=>b.textContent="Copia",2000);}));
 render();
 const timer=setTimeout(()=>{if(!ref)$("status").textContent="Salvataggio non disponibile";},10000);
 (async()=>{let db=null;try{db=await window.claude?.use?.("db");}catch(_){db=null}
@@ -86,6 +95,14 @@ for slug, p in PAGES.items():
             f'<a class="shot" href="{html.escape(c["src"])}" target="_blank" rel="noopener"><img src="{html.escape(c["src"])}" alt="" loading="lazy"></a>'
             + (f'<p>{html.escape(c["n"])}</p>' if c.get('n') else '') + '</div>' for c in p['compare'])
         cmp = f'<section class="wrap cmpsec"><h2>{html.escape(p["compareTitle"])}</h2><p class="lead">{p["compareLead"]}</p><div class="cmp">{cards}</div></section>'
+    prm = ''
+    if p.get('prompts'):
+        items = ''.join(
+            f'<div class="pm"><h3><span>{html.escape(x["t"])}</span><button class="cp" type="button" data-p="pr-{i}">Copia</button></h3>'
+            f'<p class="lead" style="margin:0 0 8px">Allega, in quest\'ordine:</p><div class="att">'
+            + ''.join(f'<a href="{html.escape(a)}" target="_blank" rel="noopener"><img src="{html.escape(a)}" alt="" loading="lazy">{html.escape(a.split("/")[-1])}</a>' for a in x['attach'])
+            + f'</div><pre id="pr-{i}">{html.escape(x["text"])}</pre></div>' for i, x in enumerate(p['prompts']))
+        prm = f'<section class="wrap prsec"><h2>{html.escape(p.get("promptsTitle", "Prompt per ChatGPT"))}</h2><p class="lead">{p.get("promptsLead", "")}</p>{items}</section>'
     data = json.dumps({'tasks': p['tasks'], 'qs': p['qs'], 'doc': p['doc']}, ensure_ascii=False)
     page = f"""<meta charset="utf-8">
 <title>{html.escape(p['title'])}</title>
@@ -104,6 +121,7 @@ for slug, p in PAGES.items():
   <div class="tasks" id="tasks"></div>
 </section>
 {cmp}
+{prm}
 <main>
   <h2>Domande per te</h2>
   <p class="count" id="qcount"></p>

@@ -352,8 +352,7 @@ class _TestLessonPageState extends State<TestLessonPage>
       'assets/ui/reading/badge_fill.webp',
       'assets/ui/reading/arch.webp',
       'assets/ui/test/trophy.webp',
-      'assets/ui/test/flame_medallion.webp',
-      'assets/ui/test/flame.webp',
+      ...streakIcons,
       'assets/ui/test/star_coin_gold.webp',
       'assets/ui/decor/mosque.webp',
     ];
@@ -407,6 +406,9 @@ class _TestLessonPageState extends State<TestLessonPage>
     setState(() => run.toggle(q, o.id));
   }
 
+  /// Right / wrong shown after each answer (off in the placement test).
+  bool get _reveal => widget.practice?.reveal ?? true;
+
   void _confirm() {
     final run = _run, q = _q;
     if (run == null || q == null || run.isAnswered(q)) return;
@@ -419,6 +421,14 @@ class _TestLessonPageState extends State<TestLessonPage>
     // Mistakes review (31): wrong → kept, right → removed (2026-12-02).
     if (widget.practice?.keepMistakes ?? true) MistakesStore.answered(q, ok);
     setState(() {});
+    if (!_reveal) {
+      // Placement test: no right / wrong until the end; the next question.
+      Haptics.tap();
+      Future<void>.delayed(const Duration(milliseconds: 300), () {
+        if (mounted) _next();
+      });
+      return;
+    }
     if (ok) {
       Sounds.correct();
       Haptics.success();
@@ -491,8 +501,9 @@ class _TestLessonPageState extends State<TestLessonPage>
           : '';
     });
     if (_scroll.hasClients) _scroll.jumpTo(0);
-    _fb.value = run.isAnswered(_q!) ? 1 : 0;
-    if (run.isAnswered(_q!)) _revealAnswer(_q!);
+    final shown = _reveal && run.isAnswered(_q!);
+    _fb.value = shown ? 1 : 0;
+    if (shown) _revealAnswer(_q!);
     _swap.forward(from: 0);
   }
 
@@ -830,7 +841,7 @@ class _TestLessonPageState extends State<TestLessonPage>
               p: p,
               number: i + 1,
               current: i == _index && _phase == _Phase.question,
-              result: run.results[run.content.questions[i].id],
+              result: _reveal ? run.results[run.content.questions[i].id] : null,
               partial: run.isPartial(run.content.questions[i]),
               locked: !run.isUnlocked(i),
               onTap: () => _goTo(i),
@@ -1034,8 +1045,8 @@ class _TestLessonPageState extends State<TestLessonPage>
   Widget _questionBody(LessonPal p, double u, Rect card, double bandTop) {
     final run = _run!;
     final q = _q!;
-    final answered = run.isAnswered(q);
-    final ok = run.results[q.id];
+    final answered = _reveal && run.isAnswered(q);
+    final ok = _reveal ? run.results[q.id] : null;
     final ink = p.c(RateelColors.leaderText, RateelColors.readLInk);
     final badgeW = u * TestMetrics.badgeH * 250 / 256;
     final listBottom = answered
@@ -1144,11 +1155,11 @@ class _TestLessonPageState extends State<TestLessonPage>
 
   Widget _options(LessonPal p, double u, TestQuestion q) {
     final run = _run!;
-    final answered = run.isAnswered(q);
+    final answered = _reveal && run.isAnswered(q);
     final sel = run.selected[q.id] ?? const [];
     final rows = <Widget>[];
     if (q.type == QuestionType.text) {
-      final ok = run.results[q.id];
+      final ok = _reveal ? run.results[q.id] : null;
       rows.add(
         _OptionRow(
           u: u,
@@ -3475,7 +3486,9 @@ class _StreakChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final h = u * 6.2;
-    const flame = Color(0xFFFF9A3C);
+    // Gold of the app's flames (12, 30, 31) instead of the old orange
+    // (owner's phone check of 1.0.903: «una fiamma brutta»).
+    final flame = p.c(streakGold, streakGoldLight);
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
       duration: const Duration(milliseconds: 900),
@@ -3494,8 +3507,8 @@ class _StreakChip extends StatelessWidget {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    p.c(const Color(0xFF5A3A14), const Color(0xFFFBE3C4)),
-                    p.c(const Color(0xFF3A2610), const Color(0xFFF6D3A8)),
+                    p.c(const Color(0xFF3E3A16), const Color(0xFFFBEFD6)),
+                    p.c(const Color(0xFF1F2A14), const Color(0xFFF4E2BC)),
                   ],
                 ),
                 border: Border.all(
@@ -3513,30 +3526,16 @@ class _StreakChip extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 textDirection: TextDirection.rtl,
                 children: [
-                  if (streak > 3)
-                    Padding(
-                      padding: EdgeInsets.only(right: u * 0.3),
-                      child: Text(
-                        '+',
-                        textDirection: TextDirection.ltr,
-                        style: readex(
-                          u * 3.4,
-                          weight: 700,
-                          color: flame,
-                        ).copyWith(height: 1),
-                      ),
+                  // Right answers in a row: the owner's gold chain (the
+                  // «سلسلة» of the bonus line), 2026-12-02.
+                  Opacity(
+                    opacity: ((t - 0.3) / 0.25).clamp(0.3, 1.0),
+                    child: streakIconImage(
+                      p,
+                      streakIconFor(streak),
+                      height: u * 3.6,
                     ),
-                  // One flame per answer in the row, at most three; from 4 a
-                  // «+» on their left (owner, 2026-11-26).
-                  for (var i = 0; i < math.min(streak, 3); i++)
-                    Opacity(
-                      opacity: ((t - 0.3 - i * 0.15) / 0.2).clamp(0.3, 1.0),
-                      // Owner's flame glyph (T6).
-                      child: Image.asset(
-                        'assets/ui/test/flame.webp',
-                        height: u * 3.2,
-                      ),
-                    ),
+                  ),
                   SizedBox(width: u * 0.8),
                   Text(
                     '$streak إجابات متتالية',
@@ -3579,7 +3578,7 @@ class _StreakBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const flame = Color(0xFFFF9A3C);
+    final flame = p.c(streakGold, streakGoldLight);
     final r = u * 7.5;
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -3588,8 +3587,8 @@ class _StreakBanner extends StatelessWidget {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            p.c(const Color(0xFF4A3213), const Color(0xFFFCE6C6)),
-            p.c(const Color(0xFF1E2412), const Color(0xFFF5D2A2)),
+            p.c(const Color(0xFF2E3A1A), const Color(0xFFFCF2DC)),
+            p.c(const Color(0xFF12281A), const Color(0xFFF4E2BC)),
           ],
         ),
         border: Border.all(color: flame, width: math.max(1.0, u * 0.32)),
@@ -3610,8 +3609,8 @@ class _StreakBanner extends StatelessWidget {
         textDirection: TextDirection.rtl,
         children: [
           SizedBox(width: u * 2),
-          // Owner's flame medallion (T5), with a soft orange glow and a
-          // gentle pulse.
+          // The owner's gold chain on a green / cream medallion (2026-12-02),
+          // with a warm glow and a gentle pulse.
           Transform.scale(
             scale: 1 + 0.05 * math.sin(t * math.pi * 6),
             child: DecoratedBox(
@@ -3624,10 +3623,11 @@ class _StreakBanner extends StatelessWidget {
                   ),
                 ],
               ),
-              child: Image.asset(
-                'assets/ui/test/flame_medallion.webp',
-                width: u * 11.5,
-                height: u * 11.5,
+              child: _StreakMedallion(
+                u: u,
+                p: p,
+                d: u * 11.5,
+                icon: streakIconFor(streak),
               ),
             ),
           ),
@@ -3670,4 +3670,80 @@ class _StreakBanner extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Gold of the streak chip / banner (the app's gold flames).
+const streakGold = Color(0xFFE2B75A);
+const streakGoldLight = Color(0xFFC9955A);
+
+/// Icon of the right answers in a row (owner's sheet, 2026-12-02).
+/// Variations as the row grows (owner r7: «utilizza un po' di variazioni»):
+/// 2 the chain, 3 the growing stars, 4 the shooting star, 5+ the star in
+/// laurels.
+const streakIcons = [
+  'assets/ui/streak/icon_chain_link.webp',
+  'assets/ui/streak/icon_stars_growing.webp',
+  'assets/ui/streak/icon_shooting_star.webp',
+  'assets/ui/streak/icon_laurel_star.webp',
+];
+
+/// The pale gold icons get deeper in the light theme (owner r8: «fammi
+/// vedere anche per il tema chiaro»: they faded on cream).
+Widget streakIconImage(
+  LessonPal p,
+  String asset, {
+  double? width,
+  double? height,
+}) {
+  final img = Image.asset(asset, width: width, height: height);
+  if (p.t <= 0) return img;
+  return ColorFiltered(
+    colorFilter: ColorFilter.mode(
+      Color.lerp(Colors.white, const Color(0xFFD99A2E), p.t)!,
+      BlendMode.modulate,
+    ),
+    child: img,
+  );
+}
+
+String streakIconFor(int streak) =>
+    streakIcons[(streak - 2).clamp(0, streakIcons.length - 1)];
+
+/// Medallion of the streak banner: a deep-green (light: cream) disc with a
+/// gold rim and the owner's gold chain.
+class _StreakMedallion extends StatelessWidget {
+  const _StreakMedallion({
+    required this.u,
+    required this.p,
+    required this.d,
+    required this.icon,
+  });
+
+  final String icon;
+
+  final double u;
+  final LessonPal p;
+  final double d;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: d,
+    height: d,
+    alignment: Alignment.center,
+    decoration: BoxDecoration(
+      shape: BoxShape.circle,
+      gradient: RadialGradient(
+        center: const Alignment(0, -0.3),
+        colors: [
+          p.c(const Color(0xFF1E5A3E), const Color(0xFFFFF6E2)),
+          p.c(const Color(0xFF0B3325), const Color(0xFFEFD7A6)),
+        ],
+      ),
+      border: Border.all(
+        color: p.c(streakGold, streakGoldLight),
+        width: math.max(1.0, u * 0.45),
+      ),
+    ),
+    child: streakIconImage(p, icon, width: d * 0.62),
+  );
 }

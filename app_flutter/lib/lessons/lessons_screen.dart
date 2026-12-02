@@ -5,6 +5,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/haptics.dart';
+import '../gamification/level_up.dart';
 import '../gamification/lesson_rewards.dart';
 import '../nav/nav_items.dart';
 import '../nav/side_nav.dart';
@@ -132,6 +133,12 @@ class _LessonsScreenState extends State<LessonsScreen>
     if (k != null) {
       startCompleteLesson = null;
       WidgetsBinding.instance.addPostFrameCallback((_) => _complete(k));
+    } else if (o == null) {
+      // A level reached elsewhere (12, 31): celebrated when the lessons page
+      // shows (owner r4: only here, never over a lesson).
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) showLevelUpIfAny(context);
+      });
     }
   }
 
@@ -229,6 +236,11 @@ class _LessonsScreenState extends State<LessonsScreen>
     _reset();
     await _glideTo(k + 1, 750);
     Haptics.success();
+    // Level-up celebration first (owner r4), then the next lesson.
+    if (LevelUpStore.pending) {
+      if (mounted) await showLevelUpIfAny(context);
+      return;
+    }
     // Angular: the next lesson opens by itself after 0.8 s.
     await Future<void>.delayed(const Duration(milliseconds: 800));
     if (mounted) _openLesson(k + 1);
@@ -271,7 +283,11 @@ class _LessonsScreenState extends State<LessonsScreen>
     // repeated lesson (owner 2026-11-30).
     if (finished == true) lessonFinished(_lessons[k], repeated: repeated);
     if (!mounted) return;
-    if (finished == true && k == _current) await _complete(k);
+    if (finished == true && k == _current) {
+      await _complete(k);
+    } else {
+      await showLevelUpIfAny(context);
+    }
   }
 
   Future<void> _showToast(String text) async {

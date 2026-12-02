@@ -1,4 +1,53 @@
-# Next session (from 2026-12-02 night: missing screens built, glossary, owner's phone check)
+# Next session (from 2026-12-02, evening: PRs #107–#109 merged, small leftovers to choose)
+
+**State.** Mode A. PRs **#107** (09, missing screens), **#108** (glossary) and **#109** (phone-check fixes, listening mistakes,
+«نور الاستمرار» lantern on 03, answer-streak icons, level-up celebration) merged into `master` (if a merge failed, see
+`DECISIONS.md` of 2026-12-02). Everything approved by the owner up to the screens page round 9. No APK until the owner asks.
+Screens page https://claude.ai/artifact/H2CX31GUyV2RbLTw4gvoyJ round 10 (doc **`answers/r10`**): one question per small
+leftover with its capture (`next-steps/screens-r10/`): 1 light selector colour (27 / certificates), 2 word-light switch (22 → 23),
+3 splash heartbeat (01), 4 gift icon of 13 (looks already done), 5 brown panel of 14 in light, 6 rail headphones as SVG (prompt N1),
+7 placeholders (contact e-mail, store link: owner's data).
+
+**Next.** On a new branch from `master`: read `answers/r10` (and any newer doc), build the items marked «adesso» in the owner's
+order, captures (phone size, dark + light) on the page and in the chat, owner's verdict, then APK only if asked. New question
+types belong to the bank stream. Questions for the owner only on the stream page; files he must use sent in the chat.
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione), docs/flutter/next-steps/screens.md, BACKLOG.md e SCREENS.md. Controlla la
+modalità GitHub (A o B) e che le PR #107, #108 e #109 siano in master; lavora su un branch nuovo da master. Leggi le mie
+risposte sulla pagina delle schermate (https://claude.ai/artifact/H2CX31GUyV2RbLTw4gvoyJ, db answers/r10) e fai i piccoli
+lavori che ho segnato «adesso», nell'ordine della pagina. Fammi vedere le catture (scuro e chiaro, misura telefono) sulla
+pagina e anche in chat prima dell'APK; l'APK solo quando lo chiedo. Le domande per me vanno sulla pagina. Chiedimi prima
+di lanciare il critic. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: Next session (from 2026-12-02, late: PR #109, screens page round 3)
+
+**State.** Mode A. Open PRs, merge in order: **#107** → **#108** (glossary) → **#109** (`claude/rateel-glossary-ui-fixes-we0lj6`:
+placement test without right / wrong until the end, «+10» clear of the play button in 22 / 31, light listening word coloured).
+Screens page https://claude.ai/artifact/H2CX31GUyV2RbLTw4gvoyJ round 5 (doc **`answers/r5`**, no questions; r4 applied): the
+owner generates P1–P4 with ChatGPT (level-up celebration, new flame); listening review approved. No APK until the owner asks. New question types → bank stream (`next-steps/question-bank.md`).
+
+**Done after r5:** level-up celebration and «نور الاستمرار» built from the owner's ChatGPT images (captures `next-steps/screens-r6/`).
+**Then (owner's notes):** lantern = days streak on 03, chain = answers streak, level-up with the P5 images (medal, skyline) done; verdict pending.
+**Next.** Owner's verdict on them (send captures **in the chat**: the owner cannot download from the page); captures dark + light on the page; APK only when asked. Questions for the owner only on the stream page.
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione), docs/flutter/next-steps/screens.md, BACKLOG.md e SCREENS.md. Controlla la
+modalità GitHub (A o B) e quali PR ho unito (#107, #108, #109). Leggi le mie risposte sulla pagina delle schermate
+(https://claude.ai/artifact/H2CX31GUyV2RbLTw4gvoyJ, db answers/r8) e procedi. Le domande per me vanno sulla pagina, con le
+catture. Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: Next session (from 2026-12-02 night: missing screens built, glossary, owner's phone check)
 
 **State.** Mode A (push, PR creation work; the owner merges).
 - **PR #107** (`ccr-5ef97cea-azis8l` → `master`): 09 + E5 / M09, fixes, offline 07, about, rate popup, mistakes review,

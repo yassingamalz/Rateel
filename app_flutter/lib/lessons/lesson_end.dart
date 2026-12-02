@@ -440,7 +440,7 @@ class _LessonEndOverlayState extends State<LessonEndOverlay>
         u: u,
         p: p,
         icon: Image.asset(
-          'assets/ui/test/flame.webp',
+          'assets/ui/streak/icon_flame.webp',
           width: u * _M.iconD,
           height: u * _M.iconD,
         ),

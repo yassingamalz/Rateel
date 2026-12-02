@@ -9,6 +9,7 @@ import 'achievements/achievement_data.dart';
 import 'achievements/achievements_flow.dart';
 import 'achievements/achievements_screen.dart';
 import 'achievements/level_screen.dart';
+import 'gamification/level_up.dart';
 import 'gamification/points.dart';
 import 'gamification/progress_rewards.dart';
 import 'challenges/challenge_data.dart';
@@ -181,6 +182,9 @@ Future<void> main() async {
     loadBadgesDemo();
     loadAchievementsDemo();
   }
+  // Review aid (level-up, 2026-12-02): `?levelUp=1` celebrates the current
+  // level once on the lessons page (with `?points=950&lessons=0,0`).
+  LevelUpStore.force = q['levelUp'] == '1';
   final startPoints = int.tryParse(q['points'] ?? '');
   if (startPoints != null) debugSetPoints(startPoints);
   AchievementsScreen.startTab = q['achTab'];
@@ -260,6 +264,8 @@ Future<void> _initialize(BuildContext context) async {
   await UserProfile.load();
   await PracticeStore.load();
   await MistakesStore.load();
+  // Level-up celebration: the last level celebrated (after the points).
+  await LevelUpStore.load();
   await CertificateStore.load();
   // Daily challenges of another day (or `?today=`): a new path.
   syncChallengeDay();

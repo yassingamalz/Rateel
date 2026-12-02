@@ -36,4 +36,9 @@ class PracticePart {
   /// Points, stars and streaks shown (off for the placement test, owner
   /// 2026-12-02: «non devono avere delle stelle»).
   bool scored = true;
+
+  /// Right / wrong shown after each answer (off for the placement test,
+  /// owner 2026-12-02: «non deve mostrare giusto o sbagliato finché non
+  /// finisce»): the answer is kept and the next question opens.
+  bool reveal = true;
 }
