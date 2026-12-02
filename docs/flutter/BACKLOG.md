@@ -15,7 +15,7 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       (owner 2026-11-28, `flutter/24-29-fixes`).
 
 ## App-wide
-- [ ] **Golden 31 depends on the weekday** (Claude, 2026-12-02): the «today» disc of the week panel moves with the real date, so
+- [x] **Golden 31 depends on the weekday** (fixed 2026-12-02: `PracticeStore.debugToday` = 2026-12-01 in the golden test) (Claude, 2026-12-02): the «today» disc of the week panel moves with the real date, so
       `31-practice` goldens fail on another day. Fix the date in the golden test (PracticeStore.today override).
 - [ ] **Selector colour in the light theme** (owner 2026-12-02, to try on the phone first, then decide): on the pages with a
       selected tile (27 badges, certificates, …) the light theme's selection rim / glow should have a different colour (today the

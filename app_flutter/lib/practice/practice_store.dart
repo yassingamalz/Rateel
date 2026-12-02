@@ -36,6 +36,10 @@ class PracticeStore {
   static bool forceRemind = false;
   static DateTime? _today;
 
+  /// Tests: a fixed «today» (the 31 goldens show the week).
+  @visibleForTesting
+  static set debugToday(DateTime? d) => _today = d;
+
   static DateTime get today {
     final n = _today ?? DateTime.now();
     return DateTime(n.year, n.month, n.day);
