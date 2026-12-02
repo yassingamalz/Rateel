@@ -25,4 +25,11 @@ class PracticePart {
   int right = 0;
   int count = 0;
   int points = 0;
+
+  /// Question id → answered right (the placement test reads it per course).
+  final results = <String, bool>{};
+
+  /// Wrong answers go to the mistakes review of 31 (off for the placement
+  /// test: its questions are of courses not studied yet).
+  bool keepMistakes = true;
 }

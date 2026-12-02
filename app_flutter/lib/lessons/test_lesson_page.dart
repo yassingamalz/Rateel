@@ -417,7 +417,7 @@ class _TestLessonPageState extends State<TestLessonPage>
     FocusScope.of(context).unfocus();
     final ok = run.submit(q);
     // Mistakes review (31): wrong → kept, right → removed (2026-12-02).
-    MistakesStore.answered(q, ok);
+    if (widget.practice?.keepMistakes ?? true) MistakesStore.answered(q, ok);
     setState(() {});
     if (ok) {
       Sounds.correct();
@@ -507,6 +507,7 @@ class _TestLessonPageState extends State<TestLessonPage>
         part
           ..right = run.correctCount
           ..count = run.total
+          ..results.addAll(run.results)
           ..points = run.points;
         _leave(true);
         return;

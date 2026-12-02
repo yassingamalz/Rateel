@@ -85,6 +85,7 @@ flutter:
     - assets/ui/reading/
     - assets/ui/test/
     - assets/ui/badges/
+    - assets/ui/certificates/
     - assets/ui/achievements/
     - assets/ui/badges/green/
     - assets/ui/icons/

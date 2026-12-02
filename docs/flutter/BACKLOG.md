@@ -15,6 +15,8 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       (owner 2026-11-28, `flutter/24-29-fixes`).
 
 ## App-wide
+- [ ] **Golden 31 depends on the weekday** (Claude, 2026-12-02): the «today» disc of the week panel moves with the real date, so
+      `31-practice` goldens fail on another day. Fix the date in the golden test (PracticeStore.today override).
 - [ ] **Selector colour in the light theme** (owner 2026-12-02, to try on the phone first, then decide): on the pages with a
       selected tile (27 badges, certificates, …) the light theme's selection rim / glow should have a different colour (today the
       same gold rim as dark). APK with the certificates sent for the check.
@@ -23,7 +25,8 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
         row «قيّم التطبيق» shows «قريبًا» → needs the store page link.
       - Rate popup (on the 24 end card of the 3rd finished lesson, once; `core/rate_prompt.dart`): «قيّم التطبيق» only closes
         the card → open the store page (in-app review) when the app is published.
-      - Certificates: the certificate itself is a **placeholder composed in code** (owner 2026-12-02: «i certificati in sé non vanno
+      - Certificates: **template from ChatGPT in place (2026-12-02)**, 1491×1055: ask for the A4 300 dpi / SVG version before the
+        PDF export. Was: the certificate itself is a **placeholder composed in code** (owner 2026-12-02: «i certificati in sé non vanno
         bene, devono essere generati con ChatGPT… saranno stampati in PDF»): template from ChatGPT (prompt R3 in
         `prompts/missing-screens/images.txt`, cream parchment for print), the app writes name / course / date / lessons on it;
         **export as PDF** (print / save / share) needs a PDF + share plugin.
@@ -31,7 +34,7 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       headphones for the 12 practice challenge and the rail item «التدريب» (raster glyph; **SVG to generate**, prompt in
       `prompts/nav-headphones/`).
 - [ ] **Missing screens chosen by the owner (r2, 2026-12-02)**: now = offline states, certificates, about / credits, glossary,
-      mistakes review (in 31), placement test, rate popup; later = Quran reader, downloads; no = search. owner 2026-12-02: **Claude builds them from the existing pieces** (prompts in `prompts/missing-screens/` kept as a fallback); **offline state of 07 built** (style sample, verdict pending); 22 / 09 need it only when their audio streams (bundled today); **certificates built** (2026-12-02); **mistakes review built** (31, tests only; **still to do: keep the listening (22) mistakes** — find-the-word / letter flow); **about page built** (2026-12-02; contact row needs the owner's e-mail, rate row the store page); missing screens listed in `next-steps/screens.md` (certificates, Quran reader, offline states, about / credits, glossary, …).
+      mistakes review (in 31), placement test, rate popup; later = Quran reader, downloads; no = search. owner 2026-12-02: **Claude builds them from the existing pieces** (prompts in `prompts/missing-screens/` kept as a fallback); **offline state of 07 built** (style sample, verdict pending); 22 / 09 need it only when their audio streams (bundled today); **certificates built** (2026-12-02); **placement test built** (2026-12-02); **mistakes review built** (31, tests only; **still to do: keep the listening (22) mistakes** — find-the-word / letter flow); **about page built** (2026-12-02; contact row needs the owner's e-mail, rate row the store page); missing screens listed in `next-steps/screens.md` (certificates, Quran reader, offline states, about / credits, glossary, …).
 - [x] **11 / 27 headers (owner, 2026-11-30): reuse the ribbon and header already in the 13 level page, no new asset** — **done 2026-11-30** (`PageHeader`, `DECISIONS.md`); waiting for the owner's verdict on the review page.
 - [x] (done 2026-11-30 with the 13 ribbon, no new asset: `PageHeader`) **New title ribbon, dark + light, one style for 11, 27 and the 13 level page** (owner 2026-11-29; the light theme is merged: on a new branch from `master`; **the level page of 13 already has the correct reference**, the owner says which screens get it). **Not only the ribbon: the whole top part (header) of those screens moves toward the
       13 level page** (owner 2026-11-30: band, title, ornaments and spacing above the content as on the level page):

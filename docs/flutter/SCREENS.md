@@ -78,6 +78,7 @@ Not a new screen: unit / course completion celebrations, already inside 03/05.
 | About, sources and credits | 23 → «عن التطبيق» | approved 2026-12-02 (contact / rate rows placeholders) |
 | Rate the app | 24 end card, 3rd finished lesson | approved 2026-12-02 (button placeholder) |
 | Mistakes review | 31, tile «أخطاء» + part «مراجعة الأخطاء» | approved 2026-12-02 (tests only; listening later) |
-| Certificates | rail «الشهادات» | built 2026-12-02, owner's verdict pending |
-| Placement test, rules glossary | 30, 08 | next |
+| Certificates | rail «الشهادات» | page approved 2026-12-02; certificate = owner's ChatGPT template |
+| Placement test | 30 (after the goal, «متوسط / متقدم») | built 2026-12-02, owner's verdict pending |
+| Rules glossary | 08 | next |
 

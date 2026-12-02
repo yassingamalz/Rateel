@@ -531,8 +531,8 @@ Future<void> _showCertificate(BuildContext context, _Cert cert) {
           final u = box.maxHeight / 100;
           return Center(
             child: SizedBox(
-              width: u * 150,
-              height: u * 84,
+              width: u * 88 * _CertificateCard.aspect,
+              height: u * 88,
               child: _CertificateCard(u: u, cert: cert, light: light),
             ),
           );
@@ -542,6 +542,10 @@ Future<void> _showCertificate(BuildContext context, _Cert cert) {
   );
 }
 
+/// The certificate: the owner's ChatGPT template (2026-12-02,
+/// `docs/design-assets/certificates/certificate-template-chatgpt.png`, 1491×1055)
+/// with the learner's name, the course, the date and the lessons written on
+/// its empty lines (positions measured on the template, as fractions).
 class _CertificateCard extends StatelessWidget {
   const _CertificateCard({
     required this.u,
@@ -553,145 +557,102 @@ class _CertificateCard extends StatelessWidget {
   final _Cert cert;
   final bool light;
 
+  static const asset = 'assets/ui/certificates/certificate.webp';
+  static const aspect = 1491 / 1055;
+
+  /// Ink of the template's title (#0E371A).
+  static const ink = Color(0xFF0E371A);
+
   @override
   Widget build(BuildContext context) {
-    final p = LessonPal(light ? 1 : 0);
-    final ink = p.c(RateelColors.leaderText, RateelColors.readLInk);
-    final gold = p.c(RateelColors.gold, RateelLight.goldDeep);
-    final soft = ink.withValues(alpha: 0.82);
     final name = UserProfile.name.value.trim();
-    Text line(String s, double size, {Color? color, double weight = 400}) =>
-        Text(
-          s,
-          textAlign: TextAlign.center,
-          textDirection: TextDirection.rtl,
-          style: readex(
-            u * size,
-            weight: weight,
-            color: color ?? soft,
-          ).copyWith(height: 1.25),
-        );
-    Widget fact(String label, String value) => Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        line(label, 2.8),
-        SizedBox(height: u * 0.8),
-        line(value, 3.6, color: ink, weight: 600),
-      ],
-    );
     return Material(
       type: MaterialType.transparency,
-      child: CustomPaint(
-        painter: GoldCardPainter(p, u, u * 3.4),
-        child: ClipRRect(
-          borderRadius: BorderRadius.circular(u * 3.4),
-          child: Stack(
-            children: [
-              Positioned.fill(
-                child: LatticeField(
-                  p: p,
-                  u: u,
-                  cell: ReadMetrics.cell,
-                  opacity: p.d(0.2, 0.4),
-                  mask: const LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [Color(0x00000000), Color(0xFF000000)],
-                    stops: [0.6, 1.0],
-                  ),
-                ),
-              ),
-              // Inner frame: a second thin gold line, as a printed certificate.
-              Positioned.fill(
-                child: Padding(
-                  padding: EdgeInsets.all(u * 2.2),
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(u * 2.2),
-                      border: Border.all(
-                        color: gold.withValues(alpha: 0.55),
-                        width: math.max(1.0, u * 0.18),
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-              Positioned(
-                left: 0,
-                right: 0,
-                top: u * 4.2,
-                height: u * 13,
-                child: Image.asset(
-                  'assets/ui/splash/emblem.webp',
-                  height: u * 13,
-                ),
-              ),
-              Positioned(
-                left: 0,
-                right: 0,
-                top: u * 17.6,
-                child: line('شهادة إتمام', 6.4, color: ink, weight: 700),
-              ),
-              Positioned(
-                left: u * 45,
-                right: u * 45,
-                top: u * 28.0,
-                height: u * 3,
-                child: GoldDivider(u: u),
-              ),
-              Positioned(
-                left: 0,
-                right: 0,
-                top: u * 32.4,
-                child: line('تشهد رتّل بأنّ', 3.4),
-              ),
-              Positioned(
-                left: u * 10,
-                right: u * 10,
-                top: u * 37.0,
-                height: u * 8.4,
+      child: Center(
+        child: AspectRatio(
+          aspectRatio: aspect,
+          child: LayoutBuilder(
+            builder: (context, box) {
+              final w = box.maxWidth, h = box.maxHeight;
+              // A line of text centred on (cx, cy) as fractions, at most
+              // [maxW] of the width, [size] of the height.
+              Widget field(
+                double cx,
+                double cy,
+                double maxW,
+                double size,
+                String text, {
+                double weight = 700,
+              }) => Positioned(
+                left: w * (cx - maxW / 2),
+                width: w * maxW,
+                top: h * (cy - size * 0.8),
+                height: h * size * 1.6,
                 child: Center(
                   child: FittedBox(
                     fit: BoxFit.scaleDown,
-                    child: line(
-                      name.isEmpty ? 'المتعلّم' : name,
-                      6.2,
-                      color: gold,
-                      weight: 700,
+                    child: Text(
+                      text,
+                      textDirection: TextDirection.rtl,
+                      style: readex(
+                        h * size,
+                        weight: weight,
+                        color: ink,
+                      ).copyWith(height: 1.2),
                     ),
                   ),
                 ),
-              ),
-              Positioned(
-                left: 0,
-                right: 0,
-                top: u * 46.4,
-                child: line('أتمّ بنجاح مسار', 3.4),
-              ),
-              Positioned(
-                left: u * 10,
-                right: u * 10,
-                top: u * 51.2,
-                child: line(cert.course.title, 5.0, color: ink, weight: 700),
-              ),
-              // Bottom row (RTL): the date on the right, the course emblem as
-              // the seal in the middle, the lessons on the left.
-              Positioned(
-                left: u * 14,
-                right: u * 14,
-                top: u * 61.0,
-                height: u * 17,
-                child: Row(
-                  textDirection: TextDirection.rtl,
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    fact('التاريخ', arabicDate(cert.date ?? DateTime.now())),
-                    Image.asset(cert.art, height: u * 17),
-                    fact('الدروس', '${cert.lessons}'),
+              );
+              return DecoratedBox(
+                decoration: BoxDecoration(
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withValues(
+                        alpha: light ? 0.18 : 0.45,
+                      ),
+                      blurRadius: u * 3,
+                      offset: Offset(0, u * 0.8),
+                    ),
                   ],
                 ),
-              ),
-            ],
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    Image.asset(
+                      asset,
+                      fit: BoxFit.fill,
+                      filterQuality: FilterQuality.medium,
+                    ),
+                    // Name over its line (y 578 px), course over its line (731),
+                    // date (right) and lessons (left) over the lines at 920.
+                    field(
+                      0.5,
+                      0.517,
+                      0.62,
+                      0.045,
+                      name.isEmpty ? 'المتعلّم' : name,
+                    ),
+                    field(0.5, 0.658, 0.62, 0.036, cert.course.title),
+                    field(
+                      0.762,
+                      0.85,
+                      0.17,
+                      0.028,
+                      arabicDate(cert.date ?? DateTime.now()),
+                      weight: 600,
+                    ),
+                    field(
+                      0.244,
+                      0.85,
+                      0.17,
+                      0.03,
+                      '${cert.lessons}',
+                      weight: 600,
+                    ),
+                  ],
+                ),
+              );
+            },
           ),
         ),
       ),

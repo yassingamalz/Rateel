@@ -14,9 +14,7 @@ import '../core/user_profile.dart';
 import '../courses/course_data.dart';
 import '../gamification/progress_rewards.dart' show lessonsDoneIn;
 import '../lessons/lesson_data.dart' show lessonsOf;
-import '../lessons/lesson_decor.dart'
-    show GoldCardPainter, LatticeField, LessonPal;
-import '../lessons/reading_lesson_page.dart' show ReadMetrics;
+import '../lessons/lesson_decor.dart' show LessonPal;
 import '../lessons/test_lesson_page.dart' show LessonButton, LessonBtnGlyph;
 import '../units/unit_data.dart' show unitsOf, courseProgressFromUnits;
 import 'badge_data.dart';

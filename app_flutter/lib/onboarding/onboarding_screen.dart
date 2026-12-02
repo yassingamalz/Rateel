@@ -9,8 +9,10 @@ import '../core/screen_decor.dart';
 import '../core/user_profile.dart';
 import '../lessons/lesson_decor.dart';
 import '../lessons/lesson_widgets.dart';
-import '../lessons/test_lesson_page.dart' show LessonButton, LessonBtnGlyph;
+import '../lessons/test_lesson_page.dart' show LessonButton, LessonBtnGlyph, LessonTone;
 import '../theme/rateel_theme.dart';
+import 'placement.dart';
+import '../courses/course_data.dart';
 
 /// Geometry of screen 30 in u (1% of the height), measured on the dark
 /// references `screens/30-onboarding/reference-*-dark.webp` at 1844×853
@@ -34,6 +36,7 @@ class OnbMetrics {
   static const dotGap = 2.1;
   static const btnLeft = 7.0;
   static const btnW = 29.3;
+  static const skipGap = 3.0; // «تخطَّ» after the wide button (placement)
   static const btnWideW = 43.4; // «ابدأ التعلّم»
   static const btnH = 9.8;
   static const btnText = 4.3;
@@ -123,6 +126,8 @@ const _texts = [
   // The second line also says why the phone then asks for notifications
   // (owner r3).
   ('ما هدفك اليومي؟', 'سنذكّرك به كل يوم، ويمكنك تغييره من الإعدادات'),
+  // Placement test (2026-12-02): intro; the result's texts depend on it.
+  ('اختبار تحديد المستوى', 'عشرة أسئلة قصيرة، لنبدأ من حيث تقف'),
 ];
 const _levelLines = [
   'أبدأ من الصفر',
@@ -162,6 +167,9 @@ class _OnboardingScreenState extends State<OnboardingScreen>
   late int _avatar;
   late int _level;
   late int _goal;
+  // Placement test (steps 3 intro, 4 result).
+  PlacementResult? _result;
+  bool _testing = false;
 
   @override
   void initState() {
@@ -179,6 +187,16 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         'c' => 2,
         _ => 0,
       };
+      // Review aids `?placement=intro|result&placementKnown=2`.
+      if (Placement.reviewStep == 'intro') {
+        _level = 1;
+        _step = 3;
+      } else if (Placement.reviewStep == 'result') {
+        _level = 1;
+        final k = Placement.reviewKnown.clamp(0, 4);
+        _result = PlacementResult(6 + k, 10, k);
+        _step = 4;
+      }
     }
     _name.addListener(() => setState(() {}));
     _focus.addListener(() => setState(() {}));
@@ -220,14 +238,50 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       _go(_step + 1);
       return;
     }
-    UserProfile.complete(
-      newName: _name.text,
-      newAvatar: _avatar,
-      newLevel: _level,
-      newGoal: _goal,
-    );
+    // Intermediate / advanced: the placement test is offered first.
+    if (_step == 2 && _level >= 1) {
+      _go(3);
+      return;
+    }
+    if (_step == 3) {
+      _startPlacement();
+      return;
+    }
+    if (_step == 4 && _result != null) {
+      _complete();
+      applyPlacement(_result!);
+      Haptics.success();
+      widget.onDone();
+      return;
+    }
+    _complete();
     Haptics.success();
     widget.onDone();
+  }
+
+  void _complete() => UserProfile.complete(
+    newName: _name.text,
+    newAvatar: _avatar,
+    newLevel: _level,
+    newGoal: _goal,
+  );
+
+  /// «تخطَّ»: the first start ends as before (the level's suggested course).
+  void _skipPlacement() {
+    _complete();
+    Haptics.tap();
+    widget.onDone();
+  }
+
+  Future<void> _startPlacement() async {
+    if (_testing) return;
+    _testing = true;
+    final r = await runPlacement(context);
+    _testing = false;
+    if (!mounted) return;
+    if (r == null) return; // left the test: the intro stays
+    setState(() => _result = r);
+    _go(4);
   }
 
   void _back() {
@@ -353,7 +407,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                     ),
                   ),
                 ),
-                if (!widget.edit)
+                if (!widget.edit && _step < 3)
                   Positioned(
                     key: const ValueKey('dots'),
                     left: 0,
@@ -372,7 +426,8 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                     curve: Curves.easeOutCubic,
                     width:
                         u *
-                        (_step == 2 && !widget.edit
+                        ((_step == 2 && _level == 0 || _step >= 3) &&
+                                !widget.edit
                             ? OnbMetrics.btnWideW
                             : OnbMetrics.btnW),
                     child: AnimatedOpacity(
@@ -383,7 +438,12 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                         p: p,
                         label: widget.edit
                             ? 'حفظ'
-                            : (_step == 2 ? 'ابدأ التعلّم' : 'التالي'),
+                            : switch (_step) {
+                                2 when _level == 0 => 'ابدأ التعلّم',
+                                3 => 'ابدأ الاختبار',
+                                4 => 'ابدأ التعلّم',
+                                _ => 'التالي',
+                              },
                         glyph: widget.edit
                             ? LessonBtnGlyph.check
                             : LessonBtnGlyph.chevron,
@@ -395,6 +455,30 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                     ),
                   ),
                 ),
+                // Placement intro: «تخطَّ» beside the main button, the green
+                // secondary button of 24 (2026-12-02).
+                if (_step == 3 && !widget.edit)
+                  Positioned(
+                    key: const ValueKey('skip'),
+                    left:
+                        u *
+                        (OnbMetrics.btnLeft +
+                            OnbMetrics.btnWideW +
+                            OnbMetrics.skipGap),
+                    top: u * (OnbMetrics.dotsCy - OnbMetrics.btnH / 2),
+                    width: u * OnbMetrics.btnW,
+                    height: u * OnbMetrics.btnH,
+                    child: LessonButton(
+                      u: u,
+                      p: p,
+                      label: 'تخطَّ',
+                      glyph: LessonBtnGlyph.none,
+                      tone: LessonTone.green,
+                      height: OnbMetrics.btnH,
+                      fontSize: OnbMetrics.btnText,
+                      onTap: _skipPlacement,
+                    ),
+                  ),
                 Positioned(
                   key: const ValueKey('back'),
                   right: u * OnbMetrics.backRight,
@@ -460,7 +544,15 @@ class _OnboardingScreenState extends State<OnboardingScreen>
 
   /// Title, subtitle and the card(s) of the current step (they slide).
   Widget _stepContent(LessonPal p, double u, double cx, Color ink) {
-    final (title, subtitle) = _texts[_step];
+    final res = _result;
+    final (title, subtitle) = _step == 4 && res != null
+        ? (
+            'مستواك: ${UserProfile.levels[res.level]}',
+            res.known == 0
+                ? 'أجبت عن ${res.right} من ${res.total}، لنبدأ من أول المسار'
+                : 'أجبت عن ${res.right} من ${res.total}، فتحنا لك المسارات التي تعرفها',
+          )
+        : _texts[_step.clamp(0, 3)];
     return Stack(
       fit: StackFit.expand,
       children: [
@@ -485,7 +577,9 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         ...switch (_step) {
           0 => _stepA(p, u, cx, ink),
           1 => _stepB(p, u, cx, ink),
-          _ => _stepC(p, u, cx, ink),
+          2 => _stepC(p, u, cx, ink),
+          3 => _stepIntro(p, u, cx, ink),
+          _ => _stepResult(p, u, cx, ink),
         },
       ],
     );
@@ -726,6 +820,108 @@ class _OnboardingScreenState extends State<OnboardingScreen>
               smallCy: OnbMetrics.goalWordCy,
               smallSize: OnbMetrics.goalWordSize,
               ink: ink,
+            ),
+          ),
+        ),
+    ];
+  }
+
+  /// Placement intro: three cards of the level step (not selectable) that say
+  /// what the test is.
+  List<Widget> _stepIntro(LessonPal p, double u, double cx, Color ink) {
+    final tint = p.c(RateelColors.iconCream, RateelColors.onbLInk);
+    final cards = [
+      ('question_circle', 'عشرة أسئلة', 'من المسارات الأولى'),
+      ('stopwatch', 'خمس دقائق', 'تقريبًا'),
+      ('checkmark', 'نفتح لك', 'المسارات التي تعرفها'),
+    ];
+    return [
+      for (var i = 0; i < 3; i++)
+        Positioned(
+          left:
+              cx +
+              u * (OnbMetrics.levelPitch * (1 - i) - OnbMetrics.levelW / 2),
+          top: u * OnbMetrics.levelTop,
+          width: u * OnbMetrics.levelW,
+          height: u * OnbMetrics.levelH,
+          child: IgnorePointer(
+            child: _OptionCard(
+              p: p,
+              u: u,
+              selected: false,
+              onTap: () {},
+              child: _cardBody(
+                p,
+                u,
+                top: OnbMetrics.levelTop,
+                glyph: Image.asset(
+                  'assets/ui/icons_white/${cards[i].$1}.webp',
+                  color: tint,
+                ),
+                glyphCy: 50.6,
+                // The check is a heavier shape: smaller, same optical size.
+                glyphH: OnbMetrics.levelGlyphH * (i == 2 ? 0.74 : 1),
+                big: cards[i].$2,
+                bigCy: OnbMetrics.levelNameCy,
+                bigSize: OnbMetrics.levelNameSize,
+                divY: OnbMetrics.levelDivY,
+                small: cards[i].$3,
+                smallCy: OnbMetrics.levelLineCy,
+                smallSize: OnbMetrics.levelLineSize,
+                ink: ink,
+              ),
+            ),
+          ),
+        ),
+    ];
+  }
+
+  /// Placement result: the four courses of the test on the goal cards, the
+  /// known ones with «تعرفه», the one to start from selected (gold rim,
+  /// «ابدأ هنا»).
+  List<Widget> _stepResult(LessonPal p, double u, double cx, Color ink) {
+    final res = _result;
+    if (res == null) return const [];
+    const offsets = [1.5, 0.5, -0.5, -1.5]; // right → left
+    final start = res.known.clamp(0, 3);
+    return [
+      for (var i = 0; i < 4; i++)
+        Positioned(
+          left:
+              cx +
+              u * (OnbMetrics.goalPitch * offsets[i] - OnbMetrics.goalW / 2),
+          top: u * OnbMetrics.goalTop,
+          width: u * OnbMetrics.goalW,
+          height: u * OnbMetrics.goalH,
+          child: IgnorePointer(
+            child: _OptionCard(
+              p: p,
+              u: u,
+              selected: i == start,
+              onTap: () {},
+              child: _cardBody(
+                p,
+                u,
+                top: OnbMetrics.goalTop,
+                glyph: Opacity(
+                  opacity: i < res.known || i == start ? 1 : 0.45,
+                  child: Image.asset(
+                    'assets/ui/course_art/emblem/course_${(courses[i].data + 1).toString().padLeft(2, '0')}.webp',
+                  ),
+                ),
+                glyphCy: OnbMetrics.goalGlyphCy,
+                glyphH: OnbMetrics.goalGlyphH * 1.5,
+                big: courses[i].title,
+                bigCy: OnbMetrics.goalNumCy,
+                bigSize: OnbMetrics.goalWordSize * 0.82,
+                divY: OnbMetrics.goalDivY,
+                small: i < res.known
+                    ? 'تعرفه'
+                    : (i == start ? 'ابدأ هنا' : 'لاحقًا'),
+                smallCy: OnbMetrics.goalWordCy,
+                smallSize: OnbMetrics.goalWordSize,
+                ink: ink,
+              ),
             ),
           ),
         ),

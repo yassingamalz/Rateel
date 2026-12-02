@@ -24,6 +24,7 @@ import 'practice/practice_session.dart';
 import 'practice/practice_store.dart';
 import 'help/help_store.dart';
 import 'onboarding/onboarding_screen.dart';
+import 'onboarding/placement.dart';
 import 'courses/course_card.dart' show courseLockLight;
 import 'courses/course_data.dart';
 import 'courses/courses_screen.dart';
@@ -201,6 +202,8 @@ Future<void> main() async {
   // Review aids (screen 30): `?onboarding=1` opens the first start,
   // `?step=b|c`, `?emblemL=none|green|dark` (light emblem fill).
   onboardingStartStep = q['step'];
+  Placement.reviewStep = q['placement'];
+  Placement.reviewKnown = int.tryParse(q['placementKnown'] ?? '') ?? 2;
   onboardingEmblemLight = q['emblemL'] ?? onboardingEmblemLight;
   onboardingCorner = q['corner'] ?? onboardingCorner;
   onboardingLightDecor = q['lightDecor'] ?? onboardingLightDecor;
@@ -358,7 +361,9 @@ class _RootState extends State<_Root> {
     setState(() => _onboarding = false);
     if (UserProfile.review) return;
     // Intermediate / advanced: the suggested course opens beside the path.
-    final s = suggestedCourseFor(UserProfile.level.value);
+    final s = Placement.applied
+        ? null // the placement test already opened the known courses
+        : suggestedCourseFor(UserProfile.level.value);
     if (s != null && s > coursesProgress.current) {
       coursesProgress.suggested = s;
       ProgressStore.save();
