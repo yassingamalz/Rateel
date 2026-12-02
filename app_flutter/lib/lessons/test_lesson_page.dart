@@ -407,6 +407,9 @@ class _TestLessonPageState extends State<TestLessonPage>
     setState(() => run.toggle(q, o.id));
   }
 
+  /// Right / wrong shown after each answer (off in the placement test).
+  bool get _reveal => widget.practice?.reveal ?? true;
+
   void _confirm() {
     final run = _run, q = _q;
     if (run == null || q == null || run.isAnswered(q)) return;
@@ -419,6 +422,14 @@ class _TestLessonPageState extends State<TestLessonPage>
     // Mistakes review (31): wrong → kept, right → removed (2026-12-02).
     if (widget.practice?.keepMistakes ?? true) MistakesStore.answered(q, ok);
     setState(() {});
+    if (!_reveal) {
+      // Placement test: no right / wrong until the end; the next question.
+      Haptics.tap();
+      Future<void>.delayed(const Duration(milliseconds: 300), () {
+        if (mounted) _next();
+      });
+      return;
+    }
     if (ok) {
       Sounds.correct();
       Haptics.success();
@@ -491,8 +502,9 @@ class _TestLessonPageState extends State<TestLessonPage>
           : '';
     });
     if (_scroll.hasClients) _scroll.jumpTo(0);
-    _fb.value = run.isAnswered(_q!) ? 1 : 0;
-    if (run.isAnswered(_q!)) _revealAnswer(_q!);
+    final shown = _reveal && run.isAnswered(_q!);
+    _fb.value = shown ? 1 : 0;
+    if (shown) _revealAnswer(_q!);
     _swap.forward(from: 0);
   }
 
@@ -830,7 +842,9 @@ class _TestLessonPageState extends State<TestLessonPage>
               p: p,
               number: i + 1,
               current: i == _index && _phase == _Phase.question,
-              result: run.results[run.content.questions[i].id],
+              result: _reveal
+                  ? run.results[run.content.questions[i].id]
+                  : null,
               partial: run.isPartial(run.content.questions[i]),
               locked: !run.isUnlocked(i),
               onTap: () => _goTo(i),
@@ -1034,8 +1048,8 @@ class _TestLessonPageState extends State<TestLessonPage>
   Widget _questionBody(LessonPal p, double u, Rect card, double bandTop) {
     final run = _run!;
     final q = _q!;
-    final answered = run.isAnswered(q);
-    final ok = run.results[q.id];
+    final answered = _reveal && run.isAnswered(q);
+    final ok = _reveal ? run.results[q.id] : null;
     final ink = p.c(RateelColors.leaderText, RateelColors.readLInk);
     final badgeW = u * TestMetrics.badgeH * 250 / 256;
     final listBottom = answered
@@ -1144,11 +1158,11 @@ class _TestLessonPageState extends State<TestLessonPage>
 
   Widget _options(LessonPal p, double u, TestQuestion q) {
     final run = _run!;
-    final answered = run.isAnswered(q);
+    final answered = _reveal && run.isAnswered(q);
     final sel = run.selected[q.id] ?? const [];
     final rows = <Widget>[];
     if (q.type == QuestionType.text) {
-      final ok = run.results[q.id];
+      final ok = _reveal ? run.results[q.id] : null;
       rows.add(
         _OptionRow(
           u: u,

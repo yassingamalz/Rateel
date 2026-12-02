@@ -563,9 +563,8 @@ class RateelColors {
   // Screen 22, listening lesson: values measured on `22-lezione-ascolto.webp`
   // (conflicts L1–L4 in `STYLE-CONFLICTS.md`).
   static const listenWord = Color(0xFFE2B92B); // asked / recited word
-  // Light theme: highlighter behind the recited word (owner, 2026-12-02).
-  static const listenMarkerLight = Color(0x66F2C24E);
-  static const listenMarkerLightRim = Color(0xB3D9A232);
+  // Light theme: the recited word's own colour (owner, 2026-12-02).
+  static const listenLitLight = Color(0xFFD98A00);
   static const listenWavePlayed = Color(0xFFEAB00B);
   static const listenWaveRest = Color(0xFF3B6C39);
   static const listenLine = Color(0xFF2F6352); // line above the bottom row

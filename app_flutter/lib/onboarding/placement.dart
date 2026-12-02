@@ -69,7 +69,8 @@ Future<PlacementResult?> runPlacement(BuildContext context) async {
           test: content,
         )
         ..keepMistakes = false
-        ..scored = false;
+        ..scored = false
+        ..reveal = false;
   const lesson = Lesson(
     id: 'placement',
     title: 'اختبار تحديد المستوى',
