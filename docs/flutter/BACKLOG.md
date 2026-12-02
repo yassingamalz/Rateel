@@ -15,6 +15,18 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       (owner 2026-11-28, `flutter/24-29-fixes`).
 
 ## App-wide
+- [ ] **Owner's phone check of APK 1.0.903 (2026-12-02)**, to fix:
+      1. **Level up = a celebration screen** (gamification): when a new level is reached (13 levels), a full popup / screen must
+         appear wherever the learner is (today the level-up animation plays only on the 13 page).
+      2. **Flame of consecutive right answers** (streak chip «🔥 n إجابات متتالية» of 10 / 22 / 31): to fix in every lesson of that
+         type (owner's screenshots to attach: what exactly is wrong).
+      3. **Listening lesson, light theme**: the highlighter of the word being heard must be much more visible.
+      4. **Placement test**: after each answer the learner must see whether it was right or wrong (not only at the end).
+      5. **Daily practice (31), listening part, right answer**: the play button and the green badge touch; the same in the
+         listening lesson (22) and similar screens. Leave space between them.
+      Also from the session: the bank files in the app hold only single / multiple / true-false questions (649 / 35 / 229);
+      the other types (matching 88, tap the verse 23, audio, visual, text input) are dropped by `build_bank.py`: to build the
+      new question types of 10, the bank build must keep them first (content stream).
 - [x] **Golden 31 depends on the weekday** (fixed 2026-12-02: `PracticeStore.debugToday` = 2026-12-01 in the golden test) (Claude, 2026-12-02): the «today» disc of the week panel moves with the real date, so
       `31-practice` goldens fail on another day. Fix the date in the golden test (PracticeStore.today override).
 - [ ] **Selector colour in the light theme** (owner 2026-12-02, to try on the phone first, then decide): on the pages with a
