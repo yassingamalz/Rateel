@@ -1,7 +1,7 @@
-import '../core/review.dart';
 import '../courses/course_data.dart';
 import '../units/unit_data.dart';
 
+part 'lesson_data_book.dart';
 part 'lesson_data_gen.dart';
 
 /// Lesson types in the data (`src/assets/data/lessons/*/*.json`);
@@ -39,14 +39,24 @@ class Lesson {
 /// Lessons of the unit with id [unitId]. Empty for units that have no lessons
 /// in the data yet: screen 06 shows «قريبًا».
 List<Lesson> lessonsOf(String unitId) {
-  final base = _lessonsByUnit[unitId] ?? _mockLessons[unitId] ?? const [];
+  final base =
+      _lessonsByUnit[unitId] ??
+      _mockLessons[unitId] ??
+      _bookLessonsByUnit[unitId] ??
+      const [];
   final bank = bankTestLesson(unitId);
   return bank == null ? base : [...base, bank];
 }
 
+/// Whether the unit [unitId] has lessons of its own in the data (the bank
+/// test aside): the Angular units without them are left out of the courses
+/// that have book lessons (`unitsOf`).
+bool hasOwnLessons(String unitId) =>
+    (_lessonsByUnit[unitId] ?? _mockLessons[unitId] ?? const []).isNotEmpty;
+
 /// Id of the unit that holds the lesson [lessonId] (null when none does).
 String? unitOfLesson(String lessonId) {
-  for (final m in [_lessonsByUnit, _mockLessons]) {
+  for (final m in [_lessonsByUnit, _mockLessons, _bookLessonsByUnit]) {
     for (final e in m.entries) {
       if (e.value.any((l) => l.id == lessonId)) return e.key;
     }
@@ -57,11 +67,15 @@ String? unitOfLesson(String lessonId) {
 /// Prefix of the bank-backed test lessons (`TestContent.load`).
 const bankLessonPrefix = 'bank-test-';
 
+/// Prefix of the question lessons of the book units (`TestContent.loadBook`).
+const bookQuizPrefix = 'book-quiz-';
+
 /// Owner r4: every assessment unit (type test) gets one test lesson that
-/// draws 10 questions from its course's bank. None is approved yet, so they
-/// appear only in review builds (owner r3 C2) until approvals exist.
+/// draws 10 questions from its course's bank. None is approved yet; the
+/// owner wants them in every build for now (2026-12-02: «le domande sono da
+/// approvare, ma per il momento collegale»), the «مسودة» mark only in review
+/// builds.
 Lesson? bankTestLesson(String unitId) {
-  if (!reviewBuild) return null;
   for (var c = 0; c < courses.length; c++) {
     for (final u in unitsOf(c)) {
       if (u.id == unitId && u.type == UnitType.test) {
