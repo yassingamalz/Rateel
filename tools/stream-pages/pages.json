@@ -34,11 +34,11 @@
  "screens": {
   "title": "Rateel schermate",
   "h1": "schermate",
-  "doc": "answers/r6",
+  "doc": "answers/r7",
   "md": "docs/flutter/next-steps/screens.md",
   "intro": [
-   "Il filone <b>attivo</b>: le schermate. Con le tue immagini ChatGPT ho costruito la <b>festa del livello</b> (solo sulla pagina delle lezioni) e <b>«نور الاستمرار»</b> (stella a stadi e lanterna nella 10); nella card di fine lezione la fiamma d'oro nuova. Tutte le immagini sono nella libreria comune.",
-   "Le catture te le ho mandate <b>in chat</b> (qui sotto sono le stesse). APK solo quando lo chiedi."
+   "Il filone <b>attivo</b>: le schermate. Le tue note sono applicate: <b>la lanterna «نور الاستمرار» è la serie di giorni nella pagina iniziale</b> (si accende dal basso con i giorni di fila, piena a 7); <b>le risposte di fila usano la catena d'oro</b> del tuo foglio; le stelle di fine lezione non escono mai dopo una video lezione (già così nell'app).",
+   "<b>Festa del livello:</b> avvicinata al riferimento (medaglia e titolo più grandi, «عرض المستوى» a contorno). Manca la fila di moschee sulla collina del riferimento: prompt P5 qui sotto (le due immagini da allegare te le ho mandate in chat)."
   ],
   "stats": [
    [
@@ -46,12 +46,12 @@
     "PR aperte da unire in ordine: #107 → #108 → #109"
    ],
    [
-    "2",
-    "cose nuove da giudicare: festa del livello, نور الاستمرار"
+    "1",
+    "prompt ChatGPT da generare: P5 (moschee della festa del livello)"
    ],
    [
-    "19",
-    "immagini tue nella libreria comune"
+    "2",
+    "domande: lanterna, catena"
    ],
    [
     "0",
@@ -99,7 +99,12 @@
      ],
      [
       "w",
-      "Giudizio su festa del livello e نور الاستمرار",
+      "ChatGPT: P5 (moschee sulla collina, scuro e chiaro)",
+      "mandami le immagini in chat"
+     ],
+     [
+      "w",
+      "Giudizio su lanterna e catena",
       "domande 1–2"
      ]
     ]
@@ -109,7 +114,7 @@
     [
      [
       "y",
-      "Correzioni dopo il tuo giudizio",
+      "Festa del livello con le moschee di P5, poi confronto con il riferimento",
       ""
      ],
      [
@@ -147,22 +152,38 @@
   ],
   "qs": [
    {
-    "id": "levelup2",
+    "id": "lantern",
     "sec": "Da giudicare",
-    "t": "Festa del livello: va bene?",
+    "t": "La lanterna «نور الاستمرار» nella pagina iniziale va bene?",
     "gallery": true,
     "shots": [
      {
-      "src": "r6/1-livello-scuro.jpg",
-      "cap": "Scuro (sulla pagina delle lezioni)"
+      "src": "r7/1-lanterna-0-3-7-giorni.jpg",
+      "cap": "0, 3 e 7 giorni di fila: la lanterna si accende dal basso"
      },
      {
-      "src": "r6/2-livello-chiaro.jpg",
-      "cap": "Chiaro"
+      "src": "r7/2-pagina-iniziale-3-giorni-scuro.jpg",
+      "cap": "Pagina iniziale, scuro",
+      "box": [
+       1,
+       3,
+       16,
+       15
+      ]
+     },
+     {
+      "src": "r7/3-pagina-iniziale-3-giorni-chiaro.jpg",
+      "cap": "Chiaro",
+      "box": [
+       1,
+       3,
+       16,
+       15
+      ]
      }
     ],
-    "cosa": "Costruita dai tuoi riferimenti: velo, raggi d'oro, medaglia della 13 con il nuovo livello, «مستوى جديد!», nome del livello, punti, «متابعة» e «عرض المستوى» (apre la pagina del livello). Compare solo sulla pagina delle lezioni: alla fine di una lezione (prima che si apra da sola la successiva) o quando apri le lezioni dopo un livello preso nella 12 o nella 31.",
-    "perche": "È il traguardo della gamification: lo spunto o lo correggo.",
+    "cosa": "La chip dei giorni di fila mostra le tue due lanterne una sopra l'altra: quella accesa si scopre dal basso a ogni giorno (piena a 7 giorni), sotto «n يوم» c'è scritto «نور الاستمرار».",
+    "perche": "Hai chiesto che la costanza «riempia» la lanterna.",
     "o": [
      [
       "ok",
@@ -171,69 +192,72 @@
       1
      ],
      [
+      "also12",
+      "Va bene, mettila anche nella 12 e nel profilo"
+     ],
+     [
       "fix",
-      "Da correggere (scrivi nella nota)"
+      "Da correggere (nota)"
      ]
     ]
    },
    {
-    "id": "nur",
+    "id": "chain",
     "sec": "Da giudicare",
-    "t": "«نور الاستمرار» nella 10: va bene?",
+    "t": "Le risposte di fila con la catena d'oro?",
     "gallery": true,
     "shots": [
      {
-      "src": "r6/3-nur-istimrar-scuro.jpg",
-      "cap": "Banner con la lanterna accesa e chip con la stella (stadio 5)",
+      "src": "r7/4-risposte-di-fila-catena-scuro.jpg",
+      "cap": "10: banner e chip con la catena",
       "box": [
-       35,
+       34,
        29,
-       30,
+       32,
        17
       ]
      },
      {
-      "src": "r6/4-nur-istimrar-chiaro.jpg",
+      "src": "r7/5-risposte-di-fila-catena-chiaro.jpg",
       "cap": "Chiaro"
-     },
-     {
-      "src": "r6/5-fine-lezione-fiamma-scuro.jpg",
-      "cap": "24: fiamma d'oro nuova su «يوم متتالي»",
-      "box": [
-       58,
-       55,
-       16,
-       16
-      ]
-     },
-     {
-      "src": "r6/6-fine-lezione-fiamma-chiaro.jpg",
-      "cap": "24 chiaro"
      }
     ],
-    "cosa": "La chip mostra una stella che si accende di più a ogni risposta giusta di fila (2, 3, 4, 5 e oltre, con i raggi). Il banner usa la lanterna accesa e il nome «نور الاستمرار». Nella card di fine lezione la fiamma arancione è sostituita da quella d'oro del tuo foglio.",
-    "perche": "Così la serie di risposte giuste ha il suo nome e la sua luce, nello stile dell'app.",
+    "cosa": "Ho scelto la catena del tuo foglio perché la riga del bonus dice «مكافأة السلسلة» (la catena delle risposte). Si può usare un'altra icona del foglio.",
+    "perche": "Un simbolo diverso dalla lanterna dei giorni.",
     "o": [
      [
       "ok",
-      "Va bene così",
+      "La catena va bene",
       "",
       1
      ],
      [
-      "also",
-      "Va bene, mettila anche nella 22 e nella 31"
+      "stars",
+      "Meglio le tre stelle con la spunta"
      ],
      [
-      "fix",
-      "Da correggere (scrivi nella nota)"
+      "shoot",
+      "Meglio la stella cadente"
+     ],
+     [
+      "other",
+      "Un'altra (nota)"
      ]
     ]
    }
   ],
-  "prompts": [],
-  "promptsTitle": "Prompt per ChatGPT (festa del livello, fiamma)",
-  "promptsLead": "Copia il prompt e allega le immagini nell'ordine: te le ho mandate anche in chat in uno zip (dentro la pagina toccale per aprirle). Genera prima lo scuro e poi, nella stessa chat, il chiaro. Mandami le immagini in chat: le metto io nell'app. Gli stessi testi sono in <code>docs/flutter/prompts/levelup-flame/</code>."
+  "prompts": [
+   {
+    "t": "P5 Moschee sulla collina della festa del livello (scuro e chiaro)",
+    "attach": [
+     "r7att/S1-skyline-crop-dark.png",
+     "r7att/S2-skyline-crop-light.png"
+    ],
+    "text": "Recreate EXACTLY the decoration of the attached crops of my app's level-up card (image 1 dark, image 2 light), WITHOUT any text: a wide, low skyline of mosques (domes and slim minarets, one larger central mosque with a crescent, smaller ones on the sides) standing on a soft curved hill, with a thin gold line along the top of the hill. Deliver TWO separate images, each 2000x400 px, on a flat magenta background (#FF00FF) so I can cut it out: (1) dark theme: skyline in soft mosque greens (#1E5A3E to #2E7A52, faded towards the top and the sides), hill in deep green, gold line #E2B75A; (2) light theme: the same drawing in warm beige / sand (#E9D3AE to #D9B98A), hill in pale cream, gold line #C9955A. Same drawing in both, flat shapes with soft gradients, no text, no people, no sky, no glow outside the shapes."
+   }
+  ],
+  "promptsTitle": "Prompt per ChatGPT",
+  "promptsLead": "Le immagini da allegare te le ho mandate anche in chat."
  },
  "release": {
   "title": "Rateel pubblicazione",
