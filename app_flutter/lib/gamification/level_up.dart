@@ -89,29 +89,33 @@ Future<void> showLevelUpIfAny(BuildContext context) async {
   }
 }
 
-/// Sizes in u (1u = 1 % of the height), measured on the references
-/// (1844×853): medal 30u wide centred at 21u, card 104u × 59u from 33u.
+/// Sizes in u (1u = 1 % of the height), measured one to one on the owner's
+/// references (1844×853, 2026-12-02): card 455–1345 × 280–788 px, medal top
+/// 73 px, centres at 0.488 (card) and 0.492 (medal) of the width, buttons
+/// 662–748 px, title ink 354–416 px, line 496–531 px, skyline 515–655 px.
 class LevelUpMetrics {
+  static const cardCx = 0.488; // of the width
+  static const medalCx = 0.492;
   static const medalW = 35.0;
-  static const medalTop = 3.2;
-  static const raysCy = 22.0;
-  static const raysR = 62.0;
-  static const cardW = 106.0;
-  static const cardTop = 33.0;
-  static const cardH = 59.0;
+  static const medalTop = 7.6;
+  static const raysCy = 21.6;
+  static const raysR = 80.0;
+  static const cardW = 104.3;
+  static const cardTop = 32.8;
+  static const cardH = 59.6;
   static const cardRadius = 4.6;
-  static const titleCy = 12.2; // from the card top
-  static const titleSize = 8.2;
-  static const levelCy = 21.0;
-  static const levelSize = 5.3;
-  static const lineCy = 27.6;
-  static const lineSize = 3.8;
-  static const skylineBottom = 11.0; // from the card bottom
-  static const buttonsBottom = 5.0;
-  static const buttonH = 10.6;
-  static const nextW = 39.9;
-  static const viewW = 41.0;
-  static const buttonGap = 4.6;
+  static const titleCy = 11.8; // from the card top
+  static const titleSize = 8.9;
+  static const levelCy = 20.4;
+  static const levelSize = 5.8;
+  static const lineCy = 27.0;
+  static const lineSize = 4.2;
+  static const skylineBottom = 15.6; // from the card bottom
+  static const buttonsBottom = 4.7;
+  static const buttonH = 10.1;
+  static const nextW = 40.0;
+  static const viewW = 41.6;
+  static const buttonGap = 4.5;
 }
 
 typedef _M = LevelUpMetrics;
@@ -168,7 +172,8 @@ class _LevelUpOverlayState extends State<LevelUpOverlay>
           builder: (context, box) {
             final u = box.maxHeight / 100;
             final w = box.maxWidth;
-            final cx = w / 2;
+            final cx = w * _M.cardCx;
+            final mx = w * _M.medalCx;
             final p = LessonPal(light ? 1 : 0);
             return AnimatedBuilder(
               animation: _in,
@@ -185,7 +190,7 @@ class _LevelUpOverlayState extends State<LevelUpOverlay>
                       child: ColoredBox(
                         color: p
                             .c(const Color(0xC0020F09), const Color(0xC8FAF1E0))
-                            .withValues(alpha: 0.82 * veil),
+                            .withValues(alpha: p.d(0.6, 0.42) * veil),
                       ),
                     ),
                     Positioned.fill(
@@ -194,20 +199,20 @@ class _LevelUpOverlayState extends State<LevelUpOverlay>
                           opacity: rays,
                           child: CustomPaint(
                             painter: _RaysPainter(
-                              centre: Offset(cx, u * _M.raysCy),
+                              centre: Offset(mx, u * _M.raysCy),
                               radius: u * _M.raysR * (0.7 + 0.3 * rays),
                               colour: p.c(
                                 const Color(0xFFF2C65C),
                                 const Color(0xFFF0B640),
                               ),
-                              strength: p.d(0.30, 0.42),
+                              strength: p.d(0.42, 0.5),
                             ),
                           ),
                         ),
                       ),
                     ),
                     Positioned(
-                      left: cx - u * _M.medalW / 2,
+                      left: mx - u * _M.medalW / 2,
                       top: u * _M.medalTop,
                       width: u * _M.medalW,
                       height: u * _M.medalW * 664 / 768,
@@ -237,12 +242,28 @@ class _LevelUpOverlayState extends State<LevelUpOverlay>
                                 BoxShadow(
                                   color: const Color(0xFFF2C24E)
                                       .withValues(alpha: 0.55 * p.t),
-                                  blurRadius: u * 4.5,
-                                  spreadRadius: u * 0.9,
+                                  blurRadius: u * 6.5,
+                                  spreadRadius: u * 1.8,
                                 ),
                             ],
                           ),
-                          child: _card(p, u, points, next),
+                          position: DecorationPosition.background,
+                          child: DecoratedBox(
+                            // Light theme: the reference's gold rim.
+                            position: DecorationPosition.foreground,
+                            decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(
+                                u * _M.cardRadius,
+                              ),
+                              border: p.t > 0.5
+                                  ? Border.all(
+                                      color: const Color(0xFFE9BE4C),
+                                      width: u * 0.35,
+                                    )
+                                  : null,
+                            ),
+                            child: _card(p, u, points, next),
+                          ),
                         ),
                       ),
                     ),
@@ -465,7 +486,7 @@ class _RaysPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    const n = 22;
+    const n = 28;
     final paint = Paint()
       ..shader = RadialGradient(
         colors: [
@@ -473,11 +494,11 @@ class _RaysPainter extends CustomPainter {
           colour.withValues(alpha: strength * 0.45),
           colour.withValues(alpha: 0),
         ],
-        stops: const [0.15, 0.5, 1.0],
+        stops: const [0.1, 0.45, 1.0],
       ).createShader(Rect.fromCircle(center: centre, radius: radius));
     for (var i = 0; i < n; i++) {
       final a = i / n * 2 * math.pi;
-      final half = (i.isEven ? 0.07 : 0.04);
+      final half = (i.isEven ? 0.05 : 0.025);
       final path = Path()
         ..moveTo(centre.dx, centre.dy)
         ..lineTo(
@@ -493,14 +514,14 @@ class _RaysPainter extends CustomPainter {
     }
     canvas.drawCircle(
       centre,
-      radius * 0.45,
+      radius * 0.3,
       Paint()
         ..shader = RadialGradient(
           colors: [
             colour.withValues(alpha: strength * 0.9),
             colour.withValues(alpha: 0),
           ],
-        ).createShader(Rect.fromCircle(center: centre, radius: radius * 0.45)),
+        ).createShader(Rect.fromCircle(center: centre, radius: radius * 0.3)),
     );
   }
 
