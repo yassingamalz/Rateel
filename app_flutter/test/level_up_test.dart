@@ -29,13 +29,13 @@ void main() {
     showLevelUpIfAny(ctx);
     await tester.pump();
     await tester.pump(const Duration(seconds: 2));
-    expect(find.text('مستوى جديد!'), findsOneWidget);
+    expect(find.text('مستوى جديد'), findsOneWidget);
     expect(find.text('المستوى الرابع'), findsOneWidget);
     expect(LevelUpStore.pending, isFalse);
     await tester.tap(find.text('متابعة'));
     await tester.pump();
     await tester.pump(const Duration(seconds: 1));
-    expect(find.text('مستوى جديد!'), findsNothing);
+    expect(find.text('مستوى جديد'), findsNothing);
     userPoints.value = 0;
   });
 }

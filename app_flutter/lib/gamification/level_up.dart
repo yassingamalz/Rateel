@@ -13,7 +13,7 @@ import '../lessons/test_lesson_page.dart' show LessonButton, LessonBtnGlyph;
 import '../theme/rateel_theme.dart';
 import 'points.dart';
 
-/// Level-up celebration «مستوى جديد!» (owner's phone check of 1.0.903, item 1;
+/// Level-up celebration «مستوى جديد» (owner's phone check of 1.0.903, item 1;
 /// ChatGPT references `docs/design-assets/level-up/levelup-ref-{dark,light}.png`,
 /// 2026-12-02). Owner r4: it never appears over a lesson; it shows on the
 /// lessons page (06) once the learner is back there, after the end card. The
@@ -345,7 +345,7 @@ class _LevelUpOverlayState extends State<LevelUpOverlay>
                 ),
               ),
             ),
-            text('مستوى جديد!', _M.titleCy, _M.titleSize, 700, ink),
+            text('مستوى جديد', _M.titleCy, _M.titleSize, 700, ink),
             text(levelName(widget.level), _M.levelCy, _M.levelSize, 600, gold),
             text(
               next > 0 ? '$points نقطة · $next للمستوى التالي' : '$points نقطة',

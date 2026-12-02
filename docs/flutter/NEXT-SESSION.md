@@ -14,7 +14,7 @@ owner generates P1–P4 with ChatGPT (level-up celebration, new flame); listenin
 Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
 docs/flutter/NEXT-SESSION.md (prima sezione), docs/flutter/next-steps/screens.md, BACKLOG.md e SCREENS.md. Controlla la
 modalità GitHub (A o B) e quali PR ho unito (#107, #108, #109). Leggi le mie risposte sulla pagina delle schermate
-(https://claude.ai/artifact/H2CX31GUyV2RbLTw4gvoyJ, db answers/r5) e procedi. Le domande per me vanno sulla pagina, con le
+(https://claude.ai/artifact/H2CX31GUyV2RbLTw4gvoyJ, db answers/r8) e procedi. Le domande per me vanno sulla pagina, con le
 catture. Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
 ```
 
