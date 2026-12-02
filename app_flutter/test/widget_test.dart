@@ -151,8 +151,9 @@ void main() {
       await settle(tester);
     }
     expect(find.text('وحدات المقرر'), findsNothing);
-    // Shared progress: 1 of 5 units done → the course bar shows 20%.
-    expect(find.text('20%'), findsOneWidget);
+    // Shared progress: 1 of 10 units done (4 Angular units with lessons, 5
+    // book units, the test) → the course bar shows 10%.
+    expect(find.text('10%'), findsOneWidget);
   });
 
   testWidgets('lessons: finishing every lesson completes the unit', (

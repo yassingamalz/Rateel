@@ -1,7 +1,9 @@
 import 'package:flutter/foundation.dart';
 
 import '../courses/course_data.dart';
+import '../lessons/lesson_data.dart' show hasOwnLessons;
 
+part 'unit_data_book.dart';
 part 'unit_data_gen.dart';
 
 /// Unit types used in the data (`src/assets/data/units/*.json`).
@@ -18,9 +20,44 @@ class Unit {
 /// Units of course [course] (position in `courses`; the data is keyed by
 /// `Course.data`). Empty for courses that have no units file yet: the screen
 /// shows «قريبًا».
-List<Unit> unitsOf(int course) => course < 0 || course >= courses.length
-    ? const []
-    : _unitsByCourse[courses[course].data] ?? const [];
+///
+/// The book lessons (owner, 2026-12-02, `docs/content/CURRICULUM-MAP.md`):
+/// the Angular units that have lessons come first, then one unit per book
+/// topic of the course, then the course test (the Angular test unit, or a new
+/// one for courses that had none). Empty Angular units («قريبًا») are dropped.
+List<Unit> unitsOf(int course) {
+  if (course < 0 || course >= courses.length) return const [];
+  final data = courses[course].data;
+  return _unitsCache[data] ??= _merge(data);
+}
+
+final _unitsCache = <int, List<Unit>>{};
+
+List<Unit> _merge(int data) {
+  final angular = _unitsByCourse[data] ?? const <Unit>[];
+  final book = _bookUnitsByCourse[data];
+  if (book == null) return angular;
+  final tests = [
+    for (final u in angular)
+      if (u.type == UnitType.test) u,
+  ];
+  return List.unmodifiable([
+    for (final u in angular)
+      if (u.type != UnitType.test && hasOwnLessons(u.id)) u,
+    ...book,
+    if (tests.isEmpty)
+      Unit(
+        id: '$bookTestUnitPrefix$data',
+        title: 'اختبار المسار',
+        type: UnitType.test,
+      )
+    else
+      ...tests,
+  ]);
+}
+
+/// Id prefix of the test unit added to a course that had none.
+const bookTestUnitPrefix = 'book-test-';
 
 /// Progress of the units of one course, kept for the session (the real
 /// storage comes with the lesson flow). The unit at [current] is in progress,

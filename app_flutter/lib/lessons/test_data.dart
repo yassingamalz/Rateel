@@ -7,7 +7,7 @@ import 'package:flutter/services.dart' show rootBundle;
 import '../core/review.dart';
 import '../courses/course_data.dart';
 import 'answer_rules.dart';
-import 'lesson_data.dart' show bankLessonPrefix;
+import 'lesson_data.dart' show bankLessonPrefix, bookQuizPrefix;
 import 'question_bank.dart';
 
 /// Question types of the Angular assessment (`assessment-lesson.types.ts`).
@@ -76,6 +76,9 @@ class TestContent {
   /// Null when the lesson has no test file (Angular: «عذراً، لا يمكن تحميل
   /// محتوى الاختبار»).
   static Future<TestContent?> load(String lessonId) async {
+    if (lessonId.startsWith(bookQuizPrefix)) {
+      return loadBook(lessonId.substring(bookQuizPrefix.length));
+    }
     if (lessonId.startsWith(bankLessonPrefix)) {
       return loadBank(
         int.tryParse(lessonId.substring(bankLessonPrefix.length)) ?? -1,
@@ -115,7 +118,8 @@ class TestContent {
         count: count,
         lastSeen: bankSeen,
         random: math.Random(),
-        includeDrafts: reviewBuild,
+        // Owner 2026-12-02: the drafts are shown in every build for now.
+        includeDrafts: true,
       );
       if (picked.isEmpty) return null;
       bankAttempts++;
@@ -135,8 +139,66 @@ class TestContent {
         passingScore: t.passingScore,
         questions: t.questions,
         drafts: {
-          for (final q in picked)
-            if (!q.approved) q.id,
+          if (reviewBuild)
+            for (final q in picked)
+              if (!q.approved) q.id,
+        },
+      );
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Questions of a book lesson (`book-quiz-<topic>`): the script's own
+  /// questions (`assets/data/test/book-<topic>.json`), then up to [fromBank]
+  /// questions of the bank for that topic, new each attempt.
+  static Future<TestContent?> loadBook(String topic, {int fromBank = 7}) async {
+    try {
+      final j = jsonDecode(
+        await rootBundle.loadString('assets/data/test/book-$topic.json'),
+      ) as Map<String, dynamic>;
+      var picked = const <BankItem>[];
+      final data = (j['courseData'] as num?)?.toInt();
+      if (data != null) {
+        try {
+          final b = jsonDecode(
+            await rootBundle.loadString('assets/data/bank/course-$data.json'),
+          ) as Map<String, dynamic>;
+          final bank = [
+            for (final q in (b['questions'] as List? ?? const []))
+              if ((q as Map<String, dynamic>)['topicId'] == topic)
+                BankItem.fromJson(q),
+          ];
+          picked = pickQuestions(
+            bank,
+            count: fromBank,
+            lastSeen: bankSeen,
+            random: math.Random(),
+            includeDrafts: true,
+          );
+          if (picked.isNotEmpty) bankAttempts++;
+          for (final q in picked) {
+            bankSeen[q.id] = bankAttempts;
+          }
+        } catch (_) {}
+      }
+      final t = parse({
+        ...j,
+        'questions': [
+          ...(j['questions'] as List? ?? const []),
+          for (final q in picked) q.json,
+        ],
+      }, shuffle: shuffleTestOptions ? math.Random() : null);
+      if (t == null) return null;
+      return TestContent(
+        title: t.title,
+        description: t.description,
+        passingScore: t.passingScore,
+        questions: t.questions,
+        drafts: {
+          if (reviewBuild)
+            for (final q in picked)
+              if (!q.approved) q.id,
         },
       );
     } catch (_) {

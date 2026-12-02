@@ -1034,7 +1034,9 @@ class _ReadingLessonPageState extends State<ReadingLessonPage>
     return LayoutBuilder(
       builder: (context, box) {
         final cx = box.maxWidth / 2;
-        double x(int i) => cx + u * ReadMetrics.dotGap * ((n - 1) / 2 - i);
+        // The book lessons have up to 25 cards: the dots close up to fit.
+        final gap = math.min(u * ReadMetrics.dotGap, box.maxWidth * 0.9 / n);
+        double x(int i) => cx + gap * ((n - 1) / 2 - i);
         final t = Curves.easeOutCubic.transform(_verse.value);
         final onX = _verse.value < 1
             ? x(_from) + (x(_index) - x(_from)) * t

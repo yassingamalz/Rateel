@@ -852,7 +852,9 @@ class _RecitationLessonPageState extends State<RecitationLessonPage>
         Positioned(
           key: const ValueKey('lines'),
           left: pill.left - u * (ReciteMetrics.lineGap + ReciteMetrics.lineLen),
-          width: pill.width + 2 * u * (ReciteMetrics.lineGap + ReciteMetrics.lineLen),
+          width:
+              pill.width +
+              2 * u * (ReciteMetrics.lineGap + ReciteMetrics.lineLen),
           top: pill.center.dy - u * 1.5,
           height: u * 3,
           child: IgnorePointer(
@@ -1139,8 +1141,14 @@ class _RecitationLessonPageState extends State<RecitationLessonPage>
                     color: i == _index
                         ? p.c(RateelColors.readDotOn, RateelColors.amber)
                         : _takes.containsKey(i)
-                        ? p.c(RateelColors.readDotDone, RateelColors.readLDotDone)
-                        : p.c(RateelColors.readDotOff, RateelColors.readLDotOff),
+                        ? p.c(
+                            RateelColors.readDotDone,
+                            RateelColors.readLDotDone,
+                          )
+                        : p.c(
+                            RateelColors.readDotOff,
+                            RateelColors.readLDotOff,
+                          ),
                     boxShadow: [
                       if (i == _index && p.t < 0.5)
                         BoxShadow(
@@ -1187,8 +1195,10 @@ class _RecitationLessonPageState extends State<RecitationLessonPage>
           child: Stack(
             children: [
               Positioned(
-                left: u * (ReciteMetrics.tabW - 1.6 - ReciteMetrics.tabBadge) / 2,
-                top: u * (ReciteMetrics.tabBadgeCy - ReciteMetrics.tabBadge / 2),
+                left:
+                    u * (ReciteMetrics.tabW - 1.6 - ReciteMetrics.tabBadge) / 2,
+                top:
+                    u * (ReciteMetrics.tabBadgeCy - ReciteMetrics.tabBadge / 2),
                 width: u * ReciteMetrics.tabBadge,
                 height: u * ReciteMetrics.tabBadge,
                 child: last
@@ -1225,9 +1235,7 @@ class _RecitationLessonPageState extends State<RecitationLessonPage>
 
   Widget _recordPill(LessonPal p, double u) {
     final rec = _recording;
-    final label = rec
-        ? 'إيقاف'
-        : (_hasTake ? 'أعد القراءة' : 'ابدأ القراءة');
+    final label = rec ? 'إيقاف' : (_hasTake ? 'أعد القراءة' : 'ابدأ القراءة');
     final glyphInk = rec
         ? RateelColors.countText
         : p.c(RateelColors.leaderText, RateelColors.readLInk);
@@ -1347,7 +1355,9 @@ class _RecitationLessonPageState extends State<RecitationLessonPage>
           u: u,
           p: p,
           disc: disc,
-          discPad: _micState == _Mic.recording ? 2.4 : (secs != null && _micState == _Mic.idle ? 3.2 : 2.3),
+          discPad: _micState == _Mic.recording
+              ? 2.4
+              : (secs != null && _micState == _Mic.idle ? 3.2 : 2.3),
           title: title,
           sub: sub,
           trailing: _micState == _Mic.recording
@@ -1392,7 +1402,9 @@ class _RecitationLessonPageState extends State<RecitationLessonPage>
                 ),
           discPad: busy ? 3.2 : 1.9,
           title: compare ? 'قارن تلاوتك بالقارئ' : 'استمع إلى القارئ',
-          sub: compare ? 'القارئ $name ثم تسجيلك' : 'القارئ $name، ثم اقرأ مثله',
+          sub: compare
+              ? 'القارئ $name ثم تسجيلك'
+              : 'القارئ $name، ثم اقرأ مثله',
           active: busy,
           onTap: _content == null ? null : () => _run(mode),
         );
@@ -1454,7 +1466,9 @@ class _AudioCardState extends State<_AudioCard> {
       label: widget.title,
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTapDown: widget.onTap == null ? null : (_) => setState(() => _down = true),
+        onTapDown: widget.onTap == null
+            ? null
+            : (_) => setState(() => _down = true),
         onTapCancel: () => setState(() => _down = false),
         onTapUp: (_) => setState(() => _down = false),
         onTap: widget.onTap,
@@ -1613,7 +1627,10 @@ class _CheckBadge extends StatelessWidget {
               height: u * 4.6,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: p.c(const Color(0xFF0B3A28), RateelColors.readLBadgeFill),
+                color: p.c(
+                  const Color(0xFF0B3A28),
+                  RateelColors.readLBadgeFill,
+                ),
               ),
               padding: EdgeInsets.all(u * 0.7),
               child: CustomPaint(
@@ -1796,8 +1813,7 @@ class _LevelPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_LevelPainter o) =>
-      o.level != level || o.colour != colour;
+  bool shouldRepaint(_LevelPainter o) => o.level != level || o.colour != colour;
 }
 
 /// ❚❚ of a playing card.

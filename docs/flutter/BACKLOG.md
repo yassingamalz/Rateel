@@ -217,7 +217,7 @@ state not listed below is **approved** (dark and light), including 13 (all tabs,
 - [ ] **Screenshots from the APK itself before release** (owner, 2026-11-29, plan): `integration_test` with
       `binding.takeScreenshot` on a real phone, run by the owner on his PC with the phone on USB (Claude prepares the test and one
       command), or on Firebase Test Lab (real devices; needs a Google Cloud account). Final check before the release.
-- [ ] **Wire the real data already created on the content branches** (owner): lessons / curriculum from
+- [x] **Done 2026-12-02** (66 book lessons as units: reading + questions, `docs/content/CURRICULUM-MAP.md`; the video lessons and the bank approvals stay open). Was: **Wire the real data already created on the content branches** (owner): lessons / curriculum from
       `content/curriculum-production-20261126` and `lesson-production` (owner to confirm which data and which branch) into the
       app's data instead of the mock lessons (22, 09, 08, 07 sections, 10).
 
@@ -373,7 +373,7 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
       ledger) is screen 26; save the points with `ProgressStore` when real points exist.
 
 ## Lesson content (`docs/content/`, branch of the content review)
-- [ ] **Bank approvals → app** (2026-12-01): read the approval page (`verdicts`), write `docs/content/approvals.json`, re-run
+- [ ] **Bank approvals → app** (2026-12-01; since 2026-12-02 the drafts are shown in every build at the owner's word, so once approvals exist decide whether the store build goes back to approved only): read the approval page (`verdicts`), write `docs/content/approvals.json`, re-run
       `build_bank.py --assets`, regenerate the page's `questions.json`. **Store builds**: `bankTestLesson` shows the bank lesson only in
       review builds today; once a course has enough approved questions (≥ 10), show it in the store build too (an index of approved counts
       per course written by the converter, read at startup). Questions marked «da correggere»: rewrite them in their source batch.
@@ -402,3 +402,10 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] Rail headphones as SVG, prompt N1 (later).
 - [ ] Placeholders: contact e-mail, store link (owner's data; see «Placeholders to fill before the release»).
 - [x] 13 gift icon: already done (r10 Q4, no change).
+
+## Book lessons in the app (2026-12-02)
+- [ ] Book reading cards are the narration only: the Quranic examples of `compare` / `listen` steps (ayat, word marks, audio) are not
+      shown yet (they need the Amiri Quran cards of 22 / 25 and the verse audio).
+- [ ] The video lessons (07) of each book topic, when the videos are hosted: add `book-video-<topic>` first in each unit.
+- [ ] Course 0 «أساسيات التجويد» keeps its 4 Angular units (mock content) before the 5 book units: the owner decides whether they go.
+- [ ] Courses «لام التعريف» (data 12) has no book topic: stays «قريبًا».

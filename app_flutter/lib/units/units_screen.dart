@@ -460,11 +460,13 @@ class _UnitsScreenState extends State<UnitsScreen>
                 filling: i == _completing && _fill.isAnimating,
                 onTap: () => _tapUnit(i),
                 // Review aid (E3): review builds only.
-                onLongPress: !reviewBuild ? null : () {
-                  // Demo until screens 06–07 exist: long press on the unit in
-                  // progress plays its completion.
-                  if (i == _current) unitCompleted.value = i;
-                },
+                onLongPress: !reviewBuild
+                    ? null
+                    : () {
+                        // Demo until screens 06–07 exist: long press on the unit in
+                        // progress plays its completion.
+                        if (i == _current) unitCompleted.value = i;
+                      },
               ),
             ),
           ),
