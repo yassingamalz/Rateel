@@ -30,7 +30,8 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
          listening lesson (22) and similar screens. Leave space between them. **Built 2026-12-02**: the explanation line is
          centred with a side inset that stops 3.5u before the play button (`_explainInset`; long lines scale down). Owner's
          verdict pending.
-      Also from the session: the bank files in the app hold only single / multiple / true-false questions (649 / 35 / 229);
+      Items 1 and 2: proposals with mockups on the screens page (round 3, `answers/r3`), waiting for the owner.
+      Also from the session (**bank stream now**, owner 2026-12-02): the bank files in the app hold only single / multiple / true-false questions (649 / 35 / 229);
       the other types (matching 88, tap the verse 23, audio, visual, text input) are dropped by `build_bank.py`: to build the
       new question types of 10, the bank build must keep them first (content stream).
 - [x] **Golden 31 depends on the weekday** (fixed 2026-12-02: `PracticeStore.debugToday` = 2026-12-01 in the golden test) (Claude, 2026-12-02): the «today» disc of the week panel moves with the real date, so

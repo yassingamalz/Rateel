@@ -34,28 +34,28 @@
  "screens": {
   "title": "Rateel schermate",
   "h1": "schermate",
-  "doc": "answers/r2",
+  "doc": "answers/r3",
   "md": "docs/flutter/next-steps/screens.md",
   "intro": [
-   "Il filone <b>attivo</b>: le schermate che <b>mancano</b>. Le tue risposte del 2 dicembre sono applicate (sotto restano visibili).",
-   "<b>Fatto:</b> 09 nel branch con la sfida 12 → 09 e la medaglia M09, PR <b>#107</b> (da unire dopo la tua prova sul telefono); profilo «—»; cuffie nella 12 e nella barra. <b>Adesso tocca a te:</b> generare con ChatGPT i riferimenti delle schermate nuove (prompt in chat e in <code>docs/flutter/prompts/missing-screens/</code>). Poi piano per ognuna e il tuo «sì»."
+   "Il filone <b>attivo</b>: le schermate. Le schermate mancanti sono <b>fatte</b> (PR #107 e #108); ora le correzioni della tua prova sul telefono dell'APK 1.0.903.",
+   "<b>Fatto oggi (PR #109):</b> test di livello senza giusto/sbagliato fino alla fine; «+10» staccato dal play nella 22 / 31; nel chiaro la parola recitata si colora. <b>Da te:</b> le due proposte qui sotto (festa del livello, fiamma) e il giudizio sulle correzioni. I tipi di domanda nuovi sono passati al filone <b>Banca delle domande</b>."
   ],
   "stats": [
    [
-    "1",
-    "PR aperta: #107 (09 + correzioni)"
+    "3",
+    "PR aperte da unire in ordine: #107 → #108 → #109"
    ],
    [
-    "7",
-    "schermate nuove da fare: senza rete, attestati, informazioni, glossario, ripasso errori, test di livello, voto"
-   ],
-   [
-    "8",
-    "prompt ChatGPT da generare (7 schermate + icona cuffie)"
+    "3",
+    "correzioni fatte dalla tua prova sul telefono"
    ],
    [
     "2",
-    "rimandate: Corano, download"
+    "proposte da approvare: festa del livello, fiamma"
+   ],
+   [
+    "1",
+    "APK quando le due proposte sono fatte"
    ]
   ],
   "tasks": [
@@ -64,23 +64,28 @@
     [
      [
       "d",
-      "09 nel branch, sfida 12 → 09 (E5), medaglia M09",
+      "Schermate mancanti: senza rete, informazioni, voto, ripasso errori, attestati, test di livello",
       "PR #107"
      ],
      [
       "d",
-      "Profilo: posto «—»",
-      ""
+      "Glossario «أحكام التجويد»",
+      "PR #108"
      ],
      [
       "d",
-      "Cuffie nella sfida della 12 e nella barra laterale",
-      "icona SVG definitiva: prompt N1"
+      "Test di livello: giusto/sbagliato solo alla fine",
+      "PR #109"
      ],
      [
       "d",
-      "Prompt ChatGPT dei riferimenti",
-      "R1–R8, N1"
+      "22 / 31: «+10 نقطة» staccato dal play",
+      "PR #109"
+     ],
+     [
+      "d",
+      "Ascolto nel chiaro: la parola recitata si colora",
+      "PR #109"
      ]
     ]
    ],
@@ -89,23 +94,23 @@
     [
      [
       "w",
-      "09: prova sul telefono, poi unisci la PR #107",
+      "Unire le PR in ordine: #107, #108, #109",
       ""
      ],
      [
       "w",
-      "Riferimenti ChatGPT: R1 senza rete, R2–R3 attestati, R4 informazioni",
-      "prima queste"
+      "Festa del livello: sì al piano",
+      "domanda 1"
      ],
      [
       "w",
-      "R5 glossario, R6 ripasso errori, R7 test di livello, R8 voto",
-      ""
+      "Fiamma delle risposte consecutive: cosa correggere",
+      "domanda 2"
      ],
      [
       "w",
-      "N1 icona cuffie SVG",
-      ""
+      "Giudizio sulle tre correzioni",
+      "domanda 3"
      ]
     ]
    ],
@@ -114,13 +119,23 @@
     [
      [
       "y",
-      "Piano di ogni schermata con le tue immagini, poi il tuo «sì»",
+      "Festa del livello (dopo il tuo sì)",
       ""
      ],
      [
       "y",
-      "Tipi di domanda nella 10: abbinamento e «tocca il versetto», poi altri giocosi",
-      "piano con le schermate della 10"
+      "Fiamma (dopo la tua scelta)",
+      ""
+     ],
+     [
+      "y",
+      "Ripasso: anche gli errori dell'ascolto (22) nella 31",
+      ""
+     ],
+     [
+      "y",
+      "APK con tutto",
+      ""
      ]
     ]
    ],
@@ -129,123 +144,54 @@
     [
      [
       "l",
-      "Lettore del Corano (la voce resta «in arrivo»)",
+      "Segnaposto: e-mail di contatto, link dello store",
+      "prima della pubblicazione"
+     ],
+     [
+      "l",
+      "Colore della selezione nel chiaro",
+      "lo provi tu sul telefono"
+     ],
+     [
+      "l",
+      "Piccoli resti: interruttore «luce parola» 22, battito splash, regalo 13, pannello 14 chiaro, cuffie SVG",
       ""
      ],
      [
       "l",
-      "Download per l'uso senza rete",
+      "Lettore del Corano, download, 15–21 lezione guidata",
       ""
-     ],
-     [
-      "l",
-      "15–21 lezione guidata",
-      "futuro lontano"
      ]
     ]
    ]
   ],
   "qs": [
    {
-    "id": "r09",
-    "sec": "09 recitazione",
-    "t": "La 09 sul telefono: com'è andata?",
+    "id": "levelup",
+    "sec": "Proposte da approvare",
+    "t": "Festa quando sali di livello: va bene così?",
     "shots": [
      {
-      "src": "cmp/09.jpg",
-      "cap": "09: riferimento (sinistra) | app (destra), scuro e chiaro"
+      "src": "new3/levelup-d.jpg",
+      "cap": "Bozza, scuro: stemma della 13 con il nuovo numero, raggi d'oro, «مستوى جديد!», nome del livello, punti"
+     },
+     {
+      "src": "new3/levelup-l.jpg",
+      "cap": "Bozza, chiaro"
      }
     ],
-    "cosa": "La 09 è fatta sul branch flutter/09-on-102 e l'APK «1.0.741-09-recitazione» te l'ho mandato. Manca il tuo giudizio dal telefono: registrazione, riascolto, il lettore che recita il versetto.",
-    "perche": "Con il tuo sì apro la PR, collego la sfida «recitazione» della 12 alla 09 (oggi apre «in arrivo») e faccio muovere la medaglia M09.",
+    "cosa": "Oggi il salto di livello si vede solo se apri la 13 (un lampo sullo stemma). Proposta: un popup a tutto schermo con lo sfondo scurito; lo stemma d'oro della 13 cresce con il nuovo numero, raggi d'oro, suono e vibrazione; sotto «مستوى جديد!», il nome del livello e i punti. Pulsanti presi dalla card di fine lezione: «متابعة» (oro) e «عرض المستوى» (apre la pagina del livello). È una bozza composta con i pezzi veri dell'app, non ancora codice.",
+    "perche": "Il livello è il traguardo più grande della gamification: se non si vede nel momento in cui lo raggiungi, non motiva.",
     "o": [
      [
       "ok",
-      "Va bene: apri la PR e collega 12 e M09",
+      "Va bene così, costruiscila",
       "",
       1
      ],
      [
       "fix",
-      "Ci sono cose da correggere (scrivile nella nota)"
-     ],
-     [
-      "notyet",
-      "Non l'ho ancora provata"
-     ]
-    ]
-   },
-   {
-    "id": "cert",
-    "sec": "Schermate mancanti",
-    "t": "Attestati (voce «الشهادات» del menu)",
-    "shots": [
-     {
-      "src": "new/04.jpg",
-      "cap": "Menu: «الشهادات» apre oggi «in arrivo»",
-      "box": [
-       67,
-       71,
-       31,
-       13
-      ]
-     }
-    ],
-    "cosa": "Oggi la voce apre la 14 «in arrivo», che promette «شهادات إتمام». Proposta: una pagina con un attestato per ogni corso completato (bloccato finché il corso non è finito), con il nome scelto nella 30, la data e il punteggio; si può salvare come immagine e condividere. Per il disegno dell'attestato scrivo i prompt, le immagini le fai tu.",
-    "perche": "È una voce del menu principale: oggi chi la tocca trova una pagina vuota. Dà anche un traguardo concreto alla fine di ogni corso.",
-    "o": [
-     [
-      "now",
-      "Fai adesso",
-      "",
-      1
-     ],
-     [
-      "later",
-      "Più avanti",
-      "",
-      0
-     ],
-     [
-      "no",
-      "Non serve",
-      "",
-      0
-     ]
-    ]
-   },
-   {
-    "id": "quran",
-    "sec": "Schermate mancanti",
-    "t": "Lettore del Corano (voce «القرآن» del menu)",
-    "shots": [
-     {
-      "src": "new/04.jpg",
-      "cap": "Menu: «القرآن» apre oggi «in arrivo»",
-      "box": [
-       67,
-       26,
-       31,
-       13
-      ]
-     }
-    ],
-    "cosa": "Oggi la voce apre la 14. Proposta: elenco delle sure, poi la sura con i colori del tajwīd (la ruota dei colori già decisa), tocco su una parola = nome della regola con la spiegazione breve, ascolto con il recitatore scelto nelle impostazioni (come la 22). Servono il testo con i segni del tajwīd e l'audio in streaming: è il lavoro più grande di questa lista.",
-    "perche": "È la seconda voce del menu e lega lo studio al Corano vero; ma è grande, quindi se vuoi resta «in arrivo» per la prima versione.",
-    "o": [
-     [
-      "now",
-      "Fai adesso"
-     ],
-     [
-      "later",
-      "Più avanti (resta «in arrivo»)",
-      "",
-      1
-     ],
-     [
-      "hide",
-      "Togli la voce dal menu per ora"
+      "Va bene con modifiche (scrivile nella nota)"
      ],
      [
       "no",
@@ -254,336 +200,185 @@
     ]
    },
    {
-    "id": "offline",
-    "sec": "Schermate mancanti",
-    "t": "Senza rete, errori di caricamento",
+    "id": "levelwhen",
+    "sec": "Proposte da approvare",
+    "t": "Quando appare la festa del livello?",
     "shots": [
      {
-      "src": "new/07n.jpg",
-      "cap": "07: oggi c'è solo «video non disponibile»",
-      "box": [
-       24,
-       10,
-       52,
-       72
-      ]
+      "src": "new3/levelup-d.jpg",
+      "cap": "Il popup della domanda 1"
      }
     ],
-    "cosa": "Video (07) e audio dei versetti (22, 09) hanno bisogno di rete. Oggi esiste solo «video non disponibile». Proposta: uno stato comune nello stesso stile (icona, frase, «riprova»; per i video anche «salta per ora»), più un avviso breve quando la rete torna.",
-    "perche": "Senza questi stati, offline si vedono schermate vuote o rotelle infinite: la prima cosa che un utente vero incontra in metro.",
+    "cosa": "I punti arrivano soprattutto alla fine di una lezione (card 24), dalle sfide (12) e dalla pratica (31).",
+    "perche": "Se appare sopra la card di fine lezione, copre i punti appena guadagnati.",
     "o": [
      [
-      "now",
-      "Fai adesso",
+      "after",
+      "Dopo la card di fine lezione, quando tocchi «متابعة» (lo stesso per sfide e pratica)",
       "",
       1
      ],
      [
-      "later",
-      "Più avanti",
-      "",
-      0
+      "over",
+      "Subito, sopra la card di fine lezione"
      ],
      [
-      "no",
-      "Non serve",
-      "",
-      0
+      "13",
+      "Solo quando apri la 13 (come oggi)"
      ]
     ]
    },
    {
-    "id": "about",
-    "sec": "Schermate mancanti",
-    "t": "Informazioni, fonti e crediti",
-    "shots": [
-     {
-      "src": "new/23.jpg",
-      "cap": "Impostazioni: «عن التطبيق» oggi apre solo un piccolo dialogo (riga più in basso nella lista)"
-     }
-    ],
-    "cosa": "Oggi «عن التطبيق» è un dialogo con due righe e la versione. Proposta: una pagina vera con le fonti (il libro «التجويد المصور»), i recitatori e i loro diritti, l'avviso sulle voci e le immagini fatte con l'AI, la privacy (niente account, dati sul telefono) e i contatti.",
-    "perche": "Lo store chiede la privacy e i crediti; e chi studia vuole sapere da dove viene il contenuto.",
-    "o": [
-     [
-      "now",
-      "Fai adesso",
-      "",
-      1
-     ],
-     [
-      "later",
-      "Più avanti",
-      "",
-      0
-     ],
-     [
-      "no",
-      "Non serve",
-      "",
-      0
-     ]
-    ]
-   },
-   {
-    "id": "glossary",
-    "sec": "Schermate mancanti",
-    "t": "Glossario delle regole",
-    "shots": [
-     {
-      "src": "new/08r.jpg",
-      "cap": "08: oggi il pannello «قواعد التجويد» mostra solo le regole della lezione",
-      "box": [
-       71,
-       21,
-       28,
-       78
-      ]
-     }
-    ],
-    "cosa": "Il pannello della 08 già cerca tra le regole della lezione. Proposta: una pagina con tutte le regole del tajwīd, ognuna con il suo colore, definizione, esempio dal Corano e audio, raggiungibile dal pannello («tutte le regole») e dal Corano quando ci sarà.",
-    "perche": "È il posto dove ripassare una regola senza rifare una lezione; riusa testi già scritti nei copioni.",
-    "o": [
-     [
-      "now",
-      "Fai adesso",
-      "",
-      0
-     ],
-     [
-      "later",
-      "Più avanti",
-      "",
-      1
-     ],
-     [
-      "no",
-      "Non serve",
-      "",
-      0
-     ]
-    ]
-   },
-   {
-    "id": "mistakes",
-    "sec": "Schermate mancanti",
-    "t": "Ripasso degli errori",
-    "shots": [
-     {
-      "src": "new/31.jpg",
-      "cap": "31 pratica quotidiana: il ripasso entrerebbe qui"
-     }
-    ],
-    "cosa": "Le domande sbagliate nei test (10) e nell'ascolto (22) tornano nella pratica quotidiana finché non le sbagli più. Non una schermata nuova: una parte in più della sessione della 31, con un contatore «أخطاء للمراجعة».",
-    "perche": "Fa imparare dagli errori, il motivo per cui le app di studio funzionano.",
-    "o": [
-     [
-      "now",
-      "Fai adesso",
-      "",
-      0
-     ],
-     [
-      "later",
-      "Più avanti",
-      "",
-      1
-     ],
-     [
-      "no",
-      "Non serve",
-      "",
-      0
-     ]
-    ]
-   },
-   {
-    "id": "placement",
-    "sec": "Schermate mancanti",
-    "t": "Test di livello dopo il benvenuto",
-    "shots": [
-     {
-      "src": "new/30b.jpg",
-      "cap": "30: chi sceglie «متوسط» o «متقدم» oggi riceve solo un corso suggerito",
-      "box": [
-       18,
-       39,
-       52,
-       55
-      ]
-     }
-    ],
-    "cosa": "Chi dice di essere «متوسط» o «متقدم» potrebbe fare 8–10 domande della banca e saltare i corsi che sa già (sbloccati).",
-    "perche": "Evita che chi sa già leggere con tajwīd si annoi nelle prime lezioni.",
-    "o": [
-     [
-      "now",
-      "Fai adesso",
-      "",
-      0
-     ],
-     [
-      "later",
-      "Più avanti",
-      "",
-      1
-     ],
-     [
-      "no",
-      "Non serve",
-      "",
-      0
-     ]
-    ]
-   },
-   {
-    "id": "rate",
-    "sec": "Schermate mancanti",
-    "t": "Invito a votare l'app",
-    "shots": [],
-    "cosa": "Un piccolo popup, dopo qualche lezione completata e mai durante una lezione, che apre la pagina dello store.",
-    "perche": "Aiuta la pubblicazione; non serve prima.",
-    "o": [
-     [
-      "now",
-      "Fai adesso",
-      "",
-      0
-     ],
-     [
-      "later",
-      "Più avanti",
-      "",
-      1
-     ],
-     [
-      "no",
-      "Non serve",
-      "",
-      0
-     ]
-    ]
-   },
-   {
-    "id": "downloads",
-    "sec": "Schermate mancanti",
-    "t": "Download per l'uso senza rete",
-    "shots": [],
-    "cosa": "Una pagina in impostazioni per scaricare video e audio di un corso e usarli senza rete, con lo spazio occupato.",
-    "perche": "Utile quando ci saranno i video veri; adesso non c'è niente da scaricare.",
-    "o": [
-     [
-      "now",
-      "Fai adesso",
-      "",
-      0
-     ],
-     [
-      "later",
-      "Più avanti",
-      "",
-      1
-     ],
-     [
-      "no",
-      "Non serve",
-      "",
-      0
-     ]
-    ]
-   },
-   {
-    "id": "search",
-    "sec": "Schermate mancanti",
-    "t": "Ricerca di lezioni e regole",
-    "shots": [],
-    "cosa": "Una lente nel menu: cerca tra corsi, lezioni e regole.",
-    "perche": "Con 15 corsi si trova tutto anche senza; utile più avanti.",
-    "o": [
-     [
-      "now",
-      "Fai adesso",
-      "",
-      0
-     ],
-     [
-      "later",
-      "Più avanti",
-      "",
-      0
-     ],
-     [
-      "no",
-      "Non serve",
-      "",
-      1
-     ]
-    ]
-   },
-   {
-    "id": "types",
-    "sec": "Test 10",
-    "t": "Quali tipi di domanda nuovi per primi?",
-    "shots": [
-     {
-      "src": "shots7/bk.jpg",
-      "cap": "Test 10 oggi: solo scelta singola, vero / falso, scelta multipla"
-     }
-    ],
-    "cosa": "La banca ha domande che l'app oggi scarta: abbinamento (88), tocca il pezzo del versetto (23), audio a scelta singola (24) e confronto audio (19), riconoscimento visivo (22), risposta scritta (9). Ogni tipo è una nuova disposizione dentro la 10, scuro e chiaro.",
-    "perche": "Più tipi = test meno ripetitivi e più vicini al Corano; l'abbinamento e «tocca il versetto» non hanno bisogno di audio.",
-    "o": [
-     [
-      "text",
-      "Abbinamento e «tocca il versetto» per primi",
-      "",
-      1
-     ],
-     [
-      "audio",
-      "Prima quelle audio"
-     ],
-     [
-      "all",
-      "Tutti insieme"
-     ]
-    ]
-   },
-   {
-    "id": "fixes",
-    "sec": "Piccole correzioni",
-    "t": "Correggo le piccole cose trovate nel confronto?",
+    "id": "flame",
+    "sec": "Proposte da approvare",
+    "t": "Fiamma delle risposte consecutive: cosa va corretto?",
     "multi": true,
+    "gallery": true,
     "shots": [
      {
-      "src": "cmp/29d.jpg",
-      "cap": "29: «الترتيب 15» con 0 punti (a destra, l'app)"
+      "src": "new3/flame-31-d.jpg",
+      "cap": "Bozza: la chip della fiamma anche nella 31 / 22 (oggi c'è solo nella 10)",
+      "box": [
+       41,
+       31,
+       18,
+       8
+      ]
      },
      {
-      "src": "new/12.jpg",
-      "cap": "12: la sfida «recitazione» apre ancora «in arrivo»; l'ascolto ha il microfono"
+      "src": "new3/flame-31-l.jpg",
+      "cap": "Bozza, chiaro"
+     },
+     {
+      "src": "new3/flame-10-banner.jpg",
+      "cap": "10 oggi: il banner grande copre il testo della domanda",
+      "box": [
+       33,
+       29,
+       34,
+       17
+      ]
+     },
+     {
+      "src": "new3/flame-10-chip.jpg",
+      "cap": "10 oggi: la chip «+🔥🔥🔥 5 إجابات متتالية»",
+      "box": [
+       45,
+       77,
+       18,
+       8
+      ]
      }
     ],
-    "cosa": "Piccole incongruenze viste nell'app: nel profilo un utente nuovo ha già il posto 15 in classifica (dati finti della 11); nella 12 la sfida di ascolto ha il microfono e non le cuffie, e la sfida «recitazione» apre ancora «in arrivo» (si collega alla 09 dopo il tuo sì); la barra laterale usa il microfono per «التدريب».",
-    "perche": "Sono correzioni di pochi minuti, ma cambiano quello che vedi: per questo chiedo prima.",
+    "cosa": "Oggi la fiamma c'è solo nella lezione-test (10): una chip nella barra della risposta e, dalla terza giusta di fila, un banner grande con il medaglione. Nella 22 e nella 31 non c'è. Nella 10 il banner copre il titolo della domanda e la chip con «+» e tre fiamme è fitta.",
+    "perche": "Hai detto «in ogni lezione di quel tipo»: devo sapere se intendi aggiungerla dove manca, correggere com'è nella 10, o entrambe.",
     "o": [
      [
-      "rank",
-      "Profilo: «—» al posto del 15 finché non c'è una classifica vera",
+      "add",
+      "Aggiungila anche nella 22 e nella 31 (come nella bozza)",
       "",
       1
      ],
      [
-      "headphones",
-      "Cuffie per la sfida di ascolto della 12",
+      "banner",
+      "Nella 10 il banner non deve coprire la domanda",
       "",
       1
      ],
      [
-      "rail",
-      "Cuffie anche per «التدريب» nella barra laterale",
+      "chip",
+      "La chip con «+» e tre fiamme è troppo fitta: semplificala"
+     ],
+     [
+      "other",
+      "Altro (scrivilo nella nota, anche uno screenshot)"
+     ]
+    ]
+   },
+   {
+    "id": "fixes3",
+    "sec": "Correzioni fatte (PR #109)",
+    "t": "Le tre correzioni vanno bene?",
+    "multi": true,
+    "gallery": true,
+    "shots": [
+     {
+      "src": "new3/fix-placement-d.jpg",
+      "cap": "Test di livello: dopo «تأكيد الإجابة» si passa alla domanda dopo, senza ✓ / ✕"
+     },
+     {
+      "src": "new3/fix-placement-l.jpg",
+      "cap": "Test di livello, chiaro"
+     },
+     {
+      "src": "new3/fix-play-d.jpg",
+      "cap": "31: «+10 نقطة» staccato dal play",
+      "box": [
+       13,
+       60,
+       20,
+       12
+      ]
+     },
+     {
+      "src": "new3/fix-play-l.jpg",
+      "cap": "31, chiaro"
+     },
+     {
+      "src": "new3/fix-word-l.jpg",
+      "cap": "22 chiaro: la parola recitata si colora d'ambra",
+      "box": [
+       45,
+       36,
+       17,
+       22
+      ]
+     },
+     {
+      "src": "new3/fix-word-d.jpg",
+      "cap": "22 scuro (invariato)"
+     }
+    ],
+    "cosa": "Fatte dopo le tue indicazioni: il test di livello non dice giusto o sbagliato finché non finisce; la pillola dei punti non tocca più il play; nel chiaro la parola recitata si colora, senza riquadro.",
+    "perche": "Le spunto come approvate e le metto nell'APK.",
+    "o": [
+     [
+      "placement",
+      "Test di livello: va bene",
       "",
       1
+     ],
+     [
+      "play",
+      "Play e «+10»: va bene",
+      "",
+      1
+     ],
+     [
+      "word",
+      "Parola colorata nel chiaro: va bene",
+      "",
+      1
+     ]
+    ]
+   },
+   {
+    "id": "apk",
+    "sec": "APK",
+    "t": "Quando ti mando l'APK?",
+    "shots": [],
+    "cosa": "Le tre correzioni sono pronte; festa del livello e fiamma aspettano il tuo sì.",
+    "perche": "Un APK per volta: meno installazioni per te.",
+    "o": [
+     [
+      "after",
+      "Dopo festa del livello e fiamma, tutto insieme",
+      "",
+      1
+     ],
+     [
+      "now",
+      "Subito con le tre correzioni"
      ]
     ]
    }
@@ -1167,7 +962,7 @@
   "doc": "answers/r1",
   "md": "docs/flutter/next-steps/question-bank.md",
   "intro": [
-   "Filone <b>in attesa</b>. 913 domande sono già nell'app (solo nella versione di prova, con «مسودة»); circa 470 aspettano i tipi di domanda nuovi (filone Schermate)."
+   "Filone <b>in attesa</b>. 913 domande sono già nell'app (solo nella versione di prova, con «مسودة»); circa 470 aspettano i tipi di domanda nuovi, ora in questo filone (dal 2 dicembre): prima la banca, poi le loro disposizioni nella 10."
   ],
   "stats": [
    [
@@ -1227,8 +1022,13 @@
       "domanda 3"
      ],
      [
+      "y",
+      "Tipi di domanda nuovi: prima la banca tiene abbinamento (88) e «tocca il versetto» (23), poi le loro disposizioni nella 10",
+      "spostato qui dalle schermate (2 dic)"
+     ],
+     [
       "l",
-      "Tipi nuovi convertiti quando le schermate ci sono",
+      "Poi i tipi audio e quelli giocosi",
       ""
      ]
     ]

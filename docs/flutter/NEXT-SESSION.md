@@ -1,4 +1,25 @@
-# Next session (from 2026-12-02 night: missing screens built, glossary, owner's phone check)
+# Next session (from 2026-12-02, late: PR #109, screens page round 3)
+
+**State.** Mode A. Open PRs, merge in order: **#107** → **#108** (glossary) → **#109** (`claude/rateel-glossary-ui-fixes-we0lj6`:
+placement test without right / wrong until the end, «+10» clear of the play button in 22 / 31, light listening word coloured).
+Screens page https://claude.ai/artifact/H2CX31GUyV2RbLTw4gvoyJ round 3 (doc **`answers/r3`**): level-up celebration (mockup),
+streak flame (what to fix), verdict on the three fixes, APK timing. New question types → bank stream (`next-steps/question-bank.md`).
+
+**Next.** Read `answers/r3`; build the approved level-up celebration and flame fixes (captures dark + light, phone size, on the
+page); listening (22) mistakes in the 31 review; one APK. Questions for the owner only on the stream page.
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione), docs/flutter/next-steps/screens.md, BACKLOG.md e SCREENS.md. Controlla la
+modalità GitHub (A o B) e quali PR ho unito (#107, #108, #109). Leggi le mie risposte sulla pagina delle schermate
+(https://claude.ai/artifact/H2CX31GUyV2RbLTw4gvoyJ, db answers/r3) e procedi. Le domande per me vanno sulla pagina, con le
+catture. Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: Next session (from 2026-12-02 night: missing screens built, glossary, owner's phone check)
 
 **State.** Mode A (push, PR creation work; the owner merges).
 - **PR #107** (`ccr-5ef97cea-azis8l` → `master`): 09 + E5 / M09, fixes, offline 07, about, rate popup, mistakes review,

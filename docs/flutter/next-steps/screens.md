@@ -62,3 +62,12 @@ Built and approved from the app's pieces: offline 07, about (placeholders), rate
 (drawn in code, PDF), placement test (PR #107); rules glossary (PR of `flutter/glossary`). Left: owner's phone-check fixes,
 new question types in 10 (bank first), listening mistakes, placeholders, small leftovers — see `NEXT-SESSION.md` and BACKLOG.
 
+
+## Round 3 (2026-12-02, screens page doc `answers/r3`)
+**Owner:** focus on the screens only; the **new question types of 10 moved to the bank stream** (`question-bank.md`); every
+question for the owner goes on the stream page, never as a list in the chat. PR **#109** (stacked on #108 → #107): placement test
+without right / wrong until the end, «+10» clear of the play button (22 / 31), light listening word coloured amber.
+Page republished with mockups (images also in `screens-r3/`): **level-up celebration** (popup: 13 level medal with the new number,
+gold rays, «مستوى جديد!», level name, points, «متابعة» + «عرض المستوى»; shown after the 24 end card), **streak flame** (chip
+also in 22 / 31; the 10 banner covers the question text; the «+🔥🔥🔥» chip is dense), verdict on the three fixes, when the APK.
+**Next:** read `answers/r3`, build what the owner approves, then listening (22) mistakes in the 31 review, then one APK.
