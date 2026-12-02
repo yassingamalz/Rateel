@@ -1345,7 +1345,7 @@ class _Streak extends StatelessWidget {
           ValueListenableBuilder<int>(
             valueListenable: dailyStreak,
             builder: (context, days, _) => Text(
-              '$days يوم',
+              streakDaysLabel(days),
               textDirection: TextDirection.rtl,
               style: readex(
                 u * ChalMetrics.streakNumberSize,
@@ -1699,7 +1699,7 @@ class _StreakChipState extends State<StreakChip> {
               _flameDisc(u, u * 7.5),
               SizedBox(height: u * 1.0),
               Text(
-                '$days يوم',
+                streakDaysLabel(days),
                 textDirection: TextDirection.rtl,
                 style: readex(
                   u * 3.4,
@@ -1744,7 +1744,8 @@ class _StreakChipState extends State<StreakChip> {
         duration: Duration(milliseconds: 120),
         child: Container(
           height: h,
-          padding: EdgeInsets.only(left: u * 2.6, right: u * 1.1),
+          // Room around the lantern (owner r7: it touched the rim).
+          padding: EdgeInsets.only(left: u * 2.6, right: u * 2.2),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(h / 2),
             gradient: LinearGradient(
@@ -1771,7 +1772,7 @@ class _StreakChipState extends State<StreakChip> {
               ValueListenableBuilder<int>(
                 valueListenable: dailyStreak,
                 builder: (context, days, _) =>
-                    StreakLantern(days: days, height: h * 0.86),
+                    StreakLantern(days: days, height: h * 0.7),
               ),
               SizedBox(width: u * 1.6),
               ValueListenableBuilder<int>(
@@ -1783,7 +1784,7 @@ class _StreakChipState extends State<StreakChip> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        '$days يوم',
+                        streakDaysLabel(days),
                         textDirection: TextDirection.rtl,
                         style: readex(
                           u * 3.6,

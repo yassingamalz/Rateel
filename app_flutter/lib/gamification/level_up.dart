@@ -10,7 +10,6 @@ import '../core/sounds.dart';
 import '../lessons/lesson_decor.dart';
 import '../lessons/reading_lesson_page.dart' show ReadMetrics;
 import '../lessons/test_lesson_page.dart' show LessonButton, LessonBtnGlyph;
-import '../lessons/lesson_widgets.dart' show LessonPill;
 import '../theme/rateel_theme.dart';
 import 'points.dart';
 
@@ -104,12 +103,12 @@ class LevelUpMetrics {
   static const cardTop = 32.8;
   static const cardH = 59.6;
   static const cardRadius = 4.6;
-  static const titleCy = 11.8; // from the card top
-  static const titleSize = 8.9;
-  static const levelCy = 20.4;
-  static const levelSize = 5.8;
+  static const titleCy = 11.3; // from the card top
+  static const titleSize = 8.6;
+  static const levelCy = 19.9;
+  static const levelSize = 5.0;
   static const lineCy = 27.0;
-  static const lineSize = 4.2;
+  static const lineSize = 3.9;
   static const skylineBottom = 15.6; // from the card bottom
   static const buttonsBottom = 4.7;
   static const buttonH = 10.1;
@@ -212,19 +211,6 @@ class _LevelUpOverlayState extends State<LevelUpOverlay>
                       ),
                     ),
                     Positioned(
-                      left: mx - u * _M.medalW / 2,
-                      top: u * _M.medalTop,
-                      width: u * _M.medalW,
-                      height: u * _M.medalW * 664 / 768,
-                      child: Opacity(
-                        opacity: medal.clamp(0.0, 1.0),
-                        child: Transform.scale(
-                          scale: 0.5 + 0.5 * medal,
-                          child: _Medal(u: u, level: widget.level),
-                        ),
-                      ),
-                    ),
-                    Positioned(
                       left: cx - u * _M.cardW / 2,
                       top: cardTop,
                       width: u * _M.cardW,
@@ -267,6 +253,19 @@ class _LevelUpOverlayState extends State<LevelUpOverlay>
                         ),
                       ),
                     ),
+                    Positioned(
+                      left: mx - u * _M.medalW / 2,
+                      top: u * _M.medalTop,
+                      width: u * _M.medalW,
+                      height: u * _M.medalW * 664 / 768,
+                      child: Opacity(
+                        opacity: medal.clamp(0.0, 1.0),
+                        child: Transform.scale(
+                          scale: 0.5 + 0.5 * medal,
+                          child: _Medal(u: u, level: widget.level),
+                        ),
+                      ),
+                    ),
                   ],
                 );
               },
@@ -279,7 +278,7 @@ class _LevelUpOverlayState extends State<LevelUpOverlay>
 
   Widget _card(LessonPal p, double u, int points, int next) {
     final ink = p.c(RateelColors.leaderText, RateelColors.readLInk);
-    final gold = p.c(const Color(0xFFE8BE58), const Color(0xFFC08A2A));
+    final gold = p.c(const Color(0xFFE8BE58), const Color(0xFFD69A1E));
     final buttons = _iv(0.6, 1);
     Widget text(String s, double cy, double size, double weight, Color c) =>
         Positioned(
@@ -347,7 +346,7 @@ class _LevelUpOverlayState extends State<LevelUpOverlay>
               ),
             ),
             text('مستوى جديد!', _M.titleCy, _M.titleSize, 700, ink),
-            text(levelName(widget.level), _M.levelCy, _M.levelSize, 700, gold),
+            text(levelName(widget.level), _M.levelCy, _M.levelSize, 600, gold),
             text(
               next > 0 ? '$points نقطة · $next للمستوى التالي' : '$points نقطة',
               _M.lineCy,
@@ -368,28 +367,34 @@ class _LevelUpOverlayState extends State<LevelUpOverlay>
                   children: [
                     SizedBox(
                       width: u * _M.nextW,
-                      child: LessonButton(
-                        u: u,
-                        p: p,
-                        label: 'متابعة',
-                        glyph: LessonBtnGlyph.chevron,
-                        height: _M.buttonH,
-                        onTap: () => _close(false),
-                      ),
+                      // Light: the reference's bright yellow pill with dark
+                      // ink; dark: the app's gold-rimmed button (as the
+                      // reference).
+                      child: p.t > 0.5
+                          ? _BrightButton(
+                              u: u,
+                              label: 'متابعة',
+                              onTap: () => _close(false),
+                            )
+                          : LessonButton(
+                              u: u,
+                              p: p,
+                              label: 'متابعة',
+                              glyph: LessonBtnGlyph.chevron,
+                              height: _M.buttonH,
+                              fontSize: 4.0,
+                              onTap: () => _close(false),
+                            ),
                     ),
                     SizedBox(width: u * _M.buttonGap),
                     SizedBox(
                       width: u * _M.viewW,
                       // Outlined, as the reference: the app's glass pill
                       // («تخطي»), cream in the light theme.
-                      child: LessonPill(
+                      child: _OutlineButton(
                         u: u,
+                        p: p,
                         label: 'عرض المستوى',
-                        glyph: null,
-                        light: p.t,
-                        cream: true,
-                        height: _M.buttonH,
-                        fontSize: 4.4,
                         onTap: () => _close(true),
                       ),
                     ),
@@ -433,6 +438,27 @@ class _Medal extends StatelessWidget {
                   ),
                 ],
               ),
+            ),
+          ),
+        ),
+      ),
+      // Its shadow on the card (the reference: the medal in front of the
+      // card, a soft dark shadow under the laurels).
+      Align(
+        alignment: const Alignment(0, 0.82),
+        child: FractionallySizedBox(
+          widthFactor: 0.62,
+          heightFactor: 0.16,
+          child: DecoratedBox(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(u * 6),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.42),
+                  blurRadius: u * 2.6,
+                  offset: Offset(0, u * 1.2),
+                ),
+              ],
             ),
           ),
         ),
@@ -528,4 +554,147 @@ class _RaysPainter extends CustomPainter {
   @override
   bool shouldRepaint(_RaysPainter o) =>
       o.radius != radius || o.colour != colour || o.strength != strength;
+}
+
+/// «عرض المستوى» as the reference: a quiet outline (pale green rim in the
+/// dark theme, warm sand in the light one), no glow, cream / brown label.
+class _OutlineButton extends StatefulWidget {
+  const _OutlineButton({
+    required this.u,
+    required this.p,
+    required this.label,
+    required this.onTap,
+  });
+
+  final double u;
+  final LessonPal p;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  State<_OutlineButton> createState() => _OutlineButtonState();
+}
+
+class _OutlineButtonState extends State<_OutlineButton> {
+  bool _down = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final u = widget.u, p = widget.p;
+    final h = u * LevelUpMetrics.buttonH;
+    return GestureDetector(
+      onTapDown: (_) => setState(() => _down = true),
+      onTapCancel: () => setState(() => _down = false),
+      onTapUp: (_) => setState(() => _down = false),
+      onTap: widget.onTap,
+      child: AnimatedScale(
+        scale: _down ? 0.96 : 1,
+        duration: const Duration(milliseconds: 120),
+        child: Container(
+          height: h,
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(h / 2),
+            color: p.c(const Color(0x59082A1D), const Color(0xFFFBF3E4)),
+            border: Border.all(
+              color: p.c(const Color(0xCC9CC8A6), const Color(0xFFCDAE82)),
+              width: math.max(1.0, u * 0.22),
+            ),
+          ),
+          child: Padding(
+            padding: EdgeInsets.only(bottom: u * 0.45),
+            child: Text(
+              widget.label,
+              textDirection: TextDirection.rtl,
+              style: readex(
+                u * 3.9,
+                weight: 600,
+                color: p.c(const Color(0xFFF4ECD6), const Color(0xFF4A2E14)),
+              ).copyWith(height: 1.1),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// «متابعة» in the light theme, as the reference: bright yellow-gold pill,
+/// deeper gold rim, soft warm shadow, dark brown label and chevron.
+class _BrightButton extends StatefulWidget {
+  const _BrightButton({
+    required this.u,
+    required this.label,
+    required this.onTap,
+  });
+
+  final double u;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  State<_BrightButton> createState() => _BrightButtonState();
+}
+
+class _BrightButtonState extends State<_BrightButton> {
+  bool _down = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final u = widget.u;
+    final h = u * LevelUpMetrics.buttonH;
+    const ink = Color(0xFF3A2507);
+    return GestureDetector(
+      onTapDown: (_) => setState(() => _down = true),
+      onTapCancel: () => setState(() => _down = false),
+      onTapUp: (_) => setState(() => _down = false),
+      onTap: widget.onTap,
+      child: AnimatedScale(
+        scale: _down ? 0.96 : 1,
+        duration: const Duration(milliseconds: 120),
+        child: Container(
+          height: h,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(h / 2),
+            gradient: const LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [Color(0xFFFFD84A), Color(0xFFF3B41C)],
+            ),
+            border: Border.all(
+              color: const Color(0xFFE0A114),
+              width: math.max(1.0, u * 0.22),
+            ),
+            boxShadow: [
+              BoxShadow(
+                color: const Color(0xFFC88A1A).withValues(alpha: 0.35),
+                blurRadius: u * 1.2,
+                offset: Offset(0, u * 0.5),
+              ),
+            ],
+          ),
+          child: Padding(
+            padding: EdgeInsets.only(bottom: u * 0.45),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              textDirection: TextDirection.rtl,
+              children: [
+                Text(
+                  widget.label,
+                  textDirection: TextDirection.rtl,
+                  style: readex(
+                    u * 4.0,
+                    weight: 700,
+                    color: ink,
+                  ).copyWith(height: 1.1),
+                ),
+                SizedBox(width: u * 2.2),
+                Icon(Icons.chevron_left_rounded, color: ink, size: u * 5.2),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }

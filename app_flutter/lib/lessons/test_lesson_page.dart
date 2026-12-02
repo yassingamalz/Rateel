@@ -352,7 +352,7 @@ class _TestLessonPageState extends State<TestLessonPage>
       'assets/ui/reading/badge_fill.webp',
       'assets/ui/reading/arch.webp',
       'assets/ui/test/trophy.webp',
-      streakIcon,
+      ...streakIcons,
       'assets/ui/test/star_coin_gold.webp',
       'assets/ui/decor/mosque.webp',
     ];
@@ -3530,7 +3530,7 @@ class _StreakChip extends StatelessWidget {
                   // «سلسلة» of the bonus line), 2026-12-02.
                   Opacity(
                     opacity: ((t - 0.3) / 0.25).clamp(0.3, 1.0),
-                    child: Image.asset(streakIcon, height: u * 3.6),
+                    child: Image.asset(streakIconFor(streak), height: u * 3.6),
                   ),
                   SizedBox(width: u * 0.8),
                   Text(
@@ -3619,7 +3619,12 @@ class _StreakBanner extends StatelessWidget {
                   ),
                 ],
               ),
-              child: _StreakMedallion(u: u, p: p, d: u * 11.5),
+              child: _StreakMedallion(
+                u: u,
+                p: p,
+                d: u * 11.5,
+                icon: streakIconFor(streak),
+              ),
             ),
           ),
           SizedBox(width: u * 2.8),
@@ -3668,12 +3673,30 @@ const streakGold = Color(0xFFE2B75A);
 const streakGoldLight = Color(0xFFC9955A);
 
 /// Icon of the right answers in a row (owner's sheet, 2026-12-02).
-const streakIcon = 'assets/ui/streak/icon_chain_link.webp';
+/// Variations as the row grows (owner r7: «utilizza un po' di variazioni»):
+/// 2 the chain, 3 the growing stars, 4 the shooting star, 5+ the star in
+/// laurels.
+const streakIcons = [
+  'assets/ui/streak/icon_chain_link.webp',
+  'assets/ui/streak/icon_stars_growing.webp',
+  'assets/ui/streak/icon_shooting_star.webp',
+  'assets/ui/streak/icon_laurel_star.webp',
+];
+
+String streakIconFor(int streak) =>
+    streakIcons[(streak - 2).clamp(0, streakIcons.length - 1)];
 
 /// Medallion of the streak banner: a deep-green (light: cream) disc with a
 /// gold rim and the owner's gold chain.
 class _StreakMedallion extends StatelessWidget {
-  const _StreakMedallion({required this.u, required this.p, required this.d});
+  const _StreakMedallion({
+    required this.u,
+    required this.p,
+    required this.d,
+    required this.icon,
+  });
+
+  final String icon;
 
   final double u;
   final LessonPal p;
@@ -3698,6 +3721,6 @@ class _StreakMedallion extends StatelessWidget {
         width: math.max(1.0, u * 0.45),
       ),
     ),
-    child: Image.asset(streakIcon, width: d * 0.62),
+    child: Image.asset(icon, width: d * 0.62),
   );
 }
