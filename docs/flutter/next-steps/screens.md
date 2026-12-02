@@ -56,3 +56,9 @@ answers the quiz instead of watching it), so every lesson gets both a video and 
 - References are visual only (`LESSONS-LEARNED.md`); one style (`DESIGN-SYSTEM.md`); conflicts → `STYLE-CONFLICTS.md`.
 - New assets: ChatGPT prompts pasted in the chat, the owner generates them.
 - Performance rules for new screens (`PERFORMANCE.md`): images decoded at display size, no animated blur.
+
+## State at the end of 2026-12-02
+Built and approved from the app's pieces: offline 07, about (placeholders), rate popup, mistakes review (tests), certificates
+(drawn in code, PDF), placement test (PR #107); rules glossary (PR of `flutter/glossary`). Left: owner's phone-check fixes,
+new question types in 10 (bank first), listening mistakes, placeholders, small leftovers — see `NEXT-SESSION.md` and BACKLOG.
+
