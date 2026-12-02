@@ -24,3 +24,8 @@ and 66 draft videos** (free voice Hamed, 2–4 min, chapter files in YouTube for
   (Veo) or Higgsfield once the stills exist.
 - Colours: lessons need not use the app palette (owner); proposal: one palette per unit, fixed grammar. Test in
   `lessons-video/prompts/palette-test/`.
+- **Letters must appear (owner, 2026-12-02)**: not plain written text but letters «morphed», in the style of the
+  scene. Plan: the engine draws them (Amiri Quran outlines, as in 10.1 v4), as golden light with the same glow as the
+  AI gold, and morphs them from / into the scene's gold element (dome → nūn, river curve → nūn bowl, ripples → shadda).
+  AI images stay letter-free; prompts must leave the spot where the letter appears. Quick mockups shown in chat
+  (letter over domes, river, head cutaway).
