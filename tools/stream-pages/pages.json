@@ -34,11 +34,11 @@
  "screens": {
   "title": "Rateel schermate",
   "h1": "schermate",
-  "doc": "answers/r3",
+  "doc": "answers/r4",
   "md": "docs/flutter/next-steps/screens.md",
   "intro": [
-   "Il filone <b>attivo</b>: le schermate. Le schermate mancanti sono <b>fatte</b> (PR #107 e #108); ora le correzioni della tua prova sul telefono dell'APK 1.0.903.",
-   "<b>Fatto oggi (PR #109):</b> test di livello senza giusto/sbagliato fino alla fine; «+10» staccato dal play nella 22 / 31; nel chiaro la parola recitata si colora. <b>Da te:</b> le due proposte qui sotto (festa del livello, fiamma) e il giudizio sulle correzioni. I tipi di domanda nuovi sono passati al filone <b>Banca delle domande</b>."
+   "Il filone <b>attivo</b>: le schermate. <b>Le tue risposte del giro 3 sono applicate:</b> le tre correzioni approvate (PR #109); APK solo quando lo chiedi tu.",
+   "<b>Festa del livello:</b> da fare con ChatGPT: qui sotto i prompt P1–P2 con le immagini da allegare. <b>Fiamma della 10:</b> l'ho rifatta con la fiamma d'oro già usata nell'app (12, 30, 31); se preferisci una nuova, prompt P3–P4. <b>Poi io:</b> gli errori dell'ascolto (22) nel ripasso della 31."
   ],
   "stats": [
    [
@@ -46,16 +46,16 @@
     "PR aperte da unire in ordine: #107 → #108 → #109"
    ],
    [
-    "3",
-    "correzioni fatte dalla tua prova sul telefono"
-   ],
-   [
-    "2",
-    "proposte da approvare: festa del livello, fiamma"
+    "4",
+    "prompt ChatGPT da generare: festa del livello (2), fiamma (2, se vuoi)"
    ],
    [
     "1",
-    "APK quando le due proposte sono fatte"
+    "domanda per te: la fiamma d'oro"
+   ],
+   [
+    "0",
+    "APK finché non lo chiedi"
    ]
   ],
   "tasks": [
@@ -64,28 +64,23 @@
     [
      [
       "d",
-      "Schermate mancanti: senza rete, informazioni, voto, ripasso errori, attestati, test di livello",
-      "PR #107"
+      "Schermate mancanti e glossario",
+      "PR #107, #108"
      ],
      [
       "d",
-      "Glossario «أحكام التجويد»",
-      "PR #108"
+      "Test di livello senza giusto/sbagliato; «+10» staccato dal play; parola colorata nel chiaro",
+      "PR #109, approvate"
      ],
      [
       "d",
-      "Test di livello: giusto/sbagliato solo alla fine",
-      "PR #109"
+      "Fiamma della 10 in oro (fiamma dell'app)",
+      "da approvare: domanda 1"
      ],
      [
       "d",
-      "22 / 31: «+10 نقطة» staccato dal play",
-      "PR #109"
-     ],
-     [
-      "d",
-      "Ascolto nel chiaro: la parola recitata si colora",
-      "PR #109"
+      "Prompt ChatGPT P1–P4 con le immagini da allegare",
+      ""
      ]
     ]
    ],
@@ -99,18 +94,13 @@
      ],
      [
       "w",
-      "Festa del livello: sì al piano",
+      "Generare con ChatGPT la festa del livello (P1, P2)",
+      "mandami le immagini"
+     ],
+     [
+      "w",
+      "Fiamma: va bene l'oro o nuova con ChatGPT (P3, P4)",
       "domanda 1"
-     ],
-     [
-      "w",
-      "Fiamma delle risposte consecutive: cosa correggere",
-      "domanda 2"
-     ],
-     [
-      "w",
-      "Giudizio sulle tre correzioni",
-      "domanda 3"
      ]
     ]
    ],
@@ -119,22 +109,17 @@
     [
      [
       "y",
-      "Festa del livello (dopo il tuo sì)",
-      ""
-     ],
-     [
-      "y",
-      "Fiamma (dopo la tua scelta)",
-      ""
-     ],
-     [
-      "y",
       "Ripasso: anche gli errori dell'ascolto (22) nella 31",
+      "adesso"
+     ],
+     [
+      "y",
+      "Festa del livello con le tue immagini, dopo la lezione / sfida / pratica",
       ""
      ],
      [
       "y",
-      "APK con tutto",
+      "APK quando lo chiedi",
       ""
      ]
     ]
@@ -167,222 +152,90 @@
   ],
   "qs": [
    {
-    "id": "levelup",
-    "sec": "Proposte da approvare",
-    "t": "Festa quando sali di livello: va bene così?",
+    "id": "flamegold",
+    "sec": "Fiamma della 10",
+    "t": "La fiamma d'oro va bene?",
     "shots": [
      {
-      "src": "new3/levelup-d.jpg",
-      "cap": "Bozza, scuro: stemma della 13 con il nuovo numero, raggi d'oro, «مستوى جديد!», nome del livello, punti"
-     },
-     {
-      "src": "new3/levelup-l.jpg",
-      "cap": "Bozza, chiaro"
-     }
-    ],
-    "cosa": "Oggi il salto di livello si vede solo se apri la 13 (un lampo sullo stemma). Proposta: un popup a tutto schermo con lo sfondo scurito; lo stemma d'oro della 13 cresce con il nuovo numero, raggi d'oro, suono e vibrazione; sotto «مستوى جديد!», il nome del livello e i punti. Pulsanti presi dalla card di fine lezione: «متابعة» (oro) e «عرض المستوى» (apre la pagina del livello). È una bozza composta con i pezzi veri dell'app, non ancora codice.",
-    "perche": "Il livello è il traguardo più grande della gamification: se non si vede nel momento in cui lo raggiungi, non motiva.",
-    "o": [
-     [
-      "ok",
-      "Va bene così, costruiscila",
-      "",
-      1
-     ],
-     [
-      "fix",
-      "Va bene con modifiche (scrivile nella nota)"
-     ],
-     [
-      "no",
-      "Non serve"
-     ]
-    ]
-   },
-   {
-    "id": "levelwhen",
-    "sec": "Proposte da approvare",
-    "t": "Quando appare la festa del livello?",
-    "shots": [
-     {
-      "src": "new3/levelup-d.jpg",
-      "cap": "Il popup della domanda 1"
-     }
-    ],
-    "cosa": "I punti arrivano soprattutto alla fine di una lezione (card 24), dalle sfide (12) e dalla pratica (31).",
-    "perche": "Se appare sopra la card di fine lezione, copre i punti appena guadagnati.",
-    "o": [
-     [
-      "after",
-      "Dopo la card di fine lezione, quando tocchi «متابعة» (lo stesso per sfide e pratica)",
-      "",
-      1
-     ],
-     [
-      "over",
-      "Subito, sopra la card di fine lezione"
-     ],
-     [
-      "13",
-      "Solo quando apri la 13 (come oggi)"
-     ]
-    ]
-   },
-   {
-    "id": "flame",
-    "sec": "Proposte da approvare",
-    "t": "Fiamma delle risposte consecutive: cosa va corretto?",
-    "multi": true,
-    "gallery": true,
-    "shots": [
-     {
-      "src": "new3/flame-31-d.jpg",
-      "cap": "Bozza: la chip della fiamma anche nella 31 / 22 (oggi c'è solo nella 10)",
+      "src": "new4/flame-gold-d.jpg",
+      "cap": "Adesso, scuro: banner e chip con la fiamma d'oro dell'app",
       "box": [
-       41,
-       31,
-       18,
-       8
-      ]
-     },
-     {
-      "src": "new3/flame-31-l.jpg",
-      "cap": "Bozza, chiaro"
-     },
-     {
-      "src": "new3/flame-10-banner.jpg",
-      "cap": "10 oggi: il banner grande copre il testo della domanda",
-      "box": [
-       33,
-       29,
        34,
+       29,
+       32,
        17
       ]
      },
      {
-      "src": "new3/flame-10-chip.jpg",
-      "cap": "10 oggi: la chip «+🔥🔥🔥 5 إجابات متتالية»",
-      "box": [
-       45,
-       77,
-       18,
-       8
-      ]
+      "src": "new4/flame-gold-l.jpg",
+      "cap": "Adesso, chiaro"
+     },
+     {
+      "src": "new3/flame-10-banner.jpg",
+      "cap": "Prima: fiamme arancioni"
      }
     ],
-    "cosa": "Oggi la fiamma c'è solo nella lezione-test (10): una chip nella barra della risposta e, dalla terza giusta di fila, un banner grande con il medaglione. Nella 22 e nella 31 non c'è. Nella 10 il banner copre il titolo della domanda e la chip con «+» e tre fiamme è fitta.",
-    "perche": "Hai detto «in ogni lezione di quel tipo»: devo sapere se intendi aggiungerla dove manca, correggere com'è nella 10, o entrambe.",
-    "o": [
-     [
-      "add",
-      "Aggiungila anche nella 22 e nella 31 (come nella bozza)",
-      "",
-      1
-     ],
-     [
-      "banner",
-      "Nella 10 il banner non deve coprire la domanda",
-      "",
-      1
-     ],
-     [
-      "chip",
-      "La chip con «+» e tre fiamme è troppo fitta: semplificala"
-     ],
-     [
-      "other",
-      "Altro (scrivilo nella nota, anche uno screenshot)"
-     ]
-    ]
-   },
-   {
-    "id": "fixes3",
-    "sec": "Correzioni fatte (PR #109)",
-    "t": "Le tre correzioni vanno bene?",
-    "multi": true,
     "gallery": true,
-    "shots": [
-     {
-      "src": "new3/fix-placement-d.jpg",
-      "cap": "Test di livello: dopo «تأكيد الإجابة» si passa alla domanda dopo, senza ✓ / ✕"
-     },
-     {
-      "src": "new3/fix-placement-l.jpg",
-      "cap": "Test di livello, chiaro"
-     },
-     {
-      "src": "new3/fix-play-d.jpg",
-      "cap": "31: «+10 نقطة» staccato dal play",
-      "box": [
-       13,
-       60,
-       20,
-       12
-      ]
-     },
-     {
-      "src": "new3/fix-play-l.jpg",
-      "cap": "31, chiaro"
-     },
-     {
-      "src": "new3/fix-word-l.jpg",
-      "cap": "22 chiaro: la parola recitata si colora d'ambra",
-      "box": [
-       45,
-       36,
-       17,
-       22
-      ]
-     },
-     {
-      "src": "new3/fix-word-d.jpg",
-      "cap": "22 scuro (invariato)"
-     }
-    ],
-    "cosa": "Fatte dopo le tue indicazioni: il test di livello non dice giusto o sbagliato finché non finisce; la pillola dei punti non tocca più il play; nel chiaro la parola recitata si colora, senza riquadro.",
-    "perche": "Le spunto come approvate e le metto nell'APK.",
+    "cosa": "Le fiamme della 10 erano le uniche arancioni. Ora banner e chip usano la fiamma d'oro della 12, della 30 e della 31; il medaglione è un disco verde (crema nel chiaro) con il bordo d'oro, disegnato nel codice.",
+    "perche": "Così la fiamma è la stessa in tutta l'app senza immagini nuove. Se la vuoi più bella, i prompt P3–P4 sono qui sopra.",
     "o": [
      [
-      "placement",
-      "Test di livello: va bene",
+      "ok",
+      "Va bene così",
       "",
       1
      ],
      [
-      "play",
-      "Play e «+10»: va bene",
-      "",
-      1
+      "chatgpt",
+      "La rifaccio con ChatGPT (P3, P4) e ti mando le immagini"
      ],
      [
-      "word",
-      "Parola colorata nel chiaro: va bene",
-      "",
-      1
-     ]
-    ]
-   },
-   {
-    "id": "apk",
-    "sec": "APK",
-    "t": "Quando ti mando l'APK?",
-    "shots": [],
-    "cosa": "Le tre correzioni sono pronte; festa del livello e fiamma aspettano il tuo sì.",
-    "perche": "Un APK per volta: meno installazioni per te.",
-    "o": [
-     [
-      "after",
-      "Dopo festa del livello e fiamma, tutto insieme",
-      "",
-      1
-     ],
-     [
-      "now",
-      "Subito con le tre correzioni"
+      "fix",
+      "Altro (scrivilo nella nota)"
      ]
     ]
    }
-  ]
+  ],
+  "prompts": [
+   {
+    "t": "P1 Level-up celebration, dark",
+    "attach": [
+     "att/L1-levelup-mockup-dark.jpg",
+     "att/L3-achievements-13-dark.jpg",
+     "att/L4-end-card-24-dark.jpg",
+     "att/L5-level-medal.webp"
+    ],
+    "text": "Landscape mobile app screen, 2400x1080, Arabic right-to-left. Use EXACTLY the visual style of the attached screenshots of my app «Rateel» (deep mosque-green, faint girih pattern, gold rims, cream text, Readex Pro type): do not invent a new style. Image 1 is my rough mockup: keep its layout idea, make it beautiful. Screen: the celebration that appears when the learner reaches a new level, over the dimmed app (the courses page of image 1, darkened). Centre top: the round gold level medal with laurels of image 4 (the same medal as the level emblem in image 2), large, with the new level number «4» in its middle, behind it soft gold light rays and a few small gold sparkles and stars, as the stars of the end-of-lesson card (image 3). Under the medal, overlapping its bottom, a centred glass card with the same gold rim and glow as the end-of-lesson card of image 3: title «مستوى جديد!», under it in gold «المستوى الرابع», a thin gold divider with a small diamond, a small line «900 نقطة · 700 للمستوى التالي». At the bottom of the card two pill buttons exactly like those of image 3: «متابعة» (gold-rimmed, main, with a small chevron) and «عرض المستوى» (green outline). No people, no confetti photos, nothing outside the app's style."
+   },
+   {
+    "t": "P2 Level-up celebration, light (stessa chat, dopo P1)",
+    "attach": [
+     "att/L2-levelup-mockup-light.jpg",
+     "att/L6-achievements-13-light.jpg",
+     "att/L7-end-card-24-light.jpg"
+    ],
+    "text": "Now the same screen in the LIGHT theme of my app, like the attached light screenshots (cream background #FBF3E6 with a light girih pattern, warm copper-gold rims and titles, brown ink, cream glass card with a soft brown shadow). Same layout, same medal (it stays gold), same texts; the dimmed background becomes a light veil over the light courses page."
+   },
+   {
+    "t": "P3 Streak flame medallion and chip flame",
+    "attach": [
+     "att/F3-streak-10-old-orange.jpg",
+     "att/F1-streak-10-gold-dark.jpg",
+     "att/F4-app-gold-flame.webp",
+     "att/F5-challenges-12-flame-dark.jpg"
+    ],
+    "text": "Clean vector SVG icons for my app «Rateel», EXACTLY the style of the attached screenshots and of the gold flame of image 3 (the app's flame used in the daily challenges, image 4): do not invent a new style. Image 1 shows today's orange streak flame and medallion of the test lesson, which do NOT match the app: replace them. Image 2 shows my quick fix with the app's gold flame (keep this direction, make it beautiful). Deliver two SVGs:\n(a) «streak medallion», viewBox 0 0 512 512: a round deep-green disc (#0B3325 to #1E5A3E, soft radial light from the top) with a gold rim like the app's medals, and in the middle a warm gold three-tongue flame in the same drawing as image 3, with a lighter gold inner tongue and a soft inner glow drawn with gradients.\n(b) «chip flame», viewBox 0 0 256 256: the same flame alone, simpler, readable at 16-24 px on dark green and on cream.\nFlat shapes and linear/radial gradients only: no filters, no blur, no masks, no embedded raster, no text. Transparent background."
+   },
+   {
+    "t": "P4 Streak flame, light (stessa chat, dopo P3)",
+    "attach": [
+     "att/F2-streak-10-gold-light.jpg"
+    ],
+    "text": "Recreate EXACTLY the two SVGs of P3 for the LIGHT theme of the same app (image attached): the medallion disc becomes cream (#FFF8EA to #F3DFB8) with a copper-gold rim (#C9955A); the flame stays gold but a little deeper so it reads on cream. Same paths, same rules (flat shapes and gradients only, no filters, masks or raster, transparent background)."
+   }
+  ],
+  "promptsTitle": "Prompt per ChatGPT (festa del livello, fiamma)",
+  "promptsLead": "Copia il prompt e allega le immagini nell'ordine: te le ho mandate anche in chat in uno zip (dentro la pagina toccale per aprirle). Genera prima lo scuro e poi, nella stessa chat, il chiaro. Mandami le immagini in chat: le metto io nell'app. Gli stessi testi sono in <code>docs/flutter/prompts/levelup-flame/</code>."
  },
  "release": {
   "title": "Rateel pubblicazione",

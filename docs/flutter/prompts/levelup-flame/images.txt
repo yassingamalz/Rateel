@@ -1,0 +1,18 @@
+Level-up celebration and streak flame (owner, screens page round 3, 2026-12-02: «da fare con ChatGPT, devi darmi ref e
+prompt»; the flame of 10 «è brutta»). One prompt per block; attach the listed files from `attach/` in that order.
+References are visual only: texts and numbers come from the app.
+
+=== P1 Level-up celebration, dark (attach L1, L3, L4, L5) ===
+Landscape mobile app screen, 2400x1080, Arabic right-to-left. Use EXACTLY the visual style of the attached screenshots of my app «Rateel» (deep mosque-green, faint girih pattern, gold rims, cream text, Readex Pro type): do not invent a new style. Image 1 is my rough mockup: keep its layout idea, make it beautiful. Screen: the celebration that appears when the learner reaches a new level, over the dimmed app (the courses page of image 1, darkened). Centre top: the round gold level medal with laurels of image 4 (the same medal as the level emblem in image 2), large, with the new level number «4» in its middle, behind it soft gold light rays and a few small gold sparkles and stars, as the stars of the end-of-lesson card (image 3). Under the medal, overlapping its bottom, a centred glass card with the same gold rim and glow as the end-of-lesson card of image 3: title «مستوى جديد!», under it in gold «المستوى الرابع», a thin gold divider with a small diamond, a small line «900 نقطة · 700 للمستوى التالي». At the bottom of the card two pill buttons exactly like those of image 3: «متابعة» (gold-rimmed, main, with a small chevron) and «عرض المستوى» (green outline). No people, no confetti photos, nothing outside the app's style.
+
+=== P2 Level-up celebration, light (same chat, after P1; attach L2, L6, L7) ===
+Now the same screen in the LIGHT theme of my app, like the attached light screenshots (cream background #FBF3E6 with a light girih pattern, warm copper-gold rims and titles, brown ink, cream glass card with a soft brown shadow). Same layout, same medal (it stays gold), same texts; the dimmed background becomes a light veil over the light courses page.
+
+=== P3 Streak flame medallion and chip flame (attach F3, F1, F4, F5) ===
+Clean vector SVG icons for my app «Rateel», EXACTLY the style of the attached screenshots and of the gold flame of image 3 (the app's flame used in the daily challenges, image 4): do not invent a new style. Image 1 shows today's orange streak flame and medallion of the test lesson, which do NOT match the app: replace them. Image 2 shows my quick fix with the app's gold flame (keep this direction, make it beautiful). Deliver two SVGs:
+(a) «streak medallion», viewBox 0 0 512 512: a round deep-green disc (#0B3325 to #1E5A3E, soft radial light from the top) with a gold rim like the app's medals, and in the middle a warm gold three-tongue flame in the same drawing as image 3, with a lighter gold inner tongue and a soft inner glow drawn with gradients.
+(b) «chip flame», viewBox 0 0 256 256: the same flame alone, simpler, readable at 16-24 px on dark green and on cream.
+Flat shapes and linear/radial gradients only: no filters, no blur, no masks, no embedded raster, no text. Transparent background.
+
+=== P4 Streak flame, light (same chat, after P3; attach F2) ===
+Recreate EXACTLY the two SVGs of P3 for the LIGHT theme of the same app (image attached): the medallion disc becomes cream (#FFF8EA to #F3DFB8) with a copper-gold rim (#C9955A); the flame stays gold but a little deeper so it reads on cream. Same paths, same rules (flat shapes and gradients only, no filters, masks or raster, transparent background).

@@ -352,8 +352,7 @@ class _TestLessonPageState extends State<TestLessonPage>
       'assets/ui/reading/badge_fill.webp',
       'assets/ui/reading/arch.webp',
       'assets/ui/test/trophy.webp',
-      'assets/ui/test/flame_medallion.webp',
-      'assets/ui/test/flame.webp',
+      'assets/ui/icons/flame_gold_01.webp',
       'assets/ui/test/star_coin_gold.webp',
       'assets/ui/decor/mosque.webp',
     ];
@@ -3489,7 +3488,9 @@ class _StreakChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final h = u * 6.2;
-    const flame = Color(0xFFFF9A3C);
+    // Gold of the app's flames (12, 30, 31) instead of the old orange
+    // (owner's phone check of 1.0.903: «una fiamma brutta»).
+    final flame = p.c(streakGold, streakGoldLight);
     return TweenAnimationBuilder<double>(
       tween: Tween(begin: 0, end: 1),
       duration: const Duration(milliseconds: 900),
@@ -3508,8 +3509,8 @@ class _StreakChip extends StatelessWidget {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    p.c(const Color(0xFF5A3A14), const Color(0xFFFBE3C4)),
-                    p.c(const Color(0xFF3A2610), const Color(0xFFF6D3A8)),
+                    p.c(const Color(0xFF3E3A16), const Color(0xFFFBEFD6)),
+                    p.c(const Color(0xFF1F2A14), const Color(0xFFF4E2BC)),
                   ],
                 ),
                 border: Border.all(
@@ -3547,7 +3548,7 @@ class _StreakChip extends StatelessWidget {
                       opacity: ((t - 0.3 - i * 0.15) / 0.2).clamp(0.3, 1.0),
                       // Owner's flame glyph (T6).
                       child: Image.asset(
-                        'assets/ui/test/flame.webp',
+                        'assets/ui/icons/flame_gold_01.webp',
                         height: u * 3.2,
                       ),
                     ),
@@ -3593,7 +3594,7 @@ class _StreakBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const flame = Color(0xFFFF9A3C);
+    final flame = p.c(streakGold, streakGoldLight);
     final r = u * 7.5;
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -3602,8 +3603,8 @@ class _StreakBanner extends StatelessWidget {
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
           colors: [
-            p.c(const Color(0xFF4A3213), const Color(0xFFFCE6C6)),
-            p.c(const Color(0xFF1E2412), const Color(0xFFF5D2A2)),
+            p.c(const Color(0xFF2E3A1A), const Color(0xFFFCF2DC)),
+            p.c(const Color(0xFF12281A), const Color(0xFFF4E2BC)),
           ],
         ),
         border: Border.all(color: flame, width: math.max(1.0, u * 0.32)),
@@ -3638,11 +3639,7 @@ class _StreakBanner extends StatelessWidget {
                   ),
                 ],
               ),
-              child: Image.asset(
-                'assets/ui/test/flame_medallion.webp',
-                width: u * 11.5,
-                height: u * 11.5,
-              ),
+              child: _FlameMedallion(u: u, p: p, d: u * 11.5),
             ),
           ),
           SizedBox(width: u * 2.8),
@@ -3684,4 +3681,41 @@ class _StreakBanner extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Gold of the streak chip / banner (the app's gold flames).
+const streakGold = Color(0xFFE2B75A);
+const streakGoldLight = Color(0xFFC9955A);
+
+/// Streak medallion drawn in code: a deep-green (light: cream) disc with a
+/// gold rim and the app's gold flame (`flame_gold_01`, as 12) in place of the
+/// orange medallion (owner 2026-12-02).
+class _FlameMedallion extends StatelessWidget {
+  const _FlameMedallion({required this.u, required this.p, required this.d});
+
+  final double u;
+  final LessonPal p;
+  final double d;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: d,
+    height: d,
+    alignment: Alignment.center,
+    decoration: BoxDecoration(
+      shape: BoxShape.circle,
+      gradient: RadialGradient(
+        center: const Alignment(0, -0.3),
+        colors: [
+          p.c(const Color(0xFF1E5A3E), const Color(0xFFFFF8EA)),
+          p.c(const Color(0xFF0B3325), const Color(0xFFF3DFB8)),
+        ],
+      ),
+      border: Border.all(
+        color: p.c(streakGold, streakGoldLight),
+        width: math.max(1.0, u * 0.45),
+      ),
+    ),
+    child: Image.asset('assets/ui/icons/flame_gold_01.webp', height: d * 0.56),
+  );
 }

@@ -71,3 +71,7 @@ Page republished with mockups (images also in `screens-r3/`): **level-up celebra
 gold rays, «مستوى جديد!», level name, points, «متابعة» + «عرض المستوى»; shown after the 24 end card), **streak flame** (chip
 also in 22 / 31; the 10 banner covers the question text; the «+🔥🔥🔥» chip is dense), verdict on the three fixes, when the APK.
 **Next:** read `answers/r3`, build what the owner approves, then listening (22) mistakes in the 31 review, then one APK.
+
+## Round 4 (2026-12-02, `answers/r4`)
+r3 applied: fixes approved; level-up via ChatGPT (P1–P2, `prompts/levelup-flame/`), after the end card; 10 streak flame in the
+app's gold (P3–P4 optional); no APK until the owner asks. Waiting: owner's ChatGPT images, verdict on the gold flame.
