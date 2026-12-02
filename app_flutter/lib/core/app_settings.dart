@@ -1,4 +1,5 @@
 import '../lessons/question_bank.dart';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -37,6 +38,10 @@ class AppSettings {
   static const textScaleMax = 1.1;
   static const textScaleStep = 0.05;
 
+  /// «التشكيل»: harakat on the lesson and question prose too (`tashkeel.dart`).
+  /// Off by default (owner, 2026-12-02); the Quran keeps them always.
+  static final tashkeel = ValueNotifier<bool>(false);
+
   static final sounds = ValueNotifier<bool>(true);
   static final haptics = ValueNotifier<bool>(true);
 
@@ -67,6 +72,7 @@ class AppSettings {
         textScaleMin,
         textScaleMax,
       );
+      tashkeel.value = p.getBool('tashkeel') ?? false;
       sounds.value = p.getBool('sounds') ?? true;
       haptics.value = p.getBool('haptics') ?? true;
       reciter.value = (p.getInt('reciter') ?? 0).clamp(0, reciters.length - 1);
@@ -81,6 +87,7 @@ class AppSettings {
     textScale.addListener(
       () => _prefs?.setDouble('textScale', textScale.value),
     );
+    tashkeel.addListener(() => _prefs?.setBool('tashkeel', tashkeel.value));
     sounds.addListener(() => _prefs?.setBool('sounds', sounds.value));
     haptics.addListener(() => _prefs?.setBool('haptics', haptics.value));
     reciter.addListener(() => _prefs?.setInt('reciter', reciter.value));

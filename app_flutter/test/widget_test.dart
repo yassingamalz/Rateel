@@ -427,9 +427,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(AppSettings.textScale.value, closeTo(1.05, 0.001));
     expect(find.text('105%'), findsOneWidget);
+    // «التشكيل» (owner, 2026-12-02): off by default.
+    expect(find.text('التشكيل'), findsOneWidget);
+    expect(AppSettings.tashkeel.value, isFalse);
     // Scroll to the last rows, reset with confirmation.
-    await tester.drag(find.text('القارئ'), const Offset(0, -400));
-    await tester.pumpAndSettle();
+    for (var i = 0; i < 4 && find.text('إعادة الضبط').evaluate().isEmpty; i++) {
+      await tester.drag(find.text('الاهتزاز'), const Offset(0, -300));
+      await tester.pumpAndSettle();
+    }
     setLessonsDone('x', 2);
     await tester.tap(find.text('إعادة الضبط'));
     await tester.pumpAndSettle();

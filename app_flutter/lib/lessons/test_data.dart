@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import '../core/tashkeel.dart';
+
 import 'dart:math' as math;
 
 import 'package:flutter/services.dart' show rootBundle;
@@ -223,9 +225,11 @@ class TestContent {
       };
       if (type == null) continue; // matching: not in the data
       final ca = m['correctAnswer'];
+      // The book scripts mark the questions on Quranic words (`quran`).
+      final quran = m['quran'] == true;
       final question = TestQuestion(
         id: m['id'] as String,
-        text: (m['text'] as String).trim(),
+        text: lessonText((m['text'] as String).trim()),
         type: type,
         options: type == QuestionType.trueFalse
             ? const [TestOption('true', 'صحيح'), TestOption('false', 'خطأ')]
@@ -233,14 +237,14 @@ class TestContent {
                 for (final o in (m['options'] as List? ?? const []))
                   TestOption(
                     (o as Map<String, dynamic>)['id'] as String,
-                    o['text'] as String,
+                    lessonText(o['text'] as String, quran: quran),
                   ),
               ],
         correct: ca is List
             ? [for (final c in ca) '$c']
             : [if (ca != null) '$ca'],
-        explanation: m['explanation'] as String?,
-        hint: m['hint'] as String?,
+        explanation: lessonTextOrNull(m['explanation'] as String?),
+        hint: lessonTextOrNull(m['hint'] as String?),
         answerRule: m['answerRule'] as String?,
       );
       if (shuffle != null && type != QuestionType.trueFalse) {
