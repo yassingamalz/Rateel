@@ -28,6 +28,7 @@ main{display:block;max-width:1100px}
 .row strong{color:var(--gold);font-weight:700}
 .ar{direction:rtl;text-align:right;font-size:17px;line-height:1.8}
 .warn{margin:8px 0 0;padding:8px 12px;border-radius:10px;background:var(--nobg);color:var(--ink);font-size:14px}
+.brk{border:2px dashed var(--gold);border-radius:14px;padding:12px 16px;display:grid;gap:2px;font-size:15px}.brk b{color:var(--gold)}.brk.end{border-style:solid}
 .miss{display:grid;gap:8px;margin:0;padding:0;list-style:none}
 .miss li{background:var(--card);border:1px solid var(--edge);border-radius:12px;padding:10px 14px;font-size:15px}.miss b{color:var(--gold)}
 .unused{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px}.unused img{width:100%;border-radius:6px;opacity:.85}
@@ -46,13 +47,19 @@ def img(name):
 lang = ''.join(f'<div class="lg"><img src="{img(f)}" alt="" loading="lazy"><p><b>{e(a)}</b>{e(b)}</p></div>' for a, b, f in d['lang'])
 scenes = []
 for s in d['scenes']:
+    if s.get('break'):
+        if s.get('end'):
+            scenes.append(f'<div class="brk end"><b>Fine sezione {s["sec"]} · fine del video</b><span>L\'app completa la lezione.</span></div>')
+        else:
+            scenes.append(f'<div class="brk"><b>Fine sezione {s["sec"]} · il video si ferma</b><span>L\'app mostra il suo quiz (passo {e(s["quiz"])}), poi «ripeti» o «continua» riprende il video:</span><span class="ar" lang="ar" dir="rtl">{e(s["q"])}</span></div>')
+        continue
     fr = s['frames']
     parts = []
     for i, f in enumerate(fr):
         if i: parts.append('<span class="arrow">→</span>')
         parts.append(f'<figure><a href="{img(f)}" target="_blank" rel="noopener"><img src="{img(f)}" alt="" loading="lazy"></a><figcaption>{e(f)}</figcaption></figure>')
     warn = f'<p class="warn">⚠ {e(s["note"])}</p>' if s.get('note') else ''
-    scenes.append(f'''<article class="sc {s["st"]}"><h3><b>{e(s["n"])}</b><span>{e(s["t"])}</span><em>{e(s["steps"])}</em></h3>
+    scenes.append(f'''<article class="sc {s["st"]}"><h3><b>{e(s["n"])}</b><span>{e(s["t"])}</span><em>sezione {s.get("sec","")} · {e(s["steps"])}</em></h3>
 <div class="strip n{len(fr)}" dir="ltr">{''.join(parts)}</div>
 <div class="row"><strong>Voce</strong><span class="ar" lang="ar">{e(s["nar"])}</span></div>
 <div class="row"><strong>Sullo schermo</strong><span>{e(s["txt"])}</span></div>
@@ -76,7 +83,7 @@ page = f"""<meta charset="utf-8">
   <div class="savebox"><button class="btn" id="save" type="button">Salva</button><span id="status" aria-live="polite">Caricamento…</span></div>
 </div></header>
 <section class="wrap blk"><h2>Il linguaggio visivo</h2><p class="lead">Ogni immagine ha sempre lo stesso significato, in tutte le lezioni.</p><div class="lang">{lang}</div></section>
-<section class="wrap blk"><h2>Le scene</h2><p class="lead">13 scene per i 15 passi dello script (gli ascolti doppi stanno in una scena). Bordo rosso = serve un fotogramma nuovo. I nomi (b3-1c…) sono tavola 3, riga 1, colonna c, da sinistra.</p><div class="scenes">{''.join(scenes)}</div></section>
+<section class="wrap blk"><h2>Le scene</h2><p class="lead">10 scene in 4 sezioni. I 3 quiz dello script non sono nel video: tra una sezione e l'altra il video si ferma e l'app mostra il quiz (riquadri tratteggiati). Bordo rosso = serve un fotogramma nuovo. I nomi (b3-1c…) sono tavola 3, riga 1, colonna c, da sinistra.</p><div class="scenes">{''.join(scenes)}</div></section>
 <section class="wrap blk"><h2>Cosa manca</h2><ul class="miss">{miss}</ul>
 <h2 style="margin-top:22px">Fotogrammi non usati</h2><p class="lead">Restano per altre lezioni (madd, sukūn, waqf…).</p><div class="unused">{unused}</div></section>
 <main>

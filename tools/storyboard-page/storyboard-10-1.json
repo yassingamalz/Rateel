@@ -5,7 +5,7 @@
  "md": "docs/production/storyboards/lesson-10-1-valley/STORYBOARD.md",
  "intro": [
   "Lezione <b>10.1 «النُّونُ وَالْمِيمُ الْمُشَدَّدَتَانِ»</b> (U5.L1) nello stile nuovo «valle di luce»: le tue tavole ChatGPT abbinate, scena per scena, allo script già approvato nei contenuti.",
-  "Ogni scena mostra i fotogrammi che uso (il primo è il punto di partenza, l'ultimo quello di arrivo), il testo detto, il testo sullo schermo e come si passa alla scena dopo. In fondo: cosa manca e le domande."
+  "Il video contiene solo la spiegazione animata, nessun quiz. È diviso in <b>4 sezioni</b>: alla fine di ogni sezione il video si ferma e l'app mostra il quiz con i suoi componenti, poi «تابع» riprende il video. Ogni scena mostra i fotogrammi (dal primo all'ultimo), la voce, il testo sullo schermo e il passaggio alla scena dopo. In fondo: cosa manca e le domande."
  ],
  "lang": [
   [
@@ -30,8 +30,8 @@
   ],
   [
    "Pietre",
-   "le scelte di un quiz; quella giusta si accende",
-   "b7-2a"
+   "le parti separate (سَاكِنٌ / مُتَحَرِّكٌ)",
+   "b3-1c"
   ],
   [
    "Cerchi sull'acqua",
@@ -66,7 +66,8 @@
    "nar": "أَهْلًا وَسَهْلًا بِكَ فِي الدَّرْسِ الأَوَّلِ مِنْ أَحْكَامِ النُّونِ وَالْمِيمِ. مَوْضُوعُنَا الْيَوْمَ: النُّونُ وَالْمِيمُ الْمُشَدَّدَتَانِ.",
    "txt": "النُّونُ وَالْمِيمُ الْمُشَدَّدَتَانِ (in oro, nel cielo)",
    "mov": "La camera avanza piano nella valle, il fiume si accende dal basso verso il sole, le finestre della moschea si illuminano. Il titolo appare nel cielo. Uscita: il fiume si stringe in una sola linea di luce.",
-   "st": "ok"
+   "st": "ok",
+   "sec": 1
   },
   {
    "n": "2",
@@ -80,7 +81,8 @@
    "txt": "الْغُنَّةُ · صَوْتٌ يَخْرُجُ مِنَ الْخَيْشُومِ",
    "mov": "La linea delle colline si trasforma nel profilo del viso (la collina diventa il naso). Un punto di luce si accende sulla punta del naso, poi la luce scorre attraverso il naso.",
    "st": "fix",
-   "note": "Anatomia da rifare: nelle tavole la luce scorre sopra il naso, fuori. Il suono passa dentro, dalla cavità nasale. Serve un fotogramma nuovo, poi la verifica dell'insegnante."
+   "note": "Anatomia da rifare: nelle tavole la luce scorre sopra il naso, fuori. Il suono passa dentro, dalla cavità nasale. Serve un fotogramma nuovo, poi la verifica dell'insegnante.",
+   "sec": 1
   },
   {
    "n": "3",
@@ -94,7 +96,8 @@
    "nar": "وَالْحَرْفُ الْمُشَدَّدُ حَرْفَانِ: الأَوَّلُ سَاكِنٌ، وَالثَّانِي مُتَحَرِّكٌ. فَالنُّونُ الْمُشَدَّدَةُ نُونَانِ، وَالْمِيمُ الْمُشَدَّدَةُ مِيمَانِ.",
    "txt": "نّ sul punto → نْ (سَاكِنٌ) + نَ (مُتَحَرِّكٌ) sulle due pietre; poi lo stesso con مّ",
    "mov": "Il viso torna collina. Un punto di luce con نّ si divide in due punti, poi il fiume si apre a Y e porta ciascun punto su una pietra. «سَاكِنٌ» si accende sulla prima, «مُتَحَرِّكٌ» sulla seconda.",
-   "st": "ok"
+   "st": "ok",
+   "sec": 1
   },
   {
    "n": "4",
@@ -108,7 +111,8 @@
    "nar": "يَجِبُ عَلَى الْقَارِئِ عِنْدَ النُّطْقِ بِنُونٍ أَوْ مِيمٍ مُشَدَّدَتَيْنِ تَطْوِيلُ الْغُنَّةِ فِيهِمَا أَكْمَلَ مَا تَكُونُ، وَصْلًا وَوَقْفًا.",
    "txt": "غُنَّةٌ أَكْمَلَ مَا تَكُونُ · وَصْلًا وَوَقْفًا",
    "mov": "Le due pietre tornano un punto; il punto si allunga in un'onda che attraversa tutto lo schermo (la ghunna allungata). Su «وَصْلًا» l'onda continua a scorrere, su «وَوَقْفًا» si ferma e si riflette nell'acqua.",
-   "st": "ok"
+   "st": "ok",
+   "sec": 1
   },
   {
    "n": "5",
@@ -122,24 +126,17 @@
    "nar": "اِسْتَمِعْ إِلَى الشَّيْخِ الْحُصَرِيِّ مِنْ سُورَةِ النَّاسِ، وَانْتَبِهْ إِلَى النُّونِ الْمُشَدَّدَةِ فِي الْكَلِمَتَيْنِ. (poi al-Anfāl 8:43)",
    "txt": "Il versetto in una fascia in basso, la parola con نّ in oro; etichetta انْتَبِهْ لِلْغُنَّةِ",
    "mov": "Il mushaf si apre sotto l'arco e si illumina. Mentre recita lo sceicco, due cerchi pulsano sull'acqua al ritmo della voce, più forti sulla نّ.",
-   "st": "ok"
+   "st": "ok",
+   "sec": 1
+  },
+  {
+   "break": true,
+   "sec": 1,
+   "quiz": "s07",
+   "q": "مَاذَا نَفْعَلُ بِالْغُنَّةِ فِي النُّونِ وَالْمِيمِ الْمُشَدَّدَتَيْنِ؟"
   },
   {
    "n": "6",
-   "steps": "s07 quiz",
-   "t": "Quiz 1: tre pietre",
-   "frames": [
-    "b5-1a",
-    "b2-2b",
-    "b7-2a"
-   ],
-   "nar": "سُؤَالٌ: مَاذَا نَفْعَلُ بِالْغُنَّةِ فِي النُّونِ وَالْمِيمِ الْمُشَدَّدَتَيْنِ؟",
-   "txt": "Domanda in alto; le tre risposte sopra le tre pietre",
-   "mov": "Tre pietre emergono dall'acqua, una per risposta. Pausa (nell'app qui si ferma il video e risponde lo studente). Poi una scia di luce corre fino alla pietra giusta e la accende; le altre si spengono.",
-   "st": "ok"
-  },
-  {
-   "n": "7",
    "steps": "s08 + s09 ascolto",
    "t": "Ascolta: la mīm (al-Masad, al-Qaṣaṣ)",
    "frames": [
@@ -151,10 +148,11 @@
    "txt": "Versetto in basso, la parola con مّ in oro",
    "mov": "Breve profilo: le labbra chiuse (la mīm) e la luce che esce dal naso. Poi mushaf e cerchi come nella scena 5.",
    "st": "fix",
-   "note": "Il profilo b1-1a mostra la luce tra le labbra: per la mīm servono labbra chiuse e luce dal naso. Fotogramma nuovo."
+   "note": "Il profilo b1-1a mostra la luce tra le labbra: per la mīm servono labbra chiuse e luce dal naso. Fotogramma nuovo.",
+   "sec": 2
   },
   {
-   "n": "8",
+   "n": "7",
    "steps": "s10 confronto",
    "t": "Stessa regola per tutte e due",
    "frames": [
@@ -164,23 +162,17 @@
    "nar": "النُّونُ الْمُشَدَّدَةُ وَالْمِيمُ الْمُشَدَّدَةُ حُكْمُهُمَا وَاحِدٌ: غُنَّةٌ أَكْمَلَ مَا تَكُونُ.",
    "txt": "نّ sul fiume di destra, مّ su quello di sinistra; al centro حُكْمُهُمَا وَاحِدٌ; gli esempi (ٱلْجِنَّةِ، حَمَّالَةَ…) come piccole luci lungo i fiumi",
    "mov": "Due fiumi nascono dallo stesso sole: a destra la nūn, a sinistra la mīm. Su «حُكْمُهُمَا وَاحِدٌ» confluiscono in un solo fiume.",
-   "st": "ok"
+   "st": "ok",
+   "sec": 2
   },
   {
-   "n": "9",
-   "steps": "s11 quiz",
-   "t": "Quiz 2: dov'è la mīm con shadda?",
-   "frames": [
-    "b5-1a",
-    "b7-2a"
-   ],
-   "nar": "سُؤَالٌ: فِي أَيِّ كَلِمَةٍ مِيمٌ مُشَدَّدَةٌ؟",
-   "txt": "حَمَّالَةَ · ٱلْجِنَّةِ · سَلَّمَ sulle tre pietre",
-   "mov": "Come il quiz 1: tre pietre, pausa, la luce accende «حَمَّالَةَ».",
-   "st": "ok"
+   "break": true,
+   "sec": 2,
+   "quiz": "s11",
+   "q": "فِي أَيِّ كَلِمَةٍ مِيمٌ مُشَدَّدَةٌ؟"
   },
   {
-   "n": "10",
+   "n": "8",
    "steps": "s12 livelli",
    "t": "I quattro gradi della ghunna",
    "frames": [
@@ -190,10 +182,11 @@
    "nar": "لِأَزْمِنَةِ الْغُنَنِ أَرْبَعُ مَرَاتِبَ: أَكْمَلُ، ثُمَّ كَامِلَةٌ، ثُمَّ نَاقِصَةٌ، ثُمَّ أَنْقَصُ. وَالنُّونُ وَالْمِيمُ الْمُشَدَّدَتَانِ فِي الْمَرْتَبَةِ الأُولَى...",
    "txt": "أَكْمَلُ · كَامِلَةٌ · نَاقِصَةٌ · أَنْقَصُ accanto alle quattro onde",
    "mov": "Quattro onde, dalla più lunga alla più corta, si disegnano una alla volta mentre la voce dice il grado. La più lunga (أَكْمَلُ) diventa d'oro: è la nostra.",
-   "st": "ok"
+   "st": "ok",
+   "sec": 3
   },
   {
-   "n": "11",
+   "n": "9",
    "steps": "s13 tanbih",
    "t": "Avvertenza: le proporzioni restano",
    "frames": [
@@ -202,23 +195,17 @@
    "nar": "تَنْبِيهٌ: يَبْقَى التَّنَاسُبُ بَيْنَ أَزْمِنَةِ الْغُنَنِ مُتَحَقِّقًا مَهْمَا كَانَتْ سُرْعَةُ الْقِرَاءَةِ، مِنْ تَحْقِيقٍ أَوْ تَدْوِيرٍ أَوْ حَدْرٍ.",
    "txt": "تَنْبِيهٌ; sotto i tre gruppi: تَحْقِيقٌ · تَدْوِيرٌ · حَدْرٌ",
    "mov": "Le quattro onde si rimpiccioliscono in tre gruppi di grandezza diversa (lettura lenta, media, veloce): la grandezza cambia, le proporzioni no.",
-   "st": "ok"
+   "st": "ok",
+   "sec": 3
   },
   {
-   "n": "12",
-   "steps": "s14 quiz",
-   "t": "Quiz 3: quale grado?",
-   "frames": [
-    "b5-1a",
-    "b7-2a"
-   ],
-   "nar": "سُؤَالٌ: مَا مَرْتَبَةُ الْغُنَّةِ فِي النُّونِ وَالْمِيمِ الْمُشَدَّدَتَيْنِ؟",
-   "txt": "أَكْمَلُ · نَاقِصَةٌ · أَنْقَصُ sulle tre pietre",
-   "mov": "Come i quiz 1 e 2.",
-   "st": "ok"
+   "break": true,
+   "sec": 3,
+   "quiz": "s14",
+   "q": "مَا مَرْتَبَةُ الْغُنَّةِ فِي النُّونِ وَالْمِيمِ الْمُشَدَّدَتَيْنِ؟"
   },
   {
-   "n": "13",
+   "n": "10",
    "steps": "s16 riepilogo",
    "t": "Riepilogo e chiusura",
    "frames": [
@@ -228,8 +215,14 @@
    ],
    "nar": "مَا شَاءَ اللَّهُ، أَحْسَنْتَ! تَعَلَّمْتَ الْيَوْمَ: أَوَّلًا… ثَانِيًا… ثَالِثًا… رَابِعًا… بَارَكَ اللَّهُ فِيكَ، وَنَلْتَقِي فِي الدَّرْسِ الْقَادِمِ بِإِذْنِ اللَّهِ.",
    "txt": "I quattro punti, uno alla volta, ciascuno su un ruscello",
-   "mov": "Quattro ruscelli si accendono uno per punto e confluiscono in un solo fiume; la camera si allarga e torna la valle dell'apertura con la moschea e il sole che sorge.",
-   "st": "ok"
+   "mov": "Quattro ruscelli si accendono uno per punto e confluiscono in un solo fiume; la camera si allarga e torna la valle dell'apertura con la moschea e il sole che sorge. Fine del video: l'app completa la lezione.",
+   "st": "ok",
+   "sec": 4
+  },
+  {
+   "break": true,
+   "sec": 4,
+   "end": true
   }
  ],
  "missing": [
@@ -282,12 +275,12 @@
   {
    "id": "q2",
    "t": "Quanto testo sullo schermo?",
-   "cosa": "Le tavole non hanno testo. Una lezione però ha titoli, versetti e quiz da leggere.",
+   "cosa": "Le tavole non hanno testo. La lezione però ha titoli, parole chiave e versetti da leggere (i quiz no: li mostra l'app).",
    "perche": "Troppo testo copre l'illustrazione, troppo poco e si perde la lezione (la regola «una idea per scena, l'immagine segue le parole» resta).",
    "o": [
     [
      "a",
-     "Solo la parola chiave in oro sull'illustrazione; versetti e quiz in una fascia in basso",
+     "Solo la parola chiave in oro sull'illustrazione; i versetti in una fascia in basso",
      "come scritto nelle scene sopra",
      1
     ],
