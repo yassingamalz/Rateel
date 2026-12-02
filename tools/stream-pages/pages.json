@@ -34,11 +34,11 @@
  "screens": {
   "title": "Rateel schermate",
   "h1": "schermate",
-  "doc": "answers/r11",
+  "doc": "answers/r12",
   "md": "docs/flutter/next-steps/screens.md",
   "intro": [
-   "Il filone <b>attivo</b>: le schermate. <b>Giro 10:</b> nessuna risposta salvata, hai detto «vai», quindi ho fatto i due lavori consigliati per «adesso»: <b>1 colore della selezione nel chiaro</b> e <b>3 splash con il battito</b>. Gli altri restano «più avanti» (4 regalo: già fatto). Qui sotto le catture: dimmi se vanno bene.",
-   "Branch <code>claude/rateel-flutter-screens-a9mtd3</code>. APK quando lo chiedi."
+   "Il filone <b>attivo</b>: le schermate. <b>Giro 11:</b> splash con il battito approvato ✓. Selezione nel chiaro «troppo forte o meno spesso»: ora è <b>sottile e più chiara (A)</b>; qui sotto anche B (sottile, colore di prima) e C (quella di prima) per confronto. Scegli quale tenere.",
+   "Branch <code>claude/rateel-flutter-screens-a9mtd3</code>. PR e APK quando li chiedi."
   ],
   "stats": [
    [
@@ -46,8 +46,8 @@
     "piccoli lavori fatti (1 e 3)"
    ],
    [
-    "4",
-    "rimasti per più avanti (2, 5, 6, 7)"
+    "1",
+    "verdetto: selezione A, B o C"
    ],
    [
     "128",
@@ -64,13 +64,13 @@
     [
      [
       "d",
-      "Selezione nel chiaro: bordo rame con alone ambra (27, attestati)",
-      "catture qui sotto"
+      "Splash: il logo batte due volte (approvato)",
+      "giro 11"
      ],
      [
       "d",
-      "Splash: il logo batte due volte, circa 2 secondi",
-      "fotogrammi qui sotto"
+      "Selezione nel chiaro: bordo sottile, rame più chiaro, alone leggero (A)",
+      "catture qui sotto"
      ]
     ]
    ],
@@ -79,8 +79,8 @@
     [
      [
       "w",
-      "Verdetto su selezione e splash",
-      "domande 1–2"
+      "Scegliere A, B o C per la selezione",
+      "domanda 1"
      ],
      [
       "w",
@@ -94,7 +94,7 @@
     [
      [
       "y",
-      "Ritocchi se li chiedi, poi APK quando lo chiedi",
+      "PR e unione quando lo chiedi; APK quando lo chiedi",
       ""
      ]
     ]
@@ -117,80 +117,52 @@
   ],
   "qs": [
    {
-    "id": "selector2",
+    "id": "selector3",
     "sec": "Verdetto",
-    "t": "1. Selezione nel chiaro: bordo rame al posto dell'oro",
+    "t": "1. Selezione nel chiaro: quale bordo?",
     "gallery": true,
     "shots": [
      {
-      "src": "r11/1-27-prima-dopo.jpg",
-      "cap": "27 chiaro: prima (oro) e dopo (rame)"
+      "src": "r12/1-27-varianti.jpg",
+      "cap": "27: A sottile e più chiaro (nuovo) · B sottile, colore di prima · C giro 11"
      },
      {
-      "src": "r11/1-attestati-prima-dopo.jpg",
-      "cap": "Attestati chiaro: prima e dopo"
+      "src": "r12/1-cert-varianti.jpg",
+      "cap": "Attestati: A · B · C"
      },
      {
-      "src": "r11/1-27-dark.jpg",
-      "cap": "27 scuro: invariato"
+      "src": "r12/1-27-A-chiaro.jpg",
+      "cap": "27 chiaro intero con A"
      },
      {
-      "src": "r11/1-cert-dark.jpg",
-      "cap": "Attestati scuro: invariato"
+      "src": "r12/1-cert-A-chiaro.jpg",
+      "cap": "Attestati chiaro interi con A"
      }
     ],
-    "cosa": "Nel chiaro la tessera scelta ha ora un bordo rame scuro con un filo ambra e un alone caldo; l'oro chiaro si perdeva sul crema. Lo scuro resta com'era. Le tessere verdi restano quelle «ottenute».",
-    "perche": "La tessera scelta deve vedersi subito anche al sole, senza confondersi con le verdi.",
+    "cosa": "Avevi detto «troppo forte o meno spesso». A: bordo spesso poco più della metà, rame più chiaro, alone dimezzato (ora nell'app). B: stesso spessore sottile ma il rame scuro di prima, alone un po' più forte. C: quello del giro 11. Lo scuro non cambia.",
+    "perche": "La tessera scelta deve vedersi, senza pesare sulla pagina.",
     "o": [
      [
-      "ok",
-      "Va bene così",
+      "A",
+      "A · sottile e più chiaro",
       "",
       1
      ],
      [
-      "darker",
-      "Più scuro / più spesso",
+      "B",
+      "B · sottile, rame scuro",
+      "",
+      0
+     ],
+     [
+      "C",
+      "C · come il giro 11",
       "",
       0
      ],
      [
       "other",
-      "Un altro colore (scrivi nella nota)",
-      "",
-      0
-     ]
-    ]
-   },
-   {
-    "id": "splash2",
-    "sec": "Verdetto",
-    "t": "2. Splash: il logo batte due volte",
-    "gallery": false,
-    "shots": [
-     {
-      "src": "r11/3-splash-battito-fotogrammi.jpg",
-      "cap": "Fotogrammi ogni 0,23 s (al primo avvio poi arriva il benvenuto, altrimenti i corsi)"
-     }
-    ],
-    "cosa": "All'avvio il logo «رتّل» si illumina e si ingrandisce appena due volte, come un battito, mentre la barra arriva al 100% in 2 secondi (prima 1,5); poi una dissolvenza più morbida (0,45 s). Se il caricamento dura di più, il battito continua.",
-    "perche": "Un inizio più calmo, come avevi chiesto.",
-    "o": [
-     [
-      "ok",
-      "Va bene così",
-      "",
-      1
-     ],
-     [
-      "slower",
-      "Più lento / più lungo",
-      "",
-      0
-     ],
-     [
-      "softer",
-      "Battito più leggero",
+      "Altro (scrivi nella nota)",
       "",
       0
      ]

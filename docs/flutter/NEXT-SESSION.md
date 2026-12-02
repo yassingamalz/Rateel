@@ -3,17 +3,17 @@
 **State.** Mode A. Branch `claude/rateel-flutter-screens-a9mtd3` (from `master` after #107–#109): light selection rim in copper
 (27, certificates; `?selRim=gold` = old) and the splash heartbeat (two beats in 2 s). r10 had no saved answers; owner said «vai»,
 so Claude's picks were built; items 2, 5, 6, 7 later (BACKLOG «Screens page round 10 leftovers»). Screens page
-https://claude.ai/artifact/H2CX31GUyV2RbLTw4gvoyJ round 11 (doc **`answers/r11`**): verdict on both, captures in
-`next-steps/screens-r11/`. No PR yet, no APK until the owner asks.
+https://claude.ai/artifact/H2CX31GUyV2RbLTw4gvoyJ round 12 (doc **`answers/r12`**): splash approved (r11); selection rim now thin lighter copper (A), owner picks A / B / C
+(`?selRim=soft|thin|strong`), captures `next-steps/screens-r12/`. No PR yet, no APK until the owner asks.
 
-**Next.** Read `answers/r11`; adjust if asked; PR + merge only when the owner asks; APK only when asked.
+**Next.** Read `answers/r12` (A = nothing to change; B / C = change the default in `_SelectionRim`); adjust if asked; PR + merge only when the owner asks; APK only when asked.
 
 ## Prompt to start the next session
 ```
 Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
 docs/flutter/NEXT-SESSION.md (prima sezione), docs/flutter/next-steps/screens.md, BACKLOG.md e SCREENS.md. Controlla la
 modalità GitHub (A o B). Continua sul branch claude/rateel-flutter-screens-a9mtd3. Leggi le mie risposte sulla pagina delle
-schermate (https://claude.ai/artifact/H2CX31GUyV2RbLTw4gvoyJ, db answers/r11) e procedi. Catture (scuro e chiaro, misura
+schermate (https://claude.ai/artifact/H2CX31GUyV2RbLTw4gvoyJ, db answers/r12) e procedi. Catture (scuro e chiaro, misura
 telefono) sulla pagina e in chat; l'APK solo quando lo chiedo. Le domande per me vanno sulla pagina. Chiedimi prima di
 lanciare il critic. Parlami in italiano, documenti in inglese.
 ```

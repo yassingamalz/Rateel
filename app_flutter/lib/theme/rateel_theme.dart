@@ -964,6 +964,9 @@ class RateelLight {
   static const selRimLight = Color(0xFFF2C17A);
   static const selHalo = Color(0xFFD08A2E);
   static const selInner = Color(0xFFF3CF94);
+  // Owner r11 «troppo forte»: lighter copper for the default thin rim.
+  static const selSoftEdge = Color(0xFFA9773F);
+  static const selSoftCore = Color(0xFFCB9353);
   static const railActiveRim = Color(0xFFEDC241);
   static const railRowFill = Color(0xFFFBE7B5); // selected row, open menu
   static const railRowRim = Color(0xFFD9A441);
