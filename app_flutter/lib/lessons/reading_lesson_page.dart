@@ -9,6 +9,8 @@ import '../help/help_store.dart';
 import '../help/lesson_help.dart';
 import '../help/reading_help.dart';
 import '../core/screen_decor.dart';
+import '../core/review.dart';
+import '../glossary/glossary_screen.dart' show glossaryRoute, glossaryStartRule;
 import '../theme/rateel_theme.dart';
 import 'lesson_data.dart';
 import 'lesson_decor.dart';
@@ -228,6 +230,13 @@ class _ReadingLessonPageState extends State<ReadingLessonPage>
   @override
   void initState() {
     super.initState();
+    // Review aid (glossary, 2026-12-02): `?glossary=1&rule=U5.L7`.
+    if (reviewParams['glossary'] == '1') {
+      glossaryStartRule = reviewParams['rule'];
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) Navigator.of(context).push(glossaryRoute());
+      });
+    }
     if (readingStartLight) {
       readingLight.value = true;
       _theme.value = 1;
@@ -1323,7 +1332,7 @@ class _ReadingLessonPageState extends State<ReadingLessonPage>
                   ),
                 ),
                 SizedBox(height: u * 1.6),
-                _SearchField(
+                RulesSearchField(
                   p: p,
                   u: u,
                   onChanged: (s) => setState(() => _query = s),
@@ -1435,6 +1444,23 @@ class _ReadingLessonPageState extends State<ReadingLessonPage>
                           },
                         ),
                 ),
+                // All the rules (owner 2026-12-02, missing screens): the
+                // glossary «أحكام التجويد».
+                SizedBox(height: u * 1.6),
+                SizedBox(
+                  height: u * 8.4,
+                  child: LessonPill(
+                    u: u,
+                    label: 'كل الأحكام',
+                    glyph: PillGlyph.next,
+                    height: 8.4,
+                    fontSize: 3.6,
+                    goldFill: true,
+                    light: p.t,
+                    cream: true,
+                    onTap: () => Navigator.of(context).push(glossaryRoute()),
+                  ),
+                ),
               ],
             ),
           ),
@@ -1492,8 +1518,9 @@ class _InfoDisc extends StatelessWidget {
   }
 }
 
-class _SearchField extends StatelessWidget {
-  const _SearchField({
+class RulesSearchField extends StatelessWidget {
+  const RulesSearchField({
+    super.key,
     required this.p,
     required this.u,
     required this.onChanged,
