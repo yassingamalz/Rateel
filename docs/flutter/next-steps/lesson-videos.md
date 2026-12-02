@@ -1,4 +1,4 @@
-# Next steps: lesson videos (waiting; the owner works on the screens first)
+# Next steps: lesson videos (ACTIVE stream from 2026-12-02, owner: «il prossimo filone sono i video delle lezioni»)
 
 **State 2026-12-01:** style 10.1 v4 «morph» approved (r7); voice **Orus**, sometimes Algenib (r8). Branch
 `ccr-8113d18b-mk2r5u` (another session): `lessons-video/` with the spec, the engine, **66 lesson scripts (JSON, from the book)

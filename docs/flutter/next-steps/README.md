@@ -5,10 +5,10 @@ visual work on the app). The other streams wait; each file is self-contained so 
 
 | File | Page (owner works here) | Stream | State |
 |---|---|---|---|
-| `screens.md` | https://claude.ai/artifact/H2CX31GUyV2RbLTw4gvoyJ | **The screens left «for the future», built now** | **active** (plan first, owner's yes before visual work) |
+| `screens.md` | https://claude.ai/artifact/H2CX31GUyV2RbLTw4gvoyJ | The screens left «for the future» | done for now (2026-12-02, PRs #107–#111; only «later» items) |
 | `release.md` | https://claude.ai/artifact/TQrwdV3EMbxTHuGm5GzZwT | Publication: signing, store build, privacy, crash reports, CI, iOS | waiting |
 | `responsive.md` | https://claude.ai/artifact/D3FazPvKSvZSB6hnVtfFwb | Tablets and other screen sizes: layouts that fill the screen instead of the phone frame | waiting (owner r8: before release) |
-| `lesson-videos.md` | https://claude.ai/artifact/7fFvh1ZAc8C2xzgt9sfCJ7 | The 66 lesson videos: review, voice, hosting, wiring into 07 | waiting |
+| `lesson-videos.md` | https://claude.ai/artifact/7fFvh1ZAc8C2xzgt9sfCJ7 | **The 66 lesson videos: review, voice, hosting, wiring into 07** | **active** (owner 2026-12-02) |
 | `question-bank.md` | https://claude.ai/artifact/3duncWBgW9zf3gnoyLWXmK | The question bank: approval, store builds, new question types' data | waiting |
 
 Rules for every stream: `CLAUDE.md`, `PROCESS.md` (plan → build → critic → owner), `LESSONS-LEARNED.md`. Ask before the critic.

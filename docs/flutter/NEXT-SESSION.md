@@ -1,4 +1,31 @@
-# Next session (from 2026-12-02, night: round 10–12 done, merged, APK sent)
+# Next session (from 2026-12-02, night: screens stream done; next stream = lesson videos)
+
+**State.** Mode A. `master` has PRs #107–#111: the screens stream is done for now (only «later» items in BACKLOG «Screens page
+round 10 leftovers»); APK **1.0.904** sent. **Owner, 2026-12-02: the next stream is the lesson videos.** Plan:
+`docs/flutter/next-steps/lesson-videos.md`; page https://claude.ai/artifact/7fFvh1ZAc8C2xzgt9sfCJ7 (db `answers/r1`). Material on
+branch `ccr-8113d18b-mk2r5u` (`lessons-video/`: spec, engine, 66 lesson JSON scripts, 66 draft videos, 1.1 GB of mp4 in git: do not
+merge the mp4) and Markdown drafts 10.2–10.4 on `lesson/10-2-meem-sakina`. Production rules on branch `lesson-production`.
+
+**Next.** On a new branch from `master`: read the plan and the page answers, check what the branch `ccr-8113d18b-mk2r5u` holds
+today, then propose on the videos page (with frames / clips) the first steps in the plan's order (sample of 5–6 videos for the
+owner, one script source, mp4 out of git, voice, hosting, wiring into 07). Questions for the owner only on that page; files he must
+use sent in the chat.
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione), docs/flutter/next-steps/README.md e lesson-videos.md, BACKLOG.md e, sul branch
+lesson-production, docs/production/RULES-AND-LESSONS-LEARNED.md. Controlla la modalità GitHub (A o B). Il filone adesso sono i
+video delle lezioni: lavora su un branch nuovo da master. Leggi le mie risposte sulla pagina dei video
+(https://claude.ai/artifact/7fFvh1ZAc8C2xzgt9sfCJ7, db answers/r1), guarda cosa c'è sul branch ccr-8113d18b-mk2r5u (66 copioni e
+66 video di prova, niente mp4 in master) e proponimi sulla pagina i primi passi, con fotogrammi o spezzoni dei video. Le domande
+per me vanno sulla pagina; i file che devo usare mandameli in chat. Chiedimi prima di lanciare il critic. Parlami in italiano,
+documenti in inglese.
+```
+
+---
+
+## Archive: Next session (from 2026-12-02, night: round 10–12 done, merged, APK sent)
 
 **State.** Mode A. Branch `claude/rateel-flutter-screens-a9mtd3` (from `master` after #107–#109): light selection rim in copper
 (27, certificates; `?selRim=gold` = old) and the splash heartbeat (two beats in 2 s). r10 had no saved answers; owner said «vai»,
