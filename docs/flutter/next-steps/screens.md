@@ -84,3 +84,7 @@ stars only after question lessons and practice. Waiting for the owner's ChatGPT 
 Level-up celebration and «نور الاستمرار» (lantern, star stages) built; 24 day-streak flame replaced; all images in the shared
 library (`ASSETS.md`). Captures in `screens-r6/` (sent in the chat: the owner cannot download files from the page). Waiting for
 the owner's verdict; APK only when asked.
+
+## 2026-12-02, owner's notes on «نور الاستمرار» and the level-up
+Lantern = days streak on 03 (built); answers streak = gold chain (built); level-up: tuned, waiting for the skyline strip (P5).
+Captures `screens-r7/`.

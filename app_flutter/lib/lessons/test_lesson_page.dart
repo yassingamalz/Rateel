@@ -352,12 +352,7 @@ class _TestLessonPageState extends State<TestLessonPage>
       'assets/ui/reading/badge_fill.webp',
       'assets/ui/reading/arch.webp',
       'assets/ui/test/trophy.webp',
-      'assets/ui/streak/lantern_lit.webp',
-      'assets/ui/streak/star_stage_1.webp',
-      'assets/ui/streak/star_stage_2.webp',
-      'assets/ui/streak/star_stage_3.webp',
-      'assets/ui/streak/star_stage_4.webp',
-      'assets/ui/streak/star_stage_5.webp',
+      streakIcon,
       'assets/ui/test/star_coin_gold.webp',
       'assets/ui/decor/mosque.webp',
     ];
@@ -3531,15 +3526,11 @@ class _StreakChip extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 textDirection: TextDirection.rtl,
                 children: [
-                  // «نور الاستمرار» (owner 2026-12-02): one eight-pointed
-                  // star that lights up a stage per right answer in a row
-                  // (2 → stage 2 … 5+ → stage 5, with rays).
+                  // Right answers in a row: the owner's gold chain (the
+                  // «سلسلة» of the bonus line), 2026-12-02.
                   Opacity(
                     opacity: ((t - 0.3) / 0.25).clamp(0.3, 1.0),
-                    child: Image.asset(
-                      streakStarAsset(streak),
-                      height: u * 4.0,
-                    ),
+                    child: Image.asset(streakIcon, height: u * 3.6),
                   ),
                   SizedBox(width: u * 0.8),
                   Text(
@@ -3614,8 +3605,8 @@ class _StreakBanner extends StatelessWidget {
         textDirection: TextDirection.rtl,
         children: [
           SizedBox(width: u * 2),
-          // «نور الاستمرار»: the owner's lit lantern (2026-12-02), with a
-          // warm glow and a gentle pulse.
+          // The owner's gold chain on a green / cream medallion (2026-12-02),
+          // with a warm glow and a gentle pulse.
           Transform.scale(
             scale: 1 + 0.05 * math.sin(t * math.pi * 6),
             child: DecoratedBox(
@@ -3628,10 +3619,7 @@ class _StreakBanner extends StatelessWidget {
                   ),
                 ],
               ),
-              child: Image.asset(
-                'assets/ui/streak/lantern_lit.webp',
-                height: u * 11.0,
-              ),
+              child: _StreakMedallion(u: u, p: p, d: u * 11.5),
             ),
           ),
           SizedBox(width: u * 2.8),
@@ -3641,15 +3629,6 @@ class _StreakBanner extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  'نور الاستمرار',
-                  textDirection: TextDirection.rtl,
-                  style: readex(
-                    u * 2.9,
-                    weight: 600,
-                    color: p.c(streakGold, streakGoldLight),
-                  ).copyWith(height: 1.2),
-                ),
                 Text(
                   '$streak إجابات متتالية',
                   textDirection: TextDirection.rtl,
@@ -3688,6 +3667,37 @@ class _StreakBanner extends StatelessWidget {
 const streakGold = Color(0xFFE2B75A);
 const streakGoldLight = Color(0xFFC9955A);
 
-/// Star of «نور الاستمرار» for [streak] right answers in a row (stages 1–5).
-String streakStarAsset(int streak) =>
-    'assets/ui/streak/star_stage_${streak.clamp(1, 5)}.webp';
+/// Icon of the right answers in a row (owner's sheet, 2026-12-02).
+const streakIcon = 'assets/ui/streak/icon_chain_link.webp';
+
+/// Medallion of the streak banner: a deep-green (light: cream) disc with a
+/// gold rim and the owner's gold chain.
+class _StreakMedallion extends StatelessWidget {
+  const _StreakMedallion({required this.u, required this.p, required this.d});
+
+  final double u;
+  final LessonPal p;
+  final double d;
+
+  @override
+  Widget build(BuildContext context) => Container(
+    width: d,
+    height: d,
+    alignment: Alignment.center,
+    decoration: BoxDecoration(
+      shape: BoxShape.circle,
+      gradient: RadialGradient(
+        center: const Alignment(0, -0.3),
+        colors: [
+          p.c(const Color(0xFF1E5A3E), const Color(0xFFFFF8EA)),
+          p.c(const Color(0xFF0B3325), const Color(0xFFF3DFB8)),
+        ],
+      ),
+      border: Border.all(
+        color: p.c(streakGold, streakGoldLight),
+        width: math.max(1.0, u * 0.45),
+      ),
+    ),
+    child: Image.asset(streakIcon, width: d * 0.62),
+  );
+}

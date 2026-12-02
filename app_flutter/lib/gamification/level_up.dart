@@ -10,7 +10,8 @@ import '../core/sounds.dart';
 import '../lessons/lesson_decor.dart';
 import '../lessons/reading_lesson_page.dart' show ReadMetrics;
 import '../lessons/test_lesson_page.dart'
-    show LessonButton, LessonBtnGlyph, LessonTone;
+    show LessonButton, LessonBtnGlyph;
+import '../lessons/lesson_widgets.dart' show LessonPill;
 import '../theme/rateel_theme.dart';
 import 'points.dart';
 
@@ -92,20 +93,20 @@ Future<void> showLevelUpIfAny(BuildContext context) async {
 /// Sizes in u (1u = 1 % of the height), measured on the references
 /// (1844×853): medal 30u wide centred at 21u, card 104u × 59u from 33u.
 class LevelUpMetrics {
-  static const medalW = 31.0;
-  static const medalTop = 5.0;
+  static const medalW = 35.0;
+  static const medalTop = 3.2;
   static const raysCy = 22.0;
   static const raysR = 62.0;
   static const cardW = 104.0;
   static const cardTop = 33.0;
   static const cardH = 59.0;
   static const cardRadius = 4.6;
-  static const titleCy = 11.6; // from the card top
-  static const titleSize = 7.4;
-  static const levelCy = 20.0;
-  static const levelSize = 5.0;
-  static const lineCy = 26.6;
-  static const lineSize = 3.6;
+  static const titleCy = 12.2; // from the card top
+  static const titleSize = 8.2;
+  static const levelCy = 21.0;
+  static const levelSize = 5.3;
+  static const lineCy = 27.6;
+  static const lineSize = 3.8;
   static const mosqueW = 60.0;
   static const mosqueH = 12.5;
   static const mosqueBottom = 17.2; // from the card bottom
@@ -350,13 +351,16 @@ class _LevelUpOverlayState extends State<LevelUpOverlay>
                     SizedBox(width: u * _M.buttonGap),
                     SizedBox(
                       width: u * _M.viewW,
-                      child: LessonButton(
+                      // Outlined, as the reference: the app's glass pill
+                      // («تخطي»), cream in the light theme.
+                      child: LessonPill(
                         u: u,
-                        p: p,
                         label: 'عرض المستوى',
-                        glyph: LessonBtnGlyph.none,
-                        tone: LessonTone.green,
+                        glyph: null,
+                        light: p.t,
+                        cream: true,
                         height: _M.buttonH,
+                        fontSize: 4.4,
                         onTap: () => _close(true),
                       ),
                     ),

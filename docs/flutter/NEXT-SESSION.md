@@ -6,6 +6,7 @@ Screens page https://claude.ai/artifact/H2CX31GUyV2RbLTw4gvoyJ round 5 (doc **`a
 owner generates P1–P4 with ChatGPT (level-up celebration, new flame); listening review approved. No APK until the owner asks. New question types → bank stream (`next-steps/question-bank.md`).
 
 **Done after r5:** level-up celebration and «نور الاستمرار» built from the owner's ChatGPT images (captures `next-steps/screens-r6/`).
+**Then (owner's notes):** lantern = days streak on 03, chain = answers streak, level-up waiting for P5 (skyline strip).
 **Next.** Owner's verdict on them (send captures **in the chat**: the owner cannot download from the page); captures dark + light on the page; APK only when asked. Questions for the owner only on the stream page.
 
 ## Prompt to start the next session
