@@ -37,17 +37,17 @@
   "doc": "answers/r12",
   "md": "docs/flutter/next-steps/screens.md",
   "intro": [
-   "Il filone <b>attivo</b>: le schermate. <b>Giro 11:</b> splash con il battito approvato ✓. Selezione nel chiaro «troppo forte o meno spesso»: ora è <b>sottile e più chiara (A)</b>; qui sotto anche B (sottile, colore di prima) e C (quella di prima) per confronto. Scegli quale tenere.",
-   "Branch <code>claude/rateel-flutter-screens-a9mtd3</code>. PR e APK quando li chiedi."
+   "Il filone <b>attivo</b>: le schermate. <b>Giro 12:</b> selezione A approvata; splash con il battito approvato. <b>PR #110 unita in master</b> e <b>APK 1.0.904</b> mandato in chat. Per le schermate non resta niente da fare adesso: solo le cose «più avanti» qui sotto.",
+   "Prossimo passo: scegliere il filone successivo."
   ],
   "stats": [
    [
-    "2",
-    "piccoli lavori fatti (1 e 3)"
+    "0",
+    "PR aperte (#110 unita)"
    ],
    [
-    "1",
-    "verdetto: selezione A, B o C"
+    "1.0.904",
+    "APK mandato in chat"
    ],
    [
     "128",
@@ -55,7 +55,7 @@
    ],
    [
     "0",
-    "APK finché non lo chiedi"
+    "domande aperte"
    ]
   ],
   "tasks": [
@@ -64,24 +64,24 @@
     [
      [
       "d",
-      "Splash: il logo batte due volte (approvato)",
-      "giro 11"
+      "Splash: il logo batte due volte",
+      "approvato"
      ],
      [
       "d",
-      "Selezione nel chiaro: bordo sottile, rame più chiaro, alone leggero (A)",
-      "catture qui sotto"
+      "Selezione nel chiaro: bordo sottile, rame più chiaro (A)",
+      "approvato"
+     ],
+     [
+      "d",
+      "PR #110 unita, APK 1.0.904",
+      "in chat"
      ]
     ]
    ],
    [
     "Aspetta te",
     [
-     [
-      "w",
-      "Scegliere A, B o C per la selezione",
-      "domanda 1"
-     ],
      [
       "w",
       "Dati per i segnaposto: e-mail, link dello store",
@@ -94,7 +94,7 @@
     [
      [
       "y",
-      "PR e unione quando lo chiedi; APK quando lo chiedi",
+      "Scegliere il filone successivo (pubblicazione, tablet, video, banca)",
       ""
      ]
     ]
@@ -115,60 +115,7 @@
     ]
    ]
   ],
-  "qs": [
-   {
-    "id": "selector3",
-    "sec": "Verdetto",
-    "t": "1. Selezione nel chiaro: quale bordo?",
-    "gallery": true,
-    "shots": [
-     {
-      "src": "r12/1-27-varianti.jpg",
-      "cap": "27: A sottile e più chiaro (nuovo) · B sottile, colore di prima · C giro 11"
-     },
-     {
-      "src": "r12/1-cert-varianti.jpg",
-      "cap": "Attestati: A · B · C"
-     },
-     {
-      "src": "r12/1-27-A-chiaro.jpg",
-      "cap": "27 chiaro intero con A"
-     },
-     {
-      "src": "r12/1-cert-A-chiaro.jpg",
-      "cap": "Attestati chiaro interi con A"
-     }
-    ],
-    "cosa": "Avevi detto «troppo forte o meno spesso». A: bordo spesso poco più della metà, rame più chiaro, alone dimezzato (ora nell'app). B: stesso spessore sottile ma il rame scuro di prima, alone un po' più forte. C: quello del giro 11. Lo scuro non cambia.",
-    "perche": "La tessera scelta deve vedersi, senza pesare sulla pagina.",
-    "o": [
-     [
-      "A",
-      "A · sottile e più chiaro",
-      "",
-      1
-     ],
-     [
-      "B",
-      "B · sottile, rame scuro",
-      "",
-      0
-     ],
-     [
-      "C",
-      "C · come il giro 11",
-      "",
-      0
-     ],
-     [
-      "other",
-      "Altro (scrivi nella nota)",
-      "",
-      0
-     ]
-    ]
-   }
-  ],
+  "qs": [],
   "prompts": [],
   "promptsTitle": "Prompt per ChatGPT",
   "promptsLead": "Le immagini da allegare te le ho mandate anche in chat."
