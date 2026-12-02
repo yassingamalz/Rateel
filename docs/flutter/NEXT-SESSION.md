@@ -25,6 +25,12 @@ the attachments sent). **Next:** when the owner sends the images, plan per scree
 R5 glossary → R6 mistakes → R7 placement → R8 rate), «sì» before building; question types in 10 (matching, tap the verse, then
 playful ones) need their own plan.
 
+**2026-12-02, night.** Missing screens built from the app's pieces and approved: offline 07, about (placeholders contact / rate),
+rate popup, mistakes review (31), certificates (page + certificate drawn in code after the owner's template, logo, green stamp,
+mixed Ruqaa / Amiri lettering, PDF download), placement test (no stars). APK 1.0.903 sent; owner to test the PDF download and the
+light selector colour (BACKLOG). **Next:** rules glossary (last missing screen), then question types in 10 (matching, tap the
+verse, playful ones), listening mistakes in the review. All on PR #107 (merge after the owner's phone check).
+
 ## Prompt to start the next session
 ```
 Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
