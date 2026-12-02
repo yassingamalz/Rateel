@@ -3530,7 +3530,11 @@ class _StreakChip extends StatelessWidget {
                   // «سلسلة» of the bonus line), 2026-12-02.
                   Opacity(
                     opacity: ((t - 0.3) / 0.25).clamp(0.3, 1.0),
-                    child: Image.asset(streakIconFor(streak), height: u * 3.6),
+                    child: streakIconImage(
+                      p,
+                      streakIconFor(streak),
+                      height: u * 3.6,
+                    ),
                   ),
                   SizedBox(width: u * 0.8),
                   Text(
@@ -3683,6 +3687,25 @@ const streakIcons = [
   'assets/ui/streak/icon_laurel_star.webp',
 ];
 
+/// The pale gold icons get deeper in the light theme (owner r8: «fammi
+/// vedere anche per il tema chiaro»: they faded on cream).
+Widget streakIconImage(
+  LessonPal p,
+  String asset, {
+  double? width,
+  double? height,
+}) {
+  final img = Image.asset(asset, width: width, height: height);
+  if (p.t <= 0) return img;
+  return ColorFiltered(
+    colorFilter: ColorFilter.mode(
+      Color.lerp(Colors.white, const Color(0xFFD99A2E), p.t)!,
+      BlendMode.modulate,
+    ),
+    child: img,
+  );
+}
+
 String streakIconFor(int streak) =>
     streakIcons[(streak - 2).clamp(0, streakIcons.length - 1)];
 
@@ -3712,8 +3735,8 @@ class _StreakMedallion extends StatelessWidget {
       gradient: RadialGradient(
         center: const Alignment(0, -0.3),
         colors: [
-          p.c(const Color(0xFF1E5A3E), const Color(0xFFFFF8EA)),
-          p.c(const Color(0xFF0B3325), const Color(0xFFF3DFB8)),
+          p.c(const Color(0xFF1E5A3E), const Color(0xFFFFF6E2)),
+          p.c(const Color(0xFF0B3325), const Color(0xFFEFD7A6)),
         ],
       ),
       border: Border.all(
@@ -3721,6 +3744,6 @@ class _StreakMedallion extends StatelessWidget {
         width: math.max(1.0, u * 0.45),
       ),
     ),
-    child: Image.asset(icon, width: d * 0.62),
+    child: streakIconImage(p, icon, width: d * 0.62),
   );
 }

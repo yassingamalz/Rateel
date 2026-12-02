@@ -34,11 +34,11 @@
  "screens": {
   "title": "Rateel schermate",
   "h1": "schermate",
-  "doc": "answers/r8",
+  "doc": "answers/r9",
   "md": "docs/flutter/next-steps/screens.md",
   "intro": [
-   "Il filone <b>attivo</b>: le schermate. <b>Applicato:</b> le tue note del giro 7 (lanterna con più spazio, arabo dei giorni corretto: «يوم واحد، يومان، 3 أيام…», icone che cambiano con le risposte di fila) e quelle in chat: la lanterna si illumina di più con i giorni, la medaglia davanti alla card con l'ombra, testi e pulsanti misurati sul riferimento, niente punto esclamativo in «مستوى جديد».",
-   "Rispondi qui sotto; le stesse catture te le mando anche in chat. APK solo quando lo chiedi."
+   "Il filone <b>attivo</b>: le schermate. <b>Giro 8 applicato:</b> lanterna, festa del livello e icone delle risposte approvate; nel chiaro le icone erano troppo pallide sul crema: ora sono più calde e si leggono (sotto). APK quando lo chiedi.",
+   "Restano i piccoli lavori «più avanti»: dimmi qui sotto quali fare adesso."
   ],
   "stats": [
    [
@@ -46,12 +46,12 @@
     "PR aperte da unire in ordine: #107 → #108 → #109"
    ],
    [
-    "3",
-    "cose da giudicare: lanterna, festa del livello, icone delle risposte"
+    "1",
+    "cosa da giudicare: icone nel chiaro"
    ],
    [
-    "128",
-    "test automatici che passano"
+    "7",
+    "piccoli lavori rimasti da scegliere"
    ],
    [
     "0",
@@ -70,27 +70,17 @@
      [
       "d",
       "Correzioni della prova sul telefono, ripasso con l'ascolto",
-      "PR #109, approvate"
+      "PR #109"
      ],
      [
       "d",
-      "Risposte di fila: icone che cambiano (catena, stelle, stella cadente, alloro)",
-      "approvato in chat"
+      "Lanterna «نور الاستمرار», festa del livello, icone delle risposte",
+      "approvati (giro 8)"
      ],
      [
       "d",
-      "Lanterna «نور الاستمرار»: si accende e brilla di più con i giorni",
+      "Icone delle risposte più leggibili nel chiaro",
       "da giudicare"
-     ],
-     [
-      "d",
-      "Festa del livello: medaglia davanti, posizioni, testi e pulsanti come il riferimento",
-      "da giudicare"
-     ],
-     [
-      "d",
-      "Tutte le tue immagini nella libreria comune",
-      "ASSETS.md"
      ]
     ]
    ],
@@ -99,18 +89,18 @@
     [
      [
       "w",
-      "Giudizio su lanterna e festa del livello",
-      "domande 1–2"
+      "Icone nel chiaro",
+      "domanda 1"
+     ],
+     [
+      "w",
+      "Quali piccoli lavori fare adesso",
+      "domanda 2"
      ],
      [
       "w",
       "Unire le PR in ordine: #107, #108, #109",
       ""
-     ],
-     [
-      "w",
-      "Dirmi quando vuoi l'APK",
-      "domanda 3"
      ]
     ]
    ],
@@ -119,7 +109,7 @@
     [
      [
       "y",
-      "Correzioni dopo il tuo giudizio",
+      "I piccoli lavori che scegli",
       ""
      ],
      [
@@ -157,64 +147,17 @@
   ],
   "qs": [
    {
-    "id": "lantern2",
+    "id": "iconslight",
     "sec": "Da giudicare",
-    "t": "La lanterna «نور الاستمرار» ora va bene?",
-    "gallery": true,
+    "t": "Le icone delle risposte di fila nel tema chiaro",
     "shots": [
      {
-      "src": "r8/lanterna-scuro.jpg",
-      "cap": "0, 1, 3, 7 giorni: si accende dal basso, l'alone e la luce crescono"
-     },
-     {
-      "src": "r8/lanterna-chiaro.jpg",
-      "cap": "Chiaro: 1 e 7 giorni"
+      "src": "r8/risposte-variazioni-chiaro.jpg",
+      "cap": "Chiaro: banner (sinistra) e chip (destra) con 2, 3, 4, 5 risposte di fila"
      }
     ],
-    "cosa": "Stessa misura e stesso posto. A ogni giorno di fila la lanterna accesa si scopre dal basso (piena a 7), dietro il vetro c'è un alone caldo che si allarga e il vetro diventa più luminoso. Più spazio dal bordo della capsula; arabo corretto: «يوم واحد»، «يومان»، «3 أيام»… «11 يومًا».",
-    "perche": "È la luce della costanza: deve vedersi che cresce.",
-    "o": [
-     [
-      "ok",
-      "Va bene così",
-      "",
-      1
-     ],
-     [
-      "more",
-      "Ancora più luce / effetto (nota)"
-     ],
-     [
-      "fix",
-      "Da correggere (nota)"
-     ]
-    ]
-   },
-   {
-    "id": "levelup3",
-    "sec": "Da giudicare",
-    "t": "La festa del livello ora va bene?",
-    "gallery": true,
-    "shots": [
-     {
-      "src": "r8/livello-telefono-scuro.jpg",
-      "cap": "Misura telefono, scuro"
-     },
-     {
-      "src": "r8/livello-telefono-chiaro.jpg",
-      "cap": "Misura telefono, chiaro"
-     },
-     {
-      "src": "r8/livello-rif-app-scuro.jpg",
-      "cap": "Riferimento sopra, app sotto (scuro)"
-     },
-     {
-      "src": "r8/livello-rif-app-chiaro.jpg",
-      "cap": "Riferimento sopra, app sotto (chiaro)"
-     }
-    ],
-    "cosa": "Posizioni misurate sul riferimento: medaglia davanti alla card con l'ombra, luci dal centro della medaglia, testi più vicini al riferimento («مستوى جديد» senza punto esclamativo), «عرض المستوى» a contorno senza bagliore, «متابعة» giallo acceso nel chiaro. Appare solo sulla pagina delle lezioni.",
-    "perche": "Lo spunto come fatto o correggo ancora.",
+    "cosa": "Sul crema l'oro chiaro delle icone spariva (la coda della stella cadente non si vedeva). Ora nel solo tema chiaro le icone sono un oro più caldo e il disco del medaglione un crema più profondo; lo scuro non cambia.",
+    "perche": "Le hai chieste nel chiaro: le confermi o le correggo.",
     "o": [
      [
       "ok",
@@ -229,47 +172,41 @@
     ]
    },
    {
-    "id": "variations",
-    "sec": "Da giudicare",
-    "t": "Le icone delle risposte di fila (già approvate in chat)",
-    "shots": [
-     {
-      "src": "r8/risposte-variazioni.jpg",
-      "cap": "2 catena, 3 stelle che crescono, 4 stella cadente, 5+ stella nell'alloro"
-     }
-    ],
-    "cosa": "Mi hai detto in chat che va bene: la lascio così. Se vuoi cambiare l'ordine o un'icona, scrivilo nella nota.",
-    "perche": "Solo per conferma.",
-    "o": [
-     [
-      "ok",
-      "Va bene così",
-      "",
-      1
-     ],
-     [
-      "fix",
-      "Cambia (nota)"
-     ]
-    ]
-   },
-   {
-    "id": "apk2",
-    "sec": "APK",
-    "t": "Vuoi l'APK adesso?",
+    "id": "leftovers",
+    "sec": "Piccoli lavori rimasti",
+    "t": "Quali piccoli lavori faccio adesso?",
+    "multi": true,
     "shots": [],
-    "cosa": "L'APK conterrebbe tutto: correzioni della prova sul telefono, ripasso con l'ascolto, lanterna, icone delle risposte, festa del livello.",
-    "perche": "Lo preparo solo quando lo chiedi tu.",
+    "cosa": "Dal backlog delle schermate restano: (1) colore della selezione nel chiaro (27, attestati), che dovevi provare sul telefono; (2) interruttore «luce parola» della 22 nelle impostazioni; (3) battito del logo nello splash (01); (4) icona del regalo nella 13; (5) pannello marrone della 14 nel chiaro; (6) icona cuffie della barra laterale in SVG (serve il prompt N1); (7) segnaposto e-mail e link dello store (servono i tuoi dati).",
+    "perche": "Sono piccoli: li faccio nell'ordine che scegli, ognuno con le catture prima dell'APK.",
     "o": [
      [
-      "now",
-      "Sì, preparalo"
+      "selector",
+      "Colore della selezione nel chiaro"
      ],
      [
-      "later",
-      "Non ancora",
-      "",
-      1
+      "wordlight",
+      "Interruttore «luce parola» (22)"
+     ],
+     [
+      "splash",
+      "Battito del logo nello splash"
+     ],
+     [
+      "gift",
+      "Icona del regalo (13)"
+     ],
+     [
+      "panel14",
+      "Pannello della 14 nel chiaro"
+     ],
+     [
+      "rail",
+      "Cuffie della barra in SVG (prompt N1)"
+     ],
+     [
+      "placeholders",
+      "Segnaposto e-mail / store (scrivili nella nota)"
      ]
     ]
    }
