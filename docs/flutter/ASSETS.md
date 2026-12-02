@@ -158,7 +158,7 @@ background). Cleaned: magenta keyed out with colour unmixing, alpha < 12% cleare
 |---|---|---|---|
 | `ui/coming_soon/quran_emblem.webp` | `01_quran_emblem.png` (E1), tone **B** (owner 2026-11-25: gold saturation ×1.3 value ×0.86, green value ×0.72, cream ×0.96) | big emblem above the title | 549×640; `02_quran_emblem_alternative.png` kept as a spare (almost identical) |
 | `ui/coming_soon/badge_frame.webp` | `03_empty_gold_frame.png` (E2) | lobed gold frame of the 4 feature badges | 296×320, filled with #06352A |
-| `ui/coming_soon/glyph_headphones.webp` | `04_headphones.png` (E3) | دروس صوتية | cream glyph, 256 px |
+| `ui/coming_soon/glyph_headphones.webp` | `04_headphones.png` (E3) | دروس صوتية; **since 2026-12-02 also** the 12 practice challenge and the rail item «التدريب» (tinted like the SVGs, 0.72 of the icon box tall, until a headphones SVG exists) | cream glyph, 256 px |
 | `ui/coming_soon/glyph_group.webp` | `05_group.png` (E4) | جلسات جماعية | cream glyph, 256 px |
 | `ui/coming_soon/glyph_certificate.webp` | `06_certificate_seal.png` (E5) | شهادات إتمام | cream seal, green check, 256 px |
 | `ui/coming_soon/glyph_microphone.webp` | `07_microphone.png` (E6) | تدريب النطق | cream glyph, 256 px; its base is tilted by about 1° |
@@ -401,3 +401,5 @@ Sources `docs/design-assets/icons-white/flat-one-colour/` (originals, `clean/` f
 | `ui/glyphs/flat/star.webp`, `book.webp`, `rosette.webp`, `flame.webp` | I2 | 29 stat tiles, all `p.gold` | replace `glyphs/star.svg`, `open_book.webp`, `rank_rosette.webp`, `icons/flame_gold_04.webp` there (kept for other screens) |
 | `ui/course_art/emblem/course_13..15.webp` | `course-art-new-2026-11-30/magenta-v2/` (owner's ChatGPT, prompts N13–N15; rasm + hifz on one sheet, split at the gap) | new courses لام التعريف / رسم المصحف / حفظ القرآن الكريم | magenta keyed with `lesson-production:scripts/assets/key-magenta.py`, trimmed, 320 px WebP; the first transparent set (white haze) is kept in the same folder, not used |
 | `ui/course_art/emblem/course_01..12.webp` (2026-11-30) | `course-art-2026-11-30/course-icons-bevel/` (owner's ChatGPT, regenerated set) | courses 1–12 card art | replaces the old emblem sheet cut (checkerboard, grainy swooshes); trimmed, 320 px WebP; spare flat set in `course-art-2026-11-30/illustrated-2d/` |
+| `ui/video/offline_icon.webp` | made by Claude (2026-12-02) from `ui/video/unavailable_icon.webp`: wifi arcs in the same cream-gold gradient + the same gold «!» badge, same 512×399 canvas | 07 offline state | replaceable by an owner asset |
+| `fonts/ArefRuqaa-{Regular,Bold}.ttf`, `fonts/Amiri-{Regular,Bold}.ttf` | google/fonts (OFL), 2026-12-02 | certificate lettering (`CertFont`) | owner: «più stylish» |

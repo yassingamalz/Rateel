@@ -14,6 +14,7 @@ import '../lessons/reading_data.dart' show readingLight;
 import '../lessons/test_data.dart';
 import '../lessons/test_lesson_page.dart';
 import '../units/unit_data.dart';
+import 'mistakes_store.dart';
 import 'practice_store.dart';
 import '../gamification/points.dart';
 
@@ -34,6 +35,19 @@ const practiceTotal =
 /// Review aid: `?practicePart=1|2` starts the session at its second / third
 /// part; `?practiceSession=1` opens the session on start.
 int practiceStartPart = 0;
+
+/// Review aid `?mistakes=3`: that many test questions are made mistakes, so
+/// that the 31 tile «أخطاء» and the session part show.
+int practiceSeedMistakes = 0;
+
+/// Seeds [practiceSeedMistakes] mistakes from the test pool (review only).
+Future<void> seedPracticeMistakes() async {
+  final n = practiceSeedMistakes;
+  if (n <= 0) return;
+  final tests = await _pool(LessonType.test, TestContent.load);
+  final tq = [for (final c in tests) ...c.questions];
+  MistakesStore.debugSeed(tq.take(n).toList());
+}
 
 Route<bool> practiceSessionRoute() =>
     lessonRoute<bool>((context) => const _SessionHost());
@@ -74,10 +88,13 @@ List<E> _pick<E>(List<E> from, int n, math.Random r) =>
     (List.of(from)..shuffle(r)).take(n).toList();
 
 class _Plan {
-  _Plan(this.listen, this.test, this.read);
+  _Plan(this.listen, this.test, this.mistakes, this.read);
 
   final ListenContent? listen;
   final TestContent? test;
+
+  /// Mistakes review (2026-12-02): up to 3 questions answered wrong before.
+  final TestContent? mistakes;
   final ListenContent? read;
 }
 
@@ -121,7 +138,16 @@ Future<_Plan> _plan() async {
       steps: _pick(c.steps, practiceAyat, r),
     );
   }
-  return _Plan(listen, test, read);
+  final wrong = MistakesStore.session();
+  final mistakes = wrong.isEmpty
+      ? null
+      : TestContent(
+          title: 'تدريب اليوم',
+          description: 'أسئلة أخطأت فيها من قبل',
+          passingScore: 0,
+          questions: wrong,
+        );
+  return _Plan(listen, test, mistakes, read);
 }
 
 class _SessionHost extends StatefulWidget {
@@ -134,6 +160,8 @@ class _SessionHost extends StatefulWidget {
 class _SessionHostState extends State<_SessionHost> {
   final _shell = GlobalKey<LessonShellState>();
   int _step = 0;
+  // Steps of today's session: the fixed 9 plus the mistakes.
+  int _total = practiceTotal;
   bool _left = false;
 
   @override
@@ -160,6 +188,8 @@ class _SessionHostState extends State<_SessionHost> {
   Future<void> _run() async {
     final plan = await _plan();
     if (!mounted) return;
+    final steps = practiceTotal + (plan.mistakes?.questions.length ?? 0);
+    setState(() => _total = steps);
     const placeholder = Lesson(
       id: 'daily-practice',
       title: 'تدريب اليوم',
@@ -169,12 +199,18 @@ class _SessionHostState extends State<_SessionHost> {
     );
     final parts = <(PracticePart, Widget Function(PracticePart))>[];
     var offset = 0;
-    void add(int n, ListenContent? l, TestContent? t, bool test) {
+    void add(
+      int n,
+      ListenContent? l,
+      TestContent? t,
+      bool test, {
+      String title = 'تدريب اليوم',
+    }) {
       if (l == null && t == null) return;
       final part = PracticePart(
         offset: offset,
-        total: practiceTotal,
-        title: 'تدريب اليوم',
+        total: steps,
+        title: title,
         listen: l,
         test: t,
       );
@@ -194,6 +230,14 @@ class _SessionHostState extends State<_SessionHost> {
 
     add(plan.listen?.questions.length ?? 0, plan.listen, null, false);
     add(plan.test?.questions.length ?? 0, null, plan.test, true);
+    // The mistakes part says what it is in its header (2026-12-02).
+    add(
+      plan.mistakes?.questions.length ?? 0,
+      null,
+      plan.mistakes,
+      true,
+      title: 'مراجعة الأخطاء',
+    );
     add(plan.read?.steps.length ?? 0, plan.read, null, false);
     if (parts.isEmpty) {
       _leave(false);
@@ -211,7 +255,7 @@ class _SessionHostState extends State<_SessionHost> {
           return;
         }
       }
-      setState(() => _step = practiceTotal);
+      setState(() => _step = steps);
       await _shell.currentState?.celebrate();
       // Questions only (the ayat are read, not scored).
       var right = 0, total = 0, points = 0;
@@ -249,7 +293,7 @@ class _SessionHostState extends State<_SessionHost> {
       return LessonShell(
         key: _shell,
         step: _step,
-        total: practiceTotal,
+        total: _total,
         light: p.t,
         onBack: () => _leave(false),
         onRestart: () {},

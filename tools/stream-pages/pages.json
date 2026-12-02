@@ -34,28 +34,28 @@
  "screens": {
   "title": "Rateel schermate",
   "h1": "schermate",
-  "doc": "answers/r1",
+  "doc": "answers/r2",
   "md": "docs/flutter/next-steps/screens.md",
   "intro": [
-   "Il filone <b>attivo</b>: le schermate rimaste «per il futuro» le facciamo adesso. Qui vedi cosa manca, i riferimenti e le scelte da fare. Per ogni schermata: piano con le immagini, il tuo «sì», poi il lavoro visivo; il critic solo se lo chiedi.",
-   "Le PR #102, #105, #104 e #100 sono unite in master (1 dicembre)."
+   "Il filone <b>attivo</b>: le schermate che <b>mancano</b>. Le tue risposte del 2 dicembre sono applicate (sotto restano visibili).",
+   "<b>Fatto:</b> 09 nel branch con la sfida 12 → 09 e la medaglia M09, PR <b>#107</b> (da unire dopo la tua prova sul telefono); profilo «—»; cuffie nella 12 e nella barra. <b>Adesso tocca a te:</b> generare con ChatGPT i riferimenti delle schermate nuove (prompt in chat e in <code>docs/flutter/prompts/missing-screens/</code>). Poi piano per ognuna e il tuo «sì»."
   ],
   "stats": [
    [
-    "24",
-    "schermate approvate in master, scuro e chiaro"
-   ],
-   [
     "1",
-    "schermata fatta e da provare: la 09"
+    "PR aperta: #107 (09 + correzioni)"
    ],
    [
     "7",
-    "schermate della lezione guidata 15–21 da fare"
+    "schermate nuove da fare: senza rete, attestati, informazioni, glossario, ripasso errori, test di livello, voto"
    ],
    [
-    "≈ 470",
-    "domande della banca con tipi che l'app non sa ancora mostrare"
+    "8",
+    "prompt ChatGPT da generare (7 schermate + icona cuffie)"
+   ],
+   [
+    "2",
+    "rimandate: Corano, download"
    ]
   ],
   "tasks": [
@@ -64,187 +64,459 @@
     [
      [
       "d",
-      "01–08, 10–14, 22–25, 27–31: approvate, scuro e chiaro",
+      "09 nel branch, sfida 12 → 09 (E5), medaglia M09",
+      "PR #107"
+     ],
+     [
+      "d",
+      "Profilo: posto «—»",
       ""
      ],
      [
       "d",
-      "26 punti: dentro la 13",
-      ""
+      "Cuffie nella sfida della 12 e nella barra laterale",
+      "icona SVG definitiva: prompt N1"
      ],
      [
       "d",
-      "09 recitazione, sul branch flutter/09-on-102",
-      "APK mandato"
+      "Prompt ChatGPT dei riferimenti",
+      "R1–R8, N1"
      ]
     ]
    ],
    [
-    "Da fare adesso",
+    "Aspetta te",
     [
      [
       "w",
-      "09: tua prova sul telefono",
-      "poi PR, sfida 12 → 09, medaglia M09"
+      "09: prova sul telefono, poi unisci la PR #107",
+      ""
      ],
      [
-      "y",
-      "15–21 lezione guidata (7 schermate)",
-      "domande 2–3"
+      "w",
+      "Riferimenti ChatGPT: R1 senza rete, R2–R3 attestati, R4 informazioni",
+      "prima queste"
      ],
      [
-      "y",
-      "Tipi di domanda nuovi nella 10",
-      "domanda 4"
+      "w",
+      "R5 glossario, R6 ripasso errori, R7 test di livello, R8 voto",
+      ""
      ],
      [
-      "y",
-      "Stati senza rete ed errori",
-      "domanda 5"
-     ],
-     [
-      "y",
-      "Schermate nuove da introdurre",
-      "domanda 6"
+      "w",
+      "N1 icona cuffie SVG",
+      ""
      ]
     ]
    ],
    [
-    "Resti piccoli",
+    "Poi (io)",
     [
      [
       "y",
-      "Interruttore «luce della parola» della 22 nelle impostazioni",
+      "Piano di ogni schermata con le tue immagini, poi il tuo «sì»",
       ""
      ],
      [
       "y",
-      "Avvio a «battito»: il logo pulsa due volte",
-      ""
-     ],
+      "Tipi di domanda nella 10: abbinamento e «tocca il versetto», poi altri giocosi",
+      "piano con le schermate della 10"
+     ]
+    ]
+   ],
+   [
+    "Più avanti",
+    [
      [
-      "y",
-      "Icona regalo della 13; pannello 14 marrone nel chiaro",
+      "l",
+      "Lettore del Corano (la voce resta «in arrivo»)",
       ""
      ],
      [
       "l",
-      "Ridisegno 11 / 27",
-      "quando lo dici tu"
+      "Download per l'uso senza rete",
+      ""
+     ],
+     [
+      "l",
+      "15–21 lezione guidata",
+      "futuro lontano"
      ]
     ]
    ]
   ],
   "qs": [
    {
-    "id": "order",
-    "sec": "Ordine",
-    "t": "In che ordine facciamo le schermate?",
+    "id": "r09",
+    "sec": "09 recitazione",
+    "t": "La 09 sul telefono: com'è andata?",
     "shots": [
      {
-      "src": "shots7/09d.jpg",
-      "cap": "09 recitazione: è già fatta, aspetta la tua prova"
+      "src": "cmp/09.jpg",
+      "cap": "09: riferimento (sinistra) | app (destra), scuro e chiaro"
      }
     ],
-    "cosa": "Propongo: prima chiudere la 09 (è quasi finita), poi la lezione guidata 15–21, poi i tipi di domanda nuovi nella 10, poi gli stati senza rete e i resti piccoli; il ridisegno di 11 / 27 per ultimo.",
-    "perche": "La 09 sblocca la sfida della 12 e la medaglia M09; la lezione guidata è la parte più grande e cambia il modo di studiare.",
+    "cosa": "La 09 è fatta sul branch flutter/09-on-102 e l'APK «1.0.741-09-recitazione» te l'ho mandato. Manca il tuo giudizio dal telefono: registrazione, riascolto, il lettore che recita il versetto.",
+    "perche": "Con il tuo sì apro la PR, collego la sfida «recitazione» della 12 alla 09 (oggi apre «in arrivo») e faccio muovere la medaglia M09.",
     "o": [
      [
-      "prop",
-      "09 → lezione guidata → tipi di domanda → stati → resti → 11 / 27",
+      "ok",
+      "Va bene: apri la PR e collega 12 e M09",
       "",
       1
      ],
      [
-      "guided",
-      "Prima la lezione guidata, la 09 dopo la mia prova"
+      "fix",
+      "Ci sono cose da correggere (scrivile nella nota)"
      ],
      [
-      "types",
-      "Prima i tipi di domanda nella 10"
+      "notyet",
+      "Non l'ho ancora provata"
      ]
     ]
    },
    {
-    "id": "guided",
-    "sec": "Lezione guidata 15–21",
-    "t": "La lezione guidata come «lettore» dei copioni delle 66 lezioni?",
-    "gallery": true,
+    "id": "cert",
+    "sec": "Schermate mancanti",
+    "t": "Attestati (voce «الشهادات» del menu)",
     "shots": [
      {
-      "src": "img/15.jpg",
-      "cap": "15 inizio"
-     },
-     {
-      "src": "img/16.jpg",
-      "cap": "16 concetto"
-     },
-     {
-      "src": "img/17.jpg",
-      "cap": "17 definizione"
-     },
-     {
-      "src": "img/18.jpg",
-      "cap": "18 quiz"
-     },
-     {
-      "src": "img/19.jpg",
-      "cap": "19 confronto"
-     },
-     {
-      "src": "img/20.jpg",
-      "cap": "20 ascolto del versetto"
-     },
-     {
-      "src": "img/21.jpg",
-      "cap": "21 riepilogo"
+      "src": "new/04.jpg",
+      "cap": "Menu: «الشهادات» apre oggi «in arrivo»",
+      "box": [
+       67,
+       71,
+       31,
+       13
+      ]
      }
     ],
-    "cosa": "I 7 riferimenti (scorri a destra) hanno gli stessi passi dei 66 copioni dei video: inizio, definizione, punti, confronto, ascolto, quiz, riepilogo. Propongo una sola schermata-lettore che legge quei copioni e li mostra passo per passo: chi studia tocca «متابعة», ascolta il versetto e risponde davvero al quiz. Ogni lezione avrebbe così due versioni dalla stessa fonte: il video e la lezione guidata.",
-    "perche": "Niente contenuti scritti due volte; le correzioni dell'insegnante valgono per il video e per la lezione guidata insieme.",
+    "cosa": "Oggi la voce apre la 14 «in arrivo», che promette «شهادات إتمام». Proposta: una pagina con un attestato per ogni corso completato (bloccato finché il corso non è finito), con il nome scelto nella 30, la data e il punteggio; si può salvare come immagine e condividere. Per il disegno dell'attestato scrivo i prompt, le immagini le fai tu.",
+    "perche": "È una voce del menu principale: oggi chi la tocca trova una pagina vuota. Dà anche un traguardo concreto alla fine di ogni corso.",
     "o": [
      [
-      "player",
-      "Sì, un lettore dei 66 copioni",
+      "now",
+      "Fai adesso",
       "",
       1
-     ],
-     [
-      "own",
-      "No, contenuti scritti apposta per la lezione guidata"
      ],
      [
       "later",
-      "La lezione guidata ancora più avanti"
+      "Più avanti",
+      "",
+      0
+     ],
+     [
+      "no",
+      "Non serve",
+      "",
+      0
      ]
     ]
    },
    {
-    "id": "gstyle",
-    "sec": "Lezione guidata 15–21",
-    "t": "Riferimenti visivi della lezione guidata",
+    "id": "quran",
+    "sec": "Schermate mancanti",
+    "t": "Lettore del Corano (voce «القرآن» del menu)",
     "shots": [
      {
-      "src": "img/18.jpg",
-      "cap": "Riferimento 18 quiz (stile «glassy», come quelli già usati per l'app)"
+      "src": "new/04.jpg",
+      "cap": "Menu: «القرآن» apre oggi «in arrivo»",
+      "box": [
+       67,
+       26,
+       31,
+       13
+      ]
      }
     ],
-    "cosa": "Questi riferimenti sono della stessa serie ChatGPT delle altre schermate dell'app: servono solo per la disposizione, colori e caratteri restano quelli dell'app (barra 02, pannelli ad arco, oro). C'è anche una variante «flat» sul branch lesson-production. Posso partire da questi o scrivere prompt nuovi con le schermate di oggi dell'app.",
-    "perche": "Decide se servono immagini nuove prima del piano.",
+    "cosa": "Oggi la voce apre la 14. Proposta: elenco delle sure, poi la sura con i colori del tajwīd (la ruota dei colori già decisa), tocco su una parola = nome della regola con la spiegazione breve, ascolto con il recitatore scelto nelle impostazioni (come la 22). Servono il testo con i segni del tajwīd e l'audio in streaming: è il lavoro più grande di questa lista.",
+    "perche": "È la seconda voce del menu e lega lo studio al Corano vero; ma è grande, quindi se vuoi resta «in arrivo» per la prima versione.",
     "o": [
      [
-      "glassy",
-      "Parti da questi 7 riferimenti",
+      "now",
+      "Fai adesso"
+     ],
+     [
+      "later",
+      "Più avanti (resta «in arrivo»)",
       "",
       1
      ],
      [
-      "flat",
-      "Usa la variante flat"
+      "hide",
+      "Togli la voce dal menu per ora"
      ],
      [
-      "new",
-      "Scrivi prompt nuovi con le schermate dell'app"
+      "no",
+      "Non serve"
+     ]
+    ]
+   },
+   {
+    "id": "offline",
+    "sec": "Schermate mancanti",
+    "t": "Senza rete, errori di caricamento",
+    "shots": [
+     {
+      "src": "new/07n.jpg",
+      "cap": "07: oggi c'è solo «video non disponibile»",
+      "box": [
+       24,
+       10,
+       52,
+       72
+      ]
+     }
+    ],
+    "cosa": "Video (07) e audio dei versetti (22, 09) hanno bisogno di rete. Oggi esiste solo «video non disponibile». Proposta: uno stato comune nello stesso stile (icona, frase, «riprova»; per i video anche «salta per ora»), più un avviso breve quando la rete torna.",
+    "perche": "Senza questi stati, offline si vedono schermate vuote o rotelle infinite: la prima cosa che un utente vero incontra in metro.",
+    "o": [
+     [
+      "now",
+      "Fai adesso",
+      "",
+      1
+     ],
+     [
+      "later",
+      "Più avanti",
+      "",
+      0
+     ],
+     [
+      "no",
+      "Non serve",
+      "",
+      0
+     ]
+    ]
+   },
+   {
+    "id": "about",
+    "sec": "Schermate mancanti",
+    "t": "Informazioni, fonti e crediti",
+    "shots": [
+     {
+      "src": "new/23.jpg",
+      "cap": "Impostazioni: «عن التطبيق» oggi apre solo un piccolo dialogo (riga più in basso nella lista)"
+     }
+    ],
+    "cosa": "Oggi «عن التطبيق» è un dialogo con due righe e la versione. Proposta: una pagina vera con le fonti (il libro «التجويد المصور»), i recitatori e i loro diritti, l'avviso sulle voci e le immagini fatte con l'AI, la privacy (niente account, dati sul telefono) e i contatti.",
+    "perche": "Lo store chiede la privacy e i crediti; e chi studia vuole sapere da dove viene il contenuto.",
+    "o": [
+     [
+      "now",
+      "Fai adesso",
+      "",
+      1
+     ],
+     [
+      "later",
+      "Più avanti",
+      "",
+      0
+     ],
+     [
+      "no",
+      "Non serve",
+      "",
+      0
+     ]
+    ]
+   },
+   {
+    "id": "glossary",
+    "sec": "Schermate mancanti",
+    "t": "Glossario delle regole",
+    "shots": [
+     {
+      "src": "new/08r.jpg",
+      "cap": "08: oggi il pannello «قواعد التجويد» mostra solo le regole della lezione",
+      "box": [
+       71,
+       21,
+       28,
+       78
+      ]
+     }
+    ],
+    "cosa": "Il pannello della 08 già cerca tra le regole della lezione. Proposta: una pagina con tutte le regole del tajwīd, ognuna con il suo colore, definizione, esempio dal Corano e audio, raggiungibile dal pannello («tutte le regole») e dal Corano quando ci sarà.",
+    "perche": "È il posto dove ripassare una regola senza rifare una lezione; riusa testi già scritti nei copioni.",
+    "o": [
+     [
+      "now",
+      "Fai adesso",
+      "",
+      0
+     ],
+     [
+      "later",
+      "Più avanti",
+      "",
+      1
+     ],
+     [
+      "no",
+      "Non serve",
+      "",
+      0
+     ]
+    ]
+   },
+   {
+    "id": "mistakes",
+    "sec": "Schermate mancanti",
+    "t": "Ripasso degli errori",
+    "shots": [
+     {
+      "src": "new/31.jpg",
+      "cap": "31 pratica quotidiana: il ripasso entrerebbe qui"
+     }
+    ],
+    "cosa": "Le domande sbagliate nei test (10) e nell'ascolto (22) tornano nella pratica quotidiana finché non le sbagli più. Non una schermata nuova: una parte in più della sessione della 31, con un contatore «أخطاء للمراجعة».",
+    "perche": "Fa imparare dagli errori, il motivo per cui le app di studio funzionano.",
+    "o": [
+     [
+      "now",
+      "Fai adesso",
+      "",
+      0
+     ],
+     [
+      "later",
+      "Più avanti",
+      "",
+      1
+     ],
+     [
+      "no",
+      "Non serve",
+      "",
+      0
+     ]
+    ]
+   },
+   {
+    "id": "placement",
+    "sec": "Schermate mancanti",
+    "t": "Test di livello dopo il benvenuto",
+    "shots": [
+     {
+      "src": "new/30b.jpg",
+      "cap": "30: chi sceglie «متوسط» o «متقدم» oggi riceve solo un corso suggerito",
+      "box": [
+       18,
+       39,
+       52,
+       55
+      ]
+     }
+    ],
+    "cosa": "Chi dice di essere «متوسط» o «متقدم» potrebbe fare 8–10 domande della banca e saltare i corsi che sa già (sbloccati).",
+    "perche": "Evita che chi sa già leggere con tajwīd si annoi nelle prime lezioni.",
+    "o": [
+     [
+      "now",
+      "Fai adesso",
+      "",
+      0
+     ],
+     [
+      "later",
+      "Più avanti",
+      "",
+      1
+     ],
+     [
+      "no",
+      "Non serve",
+      "",
+      0
+     ]
+    ]
+   },
+   {
+    "id": "rate",
+    "sec": "Schermate mancanti",
+    "t": "Invito a votare l'app",
+    "shots": [],
+    "cosa": "Un piccolo popup, dopo qualche lezione completata e mai durante una lezione, che apre la pagina dello store.",
+    "perche": "Aiuta la pubblicazione; non serve prima.",
+    "o": [
+     [
+      "now",
+      "Fai adesso",
+      "",
+      0
+     ],
+     [
+      "later",
+      "Più avanti",
+      "",
+      1
+     ],
+     [
+      "no",
+      "Non serve",
+      "",
+      0
+     ]
+    ]
+   },
+   {
+    "id": "downloads",
+    "sec": "Schermate mancanti",
+    "t": "Download per l'uso senza rete",
+    "shots": [],
+    "cosa": "Una pagina in impostazioni per scaricare video e audio di un corso e usarli senza rete, con lo spazio occupato.",
+    "perche": "Utile quando ci saranno i video veri; adesso non c'è niente da scaricare.",
+    "o": [
+     [
+      "now",
+      "Fai adesso",
+      "",
+      0
+     ],
+     [
+      "later",
+      "Più avanti",
+      "",
+      1
+     ],
+     [
+      "no",
+      "Non serve",
+      "",
+      0
+     ]
+    ]
+   },
+   {
+    "id": "search",
+    "sec": "Schermate mancanti",
+    "t": "Ricerca di lezioni e regole",
+    "shots": [],
+    "cosa": "Una lente nel menu: cerca tra corsi, lezioni e regole.",
+    "perche": "Con 15 corsi si trova tutto anche senza; utile più avanti.",
+    "o": [
+     [
+      "now",
+      "Fai adesso",
+      "",
+      0
+     ],
+     [
+      "later",
+      "Più avanti",
+      "",
+      0
+     ],
+     [
+      "no",
+      "Non serve",
+      "",
+      1
      ]
     ]
    },
@@ -278,72 +550,40 @@
     ]
    },
    {
-    "id": "offline",
-    "sec": "Stati",
-    "t": "Schermate «senza rete» ed errori",
+    "id": "fixes",
+    "sec": "Piccole correzioni",
+    "t": "Correggo le piccole cose trovate nel confronto?",
+    "multi": true,
     "shots": [
      {
-      "src": "shots5/07-dark.jpg",
-      "cap": "07 video: oggi c'è solo lo stato «video non disponibile»"
+      "src": "cmp/29d.jpg",
+      "cap": "29: «الترتيب 15» con 0 punti (a destra, l'app)"
+     },
+     {
+      "src": "new/12.jpg",
+      "cap": "12: la sfida «recitazione» apre ancora «in arrivo»; l'ascolto ha il microfono"
      }
     ],
-    "cosa": "Video (07) e, più avanti, audio in streaming (22, 09) hanno bisogno di rete. Oggi c'è solo «video non disponibile». Propongo uno stato comune: icona, frase, «riprova», e per i video «guarda più tardi», nello stile dell'app.",
-    "perche": "Senza questi stati l'utente vede schermate vuote o rotelle infinite.",
+    "cosa": "Piccole incongruenze viste nell'app: nel profilo un utente nuovo ha già il posto 15 in classifica (dati finti della 11); nella 12 la sfida di ascolto ha il microfono e non le cuffie, e la sfida «recitazione» apre ancora «in arrivo» (si collega alla 09 dopo il tuo sì); la barra laterale usa il microfono per «التدريب».",
+    "perche": "Sono correzioni di pochi minuti, ma cambiano quello che vedi: per questo chiedo prima.",
     "o": [
      [
-      "now",
-      "Sì, disegna lo stato comune adesso",
+      "rank",
+      "Profilo: «—» al posto del 15 finché non c'è una classifica vera",
       "",
       1
      ],
      [
-      "later",
-      "Più avanti, con la pubblicazione"
-     ]
-    ]
-   },
-   {
-    "id": "newscreens",
-    "sec": "Schermate nuove",
-    "t": "Ci sono schermate da introdurre ancora?",
-    "multi": true,
-    "shots": [],
-    "cosa": "Confrontando l'app con un'app di studio completa, mancano queste schermate (scegli quelle che vuoi; nessuna è necessaria per la prima versione): fine corso con attestato, pagina dei progressi e statistiche, ricerca di lezioni e regole, glossario delle regole del tajwīd, gestione dei download per l'uso senza rete, informazioni / fonti e crediti (il libro, i recitatori), invito a votare l'app.",
-    "perche": "Se ne vuoi qualcuna, la aggiungo all'elenco delle schermate e le preparo con riferimenti nello stesso stile.",
-    "o": [
-     [
-      "cert",
-      "Fine corso con attestato",
+      "headphones",
+      "Cuffie per la sfida di ascolto della 12",
       "",
       1
      ],
      [
-      "stats",
-      "Progressi e statistiche"
-     ],
-     [
-      "glossary",
-      "Glossario delle regole",
-      "Tutte le regole con colore, definizione ed esempio, aperte dalla 08",
+      "rail",
+      "Cuffie anche per «التدريب» nella barra laterale",
+      "",
       1
-     ],
-     [
-      "search",
-      "Ricerca di lezioni e regole"
-     ],
-     [
-      "downloads",
-      "Download per l'uso senza rete"
-     ],
-     [
-      "about",
-      "Informazioni, fonti e crediti",
-      "Serve anche per lo store: libro, recitatori, avviso AI",
-      1
-     ],
-     [
-      "rate",
-      "Invito a votare l'app"
      ]
     ]
    }

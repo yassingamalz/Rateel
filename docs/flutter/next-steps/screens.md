@@ -5,6 +5,30 @@ side of the app (screens), the other streams wait (`README.md`). Workflow per sc
 screenshot sheet → owner's «sì» → build (dark + light, RTL, landscape) → review page captures → critic only if the owner says
 yes → APK.
 
+## Owner, 2026-12-02: missing screens only; guided lesson to the far future
+- **Approved screens are not compared with their references again** (owner: «abbiamo già confermato»). The comparison of
+  2026-12-02 (pairs `cmp/*.jpg` on the page) stays only as a record; its small findings are in question 13 of the page.
+- **15–21 guided lesson: far future** (owner): it is what the videos, reading, listening and test lessons already do.
+- The stream is now **the screens that are missing in the app**. Screens page republished (doc **`answers/r2`**): one question per
+  missing screen (fai adesso / più avanti / non serve), each with the app capture of where it would open (red box).
+
+| Id | Missing screen | Where it opens today | Claude's pick |
+|---|---|---|---|
+| cert | **Certificates** (one per completed course, name from 30, date, score; save / share) | rail «الشهادات» → 14 coming soon | now |
+| quran | **Quran reader** (surah list, tajweed colours, tap a word = rule, audio with the chosen reciter) | rail «القرآن» → 14 | later (14 stays) |
+| offline | **No network / load error** states (shared: icon, line, «retry», «skip for now») | 07 «video not available» only | now |
+| about | **About, sources and credits** page (book, reciters, AI notice, privacy, contact) | 23 «عن التطبيق» = small dialog | now |
+| glossary | **Rules glossary** (all rules: colour, definition, example, audio) | 08 panel shows the lesson's rules only | later |
+| mistakes | **Mistakes review** inside 31 (wrong answers of 10 / 22 come back) | — | later |
+| placement | **Placement test** after 30 for «متوسط / متقدم» | 30 gives a suggested course only | later |
+| rate | Rate-the-app popup | — | later |
+| downloads | Downloads for offline use | — | later |
+| search | Search of lessons and rules | — | no |
+**Owner's answers (r2, 2026-12-02):** now = offline, certificates (template by ChatGPT), about, glossary, mistakes, placement,
+rate; later = quran, downloads; no = search; fixes all done; 09 in PR #107. Prompts: `prompts/missing-screens/images.txt`.
+Also on the page: 09 phone verdict (Q1), new question types in 10 (Q12), small fixes (Q13: 29 rank 15, 12 / rail icons, 12
+recitation challenge → 09). Proposed order of the «now» items: 09 → offline → certificates → about → small fixes.
+
 ## Screens still missing or postponed (from `SCREENS.md`, `BACKLOG.md`)
 | # | Screen | Today | References | Size |
 |---|---|---|---|---|

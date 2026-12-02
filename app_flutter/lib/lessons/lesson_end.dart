@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../challenges/challenge_data.dart';
 import '../core/haptics.dart';
+import '../core/rate_prompt.dart';
 import '../core/screen_decor.dart';
 import '../core/sounds.dart';
 import '../theme/rateel_theme.dart';
@@ -133,6 +134,9 @@ const _emptyStars = [
 ];
 // Single earned star: core box 41–567 × 13–564 of 609×578.
 const _oneW = 609.0, _oneH = 578.0;
+
+/// «Rate the app» card: title, divider and line moved down (in u).
+const _rateDrop = 2.4;
 const _oneCore = Rect.fromLTRB(41, 13, 567, 564);
 
 class LessonEndOverlay extends StatefulWidget {
@@ -163,9 +167,15 @@ class _LessonEndOverlayState extends State<LessonEndOverlay>
   );
   bool _chosen = false;
 
+  // «Rate the app» (owner 2026-12-02): on the end card of the third finished
+  // lesson, «متابعة» turns the card into the question first.
+  late final bool _ask = RatePrompt.countEnd();
+  bool _rate = false;
+
   @override
   void initState() {
     super.initState();
+    _ask;
     _in.forward();
     if (widget.result.sound) Sounds.passed();
     Haptics.success();
@@ -184,6 +194,12 @@ class _LessonEndOverlayState extends State<LessonEndOverlay>
 
   void _choose(LessonEndChoice c) {
     if (_chosen) return;
+    if (c == LessonEndChoice.next && _ask && !_rate) {
+      RatePrompt.markAsked();
+      Haptics.tap();
+      setState(() => _rate = true);
+      return;
+    }
     _chosen = true;
     widget.onChoice(c);
   }
@@ -266,12 +282,151 @@ class _LessonEndOverlayState extends State<LessonEndOverlay>
                     ),
                   );
                 },
-                child: _card(p, u),
+                child: AnimatedSwitcher(
+                  duration: const Duration(milliseconds: 320),
+                  child: _rate
+                      ? KeyedSubtree(
+                          key: const ValueKey('rate'),
+                          child: _rateCard(p, u),
+                        )
+                      : KeyedSubtree(
+                          key: const ValueKey('end'),
+                          child: _card(p, u),
+                        ),
+                ),
               ),
             ),
           ],
         );
       },
+    );
+  }
+
+  /// «هل أعجبك رتّل؟» on the same gold card: the three earned stars, the
+  /// title, one line and «قيّم التطبيق» / «لاحقًا». PLACEHOLDER: «قيّم
+  /// التطبيق» opens nothing until the store page exists (BACKLOG).
+  Widget _rateCard(LessonPal p, double u) {
+    final ink = p.c(RateelColors.leaderText, RateelColors.readLInk);
+    return RepaintBoundary(
+      child: CustomPaint(
+        painter: GoldCardPainter(p, u, u * _M.cardRadius),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(u * _M.cardRadius),
+          child: Stack(
+            children: [
+              Positioned.fill(
+                child: LatticeField(
+                  p: p,
+                  u: u,
+                  cell: ReadMetrics.cell,
+                  opacity: p.d(0.2, 0.4),
+                  mask: const LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Color(0x00000000), Color(0xFF000000)],
+                    stops: [0.55, 1.0],
+                  ),
+                ),
+              ),
+              Positioned(
+                left: 0,
+                right: 0,
+                top: u * _M.starsTop,
+                height: u * _M.starsH,
+                child: Center(
+                  child: Image.asset(
+                    'assets/ui/end_of_lesson/stars_row_earned.webp',
+                    height: u * _M.starsH,
+                  ),
+                ),
+              ),
+              Positioned(
+                left: u * 4,
+                right: u * 4,
+                // The shadda of «رتّل» clears the stars' arc and the ر the divider
+                // (owner 2026-12-02): title and divider 2.4u lower than on 24.
+                top: u * (_M.titleCentre + _rateDrop - _M.titleSize),
+                height: u * _M.titleSize * 2,
+                child: Center(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      'هل أعجبك رتّل؟',
+                      textDirection: TextDirection.rtl,
+                      style: readex(
+                        u * _M.titleSize,
+                        weight: 700,
+                        color: ink,
+                      ).copyWith(height: 1.2),
+                    ),
+                  ),
+                ),
+              ),
+              Positioned(
+                left: (u * _M.cardW - u * _M.dividerW) / 2,
+                width: u * _M.dividerW,
+                top: u * (_M.dividerCentre + _rateDrop + 1.4 - 2),
+                height: u * 4,
+                child: tintedDivider(p, GoldDivider(u: u, diamond: 1.15)),
+              ),
+              Positioned(
+                left: u * 8,
+                right: u * 8,
+                top: u * (_M.tilesTop + _rateDrop),
+                height: u * _M.tileH,
+                child: Center(
+                  child: Text(
+                    'تقييمك يساعد غيرك على تعلّم التجويد',
+                    textAlign: TextAlign.center,
+                    textDirection: TextDirection.rtl,
+                    style: readex(
+                      u * 4.4,
+                      weight: 400,
+                      color: ink.withValues(alpha: 0.85),
+                    ).copyWith(height: 1.4),
+                  ),
+                ),
+              ),
+              Positioned(
+                left: 0,
+                right: 0,
+                top: u * _M.buttonsTop,
+                height: u * _M.buttonH,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  textDirection: TextDirection.rtl,
+                  children: [
+                    SizedBox(
+                      width: u * _M.againW,
+                      child: LessonButton(
+                        u: u,
+                        p: p,
+                        label: 'قيّم التطبيق',
+                        glyph: LessonBtnGlyph.chevron,
+                        height: _M.buttonH,
+                        onTap: () => _choose(LessonEndChoice.next),
+                      ),
+                    ),
+                    SizedBox(width: u * _M.buttonGap),
+                    SizedBox(
+                      width: u * _M.nextW,
+                      child: LessonButton(
+                        u: u,
+                        p: p,
+                        label: 'لاحقًا',
+                        glyph: LessonBtnGlyph.none,
+                        tone: LessonTone.green,
+                        height: _M.buttonH,
+                        onTap: () => _choose(LessonEndChoice.next),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
     );
   }
 

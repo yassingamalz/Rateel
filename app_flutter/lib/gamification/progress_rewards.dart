@@ -15,13 +15,15 @@
 /// basic course). M07 right answers about the ghunna ([countGhunnaAnswers],
 /// counted by the test and listening pages) and M10 repeated lessons
 /// ([countRepeatedLesson], counted when a finished lesson closes) since
-/// 2026-12-01. Not measured yet: M09 recordings (screen 09, PR #78).
+/// 2026-12-01. M09 recordings ([countRecording], counted by the recitation
+/// lesson 09 for every take saved) since 2026-12-02.
 library;
 
 import 'dart:math' as math;
 
 import '../achievements/achievement_data.dart';
 import '../badges/badge_data.dart';
+import '../certificates/certificate_store.dart';
 import '../courses/course_data.dart';
 import '../lessons/lesson_data.dart';
 import '../practice/practice_store.dart';
@@ -87,6 +89,10 @@ void updateRewardsFromProgress() {
   _up(6, PracticeStore.streak);
   _up(8, coursesDone.contains(courseAt(1)) ? 1 : 0);
   _up(12, coursesDone.length);
+  // Certificates (2026-12-02): the date of each completed course.
+  for (final c in coursesDone) {
+    CertificateStore.earned(courses[c].data);
+  }
   _upOwn(2, lessons);
   _upOwn(3, lessonsDoneIn(0));
 }
@@ -103,6 +109,9 @@ void countGhunnaAnswers(int right) {
 
 /// True when [text] speaks of the ghunna (M07).
 bool aboutGhunna(String? text) => text != null && text.contains('غن');
+
+/// A recitation take saved in lesson 09 (M09 «سجّل 10 تلاوات»).
+void countRecording() => _up(9, (badgeProgress[9] ?? 0) + 1);
 
 /// A lesson already done finished again (M10 «أعد 10 دروس مكتملة»).
 void countRepeatedLesson() => _up(10, (badgeProgress[10] ?? 0) + 1);

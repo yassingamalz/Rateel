@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'badges/badge_data.dart';
+import 'badges/badges_screen.dart' show CertificatesScreen;
 import 'achievements/achievement_data.dart';
 import 'achievements/achievements_flow.dart';
 import 'achievements/achievements_screen.dart';
@@ -17,10 +18,13 @@ import 'core/phone_frame.dart';
 import 'core/progress_store.dart';
 import 'core/user_profile.dart';
 import 'practice/practice_screen.dart';
+import 'practice/mistakes_store.dart';
+import 'certificates/certificate_store.dart';
 import 'practice/practice_session.dart';
 import 'practice/practice_store.dart';
 import 'help/help_store.dart';
 import 'onboarding/onboarding_screen.dart';
+import 'onboarding/placement.dart';
 import 'courses/course_card.dart' show courseLockLight;
 import 'courses/course_data.dart';
 import 'courses/courses_screen.dart';
@@ -38,9 +42,12 @@ import 'lessons/lesson_page.dart';
 import 'lessons/listening_lesson_page.dart';
 import 'lessons/reading_lesson_page.dart';
 import 'lessons/test_data.dart' show shuffleTestOptions;
+import 'lessons/recitation_lesson_page.dart';
+import 'lessons/recitation_recorder.dart';
 import 'lessons/test_lesson_page.dart';
 import 'lessons/video_lesson_page.dart';
 import 'units/unit_data.dart';
+import 'core/rate_prompt.dart';
 import 'core/review.dart';
 import 'core/reminders.dart';
 
@@ -187,16 +194,40 @@ Future<void> main() async {
     SideNavScaffold.startSection = settingsSection;
     SettingsScreen.showProfile.value = true;
   }
+  // Review aid (about page, 2026-12-02): `?about=1` opens it.
+  if (q['about'] == '1') {
+    SideNavScaffold.startSection = settingsSection;
+    SettingsScreen.showAbout.value = true;
+  }
   // Review aids (screen 30): `?onboarding=1` opens the first start,
   // `?step=b|c`, `?emblemL=none|green|dark` (light emblem fill).
   onboardingStartStep = q['step'];
+  Placement.reviewStep = q['placement'];
+  Placement.reviewKnown = int.tryParse(q['placementKnown'] ?? '') ?? 2;
   onboardingEmblemLight = q['emblemL'] ?? onboardingEmblemLight;
   onboardingCorner = q['corner'] ?? onboardingCorner;
   onboardingLightDecor = q['lightDecor'] ?? onboardingLightDecor;
   practiceStartPart = int.tryParse(q['practicePart'] ?? '') ?? 0;
+  practiceSeedMistakes = int.tryParse(q['mistakes'] ?? '') ?? 0;
+  // Review aid (certificates, 2026-12-02): `?section=5&certs=0,12`.
+  CertificateStore.forced = {
+    for (final s in (q['certs'] ?? '').split(','))
+      if (int.tryParse(s) != null) int.parse(s),
+  };
+  // Review aids (screen 09): `?reciteVerse=2`, `?reciteState=recording|
+  // recorded|denied|playing|all` (fake microphone), `?reciteAt=0.4`, with
+  // `?lessons=1,3&openLesson=0`; `?fakeMic=1` records without a microphone.
+  reciteStartVerse = int.tryParse(q['reciteVerse'] ?? '') ?? 0;
+  reciteStartState = q['reciteState'];
+  reciteStartAt = double.tryParse(q['reciteAt'] ?? '');
+  if (reciteStartState != null || q['fakeMic'] == '1') {
+    recitationRecorderFactory = FakeRecorder.new;
+  }
   // Review aids (screen 28): `?help=1` opens the help of the lesson every
   // time (nothing saved), `?helpPage=n` on page n.
   HelpStore.force = q['help'] == '1';
+  // Review aid (rate the app, 2026-12-02): `?rate=1&end=3` asks on the end card.
+  RatePrompt.force = q['rate'] == '1';
   HelpStore.startPage = int.tryParse(q['helpPage'] ?? '') ?? 0;
   final earn = int.tryParse(q['earn'] ?? '');
   if (earn != null) badgeEarned.value = earn;
@@ -228,11 +259,14 @@ Future<void> _initialize(BuildContext context) async {
   // onboarding opens after the splash.
   await UserProfile.load();
   await PracticeStore.load();
+  await MistakesStore.load();
+  await CertificateStore.load();
   // Daily challenges of another day (or `?today=`): a new path.
   syncChallengeDay();
   // Badges and achievements follow the progress (streak loaded now).
   updateRewardsFromProgress();
   await HelpStore.load();
+  await RatePrompt.load();
   // Phone reminders of the practice (31) and the challenges (12), r3.
   await Reminders.init();
   // Review aid (screen 23): `?textScale=1.2` tries the text size setting.
@@ -327,7 +361,9 @@ class _RootState extends State<_Root> {
     setState(() => _onboarding = false);
     if (UserProfile.review) return;
     // Intermediate / advanced: the suggested course opens beside the path.
-    final s = suggestedCourseFor(UserProfile.level.value);
+    final s = Placement.applied
+        ? null // the placement test already opened the known courses
+        : suggestedCourseFor(UserProfile.level.value);
     if (s != null && s > coursesProgress.current) {
       coursesProgress.suggested = s;
       ProgressStore.save();
@@ -367,7 +403,9 @@ class _Home extends StatelessWidget {
         4 => const AchievementsFlow(),
         practiceSection => const PracticeScreen(),
         // Sections not built yet: coming soon (screen 14, as Angular).
-        1 || 5 => const ComingSoonScreen(),
+        // «الشهادات» (2026-12-02): the certificates; «القرآن» still 14.
+        5 => const CertificatesScreen(),
+        1 => const ComingSoonScreen(),
         settingsSection => const SettingsScreen(),
         _ => SectionPlaceholder(index: selected),
       },

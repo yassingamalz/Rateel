@@ -10,11 +10,32 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       its activity (lesson, practice, recitation); reset the path at midnight; save challenges and streak; streak +1
       per day with at least one challenge, 0 after a missed day. Today: mock, in memory, completion by long press.
 - [x] Connector between the tiles: **lit only up to the open tile** (as 03/05, as built), decided by the owner 2026-11-27.
-- [ ] Practice / recitation challenges open screen 14 «coming soon» until screen 09 exists.
+- [x] Practice / recitation challenges open screen 14 «coming soon» until screen 09 exists. **Done 2026-12-02 (E5)**: the recitation challenge opens lesson 09 and finishing it completes the challenge.
 - [x] Courses icon of the rail tapped inside the learning section goes back to the courses from 05, 06 and 12 too
       (owner 2026-11-28, `flutter/24-29-fixes`).
 
 ## App-wide
+- [x] **Golden 31 depends on the weekday** (fixed 2026-12-02: `PracticeStore.debugToday` = 2026-12-01 in the golden test) (Claude, 2026-12-02): the «today» disc of the week panel moves with the real date, so
+      `31-practice` goldens fail on another day. Fix the date in the golden test (PracticeStore.today override).
+- [ ] **Selector colour in the light theme** (owner 2026-12-02, to try on the phone first, then decide): on the pages with a
+      selected tile (27 badges, certificates, …) the light theme's selection rim / glow should have a different colour (today the
+      same gold rim as dark). APK with the certificates sent for the check.
+- [ ] **Placeholders to fill before the release** (owner, 2026-12-02: «mettili per ora come placeholder»):
+      - About page (23 → «عن التطبيق»): row «تواصل معنا» shows «قريبًا» → needs the contact e-mail chosen by the owner;
+        row «قيّم التطبيق» shows «قريبًا» → needs the store page link.
+      - Rate popup (on the 24 end card of the 3rd finished lesson, once; `core/rate_prompt.dart`): «قيّم التطبيق» only closes
+        the card → open the store page (in-app review) when the app is published.
+      - Certificates: **done 2026-12-02**: drawn in code after the template (vector) with the app's logo, «تحميل الشهادة» = PDF A4
+        300 dpi via the share sheet; check on the phone that saving / printing works; an SVG of the app logo would sharpen it in print.
+        Was: the certificate itself is a **placeholder composed in code** (owner 2026-12-02: «i certificati in sé non vanno
+        bene, devono essere generati con ChatGPT… saranno stampati in PDF»): template from ChatGPT (prompt R3 in
+        `prompts/missing-screens/images.txt`, cream parchment for print), the app writes name / course / date / lessons on it;
+        **export as PDF** (print / save / share) needs a PDF + share plugin.
+- [x] **From the 2026-12-02 comparison** (owner's r2 «fixes», done 2026-12-02): profile 29 rank «—» until a real leaderboard;
+      headphones for the 12 practice challenge and the rail item «التدريب» (raster glyph; **SVG to generate**, prompt in
+      `prompts/nav-headphones/`).
+- [ ] **Missing screens chosen by the owner (r2, 2026-12-02)**: now = offline states, certificates, about / credits, glossary,
+      mistakes review (in 31), placement test, rate popup; later = Quran reader, downloads; no = search. owner 2026-12-02: **Claude builds them from the existing pieces** (prompts in `prompts/missing-screens/` kept as a fallback); **offline state of 07 built** (style sample, verdict pending); 22 / 09 need it only when their audio streams (bundled today); **certificates built** (2026-12-02); **placement test built** (2026-12-02); **mistakes review built** (31, tests only; **still to do: keep the listening (22) mistakes** — find-the-word / letter flow); **about page built** (2026-12-02; contact row needs the owner's e-mail, rate row the store page); missing screens listed in `next-steps/screens.md` (certificates, Quran reader, offline states, about / credits, glossary, …).
 - [x] **11 / 27 headers (owner, 2026-11-30): reuse the ribbon and header already in the 13 level page, no new asset** — **done 2026-11-30** (`PageHeader`, `DECISIONS.md`); waiting for the owner's verdict on the review page.
 - [x] (done 2026-11-30 with the 13 ribbon, no new asset: `PageHeader`) **New title ribbon, dark + light, one style for 11, 27 and the 13 level page** (owner 2026-11-29; the light theme is merged: on a new branch from `master`; **the level page of 13 already has the correct reference**, the owner says which screens get it). **Not only the ribbon: the whole top part (header) of those screens moves toward the
       13 level page** (owner 2026-11-30: band, title, ornaments and spacing above the content as on the level page):
@@ -57,7 +78,7 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
 - [ ] Screen 24 leftovers: points are counted per lesson but **not saved** (no total yet: 13 / 26);
       the streak tile reads the mock streak of 12 (always shown, at least 1, owner); light buttons vs the reference
       (`STYLE-CONFLICTS.md` E1–E4, decided at the end of the project with the other conflicts); critic not run (ask the owner).
-- [ ] **Screens 15–21, guided lesson** (owner 2026-11-27: future, not now): a mixed lesson, video in sections with other
+- [ ] **Screens 15–21, guided lesson** (owner 2026-11-27: future, not now; **2026-12-02: far future**, covered by 07 / 08 / 22 / 10): a mixed lesson, video in sections with other
       activities between them (Angular prototype `guided-lesson`, references `15…21-lezione-guidata-*.webp`); today covered by
       07 + 08 + 10 + 22. Owner's preview on `flutter/15-21-guided-lesson` (APK 1.0.445, from an old `master`, outside the
       process: no plan, verification or critic).
@@ -193,6 +214,19 @@ state not listed below is **approved** (dark and light), including 13 (all tabs,
       30 (`splash/background_light.webp`, other arc); prompt in `prompts/31-daily-practice/images-v1.txt`, owner to decide.
 - [ ] 31 critic not run (ask the owner); phone check of the popup and of the session (APK).
 
+## Screen 09, recitation practice (v1 2026-11-28, `flutter/09-recitation`)
+- [ ] Owner's phone test of v1 (microphone permission, recording quality, replay, compare) and confirmation of the proposals
+      Q1–Q10 (`screens/09-recitation.md`).
+- [ ] **Automatic evaluation** of the recitation (owner's question Q4, v1 = no): study an on-device or server recogniser for
+      Quranic recitation (word recognition, tajweed hints); until then the student compares with the reciter.
+- [ ] **Real recitation data** for the practice lessons (today only `practical-lesson-1` = سورة الناس 1–6, mock from 22); the
+      pronunciation lessons (مخارج الحروف…) still open the placeholder lesson.
+- [ ] Reciter of the settings (23) for the reciter card (today Husary only, bundled), with the streaming of 22.
+- [ ] Points of 09 (+10 per ayah) not saved (with 13 / 26); recordings are not kept after the lesson (privacy: decide if they
+      should be saved, e.g. to hear progress).
+- [ ] Challenges of 12 «practice / recitation» can open 09 now (they open 14 until now).
+- [ ] Conflicts 09-1…09-5 (`STYLE-CONFLICTS.md`) at the end of the project.
+
 ## Screen 10/10b, test lesson (approved 2026-11-26)
 - [x] **Long press completes** a course / unit / lesson at once: **review builds only** since 2026-11-30 (E3, `RATEEL_REVIEW`;
       `build-apk.sh --store` builds without it). Was: review aid for testing (owner 2026-11-26: fine for
@@ -253,7 +287,7 @@ state not listed below is **approved** (dark and light), including 13 (all tabs,
 
 ## Screen 27, badges (approved 2026-11-27, merged into `master`; **still has placeholders**)
 Placeholders to replace before release:
-- [ ] **Mock data**: **progress is now real and saved (2026-11-30, `progress_rewards.dart`); M07 right ghunna answers and M10 repeated lessons wired 2026-12-01; still to measure: M09 recordings (09)**; the list and its requirements are still Claude's. Was: the 12 badges, their requirements, rewards and progress (4 earned, M05 34/50…) are invented (`lib/badges/badge_data.dart`) and live in memory only. Wire them to real progress (lessons, units, tests, streak, recordings): set `badgeEarned.value = id` when a requirement is reached; save progress; M09 needs screen 09 (recordings).
+- [ ] **Mock data**: **progress is now real and saved (2026-11-30, `progress_rewards.dart`); M07 right ghunna answers and M10 repeated lessons wired 2026-12-01; **M09 recordings measured 2026-12-02** (`countRecording`, one per take saved in 09); was: still to measure: M09 recordings (09)**; the list and its requirements are still Claude's. Was: the 12 badges, their requirements, rewards and progress (4 earned, M05 34/50…) are invented (`lib/badges/badge_data.dart`) and live in memory only. Wire them to real progress (lessons, units, tests, streak, recordings): set `badgeEarned.value = id` when a requirement is reached; save progress; M09 needs screen 09 (recordings).
 - [x] **Rewards** are added to the points when a badge is earned (2026-11-30, E2); «5K» and «1K» became 500 (owner).
 - [x] **Rail count bubble** of «الإنجازات» = number of earned badges, no bubble at 0 (2026-11-30, E1).
 - [x] **Celebration sound** of 27: keeps `Sounds.passed`, now P7 plinkfx level-complete (owner, 2026-11-27, with the test sounds).

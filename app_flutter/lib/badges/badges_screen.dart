@@ -1,7 +1,10 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 import 'dart:ui' show PointerDeviceKind, lerpDouble;
 
+import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:material_ui/material_ui.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../core/haptics.dart';
 import '../core/page_header.dart';
@@ -9,7 +12,19 @@ import '../core/sounds.dart';
 import '../leaderboard/leaderboard_screen.dart'
     show GoldRimPainter, LeaderPal, coinAssets;
 import '../theme/rateel_theme.dart';
+import '../certificates/certificate_art.dart';
+import '../certificates/certificate_store.dart';
+import '../core/user_profile.dart';
+import '../courses/course_data.dart';
+import '../gamification/progress_rewards.dart' show lessonsDoneIn;
+import '../lessons/lesson_data.dart' show lessonsOf;
+import '../lessons/lesson_decor.dart' show LessonPal;
+import '../lessons/test_lesson_page.dart'
+    show LessonButton, LessonBtnGlyph, LessonTone;
+import '../units/unit_data.dart' show unitsOf, courseProgressFromUnits;
 import 'badge_data.dart';
+
+part 'certificates_screen.dart';
 
 /// Screen 27, badges (الأوسمة). Reference:
 /// docs/flutter/screens/27-badges/reference.webp (1843×853), plan in

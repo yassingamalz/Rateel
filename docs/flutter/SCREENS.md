@@ -13,7 +13,7 @@ One branch per screen (`flutter/<nn>-<slug>`), owner approval before the next on
 | 06 | Lessons of the unit | `06-lezioni-dell-unita.webp` | done, approved, in `master` |
 | 07 | Video lesson | `07-lezione-video.webp` (not available); playing: full screen as Simply Piano (owner) | **approved** (APK 1.0.366), merged into `master`; sections are mock |
 | 08 | Reading lesson (dark / light) | `07-lezione-video-{dark,light}.webp` (they show the reading lesson, owner 2026-11-24) | **approved** (v12, APK 1.0.393), merged into `master` (PR #49) |
-| 09 | Practice lesson, recitation (dark / light) | `09-lezione-pratica-recitazione-*.webp` | **postponed** (owner 2026-11-25): one of the hardest, done later, maybe last |
+| 09 | Practice lesson, recitation (dark / light) | `09-lezione-pratica-recitazione-*.webp` (copies in `screens/09-recitation/`) | **v1 built** on `flutter/09-recitation` (2026-11-28, plan approved in advance): microphone, replay, reciter and compare, no automatic evaluation (🟡), end card 24; mock lesson `practical-lesson-1` = سورة الناس 1–6; owner's phone test pending |
 | 10, 10b | Test lesson, and answer feedback | `10-lezione-test.webp`, `10b-…-risposta.webp` | **approved** (v13, 2026-11-26), merged into `master`: dark + light, feedback A, partly correct answers, streak, results, CC0 sounds; a failed test keeps the next lesson locked |
 | 11 | Leaderboard (classifica) | `11-classifica.webp` | **approved** (APK 1.0.346), merged into `master`; runs on mock data; **header as the 13 level page approved 2026-11-30** (`PageHeader`) |
 | 12 | Daily challenges | `12-sfide-giornaliere.webp` | **approved** (2026-11-26), merged into `master`; opened from the streak chip D2 of 03; mock data; leftovers in `BACKLOG.md` |
@@ -43,7 +43,8 @@ Remember to connect these to real data (backend or app progress) before release.
 | 07 Video lesson | the **sections** of every video: 3 equal parts (`videoSectionCount`) until the lesson data has `sections: [{start, end}]` (read since 2026-12-01, `Lesson.sections`; no video has them yet) | `app_flutter/lib/lessons/video_lesson_page.dart` |
 | 12 Daily challenges | the 7 challenges (Angular list), completed count and streak live in memory only; completion only by the review long press; no midnight reset; the 03 streak chip shows the same mock streak. To wire: completion on return from the activity, reset, saving (plan Q3) | `app_flutter/lib/challenges/challenge_data.dart` |
 | 22 Listening lesson | two mock lessons: the rule lesson «الاستماع: الغنة» (سورة الناس 1–6 + الكوثر 1, then 3 questions) and the quiz «اختبار الاستماع» (الكوثر, 5 questions); Husary, 9 ayat bundled, word times by hand, placed in the unit «النون المشددة» (no lessons in the data) | `app_flutter/assets/data/listening/`, `lib/lessons/lesson_data.dart` (`_mockLessons`) |
-| 27 Badges | names, requirements, rewards chosen by Claude; progress real and saved since 2026-11-30 (M07 / M10 since 2026-12-01); **M09 (recordings) still never moves** until 09; review aids `?earn=5`, `?demo=1` | `app_flutter/lib/badges/badge_data.dart` |
+| 27 Badges | names, requirements, rewards chosen by Claude; progress real and saved since 2026-11-30 (M07 / M10 since 2026-12-01); M09 (recordings) counted by 09 since 2026-12-02; review aids `?earn=5`, `?demo=1` | `app_flutter/lib/badges/badge_data.dart` |
+| 09 Recitation | the only recitation content: `practical-lesson-1` «تطبيقات عملية» reads سورة الناس 1–6 (ayat, Husary audio, word times, ghunna letters from the 22 data); the other practice lessons (مخارج الحروف…) still open the placeholder lesson; points not saved | `app_flutter/assets/data/recitation/`, `lib/lessons/recitation_data.dart` |
 | 13 Achievements | points (511), the 5 achievements' progress, the points ledger, rarity of the badges, the level reward (1K × level) live in memory only | `app_flutter/lib/gamification/points.dart`, `lib/achievements/achievement_data.dart` |
 | 04 Side nav | ~~the counts in the rail/menu (30, 114, 2, 15, 5, 3) are the reference's demo values~~ since 2026-11-30 only real counts (practice of today, earned badges) | `app_flutter/lib/nav/nav_items.dart` |
 
@@ -69,3 +70,15 @@ each one gets its reference from the app screenshots (`docs/flutter/app-referenc
 | 30 | Onboarding (first start: name, level, goal) | not in Angular; owner's references `screens/30-onboarding/reference-{a-welcome,b-level,c-goal}-{dark,light}.webp` (2026-11-28), branch `flutter/30-onboarding` | **v5 built** on `flutter/30-onboarding` (2026-11-28): no account, `UserProfile` saved on the device, name/avatar to 29 and 11, goal in 23; reference values (STYLE-CONFLICTS O1–O5); **merged into `master`** 2026-11-28 (PR #72) |
 | 31 | **Daily practice** (owner, 2026-11-26: «ci siamo dimenticati»): a short daily session mixing what was learnt; the listening quiz of 22 (v5) is one of its exercises | owner's references `screens/31-daily-practice/reference-{a-practice,b-reminder}-{dark,light}.webp` (2026-11-28), branch `flutter/31-daily-practice` | **own screen of the rail item «التدريب»** (owner, 2026-11-27; today it opens 14), with a phone reminder and an in-app popup after 1 day away (details in `DECISIONS.md` / `BACKLOG.md`); also a **practice edition** after several rules; v2 built, **merged into `master`** 2026-11-28 (PR #74), owner's phone test pending |
 Not a new screen: unit / course completion celebrations, already inside 03/05.
+
+## Missing screens built from the existing pieces (owner, 2026-12-02)
+| Screen | Where | State |
+|---|---|---|
+| Offline / load error | 07 (video) | approved 2026-12-02 |
+| About, sources and credits | 23 → «عن التطبيق» | approved 2026-12-02 (contact / rate rows placeholders) |
+| Rate the app | 24 end card, 3rd finished lesson | approved 2026-12-02 (button placeholder) |
+| Mistakes review | 31, tile «أخطاء» + part «مراجعة الأخطاء» | approved 2026-12-02 (tests only; listening later) |
+| Certificates | rail «الشهادات» | page approved 2026-12-02; certificate = owner's ChatGPT template |
+| Placement test | 30 (after the goal, «متوسط / متقدم») | built 2026-12-02, owner's verdict pending |
+| Rules glossary | 08 | next |
+

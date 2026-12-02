@@ -9,6 +9,7 @@ import '../lessons/lesson_decor.dart';
 import '../lessons/test_lesson_page.dart' show LessonButton, LessonBtnGlyph;
 import '../theme/rateel_theme.dart';
 import 'practice_session.dart';
+import 'mistakes_store.dart';
 import 'practice_store.dart';
 import '../core/review.dart';
 
@@ -77,6 +78,15 @@ class PracMetrics {
   static const cardSubCy = 42.1, cardSubSize = 3.95;
   static const cardDividerCy = 47.0, cardDividerW = 32.1;
   static const tiles = [(1223.0, 1511.0), (922.0, 1201.0), (609.0, 897.0)];
+
+  /// Four tiles when there are mistakes to review (2026-12-02): the same
+  /// span 609–1511 px and 22 px gaps, «أخطاء» on the left.
+  static const tiles4 = [
+    (1302.5, 1511.0),
+    (1071.5, 1280.0),
+    (840.5, 1049.0),
+    (609.0, 818.0),
+  ];
   static const tileTop = 49.7, tileBottom = 75.4;
   static const tileRadius = 2.9;
   static const tileGlyphCy = 54.8, tileGlyphH = 6.0;
@@ -122,6 +132,8 @@ class _PracticeScreenState extends State<PracticeScreen>
     super.initState();
     AppSettings.light.addListener(_rebuild);
     PracticeStore.days.addListener(_rebuild);
+    MistakesStore.count.addListener(_rebuild);
+    seedPracticeMistakes();
     if (openOnStart) {
       openOnStart = false;
       WidgetsBinding.instance.addPostFrameCallback((_) => _start());
@@ -136,6 +148,7 @@ class _PracticeScreenState extends State<PracticeScreen>
   void dispose() {
     AppSettings.light.removeListener(_rebuild);
     PracticeStore.days.removeListener(_rebuild);
+    MistakesStore.count.removeListener(_rebuild);
     _entry.dispose();
     _done.dispose();
     super.dispose();
@@ -1033,7 +1046,16 @@ class _SessionCard extends StatelessWidget {
         arabicQuestions(practiceListenQuestions),
         _TileGlyph.headphones,
       ),
+      if (MistakesStore.count.value > 0)
+        (
+          'أخطاء',
+          arabicQuestions(
+            math.min(MistakesStore.count.value, MistakesStore.perSession),
+          ),
+          _TileGlyph.mistakes,
+        ),
     ];
+    final spans = tiles.length == 4 ? PracMetrics.tiles4 : PracMetrics.tiles;
     return Stack(
       clipBehavior: Clip.none,
       children: [
@@ -1084,10 +1106,10 @@ class _SessionCard extends StatelessWidget {
           height: u * 3,
           child: GoldDivider(u: u, diamond: 1.0),
         ),
-        for (var i = 0; i < 3; i++)
+        for (var i = 0; i < tiles.length; i++)
           Positioned(
-            left: x(PracMetrics.tiles[i].$1) - x0,
-            width: x(PracMetrics.tiles[i].$2) - x(PracMetrics.tiles[i].$1),
+            left: x(spans[i].$1) - x0,
+            width: x(spans[i].$2) - x(spans[i].$1),
             top: u * (PracMetrics.tileTop - m),
             height: u * (PracMetrics.tileBottom - PracMetrics.tileTop),
             child: _stagger(
@@ -1149,7 +1171,7 @@ class _SessionCard extends StatelessWidget {
   }
 }
 
-enum _TileGlyph { headphones, question, book }
+enum _TileGlyph { headphones, question, book, mistakes }
 
 class _Tile extends StatelessWidget {
   const _Tile({
@@ -1191,8 +1213,19 @@ class _Tile extends StatelessWidget {
             : 'assets/ui/icons_white/open_book.webp',
         512 / 299,
       ),
+      // Drawn with the rounded «replay» glyph in the same tint (no library
+      // asset yet).
+      _TileGlyph.mistakes => ('', 1.0),
     };
-    final gh = u * (glyph == _TileGlyph.book ? 5.2 : PracMetrics.tileGlyphH);
+    // The Material «replay» glyph has a margin in its box: 1.3× to look as
+    // large as the headphones and the question (owner: same optical size).
+    final gh =
+        u *
+        switch (glyph) {
+          _TileGlyph.book => 5.2,
+          _TileGlyph.mistakes => PracMetrics.tileGlyphH * 1.3,
+          _ => PracMetrics.tileGlyphH,
+        };
     return _GlassBox(
       p: p,
       u: u,
@@ -1210,7 +1243,11 @@ class _Tile extends StatelessWidget {
                 top: u * (PracMetrics.tileGlyphCy - m) - gh / 2,
                 width: gh * aspect,
                 height: gh,
-                child: Image.asset(asset, fit: BoxFit.contain, color: tint),
+                child: asset.isEmpty
+                    ? FittedBox(
+                        child: Icon(Icons.replay_rounded, color: tint),
+                      )
+                    : Image.asset(asset, fit: BoxFit.contain, color: tint),
               ),
               _centredText(
                 name,

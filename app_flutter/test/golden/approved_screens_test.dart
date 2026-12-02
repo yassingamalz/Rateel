@@ -17,6 +17,7 @@ import 'package:rateel/core/review.dart';
 import 'package:rateel/core/user_profile.dart';
 import 'package:rateel/main.dart';
 import 'package:rateel/nav/side_nav.dart';
+import 'package:rateel/practice/practice_store.dart';
 import 'package:rateel/theme/rateel_theme.dart';
 
 Future<void> _loadFonts() async {
@@ -77,6 +78,8 @@ void main() {
   setUp(() {
     reviewBuild = false;
     AppSettings.resetProgress();
+    // The week panel of 31 shows «today»: fixed to the goldens' day.
+    PracticeStore.debugToday = DateTime(2026, 12, 1);
   });
 
   // Sections of the side rail (04): courses 03, coming soon 14, practice

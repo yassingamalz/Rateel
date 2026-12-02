@@ -25,7 +25,13 @@ class NavItem {
 const navItems = <NavItem>[
   NavItem(label: 'الدروس', icon: 'assets/ui/nav/lessons.svg', count: 30),
   NavItem(label: 'القرآن', icon: 'assets/ui/nav/quran.svg', count: 114),
-  NavItem(label: 'التدريب', icon: 'assets/ui/nav/training.svg', count: 2),
+  // Headphones (owner 2026-12-02, as the 31 reference); raster until the
+  // ChatGPT SVG exists.
+  NavItem(
+    label: 'التدريب',
+    icon: 'assets/ui/coming_soon/glyph_headphones.webp',
+    count: 2,
+  ),
   NavItem(label: 'المتصدرين', icon: 'assets/ui/nav/leaderboard.svg', count: 15),
   // Count: the earned badges (`earnedBadgeCount`, E1); the 5 is unused.
   NavItem(label: 'الإنجازات', icon: 'assets/ui/nav/achievements.svg', count: 5),

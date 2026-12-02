@@ -11,6 +11,7 @@ import 'package:webview_flutter/webview_flutter.dart';
 import 'package:youtube_player_iframe/youtube_player_iframe.dart';
 
 import '../core/haptics.dart';
+import '../core/network.dart';
 import '../core/screen_decor.dart';
 import '../theme/rateel_theme.dart';
 import 'lesson_data.dart';
@@ -19,7 +20,9 @@ import 'lesson_widgets.dart';
 
 /// Review aids (screen 07): `?video=demo` plays a simulated video (the
 /// lesson's thumbnail, no network), `?video=none` shows the "video not
-/// available" state, `?videoAt=0.37` starts the demo at 37%.
+/// available" state, `?video=offline` the «no network» state (owner
+/// 2026-12-02; a tap on «إعادة المحاولة» brings the video back with the toast
+/// «عاد الاتصال»), `?videoAt=0.37` starts the demo at 37%.
 String? videoMode;
 double videoStartAt = 0;
 
@@ -50,6 +53,11 @@ class VideoMetrics {
   static const mosqueTop = 25.0;
   static const mosqueW = 36.0;
   static const iconCx = 1.2;
+  // «إعادة المحاولة» of the offline state and the toast «عاد الاتصال».
+  static const retryW = 46.0;
+  static const toastW = 40.0;
+  static const toastH = 10.0;
+  static const toastTop = 62.0;
   static const iconTop = 23.9;
   static const iconW = 28.1;
   static const iconH = 21.9;
@@ -139,6 +147,12 @@ class _VideoLessonPageState extends State<VideoLessonPage>
   Timer? _demo;
 
   bool _unavailable = false;
+  // The unavailable state is a missing network (owner 2026-12-02).
+  bool _offline = false;
+  bool _retrying = false;
+  // Toast «عاد الاتصال» after a successful retry.
+  bool _backOnline = false;
+  Timer? _toastTimer;
   bool _started = false; // the video has played at least once
   bool _playing = false;
   bool _paused = false; // pause menu of screen 02 open
@@ -161,7 +175,11 @@ class _VideoLessonPageState extends State<VideoLessonPage>
     );
     final url = widget.lesson.videoUrl;
     _videoId = url == null ? null : YoutubePlayerController.convertUrlToId(url);
-    if (videoMode == 'none' || _videoId == null) {
+    if (videoMode == 'offline') forceOffline = true;
+    if (videoMode == 'offline' && _videoId != null) {
+      _unavailable = true;
+      _offline = true;
+    } else if (videoMode == 'none' || _videoId == null) {
       _unavailable = true;
     } else if (_demoMode) {
       _dur = 320;
@@ -269,6 +287,43 @@ class _VideoLessonPageState extends State<VideoLessonPage>
     _yt?.pauseVideo();
     setState(() => _unavailable = true);
     _state.reverse();
+    // No network rather than a broken video: the offline state with
+    // «إعادة المحاولة» (owner 2026-12-02).
+    hasNetwork().then((online) {
+      if (mounted && !online) setState(() => _offline = true);
+    });
+  }
+
+  /// «إعادة المحاولة»: back to the video when the network is back, with the
+  /// toast «عاد الاتصال»; otherwise a «no» shake of the phone.
+  Future<void> _retry() async {
+    if (_retrying) return;
+    _retrying = true;
+    forceOffline = false;
+    final online = await hasNetwork();
+    _retrying = false;
+    if (!mounted) return;
+    final id = _videoId;
+    if (!online || id == null) {
+      Haptics.denied();
+      return;
+    }
+    Haptics.tap();
+    setState(() {
+      _offline = false;
+      _unavailable = false;
+      _backOnline = true;
+    });
+    _state.forward();
+    if (_demoMode || videoMode == 'offline') {
+      _started = true;
+    } else {
+      _openPlayer(id);
+    }
+    _toastTimer?.cancel();
+    _toastTimer = Timer(const Duration(milliseconds: 2600), () {
+      if (mounted) setState(() => _backOnline = false);
+    });
   }
 
   @override
@@ -277,6 +332,7 @@ class _VideoLessonPageState extends State<VideoLessonPage>
       s.cancel();
     }
     _timeout?.cancel();
+    _toastTimer?.cancel();
     _demo?.cancel();
     _yt?.close();
     _entry.dispose();
@@ -695,6 +751,35 @@ class _VideoLessonPageState extends State<VideoLessonPage>
                   ),
                 ),
               ),
+              // Toast «عاد الاتصال» after a retry (owner 2026-12-02): the
+              // glass pill of the lessons, not tappable.
+              Positioned(
+                key: const ValueKey('toast'),
+                left: cx - u * VideoMetrics.toastW / 2,
+                top: u * VideoMetrics.toastTop,
+                width: u * VideoMetrics.toastW,
+                height: u * VideoMetrics.toastH,
+                child: IgnorePointer(
+                  child: AnimatedOpacity(
+                    opacity: _backOnline ? 1 : 0,
+                    duration: const Duration(milliseconds: 300),
+                    child: AnimatedSlide(
+                      offset: _backOnline ? Offset.zero : const Offset(0, 0.4),
+                      duration: const Duration(milliseconds: 300),
+                      curve: Curves.easeOutCubic,
+                      child: LessonPill(
+                        u: u,
+                        label: 'عاد الاتصال',
+                        glyph: PillGlyph.check,
+                        height: VideoMetrics.toastH,
+                        onTap: () {},
+                        light: appPal(context).t,
+                        cream: true,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
             ],
           );
         },
@@ -772,7 +857,9 @@ class _VideoLessonPageState extends State<VideoLessonPage>
           ColorFiltered(
             colorFilter: _iconTone,
             child: Image.asset(
-              'assets/ui/video/unavailable_icon.webp',
+              _offline
+                  ? 'assets/ui/video/offline_icon.webp'
+                  : 'assets/ui/video/unavailable_icon.webp',
               fit: BoxFit.contain,
             ),
           ),
@@ -786,7 +873,7 @@ class _VideoLessonPageState extends State<VideoLessonPage>
         child: _enter(
           3,
           Text(
-            'الفيديو غير متاح',
+            _offline ? 'لا يوجد اتصال بالإنترنت' : 'الفيديو غير متاح',
             textAlign: TextAlign.center,
             textDirection: TextDirection.rtl,
             style: readex(
@@ -813,7 +900,9 @@ class _VideoLessonPageState extends State<VideoLessonPage>
         child: _enter(
           4,
           Text(
-            'عذرًا، هذا الفيديو غير متاح حاليًا.',
+            _offline
+                ? 'تحقّق من الاتصال ثم أعد المحاولة.'
+                : 'عذرًا، هذا الفيديو غير متاح حاليًا.',
             textAlign: TextAlign.center,
             textDirection: TextDirection.rtl,
             style: readex(
@@ -822,6 +911,35 @@ class _VideoLessonPageState extends State<VideoLessonPage>
               color: appPal(context).c(
                 RateelColors.cream.withValues(alpha: 0.82),
                 RateelLight.inkSoft,
+              ),
+            ),
+          ),
+        ),
+      ),
+      // «إعادة المحاولة» (offline only), on the row of «تخطي», centred.
+      Positioned(
+        key: const ValueKey('retry'),
+        left: cx - u * VideoMetrics.retryW / 2,
+        top: u * SkipMetrics.top,
+        width: u * VideoMetrics.retryW,
+        height: u * SkipMetrics.height,
+        child: _enter(
+          4,
+          AnimatedOpacity(
+            opacity: _offline ? 1 : 0,
+            duration: const Duration(milliseconds: 250),
+            child: IgnorePointer(
+              ignoring: !_offline,
+              child: LessonPill(
+                u: u,
+                label: 'إعادة المحاولة',
+                glyph: PillGlyph.replay,
+                // The glass pill of «تخطي» (rim, glow, shadow) with the gold
+                // fill of the main action (owner 2026-12-02).
+                goldFill: true,
+                onTap: _retry,
+                light: appPal(context).t,
+                cream: true,
               ),
             ),
           ),

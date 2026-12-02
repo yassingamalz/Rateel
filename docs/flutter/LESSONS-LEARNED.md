@@ -113,3 +113,7 @@ commit whenever the owner corrects the way of working. Newest at the bottom of e
 - **Icons side by side must look the same size** (owner, 2026-11-30): never put icons of different shapes in one box with `contain`
   (a wide book shrinks, a narrow flame looks light). Give each the same bounding-box area, or measure it against its neighbours on
   the capture (e.g. the 13 tab icons ~40 px tall at phone size).
+- **Do not re-compare approved screens with their references** (owner, 2026-12-02: «abbiamo già confermato»). When asked what is
+  missing, look for screens that do not exist yet (menu items that open 14, dialogs that should be pages, states never drawn).
+- **New screens reuse the app's own buttons** (owner, 2026-12-02, offline state of 07: «i pulsanti devono matchare l'applicativo nel colore, nel shadow… nello stile»). Use the button family of the screen it lives in (lessons: the glass `LessonPill` of «تخطي»; popups and pages: their existing buttons); the main action may take the **gold fill** on the same pill (`LessonPill.goldFill`: only the colour changes; rim, glow and shadow stay those of the family, owner 2026-12-02).
+- **Text never touches a line or an ornament** (owner, 2026-12-02, rate popup: «la scrittura tocca il listello»). Check the zoomed capture of every title: harakat and shadda above (e.g. «رتّل») and descenders below (ر، ي، ؟) need clear space from arcs, star rows and gold dividers; move the text, not the ornament, when a new title is taller than the approved one.

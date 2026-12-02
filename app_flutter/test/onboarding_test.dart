@@ -43,7 +43,12 @@ void main() {
 
     await tester.tap(find.text('15 دقيقة'));
     await tester.pump();
-    await tester.tap(find.text('ابدأ التعلّم'));
+    // Intermediate: the placement test is offered (2026-12-02); skip it.
+    await tester.tap(find.text('التالي'));
+    await settle(tester);
+    expect(find.text('اختبار تحديد المستوى'), findsOneWidget);
+    expect(find.text('ابدأ الاختبار'), findsOneWidget);
+    await tester.tap(find.text('تخطَّ'));
     await settle(tester);
 
     expect(find.byType(OnboardingScreen), findsNothing);

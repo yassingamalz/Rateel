@@ -591,6 +591,19 @@ class _SideNavScaffoldState extends State<SideNavScaffold>
       child: IgnorePointer(
         child: navItems[i].iconData != null
             ? Icon(navItems[i].iconData, size: size * 0.95, color: color)
+            : navItems[i].icon!.endsWith('.webp')
+            // Raster glyph tinted like the SVGs (headphones of «التدريب»,
+            // owner 2026-12-02, until its SVG exists); same optical size as
+            // the microphone it replaces (0.72 of the box tall).
+            ? Center(
+                child: Image.asset(
+                  navItems[i].icon!,
+                  height: size * 0.72,
+                  color: color,
+                  colorBlendMode: BlendMode.srcIn,
+                  filterQuality: FilterQuality.medium,
+                ),
+              )
             : SvgPicture.asset(
                 navItems[i].icon!,
                 theme: SvgTheme(currentColor: color),

@@ -11,6 +11,26 @@ https://claude.ai/artifact/H2CX31GUyV2RbLTw4gvoyJ (db `answers/r1`). Other strea
 (plan with the 7 references + the lesson JSON step types, owner's yes before visual work); new question types in 10; offline /
 error states; new screens the owner ticked; leftovers.
 
+**2026-12-02 (session ccr-5ef97cea).** Mode A (push works). Screens page `answers/r1` was empty; the whole app was compared with
+every reference and the page republished with the pairs and 8 questions (order, 09 verdict, guided player, guided references
+incl. the 10.1 series, question types, offline states, new screens incl. Quran reader / certificates, small fixes). Findings:
+`next-steps/screens.md` («Comparison …»). **Then (owner):** no more comparisons of approved
+screens; guided lesson to the far future; the page now asks about the **missing screens** (doc **`answers/r2`**). **Next:** read
+`answers/r2`; then the owner's order (no visual work before the «sì»
+on each plan; ask before the critic).
+
+**2026-12-02, later.** Owner's `answers/r2` applied: 09 + E5 + M09 + fixes in **PR #107** (merge after the owner's phone check of
+09; then close #78). ChatGPT prompts R1–R8 (missing screens) and N1 (rail headphones SVG) in `prompts/missing-screens/` (zip of
+the attachments sent). **Next:** when the owner sends the images, plan per screen (R1 offline → R2/R3 certificates → R4 about →
+R5 glossary → R6 mistakes → R7 placement → R8 rate), «sì» before building; question types in 10 (matching, tap the verse, then
+playful ones) need their own plan.
+
+**2026-12-02, night.** Missing screens built from the app's pieces and approved: offline 07, about (placeholders contact / rate),
+rate popup, mistakes review (31), certificates (page + certificate drawn in code after the owner's template, logo, green stamp,
+mixed Ruqaa / Amiri lettering, PDF download), placement test (no stars). APK 1.0.903 sent; owner to test the PDF download and the
+light selector colour (BACKLOG). **Next:** rules glossary (last missing screen), then question types in 10 (matching, tap the
+verse, playful ones), listening mistakes in the review. All on PR #107 (merge after the owner's phone check).
+
 ## Prompt to start the next session
 ```
 Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
@@ -1062,4 +1082,29 @@ ChatGPT (docs/flutter/screens/03-courses/reference.webp), accanto alla navigazio
 Segui la procedura: aggiorna il piano della schermata, dammi i prompt ChatGPT per gli elementi mancanti in
 blocchi copiabili, poi costruisci, fai passare il critico con le misure, e mandami confronto e video.
 Parla con me in italiano.
+```
+
+---
+
+## Archive: hand-off of screen 09 v2 (2026-11-28, branch `flutter/09-recitation`)
+
+**State.** `master` 8feeb31 holds every screen up to 31 and 28. **Screen 09 (recitation practice) v2** is on the local branch
+**`flutter/09-recitation`** (from 8feeb31), handed to the owner as patch zips (mode B). APK 1.0.696 of that branch sent.
+Check whether the branch is on GitHub (`git ls-remote origin flutter/09-recitation`); if not, ask the owner for the patches and
+apply them with `git am` on a new `flutter/09-recitation` from 8feeb31. Do **not** merge into `master` without the owner's request.
+
+**Next steps**
+1. Check the GitHub mode (`CLAUDE.md`).
+2. Owner's verdict on 09 (phone test: microphone permission, recording, replay, compare, end card 24) and on the proposals
+   Q1–Q10 of `screens/09-recitation.md` (all 🟡). Record approvals in `DECISIONS.md` / `SCREENS.md` / `BACKLOG.md`.
+3. Conflicts 09-1…09-11 stay for the end of the project. Open items in `BACKLOG.md` «Screen 09».
+
+**Gradle mirror (container only, when Maven Central answers 429)**: `~/.gradle/init.d/central-mirror.gradle`
+```
+def MIRROR = 'https://maven-central.storage-download.googleapis.com/maven2/'
+def rewrite = { repos -> repos.withType(MavenArtifactRepository).configureEach { r ->
+  def u = r.url?.toString() ?: ''
+  if (u.contains('repo.maven.apache.org') || u.contains('repo1.maven.org')) { r.url = MIRROR } } }
+settingsEvaluated { s -> rewrite(s.pluginManagement.repositories); rewrite(s.dependencyResolutionManagement.repositories) }
+allprojects { p -> rewrite(p.buildscript.repositories); rewrite(p.repositories) }
 ```

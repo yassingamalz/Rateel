@@ -24,6 +24,11 @@ class SettingsScreen extends StatefulWidget {
   /// first row «الملف الشخصي»; review aid `?profile=1`.
   static final showProfile = ValueNotifier<bool>(false);
 
+  /// «عن التطبيق» page (owner 2026-12-02, missing screens: about, sources
+  /// and credits), shown in place of the settings like the profile; review
+  /// aid `?about=1`.
+  static final showAbout = ValueNotifier<bool>(false);
+
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
 }
@@ -57,6 +62,7 @@ class _SettingsScreenState extends State<SettingsScreen>
   void _onReselect() {
     if (SideNavScaffold.reselected.value == settingsSection) {
       SettingsScreen.showProfile.value = false;
+      SettingsScreen.showAbout.value = false;
     }
   }
 
@@ -64,7 +70,10 @@ class _SettingsScreenState extends State<SettingsScreen>
   void dispose() {
     SideNavScaffold.reselected.removeListener(_onReselect);
     // Leaving the settings section closes the profile.
-    Future.microtask(() => SettingsScreen.showProfile.value = false);
+    Future.microtask(() {
+      SettingsScreen.showProfile.value = false;
+      SettingsScreen.showAbout.value = false;
+    });
     _entry.dispose();
     super.dispose();
   }
@@ -75,20 +84,32 @@ class _SettingsScreenState extends State<SettingsScreen>
   );
 
   @override
-  Widget build(BuildContext context) => ValueListenableBuilder<bool>(
-    valueListenable: SettingsScreen.showProfile,
-    builder: (context, profile, _) => AnimatedSwitcher(
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: Listenable.merge([
+      SettingsScreen.showProfile,
+      SettingsScreen.showAbout,
+    ]),
+    builder: (context, _) => AnimatedSwitcher(
       duration: const Duration(milliseconds: 260),
-      child: profile
+      child: SettingsScreen.showProfile.value
           ? ProfileScreen(
               key: const ValueKey('profile'),
               onBack: () => SettingsScreen.showProfile.value = false,
+            )
+          : SettingsScreen.showAbout.value
+          ? PopScope(
+              key: const ValueKey('about'),
+              canPop: false,
+              onPopInvokedWithResult: (didPop, _) {
+                if (!didPop) SettingsScreen.showAbout.value = false;
+              },
+              child: _settings(about: true),
             )
           : KeyedSubtree(key: const ValueKey('settings'), child: _settings()),
     ),
   );
 
-  Widget _settings() {
+  Widget _settings({bool about = false}) {
     return LayoutBuilder(
       builder: (context, box) {
         final w = box.maxWidth;
@@ -118,7 +139,7 @@ class _SettingsScreenState extends State<SettingsScreen>
                 animation: title,
                 u: u,
                 child: Text(
-                  'الإعدادات',
+                  about ? 'عن التطبيق' : 'الإعدادات',
                   textAlign: TextAlign.center,
                   style: cairo(
                     u * 6.6,
@@ -148,7 +169,18 @@ class _SettingsScreenState extends State<SettingsScreen>
               child: _Rise(
                 animation: card,
                 u: u,
-                child: _Card(u: u),
+                child: about
+                    ? _Card(
+                        u: u,
+                        count: _aboutRows,
+                        row: (i) => _AboutRow(index: i, u: u),
+                      )
+                    : _Card(
+                        u: u,
+                        count: _rowCount,
+                        row: (i) =>
+                            _Row(index: i, u: u, last: i == _rowCount - 1),
+                      ),
               ),
             ),
           ],
@@ -182,9 +214,11 @@ class _Rise extends StatelessWidget {
 /// Glass card with the bright gold rim (3 px pale gold, soft glow) and the
 /// scrolling rows.
 class _Card extends StatelessWidget {
-  const _Card({required this.u});
+  const _Card({required this.u, required this.count, required this.row});
 
   final double u;
+  final int count;
+  final Widget Function(int) row;
 
   @override
   Widget build(BuildContext context) {
@@ -236,11 +270,9 @@ class _Card extends StatelessWidget {
                     // First row band 148–268 px on the reference: 2.4u above the rows.
                     padding: EdgeInsets.fromLTRB(u, u * 2.4, u, u * 2.4),
                     physics: const BouncingScrollPhysics(),
-                    itemCount: _rowCount,
+                    itemCount: count,
                     itemExtent: u * _rowH,
-                    itemBuilder: (context, i) => RepaintBoundary(
-                      child: _Row(index: i, u: u, last: i == _rowCount - 1),
-                    ),
+                    itemBuilder: (context, i) => RepaintBoundary(child: row(i)),
                   ),
                 ),
                 // Hint that the list goes on: the card colour fades the last
@@ -339,13 +371,52 @@ class _Row extends StatelessWidget {
     final tap = switch (index) {
       0 => () => SettingsScreen.showProfile.value = true,
       7 => () => _pickGoal(context, u),
-      8 => () => _showAbout(context, u),
+      8 => () {
+        Haptics.tap();
+        SettingsScreen.showAbout.value = true;
+      },
       9 => () => _confirmReset(context, u),
       _ => null,
     };
+    return _RowFrame(
+      u: u,
+      glyph: glyph,
+      label: label,
+      control: control,
+      last: last,
+      onTap: tap,
+    );
+  }
+
+  Widget _icon(IconData icon, double scale) =>
+      Icon(icon, size: u * 5.0 * scale, color: _SetPal.cur.iconCream);
+}
+
+/// Layout of a settings row: lobed badge with the glyph and the label on the
+/// right, the control on the left, a thin light line under it.
+class _RowFrame extends StatelessWidget {
+  const _RowFrame({
+    required this.u,
+    required this.glyph,
+    required this.label,
+    required this.control,
+    required this.last,
+    this.onTap,
+  });
+
+  final double u;
+  final Widget glyph;
+  final String label;
+  final Widget control;
+  final bool last;
+  final VoidCallback? onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final ck = _SetPal.of(context);
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
-      onTap: tap,
+      onTap: onTap,
       child: Stack(
         children: [
           Positioned(
@@ -412,9 +483,104 @@ class _Row extends StatelessWidget {
       ),
     );
   }
+}
 
-  Widget _icon(IconData icon, double scale) =>
-      Icon(icon, size: u * 5.0 * scale, color: _SetPal.cur.iconCream);
+/// Rows of «عن التطبيق» (owner 2026-12-02): version, sources, reciter, AI,
+/// privacy, and two PLACEHOLDERS (owner: «mettili per ora come
+/// placeholder», BACKLOG): contact (needs the owner's e-mail) and «rate the
+/// app» (needs the store page).
+const _aboutRows = 7;
+
+class _AboutRow extends StatelessWidget {
+  const _AboutRow({required this.index, required this.u});
+
+  final int index;
+  final double u;
+
+  @override
+  Widget build(BuildContext context) {
+    const version = String.fromEnvironment(
+      'RATEEL_VERSION',
+      defaultValue: '1.0',
+    );
+    final (icon, label, value, title, body) = switch (index) {
+      0 => (
+        Icons.info_outline_rounded,
+        'رتّل',
+        'الإصدار $version',
+        'رتّل',
+        'تطبيق لتعلّم أحكام التجويد خطوة بخطوة:\nدروس مرئية ومقروءة، استماع، '
+            'تدريب على التلاوة، واختبارات.',
+      ),
+      1 => (
+        Icons.menu_book_rounded,
+        'المصادر',
+        'كتاب «التجويد المصوّر»',
+        'المصادر',
+        'شرح الأحكام وأمثلتها مأخوذ من كتاب «التجويد المصوّر» '
+            'للدكتور أيمن رشدي سويد، وروجعت الأسئلة على فصوله.',
+      ),
+      2 => (
+        Icons.mic_rounded,
+        'القرّاء',
+        'محمود خليل الحصري',
+        'القرّاء',
+        'تلاوات الآيات في الدروس بصوت الشيخ محمود خليل الحصري رحمه الله، '
+            'ويمكنك اختيار القارئ من الإعدادات.',
+      ),
+      3 => (
+        Icons.auto_awesome_rounded,
+        'الذكاء الاصطناعي',
+        'أصوات وصور مولَّدة',
+        'الذكاء الاصطناعي',
+        'صوت الشرح في بعض الدروس وبعض الرسوم مولَّدة بالذكاء الاصطناعي، '
+            'وتُراجَع قبل نشرها. أما تلاوات القرآن فهي بأصوات القرّاء.',
+      ),
+      5 => (
+        Icons.mail_outline_rounded,
+        'تواصل معنا',
+        'قريبًا',
+        'تواصل معنا',
+        'سنضيف قريبًا طريقة للتواصل معنا لإرسال ملاحظاتك واقتراحاتك.',
+      ),
+      6 => (
+        Icons.star_outline_rounded,
+        'قيّم التطبيق',
+        'قريبًا',
+        'قيّم التطبيق',
+        'سيتاح تقييم رتّل بعد نشره في المتجر. شكرًا لك!',
+      ),
+      _ => (
+        Icons.shield_outlined,
+        'الخصوصية',
+        'لا حساب، بياناتك على جهازك',
+        'الخصوصية',
+        'لا يحتاج رتّل إلى حساب. تقدّمك ونقاطك وتسجيلات تلاوتك '
+            'محفوظة على جهازك فقط، ولا تُرسل إلى أي خادم.',
+      ),
+    };
+    final ck = _SetPal.of(context);
+    return _RowFrame(
+      u: u,
+      glyph: Icon(icon, size: u * 5.0, color: ck.iconCream),
+      label: label,
+      last: index == _aboutRows - 1,
+      onTap: () => _showInfo(context, u, title, body),
+      control: Row(
+        mainAxisSize: MainAxisSize.min,
+        textDirection: TextDirection.ltr,
+        children: [
+          _Chevron(u: u),
+          SizedBox(width: u * 1.2),
+          Text(
+            value,
+            textDirection: TextDirection.rtl,
+            style: readex(u * 3.4, weight: 400, color: ck.setMuted),
+          ),
+        ],
+      ),
+    );
+  }
 }
 
 /// Dark glass pill with a thin pale-gold rim (reciter, time, value).
@@ -1061,16 +1227,16 @@ Future<void> _pickTime(BuildContext context) async {
   AppSettings.reminder.value = true;
 }
 
-void _showAbout(BuildContext context, double u) {
-  const version = String.fromEnvironment('RATEEL_VERSION', defaultValue: '1.0');
+/// A row of «عن التطبيق» opened: its text in the settings dialog.
+void _showInfo(BuildContext context, double u, String title, String body) {
   _dialog<void>(
     context,
     u: u,
-    width: u * 80,
+    width: u * 84,
     builder: (context) => Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        _dialogTitle(u, 'رتّل'),
+        _dialogTitle(u, title),
         SizedBox(height: u * 1.5),
         SizedBox(
           height: u * 3,
@@ -1079,19 +1245,14 @@ void _showAbout(BuildContext context, double u) {
         ),
         SizedBox(height: u * 2.5),
         Text(
-          'تطبيق لتعلّم أحكام التجويد خطوة بخطوة:\nدروس مرئية ومقروءة، تدريب على التلاوة، واختبارات.',
+          body,
           textAlign: TextAlign.center,
+          textDirection: TextDirection.rtl,
           style: cairo(
             u * 3.5,
             weight: 400,
             color: _SetPal.cur.soonText,
           ).copyWith(height: 1.5),
-        ),
-        SizedBox(height: u * 2),
-        Text(
-          'الإصدار $version',
-          textDirection: TextDirection.rtl,
-          style: readex(u * 3, weight: 400, color: _SetPal.cur.setMuted),
         ),
         SizedBox(height: u * 3),
         _dialogButton(

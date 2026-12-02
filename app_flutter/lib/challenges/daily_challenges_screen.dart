@@ -8,6 +8,8 @@ import '../coming_soon/coming_soon_screen.dart';
 import '../core/haptics.dart';
 import '../core/screen_decor.dart';
 import '../core/sounds.dart';
+import '../gamification/lesson_rewards.dart';
+import '../lessons/lesson_page.dart' show lessonPageRoute;
 import '../nav/nav_items.dart';
 import '../nav/side_nav.dart';
 import '../theme/rateel_theme.dart';
@@ -230,7 +232,7 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen>
     if (mounted && _toastText == text) await _toast.reverse();
   }
 
-  void _tap(int i) {
+  Future<void> _tap(int i) async {
     if (_completing != null) return;
     final done = challengesDone.value;
     if (i < done) {
@@ -247,18 +249,30 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen>
       Haptics.tap();
       switch (dailyChallenges[i].kind) {
         // Practice → screen 31 (owner, 2026-11-28, plan Q11); the challenge is
-        // completed when today's practice is done. Recitation waits for 09.
+        // completed when today's practice is done.
         case ChallengeKind.practice:
           Navigator.of(context).popUntil((r) => r.isFirst);
           SideNavScaffold.goTo.value = practiceSection;
+        // E5 (2026-12-02): the recitation lesson 09; finishing it completes
+        // the challenge (`lessonFinished`). The unit's progress is moved only
+        // by the lessons screen (06).
         case ChallengeKind.recitation:
-          Navigator.of(context).push(
-            PageRouteBuilder<void>(
-              pageBuilder: (context, a, b) => const ComingSoonScreen(),
-              transitionsBuilder: (context, a, b, child) =>
-                  FadeTransition(opacity: a, child: child),
-            ),
-          );
+          final r = challengeRecitation();
+          if (r == null) {
+            Navigator.of(context).push(
+              PageRouteBuilder<void>(
+                pageBuilder: (context, a, b) => const ComingSoonScreen(),
+                transitionsBuilder: (context, a, b, child) =>
+                    FadeTransition(opacity: a, child: child),
+              ),
+            );
+            return;
+          }
+          final finished = await Navigator.of(context, rootNavigator: true)
+              .push<bool>(
+                lessonPageRoute(r.lesson, r.index, r.count, completed: r.done),
+              );
+          if (finished == true) lessonFinished(r.lesson, repeated: r.done);
         case ChallengeKind.lesson || ChallengeKind.trophy:
           Navigator.of(context).popUntil((r) => r.isFirst);
       }
@@ -600,9 +614,9 @@ class _DailyChallengesScreenState extends State<DailyChallengesScreen>
                 children: [
                   for (var i = 0; i < 3; i++)
                     Opacity(
-                      opacity: math.sin(
-                        ((v * 1.6 - i * 0.3).clamp(0.0, 1.0)) * math.pi,
-                      ).clamp(0.0, 1.0),
+                      opacity: math
+                          .sin(((v * 1.6 - i * 0.3).clamp(0.0, 1.0)) * math.pi)
+                          .clamp(0.0, 1.0),
                       child: Icon(
                         Icons.chevron_right_rounded,
                         size: u * 7,
@@ -1616,10 +1630,7 @@ class _StreakChipState extends State<StreakChip> {
       ],
     ),
     alignment: Alignment.center,
-    child: SizedBox(
-      height: d * 0.58,
-      child: _k.flameImage(),
-    ),
+    child: SizedBox(height: d * 0.58, child: _k.flameImage()),
   );
 
   /// Round disc with a count bubble, or a small column card.
@@ -1766,10 +1777,7 @@ class _StreakChipState extends State<StreakChip> {
                   border: Border.all(color: _k.chalDiscRim, width: u * 0.25),
                 ),
                 alignment: Alignment.center,
-                child: SizedBox(
-                  height: u * 3.7,
-                  child: _k.flameImage(),
-                ),
+                child: SizedBox(height: u * 3.7, child: _k.flameImage()),
               ),
               SizedBox(width: u * 1.6),
               ValueListenableBuilder<int>(
@@ -1914,24 +1922,18 @@ class _Chal {
   /// disc, b pale gold disc + orange flame, c cream disc + orange flame.
   static String get flame => reviewParam('flame', 'd'); // owner: D (2026-11-29)
   // d: pale gold disc with the yellow flame (owner comparing).
-  Color get chalDiscEdge => p.c(
-    RateelColors.chalDiscEdge,
-    switch (flame) {
-      'b' || 'd' || 'f' => const Color(0xFFF6DFA5),
-      'e' => const Color(0xFF023823), // app dark green (owner)
-      'c' => RateelColors.pracLDay,
-      _ => const Color(0xFF5E3A17),
-    },
-  );
-  Color get chalDisc => p.c(
-    RateelColors.chalDisc,
-    switch (flame) {
-      'b' || 'd' || 'f' => const Color(0xFFFFF1D2),
-      'e' => const Color(0xFF08472A),
-      'c' => RateelLight.pillFill,
-      _ => const Color(0xFF6B4416),
-    },
-  );
+  Color get chalDiscEdge => p.c(RateelColors.chalDiscEdge, switch (flame) {
+    'b' || 'd' || 'f' => const Color(0xFFF6DFA5),
+    'e' => const Color(0xFF023823), // app dark green (owner)
+    'c' => RateelColors.pracLDay,
+    _ => const Color(0xFF5E3A17),
+  });
+  Color get chalDisc => p.c(RateelColors.chalDisc, switch (flame) {
+    'b' || 'd' || 'f' => const Color(0xFFFFF1D2),
+    'e' => const Color(0xFF08472A),
+    'c' => RateelLight.pillFill,
+    _ => const Color(0xFF6B4416),
+  });
 
   /// The gold flame, turned orange in light for the b / c discs.
   Widget flameImage() {
@@ -1954,6 +1956,7 @@ class _Chal {
       child: img,
     );
   }
+
   Color get chalCapsuleTop =>
       p.c(RateelColors.chalCapsuleTop, RateelColors.pracLLaterFill);
   Color get chalCapsuleBottom =>
