@@ -29,3 +29,9 @@ and 66 draft videos** (free voice Hamed, 2–4 min, chapter files in YouTube for
   AI gold, and morphs them from / into the scene's gold element (dome → nūn, river curve → nūn bowl, ripples → shadda).
   AI images stay letter-free; prompts must leave the spot where the letter appears. Quick mockups shown in chat
   (letter over domes, river, head cutaway).
+- **First Gemini/Flow run of the U5.L1 prompts (owner, 24 samples, 1376×768)**: letters mostly right (نّ مّ with shadda,
+  نْ with sukūn vs نَ with fatḥa on the domes), one river-drawn nūn malformed, letter reflections in the water garbled.
+  Weak points: pastel daytime sky lowers the gold glow; heads differ in every image (one with a real face and hair:
+  breaks the no-face rule); mosque, hills and sun change between shots (no continuity for morphs). Proposal: one approved
+  master background, then Nano Banana *edits* of that plate for each shot; one fixed head design; no letter reflections;
+  deeper sky; upscale to 1920×1080.
