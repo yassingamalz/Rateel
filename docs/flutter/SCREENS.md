@@ -80,5 +80,5 @@ Not a new screen: unit / course completion celebrations, already inside 03/05.
 | Mistakes review | 31, tile «أخطاء» + part «مراجعة الأخطاء» | approved 2026-12-02 (tests only; listening later) |
 | Certificates | rail «الشهادات» | page approved 2026-12-02; certificate = owner's ChatGPT template |
 | Placement test | 30 (after the goal, «متوسط / متقدم») | built 2026-12-02, owner's verdict pending |
-| Rules glossary | 08 | next |
+| Rules glossary «أحكام التجويد» | 08 panel → «كل الأحكام» | built 2026-12-02 (branch `flutter/glossary`), owner's verdict pending |
 

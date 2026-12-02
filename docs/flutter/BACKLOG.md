@@ -15,6 +15,18 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       (owner 2026-11-28, `flutter/24-29-fixes`).
 
 ## App-wide
+- [ ] **Owner's phone check of APK 1.0.903 (2026-12-02)**, to fix:
+      1. **Level up = a celebration screen** (gamification): when a new level is reached (13 levels), a full popup / screen must
+         appear wherever the learner is (today the level-up animation plays only on the 13 page).
+      2. **Flame of consecutive right answers** (streak chip «🔥 n إجابات متتالية» of 10 / 22 / 31): to fix in every lesson of that
+         type (owner's screenshots to attach: what exactly is wrong).
+      3. **Listening lesson, light theme**: the highlighter of the word being heard must be much more visible.
+      4. **Placement test**: after each answer the learner must see whether it was right or wrong (not only at the end).
+      5. **Daily practice (31), listening part, right answer**: the play button and the green badge touch; the same in the
+         listening lesson (22) and similar screens. Leave space between them.
+      Also from the session: the bank files in the app hold only single / multiple / true-false questions (649 / 35 / 229);
+      the other types (matching 88, tap the verse 23, audio, visual, text input) are dropped by `build_bank.py`: to build the
+      new question types of 10, the bank build must keep them first (content stream).
 - [x] **Golden 31 depends on the weekday** (fixed 2026-12-02: `PracticeStore.debugToday` = 2026-12-01 in the golden test) (Claude, 2026-12-02): the «today» disc of the week panel moves with the real date, so
       `31-practice` goldens fail on another day. Fix the date in the golden test (PracticeStore.today override).
 - [ ] **Selector colour in the light theme** (owner 2026-12-02, to try on the phone first, then decide): on the pages with a
@@ -35,7 +47,7 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       headphones for the 12 practice challenge and the rail item «التدريب» (raster glyph; **SVG to generate**, prompt in
       `prompts/nav-headphones/`).
 - [ ] **Missing screens chosen by the owner (r2, 2026-12-02)**: now = offline states, certificates, about / credits, glossary,
-      mistakes review (in 31), placement test, rate popup; later = Quran reader, downloads; no = search. owner 2026-12-02: **Claude builds them from the existing pieces** (prompts in `prompts/missing-screens/` kept as a fallback); **offline state of 07 built** (style sample, verdict pending); 22 / 09 need it only when their audio streams (bundled today); **certificates built** (2026-12-02); **placement test built** (2026-12-02); **mistakes review built** (31, tests only; **still to do: keep the listening (22) mistakes** — find-the-word / letter flow); **about page built** (2026-12-02; contact row needs the owner's e-mail, rate row the store page); missing screens listed in `next-steps/screens.md` (certificates, Quran reader, offline states, about / credits, glossary, …).
+      mistakes review (in 31), placement test, rate popup; later = Quran reader, downloads; no = search. owner 2026-12-02: **Claude builds them from the existing pieces** (prompts in `prompts/missing-screens/` kept as a fallback); **offline state of 07 built** (style sample, verdict pending); 22 / 09 need it only when their audio streams (bundled today); **certificates built** (2026-12-02); **placement test built** (2026-12-02); **rules glossary built** (2026-12-02, branch `flutter/glossary`; audio of the examples later); **mistakes review built** (31, tests only; **still to do: keep the listening (22) mistakes** — find-the-word / letter flow); **about page built** (2026-12-02; contact row needs the owner's e-mail, rate row the store page); missing screens listed in `next-steps/screens.md` (certificates, Quran reader, offline states, about / credits, glossary, …).
 - [x] **11 / 27 headers (owner, 2026-11-30): reuse the ribbon and header already in the 13 level page, no new asset** — **done 2026-11-30** (`PageHeader`, `DECISIONS.md`); waiting for the owner's verdict on the review page.
 - [x] (done 2026-11-30 with the 13 ribbon, no new asset: `PageHeader`) **New title ribbon, dark + light, one style for 11, 27 and the 13 level page** (owner 2026-11-29; the light theme is merged: on a new branch from `master`; **the level page of 13 already has the correct reference**, the owner says which screens get it). **Not only the ribbon: the whole top part (header) of those screens moves toward the
       13 level page** (owner 2026-11-30: band, title, ornaments and spacing above the content as on the level page):

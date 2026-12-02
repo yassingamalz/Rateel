@@ -1,4 +1,42 @@
-# Next session (from 2026-12-01 night: PRs merged, one page per stream, screens stream active)
+# Next session (from 2026-12-02 night: missing screens built, glossary, owner's phone check)
+
+**State.** Mode A (push, PR creation work; the owner merges).
+- **PR #107** (`ccr-5ef97cea-azis8l` → `master`): 09 + E5 / M09, fixes, offline 07, about, rate popup, mistakes review,
+  certificates (drawn in code, logo, green stamp, Ruqaa / Amiri, PDF download), placement test. APK 1.0.903 sent. Merge after
+  the owner's phone check of 09 and of the PDF download; then close #78.
+- **PR #108** (`flutter/glossary` → `master`, stacked on #107: merge #107 first): rules glossary «أحكام التجويد» (55 rules from the lesson
+  scripts, `tools/content/build_glossary.py`), opened by «كل الأحكام» in the 08 panel.
+- Screens page https://claude.ai/artifact/H2CX31GUyV2RbLTw4gvoyJ (answers `answers/r2`, all applied).
+
+**Next (owner's order, 2026-12-02).** On a new branch from `flutter/glossary`:
+1. Owner's phone check of APK 1.0.903 (BACKLOG «Owner's phone check of APK 1.0.903»): placement test right / wrong feedback
+   after each answer; play button touching the green badge in 31 / 22; light listening highlighter more visible; level-up
+   celebration screen everywhere; the streak flame in every lesson of that type (ask the owner for the screenshots: what is
+   wrong).
+2. New question types in 10: first make the bank build keep matching (88) and «tap the verse» (23) (`build_bank.py` drops
+   them today; the app bank has only single / multiple / true-false), then their layouts in 10, then playful types.
+3. Listening (22) mistakes in the mistakes review of 31.
+4. Leftovers: placeholders (contact e-mail, store link), light selector colour (owner tries first), 22 «word light» switch,
+   splash heartbeat, 13 gift icon, 14 brown panel in light, rail headphones SVG.
+Rules: show the owner captures of every visual change (phone size, dark + light) before an APK; buttons from the app's own
+families (`LESSONS-LEARNED.md`); text never touches lines; ask before the critic.
+
+## Prompt to start the next session
+```
+Lavora sul repo Rateel (https://github.com/yassingamalz/Rateel). Leggi CLAUDE.md e i file che indica, poi
+docs/flutter/NEXT-SESSION.md (prima sezione), docs/flutter/next-steps/screens.md, BACKLOG.md (soprattutto «Owner's phone
+check of APK 1.0.903» e «Placeholders») e SCREENS.md. Controlla la modalità GitHub (A o B) e se ho già unito le PR #107 e
+#108 (glossario). Lavora su un branch nuovo da flutter/glossary (o da master se le PR sono unite). Procedi nell'ordine di
+NEXT-SESSION: prima le correzioni del mio test sul telefono (test di livello con giusto/sbagliato dopo ogni risposta, play e
+badge verde che si toccano in 31 e 22, evidenziatore dell'ascolto più visibile nel chiaro, schermata di festa quando si sale
+di livello, fiamma delle risposte consecutive: chiedimi gli screenshot), poi i tipi di domanda nuovi nella 10 (abbinamento e
+«tocca il versetto», prima nella banca), poi gli errori dell'ascolto nel ripasso. Fammi vedere le catture (scuro e chiaro, misura
+telefono) di ogni modifica visiva prima dell'APK. Chiedimi prima di lanciare il critic. Parlami in italiano, documenti in inglese.
+```
+
+---
+
+## Archive: Next session (from 2026-12-01 night: PRs merged, one page per stream, screens stream active)
 
 **State.** `master` has PRs #102, #105, #104, #100 and this branch's docs (next-step files, stream pages, `lessons-video/` without
 mp4, `docs/production/`). Still outside `master`: `flutter/09-on-102` (09 + #102, APK sent, phone verdict pending; merge `master`

@@ -96,6 +96,7 @@ flutter:
     - assets/data/bank/
     - assets/data/listening/
     - assets/data/recitation/
+    - assets/data/glossary.json
     - assets/audio/quran/husary/
     - assets/audio/narration/orus/
     - assets/ui/listening/
