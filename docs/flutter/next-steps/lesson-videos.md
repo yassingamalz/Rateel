@@ -35,3 +35,10 @@ and 66 draft videos** (free voice Hamed, 2–4 min, chapter files in YouTube for
   breaks the no-face rule); mosque, hills and sun change between shots (no continuity for morphs). Proposal: one approved
   master background, then Nano Banana *edits* of that plate for each shot; one fixed head design; no letter reflections;
   deeper sky; upscale to 1920×1080.
+- **Code-only flat 2D video (owner, 2026-12-02: «generate the first lesson with Claude, flat 2D»)**: new template
+  `lessons-video/engine/flat.html` (`render.py <id> --template flat` → `videos/<id>-flat.mp4`). The whole world is SVG
+  drawn in code: dawn sky → sunset in the summary, sun, clouds, three hill layers, mosque, lake with shimmer, palm fronds,
+  grass; gold light = sound (river, domes, waves, ripples synced to the recitation, terraces for the ghunna levels);
+  faceless head cutaway with the airflow through the nose; the lesson letters grow out of the river's light (flubber
+  circle → Amiri Quran outline) and split into نْ + نَ over a still and a vibrating dome. Optional `scene` per step in the
+  lesson JSON (`head`, `river`, `domes`, `wave`, `ripples`, `calm`, `twin`, `terraces`). Prototype: U5.L1, free voice Hamed.

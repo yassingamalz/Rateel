@@ -108,6 +108,8 @@ def timeline(lid):
             need |= {s['whole'], *s['parts']}
         if typ == 'transform':
             need |= {s['from'], s['to']}
+        if typ == 'compare':
+            need |= {c['glyph'] for c in s['cards'] if c.get('glyph')}
         it['end'] = round(end, 3); TL.append(it); t = end
     for g in need:
         glyphs[g] = outline(g)
@@ -183,17 +185,17 @@ def chapters(D, path):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument('lesson'); ap.add_argument('--probe'); ap.add_argument('--fps', type=int, default=30)
-    ap.add_argument('--out'); a = ap.parse_args()
+    ap.add_argument('--out'); ap.add_argument('--template', default='template', help='template (morph) or flat'); a = ap.parse_args()
     lid = a.lesson
     work = os.path.join(BASE, 'build', lid); os.makedirs(work, exist_ok=True)
     d, D, audio = timeline(lid)
     D['suras'] = sura_names()
-    tpl = open(os.path.join(HERE, 'template.html'), encoding='utf-8').read()
-    html = os.path.join(HERE, f'.page-{lid}.html')
+    tpl = open(os.path.join(HERE, a.template + '.html'), encoding='utf-8').read()
+    html = os.path.join(HERE, f'.page-{lid}-{a.template}.html')
     open(html, 'w', encoding='utf-8').write(tpl.replace('__DATA__', json.dumps(D, ensure_ascii=False)))
     if a.probe:
         asyncio.run(film(html, D, None, a.fps, [float(x) for x in a.probe.split(',')], work)); print('probes in', work); return
-    out = a.out or os.path.join(BASE, 'videos', f'{lid}.mp4'); os.makedirs(os.path.dirname(out), exist_ok=True)
+    out = a.out or os.path.join(BASE, 'videos', f'{lid}.mp4' if a.template == 'template' else f'{lid}-{a.template}.mp4'); os.makedirs(os.path.dirname(out), exist_ok=True)
     silent = os.path.join(work, 'silent.mp4')
     asyncio.run(film(html, D, silent, a.fps))
     mix(silent, audio, out, D['total'])
