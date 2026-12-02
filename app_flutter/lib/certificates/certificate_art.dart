@@ -6,6 +6,7 @@ import 'package:pdf/pdf.dart' show PdfPageFormat;
 import 'package:pdf/widgets.dart' as pw;
 
 import '../theme/rateel_theme.dart';
+import 'ink_stamp.dart';
 
 /// The certificate drawn in code after the owner's ChatGPT template
 /// (2026-12-02, `docs/design-assets/certificates/certificate-template-chatgpt.png`;
@@ -16,6 +17,8 @@ import '../theme/rateel_theme.dart';
 /// green inner line that curves in around the corner rosettes, the arch
 /// emblem with «رتّل» and the Quran on its stand, the texts, and the gold seal
 /// with its green ribbons.
+enum CertStamp { none, date, seal }
+
 class CertificateArt extends StatelessWidget {
   const CertificateArt({
     super.key,
@@ -23,7 +26,12 @@ class CertificateArt extends StatelessWidget {
     required this.course,
     required this.date,
     required this.lessons,
+    this.stamp = CertStamp.none,
   });
+
+  /// The ink stamp (owner 2026-12-02, to choose): none, over the date, or in
+  /// place of the gold seal.
+  final CertStamp stamp;
 
   final String name;
   final String course;
@@ -79,7 +87,11 @@ class CertificateArt extends StatelessWidget {
         height: height,
         child: Stack(
           children: [
-            const Positioned.fill(child: CustomPaint(painter: _PaperPainter())),
+            Positioned.fill(
+              child: CustomPaint(
+                painter: _PaperPainter(seal: stamp != CertStamp.seal),
+              ),
+            ),
             // The app's logo (owner 2026-12-02: «metti anche il logo
             // dell'applicativo»): the splash emblem, its inside filled green
             // as the light first start (30) so the cream «رتّل» reads on paper.
@@ -116,7 +128,24 @@ class CertificateArt extends StatelessWidget {
             text('عدد الدروس', 364, 843, 38, maxW: 260),
             text(lessons, 364, 893, 32, maxW: 250, weight: 600),
             // «رتّل» on the seal.
-            text('رتّل', 745.5, 868, 50, maxW: 120, weight: 800),
+            if (stamp != CertStamp.seal)
+              text('رتّل', 745.5, 868, 50, maxW: 120, weight: 800),
+            if (stamp == CertStamp.seal)
+              const Positioned(
+                left: 745.5 - 125,
+                top: 868 - 125,
+                width: 250,
+                height: 250,
+                child: InkStamp(size: 250),
+              ),
+            if (stamp == CertStamp.date)
+              const Positioned(
+                left: 1205,
+                top: 760,
+                width: 190,
+                height: 190,
+                child: InkStamp(size: 190),
+              ),
           ],
         ),
       ),
@@ -142,7 +171,9 @@ Future<Uint8List> certificatePdf(Uint8List png) {
 const certificateExportRatio = 3508 / CertificateArt.width;
 
 class _PaperPainter extends CustomPainter {
-  const _PaperPainter();
+  const _PaperPainter({this.seal = true});
+
+  final bool seal;
 
   static const _w = CertificateArt.width, _h = CertificateArt.height;
 
@@ -176,7 +207,7 @@ class _PaperPainter extends CustomPainter {
     final thin = _stroke(CertificateArt.gold, 2.4);
     canvas.drawLine(const Offset(1012, 920), const Offset(1260, 920), thin);
     canvas.drawLine(const Offset(241, 920), const Offset(487, 920), thin);
-    _seal(canvas, const Offset(745.5, 868));
+    if (seal) _seal(canvas, const Offset(745.5, 868));
   }
 
   /// Faint girih: eight-pointed stars (two squares) on a 74 px grid.
