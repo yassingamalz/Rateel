@@ -334,6 +334,8 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] **Lesson videos** (owner, 2026-11-30: «dobbiamo arrivare a fare i video ad un certo punto»): the real lesson videos (07) are the
       goal the app work leads to; keep the remaining app items short and plan the video production (`lesson-production`) next to the
       content bank. **Owner 2026-11-30 (r2): in parallel, a separate session on `lesson-production`.**
+      **2026-12-02:** new style «valley of light», storyboard 10.1 waiting for the owner's answers
+      (`docs/production/storyboards/lesson-10-1-valley/`); then 16:9 frames (prompts) and the engine change.
 - [x] **Check the content against the book PDFs** «التجويد المصور» page by page (Claude, 2026-11-27): transcribe each
       chapter into `docs/content/sources/musawwar/` and compare. **Done: all 22 chapters (2026-11-27).** PDFs download with `https://drive.usercontent.google.com/download?id=<ID>&export=download&confirm=t`
       (ids in `lesson-production:docs/production/LESSONS-TRACKER.md`).

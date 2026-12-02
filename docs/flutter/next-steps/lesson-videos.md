@@ -1,5 +1,9 @@
 # Next steps: lesson videos (waiting; the owner works on the screens first)
 
+**2026-12-02: new style «valley of light»** proposed by the owner. Storyboard 10.1 + questions:
+`docs/production/storyboards/lesson-10-1-valley/STORYBOARD.md`, page https://claude.ai/artifact/BEPBFqy5QufpapEbCM6Fx1 (`answers/r1`).
+Next: read the answers, paste the ChatGPT prompts for the 16:9 frames, then adapt the engine.
+
 **State 2026-12-01:** style 10.1 v4 «morph» approved (r7); voice **Orus**, sometimes Algenib (r8). Branch
 `ccr-8113d18b-mk2r5u` (another session): `lessons-video/` with the spec, the engine, **66 lesson scripts (JSON, from the book)
 and 66 draft videos** (free voice Hamed, 2–4 min, chapter files in YouTube format), **1.1 GB of mp4 committed**. Markdown drafts
