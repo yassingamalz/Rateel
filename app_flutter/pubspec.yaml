@@ -91,6 +91,7 @@ flutter:
     - assets/ui/badges/green/
     - assets/ui/icons/
     - assets/ui/icons_white/
+    - assets/ui/streak/
     - assets/data/reading/
     - assets/data/test/
     - assets/data/bank/

@@ -5,8 +5,8 @@ placement test without right / wrong until the end, «+10» clear of the play bu
 Screens page https://claude.ai/artifact/H2CX31GUyV2RbLTw4gvoyJ round 5 (doc **`answers/r5`**, no questions; r4 applied): the
 owner generates P1–P4 with ChatGPT (level-up celebration, new flame); listening review approved. No APK until the owner asks. New question types → bank stream (`next-steps/question-bank.md`).
 
-**Next.** When the owner sends the ChatGPT images: level-up celebration **only on the lessons page (06)**, once back from the
-lesson (never over a lesson); new flame in 10; captures dark + light on the page; APK only when asked. Questions for the owner only on the stream page.
+**Done after r5:** level-up celebration and «نور الاستمرار» built from the owner's ChatGPT images (captures `next-steps/screens-r6/`).
+**Next.** Owner's verdict on them (send captures **in the chat**: the owner cannot download from the page); captures dark + light on the page; APK only when asked. Questions for the owner only on the stream page.
 
 ## Prompt to start the next session
 ```

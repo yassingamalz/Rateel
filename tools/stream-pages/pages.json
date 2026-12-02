@@ -34,11 +34,11 @@
  "screens": {
   "title": "Rateel schermate",
   "h1": "schermate",
-  "doc": "answers/r5",
+  "doc": "answers/r6",
   "md": "docs/flutter/next-steps/screens.md",
   "intro": [
-   "Il filone <b>attivo</b>: le schermate. <b>Giro 4 applicato:</b> ripasso con l'ascolto approvato; la fiamma la rifai con ChatGPT (P3–P4); la festa del livello (P1–P2) comparirà <b>solo quando torni alla pagina delle lezioni</b>, mai sopra una lezione video o altro; le stelle di fine lezione restano solo per le lezioni con domande e la pratica (già così).",
-   "<b>Tocca a te:</b> generare P1–P2 (festa) e P3–P4 (fiamma) con ChatGPT e mandarmi le immagini in chat (le foto da allegare te le ho mandate in chat). Nessuna domanda nuova in questo giro."
+   "Il filone <b>attivo</b>: le schermate. Con le tue immagini ChatGPT ho costruito la <b>festa del livello</b> (solo sulla pagina delle lezioni) e <b>«نور الاستمرار»</b> (stella a stadi e lanterna nella 10); nella card di fine lezione la fiamma d'oro nuova. Tutte le immagini sono nella libreria comune.",
+   "Le catture te le ho mandate <b>in chat</b> (qui sotto sono le stesse). APK solo quando lo chiedi."
   ],
   "stats": [
    [
@@ -46,12 +46,12 @@
     "PR aperte da unire in ordine: #107 → #108 → #109"
    ],
    [
-    "4",
-    "prompt ChatGPT da generare: festa del livello (P1, P2), fiamma (P3, P4)"
+    "2",
+    "cose nuove da giudicare: festa del livello, نور الاستمرار"
    ],
    [
-    "0",
-    "domande nuove"
+    "19",
+    "immagini tue nella libreria comune"
    ],
    [
     "0",
@@ -69,23 +69,23 @@
      ],
      [
       "d",
-      "Test di livello, play e «+10», parola colorata nel chiaro",
+      "Correzioni della prova sul telefono, ripasso con l'ascolto",
       "PR #109, approvate"
      ],
      [
       "d",
-      "Ripasso: anche gli errori dell'ascolto nella 31",
-      "PR #109, approvato"
+      "Festa del livello dai tuoi riferimenti",
+      "da giudicare"
      ],
      [
       "d",
-      "Fiamma della 10 in oro (provvisoria)",
-      "la rifai con ChatGPT"
+      "«نور الاستمرار»: stella a stadi e lanterna nella 10; fiamma d'oro nella 24",
+      "da giudicare"
      ],
      [
       "d",
-      "Prompt ChatGPT P1–P4, foto mandate in chat",
-      ""
+      "Le tue immagini nella libreria comune",
+      "ASSETS.md"
      ]
     ]
    ],
@@ -99,13 +99,8 @@
      ],
      [
       "w",
-      "ChatGPT: festa del livello (P1, P2)",
-      "mandami le immagini"
-     ],
-     [
-      "w",
-      "ChatGPT: fiamma (P3, P4)",
-      "mandami le immagini"
+      "Giudizio su festa del livello e نور الاستمرار",
+      "domande 1–2"
      ]
     ]
    ],
@@ -114,12 +109,7 @@
     [
      [
       "y",
-      "Festa del livello con le tue immagini: solo sulla pagina delle lezioni, dopo che hai finito",
-      ""
-     ],
-     [
-      "y",
-      "Fiamma nuova nella 10 con le tue immagini",
+      "Correzioni dopo il tuo giudizio",
       ""
      ],
      [
@@ -155,45 +145,93 @@
     ]
    ]
   ],
-  "qs": [],
-  "prompts": [
+  "qs": [
    {
-    "t": "P1 Level-up celebration, dark",
-    "attach": [
-     "att/L1-levelup-mockup-dark.jpg",
-     "att/L3-achievements-13-dark.jpg",
-     "att/L4-end-card-24-dark.jpg",
-     "att/L5-level-medal.webp"
+    "id": "levelup2",
+    "sec": "Da giudicare",
+    "t": "Festa del livello: va bene?",
+    "gallery": true,
+    "shots": [
+     {
+      "src": "r6/1-livello-scuro.jpg",
+      "cap": "Scuro (sulla pagina delle lezioni)"
+     },
+     {
+      "src": "r6/2-livello-chiaro.jpg",
+      "cap": "Chiaro"
+     }
     ],
-    "text": "Landscape mobile app screen, 2400x1080, Arabic right-to-left. Use EXACTLY the visual style of the attached screenshots of my app «Rateel» (deep mosque-green, faint girih pattern, gold rims, cream text, Readex Pro type): do not invent a new style. Image 1 is my rough mockup: keep its layout idea, make it beautiful. Screen: the celebration that appears when the learner reaches a new level, over the dimmed app (the courses page of image 1, darkened). Centre top: the round gold level medal with laurels of image 4 (the same medal as the level emblem in image 2), large, with the new level number «4» in its middle, behind it soft gold light rays and a few small gold sparkles and stars, as the stars of the end-of-lesson card (image 3). Under the medal, overlapping its bottom, a centred glass card with the same gold rim and glow as the end-of-lesson card of image 3: title «مستوى جديد!», under it in gold «المستوى الرابع», a thin gold divider with a small diamond, a small line «900 نقطة · 700 للمستوى التالي». At the bottom of the card two pill buttons exactly like those of image 3: «متابعة» (gold-rimmed, main, with a small chevron) and «عرض المستوى» (green outline). No people, no confetti photos, nothing outside the app's style."
+    "cosa": "Costruita dai tuoi riferimenti: velo, raggi d'oro, medaglia della 13 con il nuovo livello, «مستوى جديد!», nome del livello, punti, «متابعة» e «عرض المستوى» (apre la pagina del livello). Compare solo sulla pagina delle lezioni: alla fine di una lezione (prima che si apra da sola la successiva) o quando apri le lezioni dopo un livello preso nella 12 o nella 31.",
+    "perche": "È il traguardo della gamification: lo spunto o lo correggo.",
+    "o": [
+     [
+      "ok",
+      "Va bene così",
+      "",
+      1
+     ],
+     [
+      "fix",
+      "Da correggere (scrivi nella nota)"
+     ]
+    ]
    },
    {
-    "t": "P2 Level-up celebration, light (stessa chat, dopo P1)",
-    "attach": [
-     "att/L2-levelup-mockup-light.jpg",
-     "att/L6-achievements-13-light.jpg",
-     "att/L7-end-card-24-light.jpg"
+    "id": "nur",
+    "sec": "Da giudicare",
+    "t": "«نور الاستمرار» nella 10: va bene?",
+    "gallery": true,
+    "shots": [
+     {
+      "src": "r6/3-nur-istimrar-scuro.jpg",
+      "cap": "Banner con la lanterna accesa e chip con la stella (stadio 5)",
+      "box": [
+       35,
+       29,
+       30,
+       17
+      ]
+     },
+     {
+      "src": "r6/4-nur-istimrar-chiaro.jpg",
+      "cap": "Chiaro"
+     },
+     {
+      "src": "r6/5-fine-lezione-fiamma-scuro.jpg",
+      "cap": "24: fiamma d'oro nuova su «يوم متتالي»",
+      "box": [
+       58,
+       55,
+       16,
+       16
+      ]
+     },
+     {
+      "src": "r6/6-fine-lezione-fiamma-chiaro.jpg",
+      "cap": "24 chiaro"
+     }
     ],
-    "text": "Now the same screen in the LIGHT theme of my app, like the attached light screenshots (cream background #FBF3E6 with a light girih pattern, warm copper-gold rims and titles, brown ink, cream glass card with a soft brown shadow). Same layout, same medal (it stays gold), same texts; the dimmed background becomes a light veil over the light courses page."
-   },
-   {
-    "t": "P3 Streak flame medallion and chip flame",
-    "attach": [
-     "att/F3-streak-10-old-orange.jpg",
-     "att/F1-streak-10-gold-dark.jpg",
-     "att/F4-app-gold-flame.webp",
-     "att/F5-challenges-12-flame-dark.jpg"
-    ],
-    "text": "Clean vector SVG icons for my app «Rateel», EXACTLY the style of the attached screenshots and of the gold flame of image 3 (the app's flame used in the daily challenges, image 4): do not invent a new style. Image 1 shows today's orange streak flame and medallion of the test lesson, which do NOT match the app: replace them. Image 2 shows my quick fix with the app's gold flame (keep this direction, make it beautiful). Deliver two SVGs:\n(a) «streak medallion», viewBox 0 0 512 512: a round deep-green disc (#0B3325 to #1E5A3E, soft radial light from the top) with a gold rim like the app's medals, and in the middle a warm gold three-tongue flame in the same drawing as image 3, with a lighter gold inner tongue and a soft inner glow drawn with gradients.\n(b) «chip flame», viewBox 0 0 256 256: the same flame alone, simpler, readable at 16-24 px on dark green and on cream.\nFlat shapes and linear/radial gradients only: no filters, no blur, no masks, no embedded raster, no text. Transparent background."
-   },
-   {
-    "t": "P4 Streak flame, light (stessa chat, dopo P3)",
-    "attach": [
-     "att/F2-streak-10-gold-light.jpg"
-    ],
-    "text": "Recreate EXACTLY the two SVGs of P3 for the LIGHT theme of the same app (image attached): the medallion disc becomes cream (#FFF8EA to #F3DFB8) with a copper-gold rim (#C9955A); the flame stays gold but a little deeper so it reads on cream. Same paths, same rules (flat shapes and gradients only, no filters, masks or raster, transparent background)."
+    "cosa": "La chip mostra una stella che si accende di più a ogni risposta giusta di fila (2, 3, 4, 5 e oltre, con i raggi). Il banner usa la lanterna accesa e il nome «نور الاستمرار». Nella card di fine lezione la fiamma arancione è sostituita da quella d'oro del tuo foglio.",
+    "perche": "Così la serie di risposte giuste ha il suo nome e la sua luce, nello stile dell'app.",
+    "o": [
+     [
+      "ok",
+      "Va bene così",
+      "",
+      1
+     ],
+     [
+      "also",
+      "Va bene, mettila anche nella 22 e nella 31"
+     ],
+     [
+      "fix",
+      "Da correggere (scrivi nella nota)"
+     ]
+    ]
    }
   ],
+  "prompts": [],
   "promptsTitle": "Prompt per ChatGPT (festa del livello, fiamma)",
   "promptsLead": "Copia il prompt e allega le immagini nell'ordine: te le ho mandate anche in chat in uno zip (dentro la pagina toccale per aprirle). Genera prima lo scuro e poi, nella stessa chat, il chiaro. Mandami le immagini in chat: le metto io nell'app. Gli stessi testi sono in <code>docs/flutter/prompts/levelup-flame/</code>."
  },

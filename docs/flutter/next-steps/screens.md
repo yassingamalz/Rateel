@@ -79,3 +79,8 @@ app's gold (P3–P4 optional); no APK until the owner asks. Waiting: owner's Cha
 ## Round 5 (2026-12-02, `answers/r5`, no questions)
 r4 applied: listening review approved; flame → ChatGPT (P3–P4); level-up only on the lessons page (06), never over a lesson; end
 stars only after question lessons and practice. Waiting for the owner's ChatGPT images (attachments sent in the chat).
+
+## 2026-12-02, owner's ChatGPT images
+Level-up celebration and «نور الاستمرار» (lantern, star stages) built; 24 day-streak flame replaced; all images in the shared
+library (`ASSETS.md`). Captures in `screens-r6/` (sent in the chat: the owner cannot download files from the page). Waiting for
+the owner's verdict; APK only when asked.

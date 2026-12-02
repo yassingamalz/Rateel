@@ -403,3 +403,16 @@ Sources `docs/design-assets/icons-white/flat-one-colour/` (originals, `clean/` f
 | `ui/course_art/emblem/course_01..12.webp` (2026-11-30) | `course-art-2026-11-30/course-icons-bevel/` (owner's ChatGPT, regenerated set) | courses 1–12 card art | replaces the old emblem sheet cut (checkerboard, grainy swooshes); trimmed, 320 px WebP; spare flat set in `course-art-2026-11-30/illustrated-2d/` |
 | `ui/video/offline_icon.webp` | made by Claude (2026-12-02) from `ui/video/unavailable_icon.webp`: wifi arcs in the same cream-gold gradient + the same gold «!» badge, same 512×399 canvas | 07 offline state | replaceable by an owner asset |
 | `fonts/ArefRuqaa-{Regular,Bold}.ttf`, `fonts/Amiri-{Regular,Bold}.ttf` | google/fonts (OFL), 2026-12-02 | certificate lettering (`CertFont`) | owner: «più stylish» |
+
+## «نور الاستمرار» and level-up (owner's ChatGPT images, 2026-12-02; shared library)
+Sources in `docs/design-assets/streak-light/` (magenta) and `docs/design-assets/level-up/` (references); processed by
+`tools/assets/streak_light_assets.py` (keyer `key-magenta.py`; the star sheet is split on its empty columns, the icon sheet on a
+4×3 grid). Any screen may reuse them.
+| File | Source | Used for | Notes |
+|---|---|---|---|
+| `ui/streak/lantern_lit.webp` | `02_lantern_lit_magenta.png` | 10 streak banner «نور الاستمرار» | glowing lantern, 262×512 |
+| `ui/streak/lantern_off.webp` | `01_lantern_off_magenta.png` | spare (e.g. streak not started) | green glass |
+| `ui/streak/star_stage_1…5.webp` | `03_star_stages_magenta.png` | 10 streak chip: stage = answers in a row (cap 5) | empty green → full light with rays |
+| `ui/streak/icon_flame.webp` | `04_icons_sheet_magenta.png` (1) | 24 end card tile «يوم متتالي» (was the orange `test/flame.webp`) | gold flame |
+| `ui/streak/icon_shooting_star, stars_chain, chevrons_up, stars_growing, tasbih, girih_rosette, growth_chart, quran_rehal, laurel_star, chain_link, mountain_flag .webp` | same sheet (2–12) | spares (gamification: badges, levels, streaks) | 256 px |
+| — | `level-up/levelup-ref-{dark,light}.png` | reference of the level-up celebration (`gamification/level_up.dart`) | drawn in code with the 13 medal `badges/blank_gold.webp`, card / buttons of 24, lattice, `mosque_v2_*` |

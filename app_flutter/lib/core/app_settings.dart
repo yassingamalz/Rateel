@@ -9,6 +9,7 @@ import '../theme/rateel_theme.dart';
 import '../units/unit_data.dart';
 import '../badges/badge_data.dart';
 import '../challenges/challenge_data.dart';
+import '../gamification/level_up.dart';
 import '../gamification/points.dart';
 import 'progress_store.dart';
 import '../practice/practice_store.dart';
@@ -107,6 +108,7 @@ class AppSettings {
     PracticeStore.clear();
     MistakesStore.clear();
     CertificateStore.clear();
+    LevelUpStore.reset();
   }
 }
 
