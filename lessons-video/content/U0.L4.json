@@ -16,7 +16,8 @@
    "subtitle": "حُكْمُهُ، وَأَوْجُهُهُ مَعَ الْبَسْمَلَةِ",
    "reveal": {
     "title": "التَّعَوُّذُ،"
-   }
+   },
+   "bg": "lessons/U0.L4/a-intro"
   },
   {
    "id": "s02-hukm",
@@ -46,7 +47,8 @@
     "marks": {
      "4": "ٱسْتَعِذْ"
     }
-   }
+   },
+   "bg": "lessons/U0.L4/listen"
   },
   {
    "id": "s04-awwal-wasat",
@@ -70,7 +72,8 @@
     "card0": "بِدَايَةِ",
     "card1": "وَسَطِهَا،",
     "link": "الْحَالَيْنِ."
-   }
+   },
+   "bg": "lessons/U0.L4/c-start-middle"
   },
   {
    "id": "s05-quiz-wasat",
@@ -109,7 +112,8 @@
     "item0": "التَّعَوُّذُ،",
     "item1": "الْبَسْمَلَةُ،",
     "item2": "أَوَّلُ"
-   }
+   },
+   "bg": "lessons/U0.L4/d-three-parts"
   },
   {
    "id": "s07-four-ways",
@@ -138,7 +142,8 @@
     "level1": "بِالتِّلَاوَةِ،",
     "level2": "بِالْبَسْمَلَةِ",
     "level3": "الْجَمِيعِ."
-   }
+   },
+   "bg": "lessons/U0.L4/e-four-ways"
   },
   {
    "id": "s08-listen-basmala",
@@ -147,7 +152,8 @@
    "narration": "اِسْتَمِعْ إِلَى الشَّيْخِ الْحُصَرِيِّ يَقْرَأُ الْبَسْمَلَةَ فِي أَوَّلِ سُورَةِ الْفَاتِحَةِ.",
    "verse": {
     "key": "1:1"
-   }
+   },
+   "bg": "lessons/U0.L4/listen"
   },
   {
    "id": "s09-listen-hamd",
@@ -192,7 +198,8 @@
    "reveal": {
     "to": "تُكْسَرُ",
     "caption": "الْمِيمُ"
-   }
+   },
+   "bg": "lessons/U0.L4/a-intro"
   },
   {
    "id": "s12-quiz-kasr",
@@ -234,7 +241,8 @@
     "point1": "ثَانِيًا،",
     "point2": "ثَالِثًا،",
     "point3": "رَابِعًا،"
-   }
+   },
+   "bg": "lessons/U0.L4/f-summary"
   }
  ]
 }
