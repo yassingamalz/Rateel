@@ -9,6 +9,7 @@ import 'dart:ui' as ui;
 import 'package:audioplayers/audioplayers.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../core/reciter_audio.dart';
 import '../core/haptics.dart';
 import '../core/sounds.dart';
 import '../theme/rateel_theme.dart';
@@ -537,7 +538,7 @@ class _ListeningLessonPageState extends State<ListeningLessonPage>
       // first (the word replay right after an answer).
       await _player.stop();
       await _player.play(
-        AssetSource(a.audio),
+        ayahSource(a.audio),
         position: Duration(milliseconds: fromMs),
       );
     } catch (_) {

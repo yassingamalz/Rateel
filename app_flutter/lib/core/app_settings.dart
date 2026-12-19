@@ -45,8 +45,8 @@ class AppSettings {
   static final sounds = ValueNotifier<bool>(true);
   static final haptics = ValueNotifier<bool>(true);
 
-  /// Reciter for the listening lessons (22) and the rules' audio examples (08).
-  /// Stored only: no audio uses it yet.
+  /// Reciter of every ayah the app plays (22, 09, the listening part of 31):
+  /// `core/reciter_audio.dart` (quran.com audio + word times, cached).
   static final reciter = ValueNotifier<int>(0);
   static const reciters = [
     'محمود خليل الحصري',

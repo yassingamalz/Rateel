@@ -253,6 +253,7 @@ medals so they line up when swapped, 512 px, WebP.
 | Earned medals M01–M12 | `badges/m<nn>_*.png` | `ui/badges/m<nn>.webp` | brown engraving, default (as the reference) |
 | Earned medals, dark green | `badges/dark-green/m<nn>_*.png` | `ui/badges/green/m<nn>.webp` | off by default (`?medals=green`), owner chooses |
 | Locked medal L1 | `badges/l1_locked.png` | `ui/badges/l1.webp` | shared by every locked badge, grid and detail panel |
+| **Tier medals (2026-12-19)** | `badges/tiers/<tier>-m<nn>.webp` (Codex, owner's ChatGPT login) | `ui/badges/green/m<nn>.webp` (finished) + `ui/badges/m<nn>.webp` (the same image greyed and dimmed: the medal to fill) | bronze M01–M02 (round rosette), silver M03 M06 M07 M10 M11 (eight-pointed star), gold M04 M08 M09 (the owner's medals, unchanged), platinum M05 (hexagonal shield), diamond M12 (crystal star). Trimmed to each medal and fitted in 487×512; the fill pair comes from one image, so it lines up |
 Reused from 11: `ui/leaderboard/{ribbon,lattice,coins_gold}.webp`.
 Progress-fill kit from the owner (2026-11-27, ChatGPT, 1254 px, on magenta): sources `docs/design-assets/badges/`
 `blank_olive.png`, `blank_gold.png` (empty medals), `l1_locked_v2.png` (locked medal with a solid cream padlock, replaces `l1_locked.png`),

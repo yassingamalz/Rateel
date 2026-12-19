@@ -10,6 +10,25 @@ import '../gamification/points.dart';
 
 enum BadgeFilter { all, earned, locked }
 
+/// Rank of a medal, as the old app's bronze → diamond (owner, 2026-12-19:
+/// «medaglie … oro, bronzo, argento … come il vecchio applicativo»). Each tier
+/// has its own metal and shape (`docs/design-assets/badges/tiers/`).
+enum BadgeTier {
+  bronze('وسام برونزي', 0xFFCD7F32, 0xFF8B4F1E),
+  silver('وسام فضي', 0xFFC9CED6, 0xFF5E6673),
+  gold('وسام ذهبي', 0xFFF7BC15, 0xFF9A6B00),
+  platinum('وسام بلاتيني', 0xFFE5E4E2, 0xFF6E6487),
+  diamond('وسام ماسي', 0xFF9FE8FF, 0xFF1F7FA3);
+
+  const BadgeTier(this.label, this.colour, this.colourLight);
+
+  final String label;
+
+  /// Label colour on the dark theme, and on the light (cream) theme.
+  final int colour;
+  final int colourLight;
+}
+
 class BadgeDef {
   const BadgeDef({
     required this.id,
@@ -18,7 +37,11 @@ class BadgeDef {
     required this.reward,
     required this.total,
     required this.demo,
+    required this.tier,
   });
+
+  /// Metal and shape of the medal.
+  final BadgeTier tier;
 
   /// 1…12: medal `assets/ui/badges/m<nn>.webp`.
   final int id;
@@ -48,6 +71,7 @@ const badges = <BadgeDef>[
     reward: '50',
     total: 5,
     demo: 5,
+    tier: BadgeTier.bronze,
   ),
   BadgeDef(
     id: 2,
@@ -56,6 +80,7 @@ const badges = <BadgeDef>[
     reward: '100',
     total: 1,
     demo: 1,
+    tier: BadgeTier.bronze,
   ),
   BadgeDef(
     id: 3,
@@ -64,6 +89,7 @@ const badges = <BadgeDef>[
     reward: '200',
     total: 10,
     demo: 10,
+    tier: BadgeTier.silver,
   ),
   BadgeDef(
     id: 4,
@@ -72,6 +98,7 @@ const badges = <BadgeDef>[
     reward: '500',
     total: 1,
     demo: 1,
+    tier: BadgeTier.gold,
   ),
   BadgeDef(
     id: 5,
@@ -80,6 +107,7 @@ const badges = <BadgeDef>[
     reward: '500',
     total: 50,
     demo: 34,
+    tier: BadgeTier.platinum,
   ),
   BadgeDef(
     id: 6,
@@ -88,6 +116,7 @@ const badges = <BadgeDef>[
     reward: '300',
     total: 7,
     demo: 4,
+    tier: BadgeTier.silver,
   ),
   BadgeDef(
     id: 7,
@@ -96,6 +125,7 @@ const badges = <BadgeDef>[
     reward: '300',
     total: 20,
     demo: 6,
+    tier: BadgeTier.silver,
   ),
   BadgeDef(
     id: 8,
@@ -104,6 +134,7 @@ const badges = <BadgeDef>[
     reward: '500',
     total: 1,
     demo: 0,
+    tier: BadgeTier.gold,
   ),
   BadgeDef(
     id: 9,
@@ -112,6 +143,7 @@ const badges = <BadgeDef>[
     reward: '500',
     total: 10,
     demo: 0,
+    tier: BadgeTier.gold,
   ),
   BadgeDef(
     id: 10,
@@ -120,6 +152,7 @@ const badges = <BadgeDef>[
     reward: '300',
     total: 10,
     demo: 2,
+    tier: BadgeTier.silver,
   ),
   BadgeDef(
     id: 11,
@@ -128,6 +161,7 @@ const badges = <BadgeDef>[
     reward: '300',
     total: 5,
     demo: 1,
+    tier: BadgeTier.silver,
   ),
   BadgeDef(
     id: 12,
@@ -136,6 +170,7 @@ const badges = <BadgeDef>[
     reward: '500',
     total: 12,
     demo: 0,
+    tier: BadgeTier.diamond,
   ),
 ];
 
@@ -157,8 +192,7 @@ final earnedBadgeCount = ValueNotifier<int>(0);
 /// Called after every change of a badge (the progress store saves).
 VoidCallback? onBadgesChanged;
 
-void _recount() =>
-    earnedBadgeCount.value = badges.where(isEarned).length;
+void _recount() => earnedBadgeCount.value = badges.where(isEarned).length;
 
 /// Sets the progress of badge [id]; the first time it reaches its target the
 /// reward is added to the points (E2).

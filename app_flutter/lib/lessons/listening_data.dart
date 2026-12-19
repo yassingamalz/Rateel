@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart' show rootBundle;
 
+import '../core/reciter_audio.dart';
+
 /// Data of a listening lesson (screen 22), `assets/data/listening/<id>.json`
 /// (mock until real data: `tools/flutter-review/gen_listening_data.py`).
 class ListenWord {
@@ -153,7 +155,15 @@ class ListenContent {
   final int points;
   final List<ListenQuestion> questions;
 
+  /// The lesson with the settings' reciter ([applyReciter]; bundled Husary
+  /// when it is Husary, offline, or on the web).
   static Future<ListenContent?> load(String lessonId) async {
+    final c = await loadBundled(lessonId);
+    return c == null ? null : applyReciter(c);
+  }
+
+  /// The lesson as bundled (Husary, word times by hand).
+  static Future<ListenContent?> loadBundled(String lessonId) async {
     try {
       final raw = await rootBundle.loadString(
         'assets/data/listening/$lessonId.json',

@@ -105,7 +105,7 @@ const mixG = (a, b, k) => ({ x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k), w: lerp
 // ---------------------------------------------------------------- backgrounds
 const CONTENT_BG = ['i04', 'i18', 'i17'];
 let ci = 0, li = 0;
-const MOOD = TL.map((s, i) => s.type === 'intro' ? 'i03' : s.type === 'summary' ? 'i19' : s.type === 'listen' ? (['i07', 'i13'][li++ % 2]) :
+const MOOD = TL.map((s, i) => s.bg ? s.bg : s.type === 'intro' ? 'i03' : s.type === 'summary' ? 'i19' : s.type === 'listen' ? (['i07', 'i13'][li++ % 2]) :
   s.type === 'quiz' ? 'i16' : (i > 0 && TL[i - 1].type !== 'listen' && TL[i - 1].type !== 'quiz' && TL[i - 1].type !== 'intro' ? null : CONTENT_BG[ci++ % 3]));
 for (let i = 0; i < MOOD.length; i++) if (!MOOD[i]) MOOD[i] = MOOD[i - 1];
 function bg(t, k) {
@@ -371,7 +371,7 @@ function drawLayer(o, t, out) {
 window.seek = seek;
 window.VIDEO = { w: 1280, h: 720, duration: D.total };
 Promise.all([document.fonts.load('700 40px Kufi'), document.fonts.load('600 40px Kufi'), document.fonts.load('400 40px Kufi'), document.fonts.load('40px AQ', 'بِسْمِ')])
-  .then(() => Promise.all(['i03','i04','i07','i13','i16','i17','i18','i19'].map(n => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = `img/${n}.jpg`; }))))
+  .then(() => Promise.all([...new Set(['i03','i04','i07','i13','i16','i17','i18','i19', ...MOOD])].map(n => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = `img/${n}.jpg`; }))))
   .then(() => { seek(0); window.READY = true; });
 </script>
 </body>
