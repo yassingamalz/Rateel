@@ -5,8 +5,10 @@ import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
 
+import '../core/reciter_audio.dart';
 import '../core/haptics.dart';
 import '../core/sounds.dart';
+import '../gamification/points.dart';
 import '../gamification/progress_rewards.dart' show countRecording;
 import '../help/help_store.dart';
 import '../help/lesson_help.dart';
@@ -512,7 +514,7 @@ class _RecitationLessonPageState extends State<RecitationLessonPage>
     try {
       await _reciter.stop();
       _reciterPos.value = 0;
-      await _reciter.play(AssetSource(s.ayah.audio));
+      await _reciter.play(ayahSource(s.ayah.audio));
     } catch (_) {
       if (!done.isCompleted) done.complete();
     }
@@ -630,9 +632,16 @@ class _RecitationLessonPageState extends State<RecitationLessonPage>
     Sounds.passed();
     Haptics.lessonDone();
     await _shell.currentState?.celebrate();
+    // The points of the ayat go to the shared points (13), as 22: full points
+    // the first time only, a review bonus after (owner 2026-11-30, E2).
+    final pts = lessonPoints(widget.lesson.id, _points);
+    awardPoints(
+      pts,
+      lessonPointsTitle('تلاوة', widget.lesson.title, pts, _points),
+    );
     final choice =
         await _shell.currentState?.finish(
-          LessonEndResult(stars: 3, points: _points, sound: false),
+          LessonEndResult(stars: 3, points: pts, sound: false),
         ) ??
         LessonEndChoice.next;
     if (!mounted) return;

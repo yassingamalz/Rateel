@@ -15,6 +15,8 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       (owner 2026-11-28, `flutter/24-29-fixes`).
 
 ## App-wide
+- [ ] **Stale items found at the app review of 2026-12-19**: some items are done in the code but were still open here
+      (reminders 2026-11-30, points of most lessons). Before planning, check an item against the code.
 - [ ] **Owner's phone check of APK 1.0.903 (2026-12-02)**, to fix:
       1. **Level up = a celebration screen** (gamification): when a new level is reached (13 levels), a full popup / screen must
          appear wherever the learner is (today the level-up animation plays only on the 13 page).
@@ -242,8 +244,8 @@ state not listed below is **approved** (dark and light), including 13 (all tabs,
       Quranic recitation (word recognition, tajweed hints); until then the student compares with the reciter.
 - [ ] **Real recitation data** for the practice lessons (today only `practical-lesson-1` = سورة الناس 1–6, mock from 22); the
       pronunciation lessons (مخارج الحروف…) still open the placeholder lesson.
-- [ ] Reciter of the settings (23) for the reciter card (today Husary only, bundled), with the streaming of 22.
-- [ ] Points of 09 (+10 per ayah) not saved (with 13 / 26); recordings are not kept after the lesson (privacy: decide if they
+- [x] Reciter of the settings (23) for the reciter card (today Husary only, bundled), with the streaming of 22. **Done 2026-12-19** (`core/reciter_audio.dart`, see «Reciter» below).
+- [ ] ~~Points of 09 (+10 per ayah) not saved (with 13 / 26)~~ **points done 2026-12-19** (shared ledger, full the first time, review bonus after, as 22); recordings are not kept after the lesson (privacy: decide if they
       should be saved, e.g. to hear progress).
 - [ ] Challenges of 12 «practice / recitation» can open 09 now (they open 14 until now).
 - [ ] Conflicts 09-1…09-5 (`STYLE-CONFLICTS.md`) at the end of the project.
@@ -261,10 +263,12 @@ state not listed below is **approved** (dark and light), including 13 (all tabs,
 - [ ] Star coins emerald and mint (`ui/test/star_coin_{emerald,mint}.webp`) in the library, not used yet.
 
 ## Screen 23, settings (approved 2026-11-26)
-- [ ] **Daily reminder**: today only stored; wire the real notification with screen 12 (owner, 2026-11-26):
+- [x] (**done 2026-11-30**, `core/reminders.dart`, ticked 2026-12-19 at the app review) **Daily reminder**: today only stored; wire the real notification with screen 12 (owner, 2026-11-26):
       notifications package, Android permission, the time chosen in settings.
-- [ ] **Reciter**: today only stored; use it for the audio of the listening lessons (22) and the rules' audio
-      examples (08). The 4 names (الحصري، المنشاوي، عبد الباسط، العفاسي) are OK **for now** (owner).
+- [x] **Reciter**: today only stored; use it for the audio of the listening lessons (22) and the rules' audio
+      examples (08). **Done 2026-12-19** for 22, 09 and the listening part of 31: quran.com audio **and word times** per
+      reciter (المنشاوي 9 murattal, عبد الباسط 2 murattal, العفاسي 7), cached in the app's folder, held-ghunna dots moved
+      proportionally; Husary stays bundled; offline / web → bundled Husary. 08 has no audio examples yet (separate item). The 4 names (الحصري، المنشاوي، عبد الباسط، العفاسي) are OK **for now** (owner).
 - [x] **Light theme** changes only lesson 08 (owner OK for now; **done 2026-11-29**: every screen has its light theme, PR #84): every other screen follows it once its light design
       exists.
 - [x] **Text size** 90–110%: course cards and screen 14 scale too since 2026-11-30 (E4; card texts keep their number of lines,
@@ -278,8 +282,9 @@ state not listed below is **approved** (dark and light), including 13 (all tabs,
 
 ## Screen 22, listening lesson (approved 2026-11-27)
 - [x] **Headphones asset H1**: done 2026-11-27 (owner's H1 v2 in the 22 header, `ASSETS.md`).
-- [ ] **Audio for the release** (owner, Q1): stream the ayat from everyayah.com (or another host) with the **reciter of
+- [x] **Audio for the release** (owner, Q1): stream the ayat from everyayah.com (or another host) with the **reciter of
       the settings** (23), cached; the word times per reciter come with the data (today: Husary only, times by hand).
+      **Done 2026-12-19** with quran.com instead of everyayah: it gives each reciter's word times too (`core/reciter_audio.dart`).
 - [ ] **«Tap the word where you heard the ghunna»** question type (owner, Q4: later).
 - [ ] **Real listening lessons** in the data (today one mock lesson, سورة الكوثر, in the unit «النون المشددة»).
 - [ ] **Word light as a user setting** (owner, 2026-11-26): glowing letters (default) or the light box around the word
@@ -315,7 +320,7 @@ Placeholders to replace before release:
 - [x] **Review aids** only in review builds (2026-11-30, E3): `?earn=`, `?medals=`, `?section=` and every other review link.
 - [ ] **Unused kit** in the library: `blank_olive`, `blank_gold`, `l1` (locked medal) are spare.
 - [x] Phone checks at text size 110% (`?textScale=1.1`): the detail panel text fits (2026-11-30, E4 check).
-- [ ] **More variety between the badges** (owner, 2026-11-27): today every medal is the same rosette with a different icon. Generate **other badges in other styles** (other shapes, metals, ribbons, frames), so that the user is curious to see what the next ones look like and wants to earn them. Needs: a plan of the style families (e.g. by level or theme), ChatGPT prompts (pasted in the chat, with the app screenshots and the current medals as style references), the progress-fill kit (empty medal + filled one + padlock) for each style, and a choice of which badge gets which style.
+- [x] (**done 2026-12-19**: tiers bronze / silver / gold / platinum / diamond as the old Angular app, each with its own metal and shape, Codex) **More variety between the badges** (owner, 2026-11-27): today every medal is the same rosette with a different icon. Generate **other badges in other styles** (other shapes, metals, ribbons, frames), so that the user is curious to see what the next ones look like and wants to earn them. Needs: a plan of the style families (e.g. by level or theme), ChatGPT prompts (pasted in the chat, with the app screenshots and the current medals as style references), the progress-fill kit (empty medal + filled one + padlock) for each style, and a choice of which badge gets which style.
 
 ## Screen 29, profile (v1 on `flutter/29-profile-v2`, 2026-11-27; merged into `master` 2026-11-28, PR #70)
 - [x] **Done 2026-11-30** (owner's PNGs, `assets/ui/glyphs/flat/`, all gold). **Stat icons do not match** (owner, 2026-11-30): today a flat star, an outline book, a 3D rosette and a 3D flame. One family of

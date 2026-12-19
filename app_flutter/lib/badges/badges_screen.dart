@@ -1527,8 +1527,24 @@ class _Detail extends StatelessWidget {
           top: u * 34.0,
           height: u * 9.4,
           child: Center(
-            child: Text(
-              badge.description,
+            child: Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: '${badge.tier.label}\n',
+                    style: readex(
+                      u * 2.7,
+                      weight: 600,
+                      color: Color(
+                        appPal(context).light
+                            ? badge.tier.colourLight
+                            : badge.tier.colour,
+                      ),
+                    ),
+                  ),
+                  TextSpan(text: badge.description),
+                ],
+              ),
               textAlign: TextAlign.center,
               style: readex(
                 u * 3.0,

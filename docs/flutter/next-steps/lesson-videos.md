@@ -1,4 +1,8 @@
-# Next steps: lesson videos (ACTIVE stream from 2026-12-02, owner: «il prossimo filone sono i video delle lezioni»)
+# Next steps: lesson videos (PAUSED 2026-12-19: the owner takes them on himself, «faccio io dopo»)
+
+**2026-12-19:** U0.L4 rendered with Codex backgrounds (engine field `bg`) and a prototype of text inside the scene: the
+owner was not convinced. Do not resume this stream unless the owner asks. Images: `docs/CODEX.md`.
+
 
 **State 2026-12-01:** style 10.1 v4 «morph» approved (r7); voice **Orus**, sometimes Algenib (r8). Branch
 `ccr-8113d18b-mk2r5u` (another session): `lessons-video/` with the spec, the engine, **66 lesson scripts (JSON, from the book)

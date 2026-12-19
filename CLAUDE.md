@@ -12,7 +12,7 @@ natively in Flutter, one screen per branch.
    without exclusions, building notes).
 6. `docs/flutter/PERFORMANCE.md`: why the app feels heavy, the fix plan and the performance rules for new screens.
 6b. `docs/flutter/BACKLOG.md`: everything left for later.
-6c. `docs/flutter/next-steps/`: one next-step file per stream (lesson videos = active from 2026-12-02; screens done for now; release, responsive, bank waiting).
+6c. `docs/flutter/next-steps/`: one next-step file per stream (lesson videos paused 2026-12-19, the owner does them; screens done for now; release, responsive, bank waiting).
 6d. `docs/CODEX.md`: how images are generated (Codex CLI, owner's ChatGPT login at each session).
 7. Lesson-production rules, design lines and assets live on branch `lesson-production`
    (`docs/production/RULES-AND-LESSONS-LEARNED.md`, `docs/design/`, `src/assets/images/guided/`).

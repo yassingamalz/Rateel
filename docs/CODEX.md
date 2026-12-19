@@ -64,8 +64,6 @@ keep the shared backgrounds `i03…i19`.
 
 ## Text inside the scene (owner, 2026-12-19)
 The owner wants the lesson videos to be **illustrated videos**: words may appear, but in the app's style and **inside the
-scene**, never pasted on top in boxes («sembra molto brutto»). Today's engine still shows glass cards; a prototype of the
-integrated look (title written right-to-left in gold Kufi with light motes rising from the mushaf; each word lit above its
-lantern on a beam of light) was made on 2026-12-19 and sent to the owner. Next: the owner's verdict, then the engine is
-rebuilt step type by step type on that look, and each image is generated **with anchor points for its words** (lanterns,
-path, mushaf, sky band) instead of an empty centre. Text stays live (fonts), never inside the generated image.
+scene**, never pasted on top in boxes («sembra molto brutto»). A prototype (title written right-to-left in gold Kufi, words lit
+above lanterns) was made on 2026-12-19: **the owner was not convinced and will take the videos on himself** («faccio io
+dopo»). The stream is paused for Claude sessions until the owner says otherwise; the per-step `bg` field stays in the engine.
