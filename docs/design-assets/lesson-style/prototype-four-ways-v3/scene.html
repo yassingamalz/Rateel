@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000}canvas{display:block}</style></head>
+<body><canvas id="c" width="1280" height="720"></canvas>
+<script>
+// U0.L4 s07 «four ways»: reciter, voice ribbon over the real words, breath at each stop.
+const W=1280,H=720,cv=document.getElementById('c'),ctx=cv.getContext('2d');
+// Layout grid (frame 1280x720; every value derives from the grid, see LESSON-STYLE.md)
+const G={axis:1280*2/3,mouth:{x:0.734*1280,y:0.38*720}};
+const MOUTH={x:G.mouth.x,y:G.mouth.y};
+const GOLD='#ffd77a',CREAM='rgba(246,236,208,.42)';
+const LINES=[
+ {font:'AM',size:46,y:222,words:['أَعُوذُ','بِاللَّهِ','مِنَ','الشَّيْطَانِ','الرَّجِيم'],end:{s:'ْ',k:'ِ'}},
+ {font:'AQ',size:48,y:366,words:['بِسْمِ','ٱللَّهِ','ٱلرَّحْمَـٰنِ','ٱلرَّحِيم'],end:{s:'ْ',k:'ِ'}},
+ {font:'AQ',size:48,y:510,words:['ٱلْحَمْدُ','لِلَّهِ','رَبِّ','ٱلْعَـٰلَمِينَ'],end:null}];
+const RIGHT=G.axis,GAP=22,RIB=36;
+// ways: groups of connected lines
+const WAYS=[[[0],[1],[2]],[[0],[1,2]],[[0,1],[2]],[[0,1,2]]];
+const SP=430; // reading speed px/s
+const T_MOUTH=.5,T_SWEEP=1.1,T_HOLD=.35,T_BREATH=1.1,T_RESET=.8;
+let bg,schedule;
+const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+function wordCanvas(text,font,size,color,blur){
+  const m=document.createElement('canvas').getContext('2d');m.font=`${size}px ${font}`;
+  const w=Math.ceil(m.measureText(text).width)+80,h=Math.ceil(size*2.6);
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');
+  x.font=`${size}px ${font}`;x.direction='rtl';x.textAlign='right';x.textBaseline='alphabetic';
+  if(blur){x.shadowColor='rgba(240,196,90,.85)';x.shadowBlur=blur}
+  x.fillStyle=color;x.fillText(text,w-40,h*0.62);return c}
+function diffMark(a,b){ // pixels in b not in a
+  const w=b.width,h=b.height,ia=a.getContext('2d').getImageData(0,0,w,h).data,ib=b.getContext('2d').getImageData(0,0,w,h).data;
+  const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),o=x.createImageData(w,h);
+  let x0=w,y0=h,x1=0,y1=0;
+  for(let i=0;i<w*h;i++){const d=ib[i*4+3]-ia[i*4+3];if(d>40){o.data.set([ib[i*4],ib[i*4+1],ib[i*4+2],d],i*4);const px=i%w,py=(i/w)|0;x0=Math.min(x0,px);x1=Math.max(x1,px);y0=Math.min(y0,py);y1=Math.max(y1,py)}}
+  x.putImageData(o,0,0);return {c,cx:(x0+x1)/2,cy:(y0+y1)/2}}
+function build(){
+  for(const L of LINES){
+    let x=RIGHT;L.w=[];
+    L.words.forEach((t,i)=>{
+      const last=i===L.words.length-1&&L.end;
+      const mk=(col,blur,txt)=>wordCanvas(txt,L.font,L.size,col,blur);
+      const o={t,cream:mk(CREAM,0,t),gold:mk(GOLD,14,t),flat:mk('rgba(255,215,122,.8)',0,t)};
+      const m=document.createElement('canvas').getContext('2d');m.font=`${L.size}px ${L.font}`;
+      o.width=m.measureText(last?t+L.end.s:t).width;
+      o.right=x;o.left=x-o.width;o.cx=x-o.width/2;x=o.left-GAP;
+      if(last){
+        const base=mk('#fff',0,t);
+        for(const k of['s','k']){const v=mk('#fff',0,t+L.end[k]);const d=diffMark(base,v);o[k]=d;
+          o[k+'c']=tint(d.c,CREAM,0);o[k+'g']=tint(d.c,GOLD,14)}
+      }
+      L.w.push(o)});
+    L.right=RIGHT;L.left=x+GAP;L.base=L.y;L.ry=L.y+RIB}
+}
+function tint(src,color,blur){const c=document.createElement('canvas');c.width=src.width;c.height=src.height;const x=c.getContext('2d');
+  if(blur){x.shadowColor='rgba(240,196,90,.85)';x.shadowBlur=blur}
+  const t=document.createElement('canvas');t.width=src.width;t.height=src.height;const tx=t.getContext('2d');tx.drawImage(src,0,0);tx.globalCompositeOperation='source-in';tx.fillStyle=color;tx.fillRect(0,0,t.width,t.height);
+  x.drawImage(t,0,0);return c}
+// ribbon geometry for a group of lines: list of segments {pts(fn), dur}
+function groupPath(g){
+  const segs=[];
+  const L0=LINES[g[0]];
+  segs.push({kind:'mouth',a:{x:MOUTH.x-6,y:MOUTH.y+4},b:{x:L0.right+14,y:L0.ry},dur:T_MOUTH});
+  g.forEach((li,j)=>{const L=LINES[li];
+    segs.push({kind:'line',line:li,a:{x:L.right+14,y:L.ry},b:{x:L.left-10,y:L.ry},dur:(L.right-L.left)/SP});
+    if(j<g.length-1){const N=LINES[g[j+1]];segs.push({kind:'sweep',from:li,a:{x:L.left-10,y:L.ry},b:{x:N.right+6,y:N.ry},dur:T_SWEEP})}});
+  return segs}
+function segPoint(s,u){const a=s.a,b=s.b;
+  if(s.kind==='line'){const x=a.x+(b.x-a.x)*u;return {x,y:a.y+2.2*Math.sin(x/17)}}
+  if(s.kind==='mouth'){const c1={x:a.x-70,y:a.y+8},c2={x:b.x+60,y:b.y};return bez(a,c1,c2,b,u)}
+  return along(s.poly||(s.poly=sweepPoly(a,b)),u)}
+function sweepPoly(a,b){const mid=a.y+24;
+  const ctrl=[a,{x:a.x-20,y:a.y+6},{x:a.x-12,y:mid-4},{x:a.x+30,y:mid},{x:(a.x+b.x)/2,y:mid+2},{x:b.x-6,y:mid},{x:b.x+8,y:b.y-16},b];
+  const pts=[];for(let i=0;i<ctrl.length-1;i++){const p0=ctrl[Math.max(0,i-1)],p1=ctrl[i],p2=ctrl[i+1],p3=ctrl[Math.min(ctrl.length-1,i+2)];
+    for(let k=0;k<20;k++){const t=k/20,t2=t*t,t3=t2*t;const f=(q0,q1,q2,q3)=>0.5*((2*q1)+(-q0+q2)*t+(2*q0-5*q1+4*q2-q3)*t2+(-q0+3*q1-3*q2+q3)*t3);pts.push({x:f(p0.x,p1.x,p2.x,p3.x),y:f(p0.y,p1.y,p2.y,p3.y)})}}
+  pts.push(b);const L=[0];for(let i=1;i<pts.length;i++)L.push(L[i-1]+Math.hypot(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y));return {pts,L}}
+function along(P,u){const d=u*P.L[P.L.length-1];let i=1;while(i<P.L.length-1&&P.L[i]<d)i++;const k=(d-P.L[i-1])/((P.L[i]-P.L[i-1])||1);const a=P.pts[i-1],b=P.pts[i];return {x:a.x+(b.x-a.x)*k,y:a.y+(b.y-a.y)*k}}
+function bez(p0,p1,p2,p3,u){const v=1-u;return {x:v*v*v*p0.x+3*v*v*u*p1.x+3*v*u*u*p2.x+u*u*u*p3.x,y:v*v*v*p0.y+3*v*v*u*p1.y+3*v*u*u*p2.y+u*u*u*p3.y}}
+function makeSchedule(){
+  const sch={ways:[]};let t=6.3;
+  WAYS.forEach((groups,w)=>{
+    const way={start:t,groups:[],w};let u=t+0.6;
+    groups.forEach((g,gi)=>{const segs=groupPath(g);let tt=u;segs.forEach(s=>{s.t0=tt;tt+=s.dur});
+      const grp={g,segs,t0:u,t1:tt};way.groups.push(grp);u=tt;
+      if(gi<groups.length-1){grp.breath=u+T_HOLD;u+=T_HOLD+T_BREATH}});
+    way.end=u+0.9;way.resetEnd=way.end+T_RESET;sch.ways.push(way);t=way.resetEnd+0.35});
+  sch.dur=t+1.5;return sch}
+function drawRibbon(grp,t,alpha){
+  ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+  const pts=[];let head=null;
+  for(const s of grp.segs){if(t<s.t0)break;const u=Math.min(1,(t-s.t0)/s.dur);const n=Math.max(2,Math.ceil(40*u));
+    for(let i=0;i<=n;i++)pts.push(segPoint(s,u*i/n));head=pts[pts.length-1]}
+  if(pts.length<2){ctx.restore();return null}
+  const path=()=>{ctx.beginPath();ctx.moveTo(pts[0].x,pts[0].y);for(const p of pts)ctx.lineTo(p.x,p.y)};
+  ctx.globalAlpha=alpha;
+  ctx.shadowColor='rgba(240,196,90,.8)';ctx.shadowBlur=22;ctx.strokeStyle='rgba(240,196,90,.35)';ctx.lineWidth=9;path();ctx.stroke();
+  ctx.shadowBlur=8;ctx.strokeStyle='#ffe39a';ctx.lineWidth=2.6;path();ctx.stroke();
+  const live=t<grp.t1;
+  if(head){ctx.shadowBlur=18;ctx.fillStyle='#fff3c8';ctx.beginPath();ctx.arc(head.x,head.y,live?4.5:3,0,7);ctx.fill()}
+  ctx.restore();return head}
+function drawBreath(t0,t){
+  const u=(t-t0)/T_BREATH;if(u<0||u>1)return;ctx.save();
+  for(let i=0;i<12;i++){const ang=Math.PI*(.62+.75*((i*0.618)%1)),r0=150+40*((i*0.37)%1);
+    const k=ease(Math.min(1,u*1.25-(i%4)*0.06));const r=r0*(1-k)+8;
+    const x=MOUTH.x+Math.cos(ang)*r,y=MOUTH.y+Math.sin(ang)*r*0.8;
+    ctx.globalAlpha=Math.sin(Math.PI*Math.min(1,u*1.1))*0.8;ctx.fillStyle='#e9f3e6';ctx.shadowColor='#e9f3e6';ctx.shadowBlur=10;
+    ctx.beginPath();ctx.arc(x,y,2.2+1.5*(1-k),0,7);ctx.fill()}
+  ctx.globalAlpha=0.35*Math.sin(Math.PI*u);ctx.strokeStyle='#e9f3e6';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(MOUTH.x-4,MOUTH.y,36*(1-u)+6,0,7);ctx.stroke();
+  ctx.restore()}
+function lineY(L){return L.y}
+function drawWord(L,o,lit,mark,hot=0){ // mark: 0 = sukun, 1 = kasra (undefined for no variant)
+  const x=o.right-(o.cream.width-40),y=L.y-o.cream.height*0.62;
+  ctx.drawImage(o.cream,x,y);if(lit>0){ctx.globalAlpha=lit;ctx.drawImage(o.flat,x,y)}if(hot>0){ctx.globalAlpha=hot;ctx.drawImage(o.gold,x,y)}ctx.globalAlpha=1
+  if(o.s){const k=mark;const ks=ease(k/0.55),kk=ease((k-0.45)/0.55);
+    ctx.save();ctx.globalAlpha=1-ks;const sc=1-0.6*ks;ctx.translate(x+o.s.cx,y+o.s.cy);ctx.scale(sc,sc);ctx.translate(-(x+o.s.cx),-(y+o.s.cy));
+    ctx.drawImage(o.sc,x,y);if(lit>0){ctx.globalAlpha=(1-ks)*lit;ctx.drawImage(o.sg,x,y)}ctx.restore();
+    if(kk>0){ctx.globalAlpha=kk;ctx.drawImage(o.kg,x,y-12*(1-kk))}
+    ctx.globalAlpha=1}}
+function draw(t){
+  const sch=schedule;ctx.save();
+  const z=1+0.03*ease(t/sch.dur);ctx.translate(W*0.62,H*0.5);ctx.scale(z,z);ctx.translate(-W*0.62,-H*0.5);
+  ctx.drawImage(bg,0,0,W,H);
+  // current way
+  let way=null;for(const w of sch.ways)if(t>=w.start-0.35)way=w;
+  const resetK=way?1-ease((t-way.end)/T_RESET):1; // ribbons fade at the end of a way
+  const appear=[0.9,1.6,2.6]; // intro: lines fade in on «التعوذ», «البسملة», then the recitation
+  // lighting and marks
+  LINES.forEach((L,li)=>{
+    const vis=ease((t-appear[li])/1.2);if(vis<=0)return;ctx.globalAlpha=vis;
+    L.w.forEach((o,wi)=>{let lit=0,mark=0,hot=0;
+      if(way&&t<way.resetEnd){for(const grp of way.groups){for(const s of grp.segs){if(s.kind==='line'&&s.line===li&&t>=s.t0){
+            const u=(o.right-o.cx)/(L.right-L.left);const tp=s.t0+(L.right+14-o.cx)/SP;lit=Math.max(lit,ease((t-tp)/0.3));hot=Math.max(hot,ease((t-tp)/0.25)*(1-ease((t-tp-0.55)/0.5)))}
+          if(s.kind==='sweep'&&s.from===li&&wi===L.w.length-1)mark=Math.max(mark,ease((t-s.t0)/0.7))}}
+        lit*=resetK;mark*=resetK;hot*=resetK}
+      ctx.save();ctx.globalAlpha=vis;drawWord(L,o,lit,mark,hot);ctx.restore()})});
+  ctx.globalAlpha=1;
+  if(way&&t<way.resetEnd){way.groups.forEach(grp=>{
+      const done=t>grp.t1;drawRibbon(grp,t,(done?0.55:1)*resetK);
+      if(grp.breath)drawBreath(grp.breath,t)})}
+  // way counter: four soft lights under the text
+  const cIn=ease((t-2.4)/1);ctx.save();
+  for(let i=0;i<4;i++){const x=RIGHT-8-i*34,y=592;const on=sch.ways[i]&&t>=sch.ways[i].start+0.2?ease((t-sch.ways[i].start-0.2)/0.6):0;
+    const cur=way&&way.w===i&&t<way.resetEnd?1:0;
+    ctx.globalAlpha=cIn*(0.35+0.65*on);ctx.fillStyle=on?GOLD:'#6f9a84';ctx.shadowColor='rgba(240,196,90,.9)';ctx.shadowBlur=on?14:0;
+    ctx.beginPath();ctx.arc(x,y,5+2.5*cur*on,0,7);ctx.fill()}
+  ctx.restore();
+  ctx.restore();
+  const f=Math.min(1,t/0.7,(sch.dur-t)/0.8);if(f<1){ctx.fillStyle=`rgba(0,0,0,${1-f})`;ctx.fillRect(0,0,W,H)}
+}
+window.ready=(async()=>{
+  const fa=new FontFace('AM','url(Amiri-Regular.ttf)'),fq=new FontFace('AQ','url(amiri-quran-arabic.woff2)');
+  await Promise.all([fa.load(),fq.load()]);document.fonts.add(fa);document.fonts.add(fq);
+  bg=new Image();bg.src='bg2.jpg';await bg.decode();
+  build();schedule=makeSchedule();window.draw=draw;
+  return {dur:schedule.dur,ways:schedule.ways.map(w=>w.start)}})();
+</script></body></html>
