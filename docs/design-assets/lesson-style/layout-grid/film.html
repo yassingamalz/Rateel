@@ -1,0 +1,62 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:AQ;src:url(amiri-quran-arabic.woff2)}@font-face{font-family:AM;src:url(Amiri-Regular.ttf)}
+body{margin:0;width:1280px;height:720px;position:relative;overflow:hidden;background:#04261c}
+.v{display:none;position:absolute;inset:0;overflow:hidden}
+.cam{position:absolute;inset:0;transform-origin:640px 331px}
+img.bg{position:absolute;left:0;top:0;width:1280px}
+.veil{position:absolute;inset:0;background:rgba(1,18,12,.58)}
+.n{font-size:.8em}
+</style></head><body>
+<div class="v" id="spalla"><div class="cam" id="camA"><img class="bg" src="b.jpg"><div class="veil"></div>
+ <div id="tA" style="position:absolute;left:235px;width:600px;top:248px;text-align:center;direction:rtl;font-family:AM;font-size:50px"></div></div></div>
+<div class="v" id="pagina"><div class="cam" id="camB"><img class="bg" src="page.jpg" style="transform-origin:640px 360px">
+ <div id="tB" style="position:absolute;left:150px;width:980px;top:0;direction:rtl;font-family:AQ;font-size:40px;line-height:2.3;text-align:justify;text-align-last:right;color:#2c2418"></div></div></div>
+<div class="v" id="fatiha"><div class="cam" id="camC"><img class="bg" src="d.jpg" style="transform-origin:930px 340px;transform:translate(-290px,20px) scale(1.4)">
+ <div id="tC" style="position:absolute;left:375px;width:440px;top:0;direction:rtl;font-family:AQ;font-size:27px;line-height:2.1;text-align:center;color:#2c2418"></div></div></div>
+<div class="v" id="lettere"><div class="cam" id="camE"><img class="bg" src="e.jpg">
+ <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;direction:ltr;gap:.3em;font-family:AM;font-size:124px;margin-top:-40px">
+  <span id="wB" style="color:#f6ecd0">بِسْمِ</span><span style="position:relative;display:inline-block"><span id="wS" style="color:#f6ecd0">الرَّجِيمْ</span><span id="wK" style="position:absolute;right:0;top:0;opacity:0;color:#ffd77a">الرَّجِيمِ</span></span></div>
+ <svg width="1280" height="720" style="position:absolute;inset:0"><path id="rib" d="M1010 452 C 860 462, 760 446, 640 452 S 380 458, 260 450" stroke="#ffe39a" stroke-width="3" fill="none" stroke-linecap="round" style="filter:drop-shadow(0 0 8px #f0c45a)"/></svg></div></div>
+<script>
+const V=JSON.parse(document.currentScript.dataset.v||'null');
+const scene=location.search.slice(1);document.getElementById(scene).style.display='block';
+const ease=x=>x<=0?0:x>=1?1:x*x*(3-2*x);
+const lerp=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
+const rgba=c=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${c[3].toFixed(3)})`;
+// palettes: dark scene (cream/gold) and paper (ink/brown-gold)
+const DARK={idle:[246,236,208,.42],read:[255,215,122,.8],hot:[255,215,122,1],glow:'240,196,90'};
+const PAPER={idle:[44,36,24,1],read:[107,83,32,1],hot:[168,120,26,1],glow:'240,196,90'};
+function words(el,text,cls){const out=[];text.split(' ').forEach((w,i,a)=>{const s=document.createElement('span');s.textContent=w;el.appendChild(s);out.push(s);if(i<a.length-1)el.appendChild(document.createTextNode(' '))});return out}
+function paint(s,P,t,tp,H,dim){ // tp: time the word is spoken; H: hot hold
+ const on=ease((t-tp)/.25),hot=on*(1-ease((t-tp-H)/.5));
+ let c=lerp(P.idle,P.read,on);c=lerp(c,P.hot,hot);c=[...c];c[3]*=dim;
+ s.style.color=rgba(c);s.style.textShadow=hot>0.01?`0 0 ${12*hot}px rgba(${P.glow},${.95*hot}),0 0 ${28*hot}px rgba(${P.glow},${.55*hot})`:'none'}
+const OC=0.46*720;let draw,dur;
+fetch('verses.json').then(r=>r.json()).then(VS=>document.fonts.ready.then(()=>{
+if(scene==='spalla'){dur=9;const W=words(document.getElementById('tA'),'أَعُوذُ بِاللَّهِ مِنَ الشَّيْطَانِ الرَّجِيمِ');
+ draw=t=>{document.getElementById('camA').style.transform=`scale(${1+.05*ease(t/dur)})`;
+  document.getElementById('tA').style.opacity=ease(t/1.2);W.forEach((w,i)=>paint(w,DARK,t,2+i*1.15,.55,1))}}
+if(scene==='pagina'){dur=12;const el=document.getElementById('tB');const parts=[];
+ const add=(txt,role)=>{const sp=document.createElement('span');el.appendChild(sp);if(role==='line'){parts.push(...words(sp,txt).map(w=>({w,role})))}else{sp.textContent=txt;parts.push({w:sp,role})}el.appendChild(document.createTextNode(' '))};
+ const num=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+ for(const k of ['16:96','16:97','16:98','16:99','16:100']){const a=+k.split(':')[1];add(VS[k][0],a===98?'line':'ctx');const m=document.createElement('span');m.className='n';m.textContent='۝'+num(a);el.appendChild(m);parts.push({w:m,role:a===98?'num':'ctx'});el.appendChild(document.createTextNode(' '))}
+ const line=parts.filter(p=>p.role==='line');const key=line.findIndex(p=>p.w.textContent.startsWith('فَٱسْتَعِذْ'));
+ const r=line[key].w.getBoundingClientRect();const base=OC-(r.top+r.height/2);
+ draw=t=>{const k=ease((t-.3)/3.2);el.style.top=(base+150*(1-k))+'px';document.querySelector('#camB img').style.transform=`translateY(${150*(1-k)*.6}px) scale(1.35)`;
+  const dim=1-.68*ease((t-1.5)/1.5);
+  parts.forEach(p=>{if(p.role==='ctx')p.w.style.opacity=dim});
+  let tp=4;line.forEach((p,i)=>{const H=i===key?1.8:.55;paint(p.w,PAPER,t,tp,H,1);tp+=i===key?1.6:.75})}}
+if(scene==='fatiha'){dur=10;const el=document.getElementById('tC');const rows=[];const num=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+ for(let a=1;a<=7;a++){const d=document.createElement('div');el.appendChild(d);const W=a===1?words(d,VS['1:'+a][0]):(d.textContent=VS['1:'+a][0],[]);const m=document.createElement('span');m.className='n';m.textContent=' ۝'+num(a);d.appendChild(m);rows.push({d,W})}
+ const rr=el.getBoundingClientRect();el.style.top=(345-rr.height/2)+'px';
+ draw=t=>{document.getElementById('camC').style.transform=`scale(${1+.04*ease(t/dur)})`;const dim=1-.68*ease((t-1)/1.5);
+  rows.forEach((r,i)=>{if(i)r.d.style.opacity=dim});rows[0].W.forEach((w,i)=>paint(w,PAPER,t,2.6+i*1.05,.6,1))}}
+if(scene==='lettere'){dur=9;const rib0=document.getElementById('rib');{const a=document.getElementById('wS').getBoundingClientRect(),c=document.getElementById('wB').getBoundingClientRect(),x1=a.right+20,x0=c.left-20,y=452,m=(x0+x1)/2;rib0.setAttribute('d',`M${x1} ${y} C ${x1-120} ${y+10}, ${m+80} ${y-6}, ${m} ${y} S ${x0+90} ${y+6}, ${x0} ${y-2}`)}const rib=rib0,L=rib.getTotalLength();rib.style.strokeDasharray=L;
+ const S=document.getElementById('wS'),K=document.getElementById('wK'),B=document.getElementById('wB');
+ draw=t=>{document.getElementById('camE').style.transform=`scale(${1.03-.03*ease(t/dur)})`;
+  const g=ease((t-.8)/.6);S.style.color=rgba(lerp([246,236,208,1],[255,215,122,1],g));S.style.textShadow=`0 0 ${16*g}px rgba(240,196,90,${.9*g})`;
+  const m=ease((t-2.4)/1.4);S.style.opacity=1-m;K.style.opacity=m;K.style.textShadow=`0 0 16px rgba(240,196,90,.9)`;K.style.transform=`translateY(${-6*(1-m)}px)`;
+  const d=ease((t-4)/2.2);rib.style.strokeDashoffset=L*(1-d);rib.style.opacity=ease((t-3.9)/.3);
+  const b=ease((t-5.9)/.4);B.style.color=rgba(lerp([246,236,208,.75],[255,215,122,1],b));B.style.textShadow=`0 0 ${16*b}px rgba(240,196,90,${.9*b})`}}
+window.draw=draw;window.ready={dur};draw(0);document.body.dataset.ok=1}));
+</script></body></html>

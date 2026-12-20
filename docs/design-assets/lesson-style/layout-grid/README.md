@@ -20,3 +20,9 @@ how it is highlighted. Frame 1280×720 (scale proportionally).
 Files: `frames.html` (stills, open with `?spalla|pagina|fatiha|lettere|griglia`), `verses.json` (real Uthmani text
 from quran.com, 16:96–100 and 1:1–7: never fabricate Quran text), exported stills `*.jpg`, annotated sheet
 `tavola-griglia.jpg`. The animated four-ways scene on this grid is in `../prototype-four-ways-v3/`.
+
+## Grid animatic (2026-12-20)
+`film.html` animates the storyboard scenes on the grid (`?spalla|pagina|fatiha|lettere`, deterministic `draw(t)`);
+`rec-film.js <scene> full` records each clip (server on port 8767 in this folder). The clips are joined with the
+four-ways v3 video using ffmpeg `xfade` (zoomin 1.2 s spalla→pagina, then fades 1.2 s) and the v3 narration delayed
+to its start (27.4 s). Total 79 s. Video not committed.
