@@ -1,0 +1,192 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:AQ;src:url(amiri-quran-arabic.woff2)}
+@font-face{font-family:AM;src:url(Amiri-Regular.ttf)}
+body{margin:0;background:#000;overflow:hidden;width:1280px;height:720px;position:relative}
+canvas,#pair{position:absolute;inset:0}
+#pair{display:flex;align-items:center;justify-content:center;gap:.3em;font:124px AM;margin-top:-40px;color:#f6ecd0;transform-origin:640px 371px;transform:scale(1.03)}
+</style>
+<body><canvas width="1280" height="720"></canvas>
+<div id="pair"><span>بِسْمِ</span><span>الرَّجِيمْ</span></div>
+<script>
+const V=
+{"16:96": ["مَا عِندَكُمْ يَنفَدُ ۖ وَمَا عِندَ ٱللَّهِ بَاقٍ ۗ وَلَنَجْزِيَنَّ ٱلَّذِينَ صَبَرُوٓا۟ أَجْرَهُم بِأَحْسَنِ مَا كَانُوا۟ يَعْمَلُونَ", 278], "16:97": ["مَنْ عَمِلَ صَـٰلِحًا مِّن ذَكَرٍ أَوْ أُنثَىٰ وَهُوَ مُؤْمِنٌ فَلَنُحْيِيَنَّهُۥ حَيَوٰةً طَيِّبَةً ۖ وَلَنَجْزِيَنَّهُمْ أَجْرَهُم بِأَحْسَنِ مَا كَانُوا۟ يَعْمَلُونَ", 278], "16:98": ["فَإِذَا قَرَأْتَ ٱلْقُرْءَانَ فَٱسْتَعِذْ بِٱللَّهِ مِنَ ٱلشَّيْطَـٰنِ ٱلرَّجِيمِ", 278], "16:99": ["إِنَّهُۥ لَيْسَ لَهُۥ سُلْطَـٰنٌ عَلَى ٱلَّذِينَ ءَامَنُوا۟ وَعَلَىٰ رَبِّهِمْ يَتَوَكَّلُونَ", 278], "16:100": ["إِنَّمَا سُلْطَـٰنُهُۥ عَلَى ٱلَّذِينَ يَتَوَلَّوْنَهُۥ وَٱلَّذِينَ هُم بِهِۦ مُشْرِكُونَ", 278], "1:1": ["بِسْمِ ٱللَّهِ ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ", 1], "1:2": ["ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ", 1], "1:3": ["ٱلرَّحْمَـٰنِ ٱلرَّحِيمِ", 1], "1:4": ["مَـٰلِكِ يَوْمِ ٱلدِّينِ", 1], "1:5": ["إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ", 1], "1:6": ["ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ", 1], "1:7": ["صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ", 1]};
+const LINES=[
+ {font:'AM',size:46,y:222,words:['أَعُوذُ','بِاللَّهِ','مِنَ','الشَّيْطَانِ','الرَّجِيم'],end:{s:'ْ',k:'ِ'}},
+ {font:'AQ',size:48,y:366,words:['بِسْمِ','ٱللَّهِ','ٱلرَّحْمَـٰنِ','ٱلرَّحِيم'],end:{s:'ْ',k:'ِ'}},
+ {font:'AQ',size:48,y:510,words:['ٱلْحَمْدُ','لِلَّهِ','رَبِّ','ٱلْعَـٰلَمِينَ'],end:null}];
+const mode=location.search.slice(1)||'b1', dur={b1:4,b2:4,b3:3.8}[mode]
+const c=document.querySelector('canvas').getContext('2d'),pair=document.querySelector('#pair')
+const files={b1:['end-opening','start-fatiha'],b2:['end-fatiha','start-fourways'],b3:['end-fourways','start-lettere']}
+const assets=files[mode].map(n=>n+'.png').concat(['d.jpg','bg2.jpg','e.jpg'])
+const imgs=assets.map(src=>Object.assign(new Image(),{src}))
+const [first,last,book,green,closeup]=imgs
+const mix=(a,b,k)=>a+(b-a)*k
+function ease(t,a,b){let u=Math.max(0,Math.min(1,(t-a)/(b-a)));return u*u*(3-2*u)}
+function layer(fn){c.save();fn();c.restore()}
+function zoom(x,y,z){c.translate(x,y);c.scale(z,z);c.translate(-x,-y)}
+function word(s,x,y,size,font,color,alpha=1){
+ c.globalAlpha=alpha;c.fillStyle=color;c.font=size+'px '+font;c.fillText(s,x,y);c.globalAlpha=1
+}
+function width(s,size,font='AQ'){c.font=size+'px '+font;return c.measureText(s).width}
+function page(){c.fillStyle='#04261c';c.fillRect(0,0,1280,720);c.drawImage(book,-662,-116,1792,1008)}
+const rows=[],marks='١٢٣٤٥٦٧'
+function layout(){
+ c.direction='rtl';c.textAlign='right'
+ for(let i=0;i<7;i++){
+  const s=V['1:'+(i+1)][0],a=s.split(' '),num=' ۝'+marks[i]
+  const lines=['']
+  for(const w of a){
+   const test=(lines.at(-1)+' '+w).trim()
+   if(width(test,27)>440)lines.push(w)
+   else lines[lines.length-1]=test
+  }
+  lines.forEach((line,j)=>{
+   const m=j===lines.length-1?num:'',x=595+(width(line,27)+width(m,21.6))/2
+   rows.push({line,m,x,y:162+56.7*rows.length})
+  })
+ }
+ for(const L of LINES){
+  let x=1280*2/3
+  L.items=L.words.map((s,i)=>{
+   const text=s+(i===L.words.length-1&&L.end?L.end.s:'')
+   const item={text,x};x-=width(text,L.size,L.font)+22;return item
+  })
+ }
+}
+function row(r,a){
+ word(r.line,r.x,r.y,27,'AQ','#2c2418',a)
+ word(r.m,r.x-width(r.line,27),r.y,21.6,'AQ','#2c2418',a)
+}
+// Keep the illuminated verse on the travelling sheet after its neighbours recede.
+function opening(t){
+ const k=ease(t,.2,2.34)
+ layer(()=>{
+  c.translate(45*(1-k),-12*(1-k));zoom(595,343,1+1.84*(1-k));page()
+ })
+ layer(()=>{
+  zoom(640,331,1-.34*ease(t,0,1.6))
+  c.globalAlpha=1-ease(t,0,.87);c.drawImage(first,0,0)
+  c.globalAlpha=ease(t,0,.87)*(1-ease(t,.68,1.49))
+  c.globalCompositeOperation='multiply'
+  c.beginPath();c.rect(140,201,268,79);c.rect(644,291,500,85);c.clip()
+  c.filter='brightness(1.18) contrast(1.4)'
+  c.drawImage(first,0,0)
+ })
+ // Two light tips trace the inner gilt border from the crown.
+ for(const side of [-1,1])layer(()=>{
+  c.translate(45*(1-k),-12*(1-k));zoom(595,343,1+1.84*(1-k))
+  c.translate(595,0);c.scale(side,1)
+  c.beginPath();c.moveTo(0,0);c.bezierCurveTo(48,55,125,9,150,62)
+  c.quadraticCurveTo(225,58,230,103);c.quadraticCurveTo(253,103,253,121)
+  c.lineTo(253,582);c.quadraticCurveTo(253,602,230,602)
+  c.quadraticCurveTo(225,647,150,643);c.bezierCurveTo(125,696,48,650,0,705)
+  const p=ease(t,1.08,2.75)
+  c.globalAlpha=1-ease(t,2.35,2.85);c.setLineDash([1060*p,1200])
+  c.shadowBlur=12;c.shadowColor='#ffd77a';c.strokeStyle='#fff5c4';c.lineWidth=2.2;c.stroke()
+ })
+ rows.forEach((r,i)=>layer(()=>{
+  const u=ease(t,2.03+i*.201,2.50+i*.201)
+  c.beginPath();c.rect(r.x+8-470*u,r.y-52,470*u,72);c.clip();row(r,1)
+ }))
+}
+function line(L,alpha,omit=-1){
+ L.items.forEach(({text,x},i)=>{if(i!==omit)word(text,x,L.y,L.size,L.font,'#f6ecd0',alpha)})
+}
+// Stretch only the foliage margin to keep the moving backdrop full bleed.
+function backdrop(slide){
+ c.drawImage(green,0,0,240,720,0,0,240+slide,720)
+ c.drawImage(green,240,0,1040,720,240+slide,0,1040,720)
+}
+function lift(t){
+ const slide=370*(1-ease(t,.94,2.86))
+ const k=ease(t,.2,2.38),scale=1.04-.25*k
+ const drop=190*k, edge=mix(-300,1020,ease(t,.16,2.24))
+ c.fillStyle='#04261c';c.fillRect(0,0,1280,720)
+ layer(()=>{
+  c.translate(0,drop);zoom(640,331,scale)
+  // Extend the book above the viewport as it recedes.
+  c.drawImage(book,-662,-116,1792,1008)
+  rows.forEach((r,i)=>{
+   const a=(i?.32:1)*(1-ease(t,0,.81))
+   if(i>1)row(r,a)
+   else word(r.m,r.x-width(r.line,27),r.y,21.6,'AQ','#2c2418',a)
+  })
+ })
+ layer(()=>{
+  c.globalCompositeOperation='destination-in'
+  const g=c.createLinearGradient(0,edge-245,0,edge+245)
+  for(const v of [0,.25,.5,.75,1])g.addColorStop(v,'rgba(0,0,0,'+ease(v,0,1)+')')
+  c.fillStyle=g;c.fillRect(0,0,1280,720)
+  c.globalCompositeOperation='destination-over'
+  backdrop(slide)
+ })
+ LINES.slice(1).forEach((L,i)=>{
+  const r=rows[i],u=ease(t,.22+i*.09,2.48+i*.09)
+  let x=r.x
+  const y=mix(331+(r.y-331)*1.04,L.y,u)
+  L.items.forEach((o,j)=>{
+   const s=r.line.split(' ')[j],right=mix(640+(x-640)*1.04,o.x,u)
+   x-=width(s+' ',27)
+   const light=ease(edge,y-190,y+130)
+   const ink=i?[44,36,24]:[107,83,32]
+   const rgb=ink.map((v,n)=>Math.round(mix(v,[246,236,208][n],light)))
+   word(light<.5?s:o.text,right,y,mix(28.08,48,u),'AQ','rgb('+rgb.join(',')+')',
+     (i?.32+.68*ease(t,0,.63):1)*(1-.58*ease(t,2,3.18)))
+  })
+ LINES[0].items.forEach((o,i)=>word(o.text,o.x,222,46,"AM","#f6ecd0",.42*ease(t,1.95+i*.13,2.64+i*.13)))
+ })
+ c.globalAlpha=.35*ease(t,2.6,3.42);c.fillStyle='#6f9a84'
+ for(let i=0;i<4;i++){c.beginPath();c.arc(1280*2/3-8-34*i,592,5,0,7);c.fill()}
+}
+function junction(t){
+ const p=ease(t,.25,3.58),dim=1-ease(t,.08,1.04)
+ layer(()=>{
+  zoom(793.6,360,1.03)
+  backdrop(380*ease(t,.12,1.94))
+ })
+ layer(()=>{
+  zoom(640,331,1.03+.18*(1-p))
+  c.globalAlpha=ease(t,.65,3.24)
+  c.drawImage(closeup,0,0)
+ })
+ layer(()=>{
+  zoom(793.6,360,1.03)
+  line(LINES[0],.42*dim,4);line(LINES[1],.42*dim,0);line(LINES[2],.42*dim)
+  c.globalAlpha=dim;c.fillStyle='#ffd77a';c.shadowColor='#ffd77a';c.shadowBlur=14
+  for(let i=0;i<4;i++){c.beginPath();c.arc(1280*2/3-8-34*i,592,5,0,7);c.fill()}
+ })
+ // Bism leads along the lower path while the upper word is still small.
+ Array.from(pair.children).forEach((el,i)=>{
+  const L=LINES[1-i],o=L.items[i?4:0]
+  const u=i?ease(t,.63,3.53):ease(t,.12,2.92)
+  const x=793.6+(o.x-793.6)*1.03,y=360+(L.y-360)*1.03
+  const dx=(x-el.dataset.right)*(1-u)/1.03
+  const dy=(y-el.dataset.base)*(1-u)/1.03
+  el.style.transformOrigin='right '+el.dataset.origin+'px'
+  el.style.transform='translate('+dx+'px,'+dy+'px) scale('+mix(L.size/124,1,ease(t,1.98,3.55))+')'
+  el.style.opacity=mix(.42,i?1:.75,ease(t,.15,2.95))
+ })
+}
+function draw(t){
+ pair.style.visibility='hidden'
+ if(t<=0||t>=dur-.040001){c.drawImage(t<=0?first:last,0,0);return}
+ if(mode==='b3')pair.style.visibility='visible'
+ layer(()=>({b1:opening,b2:lift,b3:junction})[mode](t))
+}
+Promise.all([...imgs.map(im=>im.decode()),document.fonts.load('27px AQ'),document.fonts.load('124px AM')]).then(()=>{
+ layout()
+ for(const el of pair.children){
+  const marker=document.createElement('span')
+  marker.style.display='inline-block'
+  el.append(marker)
+  const base=marker.getBoundingClientRect().top
+  marker.remove()
+  const box=el.getBoundingClientRect()
+  el.dataset.right=box.right
+  el.dataset.base=base
+  el.dataset.origin=(base-box.top)/1.03
+ }
+ window.draw=draw;draw(0);window.ready={dur};document.body.dataset.ok=1
+})
+</script>

@@ -12,3 +12,8 @@ and the other words settle into 16:98 → the other verses write in, 16:98 on th
 Record with `node rec.js full 0 out.mp4` (server on port 8768 in this folder). Video not committed.
 Known limit: the push-in into the book magnifies a low-resolution source (soft pixels around 4–4.5 s); a larger
 generated book image would fix it.
+
+## v4 (owner feedback 2026-12-20)
+The push-in went into the book seen from the front and came out behind the reader's shoulder (the camera jumped to
+the other side). Beat 1 now uses `mosque-behind.png` (Codex outpaint of the over-the-shoulder view: the same mosque
+with the reader seen from behind) with one continuous push-in over his right shoulder and the match cut on the pages.
