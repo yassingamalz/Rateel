@@ -174,26 +174,17 @@ double achievementShare(Achievement a) =>
 bool achievementEarned(Achievement a) =>
     achievementProgress(a) >= achievementTotal(a);
 
-/// Emblem of the card: the card emblems C1–C5 are still to be generated
-/// (docs/flutter/prompts/13-achievements); until then the medal of the badge
-/// of the same idea.
-String achievementEmblem(Achievement a) => switch (a.id) {
-  1 => medalAsset(_badge(1)),
-  2 => medalAsset(_badge(5)),
-  3 => medalAsset(_badge(4)),
-  4 => medalAsset(_badge(11)),
-  _ => medalAsset(_badge(12)),
-};
+/// Emblem of the card: the card emblems C1–C5 (Codex, 2026-12-19; prompts
+/// `docs/flutter/prompts/13-achievements/images-v1.txt`): a gold mihrab arch
+/// with the idea of the achievement inside (seedling and book, Quran on a
+/// rehal, sealed Quran, trophy, crown and book).
+String achievementEmblem(Achievement a) =>
+    'assets/ui/achievements/emblem_c${a.id.clamp(1, 5)}.webp';
 
-/// The medal before it is earned (brown engraving, shown dimmed with a
-/// padlock), same mapping as [achievementEmblem].
-String achievementEmblemStart(Achievement a) => switch (a.id) {
-  1 => medalStart(_badge(1)),
-  2 => medalStart(_badge(5)),
-  3 => medalStart(_badge(4)),
-  4 => medalStart(_badge(11)),
-  _ => medalStart(_badge(12)),
-};
+/// The emblem before it is earned: the same image greyed (shown dimmed with a
+/// padlock), so the two line up.
+String achievementEmblemStart(Achievement a) =>
+    'assets/ui/achievements/emblem_c${a.id.clamp(1, 5)}_start.webp';
 
 /// One item of the collection tab (المجموعة): an achievement or a badge.
 class CollectionItem {
