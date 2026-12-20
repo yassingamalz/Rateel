@@ -421,3 +421,4 @@ Sources in `docs/design-assets/streak-light/` (magenta) and `docs/design-assets/
 | — | `level-up/levelup-ref-{dark,light}.png` | reference of the level-up celebration (`gamification/level_up.dart`) | drawn in code with the 13 medal `badges/blank_gold.webp`, card / buttons of 24, lattice, `mosque_v2_*` |
 | `assets/ui/achievements/emblem_c{1..5}.webp` + `_start` | Achievement card emblems C1–C5, background-free Codex icons (2026-12-20); sources `docs/design-assets/achievements-codex/i{1..5}.webp` (the rejected arch versions `c{1..5}` kept for reference) |
 | `assets/ui/course_art/emblem/course_14.webp`, `course_15.webp` | Flat Codex versions (2026-12-19) matching 1–12; sources `docs/design-assets/course-art-new-2026-11-30/n1{4,5}-codex.webp` |
+| `assets/ui/icons_white/ui/*.webp` | 15 flat UI icons (Codex, 2026-12-20) replacing Material icons in settings / test / practice / startup; sources `docs/design-assets/icons-codex/` |

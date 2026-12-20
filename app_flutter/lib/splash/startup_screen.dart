@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../core/ui_icon.dart';
+
 import '../core/screen_decor.dart';
 import '../theme/rateel_theme.dart';
 
@@ -52,7 +54,10 @@ class _StartupScreenState extends State<StartupScreen>
   static const _cycleMs = 2000;
   static TweenSequenceItem<double> _seg(double a, double b, double w) =>
       TweenSequenceItem(
-        tween: Tween(begin: a, end: b).chain(CurveTween(curve: Curves.easeInOut)),
+        tween: Tween(
+          begin: a,
+          end: b,
+        ).chain(CurveTween(curve: Curves.easeInOut)),
         weight: w,
       );
   bool _failed = false;
@@ -207,7 +212,11 @@ class _StartupScreenState extends State<StartupScreen>
                                     onPressed: () {
                                       if (_failed) _start();
                                     },
-                                    icon: const Icon(Icons.refresh),
+                                    icon: const UiIcon(
+                                      UiIcons.retry,
+                                      size: 34,
+                                      color: RateelColors.gold,
+                                    ),
                                     label: Text(
                                       'إعادة المحاولة',
                                       style: cairo(
