@@ -1200,8 +1200,12 @@ class _LockedMedal extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final light = !alwaysDark && _p.t > 0.5;
+    // Light theme, card emblems C1–C5 (2026-12-19): the greyed emblem, faded
+    // on the cream card, with the padlock (the A5 medal is a badge medal).
+    final emblem = asset.contains('/achievements/emblem_');
     // Light theme: the owner's light locked medal (A5), padlock included.
-    if (!alwaysDark && _p.t > 0.5) {
+    if (light && !emblem) {
       return AspectRatio(
         aspectRatio: 487 / 512,
         child: Image.asset(
@@ -1218,14 +1222,25 @@ class _LockedMedal extends StatelessWidget {
           clipBehavior: Clip.none,
           children: [
             Positioned.fill(
-              child: ColorFiltered(
-                colorFilter: _dimFilter(),
-                child: Image.asset(
-                  asset,
-                  fit: BoxFit.fill,
-                  filterQuality: FilterQuality.medium,
-                ),
-              ),
+              // The emblem's `_start` image is already greyed: no second dim
+              // in the dark theme (background-free icons, 2026-12-20).
+              child: light || emblem
+                  ? Opacity(
+                      opacity: light ? 0.55 : 0.85,
+                      child: Image.asset(
+                        asset,
+                        fit: BoxFit.fill,
+                        filterQuality: FilterQuality.medium,
+                      ),
+                    )
+                  : ColorFiltered(
+                      colorFilter: _dimFilter(),
+                      child: Image.asset(
+                        asset,
+                        fit: BoxFit.fill,
+                        filterQuality: FilterQuality.medium,
+                      ),
+                    ),
             ),
             Positioned(
               left: b.maxWidth * 0.3660,
