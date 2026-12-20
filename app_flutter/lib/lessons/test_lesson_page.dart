@@ -1,5 +1,7 @@
 import 'dart:async';
 
+import '../core/ui_icon.dart';
+
 import '../help/help_host.dart';
 import '../help/lesson_help_pages.dart';
 
@@ -1324,7 +1326,7 @@ class _TestLessonPageState extends State<TestLessonPage>
                     child: Row(
                       textDirection: TextDirection.rtl,
                       children: [
-                        _GoldIcon(u: u, p: p, icon: Icons.lightbulb, size: 3.4),
+                        _GoldIcon(u: u, p: p, icon: UiIcons.bulb, size: 3.4),
                         SizedBox(width: u * 1.6),
                         Expanded(
                           child: Text(
@@ -1498,7 +1500,7 @@ class _TestLessonPageState extends State<TestLessonPage>
                               : _GoldIcon(
                                   u: u,
                                   p: p,
-                                  icon: Icons.refresh,
+                                  icon: UiIcons.retry,
                                   size: 4.6,
                                 ),
                           SizedBox(width: u * 1.2),
@@ -3266,7 +3268,7 @@ class _GlassRimPainter extends CustomPainter {
       o.top != top || o.bottom != bottom || o.edge != edge || o.u != u;
 }
 
-/// Material glyph in the lesson gold (lightbulb, ↻); the trophy and the
+/// App UI icon (`UiIcons`) in the lesson gold (lightbulb, ↻); the trophy and the
 /// flames are the owner's drawn icons (T4–T6, `assets/ui/test/`).
 class _GoldIcon extends StatelessWidget {
   const _GoldIcon({
@@ -3278,12 +3280,12 @@ class _GoldIcon extends StatelessWidget {
 
   final double u;
   final LessonPal p;
-  final IconData icon;
+  final String icon;
   final double size;
 
   @override
   Widget build(BuildContext context) {
-    final i = Icon(icon, size: u * size, color: Colors.white);
+    final i = UiIcon(icon, size: u * size, color: Colors.white);
     return ShaderMask(
       blendMode: BlendMode.srcIn,
       shaderCallback: (r) => LinearGradient(

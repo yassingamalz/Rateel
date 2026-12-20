@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../core/ui_icon.dart';
+
 import '../core/app_settings.dart';
 import '../core/user_profile.dart';
 import '../core/haptics.dart';
@@ -334,8 +336,8 @@ class _Row extends StatelessWidget {
         'التشكيل',
         _Toggle(u: u, value: AppSettings.tashkeel),
       ),
-      0 => (_icon(Icons.person_rounded, 1), 'الملف الشخصي', _Chevron(u: u)),
-      1 => (_icon(Icons.nightlight_round, 0.9), 'المظهر', _ThemeSwitch(u: u)),
+      0 => (_icon(UiIcons.person, 1), 'الملف الشخصي', _Chevron(u: u)),
+      1 => (_icon(UiIcons.moon, 0.9), 'المظهر', _ThemeSwitch(u: u)),
       2 => (
         Text(
           'A',
@@ -349,21 +351,17 @@ class _Row extends StatelessWidget {
         _TextSize(u: u),
       ),
       3 => (
-        _icon(Icons.volume_up_rounded, 1),
+        _icon(UiIcons.speaker, 1),
         'المؤثرات الصوتية',
         _Toggle(u: u, value: AppSettings.sounds),
       ),
       4 => (
-        _icon(Icons.vibration_rounded, 1),
+        _icon(UiIcons.vibration, 1),
         'الاهتزاز',
         _Toggle(u: u, value: AppSettings.haptics),
       ),
-      5 => (_icon(Icons.mic_rounded, 1), 'القارئ', _Reciter(u: u)),
-      6 => (
-        _icon(Icons.notifications_rounded, 1),
-        'تذكير يومي',
-        _Reminder(u: u),
-      ),
+      5 => (_icon(UiIcons.mic, 1), 'القارئ', _Reciter(u: u)),
+      6 => (_icon(UiIcons.bell, 1), 'تذكير يومي', _Reminder(u: u)),
       // Daily goal of the first start (screen 30, step C: «يمكنك تغييره
       // لاحقاً من الإعدادات»).
       7 => (
@@ -376,12 +374,8 @@ class _Row extends StatelessWidget {
         'الهدف اليومي',
         _Goal(u: u),
       ),
-      8 => (_icon(Icons.info_outline_rounded, 1), 'عن التطبيق', _Chevron(u: u)),
-      _ => (
-        _icon(Icons.restart_alt_rounded, 1),
-        'إعادة ضبط التقدم',
-        _ResetButton(u: u),
-      ),
+      8 => (_icon(UiIcons.info, 1), 'عن التطبيق', _Chevron(u: u)),
+      _ => (_icon(UiIcons.reset, 1), 'إعادة ضبط التقدم', _ResetButton(u: u)),
     };
     final tap = switch (k) {
       0 => () => SettingsScreen.showProfile.value = true,
@@ -403,8 +397,8 @@ class _Row extends StatelessWidget {
     );
   }
 
-  Widget _icon(IconData icon, double scale) =>
-      Icon(icon, size: u * 5.0 * scale, color: _SetPal.cur.iconCream);
+  Widget _icon(String icon, double scale) =>
+      UiIcon(icon, size: u * 5.0 * scale, color: _SetPal.cur.iconCream);
 }
 
 /// Layout of a settings row: lobed badge with the glyph and the label on the
@@ -520,7 +514,7 @@ class _AboutRow extends StatelessWidget {
     );
     final (icon, label, value, title, body) = switch (index) {
       0 => (
-        Icons.info_outline_rounded,
+        UiIcons.info,
         'رتّل',
         'الإصدار $version',
         'رتّل',
@@ -528,7 +522,7 @@ class _AboutRow extends StatelessWidget {
             'تدريب على التلاوة، واختبارات.',
       ),
       1 => (
-        Icons.menu_book_rounded,
+        UiIcons.book,
         'المصادر',
         'كتاب «التجويد المصوّر»',
         'المصادر',
@@ -536,7 +530,7 @@ class _AboutRow extends StatelessWidget {
             'للدكتور أيمن رشدي سويد، وروجعت الأسئلة على فصوله.',
       ),
       2 => (
-        Icons.mic_rounded,
+        UiIcons.mic,
         'القرّاء',
         'محمود خليل الحصري',
         'القرّاء',
@@ -544,7 +538,7 @@ class _AboutRow extends StatelessWidget {
             'ويمكنك اختيار القارئ من الإعدادات.',
       ),
       3 => (
-        Icons.auto_awesome_rounded,
+        UiIcons.sparkle,
         'الذكاء الاصطناعي',
         'أصوات وصور مولَّدة',
         'الذكاء الاصطناعي',
@@ -552,21 +546,21 @@ class _AboutRow extends StatelessWidget {
             'وتُراجَع قبل نشرها. أما تلاوات القرآن فهي بأصوات القرّاء.',
       ),
       5 => (
-        Icons.mail_outline_rounded,
+        UiIcons.mail,
         'تواصل معنا',
         'قريبًا',
         'تواصل معنا',
         'سنضيف قريبًا طريقة للتواصل معنا لإرسال ملاحظاتك واقتراحاتك.',
       ),
       6 => (
-        Icons.star_outline_rounded,
+        UiIcons.star,
         'قيّم التطبيق',
         'قريبًا',
         'قيّم التطبيق',
         'سيتاح تقييم رتّل بعد نشره في المتجر. شكرًا لك!',
       ),
       _ => (
-        Icons.shield_outlined,
+        UiIcons.shield,
         'الخصوصية',
         'لا حساب، بياناتك على جهازك',
         'الخصوصية',
@@ -577,7 +571,7 @@ class _AboutRow extends StatelessWidget {
     final ck = _SetPal.of(context);
     return _RowFrame(
       u: u,
-      glyph: Icon(icon, size: u * 5.0, color: ck.iconCream),
+      glyph: UiIcon(icon, size: u * 5.0, color: ck.iconCream),
       label: label,
       last: index == _aboutRows - 1,
       onTap: () => _showInfo(context, u, title, body),

@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import '../core/ui_icon.dart';
+
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -1242,7 +1244,11 @@ class _Tile extends StatelessWidget {
                 width: gh * aspect,
                 height: gh,
                 child: asset.isEmpty
-                    ? FittedBox(child: Icon(Icons.replay_rounded, color: tint))
+                    ? Image.asset(
+                        UiIcons.retry,
+                        fit: BoxFit.contain,
+                        color: tint,
+                      )
                     : Image.asset(asset, fit: BoxFit.contain, color: tint),
               ),
               _centredText(
