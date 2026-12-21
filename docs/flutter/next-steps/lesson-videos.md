@@ -2,6 +2,9 @@
 
 **2026-12-21:** the lesson style is decided: read `docs/design/LESSON-STYLE.md` (branch `lesson-style`) before any lesson
 work. The U0.L4 prototype (1:30) is the reference; its sources are in `docs/design-assets/lesson-style/`.
+**2026-12-21 (later):** storyboards of **U0.L2 and U0.L3** ready, waiting for the owner's yes: page
+https://claude.ai/artifact/7Xh4SB99SBHQbVQXNY2ivb, files `storyboard-u0l2/` / `storyboard-u0l3/` on branches `lesson/U0.L2-ma-huwa-at-tajwid`
+and `lesson/U0.L3-hukm-at-tajwid`.
 Next:
 1. Pick the next lesson with the owner; storyboard it (one concrete scene per teaching step + the morph to the next),
    owner's yes before production.

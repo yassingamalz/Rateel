@@ -425,3 +425,5 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] U0.L4: larger generated book close-up for the opening push-in if soft pixels show on a big screen.
 - [ ] Storyboard and produce the other lessons in this style (one lesson at a time, owner's yes on each storyboard).
 - [ ] Decide the explanation voice (Orus / Hamed / human) for the new style.
+- [ ] U0.L2 / U0.L3: owner's answers on the storyboard page (db `answers/sb1`), then 2–3 Codex samples (ḥalaqa wide with the student, lawḥ close-up, mosque with three people), then the batch.
+- [ ] U0.L2 / U0.L3: recordings needed (teacher's demonstrations of the mistakes, three speeds of 1:2, teacher + student repetition) per the owner's answers.
