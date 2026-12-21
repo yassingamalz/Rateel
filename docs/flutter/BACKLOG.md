@@ -430,5 +430,7 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] Anime lessons: choose the video generator (owner's answer v1 on the storyboard page) and set it up (API key via the environment's secrets, or owner's web generation).
 - [ ] Anime lessons: character sheets (student, teacher, father) with Codex, 2–3 samples first; then key frames of U0.L2 / U0.L3.
 - [ ] U0.L2 anime v1: owner's review; then real ḥadr recording (teacher) instead of the as-Sudais placeholder, and the teacher's voice if he explains instead of the narrator.
-- [ ] U0.L2: per-word timings of the recitations from real segments (now an even split by letters).
+- [x] U0.L2: per-word timings of the recitations from real segments (v2, 2026-12-21: quran.com word segments).
+- [ ] U0.L2 anime v2: owner's review of the motion (pose swaps, particles, whip pans) and of the Arabic text.
+- [ ] Lesson videos: more pose variants per shot (3–4 frames instead of 2) where the owner wants smoother limited animation; shot 03 (pointing hand) and 04 (profile) have none (Codex changed the tablet / head position).
 - [ ] U0.L3 episode: same pipeline once U0.L2 is approved (needs the teacher's recording of the فَكَثَّرَكُمْ mistake as a demonstration, or the scene stays silent).
