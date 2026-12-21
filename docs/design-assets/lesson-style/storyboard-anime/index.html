@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Storyboard anime U0.L2 e U0.L3</title>
+<meta name="claude:search" content="Storyboard of two illustrated Tajweed lesson videos, scene by scene: what the narrator says, what is seen and the morph to the next scene, with reference frames. The reader answers a few production questions with radio choices and a note. Dark green and gold, like a film storyboard.">
+<link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;600&family=Amiri+Quran&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#04261c;--bg2:#073326;--ink:#f6ecd0;--soft:#a9c4b2;--gold:#f0c45a;--line:#1d4c3a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{position:relative;min-height:62vh;display:flex;align-items:flex-end;background:#021a13 url(img/moschea-alba.jpg) center/cover}
+header::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,26,19,.15) 30%,rgba(4,38,28,.95))}
+header .wrap{position:relative;width:100%}
+h1{font-weight:300;font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 12px}
+h2{font-weight:400;font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 18px}
+h3{font-weight:600;font-size:19px;margin:0 0 6px}
+p{margin:0 0 12px;max-width:70ch}
+.lead{font-size:18px;color:var(--soft)}
+.ar{font-family:"Amiri Quran",serif;direction:rtl;font-size:1.25em;color:var(--gold)}
+nav{position:sticky;top:0;z-index:5;background:rgba(4,38,28,.94);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px)}
+nav a{flex:none;color:var(--soft);text-decoration:none;padding:8px 12px;border-radius:20px;font-size:14px}
+nav a:hover,nav a:focus-visible{background:var(--bg2);color:var(--ink);outline:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+.card{background:var(--bg2);border-radius:14px;padding:18px}
+.card p{font-size:15px;color:var(--soft);margin:0}
+.thread{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}
+.thread span{background:#0b3f2e;border-radius:20px;padding:6px 12px;font-size:14px}
+.thread i{color:var(--gold);font-style:normal}
+.scene{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);padding-block:34px;border-top:1px solid var(--line)}
+.scene:nth-child(even) .pics{order:2}
+.pics{display:grid;gap:8px}
+.pics.two{grid-template-columns:1fr 1fr}
+.pics img{border-radius:10px}
+.num{color:var(--gold);font-size:14px;margin-bottom:4px}
+.voice{border-inline-start:2px solid var(--gold);padding-inline-start:12px;color:var(--soft);font-size:15px;margin-bottom:14px}
+dl{margin:0;display:grid;gap:10px}
+dt{font-size:13px;color:var(--gold)}
+dd{margin:0;font-size:15px}
+.morph{background:#0b3f2e;border-radius:10px;padding:10px 12px}
+.note{font-size:13px;color:var(--soft);margin-top:8px}
+.q li{margin-bottom:8px}
+@media(max-width:760px){.scene{grid-template-columns:1fr}.scene:nth-child(even) .pics{order:0}.pics.two{grid-template-columns:1fr}}
+
+.new{border:1px dashed var(--gold);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--soft)}
+.new b{color:var(--gold);font-weight:600}
+.lesson-h{padding-top:48px}
+.verses{color:var(--soft);font-size:14px}
+fieldset{border:0;padding:0;margin:10px 0 0;display:grid;gap:6px}
+label.opt{display:flex;gap:10px;align-items:flex-start;background:#0b3f2e;border-radius:10px;padding:10px 12px;min-height:44px;cursor:pointer}
+label.opt input{margin-top:5px;width:18px;height:18px;accent-color:var(--gold)}
+label.opt small{color:var(--gold);margin-inline-start:6px}
+textarea{width:100%;min-height:64px;margin-top:8px;background:#021a13;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;font:16px/1.4 inherit}
+.qcard{background:var(--bg2);border-radius:14px;padding:18px;margin-bottom:16px}
+.qcard p{color:var(--soft);font-size:15px}
+#save{background:var(--gold);color:#04261c;border:0;border-radius:24px;padding:12px 22px;font:600 16px inherit;min-height:44px;cursor:pointer}
+#status{margin-inline-start:12px;color:var(--soft)}
+
+.shots{display:grid;gap:12px}
+.shot{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;background:var(--bg2);border-radius:14px;padding:16px}
+.shot .num{margin:0}
+.shot dl{gap:6px}
+.txt{font-family:"Amiri Quran",serif;color:var(--gold)}
+@media(max-width:760px){.shot{grid-template-columns:1fr}}
+</style></head><body><header class="band" style="background:#021a13 url(img/anime.jpg) center/cover"><div class="wrap"><h1>Video lezioni anime · <span class="ar">U0.L2 · U0.L3</span></h1><p class="lead">Deciso: anime vero, animato, nella resa che hai scelto; personaggi che tornano da una puntata all'altra. Qui la versione 2 degli storyboard, inquadratura per inquadratura. Dopo il tuo ok: schede dei personaggi con Codex (2–3 campioni), poi i fotogrammi chiave.</p></div></header><nav><div class="scroll"><a href="#personaggi">Personaggi</a><a href="#u0l2">Puntata 2 · U0.L2</a><a href="#u0l3">Puntata 3 · U0.L3</a><a href="#domande">Domande</a></div></nav><section class="band" id="personaggi" style="background:var(--bg2)"><div class="wrap"><h2>Personaggi fissi e luoghi</h2><div class="grid"><div class="card" style="background:#0b3f2e"><h3>L&#x27;allievo</h3><p>Ragazzo di 10–11 anni, kufi bianco, veste bianca, tavoletta di legno (lawḥ) sempre con sé. Senza volto. È il filo delle puntate: in ogni lezione impara qualcosa, sbaglia, ci riprova.</p></div><div class="card" style="background:#0b3f2e"><h3>Il maestro</h3><p>Il recitatore già approvato (barba, kufi bianco, veste verde chiaro), ora disegnato in resa anime. Calmo, sorride con i gesti. Senza volto.</p></div><div class="card" style="background:#0b3f2e"><h3>Il padre</h3><p>Compare in U0.L3 (lettore comune a casa). Veste marrone, turbante. Senza volto. Può tornare nelle puntate dopo.</p></div><div class="card" style="background:#0b3f2e"><h3>I compagni</h3><p>Tre o quattro bambini del kuttāb, di spalle o di lato, piccoli: reagiscono (stupore, risate) come in un anime di scuola.</p></div></div><p class="note">Città antica di pietra e legno (non un luogo reale preciso): il kuttāb (scuola coranica sotto un portico), il vicolo con la bottega del falegname, il fiume al tramonto, la terrazza di notte, la casa dell&#x27;allievo, il pozzo dove si lava il lawḥ. La moschea di U0.L4 resta sullo sfondo.</p></div></section><section class="band" id="u0l2"><div class="wrap"><h2>Puntata 2 · Rendere bello · <span class="ar">U0.L2 مَا هُوَ عِلْمُ التَّجْوِيدِ؟</span></h2>
+<p class="lead">Mattina. L&#x27;allievo corre al kuttāb con il suo lawḥ e passa davanti al falegname che pialla una tavola fino a renderla liscia e bella. Al kuttāb scopre che tajwīd vuol dire proprio questo. Il maestro gli mostra dove nascono le lettere; lui si allena per giorni (montaggio da anime), esagera e fa ridere i compagni, poi al fiume trova la lettura facile e dolce. La sera impara le tre velocità e la parola tartīl. Fine: lava il lawḥ al pozzo, pronto per domani.</p><div class="shots">
+<article class="shot"><div><div class="num">Inquadratura 1 · s01 · ~9 s</div><h3>Il vicolo al mattino</h3><p class="voice">Benvenuto alla seconda lezione delle introduzioni: che cos&#x27;è la scienza del tajwīd?</p></div>
+<dl><dt>Fotogramma chiave (Codex, anime, senza testo)</dt><dd>Vicolo di pietra all&#x27;alba, luce dorata obliqua, l&#x27;allievo corre verso la camera con il lawḥ sotto il braccio, piccioni che volano.</dd><dt>Cosa si anima</dt><dd>Corsa, veste e kufi che si muovono, piccioni che si alzano, camera che arretra.</dd>
+<dt>Arabo disegnato dal motore</dt><dd class="morph">—</dd></dl></article>
+<article class="shot"><div><div class="num">Inquadratura 2 · s02 · ~6 s</div><h3>Il falegname</h3><p class="voice">(suono della pialla, nessuna voce)</p></div>
+<dl><dt>Fotogramma chiave (Codex, anime, senza testo)</dt><dd>Bottega aperta sul vicolo: un falegname (di spalle) pialla una tavola, trucioli nella luce; l&#x27;allievo si ferma a guardare.</dd><dt>Cosa si anima</dt><dd>La pialla passa, i trucioli si arricciano e volano, la tavola diventa liscia e lucida.</dd>
+<dt>Arabo disegnato dal motore</dt><dd class="morph">—</dd></dl></article>
+<article class="shot"><div><div class="num">Inquadratura 3 · s02 · ~10 s</div><h3>جَوَّدَ diventa حَسَّنَ</h3><p class="voice">Il tajwīd nella lingua è il rendere bello: jawwada yujawwidu, cioè ḥassana yuḥassinu.</p></div>
+<dl><dt>Fotogramma chiave (Codex, anime, senza testo)</dt><dd>Al kuttāb, primo piano del lawḥ sulle ginocchia dell&#x27;allievo, la mano del maestro che indica.</dd><dt>Cosa si anima</dt><dd>La luce del sole si sposta sul lawḥ; il calamo scrive.</dd>
+<dt>Arabo disegnato dal motore</dt><dd class="morph">«جَوَّدَ» scritta in inchiostro; morph con la shadda ferma: «جَوَّدَ» → «حَسَّنَ», poi «يُجَوِّدُ» → «يُحَسِّنُ».</dd></dl></article>
+<article class="shot"><div><div class="num">Inquadratura 4 · s03 · ~14 s</div><h3>Dentro la voce</h3><p class="voice">Nella terminologia è una scienza con cui si conosce la pronuncia corretta delle lettere arabe…</p></div>
+<dl><dt>Fotogramma chiave (Codex, anime, senza testo)</dt><dd>Spaccato da anime didattico: profilo dell&#x27;allievo con la sezione di gola, lingua e labbra disegnata in luce, sfondo scuro con particelle.</dd><dt>Cosa si anima</dt><dd>Punti di luce si accendono in gola, sulla lingua, alle labbra; l&#x27;aria sale come un filo luminoso.</dd>
+<dt>Arabo disegnato dal motore</dt><dd class="morph">Le lettere nascono nel loro punto: «ح» in gola, «ق» sulla lingua, «ب» alle labbra.</dd></dl></article>
+<article class="shot"><div><div class="num">Inquadratura 5 · s04 · ~12 s</div><h3>Tre cose da imparare</h3><p class="voice">I suoi argomenti principali: i makhārij, le ṣifāt dhātiyya e le ṣifāt ʿaraḍiyya.</p></div>
+<dl><dt>Fotogramma chiave (Codex, anime, senza testo)</dt><dd>Il maestro alza tre dita davanti alla classe; i compagni di spalle in primo piano, sfocati.</dd><dt>Cosa si anima</dt><dd>Il maestro conta con le dita; i compagni si sporgono; lanterne che oscillano.</dd>
+<dt>Arabo disegnato dal motore</dt><dd class="morph">Tre luci sull&#x27;asse di lettura che si accendono a ogni argomento.</dd></dl></article>
+<article class="shot"><div><div class="num">Inquadratura 6 · s05 · ~20 s</div><h3>La pagina della Fātiḥa</h3><p class="voice">Le principali ṣifāt ʿaraḍiyya: l&#x27;idghām…, la lām shamsiyya e qamariyya, la mīm sākina, la nūn sākina e il tanwīn, il madd e il qaṣr.</p></div>
+<dl><dt>Fotogramma chiave (Codex, anime, senza testo)</dt><dd>Il muṣḥaf aperto sul leggio, luce calda, le dita dell&#x27;allievo che seguono la riga (pagine crema vuote: il testo lo mette il motore).</dd><dt>Cosa si anima</dt><dd>Il dito scorre, la pagina si muove appena con il respiro, polvere nella luce.</dd>
+<dt>Arabo disegnato dal motore</dt><dd class="morph">Fātiḥa da quran.com; si accendono «ٱلْحَمْدُ» (lām qamariyya), «ٱلرَّحْمَـٰنِ» (shamsiyya), «عَلَيْهِمْ» (mīm sākina), «أَنْعَمْتَ» (nūn sākina), «ٱلضَّآلِّينَ» (madd); per l&#x27;idghām la pagina volta a 2:60 «ٱضْرِب بِّعَصَاكَ».</dd></dl></article>
+<article class="shot"><div><div class="num">Inquadratura 7 · s06 · ~10 s</div><h3>Quiz</h3><p class="voice">Domanda: che significa tajwīd nella lingua?</p></div>
+<dl><dt>Fotogramma chiave (Codex, anime, senza testo)</dt><dd>L&#x27;allievo pensieroso, mano sul mento, tre bolle di luce sopra di lui (stile anime).</dd><dt>Cosa si anima</dt><dd>Le bolle girano piano; dopo la pausa una si illumina e le altre si sciolgono.</dd>
+<dt>Arabo disegnato dal motore</dt><dd class="morph">Nelle bolle: «التَّكْرَارُ», «التَّحْسِينُ», «السُّرْعَةُ»; si accende «التَّحْسِينُ».</dd></dl></article>
+<article class="shot"><div><div class="num">Inquadratura 8 · s07 · ~8 s</div><h3>Dalla bocca del maestro</h3><p class="voice">Disse l&#x27;Imām Ibn al-Jazarī: … la ripetizione della parola ricevuta dalla bocca di chi recita bene.</p></div>
+<dl><dt>Fotogramma chiave (Codex, anime, senza testo)</dt><dd>Maestro e allievo uno di fronte all&#x27;altro, controluce del portico.</dd><dt>Cosa si anima</dt><dd>Il maestro recita, l&#x27;allievo ascolta e poi ripete; le vesti si muovono nel vento.</dd>
+<dt>Arabo disegnato dal motore</dt><dd class="morph">«ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَـٰلَمِينَ» che si accende parola per parola tra le due bocche.</dd></dl></article>
+<article class="shot"><div><div class="num">Inquadratura 9 · s07 · ~12 s</div><h3>Montaggio di allenamento</h3><p class="voice">(continua s07) …l&#x27;esercizio delle lingue e la ripetizione.</p></div>
+<dl><dt>Fotogramma chiave (Codex, anime, senza testo)</dt><dd>Quattro tavole: l&#x27;allievo ripete di notte con una lampada, sulla terrazza all&#x27;alba, mentre porta l&#x27;acqua, davanti al maestro che annuisce.</dd><dt>Cosa si anima</dt><dd>Tagli rapidi da anime di allenamento, il tempo che passa (luce, stagioni), il lawḥ che si riempie.</dd>
+<dt>Arabo disegnato dal motore</dt><dd class="morph">—</dd></dl></article>
+<article class="shot"><div><div class="num">Inquadratura 10 · s08 · ~16 s</div><h3>Esagerare</h3><p class="voice">Il tajwīd non è masticare la lingua, né scavare la bocca, né far tremare la voce, né far ronzare le ghunna. (nessun audio di Corano sbagliato)</p></div>
+<dl><dt>Fotogramma chiave (Codex, anime, senza testo)</dt><dd>Scena comica in stile chibi: l&#x27;allievo deformato in quattro piccole tavole (guance gonfie, bocca a cerchio, voce che trema con linee, alone che ronza); i compagni ridono di lato.</dd><dt>Cosa si anima</dt><dd>Ogni tavola rimbalza come una gag; il maestro alza la mano, tutto torna normale.</dd>
+<dt>Arabo disegnato dal motore</dt><dd class="morph">—</dd></dl></article>
+<article class="shot"><div><div class="num">Inquadratura 11 · s09 · ~14 s</div><h3>Il fiume al tramonto</h3><p class="voice">Ma la lettura facile, dolce, gradevole e fine, senza forzatura né artificio…</p></div>
+<dl><dt>Fotogramma chiave (Codex, anime, senza testo)</dt><dd>L&#x27;allievo seduto sulla riva del fiume al tramonto, il lawḥ sulle ginocchia, canne al vento.</dd><dt>Cosa si anima</dt><dd>Acqua che scorre, canne, capelli e veste nel vento, sole che scende.</dd>
+<dt>Arabo disegnato dal motore</dt><dd class="morph">—</dd></dl></article>
+<article class="shot"><div><div class="num">Inquadratura 12 · s10 · ~10 s</div><h3>Ascolta al-Ḥuṣarī</h3><p class="voice">Al-Ḥuṣarī recita 1:2 (registrazione vera).</p></div>
+<dl><dt>Fotogramma chiave (Codex, anime, senza testo)</dt><dd>Primo piano del muṣḥaf sulle ginocchia, luce del tramonto.</dd><dt>Cosa si anima</dt><dd>La pagina si muove nel vento, luce che scorre sulle righe.</dd>
+<dt>Arabo disegnato dal motore</dt><dd class="morph">1:2 da quran.com, ogni parola si accende con la recitazione.</dd></dl></article>
+<article class="shot"><div><div class="num">Inquadratura 13 · s11 · ~22 s</div><h3>Tre passi</h3><p class="voice">La recitazione ha tre velocità: taḥqīq…, tadwīr…, ḥadr… (registrazioni vere delle tre velocità)</p></div>
+<dl><dt>Fotogramma chiave (Codex, anime, senza testo)</dt><dd>Lo stesso vicolo del mattino, la sera: l&#x27;allievo torna a casa tre volte con tre passi diversi (lento, normale, di corsa).</dd><dt>Cosa si anima</dt><dd>Camminata lenta, camminata, corsa senza inciampare; lanterne che si accendono lungo il vicolo.</dd>
+<dt>Arabo disegnato dal motore</dt><dd class="morph">1:2 accesa al ritmo di ogni velocità; sotto, «التَّحْقِيقُ», «التَّدْوِيرُ», «الْحَدْرُ».</dd></dl></article>
+<article class="shot"><div><div class="num">Inquadratura 14 · s12 · ~14 s</div><h3>La terrazza di notte</h3><p class="voice">Le tre velocità le comprende il termine tartīl…</p></div>
+<dl><dt>Fotogramma chiave (Codex, anime, senza testo)</dt><dd>Terrazza sotto le stelle, l&#x27;allievo seduto con il muṣḥaf, la città e la moschea di U0.L4 lontane.</dd><dt>Cosa si anima</dt><dd>Stelle che scintillano, lanterna che oscilla, camera che sale lentamente.</dd>
+<dt>Arabo disegnato dal motore</dt><dd class="morph">«التَّرْتِيلُ»; se confermato, 73:4 «وَرَتِّلِ ٱلْقُرْءَانَ تَرْتِيلًا».</dd></dl></article>
+<article class="shot"><div><div class="num">Inquadratura 15 · s13 + s14 · ~18 s</div><h3>Due domande</h3><p class="voice">Domanda: come si chiama la velocità media? … Il tartīl riguarda solo la lettura lenta?</p></div>
+<dl><dt>Fotogramma chiave (Codex, anime, senza testo)</dt><dd>L&#x27;allievo sulla terrazza con tre lanterne accanto a sé.</dd><dt>Cosa si anima</dt><dd>Le lanterne si accendono a turno dopo la pausa.</dd>
+<dt>Arabo disegnato dal motore</dt><dd class="morph">Le tre parole delle velocità sulle lanterne; si accende «التَّدْوِيرُ», poi tutte e tre.</dd></dl></article>
+<article class="shot"><div><div class="num">Inquadratura 16 · s15 · ~25 s</div><h3>Il pozzo</h3><p class="voice">Mā shā&#x27; Allāh, bravo! Primo… quarto… ci vediamo alla prossima lezione.</p></div>
+<dl><dt>Fotogramma chiave (Codex, anime, senza testo)</dt><dd>Cortile con il pozzo alla luce della luna; l&#x27;allievo lava il lawḥ nell&#x27;acqua.</dd><dt>Cosa si anima</dt><dd>L&#x27;acqua scioglie l&#x27;inchiostro in nuvole scure; riflessi della luna; il lawḥ torna bianco.</dd>
+<dt>Arabo disegnato dal motore</dt><dd class="morph">Le parole della lezione si sciolgono nell&#x27;acqua una a una («حَسَّنَ», le tre velocità).</dd></dl></article>
+</div></div></section><section class="band" id="u0l3"><div class="wrap"><h2>Puntata 3 · L&#x27;errore · <span class="ar">U0.L3 حُكْمُ التَّجْوِيدِ</span></h2>
+<p class="lead">Il giorno dopo tocca all&#x27;allievo leggere davanti a tutta la classe. Emozionato, sbaglia una lettera in «فَكَثَّرَكُمْ»: i compagni trattengono il fiato e il maestro gli fa vedere come il significato è cambiato. Da lì la differenza tra errore evidente e nascosto, ascoltando al-Ḥuṣarī. Il maestro gli spiega cosa è obbligatorio e cosa è bellezza; tornando a casa l&#x27;allievo vede tre persone leggere (la classe, l&#x27;imām, suo padre). La sera il padre gli insegna a tenere la voce ferma sul madd. Fine: legge al padre con naturalezza, e lava il lawḥ.</p><div class="shots">
+<article class="shot"><div><div class="num">Inquadratura 1 · s01 · ~8 s</div><h3>Il suo turno</h3><p class="voice">Benvenuto alla terza lezione: il laḥn nella recitazione e il giudizio del tajwīd.</p></div>
+<dl><dt>Fotogramma chiave (Codex, anime, senza testo)</dt><dd>Kuttāb, l&#x27;allievo in piedi davanti al leggio, i compagni seduti in cerchio di spalle, il maestro seduto.</dd><dt>Cosa si anima</dt><dd>Le mani dell&#x27;allievo stringono il leggio, un compagno si gira, foglie che entrano dal portico.</dd>
+<dt>Arabo disegnato dal motore</dt><dd class="morph">—</dd></dl></article>
+<article class="shot"><div><div class="num">Inquadratura 2 · s02 · ~12 s</div><h3>La strada giusta</h3><p class="voice">Il laḥn nella lingua è lo scostarsi dal giusto…; ha due tipi: jalī e khafī.</p></div>
+<dl><dt>Fotogramma chiave (Codex, anime, senza testo)</dt><dd>Il maestro traccia una riga dritta sulla sabbia con un bastoncino; un piede la segue, poi esce.</dd><dt>Cosa si anima</dt><dd>Il bastoncino traccia, il piede esce dalla riga di molto e poi di poco.</dd>
+<dt>Arabo disegnato dal motore</dt><dd class="morph">«اللَّحْنُ» sulla sabbia accanto alla riga.</dd></dl></article>
+<article class="shot"><div><div class="num">Inquadratura 3 · s03 · ~8 s</div><h3>Lo sbaglio</h3><p class="voice">L&#x27;allievo legge con l&#x27;errore (dimostrazione registrata dal maestro, mai scritta).</p></div>
+<dl><dt>Fotogramma chiave (Codex, anime, senza testo)</dt><dd>Primo piano dell&#x27;allievo che legge, i compagni che trattengono il fiato (linee d&#x27;impatto da anime).</dd><dt>Cosa si anima</dt><dd>Silenzio improvviso, un compagno si copre la bocca, la lanterna si ferma.</dd>
+<dt>Arabo disegnato dal motore</dt><dd class="morph">Sul muṣḥaf: «قَلِيلًا فَكَثَّرَكُمْ» (7:86, testo giusto); i tre punti della ث tremano.</dd></dl></article>
+<article class="shot"><div><div class="num">Inquadratura 4 · s03 · ~10 s</div><h3>Il significato cambia</h3><p class="voice">Il laḥn jalī: altera la parola e ne guasta il senso o l&#x27;iʿrāb, come cambiare la thāʾ in sīn.</p></div>
+<dl><dt>Fotogramma chiave (Codex, anime, senza testo)</dt><dd>Due tavole affiancate in stile immaginazione da anime: una folla che cresce e si moltiplica sulla collina / una brocca che si spezza.</dd><dt>Cosa si anima</dt><dd>La folla cresce (giusto), la brocca si rompe in pezzi (sbagliato); poi la brocca si ricompone quando l&#x27;allievo ripete giusto.</dd>
+<dt>Arabo disegnato dal motore</dt><dd class="morph">«فَكَثَّرَكُمْ» si illumina quando torna giusto.</dd></dl></article>
+<article class="shot"><div><div class="num">Inquadratura 5 · s04 · ~12 s</div><h3>Quasi giusto</h3><p class="voice">Il laḥn khafī: guasta la completezza… come lasciare il madd o pronunciare chiara la nūn dove non va.</p></div>
+<dl><dt>Fotogramma chiave (Codex, anime, senza testo)</dt><dd>L&#x27;allievo seduto, il maestro accanto che gli mostra una corda del pozzo troppo corta per arrivare all&#x27;acqua.</dd><dt>Cosa si anima</dt><dd>La corda scende ma non arriva; il secchio resta sospeso.</dd>
+<dt>Arabo disegnato dal motore</dt><dd class="morph">—</dd></dl></article>
+<article class="shot"><div><div class="num">Inquadratura 6 · s05 + s06 · ~20 s</div><h3>Ascolta al-Ḥuṣarī</h3><p class="voice">Al-Ḥuṣarī recita 2:49 e 2:54 (registrazioni vere).</p></div>
+<dl><dt>Fotogramma chiave (Codex, anime, senza testo)</dt><dd>Primo piano del muṣḥaf alla pagina 8 di al-Baqara, il dito dell&#x27;allievo.</dd><dt>Cosa si anima</dt><dd>Il dito segue; luce che scorre.</dd>
+<dt>Arabo disegnato dal motore</dt><dd class="morph">«سُوٓءَ ٱلْعَذَابِ» (2:49): il madd si allunga, misurato da punti di luce; «ظَلَمْتُمْ أَنفُسَكُم» (2:54): la nūn si vela.</dd></dl></article>
+<article class="shot"><div><div class="num">Inquadratura 7 · s07 · ~10 s</div><h3>Quiz</h3><p class="voice">Domanda: cambiare una lettera con un&#x27;altra cambia il significato: che tipo di laḥn è?</p></div>
+<dl><dt>Fotogramma chiave (Codex, anime, senza testo)</dt><dd>Lavagnetta-lawḥ di un compagno con due bolle di luce.</dd><dt>Cosa si anima</dt><dd>Le bolle oscillano, una si accende.</dd>
+<dt>Arabo disegnato dal motore</dt><dd class="morph">«جَلِيٌّ» / «خَفِيٌّ»; si accende «جَلِيٌّ».</dd></dl></article>
+<article class="shot"><div><div class="num">Inquadratura 8 · s08 · ~22 s</div><h3>Ciò che è obbligatorio</h3><p class="voice">I makhārij e le ṣifāt che cambiano la lettera: rispettarli è obbligatorio, guastarli è sempre proibito.</p></div>
+<dl><dt>Fotogramma chiave (Codex, anime, senza testo)</dt><dd>Spaccato della gola (come nella puntata 2) con i punti di ح e خ; poi due pagine aperte affiancate.</dd><dt>Cosa si anima</dt><dd>Il punto di luce sale da ح a خ e torna; la lingua si alza (pesante) e si abbassa (leggera).</dd>
+<dt>Arabo disegnato dal motore</dt><dd class="morph">«ٱلرَّحْمَـٰنُ»; poi «عَسَىٰ» (17:8) e «وَعَصَىٰٓ» (20:121) sulle due pagine.</dd></dl></article>
+<article class="shot"><div><div class="num">Inquadratura 9 · s09 · ~12 s</div><h3>Una lettera, un&#x27;altra parola</h3><p class="voice">Come assottigliare la ṭāʾ fino a farla tāʾ…: la lettera cambia, e cambia la parola.</p></div>
+<dl><dt>Fotogramma chiave (Codex, anime, senza testo)</dt><dd>Le due parole grandi nel buio con particelle dorate.</dd><dt>Cosa si anima</dt><dd>Particelle che passano da una parola all&#x27;altra.</dd>
+<dt>Arabo disegnato dal motore</dt><dd class="morph">«ٱلطَّلَـٰقُ» (2:229) → morph → «ٱلتَّلَاقِ» (40:15).</dd></dl></article>
+<article class="shot"><div><div class="num">Inquadratura 10 · s10 · ~14 s</div><h3>L&#x27;ornamento</h3><p class="voice">Le ṣifāt di ornamento: guastarle è il laḥn khafī, come assottigliare la rāʾ…</p></div>
+<dl><dt>Fotogramma chiave (Codex, anime, senza testo)</dt><dd>Il maestro accende una lanterna decorata; accanto una lanterna semplice.</dd><dt>Cosa si anima</dt><dd>Le decorazioni proiettano stelle sul muro; quando si spengono la lanterna resta, ma senza disegni.</dd>
+<dt>Arabo disegnato dal motore</dt><dd class="morph">«رَبِّ»: la rāʾ piena di luce, poi più spenta, poi di nuovo piena.</dd></dl></article>
+<article class="shot"><div><div class="num">Inquadratura 11 · s11 · ~24 s</div><h3>Tre lettori</h3><p class="voice">Nella ricezione dal maestro sono obbligatorie…; per il dotto è un difetto; per il comune dei musulmani ha lasciato il più perfetto.</p></div>
+<dl><dt>Fotogramma chiave (Codex, anime, senza testo)</dt><dd>Tre tavole del ritorno a casa: la classe con il maestro; l&#x27;imām nella moschea di U0.L4 (di spalle); il padre che legge a casa vicino alla finestra.</dd><dt>Cosa si anima</dt><dd>Camera che passa da un luogo all&#x27;altro con l&#x27;allievo che cammina; luce del tramonto.</dd>
+<dt>Arabo disegnato dal motore</dt><dd class="morph">—</dd></dl></article>
+<article class="shot"><div><div class="num">Inquadratura 12 · s12 · ~10 s</div><h3>Quiz</h3><p class="voice">Domanda: il giudizio del laḥn khafī nella ricezione dal maestro?</p></div>
+<dl><dt>Fotogramma chiave (Codex, anime, senza testo)</dt><dd>L&#x27;allievo sulla soglia di casa che ripensa ai tre lettori (tre piccole tavole come ricordi).</dd><dt>Cosa si anima</dt><dd>I ricordi galleggiano, quello della classe si illumina.</dd>
+<dt>Arabo disegnato dal motore</dt><dd class="morph">—</dd></dl></article>
+<article class="shot"><div><div class="num">Inquadratura 13 · s13 + s14 · ~24 s</div><h3>La voce ferma</h3><p class="voice">Da lettera a lettera si può cambiare altezza; dentro la stessa lettera… una sola. Nell&#x27;allungare si seguono le misure degli imām.</p></div>
+<dl><dt>Fotogramma chiave (Codex, anime, senza testo)</dt><dd>Sera, casa: il padre e l&#x27;allievo seduti su un tappeto; il padre conta con le dita della mano.</dd><dt>Cosa si anima</dt><dd>Le dita del padre contano le ḥarakāt; la fiamma della lampada sale e scende con la voce e resta ferma sul madd.</dd>
+<dt>Arabo disegnato dal motore</dt><dd class="morph">«ٱلْعَـٰلَمِينَ» con il nastro della voce: gradini tra le lettere, piatto sul madd; un nastro che ondeggia si spezza in pezzi.</dd></dl></article>
+<article class="shot"><div><div class="num">Inquadratura 14 · s15 · ~12 s</div><h3>Con naturalezza</h3><p class="voice">Ci è stato ordinato di leggere il Corano con le melodie degli Arabi, per natura e per istinto.</p></div>
+<dl><dt>Fotogramma chiave (Codex, anime, senza testo)</dt><dd>L&#x27;allievo legge al padre, rilassato, la lampada calma.</dd><dt>Cosa si anima</dt><dd>Il padre annuisce lentamente, la fiamma è ferma.</dd>
+<dt>Arabo disegnato dal motore</dt><dd class="morph">—</dd></dl></article>
+<article class="shot"><div><div class="num">Inquadratura 15 · s16 · ~26 s</div><h3>Il pozzo</h3><p class="voice">Mā shā&#x27; Allāh, bravo! Primo… quarto… ci vediamo alla prossima lezione.</p></div>
+<dl><dt>Fotogramma chiave (Codex, anime, senza testo)</dt><dd>Lo stesso pozzo della puntata 2, alla luna.</dd><dt>Cosa si anima</dt><dd>Il lawḥ lavato; l&#x27;acqua porta via l&#x27;inchiostro; un gatto passa sul muretto.</dd>
+<dt>Arabo disegnato dal motore</dt><dd class="morph">Le parole della lezione si sciolgono nell&#x27;acqua.</dd></dl></article>
+</div></div></section><section class="band" id="domande" style="background:var(--bg2)"><div class="wrap"><h2>Domande prima dei campioni</h2><div class="qcard"><h3>Con cosa animiamo</h3><p><b>Cosa succede</b>: Per un&#x27;animazione vera (personaggi che corrono, gesti, acqua, vento) serve un generatore video che parte dai fotogrammi chiave di Codex. Codex fa solo immagini. Il testo arabo resta del motore, sopra i clip, dentro la scena.</p><p><b>Perché conta</b>: Senza un generatore video posso fare solo animazione a pezzi e movimenti di camera, che non è un anime.</p><fieldset><legend class="note">Scegli</legend><label class="opt"><input type="radio" name="v1" id="v1-api" value="api"><span>Mi dai la chiave API di un generatore video (es. fal.ai con Kling / Seedance) e genero io i clip nella sessione<small>consiglio</small></span></label><label class="opt"><input type="radio" name="v1" id="v1-web" value="web"><span>Li generi tu su Higgsfield con i miei prompt e me li mandi</span></label><label class="opt"><input type="radio" name="v1" id="v1-altro" value="altro"><span>Un altro strumento (nella nota)</span></label></fieldset><textarea id="v1-note" aria-label="Nota" placeholder="Nota (facoltativa)"></textarea></div><div class="qcard"><h3>Gli errori</h3><p><b>Cosa succede</b>: Puntata 3, inquadrature 3–4: l&#x27;allievo sbaglia «فَكَثَّرَكُمْ». La parola sbagliata non viene mai scritta; il senso cambiato si vede nell&#x27;immaginazione (folla / brocca rotta).</p><p><b>Perché conta</b>: Si sente una recitazione sbagliata del Corano: va fatta da una persona vera come dimostrazione.</p><fieldset><legend class="note">Scegli</legend><label class="opt"><input type="radio" name="v2" id="v2-maestro" value="maestro"><span>La registra il maestro come dimostrazione<small>consiglio</small></span></label><label class="opt"><input type="radio" name="v2" id="v2-muto" value="muto"><span>Non si sente: la scena va avanti con la sola voce che spiega</span></label></fieldset><textarea id="v2-note" aria-label="Nota" placeholder="Nota (facoltativa)"></textarea></div><div class="qcard"><h3>Tre velocità e ripetizioni</h3><p><b>Cosa succede</b>: Puntata 2: 1:2 in taḥqīq, tadwīr e ḥadr; maestro e allievo che ripetono 1:2.</p><p><b>Perché conta</b>: Servono registrazioni vere.</p><fieldset><legend class="note">Scegli</legend><label class="opt"><input type="radio" name="v3" id="v3-maestro" value="maestro"><span>Le registra il maestro (e un ragazzo per l&#x27;allievo)<small>consiglio</small></span></label><label class="opt"><input type="radio" name="v3" id="v3-husari" value="husari"><span>Solo al-Ḥuṣarī; nessuna voce di allievo</span></label></fieldset><textarea id="v3-note" aria-label="Nota" placeholder="Nota (facoltativa)"></textarea></div><div class="qcard"><h3>73:4 «وَرَتِّلِ ٱلْقُرْءَانَ تَرْتِيلًا»</h3><p><b>Cosa succede</b>: Aggiungere il versetto nella terrazza di notte (puntata 2, inquadratura 14). Il copione non lo cita.</p><p><b>Perché conta</b>: È un&#x27;aggiunta al contenuto.</p><fieldset><legend class="note">Scegli</legend><label class="opt"><input type="radio" name="v4" id="v4-si" value="si"><span>Sì<small>consiglio</small></span></label><label class="opt"><input type="radio" name="v4" id="v4-no" value="no"><span>No</span></label></fieldset><textarea id="v4-note" aria-label="Nota" placeholder="Nota (facoltativa)"></textarea></div><div class="qcard"><h3>Quiz nel video</h3><p><b>Cosa succede</b>: Domanda, pausa di 3 s, la risposta si accende nella scena (bolle, lanterne); nell&#x27;app il lettore si ferma e mostra il quiz vero.</p><p><b>Perché conta</b>: Decide il ritmo delle puntate.</p><fieldset><legend class="note">Scegli</legend><label class="opt"><input type="radio" name="v5" id="v5-si" value="si"><span>Sì<small>consiglio</small></span></label><label class="opt"><input type="radio" name="v5" id="v5-no" value="no"><span>No, solo nell&#x27;app</span></label></fieldset><textarea id="v5-note" aria-label="Nota" placeholder="Nota (facoltativa)"></textarea></div><div class="qcard"><h3>La voce che spiega</h3><p><b>Cosa succede</b>: Narratore fuori campo (copione così com&#x27;è) oppure è il maestro che parla nella scena.</p><p><b>Perché conta</b>: In un anime è più naturale che spieghi il maestro; il copione resta lo stesso, cambia solo chi lo dice.</p><fieldset><legend class="note">Scegli</legend><label class="opt"><input type="radio" name="v6" id="v6-maestro" value="maestro"><span>Parla il maestro (voce vera, da decidere)<small>consiglio</small></span></label><label class="opt"><input type="radio" name="v6" id="v6-narratore" value="narratore"><span>Narratore fuori campo</span></label></fieldset><textarea id="v6-note" aria-label="Nota" placeholder="Nota (facoltativa)"></textarea></div><div class="qcard"><h3>Note sulle puntate</h3><textarea id="general-note" aria-label="Note generali" placeholder="Inquadrature da cambiare, idee, cose che non ti convincono"></textarea></div><button id="save" type="button">Salva le risposte</button><span id="status" role="status"></span></div></section><script>
+{
+const IDS=["v1", "v2", "v3", "v4", "v5", "v6"],DOC="answers/sb3",st=document.getElementById("status");
+const read=()=>{const a={};for(const q of IDS){const c=document.querySelector(`input[name="${q}"]:checked`);a[q]={pick:c?c.value:null,note:document.getElementById(q+"-note").value}}a.general=document.getElementById("general-note").value;a.saved=new Date().toString();return a};
+const fill=a=>{for(const q of IDS){const x=a[q];if(!x)continue;if(x.pick){const r=document.getElementById(q+"-"+x.pick);if(r)r.checked=true}document.getElementById(q+"-note").value=x.note||""}document.getElementById("general-note").value=a.general||"";if(a.saved)st.textContent="Ultimo salvataggio: "+a.saved};
+let db=null;
+document.getElementById("save").addEventListener("click",async()=>{if(!db){st.textContent="Salvataggio non disponibile qui: scrivimi le risposte in chat.";return}st.textContent="Salvo…";try{await db.doc(DOC).set(read());st.textContent="Salvato."}catch(err){st.textContent="Non salvato: "+String(err&&err.message||err)}});
+(async()=>{try{db=await window.claude?.use?.("db")}catch(_){db=null}if(!db)return;const t=setTimeout(()=>{st.textContent="Le risposte salvate non si caricano ora."},10000);try{const s=await db.doc(DOC).get();clearTimeout(t);if(s.exists)fill(s.data())}catch(_){clearTimeout(t)}})();
+}
+</script></body></html>

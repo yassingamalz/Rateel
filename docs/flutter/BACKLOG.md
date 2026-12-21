@@ -427,3 +427,5 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] Decide the explanation voice (Orus / Hamed / human) for the new style.
 - [ ] U0.L2 / U0.L3: owner's answers on the storyboard page (db `answers/sb1`), then 2–3 Codex samples (ḥalaqa wide with the student, lawḥ close-up, mosque with three people), then the batch.
 - [ ] U0.L2 / U0.L3: recordings needed (teacher's demonstrations of the mistakes, three speeds of 1:2, teacher + student repetition) per the owner's answers.
+- [ ] Anime lessons: choose the video generator (owner's answer v1 on the storyboard page) and set it up (API key via the environment's secrets, or owner's web generation).
+- [ ] Anime lessons: character sheets (student, teacher, father) with Codex, 2–3 samples first; then key frames of U0.L2 / U0.L3.

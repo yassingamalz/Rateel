@@ -2,7 +2,7 @@
 
 **2026-12-21:** the lesson style is decided: read `docs/design/LESSON-STYLE.md` (branch `lesson-style`) before any lesson
 work. The U0.L4 prototype (1:30) is the reference; its sources are in `docs/design-assets/lesson-style/`.
-**2026-12-21 (later):** storyboards of **U0.L2 and U0.L3** ready, waiting for the owner's yes: page
+**2026-12-21 (later):** owner chose a real animated **anime** (see the note at the top of LESSON-STYLE). Storyboards v2 (anime episodes) at `storyboard-anime/`. Earlier: storyboards of **U0.L2 and U0.L3** ready, waiting for the owner's yes: page
 https://claude.ai/artifact/7Xh4SB99SBHQbVQXNY2ivb, files `storyboard-u0l2/` / `storyboard-u0l3/` on branches `lesson/U0.L2-ma-huwa-at-tajwid`
 and `lesson/U0.L3-hukm-at-tajwid`.
 Next:
