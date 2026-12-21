@@ -163,3 +163,12 @@ QUESTIONS = [
  {"id":"q7","t":"La voce che spiega","what":"Per il prototipo uso la voce sintetica (edge-tts ar-SA-HamedNeural) come in U0.L4; la voce finale è ancora da decidere.","why":"Decide tempi e montaggio finale.",
   "opts":[("proto","Sintetica per i prototipi, poi decidiamo",True),("maestro","La registra il maestro da subito",False)]},
 ]
+
+DIRECTION = [
+ {"id":"d1","t":"Che resa vuoi?","what":"Stesso momento della lezione (l'allievo alza il lawḥ, il maestro indica), fatto da Codex in due modi: a sinistra lo stile piatto di U0.L4, a destra una resa da serie anime (cel shading, luce dipinta, primo piano sfocato, vesti in movimento). Tutti e due senza volto.","why":"Decide come si genera ogni immagine e quanto «vivo» sarà il video.",
+  "opts":[("anime","Resa anime (immagine a destra)",True),("flat","Stile piatto di U0.L4 (a sinistra)",False),("altro","Un altro anime che ho in mente (link nella nota)",False)]},
+ {"id":"d2","t":"Come si muovono i personaggi?","what":"Per un vero cartone animato i personaggi devono muoversi (camminare, alzare il lawḥ, girare le pagine, le vesti e le lanterne nel vento). Con il codice si fanno solo animazioni a pezzi (braccia, testa) e movimenti di camera. Con un generatore video (Higgsfield: Kling / Seedance, il kit è già pronto) si anima ogni fotogramma chiave di Codex in un clip di 5–10 s. Il testo arabo resta sempre disegnato dal motore, sopra i clip, dentro la scena.","why":"È la scelta che rende il video un cartone animato vero. Il generatore video costa un abbonamento e va usato dal tuo account (io preparo immagini, prompt e montaggio).",
+  "opts":[("misto","Clip animati dal generatore video per i personaggi + motore per testo, segni e nastro della voce",True),("video","Tutto con il generatore video",False),("codice","Tutto in codice (animazione a pezzi), senza abbonamento",False)]},
+ {"id":"d3","t":"La storia","what":"«Non ripetere quello che è stato fatto»: invece della stessa moschea e dello stesso recitatore di U0.L4, ogni lezione può avere una piccola storia sua con personaggi fissi che tornano (l'allievo, il maestro), luoghi nuovi (la scuola coranica, il mercato, la strada verso la moschea) e una situazione che porta alla regola (l'allievo sbaglia una parola davanti a tutti e la scopre).","why":"Decide se rifaccio gli storyboard come episodi con una trama.",
+  "opts":[("episodi","Episodi con trama e personaggi fissi, luoghi nuovi per ogni lezione",True),("halaqa","La ḥalaqa degli storyboard attuali, ma animata",False)]},
+]
