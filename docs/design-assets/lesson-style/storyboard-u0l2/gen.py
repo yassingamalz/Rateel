@@ -8,7 +8,7 @@ Codex image say so in a dashed note.
 """
 import html, json, os, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from lessons import L2, L3, QUESTIONS
+from lessons import L2, L3, QUESTIONS, DIRECTION
 
 LS = os.environ.get("LS", "/home/user/Rateel/docs/design-assets/lesson-style")
 SRC = {
@@ -81,20 +81,26 @@ def lesson(key, outdir):
 def owner_page(outdir):
     os.makedirs(outdir, exist_ok=True)
     copy_imgs({p for L in (L2, L3) for s in L["scenes"] for p in s["img"]}, os.path.join(outdir, "img"))
-    nav = '<nav><div class="scroll"><a href="#u0l2">U0.L2 · ما هو علم التجويد؟</a><a href="#u0l3">U0.L3 · حكم التجويد</a><a href="#domande">Domande</a></div></nav>'
+    nav = '<nav><div class="scroll"><a href="#direzione">Nuova direzione</a><a href="#u0l2">U0.L2 · ما هو علم التجويد؟</a><a href="#u0l3">U0.L3 · حكم التجويد</a><a href="#domande">Domande</a></div></nav>'
     hero = ('<header class="band"><div class="wrap"><h1>Video lezioni · storyboard <span class="ar">U0.L2 · U0.L3</span></h1>'
             '<p class="lead">Stile di U0.L4: una camera continua, morph tra le scene, spiegazioni solo parlate, a schermo solo l\'arabo insegnato dentro la scena. '
-            'Prima di produrre: guarda le scene, rispondi alle domande in fondo e premi «Salva». Poi faccio 2–3 campioni di immagini con Codex.</p></div></header>')
-    qs = []
-    for q in QUESTIONS:
+            'Aggiornata dopo la tua nota: prima la nuova direzione (anime), poi gli storyboard versione 1 in sospeso. Rispondi e premi «Salva» in fondo.</p></div></header>')
+    def qhtml(q):
         opts = "".join(f'<label class="opt"><input type="radio" name="{q["id"]}" id="{q["id"]}-{v}" value="{v}"><span>{e(t)}{"<small>consiglio</small>" if rec else ""}</span></label>' for v, t, rec in q["opts"])
-        qs.append(f'<div class="qcard"><h3>{e(q["t"])}</h3><p><b>Cosa succede</b>: {e(q["what"])}</p><p><b>Perché conta</b>: {e(q["why"])}</p>'
+        return (f'<div class="qcard"><h3>{e(q["t"])}</h3><p><b>Cosa succede</b>: {e(q["what"])}</p><p><b>Perché conta</b>: {e(q["why"])}</p>'
                   f'<fieldset><legend class="note">Scegli</legend>{opts}</fieldset><textarea id="{q["id"]}-note" aria-label="Nota" placeholder="Nota (facoltativa)"></textarea></div>')
+    qs = [qhtml(q) for q in QUESTIONS]
+    direction = ('<section class="band" id="direzione"><div class="wrap"><h2>Nuova direzione: un cartone animato vero</h2>'
+        '<p class="lead">Hai chiesto un video animato in stile anime, non una storia raccontata con illustrazioni ferme e movimenti di camera, e non una ripetizione di U0.L4. '
+        'Prima di rifare gli storyboard: queste tre scelte. Gli storyboard qui sotto sono la versione 1, in sospeso.</p>'
+        '<div class="pics two"><img src="img/dir-flat.jpg" alt="Stile piatto di U0.L4"><img src="img/dir-anime.jpg" alt="Resa anime"></div>'
+        '<p class="note">Sinistra: stile piatto di U0.L4. Destra: resa anime. Campioni Codex, senza testo.</p>'
+        + "".join(qhtml(q) for q in DIRECTION) + '</div></section>')
     qs.append('<div class="qcard"><h3>Note sugli storyboard</h3><textarea id="general-note" aria-label="Note generali" placeholder="Scene da cambiare, idee, cose che non ti convincono"></textarea></div>')
-    ids = json.dumps([q["id"] for q in QUESTIONS])
+    ids = json.dumps([q["id"] for q in DIRECTION + QUESTIONS])
     script = """<script>
 {
-const IDS=%s,DOC="answers/sb1",st=document.getElementById("status");
+const IDS=%s,DOC="answers/sb2",st=document.getElementById("status");
 const read=()=>{const a={};for(const q of IDS){const c=document.querySelector(`input[name="${q}"]:checked`);a[q]={pick:c?c.value:null,note:document.getElementById(q+"-note").value}}a.general=document.getElementById("general-note").value;a.saved=new Date().toString();return a};
 const fill=a=>{for(const q of IDS){const x=a[q];if(!x)continue;if(x.pick){const r=document.getElementById(q+"-"+x.pick);if(r)r.checked=true}document.getElementById(q+"-note").value=x.note||""}document.getElementById("general-note").value=a.general||"";if(a.saved)st.textContent="Ultimo salvataggio: "+a.saved};
 let db=null;
@@ -102,9 +108,9 @@ document.getElementById("save").addEventListener("click",async()=>{if(!db){st.te
 (async()=>{try{db=await window.claude?.use?.("db")}catch(_){db=null}if(!db)return;const t=setTimeout(()=>{st.textContent="Le risposte salvate non si caricano ora."},10000);try{const s=await db.doc(DOC).get();clearTimeout(t);if(s.exists)fill(s.data())}catch(_){clearTimeout(t)}})();
 }
 </script>""" % ids
-    page = (head("Storyboard U0.L2 e U0.L3") + hero + nav + lesson_html(L2) + lesson_html(L3) +
-            '<section class="band" id="domande" style="background:var(--bg2)"><div class="wrap"><h2>Domande prima di produrre</h2>' +
-            "".join(qs) + '<button id="save" type="button">Salva le risposte</button><span id="status" role="status"></span></div></section>' + script + "</body></html>")
+    page = (head("Storyboard U0.L2 e U0.L3") + hero + nav + direction + lesson_html(L2) + lesson_html(L3) +
+            '<section class="band" id="domande" style="background:var(--bg2)"><div class="wrap"><h2>Domande sugli storyboard (versione 1)</h2>' +
+            "".join(qs) + '<p class="note">Le risposte di questa pagina (direzione e domande) si salvano insieme.</p><button id="save" type="button">Salva le risposte</button><span id="status" role="status"></span></div></section>' + script + "</body></html>")
     page = page.replace("header{position:relative;min-height:62vh;display:flex;align-items:flex-end;background:#021a13 url(img/moschea-alba.jpg) center/cover}",
                         "header{position:relative;min-height:56vh;display:flex;align-items:flex-end;background:#021a13 url(img/moschea-notte.jpg) center/cover}")
     open(os.path.join(outdir, "index.html"), "w", encoding="utf-8").write(page)
