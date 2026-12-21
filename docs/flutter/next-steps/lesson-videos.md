@@ -1,4 +1,16 @@
-# Next steps: lesson videos (PAUSED 2026-12-19: the owner takes them on himself, «faccio io dopo»)
+# Next steps: lesson videos (RESUMED 2026-12-21: style decided, the team prepares lessons)
+
+**2026-12-21:** the lesson style is decided: read `docs/design/LESSON-STYLE.md` (branch `lesson-style`) before any lesson
+work. The U0.L4 prototype (1:30) is the reference; its sources are in `docs/design-assets/lesson-style/`.
+Next:
+1. Pick the next lesson with the owner; storyboard it (one concrete scene per teaching step + the morph to the next),
+   owner's yes before production.
+2. Backgrounds with Codex (samples first), scenes as deterministic HTML pages, bridges, assembly (LESSON-STYLE §8).
+3. Real recitation (al-Ḥuṣarī or the teacher) for Quran text; the explanation voice is still open.
+4. Open questions in LESSON-STYLE §11.
+
+**Older notes below are from before the style decision** (the 10.1 v4 morph style and the 66 draft videos are superseded
+by LESSON-STYLE where they conflict).
 
 **2026-12-19:** U0.L4 rendered with Codex backgrounds (engine field `bg`) and a prototype of text inside the scene: the
 owner was not convinced. Do not resume this stream unless the owner asks. Images: `docs/CODEX.md`.

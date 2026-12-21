@@ -418,3 +418,10 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] The video lessons (07) of each book topic, when the videos are hosted: add `book-video-<topic>` first in each unit.
 - [ ] Course 0 «أساسيات التجويد» keeps its 4 Angular units (mock content) before the 5 book units: the owner decides whether they go.
 - [ ] Courses «لام التعريف» (data 12) has no book topic: stays «قريبًا».
+
+## Lesson videos (style decided 2026-12-21, `docs/design/LESSON-STYLE.md`)
+- [ ] Owner: who records the recited parts (al-Ḥuṣarī or the teacher); waqf sukūn on «ٱلرَّحِيمْ» in the four ways; passive quizzes in the video.
+- [ ] U0.L4: real recitation and explanation voice over the whole prototype (only the four ways scene has a draft voice).
+- [ ] U0.L4: larger generated book close-up for the opening push-in if soft pixels show on a big screen.
+- [ ] Storyboard and produce the other lessons in this style (one lesson at a time, owner's yes on each storyboard).
+- [ ] Decide the explanation voice (Orus / Hamed / human) for the new style.
