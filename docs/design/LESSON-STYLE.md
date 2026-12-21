@@ -7,6 +7,13 @@ Everything referenced here lives in `docs/design-assets/lesson-style/`.
 **Reference video:** the full U0.L4 prototype (1 min 30, approved «ci sta»). It is not committed (no mp4 in git): rebuild
 it with the steps in "Producing a lesson" below, or ask the owner for the file.
 
+> **Update 2026-12-21 (owner): anime direction.** The lessons are now a **real animated anime**, not illustrated stills with
+> camera moves: the look of `direction-anime/sample-anime.jpg` (cel shading, painted light, dynamic framing, faceless
+> characters) replaces the flat look of §2 and §7; characters move (Codex key frames animated into clips by a video
+> generator, tool to be decided); **recurring characters** (student with his lawḥ, teacher, father, classmates) give the
+> episodes a continuous story. Still valid: §3 grid, §4 highlighting, §6 content rules, no text in generated images, Arabic
+> drawn by the engine inside the scene, no cross-dissolves. Storyboards: `storyboard-anime/`.
+
 ## 1. The idea in one paragraph
 
 Lessons are **illustrated and continuous**: one camera, from the first scene to the last, every change of scene is a
