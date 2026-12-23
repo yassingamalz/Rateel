@@ -439,7 +439,7 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [x] U5.L6 «الإِقْلَابُ» all-morph v1: owner's review (2026-12-23, style kept).
 - [x] U5.L6 v2 sample: owner's review (2026-12-23, world kept, letters to be flat).
 - [ ] U5.L6 v3: owner's ok on the s01-s05 sample, then s06-s15 with the same method (narration already recorded for the renamed steps); then update `docs/design/LESSON-STYLE.md` with the morph rules.
-- [ ] U5.L6 video A: more fluid closing of the shell (valve turning on its hinge instead of a drop morph).
+- [x] (2026-12-23, `v5-painted/`) U5.L6 video A: more fluid closing of the shell (valve turning on its hinge instead of a drop morph).
 - [x] U5.L6 video B: story images in the mixed style, for the owner's ok before any video (2026-12-23).
 - [ ] U5.L6: owner chooses between video A (painted world) and video B (flat, anime light), then s06-s15 in the chosen world.
 - [ ] U5.L6 s06-s15 and every other lesson: choose recitation excerpts with the rule «about 2 seconds or 2 words more, to the end of a phrase», voice only, the text on screen does not change (owner, 2026-12-23).
@@ -447,5 +447,5 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] Rename «الْقَلْب» to «الإِقْلَاب» in the app's lesson data and the other lesson scripts too (owner's decision 2026-12-23).
 - [ ] Apply the U6.L1 motion pipeline (pose drawings + RIFE) and the word timing to U0.L2 and the next episodes.
 - [ ] U0.L2 v2: remove the grey highlighter box behind words on paper (visible on the lawḥ).
-- [ ] U5.L6: after the owner confirms the focus/shell sample, render the whole video B with `episode-u5l6/v5-focus/`; put the hinge closing into video A too.
+- [ ] U5.L6: after the owner confirms the focus/shell sample, render the whole video B with `episode-u5l6/v5-focus/`; the hinge closing is in video A too (done).
 - [ ] `docs/design/LESSON-STYLE.md`: add the rule «movement tells the lesson» (word heard / thing seen table before animating), selective focus and motion trails, once the owner confirms U5.L6 video B.
