@@ -10,4 +10,14 @@ One idea, one sign. Look here before inventing; add a row (proposed) in the less
 | the word being read | it fills with gold from right to left, the golden line runs under it | U5.L6 |
 | lips | two flat golden lips; open too much = coral red, the sound escapes in bubbles | U5.L6 |
 | things learned | stars, one for each; at the end they become the moon | U5.L6 |
-| khayshum (**proposed**, U5.L1, waiting for the owner) | a head cut in half, correct anatomy (`engine/profile.py`): tongue on the gum, the sound rises from the throat, fills the nose, comes out as the three threads | U5.L1 |
+| khayshum | a head cut in half, correct anatomy (`engine/profile.py`): tongue on the gum, the sound rises from the throat, fills the nose, comes out as the three threads. Only the noon has its mouth for now | U5.L1 |
+| shadda | the crown of three points that a splash of water makes | U5.L1 |
+| ghunna that holds a doubled letter | a jet of three straight golden threads; higher = more complete | U5.L1 |
+| written / heard | the line of the water: above what is written, below what is heard | U5.L2 |
+| the next letter decides | it comes down beside the noon, then its lantern lights and its path opens | U5.L2 |
+| two letters that stay apart (izhar) | two separate flames under them, never an arc | U5.L3 |
+| merged, ghunna stays | the body goes into the letter, the gold stays outside | U5.L4 |
+| merged, no ghunna | the gate shuts, every light goes out, one letter with shadda | U5.L5 |
+| hidden noon | behind the carved window: body not seen, light comes through in the shape of the next letter; wide = heavy, thin = light | U5.L7 |
+| mistake | coral red: the thread, the path, the edge that is wrong; then it is put right | U5.L6 and wave 1 |
+| how it is read, not the Mushaf's spelling | small «تُقْرَأُ» or «لِلتَّقْرِيبِ» beside it | U5.L4, U5.L5 |

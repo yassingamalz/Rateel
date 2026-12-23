@@ -36,6 +36,13 @@ Voice, word times, animation, checks (`README.md`), video sent **as a file** by 
 **mp4 of new lessons are not put in git**: 65 videos would be about 3 GB in a public repository that is already 2.3 GB. The place to keep them is still to be decided with the owner.
 If the voice service says the daily limit is reached: stop, write where you are, go on the next day.
 
+### Phase 2, step by step (wave 1)
+1. Apply the owner's answers to script and lesson; voice; `align.py`; recitation; real word times in place of the estimates.
+2. Look at the **movement**: strips of frames (8 a second) of every change of the letter, every route of the camera, every verse; `check_gaps.py` on the whole lesson at .5 s.
+3. Render in the background, assemble, then the checks of `README.md`.
+4. Push code, `audio/`, `align.json`, `quiz.json`, `NOTES.md` and `review/` (contact sheets, one frame a second, JPEG, under 3 MB in all). Never the mp4. Tell the coordinator.
+5. The coordinator looks at `review/`; after its yes the worker sends the mp4 as a file in its own session.
+
 ## Rules for everybody
 - Workers do not edit `README.md`, `SIGNS.md`, `DECISIONS.md`, `BACKLOG.md` or the engine: they write proposals in their `NOTES.md`. Only the coordinator changes shared files and merges approved lessons into `lessons`.
 - Push after every step: machines are deleted when idle.
@@ -70,7 +77,7 @@ Neighbours must also *differ in meaning*: clear (U5.L3) = whole and apart; merge
 | Wave | Lessons | State |
 |---|---|---|
 | 0 | shared engine `engine/` | done 2026-12-23: same pictures as U5.L6 on 32 frames; voice, word times, al-Husary and quran.com tried and working |
-| 1 | U5.L1 U5.L2 U5.L3 U5.L4 U5.L5 U5.L7 | phase 1 (stories and stills), started 2026-12-23 |
+| 1 | U5.L1 U5.L2 U5.L3 U5.L4 U5.L5 U5.L7 | phase 1 done 2026-12-23: six stories reviewed by the coordinator and shown on one page (claude.ai artifact 75VHy7vqcjtvVDMDXHwpHz, answers in its db `answers/L1`…`L7`, made with `tools/story-page/`). **All six approved by the owner 2026-12-23**; questions left open = the advised answer (`tools/story-page/questions.py`). Phase 2 (videos) started the same evening |
 
 Sessions of wave 1 (branch = `lesson/` + folder name):
 | Lesson | Folder | Session |
