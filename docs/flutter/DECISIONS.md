@@ -623,3 +623,4 @@ Newest entries at the bottom. Status: ✅ decided by the owner · 🟡 proposed,
 | 2026-12-23 | U5.L6 sample (first half) approved ("ci sta, funziona molto bene"). To add to **both** videos: **examples of the different kinds** (two words, one word, tanween) and **a closing**. Done with the whole rest of the lesson, s06-s15 (verses 2:33, 22:61, 5:38 read by al-Husary, sign, 2 quizzes, lips, ghunna, summary, farewell); 4:10 in all | ✅ request / 🟡 result |
 | 2026-12-23 | **No «!» in Arabic text on screen** (owner: "! non si usa in arabo"), in every lesson; «؟» stays. Verified: «أَحْسَنْتَ» in U5.L6 | ✅ |
 | 2026-12-23 | Quiz times and answer places are written by the video itself (`episode-u5l6/v5-focus/quiz.json`) | 🟡 |
+| 2026-12-23 | **U5.L6 complete lesson delivered in both looks**, A (painted) and B (flat), 4:10 each, 6263 frames; waiting for the owner: which look becomes the sample for all lessons | 🟡 |
