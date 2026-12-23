@@ -1,0 +1,3 @@
+P=~/lessons-venv/bin/python; for k in 0 1 2 3; do PYTHONPATH=../engine $P clip.py $k 4 & done; wait
+for k in 0 1 2 3; do echo "file m$k.mp4"; done > clips/l.txt
+ffmpeg -y -loglevel error -f concat -i clips/l.txt -stream_loop -1 -i ../engine/audio/water.wav -stream_loop -1 -i ../engine/audio/night.wav -i ../engine/audio/chime.wav -i ../engine/audio/swish.wav -filter_complex "[1]volume=1.0[a];[2]volume=.8[b];[3]asplit[c][d];[c]adelay=4000:all=1,volume=.7[c1];[d]adelay=9300:all=1,volume=.7[d1];[4]asplit[e][f];[e]adelay=1000:all=1,volume=.6[e1];[f]adelay=7000:all=1,volume=.6[f1];[a][b][c1][d1][e1][f1]amix=inputs=6:normalize=0,alimiter=limit=.8,afade=t=out:st=11.4:d=0.6[o]" -map 0:v -map "[o]" -t 12 -c:v copy -c:a aac -b:a 160k clips/intro-prova.mp4; echo ok

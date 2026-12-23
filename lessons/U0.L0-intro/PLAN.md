@@ -1,0 +1,40 @@
+# U0.L0: the introduction of the course (map of islands; pictures wait for the owner's yes)
+Asked by the owner on 2026-12-23: an introduction to the app and to the idea, in the style of the lessons (look B); the very first video. About 1:30. No quiz, no rule.
+**Owner, 2026-12-23:** the thread of light comes out **like the map of a game: islands (or rocks) from one to the next, each a territory of tajweed**.
+**Picture to remember:** the night sea with 13 islands, one for each unit; the light goes from stone to stone and wakes them one by one.
+**Owner, 2026-12-24:** the camera looks from higher up (about 60 degrees was the hint; made at about 35, because the buildings are drawn from the front), the place must be alive, the texts better inside the place and **always flat, never 3D**. So: names stand on the water with a trembling reflection; trees, falls, lamps, boats, birds, fireflies and foam move; clouds lie on the islands still to come and open when the light arrives. `clip.sh` makes 12 seconds in movement with sound (about 1 s per frame on 4 cores).
+`islands.py` = the map (`Map(E, T).draw(out, (x, y, zoom), t, p)`, p = how far the light has come, 0-12); `story.py` = the pictures in `story/`. The islands sit where the course goes: bottom right first, then as a snake to the mountain of memorising, top left.
+Proposed to the owner, not decided: the same map for 3-4 seconds at the start of every lesson, on the island of its unit.
+
+| Island | Unit | What stands on it |
+|---|---|---|
+| 0 | introductions | mosque |
+| 1 | letters | pen, ink, wooden tablet (lawh), the letter dad |
+| 2 | places of articulation | springs |
+| 3 | qualities | garden |
+| 4 | mistakes | bridge with a stone to mend |
+| 5 | noon and meem | pool, the noon |
+| 6 | madd | long dunes, the alif with its sign |
+| 7 | vowels and two sukoons | three stones |
+| 8 | various | village with lanterns |
+| 9 | waqf and ibtida | gate |
+| 10 | hamzas and alifs | minarets, the hamza |
+| 11 | writing of the Mushaf | open Mushaf |
+| 12 | memorising | mountain with its path |
+
+| Picture | Voice |
+|---|---|
+| 1 | al-Husary, 73:4 وَرَتِّلِ ٱلۡقُرۡءَانَ تَرۡتِيلًا (quran.com) |
+| 2 | أَهْلًا وَسَهْلًا بِكَ فِي «رَتِّلْ». هُنَا نَتَعَلَّمُ مَعًا كَيْفَ نَقْرَأُ الْقُرْآنَ قِرَاءَةً صَحِيحَةً. |
+| 3 (islands 1-4) | نَبْدَأُ بِالْحَرْفِ: مِنْ أَيْنَ يَخْرُجُ، وَكَيْفَ نَنْطِقُهُ. |
+| 4, 5 (islands 5-8) | ثُمَّ نَتَعَلَّمُ الأَحْكَامَ: مَتَى تَظْهَرُ النُّونُ، وَمَتَى تَخْتَفِي، وَمَتَى نَمُدُّ الصَّوْتَ. |
+| 6 (islands 9-12) | وَبَعْدَهَا نَعْرِفُ أَيْنَ نَقِفُ، وَمِنْ أَيْنَ نَبْدَأُ، وَكَيْفَ كُتِبَ الْمُصْحَفُ، وَمَا يُعِينُنَا عَلَى الْحِفْظِ. |
+| 7 | فِي كُلِّ دَرْسٍ: صُورَةٌ تُوَضِّحُ الْقَاعِدَةَ، وَآيَاتٌ بِصَوْتِ الشَّيْخِ الْحُصَرِيِّ، وَأَسْئِلَةٌ قَصِيرَةٌ. |
+| 8 | نَقْرَأُ بِرِوَايَةِ حَفْصٍ عَنْ عَاصِمٍ. خُذْ وَقْتَكَ، وَأَعِدِ الدَّرْسَ مَتَى شِئْتَ. |
+| 9 | هَيَّا نَبْدَأُ، بِسْمِ اللَّهِ. |
+
+Voice: 7 pieces.
+
+## Making it (2026-12-23, late)
+`bash film.sh` makes the whole video (74 s of film, `film.py`: clock, camera, light, sounds), `out/final.mp4`. `film.py still 12 30` = single frames, `film.py times`.
+Voice: `gemini-3.1-flash-tts-preview`, Orus, all the text in ONE request (`script.json`, then `../tools/tts_whole.py`); the owner has not judged it yet. Recitation: `audio/husary-073004.mp3` from 2.0 to 7.3 s.
