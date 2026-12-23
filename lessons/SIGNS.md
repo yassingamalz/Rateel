@@ -10,3 +10,4 @@ One idea, one sign. Look here before inventing; add a row (proposed) in the less
 | the word being read | it fills with gold from right to left, the golden line runs under it | U5.L6 |
 | lips | two flat golden lips; open too much = coral red, the sound escapes in bubbles | U5.L6 |
 | things learned | stars, one for each; at the end they become the moon | U5.L6 |
+| khayshum (**proposed**, U5.L1, waiting for the owner) | a head cut in half, correct anatomy (`engine/profile.py`): tongue on the gum, the sound rises from the throat, fills the nose, comes out as the three threads | U5.L1 |
