@@ -82,7 +82,10 @@ class House:
         poly(out, lamp_poly(x, y, w, ky, e=max(2.5, w * .018)), c, a); poly(out, lamp_poly(x, y, w, ky), g, a)
         for ya, yb in ((-.95, -.86), (-.66, -.58), (.50, .70)): poly(out, lamp_poly(x, y, w, ky, ya, yb, e=max(2., w * .014)), c, a)
         if s.L.PROBE is not None and a > .4 and name: m = np.zeros((H, W), F); p = np.round(lamp_poly(x, y, w, ky) * 8).astype(np.int32); cv2.polylines(m, [p], True, 1., 4, cv2.LINE_AA, 3); s.L.probe(name, mask=m)
-        if key: s.word(out, key, x, y + .02 * w * ky, w * size, INK * on + CREAM * .60 * (1 - on), a)
+        if key: s.word(out, key, x, y - .01 * w * ky, w * min(size, s.fit(key)), INK * on + CREAM * .60 * (1 - on), a)
+    def fit(s, key, wd=.80, ht=.80):
+        """largest size (for a lamp 1 wide) with the ink of the letter well inside the glass"""
+        A, m = s.L.E.tp(s.L.LAB[key]); a = A > .3; h, w = np.ptp(np.where(a.any(1))[0]) / 2, np.ptp(np.where(a.any(0))[0]) / 2; return s.L.sizes[key] / math.hypot(w / wd, h / ht)
     def word(s, out, key, x, y, size, col, a=1., rows=None, wipe=1.):
         """a label at any size, its ink centred on x, y (sub-pixel, for a moving camera). size: 100 = as the label was drawn at 100 px"""
         A, m = s.L.E.tp(s.L.LAB[key]); q = size / s.L.sizes[key] / 2; ys, xs = np.where((A > .3).any(1))[0], np.where((A > .3).any(0))[0]; cx, cy = (xs[0] + xs[-1]) / 2, (ys[0] + ys[-1]) / 2; w, h = (xs[-1] - xs[0]) * q, (ys[-1] - ys[0]) * q
@@ -94,7 +97,7 @@ class House:
         al = (al * a)[..., None]; o = out[y0:y1, x0:x1]; o[..., :3] = o[..., :3] * (1 - al) + F(col) * al
         if out.shape[2] == 4: o[..., 3:] = o[..., 3:] * (1 - al) + al
     # ------------------------------------------------------------------ the picture
-    def covers(s, t): d, gx, gy = s.view(t); return d < .02 or (gx - 2.1 * R / d < 0 and gx + 2.1 * R / d > W and gy - 470 / d < 0)
+    def covers(s, t): d, gx, gy = s.view(t); return d < .02 or (d < 1.45 and gx - 3000 / d < 0 and gx + 3000 / d > W and gy - 1500 / d < 0)   # the wall fills the picture: no city behind
     def draw(s, out, t):
         """from the farthest thing to the nearest"""
         d, gx, gy = s.view(t); first = min(i for i in range(3) if d + DEPTH[i] > .12); P = lambda p, z: np.asarray(p, float) / z + [gx, gy]; inner = np.empty_like(out); s.night(inner, d + DEPTH[3], gx, gy, t)
@@ -127,14 +130,14 @@ class House:
     def facade(s, out, d, gx, gy, t):
         P = lambda p: np.asarray(p, float) / d + [gx, gy]; box = lambda x0, y0, x1, y1: P([[x0, y0], [x1, y0], [x1, y1], [x0, y1]]); C = WALLC[0]; kk = float(np.clip((d - 1.5) / .5, 0, 1)); q = np.linspace(0, np.pi, 50)
         if gy - 1500 / d > -2000 and d > .6:
-            dm = lambda k, o=0: np.vstack([np.stack([o - k * 380 * np.cos(q) * (1 + .10 * np.sin(q) ** 2), -800 - k * 310 * np.sin(q) ** .92], 1), [[o + k * 380, -790], [o - k * 380, -790]]]); poly(out, P(dm(1.)), hx("#B9AF8C")); poly(out, P(dm(.86, -56)), hx("#D8CDA6")); line(out, P([0, -1100]), P([0, -1180]), 12 / d + 1, BRONZE); poly(out, P(circle(0, -1190, 22)), BRONZE); poly(out, box(-420, -840, 420, -770), C * 1.5)
+            dm = lambda k, o=0: np.vstack([np.stack([o - k * 380 * np.cos(q) * (1 + .10 * np.sin(q) ** 2), -800 - k * 310 * np.sin(q) ** .92], 1), [[o + k * 380, -790], [o - k * 380, -790]]]); poly(out, P(dm(1.)), hx("#B9AF8C")); poly(out, P(dm(.86, -56)), hx("#D8CDA6")); line(out, P([0, -1100]), P([0, -1180]), 12 / d + 1, BRONZE); poly(out, P(circle(0, -1190, 22)), BRONZE); poly(out, box(-420, -870, 420, -770), C * 1.3)
         for sg in (-1, 1):   # the two wings
             poly(out, box(*sorted((sg * 1000, sg * 1680))[:1], -470, sorted((sg * 1000, sg * 1680))[1], BASE), C * (1 - .08 * kk)); poly(out, box(min(sg * 1000, sg * 1700), -500, max(sg * 1000, sg * 1700), -455), C * 1.55, kk); poly(out, box(*sorted((sg * 1000, sg * 3000))[:1], -1500, sorted((sg * 1000, sg * 3000))[1], BASE), C, 1 - kk)
             for u in (1190, 1490):
                 w = np.linspace(-1, 1, 30); n_ = lambda e: np.vstack([np.stack([sg * u + w * (90 + e), -150 - e - 110 * np.sqrt(1 - np.abs(w) ** 1.7)], 1), [[sg * u + 90 + e, 190 + e], [sg * u - 90 - e, 190 + e]]]); poly(out, P(n_(9)), BRONZE * .55, kk); poly(out, P(n_(0)), C * .62, kk)
             for u in range(1040, 1700, 88): poly(out, P([[sg * u - 30, -500], [sg * u, -548], [sg * u + 30, -500]]), C * 1.55, kk)
         poly(out, box(-1010, -770, 1010, BASE), C); poly(out, box(-1040, -800, 1040, -748), C * 1.6); poly(out, box(-1010, -742, 1010, -735), BRONZE * .7)
-        for u in range(-990, 1000, 99): poly(out, P([[u - 34, -800], [u, -856], [u + 34, -800]]), C * 1.6)
+        for u in range(-990, 1000, 99): poly(out, P([[u - 34, -800], [u, -856], [u + 34, -800]]), C * 1.05)
         for sg in (-1, 1):
             a = np.arange(16) * math.pi / 8; k = np.where(np.arange(16) % 2, .62, 1); st = np.stack([sg * 800 + 78 * k * np.sin(a), -560 - 78 * k * np.cos(a)], 1); poly(out, P(st), BRONZE * .8, kk); poly(out, P((st - [sg * 800, -560]) * .72 + [sg * 800, -560]), C * 1.25, kk)
         poly(out, box(-1760, BASE, 1760, BASE + 60), C * 1.5, kk); poly(out, box(-1860, BASE + 60, 1860, BASE + 130), C * 1.15, kk)
