@@ -213,6 +213,12 @@ def setup(E):
     V.calmbox += [(x7, c["s08"] + 2, 60, 380, 620, 1080), (x13, c["s14"] + 2, 1180, 380, 1860, 1080)]
     L.YS = (92, 210, 328, 446)   # a little more air than the common one: two lines with marks above and below touched
     L.closing("s16", [("الإِدْغَامُ بِغُنَّةٍ فِي أَحْرُفِ يَنْمُو", at("s16", "أَوَّلًا")), ("تَبْقَى الْغُنَّةُ ظَاهِرَةً أَكْمَلَ مَا تَكُونُ", at("s16", "ثَانِيًا")), ("لَا إِدْغَامَ فِي الْوَاوِ وَالْيَاءِ دَاخِلَ الْكَلِمَةِ", at("s16", "ثَالِثًا")), ("تُظْهَرُ النُّونُ فِي أَوَّلِ يَاسِينَ وَالْقَلَمِ", at("s16", "رَابِعًا"))], at("s16", "بَارَكَ") - .3, praise=at("s16", "أَحْسَنْتَ"), size=72)
+    # the bank, the second shaykh and the brooks are near each other: he comes and goes softly while the camera travels, never in one frame, and only when the words have left
+    lay0, soft = L._shaykh_layer, f_(x13 + .55, x14 + .05, .9, .7)
+    def lay(q, t):
+        z = lay0(q, t); k = soft(t) if q["place"] == "shore2" else 1.
+        return z if not z or k > .995 else None if k < .005 else (z[0] * k, z[1], z[2])
+    L._shaykh_layer = lay
     # ================================================================ the sound: night and the swish of every change come from the engine; here the water of the valley and what happens in it
     t0 = hit
     while t0 < L.t - 1: d = min(40., L.t - .2 - t0); L.AU.append((t0, "audio/water.wav", "0.4", (0, d))); t0 += d

@@ -134,3 +134,8 @@ The owner approved the story on 2026-12-23. The owner's answers, passed on by th
 - drop = the moon's drop falls, a letter comes up on the water, the gold opens, the ghunna stops, the sukoon leaves; flow = the body of the noon goes in, the gold runs down the stream, the longest brook.
 - Measured on the whole track without the seven missing pieces of voice: 285.5 s of 285.7, no second without sound (quietest about -45 dB, the ambience alone), peak -2.0 dB. Not listened to: only measured.
 - The owner gets only whole videos, 25 frames a second, with all the sound (told by the coordinator, 2026-12-23): the light preview stays between us.
+
+## Light preview of the whole lesson (2026-12-23, 285.6 s, for us only)
+- `review/1-5.jpg`: one frame a second, number = second. The preview was made just before the last fix; the frames 190-192 and 213-215 on the sheets are drawn again after it.
+- Fix: the second shaykh appeared and disappeared in one frame (190.0, 215.1 s), now he comes and goes softly while the camera travels. Those were the only jumps between frames found in the whole preview.
+- `check_gaps.py`, step .5 s, after the fix: 0 to look at in all four parts.
