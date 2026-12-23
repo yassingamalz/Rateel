@@ -129,4 +129,7 @@ None: wall, gates and street are drawn in `gate.py`; domes, palms, lanterns and 
 
 10. s11 after the coordinator's look: the examples «مِن وَلِيّٖ» / «مِن رَّبِّكَ» are now as large as the others, on a line of their own under the rule (not beside it: «بِلَا غُنَّةٍ مِن رَّبِّكَ» would read as one sentence); the two gates are a little lower (`review/s11-new.jpg`; `review/sheet-3.jpg` still shows the old s11). `check_gaps.py` at .5 s on the whole lesson: only words that move with the camera.
 
-**Next:** wait for the turn of the voice (9 requests, pro).
+11. **Voice blocked, 2026-12-23 23:32 UTC.** `tts_whole.py` (gemini-3.1-flash-tts-preview, `--parts=2`), first request: 429 «Your project has exceeded its monthly spending cap». Not the daily limit: only the owner can raise the cap (AI Studio, Spend). Nothing was made, no other request sent.
+12. Night bed: no dip here, every place lasts less than 40 s and the pieces overlap by .3 s.
+
+**Next, when the cap is raised:** `rm align.json; ~/lessons-venv/bin/python ../tools/tts_whole.py script.json --model=gemini-3.1-flash-tts-preview --parts=2` (all the pieces again, one timbre; at most 4 requests); then `run.py text`, strips, `check_gaps.py` .5 s, `snd.py`, render (`tools/render.sh`), one frame a second, peak below -1 dB, video to the owner.
