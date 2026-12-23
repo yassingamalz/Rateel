@@ -320,4 +320,8 @@ if __name__ == "__main__":
         f0, f1 = round(float(a[1]) * FPS), round(float(a[2]) * FPS); p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "fast", "-crf", "17", "-threads", "1", "-pix_fmt", "yuv420p", f"clips/{a[0]}.mp4"], stdin=subprocess.PIPE)
         for f in range(f0, f1): p.stdin.write(frame(f / FPS).tobytes())
         p.stdin.close(); p.wait()
+    elif c == "rest":   # rest i n f0: frames f0..end in n parts (the frames before f0 are already made)
+        i, n, f0 = [int(v) for v in a]; f1 = round(TOTAL * FPS); q = [f0 + round((f1 - f0) * j / n) for j in range(n + 1)]; p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "fast", "-crf", "15", "-threads", "1", "-pix_fmt", "yuv420p", f"clips/c{15 + i}.mp4"], stdin=subprocess.PIPE)
+        for f in range(q[i], q[i + 1]): p.stdin.write(frame(f / FPS).tobytes())
+        p.stdin.close(); p.wait(); print("done", i, flush=True)
     elif c == "assemble": assemble(int(a[0]))

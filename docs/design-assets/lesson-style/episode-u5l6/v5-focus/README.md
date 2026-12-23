@@ -33,3 +33,22 @@ Check a piece: `mF.py part <name> <t0> <t1>`. mp4, fonts and audio are not in gi
 | قبل الباء | the shell opens, the pearl is again a meem, next to the ba |
 | استمع إلى الشيخ | meem and ba become one light that enters the Mushaf; the verse comes out of it |
 | نون ساكنة، بعدها باء | the noon, then the ba, light up in the verse |
+
+## Second half: s06-s15 (2026-12-23), complete lesson 4:10
+`part2.py` holds the second half for both videos (A and B). Order of the places = the way home: hall → sea → lake → garden → city, so the lesson closes on the moon it began with.
+
+| Step | Heard | Seen |
+|---|---|---|
+| s06 same word (2:33) | نون ساكنة / باء / في الكلمة نفسها | noon, the ba born from it, both flow into one word, the word opens into its verse |
+| s07 tanween (22:61) | تنوين / الباء / يقلب ميما | tanween and ba flow into the verse; the small meem lights up |
+| s08 sign | ميم صغيرة بدل السكون / بدل الحركة الثانية | the sukoon becomes the small meem; the second damma becomes the small meem |
+| s09 quiz | السؤال | the shell breathes out three bubbles; the wrong ones float away, the right one stays, holds the sign and divides in two |
+| s10 lips | تنطبق الشفتان | the meem becomes two lips that close |
+| s11 warning | ترك فرجة | the lips stay open a little, the sound leaks out as bubbles in coral light, then they close |
+| s12 ghunna | كاملة، المرتبة الثانية | the thread of sound comes out of the lips: it is the second of four |
+| s13 listening (5:38) | المائدة | the thread enters the Mushaf in the garden, the verse comes out |
+| s14 quiz | في أي مثال إقلاب | three niches of light over the city |
+| s15 closing | أحسنت / أولا ... رابعا / بارك الله فيك | four stars, one for each thing learned, that become again the moon of the beginning |
+
+`quiz.json`: for each quiz `ask` / `resume` (seconds) and the places of the three answers (1920x1080), for the app. Thinking time in the video: 6 s (a thread of light that grows shorter).
+Render: `mF.py rest i 32 1536` makes only the frames after the first half. Old narration files of ep7 still say «القلب»: use the ones made after the rename only.

@@ -56,7 +56,12 @@ def setup(E):
                 cv2.polylines(fg, [(np.stack([xx, yy], 1) * 8).astype(np.int32)], False, col, 7, cv2.LINE_AA, 3); cv2.circle(fg, (int(xx[-1]), int(yy[-1])), int(10 + 3 * math.sin(t * 14)), col, -1, cv2.LINE_AA)
 
     nar("s01", 1.6); nar("s02", .7, .9); nar("s03", .6); nar("s04", .5, 1.1); nar("s05", .6)
-    off, end = 5.39, 12.42; r["s05"] = t; AU.append((t, "audio/husary-027008.mp3", "voice", (off - .03, end))); TOTAL = t + end - off + 2.6
+    off, end = 5.39, 12.42; r["s05"] = t; AU.append((t, "audio/husary-027008.mp3", "voice", (off - .03, end))); t += end - off
+    import types, part2 as P2
+    def clock(dt=0.):
+        nonlocal t
+        t += dt; return t
+    G = types.SimpleNamespace(E=E, tx=tx, at=at, dur=dur, nar=nar, clock=clock, AU=AU, S=S, r=r, n0=n0, D=D, AL=AL, Q={}, OFFS={}, job=job, Verse=Verse, bubble=lambda *a: bubble(*a)); P2.times(G); TOTAL = t
     M, B, C, R = [], [], [], []; TR = {k: Track.__new__(Track) for k in "MBCR"}; MM, BB, CC, RR = (TR[k] for k in "MBCR"); pl = lambda *i: Plate(*i)
     # every change of a letter tells what the voice is saying
     def stars(pts):
@@ -104,10 +109,11 @@ def setup(E):
     V = Verse(["نُودِيَ", "أَنۢ", "بُورِكَ"], 205, 700, 400, r["s05"], off, [(5.39, 6.85), (6.86, 7.94), (7.95, 9.33)], [("<w><i>نُودِيَ</i></w> <w><i>أَ</i>نۢ</w> <w><i>بُورِكَ</i></w>", rel_(7) + .35, rel_(9)), ("<w><i>نُودِيَ</i></w> <w><i>أَنۢ</i></w> <w>بُ<i>ورِكَ</i></w>", rel_(9), rel_(13) + .6), ("<w><i>نُودِيَ</i></w> <w><i>أَ</i>نۢ</w> <w><i>بُورِكَ</i></w>", 7.15, 7.95), ("<w><i>نُودِيَ</i></w> <w><i>أَنۢ</i></w> <w>بُ<i>ورِكَ</i></w>", 7.93, 8.6)], (7.2, 7.95))
     # the voice goes on to the end of the phrase (end), the screen keeps only the words of the rule
     M += [(c5 + .5, 1.8, pl(stars([(1376, 640, 30)]))), (at("s05", 6) - .7, 1.6, pl(V))]
+    G.M, G.B, G.C, G.MM, G.stars, G.SW, G.REC2 = M, B, C, MM, stars, SW, Im("reciter", 1480, 690, 600, breathe=.004); P2.keys(G); L2, U2 = P2.draw(G); c6, c7, c8, c9 = G.c6, G.c7, G.c8, G.c9
     for k, L in zip("MBC", (M, B, C)): Track.__init__(TR[k], k, *L)
     for t0, sp in SP: TR["M"].spins[round(t0, 3)] = sp
     TRS = [TR["C"], TR["M"], TR["B"]]
-    CAM = [(0, 0, "A", (0, 0)), (c1, 2.1, "B", (0, 1)), (c2, 2.2, "C", (1, 0)), (c3, 2.1, "D", (0, 1)), (c5, 2.3, "E", (0, -1))]
+    CAM = [(0, 0, "A", (0, 0)), (c1, 2.1, "B", (0, 1)), (c2, 2.2, "C", (1, 0)), (c3, 2.1, "D", (0, 1)), (c5, 2.3, "E", (0, -1)), (c6, 2.3, "D", (0, 1)), (c7, 2.4, "C", (0, -1)), (c8, 2.4, "B", (-1, 0)), (c9, 2.4, "A", (0, -1))]
     def bubble(out, *a): flatbub(out, *a)
     def light(out, fg, t):
         if bt < t < ba + .7:   # the boat on the water: dark reflection, light of its lantern
@@ -124,10 +130,10 @@ def setup(E):
         hh_ = WL.at(t)[2]
         if hh_ > 300:
             ly = np.zeros((E.H, E.W, 4), F); REC.y = 690 - (1500 - hh_); REC.draw(ly, t); sh_ = cv2.resize(cv2.GaussianBlur(ly[::4, ::4, 3], (0, 0), 12), (E.W, E.H)); out *= 1 - np.clip(sh_ * .5, 0, .4)[..., None]; out *= 1 - ly[..., 3:]; out += ly[..., :3]
-            g = ez((t - c5 - 1.6) / 1.); WD.lit_(out, (.30 + .05 * math.sin(t * 2)) * g * np.exp(-((WD.X[None] - 1372) / 190) ** 2 - ((WD.Y - 640) / 120) ** 2))   # light on the open pages
-        q = ez((t - at("s05", 6) + .5) / 1.4)   # the hall grows quiet behind the verse
+            g = ez((t - c5 - 1.6) / 1.) * (1 - ez((t - c6) / .5)); WD.lit_(out, (.30 + .05 * math.sin(t * 2)) * g * np.exp(-((WD.X[None] - 1372) / 190) ** 2 - ((WD.Y - 640) / 120) ** 2))   # light on the open pages
+        q = ez((t - at("s05", 6) + .5) / 1.4) * (1 - ez((t - c6) / .6))   # the hall grows quiet behind the verse
         if q > 0: out *= 1 - .5 * q * np.exp(-(((E._g[1] - 700) / 560) ** 4 + ((E._g[0] - 410) / 250) ** 4))[..., None]
-        if r["s05"] - .3 < t: V.light(out, t)
+        if r["s05"] - .3 < t < S["s06"] + .6: V.light(out, t)
         gg = ez((t - hz) / .5) * (1 - ez((t - s3) / .5))   # "hidden, with ghunna": soft rings leave the meem
         if gg > .01:
             WD.lit_(out, .34 * gg * (.8 + .2 * math.sin(t * 4)) * np.exp(-((WD.X[None] - 1230) / 210) ** 2 - ((WD.Y - 410) / 190) ** 2))   # the sound glows around the meem
@@ -141,10 +147,15 @@ def setup(E):
                 xx = rx - 190 - 130 * u + 15 * u * u + (j - 1) * 24 * np.sin(u * 2.4) + 11 * np.sin(u * 8 - t * 9 + j * .9); yy = ry - 6 - 262 * u; L_ = np.zeros((E.H, E.W), F); wd = (5. - .8 * abs(j - 1)) * np.sin(np.pi * u) ** .7 + .3; p = np.vstack([np.stack([xx - wd, yy], 1), np.stack([xx + wd, yy], 1)[::-1]]); cv2.fillPoly(L_, [(p * 8).astype(np.int32)], 1., cv2.LINE_AA, 3); m = (L_ * g * (.9 - .25 * abs(j - 1)))[..., None]; out[:] = out * (1 - m) + GOLD * m
     def under(fg, t):
         if hit - .3 < t < hit + 2.2: hinge.burst(fg, SH_, t, bubble)
-        if r["s05"] < t: V.under(fg, t)
+        if r["s05"] < t < S["s06"] + .6: V.under(fg, t)
     import world as WD, focus as FO
     FC = FO.Focus([(a, b) for a, b, *_ in CAM[1:]], [(h4 - .2, e4 + .8, 8.)]); E.FOCUS = FC; WARM = WD.GOLD
-    T = 2500; WL = WD.World(E, [(c2, 2.4, T, 0, 0), (c1, 2.2, T, 0, 0), (c3, 2.2, 0, 1050, 0), (c5, 2.4, 300, 0, 1500)])
+    T = 2500; way = [(c2, 2.4, T, 0, 0), (c1, 2.2, T, 0, 0), (c3, 2.2, 0, 1050, 0), (c5, 2.4, 300, 0, 1500)]; T5 = r["s05"] + 14
+    class Way(WD.World):   # after the first half the camera nearly rests, so that it stays in the middle of each place
+        def at(s, t): x, y, h = super().at(t); return x - 18.5 * max(0, t - T5), y, h
+    WL = Way(E, way)
+    # the way home: the same places in the opposite order, down to the shell, up to the lake, back to the garden, back to the city
+    for t0, goal, dy, dh in ((c6, WL.at(hit)[0], 0, -1500), (c7, WL.at(c2 + 3.2)[0], -1050, 0), (c8, WL.at(c1 + 3.3)[0] - 90, 0, 0), (c9, WL.at(7.)[0] + 165, 0, 0)): way.append((t0, 2.4, goal - WL.at(t0 + 4)[0], dy, dh)); WL = Way(E, way)
     # where the camera is in the middle of each screen; objects are placed around it, layer by layer
     xa, xb, xc, xd, xe = [WL.at(v)[0] for v in (7., c1 + 3.3, c2 + 3.2, c3 + 10, r["s05"] + 1.5)]
     def around(sp, *L): return [(n, i, c * sp + x, h, *o) for c, items in L for n, i, x, h, *o in items]
@@ -157,7 +168,7 @@ def setup(E):
     FL = [(n, i, c * 1.9 + x, h, yb, *o) for c, it in ((xa, [("trees", 2, -40, 1150, 1230), ("trees", 4, 2350, 500, 1190)]), ((xa + xb) / 2, [("trees", 4, 1500, 480, 1160)]), (xb, [("trees", 1, 2080, 900, 1330)]), ((xb + xc) / 2, [("trees", 4, 900, 520, 1180, "f")]), (xc, [("lake", 1, 60, 640, 1190), ("lake", 1, 1880, 520, 1180, "f")])) for n, i, x, h, yb, *o in it]
     SX = 1070 + WL.at(hit)[0] * .85; SW['f'] = lambda t: (SX - WL.at(t)[0] * .85, 1012 + 1050 - WL.at(t)[1] + WL.at(t)[2])
     SFL = [(n, i, xd * 1.9 + x, h_, 1050 * 1.5 + yb, *o) for n, i, x, h_, yb, *o in ([("sea", 2, 60, 760, 1200), ("sea", 0, 1960, 520, 1270, "f"), ("sea", 2, 1760, 420, 1200)] if WL.has("sea") else [])]
-    st = WL.st
+    st = WL.st; xg = WL.at(c8 + 4)[0]; SW['b'] = lambda t: ((xg - WL.at(t)[0]) * .85, 0.)
     def lantern(out, x, y, k, t):
         y0 = y; an = .05 * math.sin(t * 1.3 + x * .01); X_ = x + 260 * k * an
         WD.lit_(out, np.exp(-((WD.X[None] - X_) ** 2 + (WD.Y - y) ** 2) / (150 * k) ** 2) * .5 * (.94 + .06 * math.sin(t * 3 + x)))
@@ -183,9 +194,9 @@ def setup(E):
             WL.layer(out, cx, cy, .22, 765, 40, 1., WD.FAR, FARL, .55, t); mist(out, 800 - cy * .22); out[:] = FO.lens(out, 0)
             WL.layer(out, cx, cy, .5, 860, 36, 2.6, WD.MID, MIDL, .22, t)
             WL.layer(out, cx, cy, .85, 965, 30, 4.2, WD.NEAR, NEARL, .05, t)
-        sea = ez((t - c2 - .3) / 1.6)   # the lake comes in from the right with the camera
+        sea = ez((t - c2 - .3) / 1.6) * (1 - ez((t - c8 - .3) / 1.6))   # the lake comes in from the right with the camera
         u = WD.X + cx * .85; shore = 1300 - 1300 * sea; yw = 742 - cy
-        if t > c2 + .2 and h < 1500:
+        if c2 + .2 < t < c8 + 2.2 and h < 1500:
             y = yw + 7 * np.sin(u / 95 + t * 1.6) + 5 * np.sin(u / 41 - t * 2.1) + 900 * np.clip(1 - (WD.X - shore * 1.6) / 260, 0, 1) ** 2 * (sea < 1); y = y + h
             for j, c_ in enumerate(WD.SEA): WD.fill(out, y + j * (150 + cy * .16) + (14 * np.sin(u / 160 + j * 2 + t * .7) if j else 0), c_, 0. if j else 1.)
             cv2.polylines(out, [(np.stack([WD.X, y + 5], 1) * 8).astype(np.int32)], False, tuple(float(v) for v in WD.FOAM), 7, cv2.LINE_AA, 3)
@@ -200,7 +211,7 @@ def setup(E):
                 dy = 1050 - cy
                 for sp, b, a, sd, col, items, air in ((.35, 800, 40, 1.5, WD.SEAF, SEAFL, .45), (.6, 890, 34, 3.1, WD.SEAM, SEAML, .15), (.85, 985, 26, 5.3, WD.SAND, SEANL, .0)): WL.layer(out, cx, -(dy + h) , sp, b + (dy + h) * (1 - sp), a, sd, col, items, air, t); out[:] = FO.lens(out, RB if sp < .5 else 0)
                 if WL.has("sea"):
-                    for j, (i, x, y_, v, h_) in enumerate(((5, 200, 78, 60, 58), (6, 900, 735, -46, 66), (5, 1500, 112, 52, 46), (5, 60, 122, 60, 44))): q = WD.tint(E, "sea", i, h_, WD.SEAF, .1, 0, v < 0); WD.put(out, q, (x + v * (t - c3) + (1 if v > 0 else -1) * 190 * ez((t - hit) / .9)) % 2300 - 200, y_ + 12 * math.sin(t * 1.4 + j) + dy + h)
+                    for j, (i, x, y_, v, h_) in enumerate(((5, 200, 78, 60, 58), (6, 900, 735, -46, 66), (5, 1500, 112, 52, 46), (5, 60, 122, 60, 44))): q = WD.tint(E, "sea", i, h_, WD.SEAF, .1, 0, v < 0); WD.put(out, q, (x + v * (t - c3) + (1 if v > 0 else -1) * 190 * ez((t - hit) / .9)) % 2300 - 200, y_ - 80 * (t > c6 and y_ < 200) + 12 * math.sin(t * 1.4 + j) + dy + h)
         if h > 0:
             yh = -1500 + h; n = int(max(0, min(E.H, yw + h)))
             if n > 0: A = np.empty((E.H, E.W, 3), F); hall(A, cx, t); sft = int(1500 - h) ; q = np.clip(np.arange(E.H) + sft, 0, E.H - 1); Bh = A[q]; Bh[np.arange(E.H) + sft >= E.H] = WD.FLOOR * .8; m = np.clip(yw + h - WD.Y, 0, 1)[..., None]; out = out * (1 - m) + Bh * m
@@ -214,20 +225,23 @@ def setup(E):
         if cy > 200 and h < 900: WL.front(ly, cx, cy - h, SFL, t)
         ly = FO.smear(ly, (d_[0] - c_[0]) * 1.9 * .75, ((d_[1] - d_[2]) - (c_[1] - c_[2])) * 1.5 * .75); out *= 1 - ly[..., 3:]; out += ly[..., :3]   # near things: always soft, streaked while the camera moves
         if h < 1200: FO.drift(out, WL.at, t, cy > 560)
-        for t0, d in ((c3, 2.2), (c5, 2.4)):   # a rush of bubbles
+        for t0, d in ((c3, 2.2), (c5, 2.4), (c6, 2.4), (c7, 2.4)):   # a rush of bubbles
             if t0 < t < t0 + d:
                 p = ez((t - t0) / d); G = 4 * p * (1 - p)
                 for x, y, z, ph, q in st[:64]:
-                    R_ = 6 + 50 * q ** 3 * (1 + z); X_ = x * E.W + 26 * math.sin(t * 6 + ph * 6); Y_ = (y * 1.9 + .9 - 2.3 * p) * E.H if t0 == c3 else (y * 1.9 - .9 + 1.8 * p) * E.H; flatbub(out, X_, Y_, R_, R_, G * .8)
+                    R_ = 6 + 50 * q ** 3 * (1 + z); X_ = x * E.W + 26 * math.sin(t * 6 + ph * 6); Y_ = (y * 1.9 + .9 - 2.3 * p) * E.H if t0 in (c3, c6) else (y * 1.9 - .9 + 1.8 * p) * E.H; flatbub(out, X_, Y_, R_, R_, G * .8)
     def flatbub(out, x, y, a, b, k):
         x0, y0, x1, y1 = int(max(0, x - a - 4)), int(max(0, y - b - 4)), int(min(E.W, x + a + 4)), int(min(E.H, y + b + 4))
         if x1 <= x0 or y1 <= y0 or k <= .01: return
         u, v = (WD.X[None, x0:x1] - x) / a, (WD.Y[y0:y1] - y) / b; r_ = np.sqrt(u * u + v * v); m_ = min(a, b); px = lambda e: np.clip(e * m_ + .5, 0, 1); ins = px(1 - r_); ring = ins * px(r_ - (1 - max(3.5, m_ * .025) / m_)); cres = ins * px(np.hypot(u + .10, v + .12) - .93) * .5; hi = px(.80 - r_) * px(r_ - .72) * ((np.arctan2(v, u) < -1.9) & (np.arctan2(v, u) > -2.75))
         o = out[y0:y1, x0:x1]; m = ((.07 * ins + .5 * ring + .16 * cres + .75 * hi) * k)[..., None]; o[:] = o * (1 - m) + F((.86, .98, .84)) * m
     bubble_ = flatbub
+    def bed(f, v, a, b):
+        while a < b - 1: d = min(40, b - a); AU.append((a, f, v, (0, d))); a += d
+    bed("audio/water.wav", "0.7", c6 + .3, c7 + 1); bed("audio/night.wav", "0.8", c7 + .6, TOTAL - .2)
     AU.append((0, "audio/night.wav", "0.8", (0, c3 + .6))); AU += [(c3 + .3 + i * 20, "audio/water.wav", "0.7", (0, min(20, c5 + 1 - c3 - .3 - i * 20))) for i in range(3) if c5 + 1 - c3 - .3 - i * 20 > 1]; 
     for k in M:
         if k[1] > 0: AU.append((k[0], "audio/swish.wav", "0.5", None))
     for t0, *_ in CAM[1:]: AU.append((t0 + .1, "audio/swish.wav", "0.9", None))
     AU.append((hit - .03, "audio/shut.wav", "0.8", None))
-    return TRS, [light], [under], CAM, TOTAL, AU, J, bg, front
+    return TRS, [light, L2], [under, U2], CAM, TOTAL, AU, J, bg, front
