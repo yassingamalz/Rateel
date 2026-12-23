@@ -123,8 +123,8 @@ def setup(E):
     L.answers("s15", [(x, 440, 225, 245) for x in QX15])
     # ------------------------------------------------------------ s16: the mistake
     s16 = S["s16"] + .2; e1, e2_, e3 = [at("s16", w) - .4 for w in ("الإِدْغَامِ", "وَالإِقْلَابِ", "وَالإِخْفَاءِ.")]; wr = at("s16", "إِظْهَارُ") - .3; ok = at("s16", "فَاعْرِفْ") - .2
-    M += [(s16, 1.1, pl(ns())), (wr, 1.4, pl(tx(NUN, SP, XI[0], YP, CORAL))), (ok, 1.2, pl(ns()))]
-    C += [(e1, 1., pl(tx("ل", SP, XI[1], LY[1])), L.BB)]; B += [(e2_, .9, pl(tx("ب", SP, PL[2], LY[2])))]; X += [(e3, 1., pl(tx("ف", SP, PL[3], LY[3])), L.BB)]
+    M += [(s16, 1.1, pl(ns())), (wr, 1.4, pl(tx(NUN, SP, XI[0], YP, CORAL))), (ok, .75, pl(tx(NUN, 130, 1430, 800, GOLD))), (ok + .75, .8, pl(ns()))]; dot = lambda x, y: pl(L.stars([(x, y, 13)]))   # it goes back along its path; the letters light up where they wait, they do not cross each other
+    C += [(e1 - .05, 0, dot(XI[1], LY[1])), (e1, .9, pl(tx("ل", SP, XI[1], LY[1])))]; B += [(e2_, .9, pl(tx("ب", SP, PL[2], LY[2])))]; X += [(e3 - .05, 0, dot(PL[3], LY[3])), (e3, .9, pl(tx("ف", SP, PL[3], LY[3])))]
     # ------------------------------------------------------------ s17
     pr = at("s17", "أَحْسَنْتَ") - .3
     for T in (B, C, X): T.append((pr, 1.4, None, L.MM))
@@ -235,7 +235,9 @@ def setup(E):
             for i in range(4): hot = any(j == i and t > t0 + .8 for j, t0 in h14); L.say(fg, f"n{i}", LX[i] - 20 + ox, 472 + oy, 1., GOLD if hot else CREAM)
             for n, (i, t0) in enumerate(h14):   # a spark goes from the noon in the verse to its lantern
                 u = cl((t - t0) / .8)
-                if 0 < u < 1: al = E.tp(V14.fc[n][0])[0]; xs = np.where(al.max(0) > .4)[0]; x0 = V14.x - E.tp(V14.id)[1]["w"] / 2 + (xs.min() + xs.max()) / 4; x1, y1 = LX[i] - 61, 640; [cv2.circle(fg, (int(x0 + (x1 - x0) * ez(u - .03 * j)), int(270 + (y1 - 270) * ez(u - .03 * j) - 60 * math.sin(math.pi * cl(u - .03 * j)))), 12 - j, tuple(float(c) * (1 - .1 * j) for c in MINT) + (1 - .1 * j,), -1, cv2.LINE_AA) for j in range(9)]
+                if 0 < u < 1:   # along the free strip under the verse, then down on its own name: it never crosses another one
+                    al = E.tp(V14.fc[n][0])[0]; xs = np.where(al.max(0) > .4)[0]; x0 = V14.x - E.tp(V14.id)[1]["w"] / 2 + (xs.min() + xs.max()) / 4; x1 = LX[i] - 20; P_ = [(x0, 300), (x0, 352), (x1, 352), (x1, 460)]; D_ = [0] + list(np.cumsum([math.dist(a, b) for a, b in zip(P_, P_[1:])]))
+                    for j in range(9): d = D_[-1] * ez(max(0, u - .02 * j)); cv2.circle(fg, (int(np.interp(d, D_, [p[0] for p in P_])), int(np.interp(d, D_, [p[1] for p in P_]))), 12 - j, tuple(float(c) * (1 - .1 * j) for c in MINT) + (1 - .1 * j,), -1, cv2.LINE_AA)
     for i in range(4):   # the clouds give way to the names over the paths
         bx_ = lambda i=i: tuple(v for v in (XI[i] - L.label_size(f"n{i}")[0] / 2 + 40, YN - 55, XI[i] + L.label_size(f"n{i}")[0] / 2 - 40, YN + 50))
         L.boxes += [lambda i=i, f=bx_: (o8[i], c14, *f()), lambda i=i, f=bx_: (s16, pr, *f())]

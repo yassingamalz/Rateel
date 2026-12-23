@@ -35,7 +35,7 @@ def lantern(E, h, lit):
     return _l[k]
 def post(E, out, x, y, h, t, lit=0., col=None, lh=104, side=-1):
     """a post with its foot in x, y and a lantern hanging from the hook on one side; lit 0..1; col = colour of the light when it is not gold"""
-    if x < -200 or x > W + 200: return
+    if x < -165 or x > W + 165: return
     top = y - h; s = side; w = max(4.5, h * .026); hook = h * .20; lx = x + s * hook
     u = np.linspace(0, 1, 26); arm = np.stack([x + s * hook * (1 - np.cos(u * math.pi)) / 2, top - hook * .42 * np.sin(u * math.pi)], 1)
     P = [np.array([[x - w, y], [x - w * .7, top], [x + w * .7, top], [x + w, y]]), np.array([[x - w * 2.6, y + 4], [x - w * 1.7, y - 16], [x + w * 1.7, y - 16], [x + w * 2.6, y + 4]])]
