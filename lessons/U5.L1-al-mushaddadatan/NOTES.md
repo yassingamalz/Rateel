@@ -14,8 +14,9 @@ Jet = sound; height of the jet = how long the ghunna lasts; the letter stays up 
 `story/05.jpg`: the noon with its golden shadda, held up in the night by the tall jet of the fountain. It comes back under the stars of the summary.
 
 ## Places (one garden, going round it)
-fountain court (dusk) → the long pool with the row of nozzles, shaykh at its edge (night) → hall with its low indoor fountain →
-fountain court → long pool → fountain court (dawn, closing). Same garden all the time: a walled court with cypresses in rows, an orange tree, a pavilion.
+avenue of cypresses with the fountain small and asleep at its end (moon) → fountain court, close (night) → long pool, shaykh at its edge → farther along the
+pool (quiz 1) → hall with its low indoor fountain → fountain court → pool (levels) → court from the side (mistake, closing, first light of day).
+No city, no lake, no sea.
 
 ## Word heard / thing seen
 | Step | Heard | Seen |
@@ -76,3 +77,45 @@ fountain court → long pool → fountain court (dawn, closing). Same garden all
 - U5.L4 has a stream that flows into the lake: horizontal water, two **different** letters. No lake and no stream here.
 - U5.L2, L3, L5, L7: no paths, lamps, gates, screens. No city at all.
 - Opening: one moon parts in two and is one again. Answers: hanging drops, lifted by the jet when right.
+
+## Corrections to the script (book = «التجويد المصور»)
+Rule p. 256; doubled letter p. 67; ghunna pp. 123, 203; levels pp. 307-309; proportion p. 310; mistake p. 221; three speeds p. 52. All agree with the narration.
+- s11: the explanation said that «سَلَّمَ» has neither noon nor meem. It has a meem, not doubled; the doubled letter there is the lam. Rewritten.
+- The third quiz (level) is gone: same answer as the first. Two quizzes stay.
+- New s14, the mistake to avoid (missing in the draft), in the words of the book, p. 221 no. 5: «تَطْنِينُ غُنَّتِهَا إِذَا شُدِّدَتْ ... بِتَمْوِيجِ الْغُنَّةِ وَهَزْهَزَةِ صَوْتِهَا أَثْنَاءَ أَدَائِهَا». The book lists it for the noon only, so the lesson says noon only.
+- Summary: s16 is now s15. Right answers are b and c, no longer always a. No «!».
+- Qur'an: 114:6, 8:43 (words 14-16), 111:4 (2-3), 28:7 (11-14) taken again from quran.com, equal to the script; they are the four examples of p. 256.
+- The two long lines of the summary have no Arabic comma on screen: the Hafs font draws it as an ornament. The voice keeps the pause.
+
+## Doubts for the owner
+In `story/story.json`, in Italian: the added s14; noon only; the profile as sign; the heights of the four jets (order from the book, proportions from the sign of U5.L6).
+
+## Proposed signs
+| Idea | Sign | From |
+|---|---|---|
+| ghunna that holds the letter up | the three golden threads stand up as a jet under the letter; higher = longer | U5.L1 |
+| khayshum | flat profile without eyes, cap of the shaykh, the cavity of the nose lit; the threads start there | U5.L1 |
+| shadda | the crown with three points of the splash of two equal drops | U5.L1 |
+| ghunna that shakes (mistake) | the jet turns coral and sways, the letter trembles on it | U5.L1 |
+
+## Images wished for
+None: everything new is drawn in `fountain.py`.
+
+## For phase 2
+- Real word times: the changes of s01 and s03 are close to each other and need the real voice. Segments of the four verses are only proportional (`L.even`): take them from the recordings, and the shining moments (`fc1`-`fc4`) too.
+- 28:7 is shown to «وَلَا تَخَافِى» as in the book: listen where the phrase of al-Husary ends.
+- Still to do: light on the letters during the explanation of the second quiz; sounds of drops and water; `trans.py` on every camera move.
+- Only stills were looked at: no movement has been watched yet.
+
+## Limits found in the engine (not changed)
+- A place with its own name (`kind=`) must repeat `kind` when the route goes back to it, otherwise `KeyError`.
+- The slow drift moves things fixed in a place away from letters that stand on them: here `drift=0, rest=1e6`.
+- `L.behind` is drawn over the shaykh: things behind him need a wrapper of `L._behind` (end of `lesson.py`).
+- `Tx` cannot move after its change: here `Mov` (a letter that is carried) and `Part` (only some pieces of a letter).
+- `cv2.LINE_AA` does nothing on float pictures: `fountain.P` draws on 8 bit, edges are smoother.
+- `L.ghunna` is only straight: `fountain.palm` and the swaying jet draw the same threads on a curve.
+
+## Checks (2026-12-23)
+- `check_gaps.py`, whole lesson, step 2 s, all four parts: **0 to look at**.
+- 12 stills of `story/` and 18 other moments looked at one by one (title, fall of the drops, overflow, 8:43, 28:7, quiz 2, first jet, three speeds, blessing).
+- Draft length with estimated times: about 4:10.
