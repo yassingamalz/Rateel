@@ -439,6 +439,8 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [x] U5.L6 «الإِقْلَابُ» all-morph v1: owner's review (2026-12-23, style kept).
 - [x] U5.L6 v2 sample: owner's review (2026-12-23, world kept, letters to be flat).
 - [ ] U5.L6 v3: owner's ok on the s01-s05 sample, then s06-s15 with the same method (narration already recorded for the renamed steps); then update `docs/design/LESSON-STYLE.md` with the morph rules.
+- [ ] U5.L6 video A: more fluid closing of the shell (valve turning on its hinge instead of a drop morph).
+- [ ] U5.L6 video B: story images in the mixed style, for the owner's ok before any video.
 - [ ] U5.L6: owner chooses between video A (painted world) and video B (flat, anime light), then s06-s15 in the chosen world.
 - [ ] U5.L6 s06-s15 and every other lesson: choose recitation excerpts with the rule «about 2 seconds or 2 words more, to the end of a phrase», voice only, the text on screen does not change (owner, 2026-12-23).
 - [ ] U5.L6: if the owner wants, replace the elements drawn in code (boat, sea, garden, lanterns, shell) with ChatGPT images.
