@@ -128,3 +128,9 @@ The owner approved the story on 2026-12-23. The owner's answers, passed on by th
 - **Recitation: real times**, read on the spectrogram (99:7, 2:107) and on the sound level (68:1); in 2:107 the ghunna sounds from 20.25 to 21.1 s of the file and the threads grow with it.
 - Every moment hangs on a word (`at`), or on the reciter's file. Length 4:46, seven pieces of voice estimated.
 - After the voice: strips of the steps with a new voice, `check_gaps.py`, final render, sound.
+
+## Sound (prepared 2026-12-23, before the voice)
+- From the engine: night, swish at every change and camera move, chime at the answers and at the points of the summary. In `lesson.py`: the water of the valley from the moment the drop falls to the end (`water`, .4), and two sounds made for this lesson, `audio/drop.wav` (a drop on the water) and `audio/flow.wav` (water that runs), made with numpy, no outside source.
+- drop = the moon's drop falls, a letter comes up on the water, the gold opens, the ghunna stops, the sukoon leaves; flow = the body of the noon goes in, the gold runs down the stream, the longest brook.
+- Measured on the whole track without the seven missing pieces of voice: 285.5 s of 285.7, no second without sound (quietest about -45 dB, the ambience alone), peak -2.0 dB. Not listened to: only measured.
+- The owner gets only whole videos, 25 frames a second, with all the sound (told by the coordinator, 2026-12-23): the light preview stays between us.

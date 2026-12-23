@@ -213,4 +213,11 @@ def setup(E):
     V.calmbox += [(x7, c["s08"] + 2, 60, 380, 620, 1080), (x13, c["s14"] + 2, 1180, 380, 1860, 1080)]
     L.YS = (92, 210, 328, 446)   # a little more air than the common one: two lines with marks above and below touched
     L.closing("s16", [("الإِدْغَامُ بِغُنَّةٍ فِي أَحْرُفِ يَنْمُو", at("s16", "أَوَّلًا")), ("تَبْقَى الْغُنَّةُ ظَاهِرَةً أَكْمَلَ مَا تَكُونُ", at("s16", "ثَانِيًا")), ("لَا إِدْغَامَ فِي الْوَاوِ وَالْيَاءِ دَاخِلَ الْكَلِمَةِ", at("s16", "ثَالِثًا")), ("تُظْهَرُ النُّونُ فِي أَوَّلِ يَاسِينَ وَالْقَلَمِ", at("s16", "رَابِعًا"))], at("s16", "بَارَكَ") - .3, praise=at("s16", "أَحْسَنْتَ"), size=72)
+    # ================================================================ the sound: night and the swish of every change come from the engine; here the water of the valley and what happens in it
+    t0 = hit
+    while t0 < L.t - 1: d = min(40., L.t - .2 - t0); L.AU.append((t0, "audio/water.wav", "0.4", (0, d))); t0 += d
+    L.sound(hit, "drop", "0.9"); L.sound(hit + .2, "flow", "0.6")
+    for t0 in (one - .1, go): L.sound(t0, "flow", "0.9")                        # the body of the noon goes in
+    for t0 in (m_ - .8, at("s05", "الإِدْغَامِ") - .3, at("s12", "الْوَاوِ") - .5, *[four + .3 * i for i in range(4)]): L.sound(t0, "drop", "0.3")   # a letter comes up on the water
+    L.sound(stay, "drop", "0.6"); L.sound(at("s06", "انْقَطَعَتِ"), "drop", "0.3"); L.sound(sk, "drop", "0.3"); L.sound(best, "flow", "0.5")   # the gold opens; the ghunna stops; the sukoon leaves; the longest brook
     L.behind.append(V.strokes); return L
