@@ -40,7 +40,7 @@ bash ../../tools/render.sh $P mF.py              # everything, about 40 minutes 
 ## Make a new lesson
 1. Branch from this one, `lesson/<code>-<slug>`; new folder `lessons/<code>-<slug>/`, starting from `engine/` (`engine/README.md`), not from a copy of `B-flat`. When approved, it goes back into `lessons`.
 2. Take the script from `curriculum/content/<code>.json`. **These scripts are drafts nobody has reviewed**: check rules and verses, remove every «!».
-3. Voice: `tts.py <script>` (needs `GEMINI_API_KEY` in the environment, never in the chat or in git), then `align.py` for the word times and, once, `align_fix.py` (moves the words that come after a pause to where the sound really begins). Recitation: a real reciter's file, never synthetic.
+3. Voice, best way since 2026-12-23: `tts_whole.py <script>` = the whole lesson in **one request** (Google counts requests, not length), cut and aligned by itself. Piece by piece: `tts.py <script>` (needs `GEMINI_API_KEY` in the environment, never in the chat or in git), then `align.py` for the word times and, once, `align_fix.py` (moves the words that come after a pause to where the sound really begins). Recitation: a real reciter's file, never synthetic.
 4. Write the table **word heard / thing seen** for the whole lesson (example in `B-flat/NOTES.md`). Only then animate.
 5. New images: 2–3 samples with Codex, wait for the owner's yes, then the rest.
 6. Stills of the whole story to the owner before the video.

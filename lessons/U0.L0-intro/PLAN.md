@@ -34,3 +34,7 @@ Proposed to the owner, not decided: the same map for 3-4 seconds at the start of
 | 9 | هَيَّا نَبْدَأُ، بِسْمِ اللَّهِ. |
 
 Voice: 7 pieces.
+
+## Making it (2026-12-23, late)
+`bash film.sh` makes the whole video (74 s of film, `film.py`: clock, camera, light, sounds), `out/final.mp4`. `film.py still 12 30` = single frames, `film.py times`.
+Voice: `gemini-3.1-flash-tts-preview`, Orus, all the text in ONE request (`script.json`, then `../tools/tts_whole.py`); the owner has not judged it yet. Recitation: `audio/husary-073004.mp3` from 2.0 to 7.3 s.

@@ -28,7 +28,7 @@ def flat(a, c):   # texts and letters are always flat, one colour, like the less
     return np.dstack([a[..., 3:] * c, a[..., 3:]]).astype(F)
 class Map:
     def __init__(s, E, tx=None):
-        s.E, s.tx, s.nm = E, tx, {}; s.shore = lambda i, j: s._shore(i, j); s.way = [s._way(i) for i in range(13)]; s.isl = [s.island(i) for i in range(13)]; s.stones = [s.road(i) for i in range(12)]; s.gl = np.random.default_rng(7).random((620, 4)); s.cl = [s.cloud(k) for k in range(3)]; s.ff = np.random.default_rng(3).random((13, 14, 4)); s.boat = WO.tint(E, "lake", 2, 190, TOP, .02)
+        s.E, s.tx, s.fx = E, tx, {}; s.shore = lambda i, j: s._shore(i, j); s.way = [s._way(i) for i in range(13)]; s.isl = [s.island(i) for i in range(13)]; s.stones = [s.road(i) for i in range(12)]; s.gl = np.random.default_rng(7).random((620, 4)); s.cl = [s.cloud(k) for k in range(3)]; s.ff = np.random.default_rng(3).random((13, 14, 4)); s.boat = WO.tint(E, "lake", 2, 190, TOP, .02)
     def _shore(s, i, j, k=1.):   # point of the edge of i that looks at j (canvas of the island, from its centre)
         d = F(POS[j][:2]) - F(POS[i][:2]); a = math.atan2(d[1] + (90 if abs(d[0]) > 600 else 0), d[0] * Q); return F((RX * k * math.cos(a), RY * k * math.sin(a)))
     def _way(s, i):   # the path on the ground, from where one arrives to where one leaves
@@ -100,7 +100,7 @@ class Map:
         if i == 5: e("trees", 0, 230, -320, -80, .012); e("trees", 0, 210, 345, -60, .012); e("city", 5, 210, 210, -96); e("trees", 3, 190, -200, -130, .012); s.pool(-10, -4, 256, 104); s.word("i5", 380, -10, 30, 7.); e("lake", 0, 80, -186, 38, 0, False, False); e("lake", 0, 62, 172, 48, 0, False, False); e("garden", 2, 80, 320, 90, .015); e("trees", 4, 64, -340, 70, .012)
         if i == 6:
             for x, y, h, w in ((-150, -70, 150, 240), (190, -80, 120, 200), (10, -10, 130, 330)): xx = np.linspace(-w, w, 60); r_ = np.stack([C + x + xx, GY + y - h * np.exp(-(xx / (w * .45)) ** 2)], 1); poly(im(), np.vstack([r_, ell(C + x, GY + y, w, 26, 0, 180)]), SANDL); poly(im(), np.vstack([r_[30:], [(C + x + w * .25, GY + y + 22), (C + x - 10, GY + y - h * .4)]]), hx("#C08F48"), .8)
-            e("trees", 2, 300, 290, 20, .02); e("trees", 2, 230, -310, 30, .02); s.word("i6", 250, 10, 66, 0., hx("#5A2E12")); s.pool(-200, 72, 84, 30, SANDC)
+            e("trees", 2, 300, 290, 20, .02); e("trees", 2, 230, -310, 30, .02); s.word("i6", 210, 10, 62, .01, hx("#5A2E12")); s.pool(-200, 72, 84, 30, SANDC)
         if i == 7:
             e("trees", 1, 200, -300, -90, .01); e("trees", 1, 200, 310, -90, .01)
             for k, x, h in (("i7c", -205, 170), ("i7b", 0, 220), ("i7a", 205, 170)):
@@ -128,7 +128,8 @@ class Map:
                 f = np.clip((lit - i + .14) / .28, 0, 1); n = int(40 * f)
                 if n > 1: l = s.way[i][:n] + (C, GY); line(im, l, GOLD, 20, .45); line(im, l, CREAM * .5 + GOLD * .5, 7)
             elif q[0] == "f": q[1](im, t + i)
-            elif q[0] == "b": over(im, q[1], q[2], q[3] + q[4] * math.sin(t * 1.1 + i))
+            elif q[0] == "b":   # a letter: fx[i] = (how much it is seen, how tall it is)
+                k, g = s.fx.get(i, (1., 1.)); a = q[1] * k; over(im, a if g == 1 else cv2.resize(a, None, fx=1, fy=g, interpolation=cv2.INTER_LINEAR), q[2], q[3] + q[4] * math.sin(t * 1.1 + i))
             else:
                 a, x, y = q[1:4]; h, w = a.shape[:2]; m = q[4] * (.7 * math.sin(t * 1.15 + x * .013 + i) + .5 * math.sin(t * 2.3 + x * .02)) if q[0] == "a" else 0
                 if q[0] == "l": m = .09 * math.sin(t * 1.4 + q[4] * .8); a = cv2.warpAffine(cv2.copyMakeBorder(a, 0, 0, 16, 16, cv2.BORDER_CONSTANT, value=0), F([[1, m, 0], [0, 1, 0]]), (w + 32, h)); glow4(im, x, y - h * .4, 70, on * (.42 + .08 * math.sin(t * 5 + q[4] * 2)))
