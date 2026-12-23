@@ -111,11 +111,12 @@ def setup(E):
         L.say(out, "st", 760, 945, f_(at("s05", "ظَاهِرَةً") - .1, x6, .1)(t), GOLD, wipe=cl((t - at("s05", "ظَاهِرَةً") + .1) / 1.2))
     # ================================================================ s06 how it is read
     y_ = at("s06", "يَاءً") - .45; lon = at("s06", "مُطَوَّلَةٌ") - .5; stop = at("s06", "انْقَطَعَتِ"); x7 = c["s07"]
-    M.append((at("s06", "فَتُقْرَأُ") - 1., 1.3, pl(tx("فَمَن يَعْمَلْ", 210, 960, 250)), BB)); B += [(at("s06", "فَتُقْرَأُ") - .9, 1.3, None, MM), (y_, 1.5, pl(tx("فَمَيـــــــــيَعْمَلْ", 250, 960, 610, GOLD)), MM)]; L.label("ap", "لِلتَّقْرِيبِ", 90); L.label("ya", "يَاءٌ بِغُنَّةٍ مُطَوَّلَةٍ", 110)
+    M.append((at("s06", "فَتُقْرَأُ") - 1., 1.3, pl(tx("فَمَن يَعْمَلْ", 210, 960, 250)), BB)); B += [(at("s06", "فَتُقْرَأُ") - .9, 1.3, None, MM), (y_, 1.5, pl(tx("فَمَيـــــــــيَعْمَلْ", 225, 860, 610, GOLD)), MM)]; L.label("ap", "لِلتَّقْرِيبِ", 92); L.label("ya", "يَاءٌ بِغُنَّةٍ مُطَوَّلَةٍ", 110)
     def s06(out, fg, t):
         if not x6 < t < x7 + 2: return
-        p = L.kash = getattr(L, "kash", (1290, 740)); threads(out, [(p[0], 770), ((p[0] + p[1]) / 2, 776), (p[1], 770)], t, f_(lon, x7, .4)(t), cl((t - lon) / 1.6), 20, 4.6, 8)
+        p = L.kash = getattr(L, "kash", (1157, 662)); threads(out, [(p[0], 770), ((p[0] + p[1]) / 2, 776), (p[1], 770)], t, f_(lon, x7, .4)(t), cl((t - lon) / 1.6), 20, 4.6, 8)
         if t > stop: q = f_(stop, x7, .3)(t); y0 = 770; L.glow(out, p[1], y0, 60, 60, .5 * q); m = np.zeros((H, W), F); cv2.line(m, (p[1] - 14, y0 - 42), (p[1] - 14, y0 + 42), 1., 7, cv2.LINE_AA); L.paint(out, m, CREAM, q)   # here the ghunna stops
+        L.say(out, "ap", 1690, 640, f_(y_ + .7, x7, .1)(t), CREAM, wipe=cl((t - y_ - .7) / .7))   # the book's way to write the sound (p. 284), not the Mushaf
         L.say(out, "ya", (p[0] + p[1]) / 2, 910, f_(lon + .2, x7, .1)(t), CREAM, wipe=cl((t - lon - .2) / 1.2))
     # ================================================================ s07 the shaykh on the left shore; s08 the verse alone on the lake
     bx, by = L.shaykh("shore", 330, 730, 520, flip=True, page=(x7 + 1.6, c["s08"])); I = lambda s: f"<i>{s}</i>"
@@ -155,13 +156,13 @@ def setup(E):
         for i, (x, y) in enumerate(pos4): stone(out, x, y, 200, 124, f_(x11 + 1.4 + .2 * i, x12 + .4, .7, .8)(t), i + 1.)
     # ================================================================ s12 the noon on the bank, the waw on the lake
     ws = at("s12", "يَاسِينَ") - .6; wq = at("s12", "وَالْقَلَمِ") - .6; x13 = c["s13"]; C.append((x12 + .75, 1.4, None, MM))
-    M.append((x12 + .25, 1.8, pl(tx("نْ", 330, 1400, 300, GOLD)))); B.append((at("s12", "الْوَاوِ") - .7, 1.3, pl(tx("و", 330, 540, 330)), MM)); HALF = [("ya", "يَا سِينْ", 1370, 695, ws, GOLD), ("yb", "وَالْقُرْآنِ", 560, 695, ws + .5, CREAM), ("na", "نُونْ", 1370, 895, wq, GOLD), ("nb", "وَالْقَلَمِ", 560, 895, wq + .4, CREAM)]
-    for k, h, *_ in HALF: L.label("s12" + k, h, 165)
+    M.append((x12 + .25, 1.8, pl(tx("نْ", 330, 1400, 300, GOLD)))); B.append((at("s12", "الْوَاوِ") - .7, 1.3, pl(tx("و", 330, 540, 330)), MM)); HALF = [("ya", "يسٓ", 1500, 672, ws, GOLD, 145), ("yr", "يَا سِينْ", 1190, 682, ws + .3, CREAM, 88), ("yb", "وَٱلۡقُرۡءَانِ", 540, 672, ws + .5, CREAM, 145), ("na", "نٓۚ", 1500, 906, wq, GOLD, 145), ("nr", "نُونْ", 1190, 916, wq + .3, CREAM, 88), ("nb", "وَٱلۡقَلَمِ", 540, 906, wq + .5, CREAM, 145)]   # large = the Mushaf (36:1-2, 68:1), small = how the name of the letter is read
+    for k, h, *_, z in HALF: L.label("s12" + k, h, z)
     def s12(out, fg, t):
         """what is read on the bank, the waw on the water: the shore stays between them and nothing crosses it"""
         if not x12 < t < x13 + 1.5: return
         ring(out, 540, 425, 190, t, f_(at("s12", "الْوَاوِ"), x13)(t))
-        for k, h, x, y, t0, col in HALF: L.say(out, "s12" + k, x, y, f_(t0, x13, .1)(t), col, wipe=cl((t - t0) / .8))
+        for k, h, x, y, t0, col, _ in HALF: L.say(out, "s12" + k, x, y, f_(t0, x13, .1)(t), col, wipe=cl((t - t0) / .8))
     bx, by = L.shaykh("shore2", 1500, 715, 560, page=(x13 + 1.4, c["s14"])); w13 = ["نٓۚ", "وَٱلۡقَلَمِ"]
     V13 = L.verse(w13, 230, 520, 400, r13, .3, [(.33, 3.45), (5.54, 8.95)], [("<w>نٓۚ</w> <w>" + I(w13[1]) + "</w>", .6, 3.4)]); M += [(x13 + .4, 1.6, pl(L.stars([(bx, by, 26)]))), (at("s13", "الْقَلَمِ") - .6, 1.6, pl(V13))]; B.append((x13 + .5, 1.6, None, MM)); keep(x13, c["s14"], 200, 250, 900, 560)
     # ================================================================ s14 four brooks of ghunna

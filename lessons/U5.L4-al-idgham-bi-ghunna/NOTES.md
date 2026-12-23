@@ -44,7 +44,7 @@ A valley **seen from above, before dawn**: mountains, spring, stream with a ford
 | s05 | نصفان | the noon: pale body, golden dot |
 | | يتحول اللساني إلى مخرج الحرف الآتي | the body flows into the ي |
 | | وتبقى الغنة ظاهرة مطولة | the dot opens into threads that stay on the water and become long: **the picture to remember** |
-| s06 | تقرأ النون ياء | «فَمَن يَعْمَلْ» becomes «فَمَيـــيَعْمَلْ» |
+| s06 | تقرأ النون ياء | «فَمَن يَعْمَلْ» becomes «فَمَيـــيَعْمَلْ», with «لِلتَّقْرِيبِ» beside it |
 | | غنة مطولة | the threads run under the long stroke |
 | | انقطعت الغنة | the threads stop exactly where the second ي begins |
 | s07 | استمع (99:7) | the verse on the water beside the shaykh; noon and ya, then tanween and ya, in mint with the arc |
@@ -55,7 +55,7 @@ A valley **seen from above, before dawn**: mountains, spring, stream with a ford
 | | وإلا فناقص | «مِن وَلِىٍّۢ»: the letter without shadda in gold |
 | s10 | في أي مثال | three lily leaves; on the right one golden rings and a flower that opens |
 | s11 | في كلمة واحدة، أربع كلمات | four stones in the ford, a whole word on each: noon and waw/ya are on the same stone, the water goes around and nothing enters |
-| s12 | تظهر النون | the noon stands whole on the bank, the waw lies on the lake: the shore stays between them |
+| s12 | تظهر النون | the noon stands whole on the bank, the waw lies on the lake: the shore stays between them. Below, large, the Mushaf words «يسٓ / وَٱلۡقُرۡءَانِ» (36:1-2) and «نٓۚ / وَٱلۡقَلَمِ» (68:1); small beside them how the letter is read, «يَا سِينْ», «نُونْ» |
 | s13 | استمع (68:1) | the verse beside the shaykh, noon in mint |
 | s14 | أكمل ما تكون، المرتبة الأولى | four brooks of ghunna come out of the bank; the first, the longest, lights up |
 | | من غير غنة | «مِن وَلِىٍّۢ» in coral on water without gold |
@@ -85,7 +85,7 @@ Checked, no change:
 - Ya-Sin and al-Qalam: izhar **when joining**, Hafs by the way of the Shatibiyya (p. 287).
 - the first degree of ghunna also for و ي (p. 308, its example is «فَمَن يَعْمَلْ»).
 - quran.com: 99:7, 2:107 (9-17), 68:1 (1-2), 23:55 «مِن مَّالٍۢ», 2:147 «مِن رَّبِّكَ», 2:62 «مَنْ ءَامَنَ».
-- «فَمَيـــيَعْمَلْ» is the book's own way to write how it sounds (p. 284), not Qur'an text; the same for «يَا سِينْ وَالْقُرْآنِ» and «نُونْ وَالْقَلَمِ» (p. 287).
+- «فَمَيـــيَعْمَلْ» is the book's own way to write how it sounds (p. 284), not Qur'an text: «لِلتَّقْرِيبِ» stands beside it. For «يَا سِينْ وَالْقُرْآنِ» and «نُونْ وَالْقَلَمِ» (p. 287) the picture shows the Mushaf text (quran.com), the reading only small; «نٓۚ» keeps its waqf sign as in the source.
 
 ## Doubts for the owner
 1. **s13, the recording does not show the rule.** Al-Husary (`068001.mp3`) stops for about 2 seconds after «نٓ» (3.4-5.5 s of the file), so the izhar *when joining* is not heard. Of 16 recordings of 68:1 measured, only Ibrahim al-Akhdar's has no silence there (seen in the sound level, **not listened to**). Choices: (a) take s13 out, s12 already says it; (b) that reciter, after listening, and his name in the text; (c) keep al-Husary and say that he stops here. Proposal: (a), it also shortens the lesson.
