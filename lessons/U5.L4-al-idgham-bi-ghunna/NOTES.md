@@ -1,0 +1,92 @@
+# U5.L4 «الإِدْغَامُ بِغُنَّةٍ»: phase 1 (story and stills), 2026-12-23
+
+**The rule in one sentence.** When a still noon or a tanween meets ي ن م و in the next word, its body enters that letter and becomes one with it, while its ghunna stays clear and is held at its longest.
+
+**The rule as one physical action.** A stream flows into a lake. The noon comes down the stream; its body goes into the letter that lies on the lake and the two are one; its gold (the ghunna) does not go in: it stays **on the water**, three threads, from the stream to the far side, as long as possible.
+
+**Object of the lesson.** The stream that enters the lake (only here). Its companion is the **golden drop**: a drop of the moon falls into the spring, becomes the dot of the noon, and at the merging opens into the golden threads. It is an image for the memory, not a claim that the dot is the ghunna.
+
+**The one picture to remember** (`story/05.jpg`): the lake from above, one ي lying on it, no noon any more, and the long golden threads that come from the stream and pass over the whole lake. It comes back under the moon at the end.
+
+## The place: `valley.py`
+A valley **seen from above, before dawn**: mountains, spring, stream with a ford, lake. The letters **lie on the water**, they do not hang in the sky. The camera goes down from the sky along the stream to the lake, and back up to the moon.
+
+| Way | Steps |
+|---|---|
+| sky, mountains, spring | s01 |
+| the ford of the stream (title) | s01 |
+| the mouth, stream meets lake | s02, s05 |
+| open lake | s03, s04, s06 |
+| left shore, shaykh | s07 |
+| open lake, verse alone on the water | s08, s09 |
+| cove with the leaves (quiz) | s10 |
+| back up to the ford: four stones | s11 |
+| the bank between land and water | s12 |
+| right shore, shaykh | s13 |
+| four brooks from the bank | s14 |
+| cove with the leaves (quiz) | s15 |
+| lake and sky, the moon | s16 |
+
+## Word heard / thing seen
+| Step | Heard | Seen |
+|---|---|---|
+| s01 | الدرس الرابع | a drop comes off the moon and falls into the spring; ring on the water |
+| | موضوعنا اليوم | the gold runs down the stream, the camera follows it |
+| | الإدغام / بغنة | the moon has become the word on the water; «بِغُنَّةٍ» is born from it with the golden threads under it |
+| s02 | الإدخال | the word flows down to the mouth |
+| | حرف ساكن / بحرف متحرك | the noon with its sukoon in the stream; the meem on the lake, with rings |
+| | يصيران حرفا واحدا | the noon flows into the meem, one letter is left |
+| | مشددا | the shadda appears on it |
+| s03 | النون الساكنة أو التنوين | the noon, then the tanween, in the stream |
+| | يرملون، ستة | six letters spread on the lake, each with its ring |
+| s04 | بغنة في أحرف ينمو | four come together into «يَنْمُو», gold, threads on the water under them |
+| | بلا غنة في اللام والراء | the other two stay aside, no gold on their water (their lesson is the next one) |
+| s05 | نصفان | the noon: pale body, golden dot |
+| | يتحول اللساني إلى مخرج الحرف الآتي | the body flows into the ي |
+| | وتبقى الغنة ظاهرة مطولة | the dot opens into threads that stay on the water and become long: **the picture to remember** |
+| s06 | تقرأ النون ياء | «فَمَن يَعْمَلْ» becomes «فَمَيـــيَعْمَلْ» |
+| | غنة مطولة | the threads run under the long stroke |
+| | انقطعت الغنة | the threads stop exactly where the second ي begins |
+| s07 | استمع (99:7) | the verse on the water beside the shaykh; noon and ya, then tanween and ya, in mint with the arc |
+| s08 | النون قبل الواو (2:107) | the verse alone on the wide lake, the noon and the waw in mint; long threads after them |
+| s09 | تجرد النون من السكون | the sukoon leaves the noon |
+| | تتتابع حركتا التنوين | the two strokes of the tanween, one above the other, become one after the other |
+| | شدد الحرف التالي: كامل | «مِن مَّالٍۢ»: the letter with its shadda in gold |
+| | وإلا فناقص | «مِن وَلِىٍّۢ»: the letter without shadda in gold |
+| s10 | في أي مثال | three lily leaves; on the right one the water turns gold and a flower opens |
+| s11 | في كلمة واحدة، أربع كلمات | four stones in the ford, a whole word on each: noon and waw/ya are on the same stone, the water goes around and nothing enters |
+| s12 | تظهر النون | the noon stands whole on the bank, the waw lies on the lake: the shore stays between them |
+| s13 | استمع (68:1) | the verse beside the shaykh, noon in mint |
+| s14 | أكمل ما تكون، المرتبة الأولى | four brooks of ghunna come out of the bank; the first, the longest, lights up |
+| | من غير غنة | «مِن وَلِىٍّۢ» in coral on water without gold, then the threads come back |
+| s15 | كيف تدغم | three leaves in a triangle; on the right one the threads of gold |
+| s16 | أولا ... رابعا | the common closing (stars, moon), above the lake that still has the gold on it |
+
+## The four tests
+- **Without sound:** a noon comes down a stream, goes into a letter, only that letter is left, and the gold of the noon stays on the water: merged, and still heard. On the stones and at the bank nothing goes in: clear.
+- **Take it away:** without the merging the rule is lost; without the gold that stays it would be U5.L5; without the stones and the bank the two exceptions would be only words. Only ornaments: petals and strokes on the water, quiet, away from the words.
+- **Right meaning:** the noon is never covered (hidden = U5.L7) and its light never goes out (without ghunna = U5.L5). Threads stop at the letter it enters (p. 283-284). The shadda is only on ن م, never on و ي (p. 288-291).
+- **Beauty comes after:** the drop, the dot and the threads are one gold with one meaning, the ghunna.
+
+## Why it does not look like its neighbours
+- U5.L6: side view, letters in the sky, city, hall with arches, sea floor. Here: seen from above, before dawn, mountains, letters on the water, never a hall, never the city, never under water.
+- No fountain (L1), no crossroads or reflection of a noon (L2), no lamps or arches (L3), no gate (L5), no carved window (L7).
+
+## Script: checked against the book (ch. 09 p. 230-231, ch. 10 p. 280-291, 306-309) and quran.com
+Corrections in `script.json`:
+1. s14: «إِدْغَامُهُمَا مِنْ غَيْرِ غُنَّةٍ» pointed to the waw and the ya, which are not what is merged; now «إِدْغَامُ النُّونِ السَّاكِنَةِ وَالتَّنْوِينِ فِيهِمَا مِنْ غَيْرِ غُنَّةٍ» (p. 306, error 2).
+2. s15: option c and the explanation speak of two things (noon and tanween): dual, «لَا يُدْغَمَانِ، بَلْ يُظْهَرَانِ», «يُدْغَمَانِ فِيهِمَا».
+3. s16: the two «!» removed.
+4. s08: the verse shown is now the whole phrase that is heard, 2:107 words 9-17, instead of two words cut out of it.
+
+Checked, no change:
+- complete / incomplete: the sign is the shadda on the next letter, ن م ل ر with it, و ي without it (p. 288-291). The step names و ي for the incomplete one, needed because ikhfa has the same bare noon (p. 304).
+- the four words in the nominative as in the book, p. 286: قِنْوَانٌۭ 6:99, صِنْوَانٌۭ 13:4, بُنْيَـٰنٌۭ 61:4, ٱلدُّنْيَا.
+- Ya-Sin and al-Qalam: izhar **when joining**, Hafs by the way of the Shatibiyya (p. 287).
+- the first degree of ghunna also for و ي (p. 308, its example is «فَمَن يَعْمَلْ»).
+- quran.com: 99:7, 2:107 (9-17), 68:1 (1-2), 23:55 «مِن مَّالٍۢ», 2:147 «مِن رَّبِّكَ», 2:62 «مَنْ ءَامَنَ».
+- «فَمَيـــيَعْمَلْ» is the book's own way to write how it sounds (p. 284), not Qur'an text; the same for «يَا سِينْ وَالْقُرْآنِ» and «نُونْ وَالْقَلَمِ» (p. 287).
+
+## Doubts for the owner
+1. **s13, the recording does not show the rule.** Al-Husary (`068001.mp3`) stops for about 2 seconds after «نٓ» (3.4-5.5 s of the file), so the izhar *when joining* is not heard. Of 16 recordings of 68:1 measured, only Ibrahim al-Akhdar's has no silence there (seen in the sound level, **not listened to**). Choices: (a) take s13 out, s12 already says it; (b) that reciter, after listening, and his name in the text; (c) keep al-Husary and say that he stops here. Proposal: (a), it also shortens the lesson.
+2. **Length.** 16 steps, see "Time" below. Proposals, none applied: take out s13; join s05 and s06 (the noon's two halves and how it is read are one picture); in s14 leave only the first degree, the four are taught elsewhere.
