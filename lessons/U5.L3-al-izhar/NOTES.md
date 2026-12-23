@@ -1,5 +1,5 @@
-# U5.L3 «الإِظْهَارُ الْحَلْقِيُّ»: story (phase 1, 2026-12-23)
-State: story and stills only. No voice, no video. Waiting for the owner's yes.
+# U5.L3 «الإِظْهَارُ الْحَلْقِيُّ»: story and video (2026-12-23)
+State: story approved by the owner; whole lesson built on real word times; light silent preview made. **No final render yet**: it waits for the coordinator (one voice for the whole lesson, see "Voice").
 
 ## The rule in one sentence
 Before one of the six letters of the throat (ء هـ ع ح غ خ) the noon with sukoon, or the tanween, is said clear and whole from its own place; then the next letter
@@ -75,6 +75,8 @@ Only lesson with one place seen in depth, camera going in and out.
 - Qur'an words in the draft used the plain text of quran.com, which the font draws with a round sukoon and, for the following tanween, a small meem that is **not** in the Mushaf there. Now from quran.com's field for this font (`text_qpc_hafs`, by `qpc.py` → `quran.json`): head of khaa (ۡ), stacked (ٌ) and following (ٞ) tanween: مَنۡ ءَامَنَ، أَنۡعَمۡتَ، وَٱنۡحَرۡ، سَمِيعٌ عَلِيمٞ، عَلِيمٌ حَكِيمٞ (9:28)، كَرَّةٌ خَاسِرَةٞ، مَنصُورٗا، أَنۢبِئۡهُم. The words read by the voice keep the plain sukoon.
 - Checked with the book and left as they were: definition p. 262; six letters p. 275; examples pp. 276-277; signs pp. 278-279; mistakes 5 and 6 p. 306; degrees pp. 307-309.
 
+- s10: «، فِي غَيْرِ قِرَاءَةِ أَبِي جَعْفَرٍ» removed from voice and text (owner's answer to doubt 3).
+
 ## Signs proposed for `SIGNS.md`
 | Idea | Sign |
 |---|---|
@@ -82,17 +84,30 @@ Only lesson with one place seen in depth, camera going in and out.
 | sound covered by mistake | a coral-edged cloud over the letter |
 The arc that joins the two letters in U5.L6 is not used here: joining would say the opposite of the rule.
 
-## Doubts for the owner
+## Doubts for the owner (answered 2026-12-23: 1 two flames; 2 the mistake is shown; 3 removed)
 1. The arc of U5.L6 replaced by two separate flames (see "Signs").
 2. The mistake «إخفاء» shown as a coral cloud over the noon: right, or better not to show the mistake?
 3. «فِي غَيْرِ قِرَاءَةِ أَبِي جَعْفَرٍ» (book p. 306) kept in s10: is it wanted for beginners?
 
+## Voice
+17 pieces, none missing. By the pro model (11): s01, s02, s03, s04, s05, s06, s07-n, s08, s11, s13, s15. By the flash model (6, made when pro refused for its limit): s07-x, s09, s10, s12-n, s12-x, s14.
+The timbre may differ between the two: if the owner hears it, delete the 6 flash files, run `tts.py`, then `align.py`; the lesson follows by itself (every moment is `at(step, word)` or the start of a step).
+`align.json`: times by whisper; the end of s15 (from «بَارَكَ») was misplaced and is corrected by hand after a separate transcription: check it again if s15 or the file is redone.
+
+## Recitation (al-Husary, cuts in seconds of the file; word and letter times read on the spectrogram)
+| Verse | File | Cut |
+|---|---|---|
+| 2:62 | 002062 | 14.60-24.62 |
+| 13:7 | 013007 | 25.60-31.20 |
+| 17:51 | 017051 | 27.30-38.35 |
+| 79:12 | 079012 | 2.69-8.30 |
+In 2:62 and 17:51 he does not stop after the words on screen: the cut goes on to the end of his phrase, so that it is not broken in the middle.
+
 ## Checks
-- `check_gaps.py`, whole lesson, every 1.5 s, read together with the stills. What it still prints is wanted: a letter written on the glass of its own lamp; the same word in two colours (s04);
-  lamps leaving the screen in a camera move (125, 142, 212 s).
-- The checker does not know the arches and the wall of this lesson: looked at by eye on the 12 stills. The verses all stand on the floor, one calm ground; no arch passes behind them.
-- Word times are estimated, and so are the length and word times of the recitations: in phase 2 cut the real al-Husary files (002062, 013007, 017051, 079012) and check where he stops in 2:62 (after بِٱللَّهِ or further on).
-- Movement not looked at yet: only stills. To look at first in phase 2: the walk into the house (18-20 s) and the way out (211-213 s).
+- `check_gaps.py`, whole lesson, real times, every .5 s: only wanted warnings: a letter on the glass of its own lamp; the same word in two colours (s04, 55-57 s); lamps leaving the screen in a camera move (132, 155, 225 s).
+- Movement looked at in strips (3-5 frames a second, not 8) of the letter changes and camera moves. Corrected: the title crossed the dome; floor, lamps and front leaves popped in the camera move; the ground slid under the shaykh between s05 and s06 (now one camera).
+- Not listened to by the session: pronunciation, timbre and the cuts of the recitation are for the owner's ear.
+- To do after the final render: flashes on the camera moves (`trans.py`), number of frames, loudest point below -1 dB.
 
 ## Limits found in the engine (solved here, engine not touched)
 - `L.ghunna` closes the three threads in a point: a short ghunna looks like a leaf. Here `short()` draws the first half of longer threads.
