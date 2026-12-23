@@ -1,6 +1,6 @@
 # U5.L5 «الإِدْغَامُ بِغَيْرِ غُنَّةٍ»: the gate of the old city
 
-Phase 1 (story and stills), 2026-12-23. No voice, no video yet. Times are estimates (`draft_align.py`).
+Phase 1 (story and stills) approved by the owner 2026-12-23. **Phase 2 (video) in progress: see "Phase 2 log" at the end.**
 
 ## The rule in one sentence
 Before ل or ر the still noon (or the tanween) goes into the next letter **entirely**, body and ghunna: one letter is heard, doubled, with no nasal sound.
@@ -36,7 +36,7 @@ Outside nothing is left: no noon, no gold.
 | s04 | (silence) | on the wall «مِّن لَّدُنۡهُ», under it how it is read, «مِلَّدُنۡهُ» (p. 282) |
 | s05 | وكذلك التنوين قبل الراء | the round gate stands in the middle of the word: «غَفُورٞ» on the right, «حِيمٌ» on the left, the ra on the threshold |
 | s05 | يصير راء مشددة | the second damma comes off as a golden noon and flows into the ra; the ra takes the shadda |
-| s05 | وتذهب النون والغنة | shut and dark: the word is read straight across the gate, «غَفُورُ رَّ حِيمٌ», with a small «تُقْرَأُ» over it: this is how it is read (p. 282), not the writing of the Mushaf |
+| s05 | والنون وغنتها مدغمتان فيها | shut and dark: the word is read straight across the gate, «غَفُورُ رَّ حِيمٌ», with a small «تُقْرَأُ» over it: this is how it is read (p. 282), not the writing of the Mushaf |
 | s06-s07 | الكهف / القمر | the shaykh sits against the wall by the small gate of the lam, open and lit; when the reciter reaches the lam it shuts and goes dark |
 | s08-s09 | البقرة | the same with the small gate of the ra |
 | s10 | quiz | three gates open, an example over each. Answer: that of «فِتۡنَةٗ لَّهُمۡ» shuts and goes dark. That of «خَيۡرٗا يَرَهُۥ» shuts too but its threads stay outside, in «سَمِيعٌ عَلِيمٌ» the noon stays standing in the light |
@@ -74,7 +74,7 @@ L3 keeps noon and letter apart, L4 leaves gold on the water, L6 breathes light f
 Checked against the book: letters p. 280, examples and how they are read p. 282, tongue part and nasal part p. 285, signs pp. 288-289, mistake p. 306. All agree.
 Checked on quran.com, `text_qpc_hafs`: 18:2, 54:27, 2:147, 2:173, 99:7 «خَيۡرٗا يَرَهُۥ», 9:103 «سَمِيعٌ عَلِيمٌ», 13:37 «مِن وَلِيّٖ», 4:170 «خَيۡرٗا لَّكُمۡ». This edition has no pause sign after «رَّبِّكَ» in 2:147, the other one had «ۖ».
 
-## Doubts for the owner
+## Doubts for the owner (closed: lesson approved 2026-12-23; the coordinator applied the advised answers: 1 = the word of the book, «مُدْغَمَةٌ»; 2 = nothing here, U9.L2 is enough)
 1. The script says the noon and its ghunna «تَذْهَبُ» (go away); the book, p. 285, says the ghunna is «مُدْغَمَةٌ» (merged). Keep the simpler word or use the book's?
 2. «مَنۡۜ رَاقٖ» (75:27): Hafs reads it with sakt, so without idgham, though the noon is before a ra. The book has it only in the chapter of the waqf. One sentence here, or is U9.L2 enough?
 
@@ -101,3 +101,20 @@ None: wall, gates and street are drawn in `gate.py`; domes, palms, lanterns and 
 - By eye on full-size stills, because the tool does not see wall and gates: letters inside the door panel, words clear of battlements and star course.
 - Not checked: movement, camera moves and sound (phase 2). Word times and the times of the recitation are estimates.
 - The second quiz (s14) and the split of «يَرْمُلُونَ» (s02) are in `lesson.py` but not among the 12 stills.
+
+## Phase 2 log
+1. s05 and s15 say «مُدْغَمَتَانِ» in place of «تَذْهَبُ» (voice, screen, summary).
+2. Voice, **stopped 2026-12-23: daily limit reached** (`gemini-2.5-pro-tts`, 50 requests per day; the service said "retry in about 12 hours").
+   - Done, 13 of 17, in `audio/`: s01-s06, s08, s10 (n, x), s11, s12, s13, s14 n. Not listened to yet.
+   - **Missing, 4: s07 n, s09 n, s14 x, s15 n.** Same command: `cd audio && ~/lessons-venv/bin/python ../../tools/tts.py ../script.json` (skips the files already there).
+   - s05, s06, s10 n, s12, s14 n came from the fallback model `gemini-2.5-flash-preview-tts` (same voice, Orus), the others from pro: compare the timbre; if it differs, delete those five and make them again with pro.
+3. Recitation downloaded (al-Husary, everyayah.com, `audio/husary-*.mp3`). Times measured in the file (Whisper word times, checked against the loudness), seconds; **not yet in `lesson.py`**, which still has the estimates (`L.even`):
+   | Step | File | Take from - to | Words |
+   |---|---|---|---|
+   | s06 | 018002 | about 3.45 (quiet point before «بَأۡسٗا», to be checked) - end of the phrase 20.40 (no pause after «لَّدُنۡهُ», about 7.9) | Whisper: «بَأۡسٗا» 2.96 (loudness suggests about 3.7, check by ear), «شَدِيدٗا» 4.08, «مِّن» 5.86, «لَّدُنۡهُ» 6.80-7.90 |
+   | s07 | 054027 | .40 - 12.40 (goes on to the end of the verse) | «إِنَّا» .40, «مُرۡسِلُواْ» 1.74, «ٱلنَّاقَةِ» 3.28, «فِتۡنَةٗ» 5.16, «لَّهُمۡ» 6.66-8.02 |
+   | s08 | 002147 | 1.95 - 10.50 (whole verse) | «ٱلۡحَقُّ» 2.00, «مِن» 2.82, «رَّبِّكَ» 3.28-4.34 |
+   | s09 | 002173 | 37.85 - 44.45 (between two pauses) | «إِنَّ» 37.90, «ٱللَّهَ» 39.10, «غَفُورٞ» 40.50, «رَّحِيمٌ» 42.08-44.34 |
+   For s06 the whole phrase is 17 s on four words: decide between that and a fade after «لَّدُنۡهُ».
+
+**Next:** the 4 missing files; delete the draft `align.json` (estimates) and run `align.py`; real times in `recital()`; then movement strips, gaps at .5 s, render, checks, `review/`.
