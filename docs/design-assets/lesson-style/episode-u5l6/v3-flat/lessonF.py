@@ -55,7 +55,7 @@ def setup(E):
                 cv2.polylines(fg, [(np.stack([xx, yy], 1) * 8).astype(np.int32)], False, col, 7, cv2.LINE_AA, 3); cv2.circle(fg, (int(xx[-1]), int(yy[-1])), int(10 + 3 * math.sin(t * 14)), col, -1, cv2.LINE_AA)
 
     nar("s01", 1.6); nar("s02", .7, .9); nar("s03", .6); nar("s04", .5, 1.1); nar("s05", .6)
-    off, end = 5.39, 9.335; r["s05"] = t; AU.append((t, "audio/husary-027008.mp3", "voice", (off - .03, end))); TOTAL = t + end - off + 2.6
+    off, end = 5.39, 12.42; r["s05"] = t; AU.append((t, "audio/husary-027008.mp3", "voice", (off - .03, end))); TOTAL = t + end - off + 2.6
     M, B, C, R = [], [], [], []; TR = {k: Track.__new__(Track) for k in "MBCR"}; MM, BB, CC, RR = (TR[k] for k in "MBCR"); pl = lambda *i: Plate(*i)
     # every change of a letter tells what the voice is saying
     def stars(pts):
@@ -95,8 +95,9 @@ def setup(E):
     # up again, into the hall (E)
     c5 = S["s05"] - .1; R += [(c5, 2.1, pl(Im("reciter", 1490, 745, 760, breathe=.004)), BB)]; B += [(c5, 2.1, None, RR)]
     a_ = lambda x: x
-    V = Verse(["نُودِيَ", "أَنۢ", "بُورِكَ"], 205, 625, 385, r["s05"], off, [(5.39, 6.85), (6.86, 7.94), (7.95, 9.33)], [("<w><i>نُودِيَ</i></w> <w><i>أَ</i>نۢ</w> <w><i>بُورِكَ</i></w>", 7.15, 7.95), ("<w><i>نُودِيَ</i></w> <w><i>أَنۢ</i></w> <w>بُ<i>ورِكَ</i></w>", 7.93, 8.6)], (7.2, 7.95))
-    M += [(c5 + .5, 1.8, pl(stars([(1262, 792, 30)]))), (at("s05", 6) - .7, 1.6, pl(V))]
+    V = Verse(["نُودِيَ", "أَنۢ", "بُورِكَ"], 180, 690, 285, r["s05"], off, [(5.39, 6.85), (6.86, 7.94), (7.95, 9.33)], [("<w><i>نُودِيَ</i></w> <w><i>أَ</i>نۢ</w> <w><i>بُورِكَ</i></w>", 7.15, 7.95), ("<w><i>نُودِيَ</i></w> <w><i>أَنۢ</i></w> <w>بُ<i>ورِكَ</i></w>", 7.93, 8.6)], (7.2, 7.95))
+    V2 = Verse(["مَن", "فِي", "ٱلنَّارِ"], 180, 690, 612, r["s05"], off, [(9.36, 10.36), (10.37, 10.78), (10.79, 12.38)], [], None)   # the shaykh goes on to the end of the phrase: no cut
+    M += [(c5 + .5, 1.8, pl(stars([(1262, 792, 30)]))), (at("s05", 6) - .7, 1.6, pl(V, V2))]
     for k, L in zip("MBCR", (M, B, C, R)): Track.__init__(TR[k], k, *L)
     for t0, sp in SP: TR["M"].spins[round(t0, 3)] = sp
     TRS = [TR["R"], TR["M"], TR["B"]]
@@ -109,7 +110,9 @@ def setup(E):
             for sg, cx, a, b in ((1, 1290, 250, 235), (-1, 640, 345, 255)):
                 if sg == -1 and q <= 0: continue
                 X = 960 + (cx - 960) * q; A_, B_ = (430 + (a - 430) * q + w) * g, (270 + (b - 270) * q - w) * g; bubble(out, X, 425 + (1 - g) * 620 - up * (1 + .15 * sg) + 5 * math.sin(t + sg), max(A_, 5), max(B_, 5), 1.)
-        if r["s05"] - .3 < t: V.light(out, t)
+        q = ez((t - at("s05", 6) + .5) / 1.4)   # the hall grows quiet behind the verse
+        if q > 0: out *= 1 - .5 * q * np.exp(-(((E._g[1] - 690) / 520) ** 4 + ((E._g[0] - 450) / 330) ** 4))[..., None]
+        if r["s05"] - .3 < t: V.light(out, t); V2.light(out, t)
         gg = ez((t - hz) / .5) * (1 - ez((t - s3) / .5))   # "hidden, with ghunna": soft rings leave the meem
         if gg > .01:
             for j in range(3): p = ((t - hz) * .7 + j / 3) % 1; d = np.hypot(E._g[1] - 1230, E._g[0] - 420); out += np.clip(3.2 - np.abs(d - 150 - 330 * p), 0, 1)[..., None] * F((.30, .55, .62)) * gg * (1 - p) * .8
@@ -117,7 +120,7 @@ def setup(E):
         if g > .01:
             for j in range(3): p = ((t - k4) * .8 + j / 3) % 1; d = np.hypot(E._g[1] - 1240, E._g[0] - 490); out += np.clip(3.2 - np.abs(d - 150 - 400 * p), 0, 1)[..., None] * F((.30, .55, .62)) * g * .8 * (1 - p)
     def under(fg, t):
-        if r["s05"] < t: V.under(fg, t)
+        if r["s05"] < t: V.under(fg, t); V2.under(fg, t)
     import world as WD
     T = 2500; WL = WD.World(E, [(c2, 2.4, T, 0, 0), (c1, 2.2, T, 0, 0), (c3, 2.2, 0, 1050, 0), (c5, 2.4, 300, 0, 1500)])
     # where the camera is in the middle of each screen; objects are placed around it, layer by layer
@@ -143,7 +146,7 @@ def setup(E):
         m, rim, u = arches(.25, 105, 330, 800, None, None, 330); g = np.exp(-((WD.Y - 800) / 260) ** 2)[..., None]; out[:] = out * (1 - m) + (WD.OPEN + g * F((.05, .15, .16))) * m; out += rim * F((.18, .40, .46))
         m, rim, u = arches(.55, 420, 90, 860, None, None, 980, 60.); frame = 1 - m; k = (WD.Y < 860)[..., None] * frame; light = np.clip(1.4 - np.abs(np.abs(u) - 440) / 7, 0, 1)[None, :, None]; out[:] = out * (1 - k) + WD.COL * (1.25 - .35 * WD.Y[..., None] / E.H + .5 * light) * k; out += rim * F((.20, .48, .58))
         fl = np.clip(WD.Y - 858, 0, 1)[..., None]; f = np.maximum(WD.Y - 858, 0) / 222; stripe = np.clip(1.5 - np.abs(((f * 5.) ** .75) % 1 - .5) * 60 * np.maximum(f, .08), 0, 1); out[:] = out * (1 - fl) + (WD.FLOOR * (1.35 - .5 * np.clip(f, 0, 1))[..., None] + stripe[..., None] * F((.05, .14, .17))) * fl
-        for x, y, k in ((430, 250, .62), (1410, 250, .62), (920, 170, .5)): lantern(out, (x - (cx - xe) * .55), y, k, t)
+        for x, y, k in ((170, 250, .62), (1700, 230, .62), (1180, 150, .5)): lantern(out, (x - (cx - xe) * .55), y, k, t)
     def bg(t):
         cx, cy, h = WL.at(t); out = np.empty((E.H, E.W, 3), F); g = WD.Y / E.H; out[:] = (WD.SKY * (.62 + .62 * g)[..., None])
         if cy < 1000:
