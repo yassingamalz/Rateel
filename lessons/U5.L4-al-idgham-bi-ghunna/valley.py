@@ -18,21 +18,21 @@ def way(a, b, dx=0.):
     n = len(STREAM); return STREAM[int(a * (n - 1)):int(b * (n - 1)) + 1, :2]
 # what stands on the land: (sheet, element, X, Y of the foot, height[, "f"])
 THINGS = [("trees", 0, 3560, 40, 170), ("trees", 5, 3820, 60, 190), ("trees", 1, 4720, 70, 210), ("trees", 0, 4900, 60, 200), ("trees", 5, 5150, 90, 230), ("trees", 1, 3350, 60, 160), ("trees", 0, 3150, 50, 150),
- ("lake", 4, 4395, 215, 120), ("lake", 4, 4195, 240, 100, "f"), ("trees", 4, 4600, 260, 110), ("trees", 4, 3960, 290, 120), ("trees", 3, 3740, 420, 300), ("trees", 1, 5230, 520, 340), ("garden", 3, 4120, 430, 90), ("lake", 1, 4600, 520, 170),
- ("trees", 1, 200, 200, 230), ("trees", 0, 460, 190, 230), ("trees", 5, 820, 210, 240), ("trees", 0, 1010, 180, 200), ("trees", 3, 1330, 200, 230), ("trees", 1, 1650, 190, 230), ("trees", 0, 1880, 210, 240), ("trees", 5, 2220, 260, 260), ("trees", 1, 2560, 330, 300), ("trees", 0, 2760, 380, 290), ("trees", 4, 1500, 262, 90), ("trees", 4, 640, 268, 90), ("trees", 1, -60, 330, 280), ("trees", 0, -230, 420, 300),
- ("trees", 3, 3050, 700, 400), ("trees", 4, 2880, 860, 170), ("trees", 0, 3330, 640, 360), ("garden", 3, 3080, 930, 110), ("lake", 1, 2790, 1170, 230), ("lake", 4, 3420, 760, 90), ("garden", 2, 3700, 700, 130), ("trees", 4, 4250, 690, 150), ("garden", 3, 4520, 760, 100),
- ("lake", 1, 3010, 1720, 250, "f"), ("lake", 4, 3260, 1660, 130), ("garden", 3, 3460, 1540, 130), ("trees", 3, 3860, 1660, 420), ("trees", 1, 4250, 1700, 480), ("garden", 2, 3560, 1840, 170), ("trees", 4, 4640, 1560, 200), ("lake", 1, 5050, 1400, 260), ("trees", 0, 4760, 1800, 480),
- ("lake", 1, 3080, 2320, 270), ("garden", 3, 3330, 2140, 140), ("trees", 4, 3760, 2360, 230), ("garden", 3, 2960, 2700, 170), ("trees", 1, 4080, 2620, 620), ("trees", 0, 3560, 2760, 560),
- ("lake", 1, -190, 1900, 270), ("trees", 1, -420, 1700, 520), ("garden", 2, 40, 2560, 190), ("garden", 3, 560, 2700, 170), ("lake", 1, 1050, 2790, 270, "f"), ("lake", 4, 1420, 2860, 140), ("garden", 3, 1900, 2860, 170), ("lake", 1, 2330, 2770, 270), ("trees", 4, 2700, 2830, 260), ("trees", 3, -420, 2500, 620)]
-PADS = [("lake", 3, 420, 640, 90), ("lake", 3, 2260, 760, 110), ("lake", 0, 600, 560, 80), ("lake", 3, 2480, 2380, 170), ("lake", 0, 2240, 2500, 150), ("lake", 3, 250, 1500, 150), ("lake", 0, 120, 1700, 140)]   # flowers and small leaves on the water, near the banks only
-NEARS = [("lake", 1, 3560, 1290, 620), ("trees", 4, 5080, 1560, 520), ("lake", 1, 4850, 1500, 600, "f"), ("lake", 1, 980, 2560, 620), ("trees", 4, 2050, 2440, 440), ("lake", 1, 3400, 2720, 640, "f"), ("trees", 1, 5350, 620, 760), ("lake", 1, -250, 2420, 660)]
+ ("lake", 6, 4400, 225, 130), ("lake", 6, 4200, 250, 105, "f"), ("lake", 7, 4300, 178, 80), ("trees", 4, 4600, 260, 110), ("trees", 4, 3960, 290, 120), ("trees", 3, 3740, 420, 300), ("trees", 1, 5230, 520, 340), ("garden", 3, 4120, 430, 90), ("lake", 1, 4600, 520, 170),
+ ("trees", 1, 200, 200, 230), ("trees", 0, 460, 190, 230), ("trees", 5, 680, 210, 240), ("trees", 0, 850, 180, 200), ("trees", 3, 1930, 205, 230), ("trees", 0, 2080, 200, 220), ("trees", 5, 2220, 260, 260), ("trees", 1, 2560, 330, 300), ("trees", 0, 2760, 380, 290), ("trees", 4, 1500, 285, 70), ("trees", 4, 1060, 280, 70), ("trees", 1, -60, 330, 280), ("trees", 0, -230, 420, 300),
+ ("trees", 3, 3050, 700, 400), ("trees", 4, 2880, 860, 170), ("trees", 0, 3330, 640, 360), ("garden", 3, 3080, 930, 110), ("lake", 1, 2790, 1170, 230), ("lake", 6, 3420, 760, 90), ("garden", 2, 3360, 830, 130), ("trees", 4, 4760, 480, 130), ("garden", 3, 4520, 760, 100),
+ ("lake", 6, 3420, 1490, 130), ("garden", 3, 3680, 1430, 130), ("trees", 3, 3860, 1660, 420), ("trees", 1, 4250, 1700, 480), ("garden", 2, 3850, 2230, 170), ("trees", 4, 4640, 1560, 200), ("lake", 1, 5050, 1400, 260), ("trees", 0, 4760, 1800, 480),
+ ("lake", 1, 2700, 2650, 260), ("garden", 3, 3560, 2520, 140), ("trees", 4, 3960, 2420, 230), ("garden", 3, 2960, 2700, 170), ("trees", 1, 4080, 2620, 620), ("trees", 0, 3800, 2780, 560),
+ ("lake", 1, -190, 1900, 270), ("trees", 1, -420, 1700, 520), ("garden", 2, 40, 2560, 190), ("garden", 3, 560, 2700, 170), ("lake", 1, 1050, 2790, 270, "f"), ("lake", 7, 1420, 2860, 140), ("garden", 3, 1900, 2860, 170), ("lake", 1, 2330, 2770, 270), ("trees", 4, 2700, 2830, 260), ("trees", 3, -420, 2500, 620)]
+PADS = [("lake", 3, 420, 640, 90), ("lake", 3, 2260, 760, 110), ("lake", 0, 700, 720, 100), ("lake", 3, 1130, 2480, 150), ("lake", 0, 1360, 2560, 140), ("lake", 0, 40, 1800, 130), ("lake", 3, 300, 1960, 130)]   # flowers and small leaves on the water, near the banks only
+NEARS = [("trees", 4, 4560, 1450, 420), ("lake", 1, 1230, 2690, 520), ("trees", 4, 2060, 2760, 420), ("lake", 1, 5000, 420, 460, "f"), ("lake", 1, 720, 520, 420), ("lake", 1, 2000, 520, 380, "f")]   # soft leaves near the lens, always from below the edge
 
 class Valley:
     def __init__(s, E, stage, keys):
         """keys: (name, t0, X, Y, zoom, seconds of the move)"""
         s.E, s.L, s.k = E, stage, keys; s.moves = []; s.stops = [dict(name=n, kind="garden", t0=t0) for n, t0, *_ in keys]; s.first = {n: dict(kind="land") for n, *_ in keys}; s.at_ = {n: q for n, _, *q in keys}
         for (n, t0, x, y, z, d), p in zip(keys[1:], keys): s.moves.append((t0, d, n, (float(np.clip((x - p[2]) / 1500, -1, 1)), float(np.clip((y - p[3]) / 1000, -1, 1)))))
-        s.moves = [(0, 0, keys[0][0], (0, 0))] + s.moves; s.cam = types.SimpleNamespace(at=lambda t: s.see(t)[:2] + (0.,)); s.P = None; s.gold = lambda t: []; r = np.random.default_rng(8); s.st = r.random((110, 5)); s.gl = r.random((520, 4)); s.calmbox = []
+        s.moves = [(0, 0, keys[0][0], (0, 0))] + s.moves; s.cam = types.SimpleNamespace(at=lambda t: s.see(t)[:2] + (0.,)); s.P = None; s.gold = lambda t: []; r = np.random.default_rng(8); s.st = r.random((110, 5)); s.gl = r.random((520, 4)); s.calmbox, s.now = [], []   # now = (strength, box) of what the lesson has drawn in this frame
     def see(s, t):
         n, t0, x, y, z, *_ = s.k[0]
         for n, t0, X, Y, Z, d in s.k[1:]: e = ez((t - t0) / d); x, y, z = x + (X - x) * e, y + (Y - y) * e, z + (Z - z) * e
@@ -44,6 +44,8 @@ class Valley:
     # ------------------------------------------------------------ the picture
     def plane(s):
         if s.P is not None: return s.P
+        import hashlib, os; key = hashlib.md5(open(__file__, "rb").read()).hexdigest()[:10]; cache = f"cache/plane-{key}.npz"; os.makedirs("cache", exist_ok=True)
+        if os.path.exists(cache): q = np.load(cache); s.P, s.wm = q["P"], q["wm"]; return s.P
         E = s.E; out = np.zeros((PH, PW, 4), F); X = np.arange(PW, dtype=F) + X0; Y = np.arange(PH, dtype=F)[:, None] + Y0
         for j, (y, a, c) in enumerate(zip((40, 120, 240, 430, 690, 1010, 1420, 1920, 2560), (26, 20, 22, 26, 34, 40, 46, 50, 52), LAND)):   # terraces of meadow
             yy = y + a * (.6 * np.sin(X / (330 + 60 * j) + j * 2.1) + .4 * np.sin(X / (150 + 25 * j) + j)); d = Y - yy[None]; m = np.clip(d + .5, 0, 1)[..., None]; e = (np.clip(1.6 - np.abs(d - 3) / 2, 0, 1) * (.30 if j < 5 else .16) * (.5 + .5 * np.sin(X / 700 + j)[None]))[..., None]; col = c * (1 + .22 * np.exp(-np.maximum(d, 0) / 130))[..., None]; col = col * (1 - e) + WD.GOLD * e
@@ -59,9 +61,9 @@ class Valley:
         f = (np.clip(1.7 - np.abs(di - 4) / 1.6, 0, 1) * wm * .62)[..., None]; out[..., :3] = out[..., :3] * (1 - f) + WD.FOAM * f   # golden line of the shore
         for n, i, x, y, h, *o in sorted(THINGS + PADS, key=lambda q: q[3]):
             q = WD.tint(E, n, i, h, LAND[3], .34 if y < 420 else .16, 0, bool(o)); ax, ay = int(x - X0 - q.shape[1] / 2), int(y - Y0 - q.shape[0] + 8); 
-            if n != "lake" or i in (1, 4): cv2.ellipse(g := np.zeros((40, q.shape[1] + 40), F), (g.shape[1] // 2, 20), (int(q.shape[1] * .42), 12), 0, 0, 360, .34, -1, cv2.LINE_AA); s.over(out, np.dstack([g[..., None] * hx("#041A12"), g]), ax - 20, int(y - Y0) - 14)
+            if n != "lake" or i in (1, 6, 7): cv2.ellipse(g := np.zeros((40, q.shape[1] + 40), F), (g.shape[1] // 2, 20), (int(q.shape[1] * .42), 12), 0, 0, 360, .34, -1, cv2.LINE_AA); s.over(out, np.dstack([g[..., None] * hx("#041A12"), g]), ax - 20, int(y - Y0) - 14)
             s.over(out, q, ax, ay)
-        s.P = (np.clip(out, 0, 1) * 255).astype(np.uint8); return s.P
+        s.P = (np.clip(out, 0, 1) * 255).astype(np.uint8); s.wm = (wm > .9).astype(np.uint8); g = f"cache/tmp{os.getpid()}.npz"; np.savez(g, P=s.P, wm=s.wm); os.replace(g, cache); return s.P
     @staticmethod
     def over(cv, q, x, y):
         h, w = q.shape[:2]; a, b, c, d = max(0, x), max(0, y), min(cv.shape[1], x + w), min(cv.shape[0], y + h)
@@ -79,12 +81,13 @@ class Valley:
         else: out[:] = LAND[-1]
         M = F([[z, 0, 960 + (X0 - cx) * z], [0, z, 540 + (Y0 - cy) * z]]); x0, x1 = int((0 - 960) / z + cx - X0) - 3, int(960 / z + cx - X0) + 4; y0, y1 = int(-540 / z + cy - Y0) - 3, int(540 / z + cy - Y0) + 4; x0, y0 = max(0, x0), max(0, y0); M[:, 2] += M[:, :2] @ F([x0, y0]); crop = P[y0:max(y0 + 1, y1), x0:x1]
         v = cv2.warpAffine(crop, M, (W, H), flags=cv2.INTER_AREA if z < .7 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE if hy < -60 else cv2.BORDER_CONSTANT).astype(F) / 255; a = v[..., 3:]; out *= 1 - a; out += v[..., :3]
-        s.water(out, t, cx, cy, z); return out
+        return out
     def peaks(s, out, sh, base, hh, c, c2, sd, n):
         """mountains: flat, a dark side and a lit side"""
         r = np.random.default_rng(sd).random((n * 2, 4)); per = 2900
         for a, b, d, e in r:
-            x = (a * per - sh) % per - 480; h = hh * (.55 + .6 * b); w = h * (1.3 + .8 * d)
+            x = (a * per - sh) % per - 480; h = hh * (.55 + .6 * b) * (1 - .58 * math.exp(-((x - 990) / 330) ** 2));   # low in the middle: the moon has the sky behind it
+            w = h * (1.3 + .8 * d)
             top = (x + 20 * e, base - h); L, R = (x - w, base + 60), (x + w, base + 60); mid = [(x + .05 * w, base - h * .62), (x - .06 * w, base - h * .3), (x + .1 * w, base + 60)]
             for p, col in (((L, top, R), c), ((top, *mid, L), c2)): cv2.fillPoly(out, [(F(p) * 8).astype(np.int32)], tuple(float(v) for v in col), cv2.LINE_AA, 3)
     def water(s, out, t, cx, cy, z):
@@ -96,7 +99,7 @@ class Valley:
             x, y = 960 + (X - cx) * z, 540 + (Y - cy) * z
             if not (-60 < x < W + 60 and -20 < y < H + 20): continue
             i, j = int(Y - Y0), int(X - X0)
-            if s.wm[i, j] < .9 or s.wm[min(PH - 1, i + 30), j] < .9: continue
+            if not s.wm[i, j] or not s.wm[min(PH - 1, i + 30), j]: continue
             w = (16 + 46 * c) * (.45 + .55 * Y / 2400) * z; u = np.linspace(-1, 1, 14); v = 1.5 * z * (1 - u * u) + .3; yy = y + 3 * np.sin(u * 3 + t); cv2.fillPoly(A, [(np.vstack([np.stack([x + u * w, yy - v], 1), np.stack([x + u * w, yy + v], 1)[::-1]]) * 4).astype(np.int32)], .26 * q * s.quiet(x, y, t), cv2.LINE_AA, 3)
         n = len(STREAM); T = np.gradient(STREAM[:, :2], axis=0); T /= np.hypot(*T.T)[:, None]
         for a, b, c, d in s.gl[:150]:
@@ -109,7 +112,8 @@ class Valley:
         v = 1.
         for a, b, x0, y0, x1, y1 in s.calmbox:
             if a < t < b: g = max(x0 - x, x - x1, y0 - y, y - y1); v = min(v, 1 - ez((t - a) / .6) * (1 - ez((t - b + .6) / .6)) * (1 - ez((g - 30) / 60)))
-        return v
+        for a, x0, y0, x1, y1 in s.now: v = min(v, 1 - min(1., a) * (1 - ez((max(x0 - x, x - x1, y0 - y, y - y1) - 34) / 40)))
+        return min(v, s.L.calm(t, x - 40, y - 8, x + 40, y + 8)) if s.L is not None else v
     def front(s, out, t):
         cx, cy, z = s.see(t); ly = np.zeros((H, W, 4), F); a, b = s.see(t - .02), s.see(t + .02)
         for n, i, X, Y, h, *o in NEARS:
@@ -118,4 +122,8 @@ class Valley:
             q = WD._t[k]; x, y = 960 + (X - cx) * 1.45 * z - q.shape[1] / 2, 540 + (Y - cy) * 1.45 * z - q.shape[0] + 40
             if x > W or x + q.shape[1] < 0 or y > H or y + q.shape[0] < 0: continue
             sh = .02 * math.sin(t * 1.1 + X); q = cv2.warpAffine(q, F([[1, -sh, sh * q.shape[0]], [0, 1, 0]]), (q.shape[1], q.shape[0])); s.E.put_(ly, q, x, y)
-        ly = FO.smear(ly, (b[0] - a[0]) * 1.1, (b[1] - a[1]) * 1.1); out *= 1 - ly[..., 3:]; out += ly[..., :3]; FO.drift(out, lambda q: (s.see(q)[0], s.see(q)[1] * .5, 0.), t, False)
+        ly = FO.smear(ly, (b[0] - a[0]) * 1.1, (b[1] - a[1]) * 1.1); out *= 1 - ly[..., 3:]; out += ly[..., :3]; mv = min(1., math.hypot(b[0] - a[0], b[1] - a[1]) / 14.)
+        if mv > .03: o = out.copy(); FO.drift(o, lambda q: (s.see(q)[0], s.see(q)[1] * .5, 0.), t, False); k = ez(mv * 1.6); out *= 1 - k; out += o * k   # petals only while the camera travels: at rest nothing passes over the words
+    def strokes(s, out, fg, t):
+        """last of the `behind` functions: it knows where the words, leaves and stones of this frame are"""
+        s.water(out, t, *s.see(t)); s.now = []

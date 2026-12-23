@@ -34,11 +34,11 @@ A valley **seen from above, before dawn**: mountains, spring, stream with a ford
 | | موضوعنا اليوم | the gold runs down the stream, the camera follows it |
 | | الإدغام / بغنة | the moon has become the word on the water; «بِغُنَّةٍ» is born from it with the golden threads under it |
 | s02 | الإدخال | the word flows down to the mouth |
-| | حرف ساكن / بحرف متحرك | the noon with its sukoon in the stream; the meem on the lake, with rings |
+| | حرف ساكن / بحرف متحرك | the noon with its sukoon in the stream, no rings: it is still; the meem on the lake, with rings: it moves |
 | | يصيران حرفا واحدا | the noon flows into the meem, one letter is left |
 | | مشددا | the shadda appears on it |
 | s03 | النون الساكنة أو التنوين | the noon, then the tanween, in the stream |
-| | يرملون، ستة | six letters spread on the lake, each with its ring |
+| | يرملون، ستة | six letters spread on the lake, each with a small ring at its foot |
 | s04 | بغنة في أحرف ينمو | four come together into «يَنْمُو», gold, threads on the water under them |
 | | بلا غنة في اللام والراء | the other two stay aside, no gold on their water (their lesson is the next one) |
 | s05 | نصفان | the noon: pale body, golden dot |
@@ -53,12 +53,12 @@ A valley **seen from above, before dawn**: mountains, spring, stream with a ford
 | | تتتابع حركتا التنوين | the two strokes of the tanween, one above the other, become one after the other |
 | | شدد الحرف التالي: كامل | «مِن مَّالٍۢ»: the letter with its shadda in gold |
 | | وإلا فناقص | «مِن وَلِىٍّۢ»: the letter without shadda in gold |
-| s10 | في أي مثال | three lily leaves; on the right one the water turns gold and a flower opens |
+| s10 | في أي مثال | three lily leaves; on the right one golden rings and a flower that opens |
 | s11 | في كلمة واحدة، أربع كلمات | four stones in the ford, a whole word on each: noon and waw/ya are on the same stone, the water goes around and nothing enters |
 | s12 | تظهر النون | the noon stands whole on the bank, the waw lies on the lake: the shore stays between them |
 | s13 | استمع (68:1) | the verse beside the shaykh, noon in mint |
 | s14 | أكمل ما تكون، المرتبة الأولى | four brooks of ghunna come out of the bank; the first, the longest, lights up |
-| | من غير غنة | «مِن وَلِىٍّۢ» in coral on water without gold, then the threads come back |
+| | من غير غنة | «مِن وَلِىٍّۢ» in coral on water without gold |
 | s15 | كيف تدغم | three leaves in a triangle; on the right one the threads of gold |
 | s16 | أولا ... رابعا | the common closing (stars, moon), above the lake that still has the gold on it |
 
@@ -90,3 +90,21 @@ Checked, no change:
 ## Doubts for the owner
 1. **s13, the recording does not show the rule.** Al-Husary (`068001.mp3`) stops for about 2 seconds after «نٓ» (3.4-5.5 s of the file), so the izhar *when joining* is not heard. Of 16 recordings of 68:1 measured, only Ibrahim al-Akhdar's has no silence there (seen in the sound level, **not listened to**). Choices: (a) take s13 out, s12 already says it; (b) that reciter, after listening, and his name in the text; (c) keep al-Husary and say that he stops here. Proposal: (a), it also shortens the lesson.
 2. **Length.** 16 steps, see "Time" below. Proposals, none applied: take out s13; join s05 and s06 (the noon's two halves and how it is read are one picture); in s14 leave only the first degree, the four are taught elsewhere.
+
+## Time
+About 4:50 with estimated word times (203 s of voice, 3 recitations, 2 quizzes). U5.L6 is 4:10.
+
+## Proposed signs and proposals for the shared files
+- **Rings on the water = the letter moves (mutaharrik); no rings = it is still (sakin).** Water places only.
+- **Gold that stays on the water after the letter has gone in = idgham with ghunna**: the same three threads, along a curved way. `kit.ghunna` draws only straight ones: `threads()` in `lesson.py` can go into the engine.
+- **The font and quran.com's codes** (`mushaf()` in `lesson.py`): two strokes + U+06ED/U+06E2 is the successive tanween, but `hafs.woff2` draws there the small meem of the iqlab; U+0652 is drawn as a circle instead of the head of a khaa. Same text, other codes: U+0657, U+065E, U+0656, U+06E1. Worth putting into `Stage.job`.
+- Also not in the font: «،» and «ں»; a lone «ي» has no dots (here «يـ»).
+- The common closing: lines 106 px apart come nearer than 14 px when marks meet; here `L.YS` is a little wider.
+- `engine/places.py` has one frame for the lake (from the side): `valley.py` replaces `L.world` without touching the engine. It keeps its picture in `cache/` (made in about 20 s the first time).
+
+## Checks (2026-12-23)
+- `check_gaps.py` on the whole lesson, step 1.9 s, with threads, rings, leaves and stones declared to it: nothing nearer than 14 px (0 to look at in all four parts).
+- All the stills of `story/` and one for nearly every other step looked at. Not checked: movement, sound, real word times (phase 2). The word times inside the three recitations are estimates, to be taken from the recordings in phase 2.
+
+## Images wished for
+None: everything new (valley, mountains, leaves, stones, drop) is drawn in code; the plants and the shaykh are the shared sheets.
