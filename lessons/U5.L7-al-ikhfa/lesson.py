@@ -12,8 +12,8 @@ def win(t, a, b, d0=.6, d1=.6): return ez((t - a) / d0) * (1 - ez((t - b) / d1))
 def setup(E):
     L = Stage(E, drift=1.5); at, tx, pl, S, M, B, C, X = L.at, L.tx, L.pl, L.S, L.M, L.B, L.C, L.X; GOLD, CREAM, MINT, CORAL = L.GOLD, L.CREAM, L.MINT, L.CORAL
     # ------------------------------------------------------------ 1. the clock
-    L.nar("s01", 1.8, .9); L.nar("s02", .9, 1.2); L.nar("s03", .5, 1.4); L.nar("s04", .9, .6); L.nar("s05", .3, 1.4); L.nar("s06", .9, 1.6); L.nar("s07", .7, 1.6); L.nar("s08", .9, 1.6)
-    L.nar("s09", 1., .4); r9 = L.recite("s09", "084019", 0., 8., .8); L.nar("s10", .5, .4); r10 = L.recite("s10", "092003", 0., 8.5, .9); a11, b11 = L.quiz("s11"); L.nar("s12", 1., .4); r12 = L.recite("s12", "088012", 0., 6.5, .9); L.nar("s13", 1., 1.6); L.nar("s14", .6, 1.6); a15, b15 = L.quiz("s15"); L.nar("s16", 1.1, 4.4)
+    L.nar("s01", 1.8, .9); L.nar("s02", .9, 1.2); L.nar("s03", .5, 1.4); L.nar("s04", .9, .6); L.nar("s05", .3, 1.4); L.nar("s06", .9, 1.6); L.nar("s07", .7, 2.2); L.nar("s08", .9, 1.6)
+    L.nar("s09", 1., .4); r9 = L.recite("s09", "084019", .35, 7.0, .8); L.nar("s10", .5, .4); r10 = L.recite("s10", "092003", .30, 6.6, .9); a11, b11 = L.quiz("s11"); L.nar("s12", 1., .4); r12 = L.recite("s12", "088012", .45, 6.4, .9); L.nar("s13", 1., 1.6); L.nar("s14", .6, 1.6); a15, b15 = L.quiz("s15"); L.nar("s16", 1.1, 4.4)
     c = {k: S[k] - .1 for k in S}
     # ------------------------------------------------------------ 2. the way
     bare = dict(front=[], gap=[]); town = dict(front=[], gap=[], far=[("city0", 3, 150, 120), ("trees0", 5, 420, 90)], near=[("trees0", 4, 70, 120), ("trees", 4, 420, 110)], mid=[("city0", 4, 250, 170), ("city0", 1, 600, 170), ("trees", 1, 440, 130)])
@@ -166,28 +166,31 @@ def setup(E):
     WL.hall = room
     bx, by = L.shaykh("hall", 590, 760, w=580, flip=True, page=(c["s09"] + 1.6, c["s11"]))
     # ------------------------------------------------------------ 7. the letters
+    class Slide(E.Tx):
+        """a letter that goes, whole, behind the wood (front() draws the wood over it) and comes back: seg = (second, seconds, 1 behind | 0 in front). It never turns into another letter: behind the wood its body is no more seen, a light is"""
+        def __init__(s, id, x, y, bx, by, seg): super().__init__(id, x, y, GOLD); s.p = (x, y, bx, by); s.seg = seg
+        def draw(s, cv, t):
+            u = v = 0.
+            for a, d, k in s.seg: u += (k - u) * ez((t - a) / d); v += (k - v) * (ez((t - a - d * .72) / .55) if k else ez((t - a) / .4))
+            if v > .99: return
+            x, y, bx, by = s.p; s.x, s.y = x + (bx - x) * u, y + (by - y) * u
+            if v < .01: return super().draw(cv, t)
+            q = np.zeros((H, W, 4), F); super().draw(q, t); cv += q * (1 - v)
+    slide = lambda html, size, x, y, bx, by, *seg: pl(Slide(L.job(html, size), x, y, bx, by, seg))
+    sx, sy = 350, 425; hide2, back3, hide3 = at("s02", "بَيْنَ") - .1, at("s03", "فِي") - .5, at("s03", "فَيُعْدَمُ") - .2
     M += [(0, 0, pl(L.moon(960, 420, 135))), (at("s01", "الإِخْفَاءُ") - .7, 1.5, pl(tx("الإِخْفَاءُ", 330, 900, 380, GOLD)))]
-    M += [(c["s02"] + .35, 1.9, pl(tx("الإِخْفَاءُ", 210, 365, 230, GOLD))), (at("s02", "نُطْقٌ") - .3, 1.3, pl(tx("نۡ", 400, 1650, 380, GOLD)))]
-    B += [(at("s02", "السَّتْرُ") - .5, 1.1, pl(tx("السَّتْرُ", 220, 365, 500)), L.MM), (at("s02", "نُطْقٌ") - .3, 1.3, None, L.MM)]
-    ox, oy = 1000 + 290, 0
-    sx, sy = 350, 425
-    B += [(at("s02", "وَالإِدْغَامِ") + .1, 1.3, pl(tx("ص", 430, sx, sy)), L.MM)]
-    def lit(key):   # the light exactly in the cut-out of the plaque
-        def f(t): pw, ph = main().plaque; ox_, oy_ = opxy(); return plq(pw, ph, key)[1], (ox_ - pw / 2, oy_ - ph / 2)
-        return L.sh(f)
-    M += [(at("s02", "الإِظْهَارِ") - .1, 1.6, pl(lit("ص")))]
-    # s03: again in front, whole; then the body goes, the light stays
-    M += [(at("s03", "فِي") - .3, 1.4, pl(tx("نۡ", 400, 1650, 430, GOLD)))]; B += [(at("s03", "فِي") - .3, 1.2, None, L.MM)]
-    M += [(at("s03", "فَيُعْدَمُ") - .4, 1.5, pl(lit("ص")))]; B += [(at("s03", "فَيُعْدَمُ") + .2, 1.3, pl(tx("ص", 430, sx, sy)), L.MM)]
+    M += [(c["s02"] + .35, 1.9, pl(tx("الإِخْفَاءُ", 210, 365, 230, GOLD))), (at("s02", "نُطْقٌ") - .3, 1.3, slide("نۡ", 400, 1650, 430, 1110, 400, (hide2, 1.6, 1), (back3, 1.3, 0), (hide3, 1.6, 1)))]
+    dot = lambda n, x, y: E.Track(n, (0, 0, pl(L.stars([(x, y, 22)]))))   # where a text is born when the letter before it stays behind the wood
+    B += [(at("s02", "السَّتْرُ") - .5, 1.1, pl(tx("السَّتْرُ", 220, 365, 500)), L.MM), (at("s02", "بِصِفَةٍ") - .3, 1.3, pl(tx("ص", 430, sx, sy)))]
     # s04-05: the light goes behind the great window; the verse of al-Jamzuri below
     ba = [L.job(" ".join(f"<w>{w}</w>" for w in h_.split()), 100) for h_ in BAYT]; tb = at("s05", "وَهُوَ"); wt = lambda i, n: [(at("s05", i + j), at("s05", i + j) + .55) for j in range(n)]
-    B += [(c["s04"] + .1, 1.6, None, L.MM)]; M += [(c["s04"] + 1.75, 1.2, pl(tx("خَمْسَةَ عَشَرَ حَرْفًا", 130, 960, 880, GOLD)))]
+    B += [(c["s04"] + .1, 1.6, None, dot("q4", 960, 1050))]; M += [(c["s04"] + 1.75, 1.2, pl(tx("خَمْسَةَ عَشَرَ حَرْفًا", 130, 960, 880, GOLD)), dot("o4", 960, 1050))]
     M += [(tb - .6, 1.2, pl(E.Tx(ba[0], 960, 836, CREAM, words=wt(1, 8)), E.Tx(ba[1], 960, 966, CREAM, words=wt(9, 7))))]
     # s06: noon and tanween go behind the same window; the same light goes to one example of each
     n6, t6, h6 = at("s06", "وَالنُّونُ"), at("s06", "وَالتَّنْوِينُ"), at("s06", "حُكْمُهُمَا")
-    M += [(c["s06"] + .5, 1.6, pl(tx("نۡ", 340, 1650, 250, GOLD)))]; B += [(t6 - .5, 1.1, pl(tx("ـٞ", 340, 1650, 680, GOLD)), L.MM)]
+    M += [(c["s06"] + .5, 1.6, slide("نۡ", 340, 1650, 250, 1110, 390, (h6 - .1, 1.5, 1)))]; B += [(t6 - .5, 1.1, slide("ـٞ", 340, 1650, 680, 1110, 420, (h6 - .1, 1.5, 1)), L.MM)]
     ex = [("مِن قَبۡلُ", "<i>مِ</i>ن <i>قَبۡلُ</i>", 250), ("شَيۡءٖ قَدِيرٞ", "<i>شَيۡ</i>ءٖ <i>قَدِيرٞ</i>", 600), ("عَيۡنٞ جَارِيَةٞ", "<i>عَيۡ</i>نٞ <i>جَارِيَةٞ</i>", 600)]
-    M += [(h6 - .1, 1.5, pl(tx(ex[0][0], 158, 350, 250), tx(ex[0][1], 158, 350, 250, MINT)))]; B += [(h6 - .1, 1.5, pl(tx(ex[1][0], 158, 350, 500), tx(ex[1][1], 158, 350, 500, MINT)))]
+    M += [(h6 + 1.4, 1.4, pl(tx(ex[0][0], 158, 350, 250), tx(ex[0][1], 158, 350, 250, MINT)), dot("o6", 640, 240))]; B += [(h6 + 1.4, 1.4, pl(tx(ex[1][0], 158, 350, 500), tx(ex[1][1], 158, 350, 500, MINT)), dot("p6", 680, 480))]
     # s07: the next letter first; the mouth is already there
     n7 = at("s07", "وَعِنْدَ"); q7 = at("s07", "إِلَّا") - .1
     M += [(n7 - .2, 1.4, pl(tx("ت", 430, 330, 420))), (q7, 1.2, pl(tx("ق", 430, 330, 400)))]; B += [(n7 - .2, 1.4, None, L.MM)]
@@ -198,9 +201,10 @@ def setup(E):
     # s09, s10, s12: the shaykh
     def fo(ws, marks, *tt): return [("<w>" + "</w> <w>".join(marks) + "</w>", *tt)]
     i_ = lambda w: f"<i>{w}</i>"; w9, w10, w12 = Q["84:19"], Q["92:3"], Q["88:12"]; VX = 1360
-    s9, s10, s12 = L.even(w9, .2, 6.6), L.even(w10, .2, 7.2), L.even(w12, .2, 5.6)
-    V9 = L.verse(w9, 146, VX, 330, r9, 0., s9, fo(w9, [i_(w9[0]), i_(w9[1]), "<i>عَ</i>ن", i_(w9[3])], s9[2][0], s9[3][0]) + fo(w9, [i_(w9[0]), i_(w9[1]), i_(w9[2]), "طَ<i>بَقٖ</i>"], s9[2][0] + .5, s9[3][0] + .8), (s9[2][0], s9[3][0]), until=c["s09"] + 1e3); V9_end = at("s10", "وَهٰذِهِ") - .3
-    V10 = L.verse(w10, 136, VX, 330, r10, 0., s10, fo(w10, [i_(w10[0]), i_(w10[1]), i_(w10[2]), "<i>وَٱلۡأُ</i>نثَ<i>ىٰٓ</i>"], s10[3][0] + .4, s10[3][1])); V12 = L.verse(w12, 170, VX, 330, r12, 0., s12, fo(w12, [i_(w12[0]), "<i>عَيۡ</i>نٞ", i_(w12[2])], s12[1][0] + .4, s12[2][0]) + fo(w12, [i_(w12[0]), i_(w12[1]), "جَ<i>ارِيَةٞ</i>"], s12[1][0] + .9, s12[2][0] + .8), (s12[1][0] + .5, s12[2][0]))
+    # seconds of the recording, read on its energy: the hidden noon sounds 4.78-5.62, 4.86-5.56, 3.45-4.22
+    s9 = [(.45, 2.92), (2.93, 4.20), (4.21, 5.66), (5.67, 6.55)]; s10 = [(.40, 1.26), (1.27, 2.30), (2.31, 3.62), (3.63, 6.25)]; s12 = [(.56, 1.92), (1.93, 4.22), (4.23, 5.85)]
+    V9 = L.verse(w9, 146, VX, 330, r9, .35, s9, fo(w9, [i_(w9[0]), i_(w9[1]), "<i>عَ</i>ن", i_(w9[3])], 4.78, 5.66) + fo(w9, [i_(w9[0]), i_(w9[1]), i_(w9[2]), "طَ<i>بَقٖ</i>"], 5.62, 6.5), (4.78, 5.62), until=c["s09"] + 1e3); V9_end = at("s10", "وَهٰذِهِ") - .3
+    V10 = L.verse(w10, 136, VX, 330, r10, .30, s10, fo(w10, [i_(w10[0]), i_(w10[1]), i_(w10[2]), "<i>وَٱلۡأُ</i>نثَ<i>ىٰٓ</i>"], 4.86, 5.9)); V12 = L.verse(w12, 170, VX, 330, r12, .45, s12, fo(w12, [i_(w12[0]), "<i>عَيۡ</i>نٞ", i_(w12[2])], 3.45, 4.22) + fo(w12, [i_(w12[0]), i_(w12[1]), "جَ<i>ارِيَةٞ</i>"], 4.22, 5.0), (3.45, 4.22))
     L.verses[0] = (V9, r9, V9.end + 1.2)
     B += [(c["s09"] + .1, 1.6, None, L.MM)]; M += [(c["s09"] + .4, 2., pl(L.stars([(694, 700, 30)]))), (at("s09", "سُورَةِ") - .5, 1.5, pl(V9)), (V9_end, 1.5, pl(V10)), (c["s11"] + .5, 1.8, pl(tx("فِي أَيِّ كَلِمَةٍ تُفَخَّمُ الْغُنَّةُ<q>؟</q>", 104, 960, 112))), (c["s12"] + .5, 1.8, pl(L.stars([(694, 700, 30)]))), (at("s12", "مُخْفًى") - .3, 1.5, pl(V12))]
     # s13: the sukoon falls; the two signs of the tanween move one after the other
@@ -231,7 +235,7 @@ def setup(E):
             fx, fy = fanxy(); A = (fx - 60, fy + 30)
             threads(out, t, A, (sx + 190, sy - 90), win(t, g2 - .2, at("s03", "فِي") - .6, .4, .4), ez((t - g2 + .2) / 1.4), thick=5); threads(out, t, A, (sx + 190, sy - 90), win(t, g3 - 1.2, c["s04"] - .1, .4, .3), ez((t - g3 + 1.2) / 1.4), thick=5)
             threads(out, t, (1790, 178), (1500, 178), win(t, at("s03", "وَالْغُنَّةُ") - .5, at("s03", "فَيُعْدَمُ") - .5, .4, .4), ez((t - at("s03", "وَالْغُنَّةُ") + .5) / 1.))
-            k6 = win(t, h6 + .5, n7 - .5, .4, .4); threads(out, t, A, (620, 230), k6, ez((t - h6 - .5) / 1.)); threads(out, t, (A[0] + 10, A[1] + 90), (665, 470), k6, ez((t - h6 - .5) / 1.2), wide=26)
+            k6 = win(t, h6 + .9, n7 - .5, .4, .4); threads(out, t, A, (620, 230), k6, ez((t - h6 - .9) / 1.)); threads(out, t, (A[0] + 10, A[1] + 90), (665, 470), k6, ez((t - h6 - .9) / 1.2), wide=26)
             tn, tm = at("s07", "غُنَّةٍ"), at("s07", "وَصُوَيْتٍ"); threads(out, t, A, (540, 330), win(t, tn - .3, c["s08"] - .1, .4, .3), ez((t - tn + .3) / 1.4)); mx, my = opxy(); breath(out, t, (mx - 190, my + 40), (570, 510), win(t, tm - .2, at("s07", "الْقَافِ") + .7, .4, .3), ez((t - tm + .2) / 1.1))
         if c["s08"] < t < c["s09"] + 2:
             ka, kb = at("s08", "مُفَخَّمًا"), at("s08", "وَمُرَقَّقًا"); threads(out, t, (1270, 330), (770, 330), win(t, ka - .1, c["s09"] - .1, .4, .3), ez((t - ka + .1) / 1.4), wide=62, thick=11, wave=13); threads(out, t, (1360 - 30, 830), (830, 830), win(t, kb - .1, c["s09"] - .1, .4, .3), ez((t - kb + .1) / 1.4), wide=17, thick=2.6, wave=9)
