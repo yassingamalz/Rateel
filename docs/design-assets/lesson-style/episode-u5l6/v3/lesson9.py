@@ -104,6 +104,10 @@ def setup(E):
         x, y = E._g[1][::2, ::2], E._g[0][::2, ::2]; u, v = (x - cx) / a, (y - cy) / b; r2 = np.sqrt(u * u + v * v); e = np.clip((1 - r2) * min(a, b) / 3, 0, 1); rim = e * np.clip(r2, 0, 1) ** 7; hi = np.exp(-(((u + .48) * .8 + (v + .55) * .6) / .10) ** 2 - (((u + .48) * -.6 + (v + .55) * .8) / .26) ** 2) * e; lo = np.exp(-((u - .45) / .22) ** 2 - ((v - .62) / .12) ** 2) * e; g = rim * (.75 + .25 * np.sin(u * 3 + v * 4)) + .05 * e
         o = g[..., None] * F((.46, .62, .42)) + (hi * .55)[..., None] * F((.9, 1., .92)) + (lo * .35)[..., None] * F((.45, .8, .9)); out += cv2.resize(o, (E.W, E.H)) * k
     def light(out, fg, t):
+        if bt < t < ba + .7:   # the boat on the water: dark reflection, light of its lantern
+            q = 1 - ez((t - ba) / .7); x, y = bx(t), 800; g0, g1 = E._g[0] - y, E._g[1] - x + 5 * np.sin(E._g[0] / 7 + t * 3); m = np.clip(1.2 - np.abs(g1) / (235 - np.clip(g0, 0, 60) * 1.4), 0, 1) * np.clip((g0 + 14) / 10, 0, 1) * np.exp(-np.maximum(g0, 0) / 42); out *= 1 - (.55 * q * m)[..., None]
+            k = np.exp(-(g1 / 34) ** 2) * np.clip(g0 / 12, 0, 1) * np.exp(-np.maximum(g0, 0) / 95) * (.55 + .45 * np.sin(E._g[0] / 5.5 - t * 4)); out += (.5 * q * k)[..., None] * F((.35, .72, .95))
+            h = np.exp(-((E._g[1] - x) ** 2 + (E._g[0] - 575) ** 2) / 130. ** 2); out += (.30 * q * h)[..., None] * F((.20, .55, .80))
         t3 = S["s04"] - .1   # one word inside one bubble; two words: the bubble divides
         if one - .2 < t < t3 + 1.6:
             g = ez((t - one + .2) / 1.3); q = ez((t - two) / 1.2); up = ez((t - t3) / 1.6) * 1100; w = 10 * math.sin(t * 1.9)

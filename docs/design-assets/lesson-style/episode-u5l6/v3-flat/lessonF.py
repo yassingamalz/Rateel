@@ -104,6 +104,10 @@ def setup(E):
     CAM = [(0, 0, "A", (0, 0)), (c1, 2.1, "B", (0, 1)), (c2, 2.2, "C", (1, 0)), (c3, 2.1, "D", (0, 1)), (c5, 2.3, "E", (0, -1))]
     def bubble(out, *a): flatbub(out, *a)
     def light(out, fg, t):
+        if bt < t < ba + .7:   # the boat on the water: dark reflection, light of its lantern
+            q = 1 - ez((t - ba) / .7); x, y = bx(t), 800; g0, g1 = E._g[0] - y, E._g[1] - x + 5 * np.sin(E._g[0] / 7 + t * 3); m = np.clip(1.2 - np.abs(g1) / (235 - np.clip(g0, 0, 60) * 1.4), 0, 1) * np.clip((g0 + 14) / 10, 0, 1) * np.exp(-np.maximum(g0, 0) / 42); out *= 1 - (.55 * q * m)[..., None]
+            k = np.exp(-(g1 / 34) ** 2) * np.clip(g0 / 12, 0, 1) * np.exp(-np.maximum(g0, 0) / 95) * (.55 + .45 * np.sin(E._g[0] / 5.5 - t * 4)); out += (.5 * q * k)[..., None] * F((.35, .72, .95))
+            h = np.exp(-((E._g[1] - x) ** 2 + (E._g[0] - 575) ** 2) / 130. ** 2); out += (.30 * q * h)[..., None] * F((.20, .55, .80))
         t3 = S["s04"] - .1   # one word inside one bubble; two words: the bubble divides
         if one - .2 < t < t3 + 1.6:
             g = ez((t - one + .2) / 1.3); q = ez((t - two) / 1.2); up = ez((t - t3) / 1.6) * 1100; w = 10 * math.sin(t * 1.9)

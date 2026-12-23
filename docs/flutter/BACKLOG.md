@@ -439,9 +439,9 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [x] U5.L6 «الإِقْلَابُ» all-morph v1: owner's review (2026-12-23, style kept).
 - [x] U5.L6 v2 sample: owner's review (2026-12-23, world kept, letters to be flat).
 - [ ] U5.L6 v3: owner's ok on the s01-s05 sample, then s06-s15 with the same method (narration already recorded for the renamed steps); then update `docs/design/LESSON-STYLE.md` with the morph rules.
-- [ ] U5.L6 video B (flat world, `episode-u5l6/v3-flat/`): generate the missing elements (hall, garden, sea, shell, boat), render, check, send; the owner then chooses between A and B.
+- [ ] U5.L6: owner chooses between video A (painted world) and video B (flat, anime light), then s06-s15 in the chosen world.
 - [ ] U5.L6 s06-s15 and every other lesson: choose recitation excerpts with the rule «about 2 seconds or 2 words more, to the end of a phrase», voice only, the text on screen does not change (owner, 2026-12-23).
-- [ ] U5.L6: repaint the boat in the style of the world with ChatGPT (usage limit reached on 2026-12-23, the present one is cut from a flat sheet).
+- [ ] U5.L6: if the owner wants, replace the elements drawn in code (boat, sea, garden, lanterns, shell) with ChatGPT images.
 - [ ] Rename «الْقَلْب» to «الإِقْلَاب» in the app's lesson data and the other lesson scripts too (owner's decision 2026-12-23).
 - [ ] Apply the U6.L1 motion pipeline (pose drawings + RIFE) and the word timing to U0.L2 and the next episodes.
 - [ ] U0.L2 v2: remove the grey highlighter box behind words on paper (visible on the lawḥ).
