@@ -145,7 +145,7 @@ class Places:
         if cy < 900: s.cam.front(ly, cx, cy - h if cy < 1 else cy, s.FL, t)
         if cy > 200 and h < 900: s.cam.front(ly, cx, cy - h, s.SFL, t)
         ly = FO.smear(ly, (d_[0] - c_[0]) * 1.9 * .75, ((d_[1] - d_[2]) - (c_[1] - c_[2])) * 1.5 * .75); out *= 1 - ly[..., 3:]; out += ly[..., :3]   # near things: always soft, streaked while the camera moves
-        if h < 1200: FO.drift(out, s.cam.at, t, cy > 560)
+        if h < 1200: FO.drift(out, s.cam.at, t, cy > 560, s.L.calm)
         for t0, d, down in s.dives:   # a rush of bubbles through the surface
             if t0 < t < t0 + d:
                 p = ez((t - t0) / d); G = 4 * p * (1 - p)
