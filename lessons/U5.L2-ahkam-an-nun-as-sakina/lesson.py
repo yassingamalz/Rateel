@@ -91,7 +91,7 @@ def setup(E):
     names = ("الإِظْهَارُ", "الإِدْغَامُ", "الإِقْلَابُ", "الإِخْفَاءُ"); o8 = [at("s08", w) - .1 for w in ("الإِظْهَارُ", "وَالإِدْغَامُ", "وَالإِقْلَابُ", "وَالإِخْفَاءُ")]
     for i, n in enumerate(names): L.label(f"n{i}", n, 88)
     YN, YP, SP = 222, 440, 256; BU = 374   # names, letters at the end of the paths, their size, centre of the bush
-    PN, PL = (XI[0] + 92, XI[1], XI[2] + 98, BU), (XI[0] - 88, XI[1], XI[2] - 62, 150); LY = (YP - 58, YP + 34, YP - 12, YP + 34)   # where the noon and the letter stay
+    PN, PL = (XI[0] + 92, XI[1] + 84, XI[2] + 98, BU), (XI[0] - 88, XI[1] - 74, XI[2] - 62, 150); LY = (YP - 58, YP + 34, YP - 12, YP + 34)   # where the noon and the letter stay
     # ------------------------------------------------------------ s10 - s13: a letter comes, lights its lantern, opens its path
     rows = (list("ءهعحغخ"), ["يـ", *"رملون"], ["ب"], list("صذثكجشقسدطزفتضظ")); pick = "حلبف"; YR = 96
     rx = [[960 + ((len(q) - 1) / 2 - j) * (150 if len(q) < 10 else 114) for j in range(len(q))] for q in rows]; ry = lambda c: YR - (18 if c in "حعغخجي" else 6 if c in "رمولنقصضزسش" else 0)

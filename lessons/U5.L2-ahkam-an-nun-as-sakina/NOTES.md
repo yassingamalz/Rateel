@@ -105,11 +105,13 @@ Movement has not been watched as video, only as stills.
 - `L.closing` takes the label names `p0`..`p3` and `bk`: a lesson that uses them gets the wrong text, with no warning.
 - `L.ghunna` is not seen by `check_gaps.py`.
 
-## Phase 2: where the work stopped (2026-12-23, unfinished)
+## Phase 2 (started 2026-12-23): movement done, voice to be made again
 Story approved by the owner; open questions = the advised answers.
-- **Voice**: all 19 pieces are in `audio/`, none missing. The voice service fell back to its second model for part of them: first model (pro) s07-n, s10-n, s17-n; second (flash) s06-n, s06-x, s08-n, s09-n, s11-n, s12-n, s13-n, s14-n, s15-n, s15-x, s16-n; s01-s05 not known (the log was cut). The timbre may differ: listen before the final render. No more calls until the coordinator gives the turn.
+- **Voice**: all 19 pieces are in `audio/`, none missing. The voice service fell back to its second model for part of them: first model (pro) s07-n, s10-n, s17-n; second (flash) s06-n, s06-x, s08-n, s09-n, s11-n, s12-n, s13-n, s14-n, s15-n, s15-x, s16-n; s01-s05 not known (the log was cut). The owner hears the difference and wants the first model only. No more calls until the coordinator gives the turn.
 - **Word times**: `align.json` is real (`tools/align.py`, then `align_fix.py` here: words after a pause were marked up to .6 s early). A new voice piece needs both again.
 - **Checked on the spectrum**: every word with tanween (s03, s05) ends with the nasal sound of the noon.
 - **Recitation**: 2:256 from 25.86 to 30.2 s, 27:8 from 6.90 to 23.6 s (end of the aya), word times read on the spectrum.
-- **Movement**: looked at 9-37 s; corrected after it, not looked at again: the end of «بَيْتٌ» when the voice stops (25 s), the start of the second «بَيْتٍ» (s03). Still to look at: everything from 38 s on.
-- **To do**: merge `origin/lessons`, rest of the movement, `check_gaps.py` at .5 s, preview, `review/`. The stills in `story/` are the approved ones, made with the estimated times.
+- **Movement**: every change of a letter, every camera move and both verses looked at in strips of frames (6 for each change). Corrected: the second «بَيْتٍ» started with the first; the word overlapped itself when the voice stops; in the idgham the noon stood on the lam for a second (now it stops beside it, then goes in); in the mistake ف crossed ب and the noon crossed ل; the spark of 27:8 crossed another name; a post leaving the screen (178.9 s) stopped the render.
+- **Camera moves** (`tools/trans.py`): no flashes. **`check_gaps.py` at .5 s**: only the words in two colours (52-67 s) and names leaving with the camera (178-179 s, 209.5 s).
+- **Clock**: everything is tied to words (`at`) except the words of s05, taken by number (`at("s05", 3)`), because written and spoken form are recognised as the same word. The recitation has its own seconds of the file.
+- **To do**: one voice only, the first model (16 pieces to make again: all but s07-n, s10-n, s17-n), then `tools/align.py`, `align_fix.py`, movement again, final render. The stills in `story/` are the approved ones.
