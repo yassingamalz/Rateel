@@ -127,4 +127,6 @@ None: wall, gates and street are drawn in `gate.py`; domes, palms, lanterns and 
 
 9. `review/`: 4 sheets, one frame a second of the preview (4:21, estimated times for s07, s09, s14 x, s15), all looked at: no new fault.
 
+10. s11 after the coordinator's look: the examples «مِن وَلِيّٖ» / «مِن رَّبِّكَ» are now as large as the others, on a line of their own under the rule (not beside it: «بِلَا غُنَّةٍ مِن رَّبِّكَ» would read as one sentence); the two gates are a little lower (`review/s11-new.jpg`; `review/sheet-3.jpg` still shows the old s11). `check_gaps.py` at .5 s on the whole lesson: only words that move with the camera.
+
 **Next:** wait for the turn of the voice (9 requests, pro).

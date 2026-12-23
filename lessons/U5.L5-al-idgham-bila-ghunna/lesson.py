@@ -23,7 +23,7 @@ def setup(E):
     low = dict(front=[], gap=[], near=[]); sky = dict(low, mid=[("city0", 0, 330, 400), ("city0", 4, 1640, 330), ("city", 2, 1200, 420), ("trees", 2, 700, 330)])
     L.route(("city", 0, dict(hour="dusk", dress=dict(sky, front=[("trees", 2, -40, 1150, 1230)]))), ("city2", c["s02"], dict(dress=sky)), ("city3", c["s03"], dict(hour="night", dress=low)), ("city4", c["s04"], dict(dress=low, hour="deep")), ("city5", c["s05"], dict(dress=low)),
             ("city6", c["s06"], dict(dress=low, hour="night")), ("city7", c["s08"], dict(dress=low)), ("city8", c["s10"], dict(dress=sky, hour="dusk")), ("city9", c["s11"], dict(dress=low, hour="night")), ("city10", c["s12"], dict(dress=low)), ("city11", c["s13"], dict(dress=low, hour="deep")), ("city12", c["s14"], dict(dress=sky, hour="night")), ("city13", c["s15"], dict(dress=dict(sky, far=[], mid=[("city0", 4, 1720, 330), ("trees", 2, 1490, 330)], front=[("trees", 2, 3700, 1150, 1230)]), hour="dusk")))
-    TOP = dict(city=660, city2=650, city3=275, city4=250, city5=215, city6=118, city7=118, city8=690, city9=420, city10=330, city11=200, city12=690, city13=720)
+    TOP = dict(city=660, city2=650, city3=275, city4=250, city5=215, city6=118, city7=118, city8=690, city9=470, city10=330, city11=200, city12=690, city13=720)
     walls = {n: (*G.wall(y, i + 1), L.spot(n, 960, 0)) for i, (n, y) in enumerate(TOP.items())}; gates = []; notes = []
     def gate(place, x, w, h, kind, op=None, li=None, lamps=None, **k):
         g = G.Gate(E, L.spot(place, x, B0), w, h, kind, **k); g.x, g.place = x, place; g.op = op or (lambda t: 0.); g.li = li or g.op; g.lamps = lamps or g.li; g.y = B0 - g.panel; gates.append(g); return g
@@ -70,7 +70,7 @@ def setup(E):
     w1, h1 = 380, 455; t1 = at("s01", "وَسَهْلًا"); tz = at("s01", "غُنَّةٍ") + 1.2
     g1 = gate("city", 960, w1, h1, "lam", keys(0., (t1 - .9, 1.7, 1.), (tz - .4, 1.9, 0.)), keys(0., (t1 + .5, 1., 1.), (tz + .2, 1.1, 0.)))
     ax, ay = G.arch("lam", w1 * .52, h1 * .60); lane = L.poly(lambda t: [np.stack([960 + ax, B0 - h1 * .10 - ay], 1)])
-    M += [(0, 0, pl(L.moon(960, 165, 105))), (t1 - .3, 1.8, pl(lane)), (at("s01", "الإِدْغَامِ") - .6, 1.3, pl(tx("الإِدْغَامُ", 220, 960, 135))), (at("s01", "بِغَيْرِ") - .5, 1.1, pl(tx("الإِدْغَامُ بِغَيْرِ غُنَّةٍ", 170, 960, 135)))]
+    M += [(0, 0, pl(L.moon(960, 165, 105))), (t1 - .3, 1.8, pl(lane)), (at("s01", "الإِدْغَامِ") - .6, 1.3, pl(tx("الإِدْغَامُ", 200, 960, 138))), (at("s01", "بِغَيْرِ") - .5, 1.1, pl(tx("الإِدْغَامُ بِغَيْرِ غُنَّةٍ", 170, 960, 135)))]
     # ------------------------------------------------------------ s02: six letters; two of them have a gate of their own
     ts = at("s02", "بِغُنَّةٍ") - .5; tl = at("s02", "وَحَرْفَانِ") - .3; P2 = "city2"
     gl, gr = [gate(P2, x, 300, 500, k, side=.28, up=.24, lit=False) for x, k in ((790, "lam"), (265, "ra"))]
@@ -138,10 +138,10 @@ def setup(E):
     thread(lambda out, fg, t: L.ghunna(out, t, (1720, 862), (1300, 862), ez((t - ty) / .4) * (1 - ez((t - c["s11"]) / .3)), cl((t - ty) / .9), 26, 4.8, 12))
     # ------------------------------------------------------------ s11: the difference
     P9 = "city9"; k9 = at("s11", "مُدْغَمٌ"); y9 = at("s11", "فَتَبْقَى"); n9 = at("s11", "وَتُدْغَمُ"); D9 = c["s12"] + 3
-    gw = gate(P9, 1450, 400, 540, "plain", keys(1., (k9 - .1, 1.9, 0.)), None, keys(1., (k9 + .5, 1., 0.), (y9 - .2, .6, 1.)), side=.34, up=.24); gn = gate(P9, 470, 400, 540, "ra", keys(1., (k9 - .1, 1.9, 0.)), None, keys(1., (k9 + .5, 1., 0.)), side=.34, up=.24)
-    B += [(c["s11"] + .05, 0, pl(on("وَ", 255, P9, 1450, gw.y - 34, mid=1)))]; C += [(c["s11"] + .05, 0, pl(on("رَ", 285, P9, 470, gn.y, mid=1))), (k9 + 1.25, .8, pl(on("رَّ", 295, P9, 470, gn.y, mid=1)))]
-    z = c["s11"]; M += [(z + .3, 2., pl(tx("نۡ", 260, 960, 640, GOLD))), (k9 - .9, 1.3, None, L.BB)]; X += [(z + 2.6, .8, pl(tx("نۡ", 260, 960, 640, GOLD)), L.MM), (k9 - .9, 1.3, None, L.CC)]; D = c["s12"]
-    note("n9a", "بِغُنَّةٍ", 130, P9, 1450, 118, y9 + .6, D9, GOLD); note("n9b", "بِلَا غُنَّةٍ", 130, P9, 470, 118, n9 + .3, D9); note("n9c", "مِن وَلِيّٖ", 60, P9, 1450, 984, y9 + 1.6, D9); note("n9d", "مِن رَّبِّكَ", 60, P9, 470, 984, n9 + 1.2, D9)
+    gw = gate(P9, 1450, 340, 440, "plain", keys(1., (k9 - .1, 1.9, 0.)), None, keys(1., (k9 + .5, 1., 0.), (y9 - .2, .6, 1.)), side=.34, up=.24); gn = gate(P9, 470, 340, 440, "ra", keys(1., (k9 - .1, 1.9, 0.)), None, keys(1., (k9 + .5, 1., 0.)), side=.34, up=.24)
+    B += [(c["s11"] + .05, 0, pl(on("وَ", 205, P9, 1450, gw.y - 28, mid=1)))]; C += [(c["s11"] + .05, 0, pl(on("رَ", 230, P9, 470, gn.y, mid=1))), (k9 + 1.25, .8, pl(on("رَّ", 238, P9, 470, gn.y, mid=1)))]
+    z = c["s11"]; M += [(z + .3, 2., pl(tx("نۡ", 260, 960, 685, GOLD))), (k9 - .9, 1.3, None, L.BB)]; X += [(z + 2.6, .8, pl(tx("نۡ", 260, 960, 685, GOLD)), L.MM), (k9 - .9, 1.3, None, L.CC)]; D = c["s12"]
+    note("n9a", "بِغُنَّةٍ", 106, P9, 1450, 98, y9 + .6, D9, GOLD); note("n9b", "بِلَا غُنَّةٍ", 106, P9, 470, 98, n9 + .3, D9); note("n9c", "مِن وَلِيّٖ", 126, P9, 1450, 250, y9 + 1.6, D9); note("n9d", "مِن رَّبِّكَ", 126, P9, 470, 250, n9 + 1.2, D9)
     thread(lambda out, fg, t: L.ghunna(out, t, (1850, 852), (1050, 852), ez((t - y9 + .2) / .5) * (1 - ez((t - D) / .3)), cl((t - y9 + .2) / 2.2), 30, 5.6, 14))
     # ------------------------------------------------------------ s12: how the Mushaf shows it
     P10 = "city10"; g10 = gate(P10, 960, 400, 560, "lam", side=.30, up=.24); tj, tt, td = at("s12", "تَجْرِيدُ"), at("s12", "تَتَابُعُ"), at("s12", "تَشْدِيدِ"); D10 = c["s13"] + 3; j = c["s12"] + .05
