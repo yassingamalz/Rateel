@@ -449,3 +449,4 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] U0.L2 v2: remove the grey highlighter box behind words on paper (visible on the lawḥ).
 - [ ] U5.L6: after the owner confirms the focus/shell sample, render the whole video B with `episode-u5l6/v5-focus/`; the hinge closing is in video A too (done).
 - [ ] `docs/design/LESSON-STYLE.md`: add the rule «movement tells the lesson» (word heard / thing seen table before animating), selective focus and motion trails, once the owner confirms U5.L6 video B.
+- [ ] Screen 07: quiz stops in the video (`ask` / `resume` times per quiz, native quiz page on our own last frame, then jump to the explanation); the page today stops only at section ends. Verify the YouTube rules about covering the player. After the owner confirms (DECISIONS 2026-12-23).
