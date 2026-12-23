@@ -7,7 +7,7 @@ Talk to the owner in **Italian**; write docs in English. Read this file, then `U
 ## Where we are (2026-12-23)
 - **U5.L6 «الإِقْلَابُ» is complete, 4:10, in two looks** with the same story, voice and times:
   **B flat** ("è fantastica", with the owner's corrections of 2026-12-23) and **A painted** (as delivered, without those corrections).
-- B is proposed as the **sample for every lesson**; the owner has not said it in so many words yet: ask before a batch.
+- B is proposed as the **sample for every lesson**; not confirmed: **the owner will say so** ("quando confermo te la dico io"), do not keep asking and do not start a batch before.
 - The next lesson is the owner's choice. Suggested: the neighbours of U5.L6 (U5.L3, U5.L4, U5.L5, U5.L7), because letters, places and signs are the same.
 - Not built yet: the stop for the quiz inside the app (see "Quizzes").
 
