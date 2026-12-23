@@ -57,3 +57,52 @@ A dark wooden window at night; the noon is not there; an opening in the shape of
 | s15 | على أي هيئة يكون الفم | three small windows; the right one shines |
 | s16 | أولًا ... رابعًا | four stars; the window of the picture to remember lights up below |
 | | بارك الله فيك | the stars are again the moon |
+
+## The four tests of STORY-RULES
+- **Without sound:** the noon is in front of the window; it goes behind; its place is empty; the window lights up in the shape of the next letter; threads reach that letter. One understands "not seen, still there, already going towards the next". With qaf the shutter closes and only the upper light goes on.
+- **Take it away:** the empty opening before the letter (the mouth must be ready first), the shutter (qaf, kaf), the width of the threads (weight), the falling sukoon (sign) each carry one point of the book. The passing petals carried nothing and looked like vowel signs over the words: they now pass only while the camera moves.
+- **Right meaning:** the next letter stays outside, whole, without shadda: not a merging (U5.L4, U5.L5). The noon does not turn over (U5.L6). The threads of heavy and light ghunna have the same length: the weight changes, not the time. Point to confirm: see Doubts 1.
+- **Beauty after:** the windows are the explanation, not a decoration.
+
+## Why it does not look like its neighbours
+U5.L6 hides inside an object that closes, under water; here nothing closes over the letter: a house, wood, and light that takes a shape. U5.L3: letter in front, whole; here behind. U5.L5: a gate that lets no light out; here the light always comes out (the shutter closes only the mouth, the fan stays lit). No fountain, no paths, no lamps as answers, no stream. New: opening from inside a dark room, houses close up, the room of the shaykh with the light on the floor.
+Shared on purpose: moon, colours, threads, mint letters, golden line, shaykh, stars, the garden trees.
+
+## Corrections to the script (`script.json`)
+| Step | Was | Now | Source |
+|---|---|---|---|
+| s16 | two «!» | removed | owner's rule |
+| s08, s13 | «مِّن دُونِ» | «مِن دُونِ» | book pp. 303-304; quran.com 21:98. The shadda of the meem comes from the word before, and confuses where the rule says "no shadda" |
+| s06 | «كِرَامًۭا كَـٰتِبِينَ» | «شَىْءٍۢ قَدِيرٌۭ» | book pp. 296-299; quran.com 2:20. Same next letter (qaf) as «مِن قَبْلُ» |
+| s09 | 84:19 from the 2nd word | the whole verse | choice, see Doubts 3 |
+
+Checked and right: definition (p. 260), the verse of al-Jamzuri and its 15 first letters (p. 295), noon in two parts (p. 300), the three things to do and the صُوَيْت except before qaf and kaf (p. 301), heavy / light (p. 303), sign (pp. 304-305), mistakes (p. 306), degrees (pp. 308-309). All the Qur'an words were compared with quran.com: 17:33, 80:2, 2:25, 78:14, 88:12, 2:20, 84:19, 92:3, 6:24, 2:44, 21:98.
+On screen some phrases are shorter than the voice (quiz questions, third line of the summary).
+
+## Doubts for the owner
+1. The opening has the shape of the next letter because it is the mouth, already ready there (p. 301). Could somebody understand that the noon *becomes* that letter?
+2. Closed shutter for qaf and kaf = no breath from the mouth, the ghunna from the nose goes on (pp. 301-302). Is it right said this way?
+3. 84:19 heard whole instead of from «طَبَقًا».
+
+## Proposed signs (for SIGNS.md)
+| Idea | Sign |
+|---|---|
+| heavy / light ghunna | the same three threads, wide / thin, **of equal length** |
+| the two ways of the sound | fan above, always open = nose; opening below = mouth |
+| breath from the mouth (صُوَيْت) | one thin dotted cream thread |
+| a mark of writing that is taken off | it falls to the ground |
+
+## Notes for the coordinator (engine)
+- **quran.com's text cannot go straight into our font**: for the "following" tanween it uses U+06ED / U+06E2, which `hafs.woff2` draws as a small meem, i.e. the sign of **iqlab**. `hafs()` in `lesson.py` changes the signs (ًۭ→ٗ, ٌۭ→ٞ, ٍۢ→ٖ, ْ→ۡ), not the text. Every lesson with tanween needs it: proposal, put it in `kit.py`.
+- The Arabic comma «،» is drawn by the font as an ornament: no commas in texts on screen.
+- `FO.drift` (petals) passes over still texts and looks like a vowel sign; here it is switched off when the camera is still, from `lesson.py`.
+- Coming back to a place, things drawn close up are displaced by the slow drift: solved with `off=1.5 * seconds`.
+- `txt/`, `stills/`, `quiz.json` of new lessons are not covered by a `.gitignore`.
+
+## Images wished for
+None: everything is drawn in `mash.py` or comes from the existing sheets.
+
+## Checks (2026-12-23)
+- `check_gaps.py`, whole lesson, one moment every 2 s: **0 to look at**. Windows, wall edges and answers are measured too (`L.probe`).
+- The 12 stills looked at one by one. Word times are estimates (draft): the real voice will move them. Camera moves and changes in motion are **not** checked yet (phase 2).
+- Stills at seconds: 4, 39.2, 45.6, 62.3, 77, 91.9, 95.7, 107.5, 125.8, 155, 192.2, 264.
