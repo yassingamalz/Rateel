@@ -108,3 +108,17 @@ About 4:50 with estimated word times (203 s of voice, 3 recitations, 2 quizzes).
 
 ## Images wished for
 None: everything new (valley, mountains, leaves, stones, drop) is drawn in code; the plants and the shaykh are the shared sheets.
+
+# Phase 2 (video), started 2026-12-23
+The coordinator reported the owner's approval on 2026-12-23 (`AGENTS-PLAN.md`, State); questions not answered one by one = the advised answer:
+- s13 (listening to 68:1) taken out of `script.json`, its recording removed; s12 stays.
+- s05 and s06 are one step, `s05-nisfan`, with the pictures of both (`transform` in the script holds the words of the old s06). New sentence: «فَتُقْرَأُ النُّونُ هُنَا يَاءً تُصَاحِبُهَا الْغُنَّةُ، فَإِذَا وَصَلْتَ إِلَى الْحَرْفِ الْمُدْغَمِ فِيهِ انْقَطَعَتْ».
+- s14 has only the first degree: «فِي الْمَرْتَبَةِ الأُولَى» taken out too, because no other degree is shown.
+- The golden drop as the dot of the noon stays. Read through after the cuts: no sentence points to something removed.
+- Step ids are not renumbered: there is no s06 and no s13.
+
+## Where it stopped: the daily limit of the voice (20:0x UTC, about 12 hours to wait)
+- Voice made: 13 of 16 pieces. With the pro model: s01, s04, s10-x, s11, s12, s14, s15-n, s15-x, s16. With the flash model (fallback of `tts.py`, after a limit per minute): s02, s03, s05, s07. **To hear: whether the two models sound like the same voice.**
+- **Missing: `s08-listen-baqara-n`, `s09-alama-n`, `s10-quiz-mithal-n`.** `cd audio && python3 ../../tools/tts.py ../script.json` makes only the missing ones.
+- `align.json`: real times of 12 pieces; `align.py` adds s04 and the missing three. The same run wrote «فَتَظْهَرُ» for «فَتُظْهَرُ» in s12: to hear.
+- **`lesson.py` is still the one of phase 1**: it asks for s06 and s13, so it does not run with the new script. To do: clock, route, s05/s06 on one clock, s13 out, s14 with one brook; then the word times inside the two recitations, the strips of the movement, render, checks.
