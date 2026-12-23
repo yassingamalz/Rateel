@@ -171,7 +171,7 @@ def setup(E):
                 if lab == "7": nozzle(out, x)
                 if i == ok: FT.jet(out, L, x, y0, (y0 - QC - QR * 1.2 - 22) * ez((t - tb - .2) / 1.1), t, k, .75)
                 FT.drop(out, L, x, QC, QR, t, k, hot, dim); L.say(out, "abc"[i] + lab, x, QC + 44, k * (1 - .42 * dim), G if hot > .5 else CR)
-                if lab == "11": L.say(out, "abc"[i] + "11+", x, QC + 44, k * on(t, s11[i] - .1, t0, .35), MI if i == ok else G)
+                if lab == "11": L.say(out, "abc"[i] + "11+", x, QC + 44, k * on(t, s11[i] - .1, t0, .35), CR if i == ok else G)
         if ck - .6 < t < q11 + .8: k = 1 - ez((t - q11) / .5); FT.palm(out, L, 960, FY - 4, max(0, FY - 4 - max(foot(nn, t), foot(mm, t)) - 26) * cu(t), CX, t, k)
         if m12 + 1.5 < t < h13 + 1.2:   # s12
             k = 1 - ez((t - h13) / .7)
@@ -181,7 +181,7 @@ def setup(E):
             k = on(t, h13 + .3, m14, .8)
             for g, (gx, z, _) in enumerate(TS):
                 lit = ez((t - sp[g] + .3) / .5); z = 1 + (z - 1) * ez((t - h13 - .3) / 1.4)
-                for i in range(4): x = gx + (150 - 100 * i) * 1.; nozzle(out, x); FT.jet(out, L, x, FT.POOL_Y, LH[i] * z * .98, t, k * (.5 + .5 * lit), .5, water=.6)
+                for i in range(4): x = gx + (150 - 100 * i) * 1.; nozzle(out, x); FT.jet(out, L, x, FT.POOL_Y, LH[i] * z * .98, t, k * (.68 + .32 * lit), .5, water=.6)
                 L.say(out, f"sp{g}", gx - 10, FT.POOL_Y - LH[0] * z - 78, k * lit)
         if m14 + 1.2 < t < m15 + .6:   # s14: the sound shakes
             b_ = bad(t); u = ez((t - m14 - 1.5) / 1.2) * (1 - ez((t - m15 + .1) / .5)); hh = max(0, FY - 4 - foot(n14, t) - 34); FT.spray(out, L, F14, FY - 4, hh * u, t, .9)
