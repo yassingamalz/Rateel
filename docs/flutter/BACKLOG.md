@@ -447,3 +447,4 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] Rename «الْقَلْب» to «الإِقْلَاب» in the app's lesson data and the other lesson scripts too (owner's decision 2026-12-23).
 - [ ] Apply the U6.L1 motion pipeline (pose drawings + RIFE) and the word timing to U0.L2 and the next episodes.
 - [ ] U0.L2 v2: remove the grey highlighter box behind words on paper (visible on the lawḥ).
+- [ ] U5.L6: after the owner confirms the focus/shell sample, render the whole video B with `episode-u5l6/v5-focus/`; put the hinge closing into video A too.
