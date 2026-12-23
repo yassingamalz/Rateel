@@ -1,17 +1,35 @@
-# U0.L0: the introduction of the course (proposal, waiting for the owner)
-Asked by the owner on 2026-12-23: an introduction to the app and to the idea, in the style of the lessons (look B); the very first video. About 1:30.
-**Picture to remember:** one golden thread of light leaves the word «رَتِّلْ», crosses the places of the course in one single route without cuts, and ends at the door of the first lesson.
-No quiz, no rule. Places: only those already drawn (city, garden, lake, sea, hall).
+# U0.L0: the introduction of the course (map of islands; pictures wait for the owner's yes)
+Asked by the owner on 2026-12-23: an introduction to the app and to the idea, in the style of the lessons (look B); the very first video. About 1:30. No quiz, no rule.
+**Owner, 2026-12-23:** the thread of light comes out **like the map of a game: islands (or rocks) from one to the next, each a territory of tajweed**.
+**Picture to remember:** the night sea with 13 islands, one for each unit; the light goes from stone to stone and wakes them one by one.
+`islands.py` = the map (`Map(E, T).draw(out, (x, y, zoom), t, p)`, p = how far the light has come, 0-12); `story.py` = the pictures in `story/`. The islands sit where the course goes: bottom right first, then as a snake to the mountain of memorising, top left.
+Proposed to the owner, not decided: the same map for 3-4 seconds at the start of every lesson, on the island of its unit.
 
-| # | Voice | Picture |
+| Island | Unit | What stands on it |
 |---|---|---|
-| 1 | al-Husary, 73:4: وَرَتِّلِ ٱلۡقُرۡءَانَ تَرۡتِيلًا (words from quran.com) | night, moon; the words light up as he reads; «رَتِّلِ» stays and becomes the name «رَتِّلْ» |
-| 2 | أَهْلًا وَسَهْلًا بِكَ فِي «رَتِّلْ». هُنَا نَتَعَلَّمُ مَعًا كَيْفَ نَقْرَأُ الْقُرْآنَ قِرَاءَةً صَحِيحَةً. | the thread of light leaves the name and goes down to the city |
-| 3 | نَبْدَأُ بِالْحَرْفِ: مِنْ أَيْنَ يَخْرُجُ، وَكَيْفَ نَنْطِقُهُ. | garden: letters open like flowers; one passes through the head in section |
-| 4 | ثُمَّ نَتَعَلَّمُ الأَحْكَامَ: مَتَى تَظْهَرُ النُّونُ، وَمَتَى تَخْتَفِي، وَمَتَى نَمُدُّ الصَّوْتَ. | lake and sea: the noon clear, then hidden; an alif grows long on the water |
-| 5 | وَبَعْدَهَا نَعْرِفُ أَيْنَ نَقِفُ، وَمِنْ أَيْنَ نَبْدَأُ، وَكَيْفَ كُتِبَ الْمُصْحَفُ، وَمَا يُعِينُنَا عَلَى الْحِفْظِ. | a road with lanterns: the light stops, starts again, then opens a Mushaf |
-| 6 | فِي كُلِّ دَرْسٍ: صُورَةٌ تُوَضِّحُ الْقَاعِدَةَ، وَآيَاتٌ بِصَوْتِ الشَّيْخِ الْحُصَرِيِّ، وَأَسْئِلَةٌ قَصِيرَةٌ. | hall, the shaykh; three lights: picture, verse, question |
-| 7 | نَقْرَأُ بِرِوَايَةِ حَفْصٍ عَنْ عَاصِمٍ. خُذْ وَقْتَكَ، وَأَعِدِ الدَّرْسَ مَتَى شِئْتَ. | the whole route seen from above, with the 13 stops lit one by one |
-| 8 | هَيَّا نَبْدَأُ، بِسْمِ اللَّهِ. | the thread reaches a door, the door opens: the first lesson |
+| 0 | introductions | mosque |
+| 1 | letters | pen, ink, the letter dad |
+| 2 | places of articulation | springs |
+| 3 | qualities | garden |
+| 4 | mistakes | bridge with a stone to mend |
+| 5 | noon and meem | pool, the noon |
+| 6 | madd | long dunes, the alif with its sign |
+| 7 | vowels and two sukoons | three stones |
+| 8 | various | village with lanterns |
+| 9 | waqf and ibtida | gate |
+| 10 | hamzas and alifs | minarets, the hamza |
+| 11 | writing of the Mushaf | open Mushaf |
+| 12 | memorising | mountain with its path |
+
+| Picture | Voice |
+|---|---|
+| 1 | al-Husary, 73:4 وَرَتِّلِ ٱلۡقُرۡءَانَ تَرۡتِيلًا (quran.com) |
+| 2 | أَهْلًا وَسَهْلًا بِكَ فِي «رَتِّلْ». هُنَا نَتَعَلَّمُ مَعًا كَيْفَ نَقْرَأُ الْقُرْآنَ قِرَاءَةً صَحِيحَةً. |
+| 3 (islands 1-4) | نَبْدَأُ بِالْحَرْفِ: مِنْ أَيْنَ يَخْرُجُ، وَكَيْفَ نَنْطِقُهُ. |
+| 4, 5 (islands 5-8) | ثُمَّ نَتَعَلَّمُ الأَحْكَامَ: مَتَى تَظْهَرُ النُّونُ، وَمَتَى تَخْتَفِي، وَمَتَى نَمُدُّ الصَّوْتَ. |
+| 6 (islands 9-12) | وَبَعْدَهَا نَعْرِفُ أَيْنَ نَقِفُ، وَمِنْ أَيْنَ نَبْدَأُ، وَكَيْفَ كُتِبَ الْمُصْحَفُ، وَمَا يُعِينُنَا عَلَى الْحِفْظِ. |
+| 7 | فِي كُلِّ دَرْسٍ: صُورَةٌ تُوَضِّحُ الْقَاعِدَةَ، وَآيَاتٌ بِصَوْتِ الشَّيْخِ الْحُصَرِيِّ، وَأَسْئِلَةٌ قَصِيرَةٌ. |
+| 8 | نَقْرَأُ بِرِوَايَةِ حَفْصٍ عَنْ عَاصِمٍ. خُذْ وَقْتَكَ، وَأَعِدِ الدَّرْسَ مَتَى شِئْتَ. |
+| 9 | هَيَّا نَبْدَأُ، بِسْمِ اللَّهِ. |
 
 Voice: 7 pieces.
