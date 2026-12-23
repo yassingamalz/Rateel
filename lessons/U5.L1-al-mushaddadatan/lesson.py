@@ -145,7 +145,7 @@ def setup(E):
     def on(t, a, b, d0=.6, d1=.5): return ez((t - a) / d0) * (1 - ez((t - b) / d1))
     def behind(out, fg, t):
         if t < d0 + 1.2:   # s02: the nose
-            k = on(t, g3 - .2, d0 - .1, 1., .6); ln = 1 - .42 * (.5 - .5 * math.cos((t - g4) * 2.2)) if t > g4 else 1.
+            k = on(t, g3 - .2, m3 - .35, 1., .6); ln = 1 - .42 * (.5 - .5 * math.cos((t - g4) * 2.2)) if t > g4 else 1.
             PF.head(out, L, 1335, 372, t, k, ez((t - g3 - .5) / .8), ez((t - g3 - .5) / 1.6), (1315 - 340 * ln, 385))
         if d0 - .6 < t < e0 + .6:   # s03: the drops
             FT.branch(out, L, BRY, t, on(t, d0 - .5, f1 + .5, 1., 1.2), (DXR, DXL))
@@ -192,7 +192,7 @@ def setup(E):
         k = on(t, lines[0][1] + .2, mb + .2, 1.2, .9)   # s15: the picture comes back
         if k > .01: FT.jet(out, L, F15, FY - 4, max(0, FY - 4 - foot(last, t) - 24) * k, t, 1., .95)
     def over(fg, t):
-        L.say(fg, "khay", 620, 625, on(t, g3 + .8, d0 - .2), wipe=cl((t - at("s02", "صَوْتٌ") + .1) / 1.8)); L.say(fg, "sak", DXR, 660, on(t, ds - .2, f1 - .1, .5, .3)); L.say(fg, "mut", DXL, 660, on(t, dm - .2, f1 - .1, .5, .3), G)
+        L.say(fg, "khay", 620, 625, on(t, g3 + .8, m3 - .35), wipe=cl((t - at("s02", "صَوْتٌ") + .1) / 1.8)); L.say(fg, "sak", DXR, 660, on(t, ds - .2, f1 - .1, .5, .3)); L.say(fg, "mut", DXL, 660, on(t, dm - .2, f1 - .1, .5, .3), G)
         L.say(fg, "akm", 1490, 440, on(t, j1 - .2, m5), G, wipe=cl((t - j1 + .2) / 1.6)); L.say(fg, "was", 420, 370, on(t, wa - .2, m5)); L.say(fg, "waq", 420, 530, on(t, wq - .2, m5))
         L.say(fg, "wah", 960, 330, on(t, ck - .2, q11)); L.say(fg, "tat", 1230, 290, on(t, e14 - .2, z14 + .6), CO); L.say(fg, "tam", 1230, 520, on(t, w14 - .2, z14 + .6), CR)
         L.think(fg, "s07", 770, t); L.think(fg, "s11", 770, t)
