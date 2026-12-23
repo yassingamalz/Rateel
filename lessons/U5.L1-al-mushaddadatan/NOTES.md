@@ -84,7 +84,9 @@ Rule p. 256; doubled letter p. 67; ghunna pp. 123, 203; levels pp. 307-309; prop
 - The third quiz (level) is gone: same answer as the first. Two quizzes stay.
 - New s14, the mistake to avoid (missing in the draft), in the words of the book, p. 221 no. 5: «تَطْنِينُ غُنَّتِهَا إِذَا شُدِّدَتْ ... بِتَمْوِيجِ الْغُنَّةِ وَهَزْهَزَةِ صَوْتِهَا أَثْنَاءَ أَدَائِهَا». The book lists it for the noon only, so the lesson says noon only.
 - Summary: s16 is now s15. Right answers are b and c, no longer always a. No «!».
-- Qur'an: 114:6, 8:43 (words 14-16), 111:4 (2-3), 28:7 (11-14) taken again from quran.com, equal to the script; they are the four examples of p. 256.
+- Qur'an: 114:6, 8:43 (words 14-16), 111:4 (2-3), 28:7 (11-14) taken from quran.com with `quran.py screen` (encoding of our font), also the words in the quizzes; they are the four examples of p. 256.
+- The sukoon is the head of a kha «ۡ» in every Qur'an word and on the still letters of s03.
+- 8:43 «سَلَّمَ»: the two texts of quran.com carry a different stop sign (`words` ۗ, `screen` ۚ). On the picture: `screen`; to be confirmed.
 - The two long lines of the summary have no Arabic comma on screen: the Hafs font draws it as an ornament. The voice keeps the pause.
 
 ## Doubts for the owner
