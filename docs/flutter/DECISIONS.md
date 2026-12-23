@@ -650,3 +650,5 @@ Newest entries at the bottom. Status: ✅ decided by the owner · 🟡 proposed,
 | 2026-12-24 | Texts and letters in the videos are **always flat, never 3D**, and belong to the place (owner). Introduction map: camera from higher up, place alive | ✅ rule; new pictures 🟡 |
 | 2026-12-23 | **The map of islands opens every lesson** for 3-4 seconds, the light arriving on the island of its unit | ✅ (owner) |
 | 2026-12-23 | Voice asked in one request for the whole lesson (`lessons/tools/tts_whole.py`): the limit counts requests. Introduction voiced with gemini 3.1 flash (Orus), because pro had reached its daily limit; the owner allowed another model | method ✅ tried, timbre 🟡 owner listens |
+| 2026-12-24 | Order of work: the introduction and U0.L1 first; the wave 1 lessons already begun are finished too. **The book is the strong point: every lesson is checked against its chapter** and keeps what the book has (U0.L1 got back four passages the draft had dropped) | ✅ (owner) |
+| 2026-12-24 | U0.L1 story: one light, two roads (pen and voice), lamps = those who hand the Qur'an on; nobody is drawn or stood for | 🟡 waiting for the owner |

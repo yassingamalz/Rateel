@@ -1,0 +1,139 @@
+"""U0.L1 «الْقُرْآنُ الْكَرِيمُ». Story in NOTES.md: one light, handed on by two roads (the pen and the voice), never broken, up to the one who watches."""
+import cv2, math, json, numpy as np, world as WD
+from kit import Stage, ez, cl, CORAL, MINT
+from things import *
+def setup(E):
+    L = Stage(E, drift=0.); at, tx, pl, S, M, B, lab = L.at, L.tx, L.pl, L.S, L.M, L.B, L.label; win = lambda t, a, b, d0=.6, d1=.5: ez((t - a) / d0) * (1 - ez((t - b) / d1)); Lp = ("s05", "s10", "s14")
+    # ---- 1. the clock
+    L.nar("s01", 4.6, .9); L.nar("s02", .9, 1.); L.nar("s03", .9, 1.2); L.nar("s04", 1.1, 1.6); L.quiz("s05"); L.nar("s06", 1.2, 1.8); L.nar("s07", 1.4, 1.6); L.nar("s08", 1.4, 1.6); L.nar("s09", 1.4, 1.6)
+    L.quiz("s10"); L.nar("s11", 1.4, 1.6); L.nar("s12", 1.2, 1.6); L.nar("s13", 1.3, .5); VS = json.load(open("verse.json")); r = L.recite("s13", "035032", VS["from"], VS["to"], .8); L.quiz("s14"); L.nar("s15", 1.2, 4.2)
+    # ---- 2. the way: the city, the road over the hills, the hall of the writers, the towns, the garden, and home
+    low = dict(front=[("trees", 4, -10, 330, 1190), ("trees", 4, 2050, 330, 1190)], gap=[]); g6 = S["s04"] - .3
+    road = dict(far=[("city0", 1, 300, 170), ("trees0", 0, 1210, 120), ("city0", 2, 1640, 200)], mid=[("trees0", 0, 90, 200), ("trees0", 5, 1800, 210)], near=[("trees0", 4, 150, 90), ("trees0", 4, 1500, 80)], **low)
+    towns = dict(far=[("city0", 1, 420, 150), ("city0", 3, 1100, 110)], mid=[], near=[("trees0", 4, 1700, 90)], **low)
+    L.route(("city", 0, dict(hour="night", dress=dict(front=low["front"]))), ("city2", g6, dict(dress=road, hour="deep")), ("hall", S["s07"] - .2, dict(dress=dict(lanterns=[]))), ("city3", S["s09"] - .2, dict(dress=towns, hour="night")), ("garden", S["s11"] - .2, dict(hour="deep", dress=dict(far=[("trees", 0, 1250, 170), ("trees0", 1, 520, 150)], mid=[("trees", 0, 60, 330), ("trees", 0, 1880, 300)], near=[("trees", 4, 700, 80), ("garden", 3, 1010, 80), ("trees", 4, 1480, 80)], **low))), ("hall", S["s13"] - .2), ("city", S["s15"] - .3, dict(hour="dusk")))
+    # ---- 3. the letters
+    q1, q2, q3 = at("s01", "الْقُرْآنُ") - .5, S["s02"], S["s03"]; T_ = "الْقُرْآنُ الْكَرِيمُ"
+    M += [(0, 0, pl(L.moon())), (q1, 1.4, pl(tx(T_, 220, 960, 250, GOLD))), (q2 - .1, 1.2, pl(tx(T_, 132, 960, 120, GOLD))), (g6, 1.4, pl(tx("التَّوَاتُرُ", 140, 960, 105, GOLD)))]
+    def head(st, html, size=96, y=112, dt=-.1): M.append((S[st] + dt, 1.3, pl(tx(html, size, 960, y, GOLD))))
+    Q = {st: L.steps[st] for st in Lp}
+    for st in Lp: M.append((L.n0[st] - .5, 1.4, pl(tx(Q[st]["question"].replace("؟", "<q>؟</q>"), {"s05": 92, "s10": 72, "s14": 84}[st], 960, 118))))
+    head("s06", "طَرِيقَانِ"); head("s07", "مَرَاحِلُ تَدْوِينِ الْقُرْآنِ الْكَرِيمِ"); head("s08", "زَيْدُ بْنُ ثَابِتٍ", 120); head("s09", "مَصَاحِفُ عُثْمَانَ", 120); head("s11", "النَّقْلُ الصَّوْتِيُّ", 120); head("s12", "الإِسْنَادُ الْمُتَّصِلُ", 120)
+    for k, h, s in (("sub", "تَعْرِيفُهُ<q>،</q> وَكَيْفَ وَصَلَ إِلَيْنَا", 96), ("d1", "كَلَامُ اللَّهِ تَعَالَى الْمُعْجِزُ", 116), ("d2", "الْمُنَزَّلُ عَلَى قَلْبِ نَبِيِّنَا مُحَمَّدٍ<br>صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ", 78), ("i0", "الْمُتَعَبَّدُ<br>بِتِلَاوَتِهِ", 90), ("i1", "الْمَكْتُوبُ<br>بَيْنَ الدَّفَّتَيْنِ", 90), ("i2", "الْمَنْقُولُ<br>بِالتَّوَاتُرِ", 90), ("i3", "الْمُتَحَدَّى<br>بِأَقْصَرِ سُورَةٍ", 90),
+        ("t1", "نَقْلٌ مُسْتَفِيضٌ<q>،</q> طَبَقَةً بَعْدَ طَبَقَةٍ", 88), ("w1", "مَكْتُوبًا", 120), ("w2", "مَنْطُوقًا", 120), ("w3", "وَصَلَنَا بِالطَّرِيقَيْنِ مُتَوَاتِرًا", 88), ("z1", "كُنْتُ أَكْتُبُ الْوَحْيَ وَهُوَ يُمْلِي عَلَيَّ", 84), ("z2", "فَإِنْ كَانَ فِيهِ سَقْطٌ أَقَامَهُ", 84), ("z3", "ثُمَّ أَخْرُجُ بِهِ إِلَى النَّاسِ", 84), ("z4", "رَوَاهُ الطَّبَرَانِيُّ", 60), ("u1", "مَعَ كُلِّ مُصْحَفٍ قَارِئٌ يُقْرِئُ النَّاسَ", 88),
+        ("o0", "نَزَلَ بِهِ جِبْرِيلُ<br>عَلَيْهِ السَّلَامُ", 72), ("o1", "الصَّحَابَةُ", 92), ("o2", "مَنْ بَعْدَهُمْ", 92), ("o3", "إِلَيْنَا", 92), ("n1", "شَيْخًا عَنْ شَيْخٍ<br>إِلَى رَسُولِ اللَّهِ", 92), ("n2", "عَنْ جِبْرِيلَ<br>عَنْ رَبِّ الْعِزَّةِ", 92), ("ref", "سُورَةُ فَاطِرٍ", 72)): lab(k, h, s)
+    for i, q in enumerate(L.steps["s07"]["levels"]): lab(f"l{i}", q["title"].replace("صُحُفُ أَبِي بَكْرٍ", "صُحُفُ<br>أَبِي بَكْرٍ").replace("مَصَاحِفُ عُثْمَانَ", "مَصَاحِفُ<br>عُثْمَانَ").replace("نُسَخٌ لَا", "نُسَخٌ<br>لَا").replace("عِلْمُ ال", "عِلْمُ<br>ال").replace("فَوْرَ ال", "فَوْرَ<br>ال"), 78)
+    br = {"نَقْلٌ مُسْتَفِيضٌ طَبَقَةً بَعْدَ طَبَقَةٍ": "طَبَقَةً<br>بَعْدَ طَبَقَةٍ", "نَقَلَهُ رَاوٍ وَاحِدٌ": "نَقَلَهُ<br>رَاوٍ وَاحِدٌ", "وَصَلَ مَكْتُوبًا فَقَطْ": "وَصَلَ<br>مَكْتُوبًا فَقَطْ", "أَبُو بَكْرٍ الصِّدِّيقُ": "أَبُو بَكْرٍ<br>الصِّدِّيقُ", "عُثْمَانُ بْنُ عَفَّانَ": "عُثْمَانُ<br>بْنُ عَفَّانَ", "زَيْدُ بْنُ ثَابِتٍ": "زَيْدُ<br>بْنُ ثَابِتٍ", "مَكْتُوبًا فَقَطْ": "مَكْتُوبًا<br>فَقَطْ", "مَنْطُوقًا فَقَطْ": "مَنْطُوقًا<br>فَقَطْ", "بِطَرِيقَيْنِ: مَكْتُوبًا وَمَنْطُوقًا": "مَكْتُوبًا<br>وَمَنْطُوقًا"}
+    PX = (1545, 960, 375)
+    for st in Lp: L.answers(st, [(x, 590, 250, 330) for x in PX]); [lab(st + o["id"], br[o["text"]], 82) for o in Q[st]["options"]]
+    # ---- the net of lamps: every lamp takes the light from many
+    CX, CY = (1640, 1300, 960, 620, 280), (270, 395, 520, 645, 770); rg = np.random.default_rng(8); jx, jy = rg.uniform(-42, 42, (5, 5)), rg.uniform(-14, 14, (5, 5)); P = lambda i, j: (CX[i] + jx[i, j], CY[j] + jy[i, j]); LK = [(i, a, b) for i in range(4) for a in range(5) for b in range(5) if abs(a - b) <= 1 or (a * 3 + b + i) % 5 == 0]; BAD = (1, 2)
+    def net(out, t, T, k, tb=1e9, f=lambda p: p, z=1.):
+        """T[i] = when layer i lights up; tb = when one lamp goes wrong: its threads go out, the others are enough"""
+        bad = ez((t - tb) / .5)
+        for i, a, b in LK:
+            q = cl((t - T[i] - .25) / max(.3, T[i + 1] - T[i] - .1)); e = (i, a) == BAD
+            if q > 0: l = curve(f(P(i, a)), f(P(i + 1, b)), 0, 12, q); n = 1. if not e else 1 - ez((t - tb - .6) / .8); path(out, l, CORAL if e and bad > .3 else GOLD, max(2, 4 * z), .62 * k * n)
+        for i in range(5):
+            for j in range(5): e = (i, j) == BAD; lamp(out, *f(P(i, j)), 62 * z, ez((t - T[i]) / .5) * (1 if not e else 1 - .5 * bad), k, t, bad if e else 0.)
+    def icon(out, st, i, x, y, k, t, hot):
+        if st == "s05":
+            if i == 0: net(out, t, [-9] * 5, k, f=lambda p: (x + (p[0] - 960) * .235, y - 6 + (p[1] - 520) * .33), z=.52)
+            elif i == 1: path(out, [[x + 150, y], [x + 22, y]], GOLD, 4, k); path(out, [[x - 22, y], [x - 120, y]], CORAL, 4, .8 * k); lamp(out, x + 150, y, 66, 1, k, t); lamp(out, x - 150, y, 66, 0, k, t)
+            else: sheet(out, x, y, 220, 190, k, 5)
+        elif st == "s10":
+            if i == 0: [sheet(out, x + 18 * (2 - j) - 20, y + 14 * (2 - j) - 14, 210, 190, k, 5, seed=j) for j in range(3)]
+            elif i == 1: [opened(out, x + dx, y + dy, 190, k, 0, 3) for dx, dy in ((-85, -62), (85, -62), (0, 62))]
+            else: pq = sheet(out, x, y + 10, 230, 190, k, 5, .75); pen(out, *pq, 170, k)
+        else:
+            if i in (0, 2): yy = y if i == 0 else y - 62; w_ = 170 if i == 0 else 130; sheet(out, x + (40 if i == 2 else 0), yy, w_ * 1.3, w_, k, 4)
+            if i in (1, 2): yy = y + 10 if i == 1 else y + 70; path(out, voice(curve((x + 170, yy), (x - 170, yy), 0), t, 34 if i == 1 else 24, 46), GOLD, 7, k)
+    def panel(x, y, w, h): u = np.linspace(-1, 1, 60); d = np.abs(u); a = lambda e: y - h / 2 - e + h * .16 * (1 - np.sqrt(np.clip(1 - d ** 2.2, 0, 1))); return lambda e: np.vstack([np.stack([x + u * (w / 2 + e), a(e)], 1), np.stack([x - u * (w / 2 + e), 2 * y - a(e)], 1)])
+    for a, b in (("s07", "s08"), ("s08", "s09"), ("s13", "s14"), ("s14", "s15")): L.quiet(S[a] - .2, S[b] - .1, 960, 92, 700, 110, .74)
+    [L.quiet(S["s03"], g6, x, 660, 330, 330, .55) for x in (1480, 440)]; L.quiet(S["s06"], e6_ := S["s07"] - .1, 1130, 560, 330, 230, .5)
+    # ---- 4. the pictures
+    a2, b2, c2 = at("s02", "كَلَامُ") - .3, at("s02", "الْمُنَزَّلُ") - .4, S["s03"] - .1; I3 = [at("s03", w) - .3 for w in ("الْمُتَعَبَّدُ", "الْمَكْتُوبُ", "الْمَنْقُولُ", "الْمُتَحَدَّى")]
+    w4 = at("s04", "النَّقْلُ") - .4; T4 = [w4, at("s04", "الأَخْبَارِ") - .2, at("s04", "طَبَقَةً") - .2, at("s04", "طَبَقَةٍ") - .1, at("s04", "طَبَقَةٍ") + 1.]; B4 = at("s04", "يُحِيلُ") - .2; e4 = L.n0["s05"] - .7
+    w6, v6, j6, e6 = at("s06", "مَكْتُوبًا") - .4, at("s06", "وَمَنْطُوقًا") - .3, at("s06", "وَصَلَنَا") - .3, S["s07"] - .1
+    I7 = [at("s07", w) - .3 for w in ("كِتَابَةُ", "تَفْرِيغُهَا", "نَسْخُ", "نُسَخٌ", "عِلْمُ")]; e7 = S["s08"] - .1; w8, s8, f8, e8 = at("s08", "أَكْتُبُ") - .3, at("s08", "سَقْطٌ") - .4, at("s08", "أَقَامَهُ") - .3, S["s09"] - .1; o8 = at("s08", "أَخْرُجُ") - .5
+    m9, g9, k9, e9 = S["s09"] + .9, at("s09", "إِلَى") - .3, at("s09", "قَارِئٍ") - .3, L.n0["s10"] - .7
+    a11, b11, r11, c11, e11 = at("s11", "نَزَلَ") - .4, at("s11", "الصَّحَابَةُ") - .4, at("s11", "وَأَعَادُوهُ") - .2, at("s11", "نَقَلُوهُ") - .3, S["s12"] - .1; h12, i12, e12 = at("s12", "شَيْخًا") - .4, at("s12", "جِبْرِيلَ") - .4, S["s13"] - .1
+    TW = [(1250, 330, 4, .34), (800, 260, 1, .34), (330, 330, 3, .34), (1010, 640, 0, .40), (430, 680, 4, .36)]; LAST = [(560, 800)]
+    def behind(out, fg, t):
+        k = win(t, q2 + .7, c2, 1.2, .5)
+        if k > .01:   # s02 the light comes down on the open Mushaf
+            g = ez((t - b2) / 1.8); m = np.exp(-((WD.X[None] - 960) / (60 + 150 * np.clip(WD.Y / 760, 0, 1))) ** 2) * np.clip((760 * g - WD.Y) / 60 + .5, 0, 1) * .34 * k; WD.lit_(out, m); opened(out, 960, 815 + 60 * (1 - k), 470, k, .35 + .65 * g, 5)
+        k = win(t, c2 + .1, g6, .8, .5)
+        if k > .01:   # s03 the closed Mushaf and its four threads
+            for (x, y, up), ti in zip(((1240, 395, 40), (1240, 770, -40), (680, 395, 40), (680, 770, -40)), I3): u = cl((t - ti) / .7); u > 0 and light(out, curve((960, 590), (x, y), up, 60, u), k, 5)
+            closed(out, 960, 585, 330, 440, k, .3 + .7 * win(t, I3[1], I3[2]), t)
+        k = win(t, w4 - .3, e4)
+        if k > .01: net(out, t, T4, k, B4)
+        for st in Lp:
+            a, b = L.quizzes[st]; q = L.n0[st] - .4; en = {"s05": S["s06"], "s10": S["s11"], "s14": S["s15"]}[st] - .2; ri = "abc".index(Q[st]["correctId"])
+            for i, x in enumerate(PX):
+                k = win(t, q + .5 + .25 * i, en); hot = ez((t - b) / .5) * (i == ri); dim = ez((t - b) / .5) * (i != ri)
+                if k > .01: f = panel(x, 590 + 40 * (1 - k), 480, 620); L.frame(out, f(0), f(6), k, hot, dim); icon(out, st, i, x, 500 + 40 * (1 - k), k * (1 - .65 * dim), t, hot); L.say(out, st + "abc"[i], x, 760 + 40 * (1 - k), k * (1 - .65 * dim), GOLD if hot > .5 else CREAM)
+        k = win(t, S["s06"] + .5, e6)
+        if k > .01:   # s06 one light, two roads, one Mushaf
+            glow(out, 1745, 520, 150, .95 * k); poly(out, circ(1745, 520, 34), CREAM, k); BK = L.B6(t); u = ez((t - w6) / 2.4); v = ez((t - v6) / 2.4); up = curve((1745, 520), BK, 330, 160, u); dn = curve((1745, 520), BK, -250, 160, v); u > 0 and light(out, up, k, 7); v > 0 and light(out, voice(dn, t, 22), k, 7)
+            for q in (.24, .5, .76):
+                j = ez((u - q) / .06)
+                if j > .01: p = curve((1745, 520), BK, 330)[int(119 * q)]; sheet(out, p[0], p[1], 118 * j, 92 * j, k, 4)
+        k = win(t, S["s07"] + 1.2, e7)
+        if k > .01:   # s07 five stops of the written road
+            x5 = (1640, 1300, 960, 620, 280); u = max([cl((t - ti) / .9 + i) for i, ti in enumerate(I7) if t > ti] or [0]); n_ = sum(t > ti for ti in I7); hd = x5[0] if n_ < 2 else x5[n_ - 2] + (x5[n_ - 1] - x5[n_ - 2]) * ez((t - I7[n_ - 1]) / .8)
+            if n_: light(out, [[1800, 700], [hd, 700]], k, 6, head=True)
+            for i, x in enumerate(x5):
+                j = ez((t - I7[i] - (.35 if i else 0)) / .6) * k; y = 510 + 40 * (1 - j)
+                if j < .01: continue
+                glow(out, x, y, 130, .28 * j)
+                if i == 0: [sheet(out, x + dx, y + dy, 135, 86, j, 2, ang=an, seed=q) for q, (dx, dy, an) in enumerate(((-52, -66, -.16), (56, -18, .12), (-34, 58, .07)))]
+                elif i == 1: [sheet(out, x + 13 * (3 - q) - 20, y + 11 * (3 - q) - 16, 190, 220, j, 6, seed=q) for q in range(4)]
+                elif i == 2: opened(out, x, y, 270, j, .4, 5)
+                elif i == 3: [closed(out, x + dx, y + dy, 84, 108, j, 0) for dx, dy in ((-100, -62), (0, -70), (100, -62), (-100, 64), (0, 58), (100, 64))]
+                else: opened(out, x, y, 270, j, .2, 5, grid=1.)
+                L.say(out, f"l{i}", x, 840, j, CREAM)
+        k = win(t, S["s08"] + .7, e8)
+        if k > .01:   # s08 what was missing is put right
+            glow(out, 960, 540, 420, .35 * k); u = cl((t - w8) / max(1., s8 - w8 - .6)); fx = ez((t - f8) / 1.2); p = sheet(out, 960, 520 + 50 * (1 - k), 900, 480, k, 5, u, gap=(2, .38, .60), fix=fx)
+            z = win(t, s8, f8 + .6, .4, .5); xx = 960 + 900 * .40 - 720 * .49; path(out, circ(xx, 520, 104, 46), CORAL, 6, z * k); pen(out, *(p if p is not None else (1320, 360)), 330, k)
+        k = win(t, S["s09"] + .9, e9)
+        if k > .01:   # s09 to every town a Mushaf, and with it a reader = a lamp
+            opened(out, 1640, 560, 330, k, .7, 5)
+            for i, (x, y, el, z) in enumerate(TW):
+                j = ez((t - g9 + .8 - .1 * i) / .6) * k; yb = y + {4: 78, 1: 95, 3: 82, 0: 100}[el]; poly(out, circ(x + 16, yb + 24, 235, 46), hx("#0A3023"), j); poly(out, circ(x + 16, yb + 14, 235, 42), hx("#1C6B4C"), j)
+                j = ez((t - g9 + .8 - .1 * i) / .6) * k; s = WD.tint(E, "city", el, int(560 * z), WD.NEAR, .0); WD.put(out, s * j, x - s.shape[1] / 2, y - s.shape[0] / 2); u = ez((t - g9 - .22 * i) / 1.6); a, b = (1560, 540), (x + 95, y + 92)
+                if u > 0: light(out, curve(a, b, 60, 80, u), k * .8, 4, head=u < .98); p = curve(a, b, 60, 80, u)[-1]; opened(out, p[0], p[1], 92, k, .5, 3); lamp(out, p[0] - 96, p[1] - 4, 50, ez((t - k9 - .15 * i) / .5), k * ez((t - k9 + .6) / .5), t)
+        k = win(t, S["s11"] + .9, e11)
+        if k > .01:   # s11 from mouth to ear: the light goes, comes back, and only then goes on
+            g = ez((t - a11) / 1.6); m = np.exp(-((WD.X[None] - 1610) / 70) ** 2) * np.clip((470 * g - WD.Y) / 50 + .5, 0, 1) * .5 * k; WD.lit_(out, m); glow(out, 1610, 470, 130, .95 * g * k); poly(out, circ(1610, 470, 30 * g + .1), CREAM, k * g); cols = ((1130, b11), (720, c11), (330, c11 + 1.7))
+            for ci, (x, ti) in enumerate(cols):
+                x0 = 1610 if ci == 0 else cols[ci - 1][0] - 40
+                for j, y in enumerate((350, 490, 630)):
+                    u = ez((t - ti) / 1.2); a = (x0, 470 if ci == 0 else y); b = (x + 50, y); u > 0 and path(out, voice(curve(a, b, 0, 80, u), t, 13, 44), GOLD, 5, .9 * k)
+                    if ci == 0: v = ez((t - r11) / 1.1) * (1 - ez((t - r11 - 2.2) / .6)); v > 0 and path(out, voice(curve((b[0], y + 40), (a[0], 520), 0, 80, v), -t, 11, 44), MINT, 5, .85 * k * (1 - ez((t - r11 - 1.8) / .6)))
+                    lamp(out, x, y, 92, ez((t - ti - 1.) / .5), k * ez((t - ti + .8) / .6), t)
+        k = win(t, S["s12"] + .8, e12)
+        if k > .01:   # s12 an unbroken chain, up to the light
+            n = 9; u = np.linspace(0, 1, n); xs = 620 + 1150 * u; ys = 800 - 560 * u ** 1.15; pts = np.stack([xs, ys], 1); q = cl((t - h12 + 1.2) / 4.6); glow(out, 1830, 130, 300, .8 * k * ez((q - .75) / .25)); fine = np.stack([np.interp(np.linspace(0, 1, 200), u, c) for c in (xs, ys)], 1)[:max(2, int(200 * q))]; light(out, fine, k, 5)
+            for i in range(n - 1): lamp(out, xs[i], ys[i] - 26, 86, ez((q - u[i]) / .05), k, t)
+    L.behind.append(behind)
+    def over(fg, t):
+        L.say(fg, "sub", 960, 470, win(t, at("s01", "تَعْرِيفُهُ") - .3, q2 - .2), CREAM, wipe=cl((t - at("s01", "تَعْرِيفُهُ") + .3) / 1.4))
+        k = win(t, a2, c2 - .1, .5, .4); L.say(fg, "d1", 960, 300, k, CREAM, wipe=cl((t - a2) / 1.1)); L.say(fg, "d2", 960, 492, win(t, b2, c2 - .1, .6, .4), CREAM)
+        for i, (x, y) in enumerate(((1480, 395), (1480, 770), (440, 395), (440, 770))): L.say(fg, f"i{i}", x, y, win(t, I3[i] + .4, g6 - .2, .5, .4), CREAM)
+        L.say(fg, "t1", 960, 940, win(t, at("s04", "الْمُسْتَفِيضُ") - .3, e4 - .1), CREAM); k = win(t, w6 + .3, e6 - .1); L.say(fg, "w1", 1130, 420, k, GOLD); L.say(fg, "w2", 1130, 640, win(t, v6 + .3, e6 - .1), GOLD); L.say(fg, "w3", 960, 985, win(t, j6, e6 - .1), CREAM)
+        L.say(fg, "z1", 960, 850, win(t, w8, s8 - .4), CREAM); L.say(fg, "z2", 960, 850, win(t, s8, o8 - .4), CREAM); L.say(fg, "z3", 960, 850, win(t, o8, e8 - .1), CREAM); L.say(fg, "z4", 960, 965, win(t, o8 + .3, e8 - .1), GOLD, .9); L.say(fg, "u1", 960, 960, win(t, k9, e9 - .1), CREAM)
+        L.say(fg, "o0", 1610, 610, win(t, a11 + .3, e11 - .1), CREAM); [L.say(fg, f"o{i}", x, 810, win(t, ti, e11 - .1), CREAM) for i, x, ti in ((1, 1130, b11 + .3), (2, 720, c11 + .5), (3, 330, c11 + 2.2))]
+        L.say(fg, "n1", 760, 370, win(t, h12, e12 - .1), CREAM); L.say(fg, "n2", 1500, 760, win(t, i12, e12 - .1), CREAM); L.say(fg, "ref", 1290, 640, win(t, at("s13", "فَاطِرٍ") - .3, r + VS["to"] - VS["from"] + .5), CREAM)
+        for st in Lp: L.think(fg, st, 965, t)
+    L.over.append(over)
+    # ---- 5. the shaykh: where the two roads arrive, at the foot of the chain, and at the verse
+    bx, by = L.shaykh("city2", 330, 700, 560, flip=True, t0=S["s06"] - .1, t1=e6 + 2.6, page=(j6, e6)); s6 = L.spot("city2", bx, by); L.B6 = s6; L.shaykhs[-1]["pos"] = lambda t, f=L.spot("city2", 330, 700): (f(t)[0] - 700 * (1 - ez((t - S["s06"] + .1) / 1.4)), f(t)[1])
+    L.shaykh("garden", 330, 760, 500, flip=True, t0=S["s12"] - .1, t1=e12 + 2.6, page=(S["s12"] + 1, e12)); L.shaykhs[-1]["pos"] = lambda t, f=L.spot("garden", 330, 760): (f(t)[0] - 700 * (1 - ez((t - S["s12"] + .1) / 1.4)), f(t)[1])
+    x, y = L.shaykh("hall", 380, 700, 620, flip=True, t0=S["s13"] - .4, t1=S["s14"] + .6, page=(r - .5, S["s14"])); L.shaykhs[-1]["pos"] = lambda t: (380 - 900 * ez((t - S["s14"] + .2) / 1.), 700)
+    w = VS["words"]; V = L.verse(w, 92, 1235, 400, r, VS["from"], VS["seg"], [], until=S["s14"]); L.quiet(r - 1.6, S["s14"], 1290, 420, 720, 240, .5); M += [(S["s13"] - .1, 1.5, pl(L.stars([(x, y, 28)]))), (at("s13", "فَاطِرٍ") - .5, 1.4, pl(V))]
+    # ---- 6. sounds and closing
+    [L.sound(q, "chime", "0.22") for q in I3 + T4 + I7 + [w6, v6, f8, k9, b11 + 1, c11 + 1, c11 + 2.6, h12]]; [L.sound(q, "swish", "0.5") for q in (b2, B4, w8, g9, a11, r11)]
+    st = L.steps["s15"]; L.closing("s15", [(p.replace("،", "<q>،</q>"), at("s15", w)) for p, w in zip(st["points"], ("أَوَّلًا", "ثَانِيًا", "ثَالِثًا", "رَابِعًا"))], at("s15", "بَارَكَ") - .3, praise=at("s15", "أَحْسَنْتَ")); return L
