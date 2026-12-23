@@ -13,10 +13,12 @@
 | الإِظْهَارُ | ح, one of 6 | the noon stays whole and gold, the letter stays apart | book p. 262, 275: each letter from its own place |
 | الإِدْغَامُ | ل, one of 6 | the noon goes into the lam: one letter, with shadda | p. 231, 280: they become one letter, of the kind of the second |
 | الإِقْلَابُ | ب, the only one | the noon turns over and is a meem; threads of ghunna to the ba | p. 292: a meem, with ghunna |
-| الإِخْفَاءُ | ف, one of 15 | the noon goes behind the flowering bush of the path: it is not seen, its light comes through the leaves, threads of ghunna to the fa | p. 260, 295: ghunna remains, no shadda |
+| الإِخْفَاءُ | ف, one of 15 | the noon goes into the bush at the end of the path: it is not seen, its light comes through the leaves, threads of ghunna to the fa | p. 260, 295: ghunna remains, no shadda |
 
 The lam was chosen for idgham because it is the simplest case (nothing of the noon is left), the other three letters because they are the ones of 27:8, heard right after.
 The fourth path uses a bush of the garden, not a carved screen, so it does not anticipate U5.L7.
+
+**Second round of the crossroads (after the coordinator's look at the stills):** ground lower, square and paths wider; the letters at the end of the paths are 1.6 times larger (256 px); the row of letters of a rule leaves before the picture is complete; names only when it is their turn; the three threads of the ghunna are the shared sign, about as long as a letter, open at the end where they arrive.
 
 ## Way and hours
 lake (the moon and its reflection, dusk) → garden = the crossroads (deep night, the lanterns are the light) → garden2 = the lane of the four lanterns (shaykh, quiz) → crossroads → lake (the moon again, with its reflection).
@@ -40,10 +42,10 @@ The water stands higher than in U5.L6: half the picture is reflection.
 | s06 | the question | three lanterns on posts standing in the water; the right one lights and its reflection is a نْ |
 | s07 | تَسْمَعُ نُونًا / وَلَا تَرَاهَا | the shaykh on the jetty; while «سَمِيعٌ» is read, نْ shines in the water under it, nothing is added to the verse |
 | s08 | وَلِلنُّونِ السَّاكِنَةِ وَالتَّنْوِينِ | the noon and the tanween leave the water and come to the crossroads |
-| | الإِظْهَارُ ... الإِخْفَاءُ | the four paths open one after the other, each with its name, lanterns still dark |
+| | الإِظْهَارُ ... الإِخْفَاءُ | the four paths open one after the other, each with its name, lanterns still dark; then the names go out, each one waits for its turn |
 | s09 | الْحَرْفِ الَّذِي بَعْدَهُمَا | the noon stops at the crossroads, the place after it is empty and shines: who will come |
 | s10 | حَرْفٌ مِنْ أَحْرُفِ الْحَلْقِ | six letters in the sky; ح comes down beside the noon |
-| | الإِظْهَارُ | the first lantern lights, the light runs along the path, noon and ح walk it |
+| | الإِظْهَارُ | the six letters flow into the ح (any of them would do the same), the sky is empty again; the name appears, the first lantern lights, the light runs along the path, noon and ح walk it |
 | | وَاضِحَةً | both whole, side by side, apart |
 | s11 | يَرْمُلُونَ، تَدْخُلُ | six other letters; ل opens the second path, the noon goes into it: لّ |
 | s12 | الْبَاءِ، تُقْلَبُ | one letter only; third path, the noon turns over: م |

@@ -83,9 +83,10 @@ def setup(E):
     M += [(at("s08", "وَلِلنُّونِ") - 1.0, 1.4, pl(ns()))]; B += [(at("s08", "وَالتَّنْوِينِ") - .4, 1., pl(tx("ـٌ", 240, LT, YS - 4, GOLD)), L.MM), (at("s09", "بِحَسَبِ") - .5, 1., None, L.MM)]
     names = ("الإِظْهَارُ", "الإِدْغَامُ", "الإِقْلَابُ", "الإِخْفَاءُ"); o8 = [at("s08", w) - .1 for w in ("الإِظْهَارُ", "وَالإِدْغَامُ", "وَالإِقْلَابُ", "وَالإِخْفَاءُ")]
     for i, n in enumerate(names): L.label(f"n{i}", n, 88)
-    YN, YP, SP = 220, 386, 160
+    YN, YP, SP = 222, 440, 256; BU = 374   # names, letters at the end of the paths, their size, centre of the bush
+    PN, PL = (XI[0] + 92, XI[1], XI[2] + 98, BU), (XI[0] - 88, XI[1], XI[2] - 62, 150); LY = (YP - 58, YP + 34, YP - 12, YP + 34)   # where the noon and the letter stay
     # ------------------------------------------------------------ s10 - s13: a letter comes, lights its lantern, opens its path
-    rows = (list("ءهعحغخ"), ["يـ", *"رملون"], ["ب"], list("صذثكجشقسدطزفتضظ")); pick = "حلبف"; YR = 93
+    rows = (list("ءهعحغخ"), ["يـ", *"رملون"], ["ب"], list("صذثكجشقسدطزفتضظ")); pick = "حلبف"; YR = 96
     rx = [[960 + ((len(q) - 1) / 2 - j) * (150 if len(q) < 10 else 114) for j in range(len(q))] for q in rows]; ry = lambda c: YR - (18 if c in "حعغخجي" else 6 if c in "رمولنقصضزسش" else 0)
     row = lambda i: pl(*[tx(c, 104, x, ry(c), GOLD if c == pick[i] else CREAM) for c, x in zip(rows[i], rx[i])]); one = lambda i: tx(pick[i], 104, rx[i][rows[i].index(pick[i])], ry(pick[i]), GOLD)
     R0 = [at("s10", "أَحْرُفِ") - .5, at("s11", "أَحْرُفِ") - .4, at("s12", "الْبَاءِ") - .8, at("s13", "خَمْسَةَ") - .4]   # the letters are seen in the sky
@@ -94,29 +95,29 @@ def setup(E):
     F0 = [at("s10", "وَاضِحَةً."), at("s11", "تَدْخُلُ"), at("s12", "تُقْلَبُ"), at("s13", "تُخْفَى")]; F0 = [max(f, g + 1.45) for f, g in zip(F0, G0)]   # what becomes of the noon
     ends = [S["s11"], S["s12"], S["s13"], c14]; Z = (76, 70, 112, 92)
     for i, c in enumerate(pick):
-        X += [(R0[i], 1., row(i), L.MM)] if i == 0 else [(R0[i], 1., row(i))]
-        B += [(A0[i], 0, pl(one(i)), L.XX), (A0[i], 1.0, pl(tx(c, 220, LT, YS - (40 if c == "ح" else 0)))), (G0[i], 1.3, pl(tx(c, SP, XI[i] - (Z[i] if i != 1 else 74) - (68 if i == 3 else 0), YP - (36 if c == "ح" else 0))))]
+        X += [(R0[i], 1., row(i), L.MM), (G0[i], 1.3, None, L.BB)]   # the letters come in the sky; when the path opens all of them flow into the one that was chosen
+        B += [(A0[i], 0, pl(one(i)), L.XX), (A0[i], 1.0, pl(tx(c, 220, LT, YS - (40 if c == "ح" else 0)))), (G0[i], 1.3, pl(tx(c, SP, PL[i], LY[i])))]
         if i: M += [(ends[i - 1] - .5, 0, star()), (ends[i - 1] - .5, 1., pl(ns()))]
-        if i < 3: M += [(G0[i], 1.3, pl(tx(NUN, SP, XI[i] + Z[i], YP, GOLD)))]
-    M += [(F0[1], .9, None, L.BB), (F0[2], 1.0, pl(tx("م", SP, XI[2] + 112, YP, GOLD))), (F0[3], 1.5, pl(tx(NUN, 66, XI[3] + 118, 498, GOLD)))]; L.spin(F0[2]); B += [(F0[1], .9, pl(tx("لّ", SP + 14, XI[1], YP + 8, GOLD)))]
+        if i < 3: M += [(G0[i], 1.3, pl(tx(NUN, SP, PN[i], YP, GOLD)))]
+    M += [(F0[1], .9, None, L.BB), (F0[2], 1.0, pl(tx("م", SP, PN[2], LY[2], GOLD))), (F0[3], 1.5, pl(tx(NUN, 72, BU, D.CREST - 58, GOLD)))]; L.spin(F0[2]); B += [(F0[1], .9, pl(tx("لّ", SP, XI[1], LY[1], GOLD)))]
     # M flows into B for the merging: it is born again from the star of the crossroads
     # what stays over the paths while the noon goes on: the same texts at the same points
-    L.label("c0n", NUN, SP); L.label("c0l", "ح", SP); L.label("c1", "لّ", SP + 14); L.label("c2n", "م", SP); L.label("c2l", "ب", SP); L.label("c3l", "ف", SP); L.label("c1l", "ل", SP)
+    L.label("c0n", NUN, SP); L.label("c0l", "ح", SP); L.label("c1", "لّ", SP); L.label("c2n", "م", SP); L.label("c2l", "ب", SP); L.label("c3l", "ف", SP); L.label("c1l", "ل", SP)
     # ------------------------------------------------------------ s14: the lane of the lanterns, the verse with three noons
     LX = (1770, 1430, 1090, 750); L.shaykh("garden2", 318, 704 + CY * .85, 500, flip=True, page=(c14 + 1.7, c15)); w = ["أَنۢ", "بُورِكَ", "مَن", "فِي", "ٱلنَّارِ", "وَمَنۡ", "حَوۡلَهَا"]; g14 = L.even(w, .3, 10.4); i_ = lambda *q: " ".join(f"<w>{v}</w>" for v in q); h_ = lambda v: f"<i>{v}</i>"
     f14 = [(i_("<i>أَ</i>نۢ", "بُ<i>ورِكَ</i>", *map(h_, w[2:])), g14[0][0] + .5, g14[1][0] + .6), (i_(h_(w[0]), h_(w[1]), "<i>مَ</i>ن", "فِ<i>ي</i>", *map(h_, w[4:])), g14[2][0] + .5, g14[3][0] + .5), (i_(*map(h_, w[:5]), "<i>وَمَ</i>نۡ", "حَ<i>وۡلَهَا</i>"), g14[5][0] + .7, g14[6][0] + .5)]
-    V14 = L.verse(w, 150, 990, 172, r["s14"], 0., g14, f14); v14 = at("s14", "سُورَةِ") - .3; M += [(c14 + .4, 1.8, pl(L.stars([(318 + 90, 662, 28)]))), (v14, 1.6, pl(V14))]; B += [(c14 - .3, 1.2, None, L.MM)]; X += [(c14 - .9, 1., None, L.MM)]; L.quiet(v14, c15, 990, 172, 900, 150, .35)
+    V14 = L.verse(w, 150, 990, 172, r["s14"], 0., g14, f14); v14 = at("s14", "سُورَةِ") - .3; M += [(c14 + .4, 1.8, pl(L.stars([(318 + 90, 662, 28)]))), (v14, 1.6, pl(V14))]; B += [(c14 - .3, 1.2, None, L.MM)]; L.quiet(v14, c15, 990, 172, 900, 150, .35)
     h14 = [(2, r["s14"] + f14[0][1]), (3, r["s14"] + f14[1][1]), (0, r["s14"] + f14[2][1])]   # which lantern, when
     # ------------------------------------------------------------ s15: the lanterns of the crossroads come near
     q15 = L.n0["s15"] - .4; X15 = XE("s15", "تُقْلَبُ") - .7; go = X15 + 1.7; tu = XE("s15", "مِيمًا") - .2; tu = max(tu, go + 1.5); QX15 = (1500, 960, 420)
-    M += [(q15, 1.6, pl(tx("مَا حُكْمُ النُّونِ السَّاكِنَةِ إِذَا جَاءَ بَعْدَهَا حَرْفُ الْبَاءِ<q>؟</q>", 92, 960, 96))), (X15, 1.2, pl(ns())), (go, 1.3, pl(tx(NUN, SP, XI[2] + 112, YP, GOLD))), (tu, 1., pl(tx("م", SP, XI[2] + 112, YP, GOLD)))]; L.spin(tu)
-    B += [(X15 + .1, 1.2, pl(tx("ب", 220, LT, YS)), L.MM), (go, 1.3, pl(tx("ب", SP, XI[2] - 112, YP)))]
+    M += [(q15, 1.6, pl(tx("مَا حُكْمُ النُّونِ السَّاكِنَةِ إِذَا جَاءَ بَعْدَهَا حَرْفُ الْبَاءِ<q>؟</q>", 92, 960, 96))), (X15, 1.2, pl(ns())), (go, 1.3, pl(tx(NUN, SP, PN[2], YP, GOLD))), (tu, 1., pl(tx("م", SP, PN[2], LY[2], GOLD)))]; L.spin(tu)
+    B += [(X15 + .1, 1.2, pl(tx("ب", 220, LT, YS)), L.MM), (go, 1.3, pl(tx("ب", SP, PL[2], LY[2])))]
     for k, n in zip("abc", names): L.label("q15" + k, n, 96)
     L.answers("s15", [(x, 440, 225, 245) for x in QX15])
     # ------------------------------------------------------------ s16: the mistake
     s16 = S["s16"] + .2; e1, e2_, e3 = [at("s16", w) - .4 for w in ("الإِدْغَامِ", "وَالإِقْلَابِ", "وَالإِخْفَاءِ.")]; wr = at("s16", "إِظْهَارُ") - .3; ok = at("s16", "فَاعْرِفْ") - .2
     M += [(s16, 1.1, pl(ns())), (wr, 1.4, pl(tx(NUN, SP, XI[0], YP, CORAL))), (ok, 1.2, pl(ns()))]
-    C += [(e1, 1., pl(tx("ل", SP, XI[1], YP)), L.BB)]; B += [(e2_, .9, pl(tx("ب", SP, XI[2], YP)))]; X += [(e3, 1., pl(tx("ف", SP, XI[3] - 160, YP)), L.BB)]
+    C += [(e1, 1., pl(tx("ل", SP, XI[1], LY[1])), L.BB)]; B += [(e2_, .9, pl(tx("ب", SP, PL[2], LY[2])))]; X += [(e3, 1., pl(tx("ف", SP, PL[3], LY[3])), L.BB)]
     # ------------------------------------------------------------ s17
     pr = at("s17", "أَحْسَنْتَ") - .3
     for T in (B, C, X): T.append((pr, 1.4, None, L.MM))
@@ -153,8 +154,9 @@ def setup(E):
             D.lane(E, out, t, ox, oy, LX, Q)
         return out
     L.world.background = background
-    bush = lambda: WD.tint(E, "trees", 4, 126, WD.NEAR, .05)
+    bush = lambda: WD.tint(E, "trees", 4, 136, WD.NEAR, .05)
     # ------------------------------------------------------------ behind the letters
+    threads = lambda out, t, a, b, g: L.ghunna(out, t, a, (a[0] + (b[0] - a[0]) / .62, a[1] + (b[1] - a[1]) / .62), g, .62 * ez(g), wide=25, thick=5.4, wave=7)   # the shared sign, as long as a letter: born together, still well apart where it ends
     def behind(out, fg, t):
         if L.world.visible("lake", t):
             ox, oy = off("lake", t); y = yw(t)
@@ -177,19 +179,19 @@ def setup(E):
             if g > .01: x = 610 - 20; L.glow(out, x, 850, 230, 160, .40 * g)
         if L.world.visible("garden", t):
             ox, oy = off("garden", t)
-            if t > c14 + 3: q = bush(); WD.put(out, q, XI[3] + 118 + ox - q.shape[1] / 2, 566 + oy - q.shape[0])
+            if t > c14 + 3: q = bush(); WD.put(out, q, BU + ox - q.shape[1] / 2, D.CREST + 24 + oy - q.shape[0])
             if t < c14 + 3:
                 q = on(t, F0[3] + .9)   # the light of the hidden noon
-                if q > .01: L.glow(out, XI[3] + 118 + ox, 490 + oy, 185, 150, .62 * q * (.86 + .14 * math.sin(t * 2.4)))
-                g = on(t, at("s13", "غُنَّتُهَا.") - .3); L.ghunna(out, t, (XI[3] + 10 + ox, 470 + oy), (XI[3] - 56 + ox, 424 + oy), g, wide=12, thick=2.8, wave=4)
-                g = on(t, F0[2] + 1.); L.ghunna(out, t, (XI[2] + 46 + ox, 398 + oy), (XI[2] - 32 + ox, 398 + oy), g, wide=12, thick=2.8, wave=3)
-                g = on(t, F0[0] - .1, S["s11"]); g > .01 and L.glow(out, XI[0] + 76 + ox, YP, 110, 130, .34 * g)
+                if q > .01: L.glow(out, BU + ox, D.CREST - 76 + oy, 185, 150, .62 * q * (.86 + .14 * math.sin(t * 2.4)))
+                g = on(t, at("s13", "غُنَّتُهَا.") - .3); threads(out, t, (BU + 40 + ox, 566 + oy), (BU - 84 + ox, 332 + oy), g)
+                g = on(t, F0[2] + 1.); threads(out, t, (PN[2] - 24 + ox, 352 + oy), (PN[2] - 250 + ox, 348 + oy), g)
+                g = on(t, F0[0] - .1, S["s11"]); g > .01 and L.glow(out, PN[0] + ox, YP, 150, 160, .34 * g)
                 g = on(t, at("s09", "الْحَرْفِ") - .2, A0[0] + .6)   # an empty place beside the noon: who will come
                 if g > .01: th = np.linspace(0, 2 * math.pi, 70); L.glow(out, LT + ox, YS, 120, 90, .30 * g * (.75 + .25 * math.sin(t * 3.4))); cv2.ellipse(out, (int(LT + ox), YS + 58), (84, 22), 0, 0, 360, tuple(float(v) for v in GOLD * (.35 + .65 * g)), 4, cv2.LINE_AA)
             if c15 < t < c15 + 90:
-                g = on(t, tu + .9, s16); L.ghunna(out, t, (XI[2] + 46 + ox, 398 + oy), (XI[2] - 32 + ox, 398 + oy), g, wide=12, thick=2.8, wave=3); k = grow(t)
+                g = on(t, tu + .9, s16); threads(out, t, (PN[2] - 24 + ox, 352 + oy), (PN[2] - 250 + ox, 348 + oy), g); k = grow(t)
                 if k > .01:
-                    for i in range(3): x = D.POST[i] - 29 + (QX15[i] - D.POST[i] + 29) * k; y = 560 + (440 - 560) * k; hot = on(t, b15) * (i == 2); dim = on(t, b15) * (i != 2); D.big_lantern(L, out, x + ox, y, min(1, k * 1.6), hot, dim, 672 + 90 * k, .22 + .78 * k); L.say(out, "q15" + "abc"[i], x + ox, y + 2, ez((k - .75) / .25) * (1 - .6 * dim), GOLD if hot > .5 else CREAM)
+                    for i in range(3): x = D.POST[i] - 29 + (QX15[i] - D.POST[i] + 29) * k; y = 654 + (440 - 654) * k; hot = on(t, b15) * (i == 2); dim = on(t, b15) * (i != 2); D.big_lantern(L, out, x + ox, y, min(1, k * 1.6), hot, dim, 672 + 90 * k, .22 + .78 * k); L.say(out, "q15" + "abc"[i], x + ox, y + 2, ez((k - .75) / .25) * (1 - .6 * dim), GOLD if hot > .5 else CREAM)
             if t > ok: L.glow(out, ST, YS, 130, 120, .25 * on(t, ok + .9, pr))
     L.behind.append(behind)
     # ------------------------------------------------------------ over the letters
@@ -204,22 +206,22 @@ def setup(E):
         if L.world.visible("garden", t):
             ox, oy = off("garden", t)
             if t < c14 + 3:
-                for i in range(4): L.say(fg, f"n{i}", XI[i] + ox, YN + oy, 1. if t > o8[i] else 0, GOLD if t > G0[i] else CREAM, wipe=cl((t - o8[i]) / .6))
+                for i in range(4): L.say(fg, f"n{i}", XI[i] + ox, YN + oy, 1. if t > G0[i] else on(t, o8[i], R0[0] - .9, .01), GOLD if t > G0[i] else CREAM, wipe=cl((t - (G0[i] if t > G0[i] else o8[i])) / .6))   # named once, then each name waits for its turn
                 a1, a2, a3 = [t > v for v in (S["s11"] - .5, S["s12"] - .5, S["s13"] - .5)]
-                if a1: L.say(fg, "c0n", XI[0] + 76 + ox, YP + oy, 1, GOLD)
-                if t > A0[1]: L.say(fg, "c0l", XI[0] - 76 + ox, YP - 36 + oy)
-                if t > A0[2]: L.say(fg, "c1", XI[1] + ox, YP + 8 + oy, 1, GOLD)
-                if a3: L.say(fg, "c2n", XI[2] + 112 + ox, YP + oy, 1, GOLD)
-                if t > A0[3]: L.say(fg, "c2l", XI[2] - 112 + ox, YP + oy)
-                if t > c14 - .3: L.say(fg, "c3l", XI[3] - 160 + ox, YP + oy)
+                if a1: L.say(fg, "c0n", PN[0] + ox, YP + oy, 1, GOLD)
+                if t > A0[1]: L.say(fg, "c0l", PL[0] + ox, LY[0] + oy)
+                if t > A0[2]: L.say(fg, "c1", XI[1] + ox, LY[1] + oy, 1, GOLD)
+                if a3: L.say(fg, "c2n", PN[2] + ox, LY[2] + oy, 1, GOLD)
+                if t > A0[3]: L.say(fg, "c2l", PL[2] + ox, LY[2] + oy)
+                if t > c14 - .3: L.say(fg, "c3l", PL[3] + ox, LY[3] + oy)
             else:
                 for i in range(4): a = s16 + .3 + .15 * i; L.say(fg, f"n{i}", XI[i] + ox, YN + oy, on(t, a, pr, .3, .5), CORAL if i == 0 and wr + .3 < t < ok + .4 else GOLD if i and t > ok + .8 + .3 * i else CREAM, wipe=cl((t - a) / .6))
             # the bush of the fourth path is there from the beginning: the noon goes behind it
-            q = bush(); x, y = XI[3] + 118 + ox - q.shape[1] / 2, 566 + oy - q.shape[0]
+            q = bush(); x, y = BU + ox - q.shape[1] / 2, D.CREST + 24 + oy - q.shape[0]
             g = on(t, F0[3] + .9, c14 + 3)
             if -400 < x < W and t < c14 + 3: E.put(fg, q, x, y)
             if -400 < x < W and g > .01 and t < c14 + 3:
-                for dx, dy, a, z in ((-58, -36, .5, 11), (-24, -70, 2.2, 13), (16, -42, .9, 14), (46, -64, 2.6, 11), (66, -26, .4, 10), (-10, -20, 2.8, 10), (-88, -22, 2.4, 9), (12, -88, .3, 10)): cx, cy = XI[3] + 118 + ox + dx, 566 + oy + dy; th = np.linspace(0, 2 * math.pi, 24); e, f = z * np.cos(th), z * .34 * np.sin(th); v = g * (.8 + .2 * math.sin(t * 2.4 + dx)); cv2.fillPoly(fg, [(np.stack([cx + e * math.cos(a) - f * math.sin(a), cy + e * math.sin(a) + f * math.cos(a)], 1) * 8).astype(np.int32)], tuple(float(c) * v for c in F((.62, .90, 1.))) + (v,), cv2.LINE_AA, 3)
+                for dx, dy, a, z in ((-58, -36, .5, 11), (-24, -70, 2.2, 13), (16, -42, .9, 14), (46, -64, 2.6, 11), (66, -26, .4, 10), (-10, -20, 2.8, 10), (-88, -22, 2.4, 9), (12, -88, .3, 10)): cx, cy = BU + ox + dx, D.CREST + 14 + oy + dy; th = np.linspace(0, 2 * math.pi, 24); e, f = z * np.cos(th), z * .34 * np.sin(th); v = g * (.8 + .2 * math.sin(t * 2.4 + dx)); cv2.fillPoly(fg, [(np.stack([cx + e * math.cos(a) - f * math.sin(a), cy + e * math.sin(a) + f * math.cos(a)], 1) * 8).astype(np.int32)], tuple(float(c) * v for c in F((.62, .90, 1.))) + (v,), cv2.LINE_AA, 3)
             L.think(fg, "s15", 1016, t)
         if L.world.visible("garden2", t):
             ox, oy = off("garden2", t)
@@ -230,6 +232,7 @@ def setup(E):
     for i in range(4):   # the clouds give way to the names over the paths
         bx_ = lambda i=i: tuple(v for v in (XI[i] - L.label_size(f"n{i}")[0] / 2 + 40, YN - 55, XI[i] + L.label_size(f"n{i}")[0] / 2 - 40, YN + 50))
         L.boxes += [lambda i=i, f=bx_: (o8[i], c14, *f()), lambda i=i, f=bx_: (s16, pr, *f())]
+    L.boxes += [(G0[0], c14, 60, 300, 1860, 570), (s16, pr, 60, 300, 1860, 570)]
     L.boxes += [(q6 + .6, c7 + .5, 200, 170, 1720, 660), (q15 + .6, X15 + 1., 200, 190, 1720, 660)]
     L.over.insert(0, over)
     return L

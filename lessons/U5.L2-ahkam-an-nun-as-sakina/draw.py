@@ -3,11 +3,11 @@ import cv2, math, numpy as np, world as WD
 from kit import CORAL, MINT, W, H, F, ez, cl
 GOLD, WOOD, WOODL, RIM = WD.GOLD, WD.hx("#143E30"), WD.hx("#1E5A45"), WD.hx("#D9A94E")
 CY = 130.                                    # the camera of the whole lesson stays this much lower: more water, more ground
-PZ, XI = (960, 918, 322, 138), (1590, 1150, 710, 270)   # the round square where the ways part (centre, radii); the ends of the four paths, right to left
-WAYS = [((1206, 838), (1330, 806), (1532, 762), (1590, 572)), ((1046, 788), (1130, 716), (1052, 660), (1150, 572)), ((842, 796), (872, 700), (664, 690), (710, 572)), ((694, 862), (560, 850), (424, 650), (270, 572))]
-COMING = ((1180, 1010), (1300, 1040), (1400, 1040), (1560, 1130))   # the way by which the noon arrives
-POST = [x - 118 for x in XI]                 # feet of the four lanterns
-CREST = 566
+PZ, XI = (960, 926, 370, 136), (1680, 1200, 720, 262)   # the round square where the ways part (centre, radii); the ends of the four paths, right to left
+WAYS = [((1243, 847), (1400, 826), (1620, 790), (1680, 636)), ((1059, 798), (1150, 752), (1100, 702), (1200, 636)), ((824, 806), (850, 740), (640, 730), (720, 636)), ((654, 871), (540, 862), (470, 740), (374, 636))]
+COMING = ((1210, 1016), (1300, 1040), (1400, 1040), (1560, 1130))   # the way by which the noon arrives
+POST = [1530, 1050, 594, 200]                 # feet of the four lanterns
+CREST = 630
 
 def mask(polys, w=W, h=H):
     m = np.zeros((h, w), F)
@@ -83,18 +83,18 @@ class Crossroads:
             s.cuts.append(cut); s.c.append((mask([R(1.)]), cv2.dilate(g, np.ones((5, 5), np.uint8)), mask([R(.74)])))
         x, y = s.bez(COMING, u); R = s.band(x, y, 40 + 26 * u); s.stem, s.stemi = mask([R(1.)]), mask([R(.80)])
         th = np.linspace(0, 2 * math.pi, 120); E_ = lambda e: np.stack([PZ[0] + (PZ[2] + e) * np.cos(th), PZ[1] + (PZ[3] + e * .5) * np.sin(th)], 1); s.plaza, s.plazai = mask([E_(0)]), mask([E_(-12)]); s.ring = mask([E_(-26)]) - mask([E_(-32)])
-        a = np.arange(16) * math.pi / 8; k = np.where(np.arange(16) % 2, .765, 1); st = lambda r: np.stack([PZ[0] + r * k * np.sin(a), PZ[1] - r * k * np.cos(a) * PZ[3] / PZ[2]], 1); s.tile = mask([st(282)]) - mask([st(274)])
+        a = np.arange(16) * math.pi / 8; k = np.where(np.arange(16) % 2, .765, 1); st = lambda r: np.stack([PZ[0] + r * k * np.sin(a), PZ[1] - r * k * np.cos(a) * PZ[3] / PZ[2]], 1); s.tile = mask([st(324)]) - mask([st(316)])
         k = np.where(np.arange(16) % 2, .62, 1); s.star = mask([np.stack([PZ[0] + 40 * k * np.sin(a), PZ[1] + 8 - 19 * k * np.cos(a)], 1)])
         B = np.zeros((H, W, 4), F); dark, edge = WD.hx("#1B5541"), WD.hx("#2F7459")   # the ground with nothing lit, once for all
         for (m, g, inn), cut in zip(s.c, s.cuts): lay(B, m, edge); lay(B, inn, dark); lay(B, cut, edge, .8)
         lay(B, s.stem, edge); lay(B, s.stemi, dark); lay(B, s.plaza, edge); lay(B, s.plazai, WD.hx("#154836")); lay(B, s.ring, RIM, .55); lay(B, s.tile, edge, .55); s.base = B
-        for sp, i, x, yb, h, fl in (("garden", 3, 948, 742, 62, 0), ("garden", 3, 1360, 700, 50, 1), ("garden", 3, 566, 742, 54, 0), ("trees", 4, 1760, 700, 74, 0), ("garden", 3, 470, 640, 40, 1)): q = WD.tint(s.E, sp, i, h, WD.NEAR, .10, 0, bool(fl)); s.E.put(B, q, x - q.shape[1] / 2, yb - q.shape[0])
+        for sp, i, x, yb, h, fl in (("garden", 3, 942, 775, 54, 0), ("garden", 3, 1370, 762, 50, 1), ("garden", 3, 640, 800, 50, 0), ("trees", 4, 1800, 752, 70, 0), ("garden", 3, 310, 775, 44, 1)): q = WD.tint(s.E, sp, i, h, WD.NEAR, .10, 0, bool(fl)); s.E.put(B, q, x - q.shape[1] / 2, yb - q.shape[0])
     def draw(s, out, t, ox, oy, paths, lamps, bush=None):
         """paths = [(progress 0..1, brightness 0..1, colour or None)] and lamps = [(lit, colour or None)], right to left"""
         if abs(ox) > W + 300: return
         if s.c is None: s.build()
         E = s.E; u = WD.X - ox
-        for sp, i, x, h, fl in (("trees", 0, 1868, 330, 0), ("trees", 0, 62, 300, 0), ("trees", 0, 1792, 230, 0), ("trees", 0, -18, 210, 0)): q = WD.tint(E, sp, i, h, WD.NEAR, .12, 0, bool(fl)); WD.put(out, q, x + ox - q.shape[1] / 2, CREST + 48 + oy - q.shape[0])
+        for sp, i, x, h, fl in (("trees", 0, 1908, 250, 0), ("trees", 0, 8, 230, 0)): q = WD.tint(E, sp, i, h, WD.NEAR, .12, 0, bool(fl)); WD.put(out, q, x + ox - q.shape[1] / 2, CREST + 48 + oy - q.shape[0])
         y = CREST + oy + 26 * ((u - 960) / 960) ** 2 + 5 * np.sin(u / 170 + 1); WD.fill(out, y, WD.hx("#0C3628"))
         M = lambda m: shift(m, ox) if round(ox) else m
         b_ = M(s.base); out *= 1 - b_[..., 3:]; out += b_[..., :3]
@@ -105,7 +105,7 @@ class Crossroads:
             lay(out, lm, F((.33, .70, .96)) if col is None else col * .92); lay(out, M(inn) * lm, F((.50, .84, 1.)) if col is None else col); lay(out, M(cut) * lm, F((.26, .58, .84)) if col is None else col * .75, .75)
         lay(out, M(s.star), WD.hx("#C79A48") * (.75 + .25 * any_) + F((.05, .10, .12)) * any_)
         for sp, i, x, yb, h, fl in (("garden", 3, 1822, 880, 120, 0), ("garden", 3, 118, 860, 110, 1), ("trees", 4, 1742, 1020, 150, 0), ("trees", 4, 205, 1020, 160, 1), ("garden", 2, 440, 1000, 120, 0), ("garden", 3, 1560, 930, 95, 1)): q = WD.tint(E, sp, i, h, WD.NEAR, .08, 0, bool(fl)); WD.put(out, q, x + ox - q.shape[1] / 2, yb + oy - q.shape[0])
-        for x, (lit, col) in zip(POST, lamps): post(E, out, x + ox, 676 + oy, 172, t, lit, col, 114, -1)
+        for x, (lit, col) in zip(POST, lamps): post(E, out, x + ox, 764 + oy, 172, t, lit, col, 114, -1)
 def lane(E, out, t, ox, oy, xs, lamps):
     """the lane of the four lanterns, seen from the side"""
     if abs(ox) > W + 300: return
