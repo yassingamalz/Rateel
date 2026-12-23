@@ -111,7 +111,7 @@ None: everything new (valley, mountains, leaves, stones, drop) is drawn in code;
 
 # Phase 2 (video), started 2026-12-23
 The owner approved the story on 2026-12-23. The owner's answers, passed on by the coordinator (they replace the "advised answers" applied for a few hours):
-- **s13 stays, with al-Husary, and the lesson says that he stops**: new sentence, **waiting for the owner**: «وَهُوَ يَقِفُ هُنَا بَعْدَ النُّونِ، فَلَا يُسْمَعُ فِي تِلَاوَتِهِ إِظْهَارُهَا عِنْدَ الْوَصْلِ» (here he stops after the noon, so in his recitation its izhar when joining is not heard). «يَقِفُ هُنَا» is written under the verse when it is said and again while he is silent (3.45-5.54 s of the file).
+- **s13 stays, with al-Husary, and the lesson says that he stops**: new sentence, approved by the owner on 2026-12-23 with the writing «يَقِفُ هُنَا» (told by the coordinator): «وَهُوَ يَقِفُ هُنَا بَعْدَ النُّونِ، فَلَا يُسْمَعُ فِي تِلَاوَتِهِ إِظْهَارُهَا عِنْدَ الْوَصْلِ» (here he stops after the noon, so in his recitation its izhar when joining is not heard). «يَقِفُ هُنَا» is written under the verse when it is said and again while he is silent (3.45-5.54 s of the file).
 - **Not shortened**: s05 and s06 apart, the four degrees of the ghunna in s14, as in the approved story.
 - The dot of the noon as a golden drop stays.
 
