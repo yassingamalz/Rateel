@@ -93,7 +93,7 @@ On screen some phrases are shorter than the voice (quiz questions, third line of
 | a mark of writing that is taken off | it falls to the ground |
 
 ## Notes for the coordinator (engine)
-- **quran.com's text cannot go straight into our font**: for the "following" tanween it uses U+06ED / U+06E2, which `hafs.woff2` draws as a small meem, i.e. the sign of **iqlab**. `hafs()` in `lesson.py` changes the signs (ًۭ→ٗ, ٌۭ→ٞ, ٍۢ→ٖ, ْ→ۡ), not the text. Every lesson with tanween needs it: proposal, put it in `kit.py`.
+- Qur'an words on screen come from `quran.py screen` (since the merge of `lessons`, 2026-12-23); every one compared with it, tanween and sukoon looked at in the stills. `script.json` keeps the draft's encoding: it is for the voice, not for the pictures.
 - The Arabic comma «،» is drawn by the font as an ornament: no commas in texts on screen.
 - `FO.drift` (petals) passes over still texts and looks like a vowel sign; here it is switched off when the camera is still, from `lesson.py`.
 - Coming back to a place, things drawn close up are displaced by the slow drift: solved with `off=1.5 * seconds`.
