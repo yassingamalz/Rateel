@@ -136,7 +136,7 @@ def setup(E):
     if WL.has("garden"): NEARL += around(.85, (xb, [("garden", 0, 1290, 300), ("garden", 2, 620, 190), ("garden", 4, 330, 330), ("garden", 2, 1560, 170), ("garden", 3, 860, 130)]))
     SEAFL = around(.35, (xd, [("lake", 4, 420, 150), ("lake", 4, 1500, 190)])); SEAML = []; SEANL = around(.85, (xd, [("lake", 4, 1800, 170)]))
     if WL.has("sea"): SEAFL += around(.35, (xd, [("sea", 0, 300, 260), ("sea", 2, 700, 330), ("sea", 1, 1250, 240), ("sea", 2, 1700, 380)])); SEAML += around(.6, (xd, [("sea", 1, 120, 330), ("sea", 0, 1690, 390), ("sea", 3, 620, 170), ("sea", 3, 1180, 150)])); SEANL += around(.85, (xd, [("sea", 0, 250, 330), ("sea", 4, 640, 150), ("sea", 2, 1850, 520), ("sea", 3, 1450, 170)]))
-    FL = [(n, i, c * 1.9 + x, h, yb, *o) for c, it in ((xa, [("trees", 2, -40, 1150, 1230), ("trees", 2, 2010, 1050, 1270)]), ((xa + xb) / 2, [("trees", 2, 700, 1500, 1420), ("trees", 4, 1500, 480, 1160)]), (xb, [("trees", 1, 2080, 900, 1330)]), ((xb + xc) / 2, [("trees", 2, 900, 1500, 1420, "f")]), (xc, [("lake", 1, 60, 640, 1190), ("lake", 1, 1880, 520, 1180, "f")])) for n, i, x, h, yb, *o in it]
+    FL = [(n, i, c * 1.9 + x, h, yb, *o) for c, it in ((xa, [("trees", 2, -40, 1150, 1230), ("trees", 4, 2350, 500, 1190)]), ((xa + xb) / 2, [("trees", 4, 1500, 480, 1160)]), (xb, [("trees", 1, 2080, 900, 1330)]), ((xb + xc) / 2, [("trees", 4, 900, 520, 1180, "f")]), (xc, [("lake", 1, 60, 640, 1190), ("lake", 1, 1880, 520, 1180, "f")])) for n, i, x, h, yb, *o in it]
     st = WL.st
     def lantern(out, x, y, k, t):
         y0 = y; an = .05 * math.sin(t * 1.3 + x * .01); X_ = x + 260 * k * an
@@ -180,7 +180,7 @@ def setup(E):
                 dy = 1050 - cy
                 for sp, b, a, sd, col, items, air in ((.35, 800, 40, 1.5, WD.SEAF, SEAFL, .45), (.6, 890, 34, 3.1, WD.SEAM, SEAML, .15), (.85, 985, 26, 5.3, WD.SAND, SEANL, .0)): WL.layer(out, cx, -(dy + h) , sp, b + (dy + h) * (1 - sp), a, sd, col, items, air, t)
                 if WL.has("sea"):
-                    for j, (i, x, y_, v, h_) in enumerate(((5, 200, 300, 60, 62), (6, 900, 640, -46, 70), (5, 1500, 220, 52, 48), (5, 60, 350, 60, 46))): q = WD.tint(E, "sea", i, h_, WD.SEAF, .1, 0, v < 0); WD.put(out, q, (x + v * (t - c3)) % 2300 - 200, y_ + 12 * math.sin(t * 1.4 + j) + dy + h)
+                    for j, (i, x, y_, v, h_) in enumerate(((5, 200, 78, 60, 58), (6, 900, 735, -46, 66), (5, 1500, 112, 52, 46), (5, 60, 122, 60, 44))): q = WD.tint(E, "sea", i, h_, WD.SEAF, .1, 0, v < 0); WD.put(out, q, (x + v * (t - c3)) % 2300 - 200, y_ + 12 * math.sin(t * 1.4 + j) + dy + h)
         if h > 0:
             yh = -1500 + h; n = int(max(0, min(E.H, yw + h)))
             if n > 0: A = np.empty((E.H, E.W, 3), F); hall(A, cx, t); sft = int(1500 - h) ; q = np.clip(np.arange(E.H) + sft, 0, E.H - 1); Bh = A[q]; Bh[np.arange(E.H) + sft >= E.H] = WD.FLOOR * .8; m = np.clip(yw + h - WD.Y, 0, 1)[..., None]; out = out * (1 - m) + Bh * m
