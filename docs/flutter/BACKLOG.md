@@ -454,3 +454,4 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] Remove «!» from the on-screen Arabic texts of the lesson data (e.g. `title` of the summary steps «أَحْسَنْتَ! أَتْمَمْتَ الدَّرْسَ») and check the app strings (owner 2026-12-23).
 - [ ] U5.L6: the fixes of 2026-12-23 are in video B only; carry them to A if the owner wants A too (`check_gaps.py` works for both).
 - [ ] Lessons (look B confirmed 2026-12-23): owner to approve `lessons/PLACES.md` and to choose the next lesson; covers and trailer in the painted look A.
+- [ ] Lessons: decide with the owner where the 65 new videos are kept (about 3 GB, not in git): YouTube unlisted, Drive or other.

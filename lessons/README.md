@@ -2,13 +2,13 @@
 
 This branch (`lessons`) holds everything needed to go on with **all the lesson videos**: the engine, the sources of the first
 complete lesson in two looks, its final videos, the scripts of the 66 lessons and the rules agreed with the owner.
-Talk to the owner in **Italian**; write docs in English. Read this file, then `U5.L6-al-iqlab/B-flat/NOTES.md`.
+Talk to the owner in **Italian**; write docs in English. Read this file, then `STORY-RULES.md` (continuity, change, animation that teaches), `SIGNS.md`, `U5.L6-al-iqlab/B-flat/NOTES.md`. Several agents together: `AGENTS-PLAN.md`; the command that starts them: `START.md`.
 
 ## Where we are (2026-12-23)
 - **U5.L6 «الإِقْلَابُ» is complete, 4:10, in two looks** with the same story, voice and times:
   **B flat** ("è fantastica", with the owner's corrections of 2026-12-23) and **A painted** (as delivered, without those corrections).
 - **B is the confirmed sample for every lesson** (owner, 2026-12-23: "Confermo la b"). New lessons are made in look B. Each lesson still goes to the owner: stills first, then the video.
-- The next lesson is the owner's choice. Suggested: the neighbours of U5.L6 (U5.L3, U5.L4, U5.L5, U5.L7), because letters, places and signs are the same.
+- Next: the first wave of 6 lessons in `AGENTS-PLAN.md`.
 - Not built yet: the stop for the quiz inside the app (see "Quizzes").
 
 ## What is where
@@ -73,7 +73,7 @@ bash ../../tools/render.sh $P mF.py              # everything, about 40 minutes 
 **Work**
 - Every decision in `docs/flutter/DECISIONS.md`, what is left in `docs/flutter/BACKLOG.md`, in the same commit.
 - Ask before launching the critic. No pull request unless asked.
-- Final approved videos go in `video/` of the lesson on this branch (owner, 2026-12-23; before, no mp4 in git). Under 100 MB each, no drafts. The repository is **public**: no keys, no personal data.
+- The two final videos of U5.L6 are in git at the owner's wish (2026-12-23). Videos of new lessons are sent as files, not put in git (65 of them would be about 3 GB). The repository is **public**: no keys, no personal data.
 
 ## Notes for lessons in look B (flat)
 The owner asked to keep these for when the lessons are made (2026-12-23). **B was then confirmed the same day.**
