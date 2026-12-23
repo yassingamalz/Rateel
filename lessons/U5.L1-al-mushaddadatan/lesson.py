@@ -202,8 +202,8 @@ def setup(E):
         def carried(i=i, a=a, b=b): i.x, i.y = i.pos(b) if i.pos else (i.x, i.y); return (a, b, *L._inkbox(i))
         L.boxes.append(carried)
     L.boxes += [(a1 - .6, mw - .5, 440, 190, 830, 470), (a1 - .6, mw - .5, 1100, 190, 1490, 470)]
-    for t_, v in ((f1 + .5, "0.8"), (f2 + .25, "0.6")): L.sound(t_, "drop", v)
-    L.sound(ld - .02, "chime", "0.35"); L.AU += [(j0 + .2, "audio/water.wav", "1.6", (3, 3 + m5 - j0)), (ck, "audio/water.wav", "1.2", (6, 6 + q11 - ck))]   # a drop in the water, the crown that lands, the jets
+    for t_, v in ((f1 + .5, "0.55"), (f2 + .25, "0.6")): L.sound(t_, "drop", v)
+    L.sound(ld - .02, "chime", "0.35"); L.AU += [(j0 + .2, "audio/water.wav", "1.6", (3, 3 + m5 - j0)), (ck, "audio/water.wav", "1.2", (6, 6 + q11 - ck)), (lt[0] - .4, "audio/water.wav", "1.1", (9, 9 + m14 - lt[0])), (m14 + 1.8, "audio/water.wav", "1.1", (2, 2 + m15 - m14 - 1.8))]   # a drop in the water, the crown that lands, the jets
     # the stills of story/: moment of each one
     L.story = [a1 + 1.8, g4 - .3, dm + .9, f1 + 1.52, wq + .7, r1 + 4.6, t7x + 1.4, r3 + 1.1, ck + 2.2, hi + 2., w14 + 1.6, lines[3][1] + 2.2]
     return L
