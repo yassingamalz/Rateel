@@ -39,7 +39,7 @@ If the voice service says the daily limit is reached: stop, write where you are,
 Open questions of all the lessons, one page for the owner: claude.ai artifact SoWhWf4R6CHqNA6N5xn57h, answers in its db `choices/all` (`<lesson>-<n>`: index of the option, 0 = advised), made with `tools/choices-page/`. Workers send their questions to the coordinator, who puts them there; they do not ask the owner in their own chat.
 
 Answers of the owner (2026-12-23, all 17): the advised ones, except: **U5.L4** keeps 68:1 with al-Husary and says that he stops there; U5.L4 is **not** shortened; **U5.L5** 18:2 fades out right after «لَّدُنۡهُ» (exception to the rule of the end of the phrase, for this verse only); the difference between the two voice models is heard: **every lesson uses one voice model only (pro)**.
-Pieces to make with pro: L3 6, L5 9, L7 10, L4 about 11, L1 11, L2 16 (50 a day for the whole key).
+Pieces to make with pro: L3 6, L5 9, L7 10, L4 10 (new sentence of step 13 approved by the owner 2026-12-23), L1 11, L2 16 (50 a day for the whole key).
 
 ### Phase 2, step by step (wave 1)
 **The voice does not hold up the work** (owner, 2026-12-23): steps 2-4 are done first on estimated times (real ones where the voice is there), with a silent preview in place of the final render. The voice comes later, in the turns given by the coordinator (50 requests a day for the whole key); then real times, a check of what moved, the final render. All moments must hang on words (`at(step, word)`), never on fixed seconds, so that the lesson follows the voice by itself.
