@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>Scelte per le lezioni</title>
+<meta name="claude:search" content="Decision list, in Italian, for a set of Tajweed video lessons. Every open question from six work chats on one page, with a picture and two or three answers to tap, the suggested one marked. Phone first. Dark green with gold.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&family=Readex+Pro:wght@300;400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0c2a20;--deep:#08201a;--ink:#f6ecd2;--soft:#b9ccb9;--gold:#f7c65b;--mint:#9ff0bd;--line:#2c5c4a}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.5 "Readex Pro",system-ui,sans-serif}
+main,header{max-width:760px;margin:auto;padding:0 16px}header{padding-top:32px}
+h1{font-size:clamp(28px,7vw,40px);line-height:1.12;font-weight:600;margin:0 0 12px}h2{font-size:22px;font-weight:600;margin:48px 0 4px;line-height:1.25}
+p{margin:0}.s{color:var(--soft);font-size:15px}header .s{font-size:16px}
+#bar{position:sticky;top:0;background:var(--deep);z-index:2;margin-top:20px;border-block:1px solid var(--line)}
+#bar div{max-width:760px;margin:auto;padding:10px 16px;display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;justify-content:space-between}
+#n{font-weight:600}#st{font-size:14px;color:var(--soft)}
+article{padding:22px 0;border-bottom:1px solid var(--line)}article img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-bottom:14px;background:var(--deep)}
+article h3{font-size:18px;font-weight:400;line-height:1.45;margin:0 0 6px}
+.o{display:grid;gap:10px;margin-top:14px}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:1.5px solid var(--line);border-radius:10px;padding:11px 16px;min-height:48px;text-align:start;font-weight:400}
+.o button{display:flex;justify-content:space-between;align-items:center;gap:12px}.o small{font-size:13px;color:var(--gold);flex:none}
+button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#17251c}button[aria-pressed=true] small{color:inherit}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+audio{display:block;width:100%;margin-top:6px}.au{margin-top:12px}
+textarea{display:block;width:100%;min-height:90px;margin-top:8px;font:inherit;font-size:16px;color:inherit;background:var(--deep);border:1.5px solid var(--line);border-radius:10px;padding:12px}
+#end{margin:32px 0 64px}#all{margin-top:24px;border-color:var(--gold);width:100%;text-align:center}
+bdi{font-family:Amiri,serif;font-size:1.2em;line-height:1.5}
+</style></head><body>
+<header><h1>Le scelte aperte, tutte qui</h1><p class="s">Tocca una risposta per ogni domanda. Dove non rispondi vale il consiglio, che è già applicato. Le cinque domande della lezione 1 non ci sono: hai già risposto.</p></header>
+<div id="bar"><div><span id="n"></span><span id="st" role="status">Carico le risposte…</span></div></div>
+<main><div id="m"></div><div id="end"><label for="note">Altro da cambiare (se vuoi)</label><textarea id="note"></textarea><button id="all">Accetta il consiglio dove non ho risposto</button></div></main>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>{
+const L=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i),Q=L.flatMap(l=>l.q),
+e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),t=s=>e(s).replace(/[\u0600-\u06ff][\u0600-\u06ff\s]*[\u0600-\u06ff]/g,a=>`<bdi lang="ar">${a}</bdi>`);
+let A={},db=null,busy=0,again=0,dirty=0,tm;
+$('m').innerHTML=L.map(l=>`<section><h2>${l.k==='V'?'':'Lezione '+l.k[1]+': '}${e(l.name)}</h2>${l.q.map(q=>`<article>${q.p?`<img loading="lazy" src="${q.p}" alt="Immagine della lezione">`:''}<h3>${t(q.t)}</h3>${q.n?`<p class="s">${t(q.n).split(" · ").join("<br>")}</p>`:''}${(q.a||[]).map((a,i)=>`<div class="au"><span class="s">Frase ${i+1}</span><audio controls preload="none" src="${a}"></audio></div>`).join('')}<div class="o">${q.o.map((o,j)=>`<button aria-pressed="false" data-a="${q.id}|${j}"><span>${t(o)}</span>${!j&&!q.a?'<small>consiglio</small>':''}</button>`).join('')}</div></article>`).join('')}</section>`).join('');
+const say=x=>$('st').textContent=x,show=()=>{for(const b of document.querySelectorAll('[data-a]')){const[k,j]=b.dataset.a.split('|');b.setAttribute('aria-pressed',A[k]===+j)}
+$('n').textContent=`${Q.filter(q=>A[q.id]!=null).length} di ${Q.length} risposte`;if(!dirty&&document.activeElement!==$('note'))$('note').value=A.note||''},
+save=async()=>{if(busy){again=1;return}busy=1;do{again=0;const c={...A,at:new Date().toISOString()};say('Salvo…');try{await db.doc('choices/all').set(c);if((A.note||'')===(c.note||''))dirty=0;say('Salvato')}catch(x){say('Non salvato. Riprova o scrivimi in chat.')}}while(again);busy=0},
+can=()=>{if(db)return 1;say('Il salvataggio non è pronto. Riprova tra poco o scrivimi in chat.')};
+document.addEventListener('click',v=>{const a=v.target.closest('[data-a]');if(!a||!can())return;const[k,j]=a.dataset.a.split('|');A={...A,[k]:A[k]===+j?null:+j};show();save()});
+$('all').onclick=()=>{if(!can())return;A={...A};for(const q of Q)if(A[q.id]==null&&!q.a)A[q.id]=0;show();save()};
+$('note').oninput=()=>{dirty=1;clearTimeout(tm);tm=setTimeout(()=>{if(can()){A={...A,note:$('note').value};save()}},700)};
+show();(async()=>{const T=setTimeout(()=>say('Il salvataggio non risponde. Scrivimi in chat.'),10000);
+const h=window.claude?.use?await window.claude.use('db'):null;if(!h){clearTimeout(T);return say('Qui non si salva: scrivimi in chat.')}
+h.collection('choices').onSnapshot(s=>{clearTimeout(T);const d=s.docs.find(x=>x.id==='all');if(d&&!busy)A={...d.data(),...(dirty?{note:$('note').value}:{})};if(!s.metadata?.fromCache){if(!db)say('Si salva da solo');db=h}show()},()=>{clearTimeout(T);say('Non riesco a leggere le risposte. Scrivimi in chat.')})})();
+}</script></body></html>
