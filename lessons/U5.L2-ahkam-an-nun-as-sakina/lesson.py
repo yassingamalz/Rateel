@@ -84,7 +84,7 @@ def setup(E):
     # ------------------------------------------------------------ s07: the shaykh on the jetty; the noon shines in the water only while it is heard
     pan = PAN * .85; bx, by = L.shaykh("lake", 1500 + pan, 640 + CY * .85, 570, page=(c7 + 1.7, c8)); w = ["وَٱللَّهُ", "سَمِيعٌ", "عَلِيمٌ"]; g7 = [(25.98, 26.96), (26.97, 28.03), (28.04, 29.90)]; N7 = (27.62, 29.0); f7 = "<w><i>وَٱللَّهُ</i></w> <w><i>سَمِي</i>عٌ</w> <w><i>عَلِيمٌ</i></w>"
     V7 = L.verse(w, 190, 610, 262, r["s07"], O7, g7, [(f7, *N7)]); v7 = at("s07", "الشَّيْخِ") - .2; M += [(c7 + .4, 1.7, pl(L.stars([(1500 - 103, 592, 28)]))), (v7, 1.6, pl(V7))]; L.quiet(v7, c8, 610, 262, 640, 210, .40); L.label("n7", NUN, 270); L.label("k7", "لَفْظًا", 84)
-    n7 = tuple(r["s07"] + v - O7 for v in N7)
+    n7 = (r["s07"] + N7[0] - O7, r["s07"] + 29.9 - O7)   # in the water it stays to the end of the phrase, to be seen
     # ------------------------------------------------------------ s08, s09: the crossroads
     ST, LT, YS = 1078, 838, 930; ns = lambda x=ST, col=GOLD: tx(NUN, 220, x, YS, col); star = lambda: pl(L.stars([(960, 926, 24)]))
     M += [(at("s08", "وَلِلنُّونِ") - 1.0, 1.4, pl(ns()))]; B += [(at("s08", "وَالتَّنْوِينِ") - .4, 1., pl(tx("ـٌ", 240, LT, YS - 4, GOLD)), L.MM), (at("s09", "بِحَسَبِ") - .5, 1., None, L.MM)]
@@ -200,7 +200,10 @@ def setup(E):
                 if k > .01:
                     for i in range(3): x = D.POST[i] - 29 + (QX15[i] - D.POST[i] + 29) * k; y = 654 + (440 - 654) * k; hot = on(t, b15) * (i == 2); dim = on(t, b15) * (i != 2); D.big_lantern(L, out, x + ox, y, min(1, k * 1.6), hot, dim, 672 + 90 * k, .22 + .78 * k); L.say(out, "q15" + "abc"[i], x + ox, y + 2, ez((k - .75) / .25) * (1 - .6 * dim), GOLD if hot > .5 else CREAM)
             if t > ok: L.glow(out, ST, YS, 130, 120, .25 * on(t, ok + .9, pr))
-    L.behind.append(behind)
+    def breath(out, fg, t):   # while the recitation goes on, the lanterns already lit breathe, one after the other
+        if L.world.visible("garden2", t):
+            for i, t0 in h14: L.glow(out, LX[i] - 61 + off("garden2", t)[0], 665, 170, 165, .34 * on(t, t0 + 1.6, u=1.2) * (.5 + .5 * math.sin(t * 1.5 + LX[i] / 260)))
+    L.behind += [behind, breath]
     # ------------------------------------------------------------ over the letters
     def over(fg, t):
         if L.world.visible("lake", t):
