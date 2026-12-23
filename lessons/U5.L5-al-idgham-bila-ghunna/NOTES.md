@@ -115,10 +115,11 @@ None: wall, gates and street are drawn in `gate.py`; domes, palms, lanterns and 
    | s07 | 054027 | .40 - 12.40 (goes on to the end of the verse) | «إِنَّا» .40, «مُرۡسِلُواْ» 1.74, «ٱلنَّاقَةِ» 3.28, «فِتۡنَةٗ» 5.16, «لَّهُمۡ» 6.66-8.02 |
    | s08 | 002147 | 1.95 - 10.50 (whole verse) | «ٱلۡحَقُّ» 2.00, «مِن» 2.82, «رَّبِّكَ» 3.28-4.34 |
    | s09 | 002173 | 37.85 - 44.45 (between two pauses) | «إِنَّ» 37.90, «ٱللَّهَ» 39.10, «غَفُورٞ» 40.50, «رَّحِيمٌ» 42.08-44.34 |
-   s06 goes on to the end of the phrase (17 s): rule of the owner in the README, confirmed by the coordinator.
+   **s06 (18:2) is an exception decided by the owner (2026-12-23):** the recitation does not go on to the end of the phrase, it fades right after «لَّدُنۡهُ» (`audio/husary-018002-fade.mp3`: the same recording up to 7.84 s, soft fade 7.58-7.84). The other three follow the rule of the README. The small lights from the Mushaf remain only in s07 and s08, where the voice goes on.
+   Voice: one model only, all pro (owner): 9 requests at our turn, the 5 flash pieces and the 4 missing ones.
 
 4. `align.json`: real times for the 13 files that exist; s07 n, s09 n, s14 x, s15 n are still estimates. Tomorrow the 5 flash files are made again with pro: delete them and their keys (and the 4 estimated keys) before `tts.py` and `align.py`. No calls to the voice until the coordinator gives the turn.
 5. Movement looked at in strips (`strip.py <name> <from> <to> <per second>`), corrected: gates shut slower (about 1.7-2.2 s) in s01, s04-s11; the golden threads no longer end in a knot; the shadda comes when the gate is shut (s05, s11); s11 the noon goes in first; s12 the noon no longer touches the band of the wall; small warm lights rise from the Mushaf while the recitation goes on after the words (s06-s08).
-6. After that, `check_changes.py`: 0; `check_gaps.py` at .5 s: only words that leave with the camera, and «مِن وَلِيّٖ» (s11) 12 px, once -2 px, from the bottom edge. **To correct: raise n9c / n9d.**
+6. After that, `check_changes.py`: 0; `check_gaps.py` at .5 s: only words that leave with the camera, and «مِن وَلِيّٖ» (s11) 12 px, once -2 px, from the bottom edge. Corrected afterwards (n9c / n9d raised, s12 smaller noon); `trans.py` on the 12 camera moves: smooth rise and fall, no flash.
 
-**Stopped 2026-12-23, waiting for the coordinator's turn. Next:** merge origin/lessons (b94344b or later); look at `stills/strip-G` again (s11, s12, s10 after the corrections: not yet seen); strip of s15; `trans.py` on the camera moves; n9c; then `tools/preview.sh` in the background, `review/`, push, tell the coordinator.
+**Next:** preview (`tools/preview.sh`), `review/`, tell the coordinator; then wait for the turn of the voice.
