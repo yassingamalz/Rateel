@@ -98,6 +98,7 @@ def setup(E):
     note("w5", "حِيمٌ", 290, P5, 310, y5, j5, c["s06"] + 3, wipe=0); X += [(u5, 1.2, pl(tx("نۡ", 200, 1610, 362, GOLD)), L.MM), (r5 - .3, 1.3, None, L.CC)]; dark.append((w5 - .3, c["s06"] - .2, .30))
     def go5(out, fg, t): q = ez((t - r5) / 1.3); L.ghunna(out, t, (1530 - 470 * q, 370 + 200 * q), (1110 - 100 * q, 520 + 80 * q), ez((t - u5 - 1.2) / .4) * (1 - ez((t - r5 - .9) / .4)), cl((t - u5 - 1.2) / .7), 26, 4.6, 12)
     thread(go5)
+    note("w5r", "تُقْرَأُ", 90, P5, 1610, 365, m5 + 1., c["s06"] + 3, L.SOFT, .5)   # how it is read (book p. 282), not the writing of the Mushaf
     # ------------------------------------------------------------ s06-s09: the shaykh against the wall, by the two small gates
     def recital(st, place, words, r, dur, focus, size, x, gx, shut):
         seg = L.even(words, .2, dur); i = focus[0][1]; f = [(h, seg[j][0] + (seg[j][1] - seg[j][0]) * q, seg[j][1]) for h, j, q in focus]

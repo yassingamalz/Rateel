@@ -36,7 +36,7 @@ Outside nothing is left: no noon, no gold.
 | s04 | (silence) | on the wall «مِّن لَّدُنۡهُ», under it how it is read, «مِلَّدُنۡهُ» (p. 282) |
 | s05 | وكذلك التنوين قبل الراء | the round gate stands in the middle of the word: «غَفُورٞ» on the right, «حِيمٌ» on the left, the ra on the threshold |
 | s05 | يصير راء مشددة | the second damma comes off as a golden noon and flows into the ra; the ra takes the shadda |
-| s05 | وتذهب النون والغنة | shut and dark: the word is read straight across the gate, «غَفُورُ رَّ حِيمٌ» |
+| s05 | وتذهب النون والغنة | shut and dark: the word is read straight across the gate, «غَفُورُ رَّ حِيمٌ», with a small «تُقْرَأُ» over it: this is how it is read (p. 282), not the writing of the Mushaf |
 | s06-s07 | الكهف / القمر | the shaykh sits against the wall by the small gate of the lam, open and lit; when the reciter reaches the lam it shuts and goes dark |
 | s08-s09 | البقرة | the same with the small gate of the ra |
 | s10 | quiz | three gates open, an example over each. Answer: that of «فِتۡنَةٗ لَّهُمۡ» shuts and goes dark. That of «خَيۡرٗا يَرَهُۥ» shuts too but its threads stay outside, in «سَمِيعٌ عَلِيمٌ» the noon stays standing in the light |
