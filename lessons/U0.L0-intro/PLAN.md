@@ -2,13 +2,14 @@
 Asked by the owner on 2026-12-23: an introduction to the app and to the idea, in the style of the lessons (look B); the very first video. About 1:30. No quiz, no rule.
 **Owner, 2026-12-23:** the thread of light comes out **like the map of a game: islands (or rocks) from one to the next, each a territory of tajweed**.
 **Picture to remember:** the night sea with 13 islands, one for each unit; the light goes from stone to stone and wakes them one by one.
+**Owner, 2026-12-24:** the camera looks from higher up (about 60 degrees was the hint; made at about 35, because the buildings are drawn from the front), the place must be alive, the texts better inside the place and **always flat, never 3D**. So: names stand on the water with a trembling reflection; trees, falls, lamps, boats, birds, fireflies and foam move; clouds lie on the islands still to come and open when the light arrives. `clip.sh` makes 12 seconds in movement with sound (about 1 s per frame on 4 cores).
 `islands.py` = the map (`Map(E, T).draw(out, (x, y, zoom), t, p)`, p = how far the light has come, 0-12); `story.py` = the pictures in `story/`. The islands sit where the course goes: bottom right first, then as a snake to the mountain of memorising, top left.
 Proposed to the owner, not decided: the same map for 3-4 seconds at the start of every lesson, on the island of its unit.
 
 | Island | Unit | What stands on it |
 |---|---|---|
 | 0 | introductions | mosque |
-| 1 | letters | pen, ink, the letter dad |
+| 1 | letters | pen, ink, wooden tablet (lawh), the letter dad |
 | 2 | places of articulation | springs |
 | 3 | qualities | garden |
 | 4 | mistakes | bridge with a stone to mend |

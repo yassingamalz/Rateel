@@ -1,20 +1,19 @@
-"""The map of the course: 13 islands in the night sea, one for each unit, joined by stones that a thread of light turns on.
-M = Map(E); M.draw(out, (x, y, zoom), t, p): camera on the point x,y of the map; p = how far the light has come (0 = first island, 12 = last)."""
+"""The map of the course: 13 islands in the night sea, one for each unit, seen from above (owner, 2026-12-24), joined by stones that a thread of light turns on.
+M = Map(E, T); M.draw(out, (x, y, zoom), t, p): camera on the point x,y of the map; p = how far the light has come (0 = first island, 12 = last).
+Everything lives: trees, water, lamps, foam, boat, birds, fireflies; clouds lie on the islands still to come and open when the light arrives. M.name(...) = flat letters standing on the water, with their reflection."""
 import cv2, math, numpy as np
 import world as WO
 F = np.float32; W, H = 1920, 1080; hx = WO.hx; ez = WO.ez
-SEA0, SEA1 = hx("#0E4A40"), hx("#062A26"); TOP, TOPL, EDGE, CLIFF, CLIFD = map(hx, ("#1F7150", "#2B8A61", "#D9B565", "#6B4A2C", "#472F1D")); SANDC, SANDL = hx("#C99A52"), hx("#E0B870"); FOAM = hx("#8FD9C0"); GOLD, CREAM = WO.GOLD, WO.CREAM; STONE = hx("#5E7A68")
-# x, y of the ground on the map, size; the road starts at the right, as the reading does
-POS = [(4330, 2230, 1.12), (3170, 2310, .98), (2010, 2230, 1.0), (850, 2310, .98), (470, 1420, .84), (1530, 1370, 1.0), (2590, 1450, .86), (3620, 1370, .86), (4620, 1430, .84), (4330, 600, .84), (3190, 540, .84), (2060, 600, .84), (900, 520, .98)]
+SEA0, SEA1 = hx("#0F4F45"), hx("#07302B"); TOP, TOPL, EDGE, CLIFF, CLIFD = map(hx, ("#1F7150", "#2B8A61", "#D9B565", "#7A5533", "#472F1D")); SANDC, SANDL = hx("#C99A52"), hx("#E0B870"); PATH = hx("#CDB57C"); FOAM = hx("#8FD9C0"); GOLD, CREAM = WO.GOLD, WO.CREAM; STONE = hx("#5E7A68"); DARK = hx("#062019"); CLOUD = hx("#2F6F62")
+POS = [(4330, 2420, 1.12), (3170, 2480, 1.0), (2010, 2420, 1.0), (850, 2480, 1.0), (470, 1470, .86), (1530, 1430, 1.0), (2590, 1490, .88), (3620, 1420, .88), (4620, 1470, .86), (4330, 540, .86), (3190, 490, .86), (2060, 540, .86), (900, 480, .98)]
 NAMES = ["الْمُقَدِّمَاتُ", "الْحُرُوفُ وَجِهَازُ النُّطْقِ", "مَخَارِجُ الْحُرُوفِ", "صِفَاتُ الْحُرُوفِ", "الأَخْطَاءُ فِي النُّطْقِ", "أَحْكَامُ النُّونِ وَالْمِيمِ", "الْمُدُودُ", "الْحَرَكَاتُ وَالسَّاكِنَانِ", "أَبْحَاثٌ مُتَفَرِّقَةٌ", "الْوَقْفُ وَالِابْتِدَاءُ", "الْهَمَزَاتُ وَالأَلِفَاتُ", "رَسْمُ الْمُصْحَفِ", "حِفْظُ الْقُرْآنِ الْكَرِيمِ"]
-LETTERS = {1: "ض", 5: "نّ", 6: "ـٓ", 7: "ـَـ ـِـ ـُـ", 10: "أ"}   # texts that stand on an island (drawn by run.py text)
-S = 1000; GY = 660; RX, RY = 400, 96   # the sprite of an island: side, ground, half width and height of the top
-def poly(im, p, c, a=1.):
-    m = np.zeros(im.shape[:2], np.uint8); cv2.fillPoly(m, [np.int32(np.round(np.asarray(p) * 16))], 255, cv2.LINE_AA, 4); m = F(m)[..., None] / 255 * a
-    im[..., :3] = im[..., :3] * (1 - m) + np.asarray(c, F) * m; im[..., 3:] = im[..., 3:] * (1 - m) + m
+S = 1040; C = S / 2; GY = 620; RX, RY = 420, 236; DEEP = 62; Q = RY / RX   # canvas of an island, its centre, half axes of the top (the height of the camera), thickness
+def mask(shape, p, a=1.):
+    m = np.zeros(shape[:2], np.uint8); cv2.fillPoly(m, [np.int32(np.round(np.asarray(p) * 16))], 255, cv2.LINE_AA, 4); return F(m)[..., None] / 255 * a
+def lay(im, m, c): im[..., :3] = im[..., :3] * (1 - m) + np.asarray(c, F) * m; im[..., 3:] = im[..., 3:] * (1 - m) + m
+def poly(im, p, c, a=1.): lay(im, mask(im.shape, p, a), c)
 def line(im, p, c, w, a=1.):
-    m = np.zeros(im.shape[:2], np.uint8); cv2.polylines(m, [np.int32(np.round(np.asarray(p) * 16))], False, 255, w, cv2.LINE_AA, 4); m = F(m)[..., None] / 255 * a
-    im[..., :3] = im[..., :3] * (1 - m) + np.asarray(c, F) * m; im[..., 3:] = im[..., 3:] * (1 - m) + m
+    m = np.zeros(im.shape[:2], np.uint8); cv2.polylines(m, [np.int32(np.round(np.asarray(p) * 16))], False, 255, max(1, int(w)), cv2.LINE_AA, 4); lay(im, F(m)[..., None] / 255 * a, c)
 def soft(p, n=2):
     p = np.asarray(p, float)
     for _ in range(n): q = np.roll(p, -1, 0); p = np.stack([p * .82 + q * .18, p * .18 + q * .82], 1).reshape(-1, 2)
@@ -22,99 +21,182 @@ def soft(p, n=2):
 def ell(cx, cy, rx, ry, a0=0, a1=360, n=90, wob=0., seed=0):
     th = np.radians(np.linspace(a0, a1, n)); k = 1 + wob * (np.sin(3 * th + seed) * .6 + np.sin(5 * th + seed * 2.1) * .4); return np.stack([cx + rx * k * np.cos(th), cy + ry * k * np.sin(th)], 1)
 def over(im, s, x, y):   # premultiplied s, foot at x, y
-    h, w = s.shape[:2]; x, y = int(x - w / 2), int(y - h); x0, y0, x1, y1 = max(0, x), max(0, y), min(im.shape[1], x + w), min(im.shape[0], y + h); q = s[y0 - y:y1 - y, x0 - x:x1 - x]; d = im[y0:y1, x0:x1]; d *= 1 - q[..., 3:]; d += q
+    h, w = s.shape[:2]; x, y = int(round(x - w / 2)), int(round(y - h)); x0, y0, x1, y1 = max(0, x), max(0, y), min(im.shape[1], x + w), min(im.shape[0], y + h)
+    if x1 <= x0 or y1 <= y0: return
+    q = s[y0 - y:y1 - y, x0 - x:x1 - x]; d = im[y0:y1, x0:x1]; d *= 1 - q[..., 3:]; d += q
+def flat(a, c):   # texts and letters are always flat, one colour, like the lessons (owner, 2026-12-24)
+    return np.dstack([a[..., 3:] * c, a[..., 3:]]).astype(F)
 class Map:
     def __init__(s, E, tx=None):
-        s.E, s.tx = E, tx; s.sp = [s.island(i) for i in range(13)]; s.stones = [s.road(i) for i in range(12)]; r = np.random.default_rng(7); s.gl = r.random((520, 4)); s.dark = {}
-    def el(s, n, i, h, flip=False): a = WO.tint(s.E, n, i, h, TOP, .02, 0, flip); return a
-    def base(s, i, sand=False, hill=0):
-        im = np.zeros((S, S, 4), F); cx = S / 2; r = np.random.default_rng(i + 3)
-        for k, a in ((58, .10), (34, .16), (14, .30)): poly(im, ell(cx, GY + 62, RX + k, RY + k * .42, wob=.03, seed=i), FOAM, a)
-        top = ell(cx, GY, RX, RY, wob=.03, seed=i); low = ell(cx, GY + 74, RX * .93, RY * .92, wob=.05, seed=i + 1); poly(im, cv2.convexHull(F(np.vstack([top, low])))[:, 0], CLIFD); 
-        for k in range(9):   # facets of the rock
-            a = math.radians(154 - 16 * k + r.uniform(-3, 3)); x = cx + RX * .95 * math.cos(a); y = GY + RY * .95 * math.sin(a); poly(im, [(x - 34, y - 4), (x + 30, y - 6), (x + 14, y + 52 + 18 * r.random()), (x - 20, y + 44)], CLIFF, .9)
-        poly(im, top, SANDC if sand else TOP); poly(im, ell(cx - 40, GY - 14, RX * .8, RY * .66, wob=.05, seed=i + 2), SANDL if sand else TOPL, .8); line(im, ell(cx, GY, RX, RY, 0, 360, wob=.03, seed=i), EDGE, 5, .55)
+        s.E, s.tx, s.nm = E, tx, {}; s.shore = lambda i, j: s._shore(i, j); s.way = [s._way(i) for i in range(13)]; s.isl = [s.island(i) for i in range(13)]; s.stones = [s.road(i) for i in range(12)]; s.gl = np.random.default_rng(7).random((620, 4)); s.cl = [s.cloud(k) for k in range(3)]; s.ff = np.random.default_rng(3).random((13, 14, 4)); s.boat = WO.tint(E, "lake", 2, 190, TOP, .02)
+    def _shore(s, i, j, k=1.):   # point of the edge of i that looks at j (canvas of the island, from its centre)
+        d = F(POS[j][:2]) - F(POS[i][:2]); a = math.atan2(d[1] + (90 if abs(d[0]) > 600 else 0), d[0] * Q); return F((RX * k * math.cos(a), RY * k * math.sin(a)))
+    def _way(s, i):   # the path on the ground, from where one arrives to where one leaves
+        a = s._shore(i, i - 1, .93) if i else F((0, 42)); b = s._shore(i, i + 1, .93) if i < 12 else F((-150, 60)); u = np.linspace(0, 1, 40)[:, None]; m = F((0, 318)); return a * (1 - u) ** 2 + 2 * m * u * (1 - u) + b * u ** 2
+    def cloud(s, k):
+        r = np.random.default_rng(k + 11); im = np.zeros((230, 520, 4), F); c = [(90 + 57 * j + r.uniform(-12, 12), 128 - 34 * math.sin(math.pi * (j + .5) / 7) + r.uniform(-8, 8), 46 + 34 * math.sin(math.pi * (j + .5) / 7)) for j in range(7)]
+        for dy, col in ((14, CLOUD * .72), (0, CLOUD), (-13, CLOUD * 1.22)):
+            for x, y, q in c: poly(im, ell(x, y + dy, q * (1 if dy >= 0 else .8), q * .62 * (1 if dy >= 0 else .75)), col)
         return im
+    # ---- an island = a list of things: still pictures and things that move
+    def begin(s, i, sand=False):
+        s.L, s.I = [], i; im = s.now = np.zeros((S, S, 4), F); r = np.random.default_rng(i + 3); top = ell(C, GY, RX, RY, wob=.035, seed=i); low = ell(C, GY + DEEP, RX * .95, RY * .96, wob=.045, seed=i + 1); hull = cv2.convexHull(F(np.vstack([top, low])))[:, 0]; poly(im, hull, CLIFD); m = mask(im.shape, hull)
+        g = np.zeros_like(im)
+        for k in range(13): a = math.radians(168 - 13 * k + r.uniform(-3, 3)); x = C + RX * math.cos(a); y = GY + RY * math.sin(a); poly(g, [(x - 30, y - 14), (x + 26, y - 14), (x + 15, y + 34 + 20 * r.random()), (x - 16, y + 30 + 12 * r.random())], CLIFF)
+        g *= m; im *= 1 - g[..., 3:]; im += g; a, b = (SANDC, SANDL) if sand else (TOP, TOPL); poly(im, top, a); poly(im, ell(C - 24, GY - 22, RX * .86, RY * .82, wob=.05, seed=i + 2), b, .8); line(im, np.vstack([top, top[:1]]), EDGE, 5, .6)
+        for _ in range(26):   # tufts
+            q, z = r.uniform(0, 2 * np.pi), math.sqrt(r.random()) * .88; x, y = C + RX * z * math.cos(q), GY + RY * z * math.sin(q); line(im, [(x - 9, y - 7), (x, y), (x + 8, y - 8)], a * .72, 3, .7)
+        w = s.way[i] + (C, GY); line(im, w + (0, 3), a * .6, 40, .5); line(im, w, PATH if not sand else hx("#A97B3C"), 30, .8); s.flush(); s.L.append(("p",))
+    def flush(s):
+        ys, xs = np.where(s.now[..., 3] > .002)
+        if len(ys): y, x = ys.min(), xs.min(); s.L.append(("s", s.now[y:ys.max() + 1, x:xs.max() + 1].copy(), x, y))
+        s.now = np.zeros((S, S, 4), F)
+    def shadow(s, a, x, y, k=.42):   # the moon is up on the left: the shadow lies on the ground to the right
+        h, w = a.shape[:2]; fl, sh = .34, .46; m = cv2.warpAffine(a[..., 3], F([[1, -sh, C + x - w / 2 + sh * h], [0, -fl, GY + y + fl * h - 6]]), (S, S)); g = mask((S, S), ell(C, GY, RX * .985, RY * .985, wob=.035, seed=s.I))[..., 0]; s.now[..., :3] = s.now[..., :3] * (1 - (cv2.GaussianBlur(m, (0, 0), 2) * g * k)[..., None])
+    def put(s, n, i, h, x, y, sway=0., flip=False, sh=True):
+        a = WO.tint(s.E, n, i, h, TOP, .02, 0, flip) if isinstance(n, str) else n
+        if sh: s.shadow(a, x, y)
+        if sway: s.flush(); s.L.append(("a", a, C + x, GY + y, sway))
+        else: over(s.now, a, C + x, GY + y)
+    def move(s, f): s.flush(); s.L.append(("f", f))
+    def word(s, k, h, x, y, bob=0., c=GOLD, sh=True):
+        if not s.tx: return
+        a = flat(s.tx(k, h), c)
+        if sh: s.shadow(a, x, y, .4)
+        if bob: s.flush(); s.L.append(("b", a, C + x, GY + y, bob))
+        else: over(s.now, a, C + x, GY + y)
+    def pool(s, x, y, rx, ry, rim=CREAM):
+        im = s.now; poly(im, ell(C + x, GY + y, rx + 12, ry + 9), rim * .7); poly(im, ell(C + x, GY + y - 5, rx + 12, ry + 9), rim); poly(im, ell(C + x, GY + y - 1, rx, ry), hx("#0F5A58")); poly(im, ell(C + x, GY + y + 6, rx * .97, ry * .92), hx("#2C9A90"))
+        def f(im, t):
+            for k in range(3): u = (t * .22 + k / 3) % 1; line(im, ell(C + x, GY + y + 4, rx * .92 * u, ry * .88 * u), CREAM, 3, .45 * (1 - u))
+        s.move(f)
+    def fall(s, x, y0, y1, w0, w1):
+        poly(s.now, [(C + x - w0, GY + y0), (C + x + w0, GY + y0), (C + x + w1, GY + y1), (C + x - w1, GY + y1)], hx("#5FC4B4"))
+        def f(im, t):
+            for k in range(9): u = (t * .8 + k * .618) % 1; v = min(1, u + .2); q = (k % 5 - 2) / 2.6; line(im, [(C + x + q * (w0 + (w1 - w0) * z), GY + y0 + (y1 - y0) * z) for z in (u, v)], CREAM, 4, .7)
+            for k in range(6): a = t * 3 + k * 1.05; poly(im, ell(C + x + w1 * 1.3 * math.cos(k * 1.05), GY + y1 + 5 + 5 * math.sin(k * 1.05), 13 + 4 * math.sin(a), 8 + 3 * math.sin(a)), CREAM, .55)
+        s.move(f)
     def island(s, i):
-        im = s.base(i, i in (6,)); c = S / 2; e = s.el; o = lambda a, x, y: over(im, a, x, y); g = GY
-        if i == 0: o(e("trees", 2, 250), c - 300, g - 20); o(e("trees", 0, 230), c + 300, g - 20); o(e("city", 0, 440), c, g + 20); o(e("trees", 4, 80), c - 210, g + 58); o(e("garden", 2, 90), c + 220, g + 62)
-        if i == 1:   # the pen, the ink, the letter
-            o(e("trees", 1, 260), c - 290, g - 10); o(e("trees", 5, 270), c + 290, g - 16); poly(im, ell(c + 190, g + 44, 62, 18), hx("#0A2B22")); poly(im, [(c + 128, g - 26), (c + 252, g - 26), (c + 262, g + 42), (c + 118, g + 42)], hx("#12402F")); poly(im, ell(c + 190, g - 26, 62, 17), GOLD); poly(im, ell(c + 190, g - 26, 50, 12), hx("#081C16"))
-            line(im, [(c + 196, g - 30), (c + 300, g - 330)], hx("#8A5A2B"), 17); line(im, [(c + 192, g - 34), (c + 294, g - 328)], hx("#C98F4C"), 6); poly(im, ell(c - 60, g + 44, 170, 30), hx("#E9DDB8")); poly(im, ell(c - 60, g + 34, 170, 30), CREAM)
-        if i == 2:   # the springs
-            for x, h, w in ((-190, 330, 240), (90, 430, 330)):
-                poly(im, soft([(c + x - w * .6, g + 10), (c + x - w * .38, g - h * .55), (c + x - w * .1, g - h), (c + x + w * .16, g - h * .93), (c + x + w * .42, g - h * .5), (c + x + w * .6, g + 16)]), hx("#47695A")); poly(im, soft([(c + x - w * .6, g + 10), (c + x - w * .38, g - h * .55), (c + x - w * .1, g - h), (c + x - w * .02, g - h * .5), (c + x - w * .16, g + 14)]), hx("#6F8C75"))
-                poly(im, [(c + x - w * .05, g - h * .72), (c + x + w * .06, g - h * .72), (c + x + w * .13, g + 34), (c + x - w * .12, g + 34)], hx("#8FE0D2")); line(im, [(c + x, g - h * .7), (c + x + 4, g + 28)], CREAM, 5, .8); poly(im, ell(c + x + 6, g + 40, w * .34, 20), hx("#4FB8A6")); line(im, ell(c + x + 6, g + 40, w * .34, 20), CREAM, 3, .6)
-            o(e("trees", 0, 210), c + 310, g + 4); o(e("lake", 1, 150), c - 330, g + 44); o(e("trees", 4, 80), c + 280, g + 62)
-        if i == 3: o(e("trees", 3, 320), c - 220, g); o(e("trees", 3, 260), c + 250, g - 14); o(e("garden", 4, 330), c + 20, g + 14); o(e("garden", 2, 130), c - 150, g + 70); o(e("garden", 3, 120), c + 200, g + 66); o(e("garden", 1, 130), c + 320, g + 46)
-        if i == 4:   # the old bridge, with a gap to mend
-            th = np.linspace(np.pi, 0, 40); out_ = np.stack([c + 300 * np.cos(th), g + 26 - 210 * np.sin(th)], 1); inn = np.stack([c + 205 * np.cos(th), g + 40 - 128 * np.sin(th)], 1); poly(im, ell(c, g + 44, 210, 34), hx("#2E8F82")); poly(im, np.vstack([out_, inn[::-1]]), hx("#B9A67C")); line(im, out_, CREAM, 9)
-            for k in range(3, 38, 3): line(im, [out_[k], inn[k]], hx("#7E6C49"), 4, .8)
-            m = np.zeros(im.shape[:2], np.uint8); cv2.fillPoly(m, [np.int32([(c + 52, g - 215), (c + 122, g - 200), (c + 92, g - 98), (c + 66, g - 112), (c + 74, g - 160)])], 255, cv2.LINE_AA); im *= 1 - F(m)[..., None] / 255; o(e("trees", 1, 240), c - 320, g - 6); o(e("lake", 6, 70), c + 330, g + 44)
-        if i == 5:   # the pool of the noon
-            poly(im, ell(c, g + 16, 300, 58), hx("#0F5A58")); poly(im, ell(c, g + 10, 286, 50), hx("#2C9A90")); line(im, ell(c, g + 16, 300, 58), CREAM, 7); o(e("trees", 0, 270), c - 330, g - 20); o(e("trees", 0, 230), c + 335, g - 14); o(e("city", 5, 230), c + 235, g - 26); o(e("lake", 0, 90), c - 190, g + 42); o(e("lake", 0, 70), c + 170, g + 48)
-        if i == 6:   # long dunes, the long line of the madd
-            for x, h, w, q in ((-120, 190, 330, 0), (160, 130, 280, 1)): xx = np.linspace(-w, w, 60); poly(im, np.vstack([np.stack([c + x + xx, g + 20 - h * np.exp(-(xx / (w * .45)) ** 2)], 1), [(c + x + w * .7, g + 40), (c + x - w * .7, g + 40)]]), SANDL if q else hx("#D8AB60")); 
-            o(e("trees", 2, 330), c + 290, g + 6); o(e("trees", 2, 250), c - 310, g + 26)
-        if i == 7:   # three stones for the three vowels
-            for x, h in ((-210, 210), (0, 250), (210, 210)): poly(im, [(c + x - 76, g + 40), (c + x - 66, g - h + 40), (c + x - 40, g - h), (c + x + 40, g - h), (c + x + 66, g - h + 40), (c + x + 76, g + 40)], hx("#CDBE93")); poly(im, [(c + x + 30, g + 40), (c + x + 30, g - h), (c + x + 40, g - h), (c + x + 66, g - h + 40), (c + x + 76, g + 40)], hx("#A3936A"))
-            o(e("trees", 4, 90), c - 320, g + 48); o(e("trees", 4, 80), c + 320, g + 44)
-        if i == 8: o(e("city", 3, 330), c - 60, g + 10); o(e("trees", 2, 270), c + 290, g + 6); s.lamps(im, c - 330, c + 250, g - 250, 5); o(e("garden", 1, 120), c + 180, g + 62)
-        if i == 9: o(e("city", 4, 360), c, g + 16); o(e("trees", 0, 220), c - 320, g); o(e("trees", 0, 220), c + 320, g); poly(im, [(c - 60, g + 20), (c + 60, g + 20), (c + 120, g + 92), (c - 120, g + 92)], hx("#CDB57C"))
-        if i == 10: o(e("city", 2, 430), c + 210, g + 4); o(e("city", 2, 350), c - 250, g - 6); o(e("trees", 4, 84), c - 100, g + 60)
-        if i == 11:   # the open Mushaf
-            o(e("trees", 5, 300), c - 300, g - 14); o(e("trees", 5, 260), c + 310, g - 14); poly(im, [(c - 90, g + 60), (c + 90, g + 60), (c + 40, g - 60), (c - 40, g - 60)], hx("#7A4E27"))
-            for q in (-1, 1): xx = np.linspace(0, 1, 30); up = np.stack([c + q * 250 * xx, g - 270 - 46 * np.sin(np.pi * np.minimum(1, xx * 1.2)) + 20 * xx], 1); lo = up + (0, 200); poly(im, np.vstack([up + (0, 14), (lo + (0, 16))[::-1]]), hx("#0E5A3E")); poly(im, np.vstack([up, lo[::-1]]), CREAM if q < 0 else hx("#E9DDB8")); [line(im, up[4:26] + (0, 36 + 28 * k), hx("#9C8A5C"), 5, .8) for k in range(5)]
-        if i == 12:   # the mountain, step by step
-            poly(im, [(c - 330, g + 24), (c - 190, g - 190), (c - 120, g - 230), (c - 20, g - 400), (c + 60, g - 400), (c + 150, g - 230), (c + 220, g - 160), (c + 335, g + 24)], hx("#48695A")); poly(im, [(c - 330, g + 24), (c - 190, g - 190), (c - 120, g - 230), (c - 20, g - 400), (c + 10, g - 400), (c - 30, g - 210), (c - 90, g + 24)], hx("#6B8B76")); 
-            z = [(c - 170, g + 26), (c + 130, g - 60), (c - 90, g - 160), (c + 80, g - 250), (c - 10, g - 330), (c + 20, g - 398)]; line(im, z, GOLD, 12, .9); o(e("city", 5, 200), c + 20, g - 386); o(e("trees", 0, 190), c + 300, g + 40); o(e("trees", 4, 80), c - 290, g + 62)
-        T = s.tx
-        if T and i == 1: over(im, T("i1", 330), c - 60, g + 52)
-        if T and i == 5: over(im, T("i5", 420), c, g + 62)
-        if T and i == 6: over(im, T("i6", 290), c + 40, g - 90)
-        if T and i == 7: [over(im, T(k, 128), c + x, g - 62 - d) for k, x, d in (("i7a", 210, 0), ("i7b", 0, 30), ("i7c", -210, 0))]
-        if T and i == 10: over(im, T("i10", 330), c - 10, g + 30)
+        s.begin(i, i == 6); e, g, c = s.put, GY, C
+        def P(p): return [(C + x, GY + y) for x, y in p]
+        im = lambda: s.now
+        if i == 0: e("trees", 2, 240, -300, -70, .02); e("trees", 0, 215, 300, -84, .012); e("trees", 0, 180, 352, -10, .012); e("city", 0, 420, 0, 20); e("trees", 4, 74, -270, 96, .012); e("trees", 3, 150, -345, 46, .012); e("garden", 2, 84, 236, 104, .015); e("garden", 3, 80, 120, 196, .05); e("garden", 1, 96, -120, 200)
+        if i == 1:
+            e("trees", 1, 230, -270, -70, .01); e("trees", 5, 240, 285, -78, .01); e("trees", 0, 180, 60, -140, .012)
+            poly(im(), P([(-250, 90), (-170, -50), (100, -50), (90, 90)]), hx("#2A170C")); poly(im(), P([(-250, 80), (-170, -60), (100, -60), (90, 80)]), hx("#5A361C")); line(im(), P([(-226, 68), (-160, -48), (88, -48), (78, 68), (-226, 68)]), hx("#8A5A2F"), 4); s.word("i1", 260, -70, 64); [poly(im(), ell(C + 226, GY + y, 62, 34), k) for y, k in ((60, hx("#0A2B22")),)]; poly(im(), P([(164, 0), (288, 0), (288, 60), (164, 60)]), hx("#12402F")); poly(im(), ell(C + 226, GY, 62, 34), GOLD); poly(im(), ell(C + 226, GY, 49, 25), hx("#081C16")); line(im(), P([(232, 0), (330, -270)]), hx("#8A5A2B"), 17); line(im(), P([(228, -6), (324, -268)]), hx("#C98F4C"), 6); e("trees", 4, 70, -330, 60, .012); e("garden", 3, 76, 150, 190, .05)
+        if i == 2:
+            e("trees", 0, 200, -300, -90, .012); e("trees", 0, 170, 330, -60, .012)
+            for x, y, h, w in ((-150, -10, 300, 250), (110, 6, 400, 330)):
+                poly(im(), soft(P([(x - w * .6, y + 6), (x - w * .38, y - h * .55), (x - w * .1, y - h), (x + w * .16, y - h * .95), (x + w * .42, y - h * .5), (x + w * .6, y + 10)])), hx("#47695A")); poly(im(), soft(P([(x - w * .6, y + 6), (x - w * .38, y - h * .55), (x - w * .1, y - h), (x - w * .02, y - h * .5), (x - w * .16, y + 14)])), hx("#6F8C75")); poly(im(), soft(P([(x - w * .24, y - h * .78), (x - w * .1, y - h * 1.02), (x + w * .16, y - h * .97), (x + w * .28, y - h * .74), (x + w * .1, y - h * .82), (x - w * .06, y - h * .74)])), TOPL)
+                s.pool(x + 4, y + 40, w * .36, w * .17); s.fall(x + 2, y - h * .76, y + 36, w * .07, w * .12)
+            e("lake", 1, 130, -330, 70, .03); e("trees", 4, 74, 290, 90, .012); e("lake", 0, 60, 122, 66, 0, False, False); e("garden", 3, 76, -90, 196, .05)
+        if i == 3: e("trees", 3, 260, -240, -76, .012); e("trees", 3, 240, 250, -84, .012); e("garden", 0, 210, -140, 30); e("garden", 4, 300, 90, 34); e("garden", 2, 110, -290, 70, .015); e("garden", 1, 110, 300, 60); e("garden", 3, 100, 210, 130, .05); e("garden", 2, 84, -60, 206, .015); e("trees", 4, 70, -190, 160, .012)
+        if i == 4:
+            e("trees", 1, 220, -290, -80, .01); e("trees", 0, 200, 300, -80, .012); poly(im(), soft(P([(-250, -170), (-60, -225), (60, -225), (250, -170), (130, -30), (200, 60), (120, 90), (-120, 90), (-200, 60), (-130, -30)])), hx("#0F5A58")); poly(im(), soft(P([(-236, -166), (-60, -218), (60, -218), (236, -166), (116, -30), (184, 56), (110, 82), (-110, 82), (-184, 56), (-116, -30)])), hx("#2C9A90"))
+            s.move(lambda im, t: [line(im, [(C - 60 + 60 * k + 14 * math.sin(t + k), GY - 180 + ((t * 40 + 83 * k) % 240)), (C - 40 + 60 * k + 14 * math.sin(t + k), GY - 180 + ((t * 40 + 83 * k) % 240))], CREAM, 3, .4) for k in range(3)])
+            th = np.linspace(np.pi, 0, 40); o_ = np.stack([C + 270 * np.cos(th), GY + 40 - 170 * np.sin(th)], 1); n_ = np.stack([C + 176 * np.cos(th), GY + 60 - 104 * np.sin(th)], 1); q = o_ + (24, -44)
+            for a, b in ((0, 23), (28, 39)): poly(im(), np.vstack([q[a:b + 1], o_[a:b + 1][::-1]]), hx("#E6D8AE")); poly(im(), np.vstack([o_[a:b + 1], n_[a:b + 1][::-1]]), hx("#AD9A70")); [line(im(), [o_[k], n_[k]], hx("#7E6C49"), 4, .8) for k in range(a + 1, b, 3)]; line(im(), o_[a:b + 1], CREAM, 5)
+            s.move(lambda im, t: (lambda d: (poly(im, np.vstack([q[23:29], o_[23:29][::-1]]) + (0, -58 + d), GOLD), poly(im, np.vstack([o_[23:29], n_[23:29][::-1]]) + (0, -58 + d), hx("#C99A52"))))(7 * math.sin(t * 1.3))); e("lake", 6, 60, 300, 80); e("garden", 3, 80, -240, 150, .05)
+        if i == 5: e("trees", 0, 230, -320, -80, .012); e("trees", 0, 210, 345, -60, .012); e("city", 5, 210, 210, -96); e("trees", 3, 190, -200, -130, .012); s.pool(-10, -4, 256, 104); s.word("i5", 380, -10, 30, 7.); e("lake", 0, 80, -186, 38, 0, False, False); e("lake", 0, 62, 172, 48, 0, False, False); e("garden", 2, 80, 320, 90, .015); e("trees", 4, 64, -340, 70, .012)
+        if i == 6:
+            for x, y, h, w in ((-150, -70, 150, 240), (190, -80, 120, 200), (10, -10, 130, 330)): xx = np.linspace(-w, w, 60); r_ = np.stack([C + x + xx, GY + y - h * np.exp(-(xx / (w * .45)) ** 2)], 1); poly(im(), np.vstack([r_, ell(C + x, GY + y, w, 26, 0, 180)]), SANDL); poly(im(), np.vstack([r_[30:], [(C + x + w * .25, GY + y + 22), (C + x - 10, GY + y - h * .4)]]), hx("#C08F48"), .8)
+            e("trees", 2, 300, 290, 20, .02); e("trees", 2, 230, -310, 30, .02); s.word("i6", 250, 10, 66, 0., hx("#5A2E12")); s.pool(-200, 72, 84, 30, SANDC)
+        if i == 7:
+            e("trees", 1, 200, -300, -90, .01); e("trees", 1, 200, 310, -90, .01)
+            for k, x, h in (("i7c", -205, 170), ("i7b", 0, 220), ("i7a", 205, 170)):
+                y = 60 if x else 20; poly(im(), P([(x - 78, y), (x - 78, y - h), (x + 78, y - h), (x + 78, y)]), hx("#CDBE93")); poly(im(), P([(x - 78, y - h), (x - 50, y - h - 46), (x + 100, y - h - 46), (x + 78, y - h)]), hx("#EADFB8")); poly(im(), P([(x + 78, y), (x + 78, y - h), (x + 100, y - h - 46), (x + 100, y - 36)]), hx("#9A8A60")); s.word(k, 118, x, y - h / 2 + 62, 0., hx("#1B5A41"), False)
+            e("trees", 4, 74, -330, 70, .012); e("trees", 4, 66, 330, 66, .012); e("garden", 3, 80, 150, 180, .05)
+        if i == 8: e("trees", 0, 200, -330, -70, .012); e("city", 3, 250, 190, -100, 0, True); e("city", 3, 300, -60, 24); e("trees", 2, 250, 300, 16, .02); s.lamps(-330, 260, -260, 5); e("garden", 1, 100, 200, 100); e("garden", 0, 120, -230, 130)
+        if i == 9: e("trees", 0, 210, -310, -60, .012); e("trees", 0, 210, 310, -60, .012); e("city", 4, 330, 0, 20); poly(im(), P([(-62, 14), (62, 14), (104, 124), (-104, 124)]), PATH); e("garden", 2, 80, -250, 96, .015); e("garden", 2, 80, 250, 96, .015)
+        if i == 10: e("city", 2, 400, 230, 0); e("city", 2, 340, -240, -30); s.word("i10", 300, 0, 60, 5.); e("trees", 4, 74, -150, 90, .012); e("garden", 1, 100, 330, 60)
+        if i == 11:
+            e("trees", 5, 270, -290, -60, .01); e("trees", 5, 250, 300, -64, .01); poly(im(), P([(-150, 70), (150, 70), (70, -60), (-70, -60)]), hx("#7A4E27")); poly(im(), P([(-150, 70), (150, 70), (150, 92), (-150, 92)]), hx("#543418"))
+            for q in (-1, 1): xx = np.linspace(0, 1, 30); u_ = np.stack([C + q * 236 * xx, GY - 270 - 40 * np.sin(np.pi * np.minimum(1, xx * 1.2)) + 26 * xx], 1); lo = np.stack([C + q * 270 * xx, GY - 40 - 34 * np.sin(np.pi * np.minimum(1, xx * 1.2)) + 26 * xx], 1); poly(im(), np.vstack([u_ + (q * 8, 10), (lo + (q * 10, 22))[::-1]]), hx("#0E5A3E")); poly(im(), np.vstack([u_, lo[::-1]]), CREAM if q < 0 else hx("#E9DDB8")); [line(im(), u_[4:26] * (1 - k / 6) + lo[4:26] * (k / 6), hx("#9C8A5C"), 5, .8) for k in range(1, 6)]
+            e("trees", 4, 74, -320, 60, .012); e("garden", 2, 84, 300, 80, .015)
+        if i == 12:
+            e("trees", 0, 180, -330, -60, .012); poly(im(), P([(-320, 20), (-200, -170), (-120, -220), (-20, -390), (60, -390), (150, -220), (220, -150), (325, 20), (200, 74), (-180, 74)]), hx("#48695A")); poly(im(), P([(-320, 20), (-200, -170), (-120, -220), (-20, -390), (10, -390), (-30, -200), (-60, 80), (-180, 74)]), hx("#6B8B76")); z = P([(-150, 66), (150, -40), (-100, -140), (90, -230), (-20, -316), (20, -384)]); line(im(), z, hx("#2F4A3E"), 20, .7); line(im(), z, PATH, 13)
+            s.top = np.array(z); e("city", 5, 190, 20, -372, 0, False, False); e("trees", 0, 170, 320, 30, .012); e("trees", 4, 74, -300, 90, .012); e("garden", 2, 80, 250, 110, .015)
+        s.flush(); return s.L
+    def lamps(s, x0, x1, y, n):
+        xx = np.linspace(0, 1, 50); line(s.now, np.stack([C + x0 + (x1 - x0) * xx, GY + y + 70 * np.sin(np.pi * xx)], 1), hx("#B98A42"), 4)
+        for k in range(n): v = (k + .5) / n; a = WO.tint(s.E, "hall", k % 3, 220, TOP, .02); a = a[a.shape[0] // 2:]; s.flush(); s.L.append(("l", a, C + x0 + (x1 - x0) * v, GY + y + 70 * math.sin(math.pi * v) + a.shape[0] - 8, k))
+    def render(s, i, t, on, lit=-1.):
+        im = np.zeros((S, S, 4), F)
+        for q in s.isl[i]:
+            if q[0] == "s": _, a, x, y = q; d = im[y:y + a.shape[0], x:x + a.shape[1]]; d *= 1 - a[..., 3:]; d += a
+            elif q[0] == "p":
+                f = np.clip((lit - i + .14) / .28, 0, 1); n = int(40 * f)
+                if n > 1: l = s.way[i][:n] + (C, GY); line(im, l, GOLD, 20, .45); line(im, l, CREAM * .5 + GOLD * .5, 7)
+            elif q[0] == "f": q[1](im, t + i)
+            elif q[0] == "b": over(im, q[1], q[2], q[3] + q[4] * math.sin(t * 1.1 + i))
+            else:
+                a, x, y = q[1:4]; h, w = a.shape[:2]; m = q[4] * (.7 * math.sin(t * 1.15 + x * .013 + i) + .5 * math.sin(t * 2.3 + x * .02)) if q[0] == "a" else 0
+                if q[0] == "l": m = .09 * math.sin(t * 1.4 + q[4] * .8); a = cv2.warpAffine(cv2.copyMakeBorder(a, 0, 0, 16, 16, cv2.BORDER_CONSTANT, value=0), F([[1, m, 0], [0, 1, 0]]), (w + 32, h)); glow4(im, x, y - h * .4, 70, on * (.42 + .08 * math.sin(t * 5 + q[4] * 2)))
+                elif q[4] > 0: e = int(h * .1) + 2; a = cv2.warpAffine(cv2.copyMakeBorder(a, 0, 0, e, e, cv2.BORDER_CONSTANT, value=0), F([[1, -m, m * h], [0, 1, 0]]), (w + 2 * e, h))
+                over(im, a, x, y)
         return im
-    def lamps(s, im, x0, x1, y, n):
-        xx = np.linspace(0, 1, 50); line(im, np.stack([x0 + (x1 - x0) * xx, y + 70 * np.sin(np.pi * xx)], 1), hx("#B98A42"), 4)
-        for k in range(n): v = (k + .5) / n; a = s.E.img("hall") if 0 else s.el("hall", k % 3, 230); a = a[a.shape[0] // 2:]; over(im, a, x0 + (x1 - x0) * v, y + 70 * math.sin(math.pi * v) + a.shape[0] - 8)
     def road(s, i):   # stones from the shore of i to the shore of i+1
-        a, b = F(POS[i][:2]), F(POS[i + 1][:2]); d = b - a; f = lambda k: np.array([.80, .22]) * RX * POS[k][2]; side = abs(d[0]) > 400; n = F((0, 1)) if side else F((1, 0)); bend = (70 if side else (150 if a[0] > 1920 else -150))
-        L = []; N = 60; u = np.linspace(0, 1, N); c = a[None] * (1 - u[:, None]) + b[None] * u[:, None] + n[None] * bend * np.sin(np.pi * u)[:, None]; c[:, 1] += 40 * (1 - np.abs(2 * u - 1))
-        inside = lambda p, k: ((p[0] - POS[k][0]) / (RX * POS[k][2] * 1.10)) ** 2 + ((p[1] - POS[k][1] - 40 * POS[k][2]) / (150 * POS[k][2])) ** 2 < 1
-        q = [p for p in c if not inside(p, i) and not inside(p, i + 1)]; g = [q[0]] if q else []
-        for p in q[1:]:
-            if np.hypot(*(p - g[-1]) * (1, 1.6)) > 74: g.append(p)
-        return np.array(g)
-    def draw(s, out, cam, t, p, only=None):
+        a, b = F(POS[i][:2]) + s._shore(i, i + 1) * POS[i][2], F(POS[i + 1][:2]) + s._shore(i + 1, i) * POS[i + 1][2]; side = abs(b[0] - a[0]) > 230; a, b = a + (0, 26), b + (0, 26); d = b - a; L = math.hypot(d[0], d[1] * 1.4); n = max(3, int(L / 74)); u = (np.arange(n) + .75) / (n + .5); return a + d * u[:, None] + F((0, 34) if side else (46, 0)) * np.sin(np.pi * u)[:, None]
+    def draw(s, out, cam, t, p, life=1., clouds=1.):
         cx, cy, z = cam; sx = lambda x: (x - cx) * z + W / 2; sy = lambda y: (y - cy) * z + H / 2
         v = np.linspace(0, 1, H)[:, None, None]; out[:] = SEA0 * (1 - v) + SEA1 * v
         for a, b, c, d in s.gl:   # small waves
-            x, y = sx(a * 5200 - 700 + 26 * math.sin(t * .4 + d * 6)), sy(b * 3200 - 500); w = (26 + 60 * c) * z ** .7; k = .10 + .10 * math.sin(t * .9 + d * 20)
-            if -90 < x < W + 90 and 0 < y < H: xx = np.linspace(-w, w, 9); line_(out, np.stack([x + xx, y + 4 * z * np.cos(xx / w * np.pi)], 1), FOAM, max(1, int(3 * z)), k)
+            x, y = sx(a * 6400 - 700 + 26 * math.sin(t * .4 + d * 6)), sy(b * 3900 - 600); w = (22 + 50 * c) * z ** .7; k = max(0., .12 + .13 * math.sin(t * .9 + d * 20))
+            if -90 < x < W + 90 and 0 < y < H: xx = np.linspace(-w, w, 9); line_(out, np.stack([x + xx, y + 5 * z * np.cos(xx / w * np.pi)], 1), FOAM, max(1, int(3 * z)), k)
+        s.sail(out, sx, sy, z, t)
         for i in sorted(range(13), key=lambda k: POS[k][1]):
-            on = ez((p - i + .12) / .12)
+            on = ez((p - i + .14) / .12); X, Y_, k = POS[i]; q = k * z; Y0 = Y_ + 4 * math.sin(t * .7 + i)
             for j in (i - 1, i):
                 if 0 <= j < 12 and (POS[j][1] <= POS[j + 1][1]) == (j == i): s.path(out, j, sx, sy, z, p, t)
-            X, Y_, k = POS[i]; q = S * k * z; x, y = sx(X) - q / 2, sy(Y_ + 4 * math.sin(t * .7 + i)) - q * GY / S
-            if x > W or y > H or x + q < 0 or y + q < 0: continue
-            im = cv2.resize(s.sp[i], None, fx=k * z, fy=k * z, interpolation=cv2.INTER_AREA if k * z < 1 else cv2.INTER_LINEAR)
-            if on > .01: glow(out, x + q / 2, y + q * (GY - 60) / S, q * .62, GOLD, .30 * on)
+            x, y = sx(X) - C * q, sy(Y0) - GY * q
+            if x > W or y > H or x + S * q < 0 or y + S * q < 0: continue
+            for r_ in range(3): u = (t * .16 + r_ / 3) % 1; ring(out, sx(X), sy(Y0) + DEEP * q, (RX + 10 + 60 * u) * q, (RY + 8 + 44 * u) * q, FOAM, .30 * (1 - u), max(1, int(4 * q)))
+            put_e(out, sx(X), sy(Y0) + DEEP * q, (RX + 16) * q, (RY + 12) * q, FOAM, .30)
+            if on > .01: glow(out, sx(X), sy(Y0) - 40 * q, 640 * q, GOLD, .26 * on)
+            im = s.render(i, t, on, p)
             if on < .99: g = im[..., :3] @ F((.2, .6, .2)); f = np.stack([g * .50, g * .60, g * .42], 2) + F((.13, .16, .05)) * im[..., 3:]; im = np.dstack([im[..., :3] * on + f * (1 - on), im[..., 3]])
-            WO.put(out, im.astype(F), x, y)
+            WO.put(out, cv2.resize(im, None, fx=q, fy=q, interpolation=cv2.INTER_AREA if q < 1 else cv2.INTER_CUBIC).astype(F), x, y)
+            f = np.clip((p - i + .14) / .28, 0, 1)
+            if f >= 1 and i == 12: l = np.stack([x + s.top[:, 0] * q, y + s.top[:, 1] * q], 1); line_(out, l, CREAM * .4 + GOLD * .6, max(2, int(7 * z)), .95)
+            for a, b, c, d in s.ff[i]:   # fireflies
+                if on > .05: X1, Y1 = sx(X + (a - .5) * 760 * k + 26 * math.sin(t * .7 + d * 9)), sy(Y0 - 330 * k * b + 90 + 18 * math.sin(t * .9 + c * 9)); al = on * life * max(0, math.sin(t * 1.7 + d * 30)); glow(out, X1, Y1, 17 * z, GOLD, .7 * al); put_e(out, X1, Y1, 3.2 * z, 3.2 * z, CREAM, al)
+            if on < .99 and clouds: 
+                for c, dx, dy, sc in ((0, -210, 70, 1.1), (1, 220, -40, 1.0), (2, 60, 190, .9)):
+                    g = s.cl[(c + i) % 3]; h = sc * q; a = (1 - on) * clouds * .86; g = cv2.resize(g, None, fx=h, fy=h, interpolation=cv2.INTER_AREA) * a; WO.put(out, g.astype(F), sx(X + (dx * (1 + 1.6 * on) + 30 * math.sin(t * .25 + c * 2 + i)) * k) - g.shape[1] / 2, sy(Y0 + dy * k) - g.shape[0] / 2)
+        s.birds(out, sx, sy, z, t)
+    def sail(s, out, sx, sy, z, t):
+        for x0, y0, v, f in ((2590, 2790, -1, 0), (1010, 1800, 1, 1), (1480, 850, 1, 1), (3760, 830, -1, 0)):   # between two islands, where no name comes
+            x = sx(x0 + 60 * math.sin(t * .1) * v); y = sy(y0 + 6 * math.sin(t * 1.2 + x0))
+            if -200 < x < W + 200 and -100 < y < H + 200:
+                b = s.boat[:, ::-1] if f else s.boat; b = cv2.resize(b, None, fx=z, fy=z, interpolation=cv2.INTER_AREA); k = 1 if v < 0 else -1; [line_(out, np.array([(x + k * 60 * z, y - 6 * z), (x + k * (150 + 60 * q) * z, y + (q - 1) * 26 * z)]), FOAM, max(1, int(4 * z)), .4) for q in (0, 1, 2)]
+                put_e(out, x, y - 4 * z, 105 * z, 20 * z, SEA1, .5); glow(out, x - (1 if f else -1) * 50 * z, y - 120 * z, 120 * z, GOLD, .35); WO.put(out, b.astype(F), x - b.shape[1] / 2, y - b.shape[0])
+    def birds(s, out, sx, sy, z, t):
+        for g, (x0, y0) in enumerate(((2070, 1850), (3780, 2790), (2620, 850))):
+            for k in range(4):
+                u = t * .45 + .5 * k; x = sx(x0 + 130 * math.cos(u)); y = sy(y0 + 70 * math.sin(u)); w = 30 * z; a = .5 + .5 * math.sin(t * 7 + k + g)
+                if -50 < x < W + 50 and -50 < y < H + 50: line_(out, np.array([(x - w, y - w * (.7 * a - .15)), (x - w * .45, y - w * .32 * a), (x, y), (x + w * .45, y - w * .32 * a), (x + w, y - w * (.7 * a - .15))]), CREAM, max(1, int(5 * z)), .85)
     def path(s, out, j, sx, sy, z, p, t):
-        g = s.stones[j]; n = len(g); k_ = np.clip((p - j - .12) / .76, 0, 1) * n
-        q = np.array([[sx(x), sy(y)] for x, y in g]) if n else np.zeros((0, 2))
-        if k_ > .3 and n > 1 and (np.abs(q - (W / 2, H / 2)) < (1400, 900)).any():   # the thread, hopping from stone to stone
-            u = np.linspace(0, min(k_ - .5, n - 1), max(2, int(k_ * 14))) if k_ > .5 else np.zeros(2); f = u % 1; a = np.minimum(u.astype(int), n - 1); b = np.minimum(a + 1, n - 1); l = q[a] * (1 - f[:, None]) + q[b] * f[:, None]; l[:, 1] -= 34 * z * np.sin(np.pi * f)
-            line_(out, l, GOLD, max(5, int(16 * z)), .22); line_(out, l, CREAM * .5 + GOLD * .5, max(2, int(5 * z)), .95)
+        g = s.stones[j]; n = len(g); k_ = np.clip((p - j - .14) / .72, 0, 1) * n
         for k, (x, y) in enumerate(g):
-            X, Y_ = sx(x), sy(y); on = ez((p - j - .12 - .76 * (k + .5) / n) / .05); r = 27 * z
+            X, Y_ = sx(x), sy(y + 3 * math.sin(t * 1.3 + k)); on = ez((k_ - k) / .5); r = 30 * z
             if not (-60 < X < W + 60 and -60 < Y_ < H + 60): continue
-            put_e(out, X, Y_ + 7 * z, r * 1.25, r * .62, FOAM, .22); put_e(out, X, Y_ + 5 * z, r, r * .50, hx("#2C4438")); put_e(out, X, Y_, r, r * .46, STONE * (1 - on) + GOLD * on)
+            u = (t * .3 + k * .37) % 1; ring(out, X, Y_ + 8 * z, r * (1.1 + .6 * u), r * (1.1 + .6 * u) * Q, FOAM, .35 * (1 - u), max(1, int(3 * z))); put_e(out, X, Y_ + 11 * z, r, r * .62, hx("#2C4438")); put_e(out, X, Y_, r, r * .60, STONE * (1 - on) + GOLD * on); put_e(out, X - r * .2, Y_ - r * .12, r * .55, r * .3, CREAM, .18 + .4 * on)
             if on > .02: glow(out, X, Y_, r * 3.2, GOLD, .34 * on)
+        if k_ > .5:
+            q = np.array([[sx(x), sy(y)] for x, y in g]); u = np.linspace(0, min(k_ - .5, n - 1), max(2, int(k_ * 14))); f = u % 1; a = np.minimum(u.astype(int), n - 1); b = np.minimum(a + 1, n - 1); l = q[a] * (1 - f[:, None]) + q[b] * f[:, None]; l[:, 1] -= 40 * z * np.sin(np.pi * f)
+            line_(out, l, GOLD, max(5, int(16 * z)), .22); line_(out, l, CREAM * .5 + GOLD * .5, max(2, int(5 * z)), .95)
+            if k_ < n: glow(out, *l[-1], 70 * z, CREAM, .9)
+    def name(s, out, k, x, y, t, h=130, a=1., c=CREAM):
+        """a flat text that stands on the water at x, y (its foot), with its trembling reflection"""
+        q = flat(s.tx(k, h), c); hh, w = q.shape[:2]; y = y + 3 * math.sin(t * 1.1); r = q[::-1].copy(); r = cv2.resize(r, (w, int(hh * .62))); n = r.shape[0]; yy = np.arange(n, dtype=F); sh = (2 + 7 * yy / n) * np.sin(yy * .28 - t * 3.2)
+        r = cv2.copyMakeBorder(r, 0, 0, 12, 12, cv2.BORDER_CONSTANT, value=0); r = cv2.remap(r, (np.arange(w + 24, dtype=F)[None] + sh[:, None]).astype(F), np.repeat(yy[:, None], w + 24, 1), cv2.INTER_LINEAR); r = cv2.GaussianBlur(r, (0, 0), 1.6) * (.42 * (1 - yy / n) ** 1.2)[:, None, None]
+        m = np.exp(-((WO.X[None] - x) / (w * .6)) ** 2 - ((WO.Y - y + hh * .4) / (hh * .95)) ** 2)[..., None] * .42 * a; out[:] = out * (1 - m) + DARK * m
+        WO.put(out, (r * a).astype(F), x - w / 2 - 12, y + 4); [ring(out, x, y + 2, w * (.5 + .1 * u), 20 + 26 * u, FOAM, .3 * a * (1 - u), 2) for u in ((t * .3) % 1, (t * .3 + .5) % 1)]; WO.put(out, (q * a).astype(F), x - w / 2, y - hh + 6)
+def ring(out, x, y, rx, ry, c, a, w): line_(out, ell(x, y, rx, ry), c, w, a)
+def glow4(im, x, y, r, a):
+    x0, y0, x1, y1 = [int(v) for v in (max(0, x - r), max(0, y - r), min(S, x + r), min(S, y + r))]; d = np.clip(1 - np.hypot(np.arange(x0, x1, dtype=F)[None] - x, np.arange(y0, y1, dtype=F)[:, None] - y) / r, 0, 1); m = (d * d * a)[..., None]; lay(im[y0:y1, x0:x1], m, GOLD)
 def line_(out, p, c, w, a):
-    x0, y0 = np.floor(p.min(0)).astype(int) - w - 2; x1, y1 = np.ceil(p.max(0)).astype(int) + w + 2; x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W, x1), min(H, y1)
+    x0, y0 = np.floor(p.min(0)).astype(int) - w - 2; x1, y1 = np.ceil(p.max(0)).astype(int) + w + 2; ox, oy = x0, y0; x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W, x1), min(H, y1)
     if x1 <= x0 or y1 <= y0: return
     m = np.zeros((y1 - y0, x1 - x0), np.uint8); cv2.polylines(m, [np.int32(np.round((p - (x0, y0)) * 16))], False, 255, w, cv2.LINE_AA, 4); m = F(m)[..., None] / 255 * a; out[y0:y1, x0:x1] = out[y0:y1, x0:x1] * (1 - m) + c * m
 def put_e(out, x, y, rx, ry, c, a=1.):

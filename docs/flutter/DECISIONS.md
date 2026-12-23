@@ -647,3 +647,4 @@ Newest entries at the bottom. Status: ✅ decided by the owner · 🟡 proposed,
 | 2026-12-23 | Lessons: the owner gets only whole videos, 25 frames a second with all the sound; the light silent preview stays internal (it looked jerky and mute) | ✅ |
 | 2026-12-23 | Lessons: made in the **order of the course from the first one**, to start uploading (owner); a new **introduction video** comes before all (`lessons/U0.L0-intro/PLAN.md`) | order ✅, script and story of the introduction 🟡 |
 | 2026-12-23 | Introduction video: the thread of light goes over a **map like that of a game**: 13 islands in the night sea, one for each unit, joined by stones (`lessons/U0.L0-intro/`) | idea ✅ (owner), pictures 🟡; the same map at the start of every lesson 🟡 proposed |
+| 2026-12-24 | Texts and letters in the videos are **always flat, never 3D**, and belong to the place (owner). Introduction map: camera from higher up, place alive | ✅ rule; new pictures 🟡 |
