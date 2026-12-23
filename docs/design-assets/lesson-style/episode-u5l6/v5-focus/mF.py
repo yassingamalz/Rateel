@@ -291,4 +291,8 @@ if __name__ == "__main__":
         i, n, f0 = [int(v) for v in a]; f1 = round(TOTAL * FPS); q = [f0 + round((f1 - f0) * j / n) for j in range(n + 1)]; p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "fast", "-crf", "15", "-threads", "1", "-pix_fmt", "yuv420p", f"clips/c{15 + i}.mp4"], stdin=subprocess.PIPE)
         for f in range(q[i], q[i + 1]): p.stdin.write(frame(f / FPS).tobytes())
         p.stdin.close(); p.wait(); print("done", i, flush=True)
+    elif c == "span":   # span clip f0 f1: exactly these frames again (the other clips stay)
+        i, f0, f1 = [int(v) for v in a]; p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "fast", "-crf", "15", "-threads", "1", "-pix_fmt", "yuv420p", f"clips/new{i}.mp4"], stdin=subprocess.PIPE)
+        for f in range(f0, f1): p.stdin.write(frame(f / FPS).tobytes())
+        p.stdin.close(); p.wait(); os.replace(f"clips/new{i}.mp4", f"clips/c{i}.mp4"); print("done", i, flush=True)
     elif c == "assemble": assemble(int(a[0]))

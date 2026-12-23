@@ -3,6 +3,7 @@ Same rule as the first half: nothing appears from nowhere, each change falls on 
 import json, math, cv2, numpy as np
 F = np.float32; MINT = F((.74, 1., .62)); CORAL = F((.42, .47, .96)); INK = F((.105, .19, .05))
 THINK = 6.
+PROBE = None   # check_gaps.py puts a list here: every text and shape drawn is written in it
 def times(g):   # the clock: called right after s05
     n, r, S, AU = g.nar, g.r, g.S, g.AU; off = g.OFFS
     def rec(s, f, a, b, tail): r[s] = g.clock(); AU.append((r[s], f"audio/husary-{f}.mp3", "voice", (a - .03, b))); g.clock(b - a + tail)
@@ -28,7 +29,7 @@ def keys(g):
     # s08: the sign: the sukoon of the noon becomes a small meem; the second damma of the tanween becomes a small meem
     M += [(at("s08", 1) - .1, 1.3, pl(tx("نۡ", 420, 900, 420, GOLD))), (at("s08", 8) - .1, 1.1, pl(tx("نۢ", 420, 900, 420, GOLD)))]; C += [(at("s08", 4) - .15, 1.0, pl(tx("م", 230, 420, 330, CREAM)), MM), (at("s08", 8) - .1, 1.1, None, MM), (at("s08", 11) - .55, 1.0, pl(tx("ـٌ", 420, 400, 470, GOLD)), MM), (at("s08", 14) - .1, 1.1, pl(tx("ـُۢ", 420, 400, 470, GOLD)))]
     # s09: both signs become the question; three answers breathed out by the shell
-    q9 = g.n0["s09"] - .2; M += [(q9, 1.6, pl(tx("مَا عَلَامَةُ الإِقْلَابِ<q>؟</q>", 135, 960, 150, CREAM)))]; C += [(q9, 1.6, None, MM)]; g.q9 = q9
+    q9 = g.n0["s09"] - .2; M += [(q9, 1.6, pl(tx("مَا عَلَامَةُ الإِقْلَابِ<q>؟</q>", 115, 960, 122, CREAM)))]; C += [(q9, 1.6, None, MM)]; g.q9 = q9
     M += [(X("s09", 1) - .4, 1.5, pl(tx("نۢ", 330, 960, 430, GOLD))), (X("s09", 7) - .1, 1.2, pl(tx("نۢ", 300, 1290, 420, GOLD)))]; C += [(X("s09", 7) - .1, 1.2, pl(tx("ـُۢ", 330, 620, 470, GOLD)), MM)]
     # s10: the meem that was a noon; it becomes the two lips that say it
     M += [(at("s10", 2) - .35, 1.2, pl(tx("م", 420, 960, 390, GOLD))), (at("s10", 6) - .5, 1.1, pl(E.Sh(lips(g), GOLD)))]; C += [(at("s10", 2) - .35, 1.2, None, MM)]
@@ -38,12 +39,12 @@ def keys(g):
     M += [(g.c8 + .5, 1.7, pl(g.stars([(1376, 640, 30)])))]
     g.V13 = verse("s13", ["جَزَآءَۢ", "بِمَا", "كَسَبَا"], 200, 690, [(10.69, 14.10), (14.11, 15.15), (15.16, 16.87)], ("<w><i>جَزَآ</i>ءَۢ</w> <w><i>بِمَا</i></w> <w><i>كَسَبَا</i></w>", "<w><i>جَزَآءَۢ</i></w> <w>بِ<i>مَا</i></w> <w><i>كَسَبَا</i></w>"), (12.9, 14.1)); M += [(at("s13", 5) - .6, 1.5, pl(g.V13))]
     # s14: home, the city of the beginning
-    q14 = g.n0["s14"] - .3; M += [(q14, 1.6, pl(tx("فِي أَيِّ مِثَالٍ إِقْلَابٌ<q>؟</q>", 135, 960, 105, CREAM)))]; g.q14 = q14
+    q14 = g.n0["s14"] - .3; M += [(q14, 1.6, pl(tx("فِي أَيِّ مِثَالٍ إِقْلَابٌ<q>؟</q>", 115, 960, 132, CREAM)))]; g.q14 = q14
     M += [(X("s14", 0) - .5, 1.4, pl(tx("مِنۢ بَعۡدِ", 270, 960, 400, GOLD)))]
     # s15: well done; four stars, one for each thing learned; at the end they are again the moon of the beginning
     M += [(at("s15", 2) - .3, 1.3, pl(tx("أَحْسَنْتَ", 300, 960, 380, GOLD))), (at("s15", 5) - .5, 1.2, pl(g.stars([(1590, y, 30) for y in YS]))), (at("s15", 28) - .3, 1.9, pl(E.Sh(E.moon(960, 330, 135), GOLD)))]
     g.ends = at("s15", 28) - .3
-YS = (125, 245, 365, 485)
+YS = (110, 216, 322, 428)
 def lips(g):
     """two flat lips; gap(t): how far they are open"""
     at = g.at; ez = g.E.ez; c0 = at("s10", 8) - .1; o1 = at("s11", 3) - .1; c1 = at("s11", 13) + .6; g.gap = lambda t: 92 * (1 - ez((t - c0) / .9)) + 58 * ez((t - o1) / .6) * (1 - ez((t - c1) / .8)); g.lipt = (c0, o1, c1)
@@ -65,9 +66,9 @@ def draw(g):
     E, at, S, r, X = g.E, g.at, g.S, g.r, g.X; ez, cl = E.ez, E.cl; import hinge, world as WD; GOLD, CREAM = E.GOLD, E.CREAM; tid = {}
     T = lambda h, s: g.job(h, s, 1.15 if "<br>" in h else 1.5); TXT = {}
     def lab(k, h, s): TXT[k] = T(h, s)
-    for k, h, s in (("a9", "رَأْسُ خَاءٍ<br>بِلَا نُقْطَةٍ", 74), ("b9", "مِيمٌ<br>صَغِيرَةٌ", 74), ("c9", "تَشْدِيدُ<br>الْحَرْفِ التَّالِي", 74), ("ga", "نۡ", 190), ("gb", "نۢ", 190), ("gc", "بّ", 190), ("n1", "دُونَ مُجَافَاةٍ", 105), ("n2", "وَلَا كَزٍّ", 105), ("tn", "تَنْبِيهٌ", 135), ("fr", "لَا تَتْرُكْ فُرْجَةً بَيْنَ الشَّفَتَيْنِ", 105),
-                    ("l0", "أَكْمَلُ", 100), ("l1", "كَامِلَةٌ", 100), ("l2", "نَاقِصَةٌ", 100), ("l3", "أَنْقَصُ", 100), ("lx", "النُّونُ وَالْمِيمُ الْمُخْفَاتَانِ", 74), ("a14", "مِن مَّالٖ", 130), ("b14", "مِّنۡ خَيۡرٖ", 130), ("c14", "مِنۢ بَعۡدِ", 130), ("fn", "<i>مِ</i>نۢ <i>بَعۡدِ</i>", 270), ("fb", "<i>مِنۢ</i> بَ<i>عۡدِ</i>", 270),
-                    ("p0", "الإِقْلَابُ: تَحْوِيلُ النُّونِ وَالتَّنْوِينِ عِنْدَ الْبَاءِ مِيمًا مُخْفَاةً", 74), ("p1", "عَلَامَتُهُ مِيمٌ صَغِيرَةٌ", 82), ("p2", "تَنْطَبِقُ الشَّفَتَانِ بِلَا فُرْجَةٍ", 82), ("p3", "الْغُنَّةُ فِيهِ كَامِلَةٌ", 82), ("bk", "بَارَكَ اللَّهُ فِيكَ", 150)): lab(k, h, s)
+    for k, h, s in (("a9", "رَأْسُ خَاءٍ<br>بِلَا نُقْطَةٍ", 68), ("b9", "مِيمٌ<br>صَغِيرَةٌ", 68), ("c9", "تَشْدِيدُ<br>الْحَرْفِ التَّالِي", 68), ("ga", "نۡ", 190), ("gb", "نۢ", 190), ("gc", "بّ", 190), ("n1", "دُونَ مُجَافَاةٍ", 105), ("n2", "وَلَا كَزٍّ", 105), ("tn", "تَنْبِيهٌ", 135), ("fr", "لَا تَتْرُكْ فُرْجَةً بَيْنَ الشَّفَتَيْنِ", 105),
+                    ("l0", "أَكْمَلُ", 86), ("l1", "كَامِلَةٌ", 86), ("l2", "نَاقِصَةٌ", 86), ("l3", "أَنْقَصُ", 86), ("lx", "النُّونُ وَالْمِيمُ الْمُخْفَاتَانِ", 74), ("a14", "مِن مَّالٖ", 130), ("b14", "مِّنۡ خَيۡرٖ", 130), ("c14", "مِنۢ بَعۡدِ", 130), ("fn", "<i>مِ</i>نۢ <i>بَعۡدِ</i>", 270), ("fb", "<i>مِنۢ</i> بَ<i>عۡدِ</i>", 270),
+                    ("p0", "الإِقْلَابُ: تَحْوِيلُ النُّونِ وَالتَّنْوِينِ عِنْدَ الْبَاءِ مِيمًا مُخْفَاةً", 74), ("p1", "عَلَامَتُهُ مِيمٌ صَغِيرَةٌ", 74), ("p2", "تَنْطَبِقُ الشَّفَتَانِ بِلَا فُرْجَةٍ", 74), ("p3", "الْغُنَّةُ فِيهِ كَامِلَةٌ", 74), ("bk", "بَارَكَ اللَّهُ فِيكَ", 150)): lab(k, h, s)
     cc = {}
     def say(cv, k, x, y, a, col=CREAM, sc=1., wipe=1., right=False):
         """a line of text; wipe 0..1 uncovers it from right to left"""
@@ -76,16 +77,21 @@ def draw(g):
         if (k, q) not in cc: cc[k, q] = cv2.resize(A, None, fx=q, fy=q, interpolation=cv2.INTER_AREA)
         al = cc[k, q]; h, w = al.shape; al = al * a
         if wipe < 1: al = al * np.clip((np.arange(w, dtype=F) - (w + 60) * (1 - wipe) + 60) / 60, 0, 1)[None]
+        if PROBE is not None and a > .4: PROBE.append(("text", k, (al, x - w / 2, y - h / 2)))
         E.put(cv, np.dstack([al[..., None] * col, al]), x - (w - m["w"] / 2 * 0 if right else w / 2), y - h / 2)
     q9, q14 = g.q9, g.q14; (a9, b9), (a14, b14) = g.Q["s09"], g.Q["s14"]; blow = at("s09", 2) - .1; SH2 = hinge.Shell(lambda t: g.SW["f"](t), 400, at("s11", 3) - .1, blow - .35, 1e6, 1e6 + 1, 1e6 + 3); CX = (1530, 960, 390); up9 = at("s10", 2) - .4; dv = X("s09", 7) - .1
     TB = [(1500, 465), (960, 465), (420, 465)]; g.rects = {"s09": [dict(id=i, x=x, y=490, rx=235, ry=215) for i, x in zip("abc", CX)], "s14": [dict(id=i, x=x, y=y, rx=225, ry=195) for i, (x, y) in zip("abc", TB)]}
+    BX = lambda a, b, k, x, y: (a, b, x - E.tp(TXT[k])[1]['w'] / 2, y - 45, x + E.tp(TXT[k])[1]['w'] / 2, y + 45)
+    g.BOX = [BX(at('s12', 3) - .5, g.c8 + 1, f'l{i}', 1500, LY[i]) for i in range(4)] + [BX(at('s12', 10), g.c8, 'lx', 300, LY[1])] + [BX(at('s15', (6, 15, 19, 24)[i]), g.ends + .8, f'p{i}', 1540 - E.tp(TXT[f'p{i}'])[1]['w'] / 2, YS[i]) for i in range(4)] + [BX(g.ends + .5, 1e6, 'bk', 960, 570)] + [(at('s12', 4), g.c8, 1330 - LEN[i], LY[i] - 30, 1330, LY[i] + 30) for i in range(4)]
     def think(out, a, b, y, t):   # the time to think: a thread of light that grows shorter
         k = ez((t - a + .5) / .5) * (1 - ez((t - b) / .3)); w = 430 * (1 - cl((t - a) / (b - a)))
+        if PROBE is not None and k > .4 and w > 2: PROBE.append(('box', 'time thread', (960 - w - 9, y - 9, 960 + w + 9, y + 9)))
         if k > .01 and w > 2: p = lambda e: cv2.line(out, (int((960 - w) * 8), y * 8), (int((960 + w) * 8), y * 8), tuple(float(v) * k for v in GOLD * e) + ((k,) if out.shape[2] == 4 else ()), 6, cv2.LINE_AA, 3); p(1.); cv2.circle(out, (int(960 - w), y), 9, tuple(float(v) * k for v in GOLD) + (k,), -1, cv2.LINE_AA); cv2.circle(out, (int(960 + w), y), 9, tuple(float(v) * k for v in GOLD) + (k,), -1, cv2.LINE_AA)
     def tablet(out, x, y, w, h, k, hot, dim):
         """an answer in the city: a niche of light, the arch of the hall"""
         u = np.linspace(-1, 1, 60); top = y - h / 2; d = np.abs(u); arch = top + h * .30 * (1 - np.sqrt(np.clip(1 - d ** 1.7, 0, 1))) - 26 * np.clip(1 - d * 4, 0, 1) ** 1.5; P = lambda e: (np.vstack([np.stack([x + u * (w / 2 + e), arch - e], 1), [[x + w / 2 + e, y + h / 2 + e], [x - w / 2 - e, y + h / 2 + e]]]) * 8).astype(np.int32)
         L = np.zeros((E.H, E.W), F); cv2.fillPoly(L, [P(0)], 1., cv2.LINE_AA, 3); R = np.zeros((E.H, E.W), F); cv2.fillPoly(R, [P(6)], 1., cv2.LINE_AA, 3); rim = np.clip(R - L, 0, 1); a = k * (1 - .75 * dim)
+        if PROBE is not None and k > .4: PROBE.append(("mask", "tablet", rim))
         if hot > 0: WD.lit_(out, cv2.resize(cv2.GaussianBlur(R[::4, ::4], (0, 0), 16), (E.W, E.H)) * .55 * hot * k)
         m = (L * .74 * a)[..., None]; out[:] = out * (1 - m) + (INK + F((.02, .10, .10)) * hot) * m; m = (rim * a)[..., None]; out[:] = out * (1 - m) + (GOLD * (1 - hot) + MINT * hot) * m
     def light(out, fg, t):

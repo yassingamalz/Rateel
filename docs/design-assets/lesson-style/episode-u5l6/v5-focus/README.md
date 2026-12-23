@@ -52,3 +52,8 @@ Check a piece: `mF.py part <name> <t0> <t1>`. mp4, fonts and audio are not in gi
 
 `quiz.json`: for each quiz `ask` / `resume` (seconds) and the places of the three answers (1920x1080), for the app. Thinking time in the video: 6 s (a thread of light that grows shorter).
 Render: `mF.py rest i 32 1536` makes only the frames after the first half. Old narration files of ep7 still say «القلب»: use the ones made after the rename only.
+
+Checks (2026-12-23), to run on every lesson before the owner sees it:
+- `check_gaps.py k n [step]`: nothing touches the text. Every text standing still is measured against the other texts, frames, lines, bubbles, clouds, the reciter and the screen edge; anything nearer than 14 px is printed. The painted scenery (trees, domes) is not measured: look at the stills. Known and wanted: the wrong answers flying off the screen.
+- `trans.py <start> <length>`: no flash at the start and the end of a camera move.
+- Clouds give way to the words (`calm`); the line under the verse is placed from the lowest stroke drawn.

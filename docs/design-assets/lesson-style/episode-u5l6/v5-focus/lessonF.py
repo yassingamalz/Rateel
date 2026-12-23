@@ -109,7 +109,7 @@ def setup(E):
     V = Verse(["نُودِيَ", "أَنۢ", "بُورِكَ"], 205, 700, 400, r["s05"], off, [(5.39, 6.85), (6.86, 7.94), (7.95, 9.33)], [("<w><i>نُودِيَ</i></w> <w><i>أَ</i>نۢ</w> <w><i>بُورِكَ</i></w>", rel_(7) + .35, rel_(9)), ("<w><i>نُودِيَ</i></w> <w><i>أَنۢ</i></w> <w>بُ<i>ورِكَ</i></w>", rel_(9), rel_(13) + .6), ("<w><i>نُودِيَ</i></w> <w><i>أَ</i>نۢ</w> <w><i>بُورِكَ</i></w>", 7.15, 7.95), ("<w><i>نُودِيَ</i></w> <w><i>أَنۢ</i></w> <w>بُ<i>ورِكَ</i></w>", 7.93, 8.6)], (7.2, 7.95))
     # the voice goes on to the end of the phrase (end), the screen keeps only the words of the rule
     M += [(c5 + .5, 1.8, pl(stars([(1376, 640, 30)]))), (at("s05", 6) - .7, 1.6, pl(V))]
-    G.M, G.B, G.C, G.MM, G.stars, G.SW, G.REC2 = M, B, C, MM, stars, SW, Im("reciter", 1480, 690, 600, breathe=.004); P2.keys(G); L2, U2 = P2.draw(G); c6, c7, c8, c9 = G.c6, G.c7, G.c8, G.c9
+    G.M, G.B, G.C, G.MM, G.stars, G.SW, G.REC2 = M, B, C, MM, stars, SW, Im("reciter", 1480, 690, 600, breathe=.004); P2.keys(G); L2, U2 = P2.draw(G); c6, c7, c8, c9 = G.c6, G.c7, G.c8, G.c9; G.c5_ = c5
     for k, L in zip("MBC", (M, B, C)): Track.__init__(TR[k], k, *L)
     for t0, sp in SP: TR["M"].spins[round(t0, 3)] = sp
     TRS = [TR["C"], TR["M"], TR["B"]]
@@ -182,6 +182,20 @@ def setup(E):
         m, rim, u = arches(.55, 420, 90, 860, None, None, 980, 60.); frame = 1 - m; k = (WD.Y < 860)[..., None] * frame; light = np.clip(1.4 - np.abs(np.abs(u) - 440) / 7, 0, 1)[None, :, None]; out[:] = out * (1 - k) + WD.COL * (1.25 - .35 * WD.Y[..., None] / E.H + .5 * light) * k; out += rim * F((.12, .44, .66))
         fl = np.clip(WD.Y - 858, 0, 1)[..., None]; f = np.maximum(WD.Y - 858, 0) / 222; stripe = np.clip(1.5 - np.abs(((f * 5.) ** .75) % 1 - .5) * 60 * np.maximum(f, .08), 0, 1); out[:] = out * (1 - fl) + (WD.FLOOR * (1.35 - .5 * np.clip(f, 0, 1))[..., None] + stripe[..., None] * F((.05, .14, .17))) * fl
         for x, y, k in ((170, 250, .62), (1700, 230, .62), (1180, 150, .5)): lantern(out, (x - (cx - xe) * .55), y, k, t)
+    def inkbox(i):   # the ink really drawn by a line of text
+        A, m = E.tp(i.id); q = getattr(i, "sc", 1.) / 2; a = A > .3; ys, xs = np.where(a.any(1))[0], np.where(a.any(0))[0]; return i.x + (xs[0] - A.shape[1] / 2) * q, i.y + (ys[0] - A.shape[0] / 2) * q, i.x + (xs[-1] - A.shape[1] / 2) * q, i.y + (ys[-1] - A.shape[0] / 2) * q
+    TEXTS = []
+    def calm(t, x0, y0, x1, y1):
+        """0..1 how much of a cloud may be seen: nothing passes behind the words (rule: nothing touches the text)"""
+        if not TEXTS:
+            for L in (M, B, C):
+                for j, k in enumerate(L):
+                    if k[2] is not None: e_ = L[j + 1][0] if j + 1 < len(L) else 1e6; TEXTS.extend((k[0], e_ + .4, *inkbox(i)) for i in k[2].it if hasattr(i, "id"))
+            TEXTS.extend(G.BOX)
+        v = 1.
+        for a, b, tx0, ty0, tx1, ty1 in TEXTS:
+            if a - .3 < t < b + .8: gap = max(tx0 - x1, x0 - tx1, ty0 - y1, y0 - ty1); v = min(v, 1 - ez((t - a + .3) / .8) * (1 - ez((t - b) / .8)) * (1 - ez((gap - 14) / 60)))
+        return v
     def bg(t):
         cx, cy, h = WL.at(t); RB = FC.far(t); out = np.empty((E.H, E.W, 3), F); g = WD.Y / E.H; out[:] = (WD.SKY * (.62 + .62 * g)[..., None])
         if cy < 1000:
@@ -190,7 +204,12 @@ def setup(E):
             for x, y, z, ph, q in st: a = .35 + .65 * (.5 + .5 * math.sin(t * (1 + q) + ph * 6.3)); WD.disc(out, (x * 2100 - cx * .04) % 2000 - 40, y * 700 - cy * .1, 1.2 + 1.8 * z * z, WD.CREAM, a)
             for i, (x, y, w) in enumerate(((180, 250, 1.), (760, 150, .7), (1420, 300, 1.2), (2050, 190, .8), (2600, 270, 1.))):   # small flat clouds
                 X_ = (x - cx * .10 - t * 5) % 2900 - 400
+                vis = calm(t, X_ - 40 * w, y - 34 * w - cy * .12, X_ + 200 * w, y + 32 * w - cy * .12)
+                if vis < .01: continue
+                if P2.PROBE is not None and vis > .15: P2.PROBE.append(("box", "cloud", (X_ - 40 * w, y - 32 * w - cy * .12, X_ + 200 * w, y + 30 * w - cy * .12)))
+                sky = out.copy() if vis < 1 else None
                 for dx, dy, L_ in ((0, 0, 190), (46, -22, 110), (-30, 20, 120)): cv2.line(out, (int((X_ + dx * w) * 8), int((y + dy * w - cy * .12) * 8)), (int((X_ + (dx + L_) * w) * 8), int((y + dy * w - cy * .12) * 8)), tuple(float(v) for v in WD.HALO[2] * (1.12 if dy < 0 else .98)), int(20 * w), cv2.LINE_AA, 3)
+                if sky is not None: out[:] = sky * (1 - vis) + out * vis
             WL.layer(out, cx, cy, .22, 765, 40, 1., WD.FAR, FARL, .55, t); mist(out, 800 - cy * .22); out[:] = FO.lens(out, 0)
             WL.layer(out, cx, cy, .5, 860, 36, 2.6, WD.MID, MIDL, .22, t)
             WL.layer(out, cx, cy, .85, 965, 30, 4.2, WD.NEAR, NEARL, .05, t)
@@ -238,6 +257,7 @@ def setup(E):
     def flatbub(out, x, y, a, b, k):
         x0, y0, x1, y1 = int(max(0, x - a - 4)), int(max(0, y - b - 4)), int(min(E.W, x + a + 4)), int(min(E.H, y + b + 4))
         if x1 <= x0 or y1 <= y0 or k <= .01: return
+        if P2.PROBE is not None and a > 90: P2.PROBE.append(("ring", "bubble", (x, y, a, b)))
         u, v = (WD.X[None, x0:x1] - x) / a, (WD.Y[y0:y1] - y) / b; r_ = np.sqrt(u * u + v * v); m_ = min(a, b); px = lambda e: np.clip(e * m_ + .5, 0, 1); ins = px(1 - r_); ring = ins * px(r_ - (1 - max(3.5, m_ * .025) / m_)); cres = ins * px(np.hypot(u + .10, v + .12) - .93) * .5; hi = px(.80 - r_) * px(r_ - .72) * ((np.arctan2(v, u) < -1.9) & (np.arctan2(v, u) > -2.75))
         o = out[y0:y1, x0:x1]; m = ((.07 * ins + .5 * ring + .16 * cres + .75 * hi) * k)[..., None]; o[:] = o * (1 - m) + F((.86, .98, .84)) * m
     bubble_ = flatbub
