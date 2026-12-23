@@ -68,8 +68,16 @@ def setup(E):
     nR, nL = mov("نۡ", 330, *inside(hR)(0), CR, inside(hR)), mov("نَ", 330, *inside(hL)(0), G, inside(hL)); L.label("sak", "سَاكِنٌ", 108); L.label("mut", "مُتَحَرِّكٌ", 108)
     M += [(d0, 1.2, pl(nR)), (f1 + .45, .9, pl(mov("نَّ", 400, 960, 440, CR, None, Part, (0, 2, 3)))), (e0, .9, pl(tx("مۡ", 400, 1190, 375))), (f2, 1., pl(tx("مَّ", 400, 960, 375, G)))]
     B += [(d0, 1.2, pl(nL)), (f1 + .45, .8, None, L.MM), (e0, .9, pl(tx("مَ", 400, 730, 375, G)), L.MM), (f2, .9, None, L.MM)]
-    crown = L.poly(lambda t: [FT.crown_poly(960, FY - 6, 165, 120)], G)
-    X += [(f1 + .45, .75, pl(crown), L.MM), (f1 + 1.25, .9, pl(mov("نَّ", 400, 960, 440, G, None, Part, (1,)))), (e0 - .05, .8, None, L.MM)]
+    sh = mov("نَّ", 400, 960, 440, G, None, Part, (1,)); lf, ld = f1 + .95, f1 + 1.95     # the golden crown leaves the water, goes round the letter, lands on it: there it is the shadda
+    def shadda():
+        """middle of the foot of the shadda, half its width"""
+        cv = np.zeros((H, W, 4), F); sh.draw(cv, 0); ys, xs = np.where(cv[..., 3] > .4); return (xs.min() + xs.max()) / 2, ys.max(), (xs.max() - xs.min()) / 2
+    SH = []
+    def fly(t):
+        """x, y, size of the golden crown"""
+        if not SH: SH.append(shadda())
+        x, y, w = SH[0]; p = ez((t - lf) / (ld - lf)); return 960 + (x - 960) * p + 300 * math.sin(math.pi * p), FY - 40 + (y - FY + 40) * p, .80 + (w / 160 - .80) * p ** 1.3
+    X += [(ld, 0, pl(L.poly(lambda t: [FT.crown_poly(*fly(ld), 1., .9)], G))), (ld + .02, .75, pl(sh)), (e0 - .05, .8, None, L.MM)]
     # ------------------------------------------------ 5. s04: the jet lifts it and holds it
     j0, j1 = at("s04", "تَطْوِيلُ") - .3, at("s04", "أَكْمَلَ"); wa, wq = at("s04", "وَصْلًا"), at("s04", "وَوَقْفًا"); n4 = at("s04", "بِنُونٍ") - .4
     up4 = lambda t: ez((t - j0) / max(1., j1 - j0 + .3))
@@ -139,7 +147,10 @@ def setup(E):
             FT.branch(out, L, BRY, t, on(t, d0 - .5, f1 + .5, 1., 1.2), (DXR, DXL))
             for h in (hR, hL):
                 x, y, r = h(t); k = ez((t - d0 - .5) / .7) * (1 - ez((t - f1 - .45) / .12)); FT.drop(out, L, x, y, DR * (.7 + .3 * ez((t - d0 - .5) / .7)), t, k, rot=-r)
-            FT.splash(out, L, 960, FY - 4, (t - f1 - .5) / 3.4, t)
+            FT.splash(out, L, 960, FY - 4, (t - f1 - .45) / 2.6, t)
+            if lf < t < ld:
+                for i in range(1, 9): q = t - .045 * i; x, y, z = fly(max(lf, q)); FT.dot(out, x, y - 60 * z, (9 - i * .8) * z + 1, G, .75 * (1 - i / 10) * (q > lf))   # its way
+                FT.P(out, FT.crown_poly(*fly(t), 1., .9 * ez((t - lf) / .4)), G, ez((t - lf) / .2), L, "golden crown")
         if f2 < t < f2 + 4: FT.splash(out, L, 960, FY - 4, (t - f2 - .5) / 1.8, t)
         if j0 - .1 < t < m5 + 1.: k = 1 - ez((t - m5 - .1) / .6); FT.jet(out, L, 960, FY - 4, max(0, FY - 4 - foot(big, t) - 24) * min(1, up4(t) * 1.4), t, k)
         for V, i, t1 in ((V1, 0, S["s06"]), (V1, 1, S["s06"]), (V2, 0, m7 - .2), (V3, 0, S["s09"]), (V4, 0, m10 - .2)):   # verses: a jet under each doubled letter while it sounds
@@ -187,5 +198,5 @@ def setup(E):
         L.boxes.append(carried)
     L.boxes += [(a1 - .6, mw - .5, 440, 190, 830, 470), (a1 - .6, mw - .5, 1100, 190, 1490, 470)]
     # the stills of story/: moment of each one
-    L.story = [a1 + 1.8, g4 - .3, dm + .9, f1 + 2.3, wq + .7, r1 + sg1[2][0] + 1.8, t7x + 1.4, r3 + sg3[0][0] + 1.7, ck + 2.2, hi + 2., w14 + 1.6, lines[3][1] + 2.2]
+    L.story = [a1 + 1.8, g4 - .3, dm + .9, f1 + 1.52, wq + .7, r1 + sg1[2][0] + 1.8, t7x + 1.4, r3 + sg3[0][0] + 1.7, ck + 2.2, hi + 2., w14 + 1.6, lines[3][1] + 2.2]
     return L

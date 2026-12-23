@@ -34,7 +34,7 @@ No city, no lake, no sea.
 | s03 | حرفان | noon and meem draw together in two drops with two equal noons, under the orange branch |
 | | الأول ساكن | the right drop is still; its word below |
 | | والثاني متحرك | the left drop swings; its word below |
-| | فالنون المشددة نونان | the two drops fall together into the bowl, rings on the water, the crown of the splash rises and becomes the shadda: one نَّ |
+| | فالنون المشددة نونان | the two drops fall together into the bowl, rings on the water, a crown of water with three points rises; its golden shape leaves it, goes round the letter, lands on it and is the shadda: one نَّ |
 | | والميم المشددة ميمان | the same, faster, with meem |
 | s04 | يجب على القارئ | the letter rests on the water of the bowl, the first golden thread wakes |
 | | تطويل الغنة | the jet rises under the letter and lifts it |
@@ -86,7 +86,7 @@ Rule p. 256; doubled letter p. 67; ghunna pp. 123, 203; levels pp. 307-309; prop
 - Summary: s16 is now s15. Right answers are b and c, no longer always a. No «!».
 - Qur'an: 114:6, 8:43 (words 14-16), 111:4 (2-3), 28:7 (11-14) taken from quran.com with `quran.py screen` (encoding of our font), also the words in the quizzes; they are the four examples of p. 256.
 - The sukoon is the head of a kha «ۡ» in every Qur'an word and on the still letters of s03.
-- 8:43 «سَلَّمَ»: the two texts of quran.com carry a different stop sign (`words` ۗ, `screen` ۚ). On the picture: `screen`; to be confirmed.
+- 8:43 «سَلَّمَ»: the two texts of quran.com carry a different stop sign (`words` ۗ, `screen` ۚ). On the picture: `screen` (confirmed by the coordinator: text and font have the same source).
 - The two long lines of the summary have no Arabic comma on screen: the Hafs font draws it as an ornament. The voice keeps the pause.
 
 ## Doubts for the owner
@@ -115,7 +115,7 @@ None: everything new is drawn in `fountain.py`.
 - `L.behind` is drawn over the shaykh: things behind him need a wrapper of `L._behind` (end of `lesson.py`).
 - `Tx` cannot move after its change: here `Mov` (a letter that is carried) and `Part` (only some pieces of a letter).
 - `cv2.LINE_AA` does nothing on float pictures: `fountain.P` draws on 8 bit, edges are smoother.
-- `L.ghunna` is only straight: `fountain.palm` and the swaying jet draw the same threads on a curve.
+- `L.ghunna` is only straight and closes at both ends: standing up it looked like a leaf. `fountain.threads` draws the same three threads along any line, apart from each other for the whole way.
 
 ## Checks (2026-12-23)
 - `check_gaps.py`, whole lesson, step 2 s, all four parts: **0 to look at**.

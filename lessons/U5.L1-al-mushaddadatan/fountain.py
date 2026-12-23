@@ -95,21 +95,22 @@ def spray(out, L, x, y, h, t, k=1., s=1., wake=1.):
             P(out, rib(X, Y, (3.2 - .7 * j) * s ** .5 * np.sin(PI * np.linspace(.06, 1, len(X)) ** .6) ** .5 + .4), FOAM, (.72 - .17 * j) * k, L, "water" if j == 2 else None)
             for m in range(3): q = (t * .55 + m / 3 + j * .13 + (sg > 0) * .2) % 1; i = int(q * (len(X) - 1)); dot(out, X[i] + sg * 7 * s, Y[i] - 3, (3.6 - .6 * j) * s ** .5 + .6, FOAM, .85 * k)
     P(out, np.vstack([ell(x, y + 3, 46 * s + 5 * math.sin(t * 6), 8 * s), ell(x, y + 3, 38 * s, 5.4 * s)[::-1]]), FOAM, .7 * k)
+def threads(out, L, X, Y, t, k, gap, thick, col=None, wave=3.):
+    """three threads of gold, apart from each other for the whole way, along the line X, Y"""
+    v = np.linspace(0, 1, len(X)); dx, dy = np.gradient(X), np.gradient(Y); n = np.hypot(dx, dy) + 1e-6; e = np.clip(v / .07, 0, 1) ** .6
+    for j in (0, 2, 1): o = ((j - 1) * gap * (.80 + .20 * np.cos(v * 9 - t * 2.6)) + wave * np.sin(v * 8 - t * 3.4 + j * 1.3)) * e; P(out, rib(X - dy / n * o, Y + dx / n * o, thick * np.sin(PI * np.clip(v, .06, .95)) ** .35), L.GOLD if col is None else col, k * (1. if j == 1 else .85), L, "jet")
 def jet(out, L, x, y, h, t, k=1., s=1., sway=0., col=None, water=1.):
-    """THE sign of the ghunna standing up: the three golden threads of L.ghunna as the jet of the fountain. Straight and calm; sway > 0 = the mistake"""
+    """THE sign of the ghunna standing up: three golden threads as the jet of the fountain. Straight and calm; sway > 0 = the mistake"""
     if h < 12 or k < .02: return
     if water: spray(out, L, x, y, h, t, k * water, s)
-    L.glow(out, x, y - h * .5, 60 * s, h * .62, .30 * k)
-    if not sway: L.ghunna(out, t, (x, y), (x, y - h), k, 1., 15 * s, 7.2 * s, 5 * s); L.probe("jet", box=(x - 24 * s, y - h, x + 24 * s, y)) if k > .3 else None; return
-    v = np.linspace(0, 1, 90)
-    for j in range(3): X = x + ((j - 1) * 17 + 60 * sway * np.sin(v * 13 - t * 9 + j * .5) * v ** .7) * np.sin(PI * np.clip(v, .02, .9)) ** .4; P(out, rib(X, y - h * v, (7. - abs(j - 1)) * np.sin(PI * np.clip(v, .04, .97)) ** .5), L.GOLD if col is None else col, k * (.95 - .2 * abs(j - 1)), L, "jet")
+    L.glow(out, x, y - h * .5, 60 * s, h * .62, .22 * k); v = np.linspace(0, 1, 100); gap = 19 * max(s, .6) * min(1, .55 + h / 400)
+    threads(out, L, x + 60 * sway * np.sin(v * 13 - t * 9) * v ** .7, y - h * v, t, k, gap, 4.6 * max(s, .62), col, 2.5 * s)
 def palm(out, L, x, y, h, dx, t, k=1.):
     """one jet that opens in two at the top and holds two letters at the same height"""
     if h < 12 or k < .02: return
     L.glow(out, x, y - h * .4, 90, h * .55, .30 * k); v = np.linspace(0, 1, 110)
     for sg in (-1, 1):
-        for j in range(3):
-            o = (j - 1) * 15 * np.sin(PI * np.clip(v, .03, .97)) ** .5 + 4 * np.sin(v * 9 - t * 3.4 + j); e = np.clip((v - .30) / .70, 0, 1); X = x + sg * dx * (e * e * (1.9 - .9 * e)) + o * (1 - .35 * e); Y = y - h * np.sin(v * PI / 2) ** .92 - o * e * .8 * sg; P(out, rib(X, Y, (7. - abs(j - 1)) * np.sin(PI * np.clip(v, .04, .97)) ** .5 + .4), L.GOLD, k * (.95 - .22 * abs(j - 1)), L, "jet")
+        e = np.clip((v - .30) / .70, 0, 1); threads(out, L, x + sg * dx * (e * e * (1.9 - .9 * e)), y - h * np.sin(v * PI / 2) ** .92, t, k, 17 * sg, 4.4, None, 2.)
         w = np.linspace(0, 1, 40)
         for j, a in enumerate((46, 92)): X = x + sg * (dx + a * w); Y = y - h + 12 + (h + 100) * (1.2 * w ** 2 - .2 * w); q = Y < y + 150; P(out, rib(X[q], Y[q], (2.8 - .6 * j) * np.sin(PI * np.linspace(.08, 1, q.sum()) ** .6) ** .5 + .4), FOAM, (.62 - .18 * j) * k, L, "water")
 
@@ -126,15 +127,28 @@ def drop(out, L, x, y, R, t, k=1., hot=0., dim=0., rot=0., name="drop"):
     X, Y = inn(1.75, 3.1, 40, .87); P(out, T(rib(X, Y, R * .034 * np.sin(PI * np.linspace(.02, .98, 40)) + .3)), WATL, .9 * a); X, Y = inn(4.05, 4.75, 24, .85); P(out, T(rib(X, Y, R * .034 * np.sin(PI * np.linspace(.05, .95, 24)) ** .5 + .3)), FOAM, .85 * a)
     if L.PROBE is not None and k > .4: L.probe(name, mask=_rim(T(drop_poly(x, y, R, 7)), T(body)))
 def _rim(a, b): m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [np.round(a).astype(np.int32)], 1); cv2.fillPoly(m, [np.round(b).astype(np.int32)], 0); return m.astype(F)
-def crown_poly(x, y, w, h):
-    """the splash with three points, the same shape as the shadda"""
-    u = np.linspace(-1, 1, 120); X = x + w * u; Y = y - h * (np.cos(PI * u) ** 2) ** .8 * (1 - .10 * (np.abs(u) < .5)); return rib(X * 1., Y, w * .085 * (1 - .72 * np.cos(PI * u) ** 6) + .8)
+_CR = [(-60, 14), (-96, -2), (-112, -40), (-134, -86), (-160, -126), (-160, -140), (-147, -140), (-118, -104), (-86, -64), (-56, -46), (-32, -66), (-17, -112), (-8, -152), (0, -162)]
+_CR = _CR + [(-x, y) for x, y in _CR[-2::-1]] + [(0, 20)]
+TIPS = ((-163, -176), (0, -200), (163, -176))
+def crown_poly(x, y, k=1., g=1., thin=0.):
+    """crown of water: full base, three thin round points, the shape of the shadda. x, y = middle of its base; k = size, g = how far it has risen, thin 0..1 = the base becomes a thin line, as in the written shadda"""
+    return cat([(a, b - 40 * thin * (1 if b > -20 else 0)) if b > -30 else (a, b + 12 * thin) for a, b in _CR], 8) * [k, k * g] + [x, y]
+def crown(out, L, x, y, k=1., g=1., col=None, a=1., name="crown"):
+    """the crown with a drop over each point; col None = water, otherwise one flat colour"""
+    if a <= .01 or g <= .03: return
+    q = lambda p: np.asarray(p, float) * [k, k * g] + [x, y]
+    if col is None: P(out, q(cat([(-92, -6), (-104, -50), (-62, -96), (-30, -58), (0, -40), (30, -58), (62, -96), (104, -50), (92, -6), (0, -26)], 8)), WATL, .9 * a)   # the far side
+    P(out, crown_poly(x, y, k, g), FOAM * .90 if col is None else col, a, L, name)
+    if col is None:
+        P(out, q(cat([(20, 19), (62, 12), (94, -4), (110, -42), (134, -92), (156, -132), (122, -94), (84, -44), (56, -8)], 8)), WATL * 1.45, .75 * a)
+        for sg in (-1, 0): v = np.linspace(0, 1, 20); X, Y = (-98 - 44 * v ** 1.3, -34 - 80 * v) if sg else (-8 + 6 * v, -40 - 88 * v); P(out, q(rib(X, Y, 3.6 * np.sin(PI * np.clip(v, .05, .95)) ** .6)), hx("#F7FFF6"), a)
+    for i, (dx, dy) in enumerate(TIPS): P(out, ell(x + dx * k, y + dy * k * g - 8 * k * g, 13 * k, 15 * k, n=30), FOAM if col is None else col, a)
 def splash(out, L, x, y, p, t):
-    """water thrown up where the two drops fell; p 0..1"""
+    """the crown of water rises out of the bowl where the two drops fell, and sinks again; p 0..1"""
     if not 0 < p < 1: return
-    k = 1 - ez((p - .55) / .45); g = math.sin(PI * min(1, p * 1.25) * .8)
-    P(out, crown_poly(x, y + 4, 150 + 60 * p, 96 * g), FOAM, .85 * k, L, "splash")
-    for i, (a, v) in enumerate(((-1.25, .8), (-.85, 1.), (-.5, .72), (.5, .78), (.85, 1.), (1.25, .74))): dot(out, x + a * (120 + 150 * p), y - 20 - 230 * v * p * (1.35 - p), 9 - 1.2 * (i % 3), FOAM, k)
+    g = math.sin(PI * min(1., p / .9) ** .62) ; g = max(0., g); a = 1 - ez((p - .8) / .2)
+    P(out, np.vstack([ell(x, y + 6, 150 + 50 * p, 17), ell(x, y + 6, 138 + 50 * p, 13.5)[::-1]]), FOAM, .7 * a); crown(out, L, x, y - 2, .84, g, None, a, "splash")
+    for i, (dx, v) in enumerate(((-1.3, .7), (1.3, .75), (-.62, .9), (.62, .85))): dot(out, x + dx * (105 + 130 * p), y - 30 - 330 * v * p * (1.25 - p), 6 - (i % 2), FOAM, a)
 def leaf(out, x, y, l, an, k=1., tone=0):
     v = np.linspace(0, 1, 22); w = l * .23 * np.sin(PI * v ** .8); c, s = math.cos(an), math.sin(an); q = lambda b: np.stack([x + v * l * c - b * s, y + v * l * s + b * c], 1); A, B = (LEAFD, LEAFL) if tone else (LEAFD * .8, LEAFD * 1.15); P(out, np.vstack([q(-w), q(w)[::-1]]), A, k); P(out, np.vstack([q(-w), q(0 * w)[::-1]]), B, k)
 def blossom(out, x, y, r, k=1., rot=0.):
