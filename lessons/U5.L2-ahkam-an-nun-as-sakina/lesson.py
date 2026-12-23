@@ -6,6 +6,7 @@ from draw import CY, XI
 NUN = "نۡ"
 def setup(E):
     L = Stage(E, drift=0.); type(L.world.cam).slow = 0.   # the camera stands still: what is written and its reflection stay in their place
+    job_ = L.job; L.job = lambda h, *a, **k: job_(h.replace("\u0652", "\u06e1"), *a, **k)   # one sukoon on the whole screen, the head of a kha as in the mushaf (the font draws U+0652 as a small circle)
     at, tx, pl, S, r, M, B, C, X = L.at, L.tx, L.pl, L.S, L.r, L.M, L.B, L.C, L.X; GOLD, CREAM = L.GOLD, L.CREAM; WET = F((.66, .86, .80))   # letters lying in the water, not the subject
     XE = lambda s, w, n=1: at(s, w, "x", n)
     class Part(E.Tx):
@@ -84,7 +85,7 @@ def setup(E):
     for i, n in enumerate(names): L.label(f"n{i}", n, 88)
     YN, YP, SP = 220, 386, 160
     # ------------------------------------------------------------ s10 - s13: a letter comes, lights its lantern, opens its path
-    rows = (list("ءهعحغخ"), list("يرملون"), ["ب"], list("صذثكجشقسدطزفتضظ")); pick = "حلبف"; YR = 93
+    rows = (list("ءهعحغخ"), ["يـ", *"رملون"], ["ب"], list("صذثكجشقسدطزفتضظ")); pick = "حلبف"; YR = 93
     rx = [[960 + ((len(q) - 1) / 2 - j) * (150 if len(q) < 10 else 114) for j in range(len(q))] for q in rows]; ry = lambda c: YR - (18 if c in "حعغخجي" else 6 if c in "رمولنقصضزسش" else 0)
     row = lambda i: pl(*[tx(c, 104, x, ry(c), GOLD if c == pick[i] else CREAM) for c, x in zip(rows[i], rx[i])]); one = lambda i: tx(pick[i], 104, rx[i][rows[i].index(pick[i])], ry(pick[i]), GOLD)
     R0 = [at("s10", "أَحْرُفِ") - .5, at("s11", "أَحْرُفِ") - .4, at("s12", "الْبَاءِ") - .8, at("s13", "خَمْسَةَ") - .4]   # the letters are seen in the sky

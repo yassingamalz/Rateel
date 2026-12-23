@@ -71,6 +71,7 @@ Opening on water with two moons (U5.L6 opens on the city; L1 the moon parts; L3 
 - The single step with the four rules and their letters became s09-s13, with a few words for each rule in the sense of pp. 231, 260, 262, 275, 280, 292, 295.
 - Comma left out of the first line of the summary: the font draws «،» as a verse sign.
 - 2:256 words 22-24 and 27:8 words 4-10 compared with quran.com; spelling of the field `text_qpc_hafs`, the one made for the Hafs font.
+- Signs on the screen (after the font warning of the coordinator): both verses are equal, word by word, to `quran.py screen`; one sukoon everywhere, the head of a kha «ۡ» (`lesson.py` turns U+0652 into U+06E1 for every text drawn, the script keeps U+0652); the yāʾ of يرملون is written «يـ» so that its dots are seen.
 
 ## Doubts for the owner
 See `story/story.json` (`doubts`): the short sentences added, the lam as the example of idgham, which kasra falls in the water, where the recitation of 27:8 starts.
