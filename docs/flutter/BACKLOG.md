@@ -434,3 +434,5 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] U0.L2 anime v2: owner's review of the motion (pose swaps, particles, whip pans) and of the Arabic text.
 - [ ] Lesson videos: more pose variants per shot (3–4 frames instead of 2) where the owner wants smoother limited animation; shot 03 (pointing hand) and 04 (profile) have none (Codex changed the tablet / head position).
 - [ ] U0.L3 episode: same pipeline once U0.L2 is approved (needs the teacher's recording of the فَكَثَّرَكُمْ mistake as a demonstration, or the scene stays silent).
+- [ ] U6.L1 anime: owner's ok on the storyboard (page db `answers/u6l1-sb1`), then 2–3 Codex samples, key frames + 3–4 poses per action, episode.
+- [ ] U0.L2 v2: remove the grey highlighter box behind words on paper (visible on the lawḥ).
