@@ -28,12 +28,9 @@ def setup(E):
     def gate(place, x, w, h, kind, op=None, li=None, lamps=None, **k):
         g = G.Gate(E, L.spot(place, x, B0), w, h, kind, **k); g.x, g.place = x, place; g.op = op or (lambda t: 0.); g.li = li or g.op; g.lamps = lamps or g.li; g.y = B0 - g.panel; gates.append(g); return g
     world, dark = L.world, []
-    old = world.background; import focus as FO; drift = FO.drift.__wrapped__ if hasattr(FO.drift, "__wrapped__") else FO.drift
-    def still(out, at_, t, wet):   # leaves in the wind only while we walk: a speck standing near a word looks like a dot or a vowel
-        if any(a - .2 < t < a + d + .2 for a, d, *_ in world.moves[1:]): drift(out, at_, t, wet)
-    still.__wrapped__ = drift; FO.drift = still
+    old = world.background
     def background(t):
-        st = world.cam.st; cx, cy, h = world.cam.at(t)   # for the same reason no star shines behind a word
+        st = world.cam.st; cx, cy, h = world.cam.at(t)   # a star behind a word would look like a dot or a vowel: none shines behind a word
         world.cam.st = [q for q in st if L.calm(t, *[(q[0] * 2100 - cx * .04) % 2000 - 40, q[1] * 700 - (cy - h) * .1] * 2) > .5]
         out = old(t); world.cam.st = st
         for im, y, sp in walls.values():

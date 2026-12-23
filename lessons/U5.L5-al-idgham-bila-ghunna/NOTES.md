@@ -86,9 +86,9 @@ Checked on quran.com, `text_qpc_hafs`: 18:2, 54:27, 2:147, 2:173, 99:7 «خَي�
 | the noon pronounced where it should merge | coral noon on the threshold, one leaf that cannot shut |
 
 ## Limits of the engine (worked around in `lesson.py`, nothing shared was touched)
-1. **Font and Qur'an text.** `fonts/hafs.woff2` follows the QPC spelling. With `text_uthmani` the successive tanween (U+06ED, U+06E2) is drawn with a **small meem**, the sign of iqlab, and U+06DF as a rosette. `text_qpc_hafs` from the same service is drawn correctly and is the spelling of the book. `curriculum/tools/quran.py` should give that field.
+1. **Font and Qur'an text.** `fonts/hafs.woff2` follows the QPC spelling. With `text_uthmani` the successive tanween (U+06ED, U+06E2) is drawn with a **small meem**, the sign of iqlab, and U+06DF as a rosette. `text_qpc_hafs` from the same service is drawn correctly and is the spelling of the book. **Solved in the engine on 2026-12-23**: `quran.py screen`; every word on screen compared with it, all the same.
 2. The Arabic comma «،» is drawn as a rosette too, also in `L.closing`: written here as `<q>،</q>`, which uses the other font.
-3. Stars and the leaves in the wind can stand by a word and look like a dot or a vowel. Here no star shines behind a word and leaves fly only while the camera moves.
+3. Stars and the leaves in the wind can stand by a word and look like a dot or a vowel. The engine now keeps the leaves away; the stars are still taken away in `lesson.py`.
 4. Shapes that cover the landscape must go *behind* the shaykh, but `L.behind` is drawn in front of him: `world.background` is wrapped.
 5. Letters fixed to a place need an item that follows the camera (`On` in `lesson.py`).
 
