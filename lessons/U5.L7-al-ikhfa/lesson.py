@@ -222,6 +222,11 @@ def setup(E):
     lines = [("الإِخْفَاءُ بَيْنَ الإِظْهَارِ وَالإِدْغَامِ مَعَ بَقَاءِ الْغُنَّةِ", at("s16", "أَوَّلًا")), ("أَحْرُفُهُ خَمْسَةَ عَشَرَ حَرْفًا", at("s16", "ثَانِيًا")), ("الْغُنَّةُ تُفَخَّمُ أَوْ تُرَقَّقُ بِحَسَبِ الْحَرْفِ الآتِي", at("s16", "ثَالِثًا")), ("الْغُنَّةُ فِيهِ كَامِلَةٌ", at("s16", "رَابِعًا"))]
     M += [(c["s16"] + .2, 1.3, pl(L.stars([(960, 380, 30)])))]   # the question does not travel over the windows
     L.closing("s16", lines, at("s16", "بَارَكَ") - .3, praise=at("s16", "أَحْسَنْتَ"))
+    # the sounds of the wood: the plaque that slides and stops, the shutter that closes, the letter that goes behind, the light that comes on
+    for q, k in P2[1:]: L.sound(q, "swish", "0.45"); L.sound(q + (.6 if k != "|" else .62), "shut", "0.5" if k == "|" else "0.13")
+    for q in (hide2, back3, hide3, h6 - .1): L.sound(q, "swish", "0.8")
+    for q in (at("s02", "بَقَاءِ") - .2, at("s03", "وَتَبْقَى") - 1.2, at("s04", "خَمْسَةَ"), at("s07", "غُنَّةٍ") - .3): L.sound(q, "chime", "0.22")
+    L.sound(at("s01", "مَوْضُوعُنَا") - .2, "swish", "0.9"); L.sound(t1 + .68, "shut", "0.14")   # the lattice opens; the sukoon reaches the ground
     # ------------------------------------------------------------ 8. light, threads, labels
     def threads(out, t, a, b, k, g=1., wide=30, thick=3.4, **kw): L.ghunna(out, t, a, b, k, g, wide=wide, thick=thick, **kw)
     def breath(out, t, a, b, k, g):
