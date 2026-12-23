@@ -139,3 +139,9 @@ The owner approved the story on 2026-12-23. The owner's answers, passed on by th
 - `review/1-5.jpg`: one frame a second, number = second. The preview was made just before the last fix; the frames 190-192 and 213-215 on the sheets are drawn again after it.
 - Fix: the second shaykh appeared and disappeared in one frame (190.0, 215.1 s), now he comes and goes softly while the camera travels. Those were the only jumps between frames found in the whole preview.
 - `check_gaps.py`, step .5 s, after the fix: 0 to look at in all four parts.
+
+## 2026-12-23, late: three touches asked by the coordinator, and where the voice stopped
+- s02: «الإِدْغَامُ» moves wholly onto the lake. s11: each stone comes with its word, the two with the waw at «الْوَاوِ», the two with the ya at «الْيَاءِ». s14: the mistake is shown (coral, the ghunna goes out at «مِنْ غَيْرِ غُنَّةٍ»), then put right after the voice: the threads come back, the word turns gold.
+- The night sounds overlap by .12 s.
+- **Voice: stopped.** `tts_whole.py` (gemini 3.1 flash, 2 parts), first request: 429, "project has exceeded its monthly spending cap" (not the daily limit). Only the owner of the key can raise the cap. No voice made, not tried again.
+- To go on: delete `align.json` and `audio/orus-*.wav`, then `tts_whole.py script.json --model=gemini-3.1-flash-tts-preview --parts=2`, `run.py text`, look, `check_gaps.py`, `render.sh`.
