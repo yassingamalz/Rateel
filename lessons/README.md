@@ -8,7 +8,7 @@ Talk to the owner in **Italian**; write docs in English. Read this file, then `S
 - **U5.L6 «الإِقْلَابُ» is complete, 4:10, in two looks** with the same story, voice and times:
   **B flat** ("è fantastica", with the owner's corrections of 2026-12-23) and **A painted** (as delivered, without those corrections).
 - **B is the confirmed sample for every lesson** (owner, 2026-12-23: "Confermo la b"). New lessons are made in look B. Each lesson still goes to the owner: stills first, then the video.
-- Next: the first wave of 6 lessons in `AGENTS-PLAN.md`.
+- **Shared engine** ready in `engine/` (2026-12-23). First wave of 6 lessons started, up to the stills: `AGENTS-PLAN.md`.
 - Not built yet: the stop for the quiz inside the app (see "Quizzes").
 
 ## What is where
@@ -19,6 +19,7 @@ Talk to the owner in **Italian**; write docs in English. Read this file, then `S
 | `U5.L6-al-iqlab/A-painted/` | video A. Engine `mA.py`; `lessonA.py` is built by `make.py` from B. **Running `make.py` brings B's later corrections into A** (tried on two stills only) |
 | `U5.L6-al-iqlab/audio/`, `align.json`, `U5.L6.json` | voice (Orus), recitation (al-Ḥuṣarī), sounds; the time of every word; the script |
 | `curriculum/content/` | scripts of the 66 lessons (from the book); `sources/` the book's chapters; `quran/cache.json` verses from quran.com |
+| **`engine/`** | **the shared engine for every new lesson** (guide: `engine/README.md`); `U5.L6-al-iqlab/` stays as it was, as the reference |
 | `tools/` | `setup.sh`, `render.sh`, `tts.py` (voice), `align.py` (word times), `text6.js` (Arabic text), `el.sh` + `*.list` (images with Codex), `check_gaps.py`, `trans.py`, `contact_sheet.py` |
 | `docs/design/LESSON-STYLE.md`, `docs/CODEX.md` | older style notes (this file wins where they differ), images with Codex |
 | `docs/design-assets/lesson-style/` | earlier versions and samples, with the reasons |
@@ -37,7 +38,7 @@ bash ../../tools/render.sh $P mF.py              # everything, about 40 minutes 
 `span <clip> <first frame> <last frame>` makes again only one clip; then `assemble <number of clips>`.
 
 ## Make a new lesson
-1. Branch from this one, `lesson/<code>-<slug>`; new folder `lessons/<code>-<slug>/`, copying `B-flat` as a start. When approved, it goes back into `lessons`.
+1. Branch from this one, `lesson/<code>-<slug>`; new folder `lessons/<code>-<slug>/`, starting from `engine/` (`engine/README.md`), not from a copy of `B-flat`. When approved, it goes back into `lessons`.
 2. Take the script from `curriculum/content/<code>.json`. **These scripts are drafts nobody has reviewed**: check rules and verses, remove every «!».
 3. Voice: `tts.py <script>` (needs `GEMINI_API_KEY` in the environment, never in the chat or in git), then `align.py` for the word times. Recitation: a real reciter's file, never synthetic.
 4. Write the table **word heard / thing seen** for the whole lesson (example in `B-flat/NOTES.md`). Only then animate.

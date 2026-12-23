@@ -455,3 +455,4 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] U5.L6: the fixes of 2026-12-23 are in video B only; carry them to A if the owner wants A too (`check_gaps.py` works for both).
 - [ ] Lessons (look B confirmed 2026-12-23): owner to approve `lessons/PLACES.md` and to choose the next lesson; covers and trailer in the painted look A.
 - [ ] Lessons: decide with the owner where the 65 new videos are kept (about 3 GB, not in git): YouTube unlisted, Drive or other.
+- [ ] Lessons, wave 1 (U5.L1-L5, U5.L7): stories and stills to the owner on one page, then the videos of the approved ones (`lessons/AGENTS-PLAN.md`).

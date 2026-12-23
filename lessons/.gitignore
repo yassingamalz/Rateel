@@ -6,3 +6,6 @@
 **/txt/*.json
 **/__pycache__/
 **/w/
+**/sheet.jpg
+**/txt/
+!U5.L6-al-iqlab/**/txt/

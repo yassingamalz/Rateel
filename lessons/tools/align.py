@@ -1,7 +1,7 @@
 import sys,glob,json,subprocess,numpy as np,os
 from faster_whisper import WhisperModel
 m=WhisperModel('large-v3-turbo',compute_type='int8',cpu_threads=3)
-D=json.load(open('U5.L6.json')); T={f"orus-{s['id']}-n":s['narration'] for s in D['steps']}; T.update({f"orus-{s['id']}-x":s['explanation'] for s in D['steps'] if 'explanation' in s})
+D=json.load(open(sys.argv[1] if len(sys.argv)>1 else 'U5.L6.json')); T={f"orus-{s['id']}-n":s['narration'] for s in D['steps']}; T.update({f"orus-{s['id']}-x":s['explanation'] for s in D['steps'] if 'explanation' in s})
 R=json.load(open('align.json')) if os.path.exists('align.json') else {}
 for f in sorted(glob.glob('*.wav')+glob.glob('audio/orus*.wav')):
     k=os.path.basename(f)[:-4]

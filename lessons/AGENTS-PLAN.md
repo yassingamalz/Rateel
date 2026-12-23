@@ -43,7 +43,29 @@ If the voice service says the daily limit is reached: stop, write where you are,
 - No critic without the owner's yes. No pull request. Talk to the owner in Italian.
 - The next wave starts only after the owner has seen the videos of the one before.
 
+## Wave 1: starting ideas, so that the six do not look alike (coordinator, 2026-12-23)
+A starting point, not an order: a worker may find something better **inside its own field**, never take the object, the action or the answers of another. The reason goes in `NOTES.md`.
+
+| Lesson | The rule as an action | Object (only here) | Main place, way | First ten seconds | Answers |
+|---|---|---|---|---|---|
+| U5.L1 doubled noon and meem | two equal letters, one still and one moving, fall together and become one; its sound rises and stays the longest | the **fountain**: two drops, one jet that does not fall | garden (main), hall, city | the moon parts in two and comes together again | drops of water |
+| U5.L2 the four rules | the noon walks, meets a letter, and **that letter** decides which of four ways it takes; the tanween is a noon that is heard, not written | the **crossroads with four paths of light**; a noon seen only in the reflection of the water | city, lake (reflection), garden with the crossroads | the moon and its reflection: above no noon, below there is one | lanterns on posts along the paths |
+| U5.L3 izhar | the noon comes out clear and whole, and the letter after it stays apart; little ghunna | **six lamps on three depths of arches** = the throat (deep, middle, near; two letters each) | hall (main), city | the moon comes out from behind the clouds | lamps |
+| U5.L4 idgham with ghunna | the body of the noon enters the next letter and becomes one with it; its gold stays on the water | the **stream that flows into the lake**: two waters, one, with the golden threads still on it | garden, lake (main) | a drop of moon falls into the stream | lily leaves |
+| U5.L5 idgham without ghunna | the noon goes in entirely, the door closes, no light comes out; the letter takes the shadda | the **gate of the old city** (one for the lam, one for the ra), dark after closing | city by night (main), hall | the moon becomes the light in a gateway | doors |
+| U5.L7 ikhfa | the noon goes behind a screen: its body is not seen, its light comes through, and already has the shape of the next letter; wide light = heavy, thin light = light | the **mashrabiya** with fifteen openings | city, a house close up (main), garden | the moon seen through a carved window | small carved windows |
+
+Neighbours must also *differ in meaning*: clear (U5.L3) = whole and apart; merged with ghunna (U5.L4) = one, gold remains; merged without (U5.L5) = one, no gold; turned (U5.L6) = another letter; hidden (U5.L7) = not seen, still shines.
+**Names**: the rule is called «الإِقْلَابُ» in every lesson (owner), also where a draft says «الْقَلْبُ».
+
+### What each worker hands over in phase 1, in `lessons/<code>-<slug>/`
+- `script.json` (corrected), `lesson.py`, `align.json` (draft), `NOTES.md`: rule in one sentence, action, picture to remember, table heard / seen for every step, the four tests of `STORY-RULES.md` answered, why it does not look like its neighbours, corrections made to the script with the page of the book, doubts for the owner, proposed signs, images wished for.
+- `story/01.jpg` ... (8-12 stills, 1280x720, quality 85, in the order of the lesson, texts still and complete, not in the middle of a change unless the change is the lesson) and `story/story.json`:
+  `{"code", "title", "rule", "action", "object", "picture": "05.jpg", "stills": [{"file", "heard", "seen"}], "doubts": [...], "corrections": [...], "images": [...]}` with rule, action, seen, doubts in **Italian**, heard in Arabic.
+- `check_gaps.py` run on the whole lesson, step 2 seconds or less: result in `NOTES.md`.
+
 ## State
 | Wave | Lessons | State |
 |---|---|---|
-| 1 | U5.L1 U5.L2 U5.L3 U5.L4 U5.L5 U5.L7 | not started |
+| 0 | shared engine `engine/` | done 2026-12-23: same pictures as U5.L6 on 32 frames; voice, word times, al-Husary and quran.com tried and working |
+| 1 | U5.L1 U5.L2 U5.L3 U5.L4 U5.L5 U5.L7 | phase 1 (stories and stills), started 2026-12-23 |
