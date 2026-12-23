@@ -3,6 +3,8 @@
 Rateel (رَتِّل) is a Tajweed learning app. On the `flutter/*` branches the app is being rebuilt
 natively in Flutter, one screen per branch.
 
+**Lesson videos:** on the branch `lessons`, start from `lessons/README.md` (engine, sources, rules, state of the 66 lessons).
+
 ## Read first, every session
 1. `docs/flutter/DECISIONS.md`: every decision taken so far (owner ✅ / proposed 🟡).
 2. `docs/flutter/README.md`: workflow (one screen at a time, one branch per screen, owner approval).

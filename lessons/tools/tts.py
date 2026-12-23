@@ -1,0 +1,22 @@
+import json, os, sys, base64, subprocess, urllib.request, time
+d=json.load(open(sys.argv[1]))
+key=os.environ['GEMINI_API_KEY']
+def tts(text,out):
+    body={"contents":[{"parts":[{"text":"اقرأ بصوت معلم هادئ ودافئ، بوضوح وبسرعة متوسطة: "+text}]}],
+          "generationConfig":{"responseModalities":["AUDIO"],"speechConfig":{"voiceConfig":{"prebuiltVoiceConfig":{"voiceName":"Orus"}}}}}
+    for model in ("gemini-2.5-pro-preview-tts","gemini-2.5-flash-preview-tts"):
+        req=urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",data=json.dumps(body).encode(),headers={"Content-Type":"application/json","x-goog-api-key":key})
+        try:
+            r=json.load(urllib.request.urlopen(req,timeout=180))
+            pcm=base64.b64decode(r["candidates"][0]["content"]["parts"][0]["inlineData"]["data"])
+            open(out+".pcm","wb").write(pcm)
+            subprocess.run(["ffmpeg","-y","-loglevel","error","-f","s16le","-ar","24000","-ac","1","-i",out+".pcm","-af","silenceremove=start_periods=1:start_threshold=-50dB,areverse,silenceremove=start_periods=1:start_threshold=-50dB,areverse",out],check=True)
+            os.remove(out+".pcm"); return model
+        except Exception as e:
+            print("fail",model,out,str(e)[:200]); time.sleep(5)
+for s in d['steps']:
+    items=[('n',s['narration'])]+([('x',s['explanation'])] if s['type']=='quiz' else [])
+    for k,t in items:
+        out=f"orus-{s['id']}-{k}.wav"
+        if os.path.exists(out): continue
+        print(out,tts(t,out),flush=True)

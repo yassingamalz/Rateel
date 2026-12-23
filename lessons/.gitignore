@@ -1,0 +1,8 @@
+**/clips/
+**/out/
+**/stills/
+**/cache/
+**/txt/*.png
+**/txt/*.json
+**/__pycache__/
+**/w/
