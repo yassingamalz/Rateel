@@ -19,8 +19,8 @@ def setup(E):
     L.route(("city", 0, dict(hour="deep", dress=side))); L.world.cam.slow = 0.; L.world.hours.append((at("s01", "مَوْضُوعُنَا") - .3, 2.4, {**HS_hours("night"), "clouds": .7})); L.world.hours.append((S["s14"], 2., {**HS_hours("dusk"), "clouds": .0}))
     OUT = (5., 960, 846); go(0, 0, *OUT); deep, mid, near = -1.41, .36, .95
     go(at("s02", 0) - 1.4, 2.6, 1.3, 580, 520); go(S["s03"] - .1, 1.9, 1.12, 960, 470); go(S["s04"] - .3, 2.4, -.93, 960, 520)
-    go(S["s05"] - .3, 2.0, deep, 290, 345); go(S["s06"] - .1, 1.8, deep, 1630, 345); go(S["s07"] - .1, 1.8, mid, 960, 520); go(S["s08"] - .1, 1.8, .70, 960, 625)
-    go(S["s09"] - .1, 2., near, -180, 330); go(S["s10"] - .1, 1.9, near, 960, 540); go(S["s11"] - .1, 1.7, near, 1190, 330); go(S["s12"] - .1, 1.8, .5, 960, 540); go(S["s13"] - .1, 2., .9, -760, 560)
+    go(S["s05"] - .3, 2.0, -.46, 215, 225); go(S["s06"] - .1, 1.8, -.46, 600, 225); go(S["s07"] - .1, 1.8, mid, 960, 520); go(S["s08"] - .1, 1.8, .70, 960, 625)
+    go(S["s09"] - .1, 2., 1.44, 64, 212); go(S["s10"] - .1, 1.9, 1.44, 600, 540); go(S["s11"] - .1, 1.7, 1.44, 640, 212); go(S["s12"] - .1, 1.8, .5, 960, 540); go(S["s13"] - .1, 2., .9, -760, 560)
     go(S["s14"] - .1, 2.4, 2.2, 470, 640); go(S["s15"] - .2, 2.6, 4.6, 960, 893)
     on = lambda c, t0, k=1., d=.7: X.lit[c].append((t0, d, k)); rest = lambda t0, k, d=.8: X.rest.append((t0, d, k)); swell = lambda c, a, b: X.swell[c].extend([(a, .7, 1.), (b, .6, 0.)])
     for c, *_ in HS.LAMPS: lab("l" + c, c, 200)
@@ -34,7 +34,7 @@ def setup(E):
         if t < u + 3:
             c, e = hx("#2C7A5B"), hx("#3E9470"); puff(fg, 1010 + 1150 * k + 10 * math.sin(t * .5), 360, 520, c, e); puff(fg, 850 - 1050 * k - 8 * math.sin(t * .6), 285, 400, hx("#236A4E"), hx("#358563"))
         if tb - .2 < t < te + 1.6:   # s10: the same cloud, now over the noon
-            q = ez((t - tb) / 1.) * (1 - ez((t - te) / 1.3)); x = 960 + 900 * (1 - ez((t - tb) / 1.)) + 1050 * ez((t - te) / 1.3)
+            q = ez((t - tb) / 1.) * (1 - ez((t - te) / 1.3)); x = NC[0] + 900 * (1 - ez((t - tb) / 1.)) + 1050 * ez((t - te) / 1.3)
             puff(fg, x, 520, 480, hx("#1B4635"), CORAL, 1., 7)
     # ---------------------------------------------------------------- s02 two lights, one after the other, a strip of night between
     NX, NY = 1640, 455; a2 = at("s02", "إِخْرَاجُ") - .3; b2 = at("s02", "مَخْرَجِهِ") - .4; g2 = at("s02", "زِيَادَةٍ") - .4; e2 = S["s03"]
@@ -55,15 +55,15 @@ def setup(E):
         end = until; V = L.verse(words, size, x, y, r, 0., seg or L.even(words, .25, dur - .3), []); t0 = at(st, ws) - .5
         for h, a, b in cols: V.fc.append((L.job(h, size, 1.6), r + a, r + b))
         M.append((at(st, wn) - .6, 1.2, pl(tx(glyph, 190, noon[0], noon[1] + {"ـٍ": -34, "ـٌ": 16}.get(glyph, 4), GOLD)))); POOLS.append((*noon, 128, at(st, wn) - .3, end)); on(lamp, at(st, wl) - .3); swell(lamp, at(st, wl) - .3, end - .2)
-        THREADS.append(((noon[0] - 134, noon[1]), (noon[0] - 212, noon[1]), at(st, wl) + .3, end)); B.append((t0, 1.3, pl(V), L.MM)); L.quiet(t0 - .4, end, x, y, 720, 230, .80 if st in ("s09", "s11") else .6); FLAMES.append((V, r, cols, end)); return V
+        THREADS.append(((noon[0] - 134, noon[1]), (noon[0] - 212, noon[1]), at(st, wl) + .3, end)); B.append((t0, 1.3, pl(V), L.MM)); L.quiet(t0 - .4, end, x, y, 720, 230, .7); FLAMES.append((V, r, cols, end)); return V
     I = lambda s: f"<i>{s}</i>"; wd = lambda *a: " ".join(f"<w>{v}</w>" for v in a); m5, a5, b5 = [Q["2:62"][k] for k in ("8", "9", "10")]; q6, h6, k6 = Q["13:7"]["14"], Q["13:7"]["15"], Q["13:7"]["13"]
-    e5, e6 = S["s06"], S["s07"]; rest(S["s05"], .75); [on(c, S["s05"], .0) for c in ("ء", KH)]
-    listen("s05", [m5, a5, b5], 185, 1275, 640, r5, 4.6, [(wd(I("مَ") + "ن" + SUK, I(a5), I(b5)), .9, 2.), (wd(I(m5), "ءَ" + I("امَنَ"), I(b5)), 1.6, 2.6)], (1440, 250), "ء", "ن" + SUK, "الْبَقَرَةِ", "نُونٌ", "هَمْزَةٌ", until=e5)
-    on("ء", e5 - .2, .0); listen("s06", [k6, q6, h6], 185, 1275, 640, r6, 4.2, [(wd(I(k6), I("قَوۡ") + "مٍ", I(h6)), 1.8, 2.9), (wd(I(k6), I(q6), "هَ" + I("ادٍ")), 2.7, 3.6)], (1330, 250), KH, "ـٍ", "الرَّعْدِ", "تَنْوِينٌ", "هَاءٌ", until=e6)
+    e5, e6 = S["s06"], S["s07"]; rest(S["s05"], 0.); rest(S["s06"] + .4, .75); [on(c, S["s05"], .0) for c in ("ء", KH)]
+    listen("s05", [m5, a5, b5], 185, 1275, 700, r5, 4.6, [(wd(I("مَ") + "ن" + SUK, I(a5), I(b5)), .9, 2.), (wd(I(m5), "ءَ" + I("امَنَ"), I(b5)), 1.6, 2.6)], (1060, 222), "ء", "ن" + SUK, "الْبَقَرَةِ", "نُونٌ", "هَمْزَةٌ", until=e5)
+    on("ء", e5 - .2, .0); on("ء", S["s07"] + .5, 1.); listen("s06", [k6, q6, h6], 185, 1275, 700, r6, 4.2, [(wd(I(k6), I("قَوۡ") + "مٍ", I(h6)), 1.8, 2.9), (wd(I(k6), I(q6), "هَ" + I("ادٍ")), 2.7, 3.6)], (1400, 222), KH, "ـٍ", "الرَّعْدِ", "تَنْوِينٌ", "هَاءٌ", until=e6)
     f9, i9, j9 = [Q["17:51"][k] for k in ("15", "16", "17")]; z3, z4, z5 = [Q["79:12"][k] for k in ("3", "4", "5")]; e9, e11 = S["s10"], S["s12"]; rest(S["s09"], .9); [on(c, S["s09"], .0) for c in ("غ", "خ")]
-    listen("s09", [f9, i9, j9], 138, 655, 640, r9, 5.4, [(wd(I("فَسَيُ") + "ن" + SUK + I("غِضُونَ"), I(i9), I(j9)), .9, 2.), (wd(I("فَسَيُنۡ") + "غِ" + I("ضُونَ"), I(i9), I(j9)), 1.3, 2.4)], (1010, 268), "غ", "ن" + SUK, "الإِسْرَاءِ", "نُونٌ", "غَيْنٌ", until=e9)
+    listen("s09", [f9, i9, j9], 138, 655, 700, r9, 5.4, [(wd(I("فَسَيُ") + "ن" + SUK + I("غِضُونَ"), I(i9), I(j9)), .9, 2.), (wd(I("فَسَيُنۡ") + "غِ" + I("ضُونَ"), I(i9), I(j9)), 1.3, 2.4)], (900, 212), "غ", "ن" + SUK, "الإِسْرَاءِ", "نُونٌ", "غَيْنٌ", until=e9)
     [on(c, S["s11"], .0) for c in ("غ", "خ")]; rest(S["s11"] - .1, 0.)
-    listen("s11", [z3, z4, z5], 185, 640, 640, r11, 4.6, [(wd(I(z3), I("كَرَّ") + "ةٌ", I(z5)), 1.9, 3.), (wd(I(z3), I(z4), "خَ" + I("اسِرَةٞ")), 2.6, 3.6)], (1030, 268), "خ", "ـٌ", "النَّازِعَاتِ", "تَنْوِينٌ", "خَاءٌ", until=e11)
+    listen("s11", [z3, z4, z5], 185, 640, 700, r11, 4.6, [(wd(I(z3), I("كَرَّ") + "ةٌ", I(z5)), 1.9, 3.), (wd(I(z3), I(z4), "خَ" + I("اسِرَةٞ")), 2.6, 3.6)], (1480, 212), "خ", "ـٌ", "النَّازِعَاتِ", "تَنْوِينٌ", "خَاءٌ", until=e11)
     # the shaykh sits inside the house: he comes into view and goes out sideways as the camera walks
     def sit(x, y, w, flip, a, b, side):
         L.shaykh("city", x, y, w, flip=flip, t0=a, t1=b + 1.6, page=(a + 1.5, b)); L.shaykhs[-1]["pos"] = lambda t: (x + side * 900 * (1 - ez((t - a) / 1.8)) + side * 900 * ez((t - b) / 1.4), y + 60 * (1 - ez((t - a) / 1.8)))
@@ -104,7 +104,7 @@ def setup(E):
         q = ez((t - w0) / .8)
         for i, x in ((1, 780), (2, 560), (3, 340)): baseline(fg, f"t{i}", x, 520, 280, MARK, k * q); baseline(fg, "tk", x, 520, 280, INK, k)
     # ---------------------------------------------------------------- s10 the mistake: the noon covered
-    tb = at("s10", "إِخْفَاءُ") - .6; te = at("s10", "فَأَظْهِرْهُمَا") - .5; e10 = S["s11"]; NC = (960, 505)
+    tb = at("s10", "إِخْفَاءُ") - .6; te = at("s10", "فَأَظْهِرْهُمَا") - .5; e10 = S["s11"]; NC = (1580, 500)
     M.append((S["s10"] + .1, 1.4, pl(tx("ن" + SUK, 340, NC[0], NC[1] + 8, GOLD)))); POOLS.append((*NC, 222, S["s10"] + .9, e10)); lab("tnb", "تَنْبِيهٌ", 120); lab("c10", "تُظْهَرُ النُّونُ عِنْدَهُمَا<q>،</q> وَلَا تُخْفَى", 100); lab("ikh", "إِخْفَاءٌ", 110)
     for c in ("غ", "خ"): on(c, S["s10"] + .8, 1.); swell(c, at("s10", "الْغَيْنِ" if c == "غ" else "الْخَاءِ") - .3, e10 - .3)
     # ---------------------------------------------------------------- s13 four degrees: threads that hang from four lamps
@@ -131,7 +131,7 @@ def setup(E):
             k = win(t, t0, e4 - .2)
             if k > .01:
                 for key, tf in ((key_n, f4), (key_a, h4)):
-                    A, m = E.tp(L.LAB[key]); xs = np.where(A.max(0) > .4)[0]; X_ = x + ((xs[0] + xs[-1]) / 2 - A.shape[1] / 2) / 2; flame(out, X_, y + (205 if y < 400 else 262), 92, win(t, tf, e4 - .2, .5, .4), t)
+                    A, m = E.tp(L.LAB[key]); xs = np.where(A.max(0) > .4)[0]; X_ = x + ((xs[0] + xs[-1]) / 2 - A.shape[1] / 2) / 2 + (13 if key == "n1n" else -13 if key == "n1a" else 0); flame(out, X_, y + (205 if y < 400 else 262), 92, win(t, tf, e4 - .2, .5, .4), t)
         for V, r, cols, end in FLAMES:
             if not V.fc[0][1] - .2 < t < end: continue
             fx = []
@@ -159,8 +159,8 @@ def setup(E):
         for key_n, key_a, x, y, t0 in ROWS:
             k = win(t, t0, e4 - .15, .6, .15)
             if k > .01: L.say(fg, key_n, x, y, k, GOLD); L.say(fg, key_a, x, y, k * ez((t - h4 + .1) / .5), MINT)
-        k = win(t, at("s10", 0) - .2, e10 - .2); X.word(fg, "tnb", 960, 100, 96, CORAL, k)
-        X.word(fg, "c10", 960, 960, 100, CREAM, win(t, te, e10 - .2)); X.word(fg, "ikh", 960, 960, 110, CORAL, win(t, tb + .5, te, .5, .3))
+        k = win(t, at("s10", 0) - .2, e10 - .2); X.word(fg, "tnb", 1580, 175, 104, CORAL, k)
+        X.word(fg, "c10", 960, 968, 100, CREAM, win(t, te, e10 - .2)); X.word(fg, "ikh", 1580, 795, 104, CORAL, win(t, tb + .5, te, .5, .3))
         for i, x in enumerate(LX):
             k = win(t, ws[i], e13 - .2); g = ez((t - g13) / .7); X.word(fg, f"d{i}", x, 955, 112, GOLD if i == 2 else CREAM, k * (1 if i == 2 else 1 - .5 * g))
         X.word(fg, "d5", 800, 752, 180, GOLD, win(t, g13, e13 - .2));

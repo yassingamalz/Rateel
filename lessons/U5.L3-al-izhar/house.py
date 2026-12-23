@@ -110,7 +110,7 @@ class House:
             for c in range(n): poly(pic, P(np.vstack([a_[j[c]:j[c + 1] + 1], b_[j[c]:j[c + 1] + 1][::-1]]), z), WALLC[i] * (1.75 if c % 2 else 1.32) + F((.01, .03, .03)))   # the stones of the arch, two greens in turn
             poly(pic, P(outline(1.014), z), BRONZE * .9); poly(pic, P(b_, z), REVEAL[i]); poly(pic, np.vstack([P([[-R, BASE], [R, BASE]], z), P([[R, BASE], [-R, BASE]], z + .13 * min(1., z))]), FLOORC[i] * 1.5)   # golden rim, thickness of the wall, threshold
             M = np.zeros((H, W), F); cv2.fillPoly(M, [np.round(P(b_, z + .13 * min(1., z)) * 8).astype(np.int32)], 1., cv2.LINE_AA, 3); M = M[..., None]; pic[:] = pic * (1 - M) + inner * M; inner = pic
-        if first: out[:] = inner; s.floor(out, d + DEPTH[first - 1] + .54, gx, gy + BASE / max(.4, d + DEPTH[first] - .3), FLOORC[first] * .85) if d + DEPTH[first] > .75 else None
+        if first: out[:] = inner; s.floor(out, d + DEPTH[first - 1] + .54, gx, gy + BASE / max(.4, d + DEPTH[first] - .3), FLOORC[first] * .85) if .75 < d + DEPTH[first] < 1.2 else None
         k = s.level(s.rest, t, 1.)
         for c, i, sd in LAMPS:
             q = s.lamp_at(c, t); z = d + DEPTH[i]
@@ -136,7 +136,7 @@ class House:
             for u in (1190, 1490):
                 w = np.linspace(-1, 1, 30); n_ = lambda e: np.vstack([np.stack([sg * u + w * (90 + e), -150 - e - 110 * np.sqrt(1 - np.abs(w) ** 1.7)], 1), [[sg * u + 90 + e, 190 + e], [sg * u - 90 - e, 190 + e]]]); poly(out, P(n_(9)), BRONZE * .55, kk); poly(out, P(n_(0)), C * .62, kk)
             for u in range(1040, 1700, 88): poly(out, P([[sg * u - 30, -500], [sg * u, -548], [sg * u + 30, -500]]), C * 1.55, kk)
-        poly(out, box(-1010, -770, 1010, BASE), C); poly(out, box(-1040, -800, 1040, -748), C * 1.6); poly(out, box(-1010, -742, 1010, -735), BRONZE * .7)
+        poly(out, box(-1010, -770, 1010, BASE), C); poly(out, box(-1040, -800, 1040, -748), C * 1.6, kk); poly(out, box(-1010, -742, 1010, -735), BRONZE * .7, kk)
         for u in range(-990, 1000, 99): poly(out, P([[u - 34, -800], [u, -856], [u + 34, -800]]), C * 1.05)
         for sg in (-1, 1):
             a = np.arange(16) * math.pi / 8; k = np.where(np.arange(16) % 2, .62, 1); st = np.stack([sg * 800 + 78 * k * np.sin(a), -560 - 78 * k * np.cos(a)], 1); poly(out, P(st), BRONZE * .8, kk); poly(out, P((st - [sg * 800, -560]) * .72 + [sg * 800, -560]), C * 1.25, kk)

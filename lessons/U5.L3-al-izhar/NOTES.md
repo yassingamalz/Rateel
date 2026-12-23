@@ -49,7 +49,7 @@ It is the same way the six letters take: from the deepest to the nearest. One pl
 | s08 | رأس خاء بلا نقطة | a Mushaf opens: on its page a خ loses dot and tail, its head goes up over the noon |
 | | تراكب الحركتين | on the other page the second stroke lands exactly on top of the first |
 | s09 | نون بعدها غين، recitation 17:51 | the camera comes out to the nearest arch: the lamp of the غ |
-| s10 | تنبيه: إخفاء النون | between غ and خ, the cloud of the beginning comes back and covers the noon: coral |
+| s10 | تنبيه: إخفاء النون | the noon outside the arches, as always; the cloud of the beginning comes back and covers the noon: coral |
 | | فأظهرهما | the cloud slides off, the noon is whole again, both lamps are lit |
 | s11 | تنوين بعده خاء، recitation 79:12 | the lamp of the خ |
 | s12 | question, explanation | three lamps; the one of الإِظْهَارُ lights up |
@@ -89,8 +89,8 @@ The arc that joins the two letters in U5.L6 is not used here: joining would say 
 
 ## Checks
 - `check_gaps.py`, whole lesson, every 1.5 s, read together with the stills. What it still prints is wanted: a letter written on the glass of its own lamp; the same word in two colours (s04);
-  noon of s10 against the two deepest lamps, which are hidden behind its pool and not seen; the lamp of the ح leaving the screen in a camera move (212 s).
-- The checker does not know the arches and the wall of this lesson: looked at by eye on the 12 stills. In 2:62, 17:51 and 79:12 the edge of an arch passes, darkened, behind the verse.
+  lamps leaving the screen in a camera move (125, 142, 212 s).
+- The checker does not know the arches and the wall of this lesson: looked at by eye on the 12 stills. The verses all stand on the floor, one calm ground; no arch passes behind them.
 - Word times are estimated, and so are the length and word times of the recitations: in phase 2 cut the real al-Husary files (002062, 013007, 017051, 079012) and check where he stops in 2:62 (after بِٱللَّهِ or further on).
 - Movement not looked at yet: only stills. To look at first in phase 2: the walk into the house (18-20 s) and the way out (211-213 s).
 
@@ -106,3 +106,7 @@ None: everything new is drawn in code.
 
 ## Second check of the Qur'an words (2026-12-23, asked by the coordinator)
 After merging `lessons`: every word of `quran.json` compared with `quran.py screen`: no difference; every coloured layer has the same letters as the word under it (in كَرَّةٌ the order of shadda and fatha was corrected: same drawing). The new stop of the engine for a wrong tanween does not fire. The stills do not change.
+
+## Corrections after the coordinator's look (2026-12-23)
+- The noon, or the tanween, is outside the arches in every scene (s02, s05, s06, s09, s10, s11, s14). In s10 it was between them.
+- The four verses moved onto the floor of the house: no door-post behind the words.
