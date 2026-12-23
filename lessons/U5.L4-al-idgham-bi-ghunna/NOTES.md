@@ -97,7 +97,7 @@ About 4:50 with estimated word times (203 s of voice, 3 recitations, 2 quizzes).
 ## Proposed signs and proposals for the shared files
 - **Rings on the water = the letter moves (mutaharrik); no rings = it is still (sakin).** Water places only.
 - **Gold that stays on the water after the letter has gone in = idgham with ghunna**: the same three threads, along a curved way. `kit.ghunna` draws only straight ones: `threads()` in `lesson.py` can go into the engine.
-- **The font and quran.com's codes** (`mushaf()` in `lesson.py`): two strokes + U+06ED/U+06E2 is the successive tanween, but `hafs.woff2` draws there the small meem of the iqlab; U+0652 is drawn as a circle instead of the head of a khaa. Same text, other codes: U+0657, U+065E, U+0656, U+06E1. Worth putting into `Stage.job`.
+- **The font and quran.com's codes**: solved in the shared tools (2026-12-23). Every Qur'an word on screen is now copied from `quran.py screen`; the four words of s11 are from 6:99, 13:4, 2:86, 61:4. The other texts only have the sukoon drawn as the head of a khaa, so that the lesson has one sukoon.
 - Also not in the font: «،» and «ں»; a lone «ي» has no dots (here «يـ»).
 - The common closing: lines 106 px apart come nearer than 14 px when marks meet; here `L.YS` is a little wider.
 - `engine/places.py` has one frame for the lake (from the side): `valley.py` replaces `L.world` without touching the engine. It keeps its picture in `cache/` (made in about 20 s the first time).

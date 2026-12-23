@@ -3,10 +3,6 @@ import cv2, math, re, numpy as np, world as WD
 from kit import Stage, ez, cl, ribbon, bare
 from valley import Valley, STREAM, way, hx
 F = np.float32; W, H = 1920, 1080; LEAF, LEAFD, STONE, STONED = hx("#1F6142"), hx("#0B3324"), hx("#41594F"), hx("#1D2F28")
-def mushaf(h):
-    """quran.com's codes -> the codes of our font (same text): successive tanween, and the sukoon as the head of a khaa (book p. 278, 289). Without this the font draws the small meem of the iqlab"""
-    for a, b in (("\u064b", "\u0657"), ("\u064c", "\u065e"), ("\u064d", "\u0656")): h = re.sub(a + "(\u0651?)[\u06ed\u06e2]", r"\g<1>" + b, h)
-    return h.replace("\u0652", "\u06e1")
 class Body:
     """a letter without its dot: the body of the noon"""
     rel = 1
@@ -17,7 +13,8 @@ class Body:
         return s.m
     def draw(s, cv, t): m = s.cut(); cv *= 1 - m[..., 3:]; cv += m
 def setup(E):
-    L = Stage(E); job0 = L.job; L.job = lambda h, size, lh=1.5: job0(mushaf(h), size, lh); at, tx, pl, S, M, B, C, X = L.at, L.tx, L.pl, L.S, L.M, L.B, L.C, L.X; GOLD, CREAM, MM, BB, CC = L.GOLD, L.CREAM, L.MM, L.BB, L.CC
+    L = Stage(E); job0 = L.job; L.job = lambda h, size, lh=1.5: job0(h.replace("\u0652", "\u06e1"), size, lh);   # one sukoon in the whole lesson: the head of a khaa (book p. 278). Verses: quran.py screen, never converted here
+    at, tx, pl, S, M, B, C, X = L.at, L.tx, L.pl, L.S, L.M, L.B, L.C, L.X; GOLD, CREAM, MM, BB, CC = L.GOLD, L.CREAM, L.MM, L.BB, L.CC
     # ---------------------------------------------------------------- 1. the clock
     L.nar("s01", 1.6); L.nar("s02", .9); L.nar("s03", .9); L.nar("s04"); L.nar("s05", 1.2, .9); L.nar("s06", 1.0, .9)
     L.nar("s07", 1.0, .5); r7 = L.recite("s07", "099007", .85, 10.3, 1.); L.nar("s08", 1.0, .5); r8 = L.recite("s08", "002107", 13.84, 26.5, 1.); L.nar("s09", 1.0, 1.2); qa, qb = L.quiz("s10")
@@ -122,17 +119,17 @@ def setup(E):
         L.say(out, "ya", (p[0] + p[1]) / 2, 910, f_(lon + .2, x7, .1)(t), CREAM, wipe=cl((t - lon - .2) / 1.2))
     # ================================================================ s07 the shaykh on the left shore; s08 the verse alone on the lake
     bx, by = L.shaykh("shore", 330, 730, 520, flip=True, page=(x7 + 1.6, c["s08"])); I = lambda s: f"<i>{s}</i>"
-    w7 = ["فَمَن", "يَعْمَلْ", "مِثْقَالَ", "ذَرَّةٍ", "خَيْرًۭا", "يَرَهُۥ"]; hide = lambda ws, on: " ".join(f"<w>{on.get(i, I(w))}</w>" for i, w in enumerate(ws)); seg7 = [(.87, 1.55), (1.55, 3.95), (4.32, 5.7), (5.7, 6.9), (6.9, 8.4), (8.4, 10.2)]
-    V7 = L.verse(w7, 130, 1235, 400, r7, .85, seg7, [(hide(w7, {0: I("فَمَ") + "ن"}), 1.2, 2.3), (hide(w7, {1: "يَ" + I("عْمَلْ")}), 1.2, 2.3), (hide(w7, {4: I("خَيْ") + "رًۭا"}), 7.4, 9.), (hide(w7, {5: "يَ" + I("رَهُۥ")}), 7.4, 9.)], (1.3, 2.3))
+    w7 = ["فَمَن", "يَعۡمَلۡ", "مِثۡقَالَ", "ذَرَّةٍ", "خَيۡرٗا", "يَرَهُۥ"]; hide = lambda ws, on: " ".join(f"<w>{on.get(i, I(w))}</w>" for i, w in enumerate(ws)); seg7 = [(.87, 1.55), (1.55, 3.95), (4.32, 5.7), (5.7, 6.9), (6.9, 8.4), (8.4, 10.2)]
+    V7 = L.verse(w7, 130, 1235, 400, r7, .85, seg7, [(hide(w7, {0: I("فَمَ") + "ن"}), 1.2, 2.3), (hide(w7, {1: "يَ" + I("عْمَلْ")}), 1.2, 2.3), (hide(w7, {4: I("خَيْ") + "رٗا"}), 7.4, 9.), (hide(w7, {5: "يَ" + I("رَهُۥ")}), 7.4, 9.)], (1.3, 2.3))
     M += [(x7 + .6, 1.8, pl(L.stars([(bx, by, 26)])), BB), (at("s07", "الزَّلْزَلَةِ") - .4, 1.6, pl(V7))]; B.append((x7 + .7, 1.8, None, MM)); keep(x7, c["s08"], 740, 300, 1860, 560)
-    w8 = ["وَمَا", "لَكُم", "مِّن", "دُونِ", "ٱللَّهِ", "مِن", "وَلِىٍّۢ", "وَلَا", "نَصِيرٍ"]; seg8 = [(a_ + (b_ - a_), b2) for (a_, b_), (_, b2) in zip([(13.87, 13.87)] + L.even(w8, 13.87, 26.3), L.even(w8, 13.87, 26.3))]; x8, x9 = c["s08"], c["s09"]; sg = seg8[5][0]
-    V8 = L.verse(w8, 134, 960, 420, r8, 13.84, seg8, [(hide(w8, {5: I("مِ") + "ن"}), sg, sg + 3.4), (hide(w8, {6: "وَ" + I("لِىٍّۢ")}), sg, sg + 3.4)], (sg + .2, sg + 1.4)); M.append((at("s08", "الْبَقَرَةِ") - .7, 1.6, pl(V8))); keep(x8, x9, 200, 300, 1720, 600)
+    w8 = ["وَمَا", "لَكُم", "مِّن", "دُونِ", "ٱللَّهِ", "مِن", "وَلِيّٖ", "وَلَا", "نَصِيرٍ"]; seg8 = [(a_ + (b_ - a_), b2) for (a_, b_), (_, b2) in zip([(13.87, 13.87)] + L.even(w8, 13.87, 26.3), L.even(w8, 13.87, 26.3))]; x8, x9 = c["s08"], c["s09"]; sg = seg8[5][0]
+    V8 = L.verse(w8, 134, 960, 420, r8, 13.84, seg8, [(hide(w8, {5: I("مِ") + "ن"}), sg, sg + 3.4), (hide(w8, {6: "وَ" + I("لِيّٖ")}), sg, sg + 3.4)], (sg + .2, sg + 1.4)); M.append((at("s08", "الْبَقَرَةِ") - .7, 1.6, pl(V8))); keep(x8, x9, 200, 300, 1720, 600)
     def s08(out, fg, t):
         t0 = r8 + sg - 13.84 + .5; threads(out, [(1000, 740), (760, 765), (520, 745), (280, 765), (60, 750), (-60, 755)], t, f_(t0, x9, .5)(t), cl((t - t0) / 3.), 30, 5., 12)
     # ================================================================ s09 the sign in the Mushaf
     sk = at("s09", "السُّكُونِ") - .3; tn = at("s09", "وَتَتَتَابَعُ") - .2; km = at("s09", "كَامِلٌ") - 1.2; nq = at("s09", "نَاقِصٌ") - 1.2; x10 = c["s10"]
-    M += [(x9 + .5, 1.3, pl(tx("نْ", 400, 1330, 470, GOLD))), (sk, .9, pl(tx("ن", 400, 1330, 470, GOLD))), (km, 1.4, pl(tx("مِن مَّالٍۢ", 230, 1390, 390), tx("<i>مِن</i> مَّ<i>الٍۢ</i>", 230, 1390, 390, GOLD)))]
-    B += [(tn - .9, 1.0, pl(tx("ـٌ", 400, 640, 470, GOLD)), MM), (tn + .8, .9, pl(tx("ـٌۭ", 400, 640, 470, GOLD))), (nq, 1.4, pl(tx("مِن وَلِىٍّۢ", 230, 520, 390), tx("<i>مِن</i> وَ<i>لِىٍّۢ</i>", 230, 520, 390, GOLD)))]
+    M += [(x9 + .5, 1.3, pl(tx("نْ", 400, 1330, 470, GOLD))), (sk, .9, pl(tx("ن", 400, 1330, 470, GOLD))), (km, 1.4, pl(tx("مِن مَّالٖ", 230, 1390, 390), tx("<i>مِن</i> مَّ<i>الٖ</i>", 230, 1390, 390, GOLD)))]
+    B += [(tn - .9, 1.0, pl(tx("ـٌ", 400, 640, 470, GOLD)), MM), (tn + .8, .9, pl(tx("ـٞ", 400, 640, 470, GOLD))), (nq, 1.4, pl(tx("مِن وَلِيّٖ", 230, 520, 390), tx("<i>مِن</i> وَ<i>لِيّٖ</i>", 230, 520, 390, GOLD)))]
     L.label("km", "إِدْغَامٌ كَامِلٌ<br><small>الْحَرْفُ التَّالِي مُشَدَّدٌ</small>", 110); L.label("nq", "إِدْغَامٌ نَاقِصٌ<br><small>بِلَا تَشْدِيدٍ</small>", 110)
     def s09(out, fg, t):
         if not x9 < t < x10 + 2: return
@@ -148,10 +145,10 @@ def setup(E):
                 r_ = i == i0; hot = ez((t - qs[1]) / .5) * r_; dim = ez((t - qs[1]) / .6) * (not r_); k = ez((t - q0 - 1.7 - .3 * i) / .8) * (1 - ez((t - xe) / .8)); X_ = x + (1 - ez((t - q0 - 1.7 - .3 * i) / 1.2)) * -160 + 5 * math.sin(t * .7 + i); Y_ = y + 4 * math.sin(t * .9 + 2 * i); hot > .01 and ring(out, X_, Y_, rx * 1.12, t, hot * k, GOLD, flat=.68, open_=.14)
                 leaf(out, X_, Y_, rx, ry, k, hot, dim, (-.62, -2.5, -.75)[i], t, st + "leaf" + "abc"[i]); L.say(out, st + "abc"[i], X_, Y_ + 4, k * (1 - .6 * dim), GOLD if r_ and t > qs[1] else CREAM); flower(out, X_ + rx * .60, Y_ - ry * .98, 120, hot * k)
         L.behind.append(f); L.over.append(lambda fg, t: L.think(fg, st, ty, t))
-    x11 = c["s11"]; quiz("s10", x10, 0, "فِي أَيِّ مِثَالٍ إِدْغَامٌ بِغُنَّةٍ<q>؟</q>", 125, 170, [(1430, 500), (900, 690), (370, 500)], 262, 172, ("مِن وَلِىٍّۢ", "مِن رَّبِّكَ", "مَنْ ءَامَنَ"), 140, "a", 960, pl(tx("مِن وَلِىٍّۢ", 300, 960, 440, GOLD)), x11); B.append((x10 + 1.0, 1.4, None, MM))
+    x11 = c["s11"]; quiz("s10", x10, 0, "فِي أَيِّ مِثَالٍ إِدْغَامٌ بِغُنَّةٍ<q>؟</q>", 125, 170, [(1430, 500), (900, 690), (370, 500)], 262, 172, ("مِن وَلِيّٖ", "مِن رَّبِّكَ", "مَنْ ءَامَنَ"), 140, "a", 960, pl(tx("مِن وَلِيّٖ", 300, 960, 440, GOLD)), x11); B.append((x10 + 1.0, 1.4, None, MM))
     def s10(out, fg, t): t0 = at("s10", 1, "x") + .8; threads(out, [(1600, 745), (1100, 765), (700, 745), (260, 760), (-60, 745)], t, f_(t0, x11, .5)(t), cl((t - t0) / 2.4), 28, 5., 11)
     # ================================================================ s11 one word, one stone: nothing enters
-    four = at("s11", "وَاحِدَةٍ") - .6; w4 = ["قِنْوَانٌۭ", "صِنْوَانٌۭ", "ٱلدُّنْيَا", "بُنْيَـٰنٌۭ"]; on4 = [I("قِ") + "نْوَ" + I("انٌۭ"), I("صِ") + "نْوَ" + I("انٌۭ"), I("ٱلدُّ") + "نْيَ" + I("ا"), I("بُ") + "نْيَ" + I("ـٰنٌۭ")]; pos4 = [(1640, 455), (1185, 590), (725, 455), (270, 590)]; x12 = c["s12"]
+    four = at("s11", "وَاحِدَةٍ") - .6; w4 = ["قِنۡوَانٞ", "صِنۡوَانٞ", "ٱلدُّنۡيَا", "بُنۡيَٰنٞ"]; on4 = [I("قِ") + "نْوَ" + I("انٞ"), I("صِ") + "نْوَ" + I("انٞ"), I("ٱلدُّ") + "نْيَ" + I("ا"), I("بُ") + "نْيَٰ" + I("نٞ")]; pos4 = [(1640, 455), (1185, 590), (725, 455), (270, 590)]; x12 = c["s12"]
     M.append((x11 + .7, 1.5, pl(tx("فِي كَلِمَةٍ وَاحِدَةٍ", 120, 960, 130)))); C.append((four, 1.5, pl(*[tx(w, 150, x, y) for w, (x, y) in zip(w4, pos4)], *[tx(w, 150, x, y, L.MINT) for w, (x, y) in zip(on4, pos4)]), MM))
     def s11(out, fg, t):
         if not x11 < t < x12 + 1.5: return
@@ -165,12 +162,12 @@ def setup(E):
         if not x12 < t < x13 + 1.5: return
         ring(out, 540, 425, 190, t, f_(at("s12", "الْوَاوِ"), x13)(t))
         for k, h, x, y, t0, col in HALF: L.say(out, "s12" + k, x, y, f_(t0, x13, .1)(t), col, wipe=cl((t - t0) / .8))
-    bx, by = L.shaykh("shore2", 1500, 715, 560, page=(x13 + 1.4, c["s14"])); w13 = ["نٓ ۚ", "وَٱلْقَلَمِ"]
-    V13 = L.verse(w13, 230, 520, 400, r13, .3, [(.33, 3.45), (5.54, 8.95)], [("<w>نٓ" + I(" ۚ") + "</w> <w>" + I(w13[1]) + "</w>", .6, 3.4)]); M += [(x13 + .4, 1.6, pl(L.stars([(bx, by, 26)]))), (at("s13", "الْقَلَمِ") - .6, 1.6, pl(V13))]; B.append((x13 + .5, 1.6, None, MM)); keep(x13, c["s14"], 200, 250, 900, 560)
+    bx, by = L.shaykh("shore2", 1500, 715, 560, page=(x13 + 1.4, c["s14"])); w13 = ["نٓۚ", "وَٱلۡقَلَمِ"]
+    V13 = L.verse(w13, 230, 520, 400, r13, .3, [(.33, 3.45), (5.54, 8.95)], [("<w>نٓۚ</w> <w>" + I(w13[1]) + "</w>", .6, 3.4)]); M += [(x13 + .4, 1.6, pl(L.stars([(bx, by, 26)]))), (at("s13", "الْقَلَمِ") - .6, 1.6, pl(V13))]; B.append((x13 + .5, 1.6, None, MM)); keep(x13, c["s14"], 200, 250, 900, 560)
     # ================================================================ s14 four brooks of ghunna
     x14, x15 = c["s14"], c["s15"]; best = at("s14", "أَكْمَلُ") - .4; bad = at("s14", "أَبْرَزِ") - .6; Q4 = list(zip(("أَكْمَلُ", "كَامِلَةٌ", "نَاقِصَةٌ", "أَنْقَصُ"), (190, 370, 550, 730), (1150, 860, 570, 300)))
     for i, (h, *_) in enumerate(Q4): L.label(f"g{i}", h, 120)
-    M.append((x14 + .3, 1.5, pl(tx("أَكْمَلُ", 120, 1560, 190, GOLD)))); M.append((bad, 1.4, pl(tx("مِن وَلِىٍّۢ", 300, 620, 420, L.CORAL)))); L.label("bad", "مِنْ غَيْرِ غُنَّةٍ", 120)
+    M.append((x14 + .3, 1.5, pl(tx("أَكْمَلُ", 120, 1560, 190, GOLD)))); M.append((bad, 1.4, pl(tx("مِن وَلِيّٖ", 300, 620, 420, L.CORAL)))); L.label("bad", "مِنْ غَيْرِ غُنَّةٍ", 120)
     def s14(out, fg, t):
         if not x14 < t < x15 + 1.5: return
         for i, (h, y, ln) in enumerate(Q4):
