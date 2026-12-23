@@ -254,7 +254,7 @@ def assemble(n):
     for i, (t, a, g, tr) in enumerate(AU):
         ins += ["-i", a]; v = "loudnorm=I=-17:TP=-2:LRA=9,aresample=48000," if g == "voice" else f"volume={g},"; at_ = f"atrim={tr[0]:.3f}:{tr[1]:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.04,afade=t=out:st={tr[1]-tr[0]-.12:.3f}:d=0.12," if tr else ""
         fl.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,{at_}{v}adelay={int(t*1000)}:all=1[a{i}]")
-    fl.append("".join(f"[a{i}]" for i in range(len(AU))) + f"amix=inputs={len(AU)}:normalize=0:duration=longest,alimiter=limit=0.93[o]")
+    fl.append("".join(f"[a{i}]" for i in range(len(AU))) + f"amix=inputs={len(AU)}:normalize=0:duration=longest,alimiter=limit=0.8:level=false[o]")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + ins + ["-filter_complex", ";".join(fl), "-map", "[o]", "-t", f"{TOTAL:.3f}", "out/a.wav"], check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", "clips/l.txt", "-i", "out/a.wav", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "out/full.mp4"], check=True); print("total", TOTAL)
 if __name__ == "__main__":
