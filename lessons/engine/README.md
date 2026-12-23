@@ -12,6 +12,7 @@ $P ../engine/draft_align.py script.json       # estimated word times, enough for
 $P ../engine/run.py text                      # draws the texts: first, and after every change of a text
 $P ../engine/run.py times                     # when each step and each word falls
 $P ../engine/run.py still 4 12.5 30           # stills/*.jpg, about 3 s each + 5 s to start; still2 = full size
+bash ../tools/preview.sh $P                     # light silent copy of the whole lesson, out/preview.mp4: run it in the background
 $P ../engine/run.py sheet 4                   # all of them in sheet.jpg
 for k in 0 1 2 3; do $P ../engine/check_gaps.py $k 4 2 & done; wait       # nothing touches the text
 ```
