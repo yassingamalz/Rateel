@@ -43,7 +43,7 @@ def setup(E):
     # ---------------------------------------------------------------- 1. the clock
     L.nar("s01", 1.6); L.nar("s02", .9); L.nar("s03", .9); L.nar("s04"); L.nar("s05", 1.2, .9); L.nar("s06", 1.0, .9)
     L.nar("s07", 1.0, .5); r7 = L.recite("s07", "099007", .80, 10.3, 1.); L.nar("s08", 1.0, .5); r8 = L.recite("s08", "002107", 13.80, 26.5, 1.); L.nar("s09", 1.0, 1.2); qa, qb = L.quiz("s10")
-    L.nar("s11", 1.4, 1.6); L.nar("s12", 1.2, 1.2); L.nar("s13", 1.0, .5); r13 = L.recite("s13", "068001", .3, 9.1, 1.); L.nar("s14", 1.2, 1.); ra, rb = L.quiz("s15"); L.nar("s16", 1., 4.4)
+    L.nar("s11", 1.4, 1.6); L.nar("s12", 1.2, 1.2); L.nar("s13", 1.0, .5); r13 = L.recite("s13", "068001", .3, 9.1, 1.); L.nar("s14", 1.2, 3.4); ra, rb = L.quiz("s15"); L.nar("s16", 1., 4.4)
     # ---------------------------------------------------------------- 2. the way: from the sky down the stream to the lake, and back to the moon
     drop0 = at("s01", "الدَّرْسِ") - .5; hit = drop0 + 1.15; c = {k: S[k] - .1 for k in S}
     V = Valley(E, L, [("sky", 0, 4300, -60, 1., 0), ("ford", at("s01", "مَوْضُوعُنَا") - .5, 3900, 1000, 1., 2.8), ("mouth", c["s02"], 2700, 1400, 1., 2.4), ("open", at("s03", "أَتَى"), 1700, 1700, 1., 2.2), ("mouth2", c["s05"], 2330, 1500, .74, 2.4), ("deep", c["s06"], 1250, 1300, 1., 2.4),
@@ -92,7 +92,7 @@ def setup(E):
     def keep(a, b, x0, y0, x1, y1): V.calmbox.append((a, b, x0, y0, x1, y1))
     # ================================================================ s01 the drop of the moon
     a = at("s01", "الإِدْغَامُ") - .7; b = at("s01", "بِغُنَّةٍ") - .7; e = c["s02"]
-    M += [(0, 0, pl(L.moon())), (a, 1.5, pl(tx("الإِدْغَامُ", 230, 1290, 430)))]; B += [(b, 1.1, pl(tx("بِغُنَّةٍ", 230, 640, 430, GOLD)), MM), (e + .2, 1.3, None, MM)]; pass
+    M += [(0, 0, pl(L.moon())), (a, 1.5, pl(tx("الإِدْغَامُ", 230, 1290, 430)))]; B += [(b, 1.1, pl(tx("بِغُنَّةٍ", 230, 640, 430, GOLD)), MM), (e + .2, 1.1, None, MM)]; M.append((e + .1, 1.3, pl(tx("الإِدْغَامُ", 230, 600, 430))))   # the whole word on the lake
     path = way(0, 1)
     def s01(out, fg, t):
         if t > e + 2.4: return
@@ -175,11 +175,12 @@ def setup(E):
     x11 = c["s11"]; quiz("s10", x10, 0, "فِي أَيِّ مِثَالٍ إِدْغَامٌ بِغُنَّةٍ<q>؟</q>", 125, 170, [(1430, 500), (900, 690), (370, 500)], 262, 172, ("مِن وَلِيّٖ", "مِن رَّبِّكَ", "مَنْ ءَامَنَ"), 140, "a", 960, pl(tx("مِن وَلِيّٖ", 300, 960, 440, GOLD)), x11); B.append((x10 + 1.0, 1.4, None, MM))
     def s10(out, fg, t): t0 = at("s10", 1, "x") + .8; threads(out, [(1600, 745), (1100, 765), (700, 745), (260, 760), (-60, 745)], t, f_(t0, x11, .5)(t), cl((t - t0) / 2.4), 28, 5., 11)
     # ================================================================ s11 one word, one stone: nothing enters
-    four = at("s11", "إِذَا") - .4; w4 = ["قِنۡوَانٞ", "صِنۡوَانٞ", "ٱلدُّنۡيَا", "بُنۡيَٰنٞ"]; on4 = [I("قِ") + "نْوَ" + I("انٞ"), I("صِ") + "نْوَ" + I("انٞ"), I("ٱلدُّ") + "نْيَ" + I("ا"), I("بُ") + "نْيَٰ" + I("نٞ")]; pos4 = [(1640, 455), (1185, 590), (725, 455), (270, 590)]; x12 = c["s12"]
-    M.append((x11 + .7, 1.5, pl(tx("فِي كَلِمَةٍ وَاحِدَةٍ", 120, 960, 130)))); C.append((four, 0, pl(*[Swell(q, four + .3 * i) for i, (w, o, (x, y)) in enumerate(zip(w4, on4, pos4)) for q in (tx(w, 150, x, y), tx(o, 150, x, y, L.MINT))])))
+    wa, yy = at("s11", "الْوَاوِ"), at("s11", "الْيَاءِ"); T4 = [wa - .3, wa + .25, yy - .1, yy + .45]   # two words with the waw, two with the ya, each on its stone when its letter is heard
+    w4 = ["قِنۡوَانٞ", "صِنۡوَانٞ", "ٱلدُّنۡيَا", "بُنۡيَٰنٞ"]; on4 = [I("قِ") + "نْوَ" + I("انٞ"), I("صِ") + "نْوَ" + I("انٞ"), I("ٱلدُّ") + "نْيَ" + I("ا"), I("بُ") + "نْيَٰ" + I("نٞ")]; pos4 = [(1640, 455), (1185, 590), (725, 455), (270, 590)]; x12 = c["s12"]
+    M.append((x11 + .7, 1.5, pl(tx("فِي كَلِمَةٍ وَاحِدَةٍ", 120, 960, 130)))); C.append((T4[0], 0, pl(*[Swell(q, T4[i]) for i, (w, o, (x, y)) in enumerate(zip(w4, on4, pos4)) for q in (tx(w, 150, x, y), tx(o, 150, x, y, L.MINT))])))
     def s11(out, fg, t):
         if not x11 < t < x12 + 1.5: return
-        for i, (x, y) in enumerate(pos4): stone(out, x, y, 200, 124, f_(x11 + 1.4 + .2 * i, x12 + .4, .7, .8)(t), i + 1.)
+        for i, (x, y) in enumerate(pos4): stone(out, x, y, 200, 124, f_(T4[i] - .3, x12 + .4, .7, .8)(t), i + 1.)
     # ================================================================ s12 the noon on the bank, the waw on the lake
     ws = at("s12", "يَاسِينَ") - .6; wq = at("s12", "وَالْقَلَمِ") - .6; x13 = c["s13"]; C.append((x12 + .25, 1.3, None, MM))
     M.append((x12 + .2, 1.2, pl(tx("نْ", 330, 1400, 300, GOLD)))); B.append((at("s12", "الْوَاوِ") - .5, 0, pl(Swell(tx("و", 330, 540, 330), at("s12", "الْوَاوِ") - .5)))); HALF = [("ya", "يسٓ", 1500, 672, ws, GOLD, 145), ("yr", "يَا سِينْ", 1190, 682, ws + .3, CREAM, 88), ("yb", "وَٱلۡقُرۡءَانِ", 540, 672, ws + .5, CREAM, 145), ("na", "نٓۚ", 1500, 906, wq, GOLD, 145), ("nr", "نُونْ", 1190, 916, wq + .3, CREAM, 88), ("nb", "وَٱلۡقَلَمِ", 540, 906, wq + .5, CREAM, 145)]   # large = the Mushaf (36:1-2, 68:1), small = how the name of the letter is read
@@ -200,12 +201,14 @@ def setup(E):
     x14, x15 = c["s14"], c["s15"]; best = at("s14", "أَكْمَلُ") - .4; bad = at("s14", "أَبْرَزِ") - .6; Q4 = list(zip(("أَكْمَلُ", "كَامِلَةٌ", "نَاقِصَةٌ", "أَنْقَصُ"), (190, 370, 550, 730), (1150, 860, 570, 300)))
     for i, (h, *_) in enumerate(Q4): L.label(f"g{i}", h, 120)
     M.append((x14 + .3, 1.5, pl(tx("أَكْمَلُ", 120, 1560, 190, GOLD)))); M.append((bad, 1.4, pl(tx("مِن وَلِيّٖ", 300, 620, 420, L.CORAL)))); L.label("bad", "مِنْ غَيْرِ غُنَّةٍ", 120)
+    cut = at("s14", "غَيْرِ") - .3; fx = L.n0["s14"] + L.dur("s14") + .25; M.append((fx, .9, pl(tx("مِن وَلِيّٖ", 300, 620, 420, GOLD))))   # the mistake: the ghunna goes out; then it is put right
     def s14(out, fg, t):
         if not x14 < t < x15 + 1.5: return
         for i, (h, y, ln) in enumerate(Q4):
             k = f_(x14 + 1.8 + .25 * i, bad, .5)(t); hi = ez((t - best) / .6); g = cl((t - x14 - 1.8 - .25 * i) / 1.8); r0 = 1222 - 12 * (i == 3); threads(out, [(r0, y + 6), (r0 - ln * .5, y + 14), (r0 - ln, y + 4)], t + i, k * (1 if i == 0 else 1 - .55 * hi), g, 22, 5., 9, None if i == 0 else CREAM * .8); i and L.say(out, f"g{i}", 1560, y, k * (1 - .4 * hi), CREAM)
-        L.say(out, "bad", 620, 760, f_(bad + 1.2, x15, .1)(t), L.CORAL, wipe=cl((t - bad - 1.2) / 1.))
-    x16 = c["s16"]; quiz("s15", x15, 0, "كَيْفَ تُدْغَمُ النُّونُ السَّاكِنَةُ وَالتَّنْوِينُ فِي الْوَاوِ وَالْيَاءِ<q>؟</q>", 92, 130, [(1400, 420), (960, 765), (520, 420)], 330, 165, ("بِلَا غُنَّةٍ", "بِغُنَّةٍ مُطَوَّلَةٍ", "لَا يُدْغَمَانِ<br>بَلْ يُظْهَرَانِ"), 105, "b", 985, pl(tx("بِغُنَّةٍ مُطَوَّلَةٍ", 260, 960, 420, GOLD)), x16)
+        way_ = [(1150, 718), (850, 730), (550, 715), (250, 730), (-60, 718)]; threads(out, way_, t, f_(bad + 1.1, cut, .4, .7)(t), cl((t - bad - 1.1) / 1.6), 22, 4.8, 9); threads(out, way_, t, f_(fx + .3, x15, .3)(t), cl((t - fx - .3) / 1.5), 26, 5.2, 10)
+        L.say(out, "bad", 620, 850, f_(cut, fx, .1, .4)(t), L.CORAL, wipe=cl((t - cut) / .8))
+    x16 = c["s16"]; quiz("s15", x15, 0, "كَيْفَ تُدْغَمُ النُّونُ السَّاكِنَةُ وَالتَّنْوِينُ فِي الْوَاوِ وَالْيَاءِ<q>؟</q>", 92, 130, [(1400, 408), (960, 768), (520, 408)], 330, 165, ("بِلَا غُنَّةٍ", "بِغُنَّةٍ مُطَوَّلَةٍ", "لَا يُدْغَمَانِ<br>بَلْ يُظْهَرَانِ"), 105, "b", 985, pl(tx("بِغُنَّةٍ مُطَوَّلَةٍ", 260, 960, 420, GOLD)), x16)
     def s15(out, fg, t): t0 = at("s15", 1, "x") + .5; threads(out, [(1980, 660), (1500, 690), (960, 665), (420, 690), (-60, 665)], t, f_(t0, x16 + .5, .5)(t), cl((t - t0) / 2.4), 30, 5., 12)
     # ================================================================ s16 the lake under the moon, the gold still on the water
     def s16(out, fg, t): threads(out, [(1990, 985), (1500, 1000), (960, 985), (420, 1000), (-70, 985)], t, ez((t - x16 - 2.2) / 1.), cl((t - x16 - 2.2) / 4), 20, 4., 9)
@@ -224,6 +227,6 @@ def setup(E):
     while t0 < L.t - 1: d = min(40., L.t - .2 - t0); L.AU.append((t0, "audio/water.wav", "0.4", (0, d))); t0 += d
     L.sound(hit, "drop", "0.9"); L.sound(hit + .2, "flow", "0.6")
     for t0 in (one - .1, go): L.sound(t0, "flow", "0.9")                        # the body of the noon goes in
-    for t0 in (m_ - .8, at("s05", "الإِدْغَامِ") - .3, at("s12", "الْوَاوِ") - .5, *[four + .3 * i for i in range(4)]): L.sound(t0, "drop", "0.3")   # a letter comes up on the water
-    L.sound(stay, "drop", "0.6"); L.sound(at("s06", "انْقَطَعَتِ"), "drop", "0.3"); L.sound(sk, "drop", "0.3"); L.sound(best, "flow", "0.5")   # the gold opens; the ghunna stops; the sukoon leaves; the longest brook
+    for t0 in (m_ - .8, at("s05", "الإِدْغَامِ") - .3, at("s12", "الْوَاوِ") - .5, *T4): L.sound(t0, "drop", "0.3")   # a letter comes up on the water
+    L.sound(stay, "drop", "0.6"); L.sound(at("s06", "انْقَطَعَتِ"), "drop", "0.3"); L.sound(sk, "drop", "0.3"); L.sound(best, "flow", "0.5"); L.sound(fx + .3, "flow", "0.6")   # the gold opens; the ghunna stops; the sukoon leaves; the longest brook
     L.behind.append(V.strokes); return L
