@@ -68,12 +68,12 @@ def setup(E):
     B += [(at("s01", 5) - .55, 1.1, pl(stars(six)), MM)]
     M += [(at("s01", 8) - .75, 1.25, pl(tx("ن", 440, 1210, 400, GOLD)))]; B += [(at("s01", 9) - .6, 1.2, pl(tx("م", 440, 720, 400, CREAM)))]
     # "the third rule": three stars, the third one is ours
-    M += [(at("s01", 12) + .05, 1.15, pl(stars([(1240, 400, 58), (960, 400, 58), (680, 400, 108)])), BB)]; B += [(at("s01", 12) + .05, 1.15, None, MM)]
+    M += [(at("s01", 12) + .05, 1.15, pl(stars([(1240, 400, 58), (960, 400, 58), (680, 400, 108)])))]; B += [(at("s01", 12) + .05, 1.15, None, MM)]
     # "of the noon with sukoon - and the tanween": both are shown, then both flow into one name
     M += [(at("s01", 14) - .25, 1.1, pl(tx("نۡ", 440, 1230, 400, GOLD)))]; B += [(at("s01", 16) - .35, .95, pl(tx("ـً ـٍ ـٌ", 250, 640, 420, GOLD)), MM)]
     M += [(at("s01", 17) - .5, 1.4, pl(tx("الإِقْلَابُ", 320, 960, 400, GOLD)))]; B += [(at("s01", 17) - .5, 1.4, None, MM)]
     # "turning a thing from its face": the word itself turns over into a chrysalis, and comes out as a butterfly
-    c1 = S["s02"] - .15; M += [(c1, 2.0, pl(Im("chrys", 930, 415, 900, sway=2.2)))]; SP += [(c1, -.5)]
+    c1 = S["s02"] - .15; M += [(c1, 2.0, pl(Im("chrys", 930, 415, 900, sway=2.2)))]; SP += [(c1, -1)]
     f0 = at("s02", 2) - .1; c2 = at("s02", 6) - .5; fx = lambda t: 960 + 190 * math.sin(max(0, t - f0 - 1.3) * .9) * ez((t - f0 - 1.3) / .8); fy = lambda t: 430 - 60 * math.sin(max(0, t - f0 - 1.3) * 1.5)
     M += [(f0, 1.5, pl(Im("butterfly", fx, fy, 900, flap=f0 + 1.4)))]
     # the lake: the butterfly rests as the noon; the ba arrives, it is a boat with one lantern: one bowl, one dot
