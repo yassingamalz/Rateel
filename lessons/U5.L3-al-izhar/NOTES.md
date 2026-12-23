@@ -107,6 +107,7 @@ In 2:62 and 17:51 he does not stop after the words on screen: the cut goes on to
 - `check_gaps.py`, whole lesson, real times, every .5 s: only wanted warnings: a letter on the glass of its own lamp; the same word in two colours (s04, 55-57 s); lamps leaving the screen in a camera move (132, 155, 225 s).
 - Movement looked at in strips (3-5 frames a second, not 8) of the letter changes and camera moves. Corrected: the title crossed the dome; floor, lamps and front leaves popped in the camera move; the ground slid under the shaykh between s05 and s06 (now one camera).
 - Every frame of the 13 camera moves compared with the one before: two jumps found (118.0 and 132.3 s: the Mushaf appeared and vanished already inside the screen), corrected; no others. `tools/trans.py` looks for the old engine (`mF.py`/`mA.py`) and does not run on these lessons: a copy was used outside the repository.
+- After the coordinator's look: verse 17:51 smaller (130) and further left, clear of the book of the shaykh.
 - Silent preview, 2690 frames = 269 s, seen at one frame a second: `review/sheet-1..4.jpg` (the number is the second).
 - Not listened to by the session: pronunciation, timbre and the cuts of the recitation are for the owner's ear.
 - To do after the final render: number of frames, loudest point below -1 dB.
