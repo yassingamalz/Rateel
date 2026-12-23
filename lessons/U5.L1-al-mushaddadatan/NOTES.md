@@ -126,3 +126,12 @@ None: everything new is drawn in `fountain.py`.
 `engine/profile.py`, shared: a head cut in half, traced from the app's `khayshum-head.webp`. The tip of the tongue closes the mouth on the gum of the
 upper teeth, the sound rises from the throat, fills the cavity of the nose and comes out as the three threads. `fountain.head` is no longer used.
 Drawn for the noon; the meem (lips closed, tongue at rest) would need its own mouth.
+
+## Phase 2: where it stands (2026-12-23, evening; paused at the coordinator's request)
+- **Voice: 17 files of 17**, `align.json` = real word times (17 files). s01: the first pass of `align.py` skipped «النُّونُ وَالْمِيمُ»; a second pass on the end of the file hears them, times written by hand.
+  Model of each file: *pro* s03, s05, s06, s07-x, s11-n, s11-x; *flash* s02, s04, s07-n, s08, s09, s10, s12, s13, s14, s15; s01 not known (line lost from the log). **Two models in one lesson: the timbre may change, to be listened to.**
+- **Recitation** (al-Husary, everyayah.com 128 kbps): cuts, words and ghunna read on the spectrogram, in seconds of the file: 114:6 .50-7.5 (ghunna 1.92-3.07, 4.23-5.28); 8:43 20.60-26.3 (22.0-22.8); 111:4 2.83-7.1 (3.23-4.05); 28:7 22.96-31.75 (24.22-25.1).
+  8:43, 111:4 and 28:7 start in the middle of a breath, on the first word shown. In 28:7 the breath ends at «وَلَا تَحْزَنِي»: the voice goes on to there, the words on screen stay. To be listened to.
+- **Movement changed:** the noons touch the water before they change; the golden crown flies 1.25 s and lands on «نُونَانِ»; the two meems now go into the water together like the drops (before, one stretched over the other); dark patches behind the texts lighter and wider (they looked like boxes).
+- **New:** in quiz 2 the doubled letter alone lights up when the explanation names it; `audio/drop.wav` (made by code) for the drops, water under the jets, a chime when the crown lands.
+- **Movement looked at in strips:** 3-9.6, 15-25.5, 30.8-43.6, 49-139 s. **Still to look at:** 139 s to the end (compare, quiz 2, levels, speeds, mistake, summary) and every camera move with a check for flashes (`tools/trans.py` does not find `lesson.py`: it looks only for `mF` / `mA`); `check_gaps.py` at .5 s; then `tools/preview.sh`, `review/`.

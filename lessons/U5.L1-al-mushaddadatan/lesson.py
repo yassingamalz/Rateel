@@ -31,8 +31,8 @@ def setup(E):
 
     # ------------------------------------------------ 1. the clock
     L.nar("s01", 1.4); L.nar("s02", .8); L.nar("s03", .9, 1.6); L.nar("s04", .4, 1.)
-    L.nar("s05", .9, .4); r1 = L.recite("s05", "114006", 0., 7., .9); L.nar("s06", .3, .4); r2 = L.recite("s06", "008043", 0., 7., .9)
-    qa, qb = L.quiz("s07"); L.nar("s08", .9, .4); r3 = L.recite("s08", "111004", 0., 5.5, .9); L.nar("s09", .3, .4); r4 = L.recite("s09", "028007", 0., 8., .9)
+    L.nar("s05", .9, .4); r1 = L.recite("s05", "114006", .53, 7.5, .9); L.nar("s06", .3, .4); r2 = L.recite("s06", "008043", 20.63, 26.3, .9)
+    qa, qb = L.quiz("s07"); L.nar("s08", .9, .4); r3 = L.recite("s08", "111004", 2.86, 7.1, .9); L.nar("s09", .3, .4); r4 = L.recite("s09", "028007", 22.99, 31.75, .9)
     L.nar("s10", .9, 1.); ra, rb = L.quiz("s11"); L.nar("s12", .9, .8); L.nar("s13", .5, 1.); L.nar("s14", .9, 2.4); L.nar("s15", .5, 4.6)
     t7x, t11x = L.n0["s07x"], L.n0["s11x"]
     # ------------------------------------------------ 2. one garden, all round it
@@ -66,9 +66,11 @@ def setup(E):
         def f(t): x, y, r = h(t); d = DR * 1.42; return x - math.sin(r) * d, y - DR * 1.2 + math.cos(r) * d - 6
         return f
     nR, nL = mov("نۡ", 330, *inside(hR)(0), CR, inside(hR)), mov("نَ", 330, *inside(hL)(0), G, inside(hL)); L.label("sak", "سَاكِنٌ", 108); L.label("mut", "مُتَحَرِّكٌ", 108)
-    M += [(d0, 1.2, pl(nR)), (f1 + .45, .9, pl(mov("نَّ", 400, 960, 440, CR, None, Part, (0, 2, 3)))), (e0, .9, pl(tx("مۡ", 400, 1190, 375))), (f2, 1., pl(tx("مَّ", 400, 960, 375, G)))]
-    B += [(d0, 1.2, pl(nL)), (f1 + .45, .8, None, L.MM), (e0, .9, pl(tx("مَ", 400, 730, 375, G)), L.MM), (f2, .9, None, L.MM)]
-    sh = mov("نَّ", 400, 960, 440, G, None, Part, (1,)); lf, ld = f1 + .95, f1 + 1.95     # the golden crown leaves the water, goes round the letter, lands on it: there it is the shadda
+    fm = f2 + .32   # the two meems do as the drops did: together into the water, out of it as one
+    def two(x0): return lambda t: (lambda q: (x0 + (960 - x0) * q, 375 + 150 * q * q))(ez((t - f2 + .45) / .75))
+    M += [(d0, 1.2, pl(nR)), (f1 + .56, .85, pl(mov("نَّ", 400, 960, 440, CR, None, Part, (0, 2, 3)))), (e0, .9, pl(mov("مۡ", 400, 1190, 375, CR, two(1190)))), (fm, 1., pl(tx("مَّ", 400, 960, 375, G)))]
+    B += [(d0, 1.2, pl(nL)), (f1 + .56, .5, None, L.MM), (e0, .9, pl(mov("مَ", 400, 730, 375, G, two(730))), L.MM), (fm, .5, None, L.MM)]
+    sh = mov("نَّ", 400, 960, 440, G, None, Part, (1,)); lf, ld = f1 + 1.05, f1 + 2.3     # the golden crown leaves the water, goes round the letter, lands on it: there it is the shadda
     def shadda():
         """middle of the foot of the shadda, half its width"""
         cv = np.zeros((H, W, 4), F); sh.draw(cv, 0); ys, xs = np.where(cv[..., 3] > .4); return (xs.min() + xs.max()) / 2, ys.max(), (xs.max() - xs.min()) / 2
@@ -83,20 +85,20 @@ def setup(E):
     up4 = lambda t: ez((t - j0) / max(1., j1 - j0 + .3))
     big = mov("نَّ", 400, 960, 440, G, lambda t: (960, 440 - 170 * up4(t))); M += [(n4, 1.1, pl(big))]
     L.label("akm", "غُنَّةٌ<br>أَكْمَلَ مَا تَكُونُ", 112); L.label("was", "وَصْلًا", 112); L.label("waq", "وَوَقْفًا", 112)
-    L.quiet(j0, m5, 1500, 480, 400, 260, .42)
+    L.quiet(j0, m5, 1500, 480, 520, 380, .2)
     # ------------------------------------------------ 6. s05-s06: the verses of the noon, at the long pool
     bx, by = L.shaykh("pool", 420, 690, flip=True, page=(m5 + 1.6, m7)); VX = 1300
-    w1 = ["مِنَ", "ٱلۡجِنَّةِ", "وَٱلنَّاسِ"]; w2 = ["وَلَٰكِنَّ", "ٱللَّهَ", "سَلَّمَۚ"]; sg1, sg2 = L.even(w1, .3, 6.3), L.even(w2, .3, 6.3)
-    fc1 = [("<w><i>مِنَ</i></w> <w><i>ٱلۡجِ</i>نَّ<i>ةِ</i></w> <w><i>وَٱلنَّاسِ</i></w>", sg1[1][0] + .8, sg1[1][1]), ("<w><i>مِنَ</i></w> <w><i>ٱلۡجِنَّةِ</i></w> <w><i>وَٱل</i>نَّ<i>اسِ</i></w>", sg1[2][0] + .5, sg1[2][0] + 1.9)]
-    fc2 = [("<w><i>وَلَٰكِ</i>نَّ</w> <w><i>ٱللَّهَ</i></w> <w><i>سَلَّمَۚ</i></w>", sg2[0][0] + 1.2, sg2[0][1])]
-    V1 = L.verse(w1, 205, VX, 330, r1, 0., sg1, fc1, until=S["s06"] + .6); V2 = L.verse(w2, 205, VX, 330, r2, 0., sg2, fc2, until=m7 + .2)
+    w1 = ["مِنَ", "ٱلۡجِنَّةِ", "وَٱلنَّاسِ"]; w2 = ["وَلَٰكِنَّ", "ٱللَّهَ", "سَلَّمَۚ"]; sg1, sg2 = [(.56, 1.21), (1.22, 3.73), (3.75, 7.2)], [(20.62, 23.04), (23.05, 24.49), (24.5, 26.)]   # seconds of the files, read on the spectrogram
+    fc1 = [("<w><i>مِنَ</i></w> <w><i>ٱلۡجِ</i>نَّ<i>ةِ</i></w> <w><i>وَٱلنَّاسِ</i></w>", 1.92, 3.07), ("<w><i>مِنَ</i></w> <w><i>ٱلۡجِنَّةِ</i></w> <w><i>وَٱل</i>نَّ<i>اسِ</i></w>", 4.23, 5.28)]
+    fc2 = [("<w><i>وَلَٰكِ</i>نَّ</w> <w><i>ٱللَّهَ</i></w> <w><i>سَلَّمَۚ</i></w>", 22., 22.8)]
+    V1 = L.verse(w1, 205, VX, 330, r1, 0.5, sg1, fc1, until=S["s06"] + .6); V2 = L.verse(w2, 205, VX, 330, r2, 20.6, sg2, fc2, until=m7 + .2)
     star = lambda x, y: pl(L.stars([(x, y, 30)])); M += [(m5 + .5, 1.8, star(bx, by)), (at("s05", "سُورَةِ") - .5, 1.5, pl(V1)), (S["s06"] + .1, 1.2, star(bx, by)), (at("s06", "سُورَةِ") - .5, 1.5, pl(V2))]
-    L.quiet(at("s05", "سُورَةِ"), m7, VX, 330, 600, 230)
+    L.quiet(at("s05", "سُورَةِ"), m7, VX, 330, 700, 330, .32)
     # ------------------------------------------------ 7. s08-s09: the verses of the meem, in the hall
-    hx_, hy = L.shaykh("hall", 1500, 690, page=(m8 + 1.6, m10)); w3 = ["حَمَّالَةَ", "ٱلۡحَطَبِ"]; w4 = ["فِي", "ٱلۡيَمِّ", "وَلَا", "تَخَافِي"]; sg3, sg4 = L.even(w3, .3, 4.9), L.even(w4, .3, 7.2)
-    fc3 = [("<w><i>حَ</i>مَّ<i>الَةَ</i></w> <w><i>ٱلۡحَطَبِ</i></w>", sg3[0][0] + .6, sg3[0][0] + 1.9)]; fc4 = [("<w><i>فِي</i></w> <w><i>ٱلۡيَ</i>مِّ</w> <w><i>وَلَا</i></w> <w><i>تَخَافِي</i></w>", sg4[1][0] + .8, sg4[1][1])]
-    V3 = L.verse(w3, 215, 640, 330, r3, 0., sg3, fc3, until=S["s09"] + .6); V4 = L.verse(w4, 165, 610, 330, r4, 0., sg4, fc4, until=m10 + .2)
-    M += [(m8 + .5, 1.8, star(hx_, hy)), (at("s08", "سُورَةِ") - .5, 1.5, pl(V3)), (S["s09"] + .1, 1.2, star(hx_, hy)), (at("s09", "سُورَةِ") - .5, 1.5, pl(V4))]; L.quiet(at("s08", "سُورَةِ"), m10, 620, 330, 580, 230)
+    hx_, hy = L.shaykh("hall", 1500, 690, page=(m8 + 1.6, m10)); w3 = ["حَمَّالَةَ", "ٱلۡحَطَبِ"]; w4 = ["فِي", "ٱلۡيَمِّ", "وَلَا", "تَخَافِي"]; sg3, sg4 = [(2.83, 5.49), (5.5, 6.8)], [(22.97, 23.41), (23.42, 25.32), (25.33, 26.49), (26.5, 28.5)]   # the voice goes on to «وَلَا تَحْزَنِي», end of the breath
+    fc3 = [("<w><i>حَ</i>مَّ<i>الَةَ</i></w> <w><i>ٱلۡحَطَبِ</i></w>", 3.23, 4.05)]; fc4 = [("<w><i>فِي</i></w> <w><i>ٱلۡيَ</i>مِّ</w> <w><i>وَلَا</i></w> <w><i>تَخَافِي</i></w>", 24.22, 25.1)]
+    V3 = L.verse(w3, 215, 640, 330, r3, 2.83, sg3, fc3, until=S["s09"] + .6); V4 = L.verse(w4, 165, 610, 330, r4, 22.96, sg4, fc4, until=m10 + .2)
+    M += [(m8 + .5, 1.8, star(hx_, hy)), (at("s08", "سُورَةِ") - .5, 1.5, pl(V3)), (S["s09"] + .1, 1.2, star(hx_, hy)), (at("s09", "سُورَةِ") - .5, 1.5, pl(V4))]; L.quiet(at("s08", "سُورَةِ"), m10, 620, 330, 700, 330, .32)
     def under(V, i):
         """x of the shining letter and lowest place where water may come"""
         A = E.tp(V.fc[i][0])[0]; xs = np.where(A.max(0) > .4)[0]; return V.x - E.tp(V.id)[1]["w"] / 2 + (xs.min() + xs.max()) / 4, V.ink() + 74
@@ -104,6 +106,8 @@ def setup(E):
     QY, QR, QX = 236, 188, (1500, 960, 420); QC = QY + 30 + QR * 1.2; q7, q11 = L.n0["s07"] - .2, L.n0["s11"] - .2; x7, x11 = at("s07", 1, "x") - .4, at("s11", 1, "x") - .4
     M += [(q7, 1.6, pl(tx("مَاذَا نَفْعَلُ بِالْغُنَّةِ فِي النُّونِ وَالْمِيمِ الْمُشَدَّدَتَيْنِ<q>؟</q>", 92, 960, 92)))]
     for k, h, z in (("a7", "نَحْذِفُهَا", 104), ("b7", "نُطِيلُهَا<br>أَكْمَلَ<br>مَا تَكُونُ", 76), ("c7", "نُقَصِّرُهَا", 104), ("a11", "ٱلۡجِنَّةِ", 122), ("b11", "سَلَّمَ", 122), ("c11", "حَمَّالَةَ", 122)): L.label(k, h, z)
+    for k, h in (("a11+", "<i>ٱلۡجِ</i>نَّ<i>ةِ</i>"), ("b11+", "<i>سَ</i>لَّ<i>مَ</i>"), ("c11+", "<i>حَ</i>مَّ<i>الَةَ</i>")): L.label(k, h, 122)   # the doubled letter alone: it lights up when the explanation names it
+    s11 = (at("s11", "الْجِنَّةِ", "x"), at("s11", "سَلَّمَ", "x"), at("s11", "حَمَّالَةَ", "x"))
     for st in ("s07", "s11"): L.answers(st, [(x, round(QC), QR, round(QR * 1.2)) for x in QX])
     # ------------------------------------------------ 9. s10: one jet for both
     c0 = at("s10", "النُّونُ") - .3; c1 = at("s10", "وَالْمِيمُ") - .3; ck = at("s10", "حُكْمُهُمَا"); cu = lambda t: ez((t - ck + .4) / 1.6); CX, CU = 420, 170
@@ -120,7 +124,7 @@ def setup(E):
     e14, w14, z14 = at("s14", "تَطْنِينُ"), at("s14", "بِتَمْوِيجِ"), S["s15"] - 2.2
     bad = lambda t: ez((t - e14 + .2) / .8) * (1 - ez((t - z14) / .7)); shake = lambda t: bad(t) * (.45 + .55 * ez((t - w14) / .5))
     n14 = mov("نَّ", 400, F14, 270, G, lambda t: (F14 + 26 * shake(t) * math.sin(t * 9.), 270 + 9 * shake(t) * math.sin(t * 13.))); M += [(m14 + 1., 1.4, pl(n14))]
-    L.label("tat", "تَطْنِينُ الْغُنَّةِ", 124); L.LAB["tam"] = L.job("تَمْوِيجُ الْغُنَّةِ<br>وَهَزْهَزَةُ صَوْتِهَا", 96, 1.42); L.quiet(e14 - .3, S["s15"], 1230, 430, 420, 280, .42)
+    L.label("tat", "تَطْنِينُ الْغُنَّةِ", 124); L.LAB["tam"] = L.job("تَمْوِيجُ الْغُنَّةِ<br>وَهَزْهَزَةُ صَوْتِهَا", 96, 1.42); L.quiet(e14 - .3, S["s15"], 1230, 430, 540, 400, .2)
     # ------------------------------------------------ 12. s15: stars, and the picture of the lesson under them
     lines = [("الْغُنَّةُ صَوْتٌ يَخْرُجُ مِنَ الْخَيْشُومِ", at("s15", "أَوَّلًا")), ("النُّونُ الْمُشَدَّدَةُ نُونَانِ وَالْمِيمُ الْمُشَدَّدَةُ مِيمَانِ", at("s15", "ثَانِيًا")), ("حُكْمُهُمَا: غُنَّةٌ أَكْمَلَ مَا تَكُونُ وَصْلًا وَوَقْفًا", at("s15", "ثَالِثًا")), ("لِلْغُنَنِ أَرْبَعُ مَرَاتِبَ", at("s15", "رَابِعًا"))]
     mb = at("s15", "بَارَكَ") - .4; pr = at("s15", "أَحْسَنْتَ"); L.closing("s15", lines, mb, praise=pr, size=78); last = mov("نَّ", 380, F15, 275, G); B += [(lines[0][1] - .3, 1.2, pl(last), L.MM), (mb, 1.6, None, L.MM)]
@@ -132,7 +136,7 @@ def setup(E):
         if y < H + 60 and -1800 < x < W + 1800:
             FT.court_wall(out, x, y - FY)
             for dx in (-790, 790): q = WD.tint(E, "garden", 1, 230, WD.NEAR, .10, 0, dx < 0); WD.put(out, q, x + dx - q.shape[1] / 2, y + 180 - q.shape[0])
-            wake = ez((t - f1 - .4) / .4); ring = t - f1 - .5 if t < e0 else t - f2 - .55 if t < m5 else None; over = ez((t - wa + .2) / .8) * (1 - ez((t - wq + .1) / .5)); FT.fountain(out, L, x, y, t, wake, ring, over)
+            wake = ez((t - f1 - .4) / .4); ring = t - f1 - .5 if t < e0 else t - f2 - .3 if t < m5 else None; over = ez((t - wa + .2) / .8) * (1 - ez((t - wq + .1) / .5)); FT.fountain(out, L, x, y, t, wake, ring, over)
         x, y = pp(t); FT.pool(out, L, x, y, t)
         if vis("hall", t):
             x, y = ph(t)
@@ -151,7 +155,7 @@ def setup(E):
             if lf < t < ld:
                 for i in range(1, 9): q = t - .045 * i; x, y, z = fly(max(lf, q)); FT.dot(out, x, y - 60 * z, (9 - i * .8) * z + 1, G, .75 * (1 - i / 10) * (q > lf))   # its way
                 FT.P(out, FT.crown_poly(*fly(t), 1., .9 * ez((t - lf) / .4)), G, ez((t - lf) / .2), L, "golden crown")
-        if f2 < t < f2 + 4: FT.splash(out, L, 960, FY - 4, (t - f2 - .5) / 1.8, t)
+        if f2 < t < f2 + 4: FT.splash(out, L, 960, FY - 4, (t - f2 - .22) / 1.8, t)
         if j0 - .1 < t < m5 + 1.: k = 1 - ez((t - m5 - .1) / .6); FT.jet(out, L, 960, FY - 4, max(0, FY - 4 - foot(big, t) - 24) * min(1, up4(t) * 1.4), t, k)
         for V, i, t1 in ((V1, 0, S["s06"]), (V1, 1, S["s06"]), (V2, 0, m7 - .2), (V3, 0, S["s09"]), (V4, 0, m10 - .2)):   # verses: a jet under each doubled letter while it sounds
             _, a, b = V.fc[i]; k = on(t, V.seg[0][0] - .3, t1, .4)
@@ -167,6 +171,7 @@ def setup(E):
                 if lab == "7": nozzle(out, x)
                 if i == ok: FT.jet(out, L, x, y0, (y0 - QC - QR * 1.2 - 22) * ez((t - tb - .2) / 1.1), t, k, .75)
                 FT.drop(out, L, x, QC, QR, t, k, hot, dim); L.say(out, "abc"[i] + lab, x, QC + 44, k * (1 - .42 * dim), G if hot > .5 else CR)
+                if lab == "11": L.say(out, "abc"[i] + "11+", x, QC + 44, k * on(t, s11[i] - .1, t0, .35), MI if i == ok else G)
         if ck - .6 < t < q11 + .8: k = 1 - ez((t - q11) / .5); FT.palm(out, L, 960, FY - 4, max(0, FY - 4 - max(foot(nn, t), foot(mm, t)) - 26) * cu(t), CX, t, k)
         if m12 + 1.5 < t < h13 + 1.2:   # s12
             k = 1 - ez((t - h13) / .7)
@@ -197,6 +202,8 @@ def setup(E):
         def carried(i=i, a=a, b=b): i.x, i.y = i.pos(b) if i.pos else (i.x, i.y); return (a, b, *L._inkbox(i))
         L.boxes.append(carried)
     L.boxes += [(a1 - .6, mw - .5, 440, 190, 830, 470), (a1 - .6, mw - .5, 1100, 190, 1490, 470)]
+    for t_, v in ((f1 + .5, "0.8"), (f2 + .25, "0.6")): L.sound(t_, "drop", v)
+    L.sound(ld - .02, "chime", "0.35"); L.AU += [(j0 + .2, "audio/water.wav", "1.6", (3, 3 + m5 - j0)), (ck, "audio/water.wav", "1.2", (6, 6 + q11 - ck))]   # a drop in the water, the crown that lands, the jets
     # the stills of story/: moment of each one
-    L.story = [a1 + 1.8, g4 - .3, dm + .9, f1 + 1.52, wq + .7, r1 + sg1[2][0] + 1.8, t7x + 1.4, r3 + sg3[0][0] + 1.7, ck + 2.2, hi + 2., w14 + 1.6, lines[3][1] + 2.2]
+    L.story = [a1 + 1.8, g4 - .3, dm + .9, f1 + 1.52, wq + .7, r1 + 4.6, t7x + 1.4, r3 + 1.1, ck + 2.2, hi + 2., w14 + 1.6, lines[3][1] + 2.2]
     return L
