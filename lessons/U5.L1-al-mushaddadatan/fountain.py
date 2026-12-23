@@ -124,7 +124,7 @@ def drop(out, L, x, y, R, t, k=1., hot=0., dim=0., rot=0., name="drop"):
     if hot > 0: L.glow(out, x, y + .2 * R, R * 1.5, R * 1.7, .5 * hot * k)
     P(out, T(drop_poly(x, y, R, 7)), FOAM * (1 - hot) + L.MINT * hot, a); body = drop_poly(x, y, R); P(out, T(body), WAT * (.62 - .12 * dim) + F((.02, .10, .04)) * hot, min(1., a * 1.5))
     inn = lambda a0, a1, n, z: (lambda q: (x + (q[:, 0] - x) * z, y + .2 * R + (q[:, 1] - y - .2 * R) * z))(drop_poly(x, y, R, 0, np.linspace(a0, a1, n)))
-    X, Y = inn(1.75, 3.1, 40, .87); P(out, T(rib(X, Y, R * .034 * np.sin(PI * np.linspace(.02, .98, 40)) + .3)), WATL, .9 * a); X, Y = inn(4.05, 4.75, 24, .85); P(out, T(rib(X, Y, R * .034 * np.sin(PI * np.linspace(.05, .95, 24)) ** .5 + .3)), FOAM, .85 * a)
+    X, Y = inn(1.75, 3.1, 40, .87); P(out, T(rib(X, Y, R * .034 * np.sin(PI * np.linspace(.02, .98, 40)) + .3)), WATL, .9 * a); X, Y = inn(5.02, 5.42, 24, .85); P(out, T(rib(X, Y, R * .034 * np.sin(PI * np.linspace(.05, .95, 24)) ** .5 + .3)), FOAM, .7 * a)   # high on the shoulder: beside a word it looked like a bracket
     if L.PROBE is not None and k > .4: L.probe(name, mask=_rim(T(drop_poly(x, y, R, 7)), T(body)))
 def _rim(a, b): m = np.zeros((H, W), np.uint8); cv2.fillPoly(m, [np.round(a).astype(np.int32)], 1); cv2.fillPoly(m, [np.round(b).astype(np.int32)], 0); return m.astype(F)
 _CR = [(-60, 14), (-96, -2), (-112, -40), (-134, -86), (-160, -126), (-160, -140), (-147, -140), (-118, -104), (-86, -64), (-56, -46), (-32, -66), (-17, -112), (-8, -152), (0, -162)]

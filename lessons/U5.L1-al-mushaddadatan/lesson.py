@@ -119,6 +119,7 @@ def setup(E):
     for i, w in enumerate(LV): L.label(f"lv{i}", w, 122)
     M += [(m12 + 1., 1.3, star(LX[0], FT.POOL_Y - 40)), (hi, 1.2, pl(tx("نّ مّ", 190, LX[0], 118, G))), (h13, 1.2, pl(tx("يَبْقَى التَّنَاسُبُ", 118, 960, 105, G)))]
     TS = ((1560, 1., "تَحْقِيقٌ"), (1000, .72, "تَدْوِيرٌ"), (490, .48, "حَدْرٌ")); sp = [at("s13", w) for w in ("تَحْقِيقٍ", "تَدْوِيرٍ", "حَدْرٍ")]
+    tn, th = at("s13", "التَّنَاسُبُ"), at("s13", "مَهْمَا") - .1
     for i, (_, _, w) in enumerate(TS): L.label(f"sp{i}", w, 112)
     # ------------------------------------------------ 11. s14: the mistake
     e14, w14, z14 = at("s14", "تَطْنِينُ"), at("s14", "بِتَمْوِيجِ"), S["s15"] - 2.2
@@ -177,12 +178,13 @@ def setup(E):
             k = 1 - ez((t - h13) / .7)
             for i, x in enumerate(LX):
                 u = ez((t - lt[i] + .5) / 1.); dim = ez((t - hi) / .6) * (i > 0); nozzle(out, x); FT.jet(out, L, x, FT.POOL_Y, LH[i] * u, t, k * (1 - .55 * dim), .9); L.say(out, f"lv{i}", x, FT.POOL_Y - LH[i] - 88, k * u * (1 - .28 * dim), G if i == 0 and t > hi else CR)
-        if h13 < t < m14 + .6:   # s13: other sizes, same staircase
-            k = on(t, h13 + .3, m14, .8)
+        if h13 < t < m14 + .6:   # s13: the row of the four shrinks and grows again all together (the proportion stays), draws aside, and the other speeds rise when they are named
+            q = cl((t - tn) / (th - tn)); br = 1 - .42 * math.sin(math.pi * q) ** 2; p = ez((t - th) / 1.5)
             for g, (gx, z, _) in enumerate(TS):
-                lit = ez((t - sp[g] + .3) / .5); z = 1 + (z - 1) * ez((t - h13 - .3) / 1.4)
-                for i in range(4): x = gx + (150 - 100 * i) * 1.; nozzle(out, x); FT.jet(out, L, x, FT.POOL_Y, LH[i] * z * .98, t, k * (.68 + .32 * lit), .5, water=.6)
-                L.say(out, f"sp{g}", gx - 10, FT.POOL_Y - LH[0] * z - 78, k * lit)
+                lit = ez((t - sp[g] + .3) / .6); k = on(t, h13 + .1, m14, .7) if g == 0 else lit * (1 - ez((t - m14) / .5))
+                if k < .02: continue
+                for i in range(4): x = gx + 150 - 100 * i; x = LX[i] + (x - LX[i]) * p if g == 0 else x; nozzle(out, x); FT.jet(out, L, x, FT.POOL_Y, LH[i] * z * .98 * (br if g == 0 else lit), t, k, .9 - .4 * p if g == 0 else .5, water=1 - .4 * p)
+                L.say(out, f"sp{g}", gx - 10, FT.POOL_Y - LH[0] * z - 78, lit * (1 - ez((t - m14) / .5)))
         if m14 + 1.2 < t < m15 + .6:   # s14: the sound shakes
             b_ = bad(t); u = ez((t - m14 - 1.5) / 1.2) * (1 - ez((t - m15 + .1) / .5)); hh = max(0, FY - 4 - foot(n14, t) - 34); FT.spray(out, L, F14, FY - 4, hh * u, t, .9)
             if b_ > .02: FT.jet(out, L, F14, FY - 4, hh * u, t, 1., sway=shake(t), col=G * (1 - b_) + CO * b_, water=0)
