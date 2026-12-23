@@ -9,17 +9,17 @@ def setup(E):
     L = Stage(E, drift=0.); at, tx, pl, S, M, B = L.at, L.tx, L.pl, L.S, L.M, L.B; L.sizes = {}
     def lab(key, html, size): L.label(key, html, size); L.sizes[key] = size
     X = House(L); go = X.go; win = lambda t, a, b, d0=.6, d1=.5: ez((t - a) / d0) * (1 - ez((t - b) / d1))
-    # ---------------------------------------------------------------- 1. the clock (length of the recitations: estimate, the real cut comes in phase 2)
+    # ---------------------------------------------------------------- 1. the clock (recitations: al-Husary, cut from the recording; the voice goes on to the end of his phrase)
     L.nar("s01", 3.4, .9); L.nar("s02", .9, 1.6); L.nar("s03", .6, 1.4); L.nar("s04", 1., 1.4)
-    L.nar("s05", 1.4, .5); r5 = L.recite("s05", "002062", 0., 4.6, .9); L.nar("s06", .9, .5); r6 = L.recite("s06", "013007", 0., 4.2, .9)
-    q7 = L.quiz("s07"); L.nar("s08", 1.2, 1.2); L.nar("s09", 1.3, .5); r9 = L.recite("s09", "017051", 0., 5.4, .9)
-    L.nar("s10", 1.2, 1.6); L.nar("s11", 1.2, .5); r11 = L.recite("s11", "079012", 0., 4.6, .9); q12 = L.quiz("s12"); L.nar("s13", 1.3, 1.4); L.nar("s14", 1.4, 1.4); L.nar("s15", 1.2, 4.2)
+    L.nar("s05", 1.4, .5); r5 = L.recite("s05", "002062", 14.60, 24.62, .7); L.nar("s06", .9, .5); r6 = L.recite("s06", "013007", 25.60, 31.20, .7)
+    q7 = L.quiz("s07"); L.nar("s08", 1.2, 1.2); L.nar("s09", 1.3, .5); r9 = L.recite("s09", "017051", 27.30, 38.35, .7)
+    L.nar("s10", 1.2, 1.6); L.nar("s11", 1.2, .5); r11 = L.recite("s11", "079012", 2.69, 8.30, .8); q12 = L.quiz("s12"); L.nar("s13", 1.3, 1.4); L.nar("s14", 1.4, 1.4); L.nar("s15", 1.2, 4.2)
     # ---------------------------------------------------------------- 2. one place; the camera walks into it (d, gx, gy)
     side = dict(far=[("city0", 1, 1590, 210), ("city0", 2, 300, 250), ("trees0", 0, 90, 150), ("trees0", 5, 1790, 150), ("trees0", 0, 1420, 130)], mid=[("trees", 0, 130, 340), ("city0", 3, 1765, 330), ("trees", 1, 330, 200)], near=[("trees", 3, 200, 330), ("trees0", 4, 420, 90), ("trees0", 4, 1480, 90)], front=[("trees", 4, -10, 420, 1200), ("trees", 1, 2010, 760, 1300)], gap=[])
     L.route(("city", 0, dict(hour="deep", dress=side))); L.world.cam.slow = 0.; L.world.hours.append((at("s01", "مَوْضُوعُنَا") - .3, 2.4, {**HS_hours("night"), "clouds": .7})); L.world.hours.append((S["s14"], 2., {**HS_hours("dusk"), "clouds": .0}))
     OUT = (5., 960, 846); go(0, 0, *OUT); deep, mid, near = -1.41, .36, .95
     go(at("s02", 0) - 1.4, 2.6, 1.3, 580, 520); go(S["s03"] - .1, 1.9, 1.12, 960, 470); go(S["s04"] - .3, 2.4, -.93, 960, 520)
-    go(S["s05"] - .3, 2.0, -.46, 215, 225); go(S["s06"] - .1, 1.8, -.46, 600, 225); go(S["s07"] - .1, 1.8, mid, 960, 520); go(S["s08"] - .1, 1.8, .70, 960, 625)
+    go(S["s05"] - .3, 2.0, -.46, 600, 225); go(S["s07"] - .1, 1.8, mid, 960, 520); go(S["s08"] - .1, 1.8, .70, 960, 625)
     go(S["s09"] - .1, 2., 1.44, 64, 212); go(S["s10"] - .1, 1.9, 1.44, 600, 540); go(S["s11"] - .1, 1.7, 1.44, 640, 212); go(S["s12"] - .1, 1.8, .5, 960, 540); go(S["s13"] - .1, 2., .9, -760, 560)
     go(S["s14"] - .1, 2.4, 2.2, 470, 640); go(S["s15"] - .2, 2.6, 4.6, 960, 893)
     on = lambda c, t0, k=1., d=.7: X.lit[c].append((t0, d, k)); rest = lambda t0, k, d=.8: X.rest.append((t0, d, k)); swell = lambda c, a, b: X.swell[c].extend([(a, .7, 1.), (b, .6, 0.)])
@@ -38,7 +38,7 @@ def setup(E):
             puff(fg, x, 520, 480, hx("#1B4635"), CORAL, 1., 7)
     # ---------------------------------------------------------------- s02 two lights, one after the other, a strip of night between
     NX, NY = 1640, 455; a2 = at("s02", "إِخْرَاجُ") - .3; b2 = at("s02", "مَخْرَجِهِ") - .4; g2 = at("s02", "زِيَادَةٍ") - .4; e2 = S["s03"]
-    M += [(c2 + .5, 1.8, pl(tx("ن" + SUK, 330, NX, NY + 8, GOLD)))]; POOLS += [(NX, NY, 215, a2, e2)]; LG = (580 + .82 * 800 / 1.3, 520 - 60 / 1.3); POOLS += [(*LG, 168, b2, e2)]; on("غ", b2, 1.); on("غ", e2, 0., .5); swell("غ", b2, e2 - .3)
+    M += [(c2 - .15, 1.7, pl(tx("ن" + SUK, 330, NX, NY + 8, GOLD)))]; POOLS += [(NX, NY, 215, a2, e2)]; LG = (580 + .82 * 800 / 1.3, 520 - 60 / 1.3); POOLS += [(*LG, 168, b2, e2)]; on("غ", b2, 1.); on("غ", e2, 0., .5); swell("غ", b2, e2 - .3)
     THREADS += [((NX - 222, NY), (NX - 330, NY), g2, e2)]
     # ---------------------------------------------------------------- s03 the six lamps, from the deepest to the nearest
     M += [(e2 + .1, 1.2, pl(tx("أَحْرُفُ الْحَلْقِ السِّتَّةُ", 88, 960, 985, GOLD)))]
@@ -50,20 +50,20 @@ def setup(E):
     ROWS = [("n1n", "n1a", 1120, 302, at("s04", 0) + .9), ("n2n", "n2a", 760, 660, at("s04", "وَالتَّنْوِينُ") + .7)]
     # ---------------------------------------------------------------- the verses
     star = lambda t0, x, y=700: M.append((t0, 1.5, pl(L.stars([(x, y, 26)]))))   # what was there becomes a light on the open Mushaf: the verse comes out of it
-    def listen(st, words, size, x, y, r, dur, cols, noon, lamp, glyph, ws, wn, wl, seg=None, until=None):
+    def listen(st, words, size, x, y, r, off, seg, cols, noon, lamp, glyph, ws, wn, wl, until):
         """the words of quran.com; the noon in its pool and the lamp of the next letter above; a flame under each of the two letters while they sound"""
-        end = until; V = L.verse(words, size, x, y, r, 0., seg or L.even(words, .25, dur - .3), []); t0 = at(st, ws) - .5
-        for h, a, b in cols: V.fc.append((L.job(h, size, 1.6), r + a, r + b))
+        end = until; V = L.verse(words, size, x, y, r, off, seg, [], until=until + 1.2); t0 = at(st, ws) - .5
+        for h, a, b in cols: V.fc.append((L.job(h, size, 1.6), r + a - off, r + b - off))
         M.append((at(st, wn) - .6, 1.2, pl(tx(glyph, 190, noon[0], noon[1] + {"ـٍ": -34, "ـٌ": 16}.get(glyph, 4), GOLD)))); POOLS.append((*noon, 128, at(st, wn) - .3, end)); on(lamp, at(st, wl) - .3); swell(lamp, at(st, wl) - .3, end - .2)
         THREADS.append(((noon[0] - 134, noon[1]), (noon[0] - 212, noon[1]), at(st, wl) + .3, end)); B.append((t0, 1.3, pl(V), L.MM)); L.quiet(t0 - .4, end, x, y, 720, 230, .7); FLAMES.append((V, r, cols, end)); return V
     I = lambda s: f"<i>{s}</i>"; wd = lambda *a: " ".join(f"<w>{v}</w>" for v in a); m5, a5, b5 = [Q["2:62"][k] for k in ("8", "9", "10")]; q6, h6, k6 = Q["13:7"]["14"], Q["13:7"]["15"], Q["13:7"]["13"]
-    e5, e6 = S["s06"], S["s07"]; rest(S["s05"], 0.); rest(S["s06"] + .4, .75); [on(c, S["s05"], .0) for c in ("ء", KH)]
-    listen("s05", [m5, a5, b5], 185, 1275, 700, r5, 4.6, [(wd(I("مَ") + "ن" + SUK, I(a5), I(b5)), .9, 2.), (wd(I(m5), "ءَ" + I("امَنَ"), I(b5)), 1.6, 2.6)], (1060, 222), "ء", "ن" + SUK, "الْبَقَرَةِ", "نُونٌ", "هَمْزَةٌ", until=e5)
-    on("ء", e5 - .2, .0); on("ء", S["s07"] + .5, 1.); listen("s06", [k6, q6, h6], 185, 1275, 700, r6, 4.2, [(wd(I(k6), I("قَوۡ") + "مٍ", I(h6)), 1.8, 2.9), (wd(I(k6), I(q6), "هَ" + I("ادٍ")), 2.7, 3.6)], (1400, 222), KH, "ـٍ", "الرَّعْدِ", "تَنْوِينٌ", "هَاءٌ", until=e6)
+    e5, e6 = S["s06"], S["s07"]; rest(S["s05"], .75); [on(c, S["s05"], .0) for c in ("ء", KH)]
+    listen("s05", [m5, a5, b5], 185, 1275, 700, r5, 14.60, [(14.62, 15.24), (15.24, 16.50), (16.50, 18.0)], [(wd(I("مَ") + "ن" + SUK, I(a5), I(b5)), 14.88, 15.24), (wd(I(m5), "ءَ" + I("امَنَ"), I(b5)), 15.24, 15.84)], (1400, 222), "ء", "ن" + SUK, "الْبَقَرَةِ", "نُونٌ", "هَمْزَةٌ", until=e5)
+    on("ء", e5 - .2, .0); on("ء", S["s07"] + .5, 1.); listen("s06", [k6, q6, h6], 185, 1275, 700, r6, 25.60, [(25.7, 27.25), (27.25, 28.6), (28.6, 30.9)], [(wd(I(k6), I("قَوۡ") + "مٍ", I(h6)), 28.08, 28.6), (wd(I(k6), I(q6), "هَ" + I("ادٍ")), 28.6, 29.5)], (1400, 222), KH, "ـٍ", "الرَّعْدِ", "تَنْوِينٌ", "هَاءٌ", until=e6)
     f9, i9, j9 = [Q["17:51"][k] for k in ("15", "16", "17")]; z3, z4, z5 = [Q["79:12"][k] for k in ("3", "4", "5")]; e9, e11 = S["s10"], S["s12"]; rest(S["s09"], .9); [on(c, S["s09"], .0) for c in ("غ", "خ")]
-    listen("s09", [f9, i9, j9], 138, 655, 700, r9, 5.4, [(wd(I("فَسَيُ") + "ن" + SUK + I("غِضُونَ"), I(i9), I(j9)), .9, 2.), (wd(I("فَسَيُنۡ") + "غِ" + I("ضُونَ"), I(i9), I(j9)), 1.3, 2.4)], (900, 212), "غ", "ن" + SUK, "الإِسْرَاءِ", "نُونٌ", "غَيْنٌ", until=e9)
+    listen("s09", [f9, i9, j9], 138, 655, 700, r9, 27.30, [(27.36, 29.96), (29.96, 31.33), (31.33, 33.5)], [(wd(I("فَسَيُ") + "ن" + SUK + I("غِضُونَ"), I(i9), I(j9)), 28.28, 28.6), (wd(I("فَسَيُنۡ") + "غِ" + I("ضُونَ"), I(i9), I(j9)), 28.6, 28.95)], (900, 212), "غ", "ن" + SUK, "الإِسْرَاءِ", "نُونٌ", "غَيْنٌ", until=e9)
     [on(c, S["s11"], .0) for c in ("غ", "خ")]; rest(S["s11"] - .1, 0.)
-    listen("s11", [z3, z4, z5], 185, 640, 700, r11, 4.6, [(wd(I(z3), I("كَرَّ") + "ةٌ", I(z5)), 1.9, 3.), (wd(I(z3), I(z4), "خَ" + I("اسِرَةٞ")), 2.6, 3.6)], (1480, 212), "خ", "ـٌ", "النَّازِعَاتِ", "تَنْوِينٌ", "خَاءٌ", until=e11)
+    listen("s11", [z3, z4, z5], 185, 640, 700, r11, 2.69, [(2.74, 4.42), (4.42, 6.34), (6.34, 8.05)], [(wd(I(z3), I("كَرَّ") + "ةٌ", I(z5)), 5.72, 6.34), (wd(I(z3), I(z4), "خَ" + I("اسِرَةٞ")), 6.34, 7.1)], (1480, 212), "خ", "ـٌ", "النَّازِعَاتِ", "تَنْوِينٌ", "خَاءٌ", until=e11)
     # the shaykh sits inside the house: he comes into view and goes out sideways as the camera walks
     def sit(x, y, w, flip, a, b, side):
         L.shaykh("city", x, y, w, flip=flip, t0=a, t1=b + 1.6, page=(a + 1.5, b)); L.shaykhs[-1]["pos"] = lambda t: (x + side * 900 * (1 - ez((t - a) / 1.8)) + side * 900 * ez((t - b) / 1.4), y + 60 * (1 - ez((t - a) / 1.8)))
@@ -173,12 +173,13 @@ def setup(E):
     W_ = L.world; city, front = W_.background, W_.front
     def background(t):
         d, gx, gy = X.view(t); out = np.empty((H, W, 3), F); s = (5 / max(d, .7)) ** .30
-        if not X.covers(t): out = city(t); out = cv2.warpAffine(out, F([[s, 0, gx - 960 * s], [0, s, (846 - 846 * s)]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) if s > 1.001 or abs(gx - 960) > 1 else out
+        if not X.covers(t): out = city(t); out = cv2.warpAffine(out, F([[s, 0, max(-960 * (s - 1), min(960 * (s - 1), (gx - 960) * .4)) + 960 * (1 - s)], [0, s, 846 - 846 * s]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) if s > 1.001 or abs(gx - 960) > 1 else out
         else: out[:] = HS.WALLC[0]
         X.draw(out, t); return out
     def leaves(out, t):
         d = X.view(t)[0]
-        if d > 3.4: front(out, t)
+        if d > 4.2: front(out, t)
+        elif d > 3.2: a = out.copy(); front(out, t); q = ez(d - 3.2); out[:] = a * (1 - q) + out * q
     W_.background, W_.front = background, leaves; return L
 
 def HS_hours(n):

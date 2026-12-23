@@ -105,21 +105,21 @@ class House:
             z = d + DEPTH[i]; yb = gy + BASE / z
             if i == 0: pic = out; s.facade(pic, d, gx, gy, t)
             else: pic = np.empty_like(out); pic[:] = WALLC[i]
-            if i or d < 1.6: s.floor(pic, z, gx, yb, FLOORC[i])
+            s.floor(pic, z, gx, yb, FLOORC[i], 1. if i else 1 - float(np.clip((d - 1.5) / .5, 0, 1)))
             a_, b_ = outline(1.13), outline(1.); n = 13; j = np.linspace(0, 119, n + 1).round().astype(int)
             for c in range(n): poly(pic, P(np.vstack([a_[j[c]:j[c + 1] + 1], b_[j[c]:j[c + 1] + 1][::-1]]), z), WALLC[i] * (1.75 if c % 2 else 1.32) + F((.01, .03, .03)))   # the stones of the arch, two greens in turn
             poly(pic, P(outline(1.014), z), BRONZE * .9); poly(pic, P(b_, z), REVEAL[i]); poly(pic, np.vstack([P([[-R, BASE], [R, BASE]], z), P([[R, BASE], [-R, BASE]], z + .13 * min(1., z))]), FLOORC[i] * 1.5)   # golden rim, thickness of the wall, threshold
             M = np.zeros((H, W), F); cv2.fillPoly(M, [np.round(P(b_, z + .13 * min(1., z)) * 8).astype(np.int32)], 1., cv2.LINE_AA, 3); M = M[..., None]; pic[:] = pic * (1 - M) + inner * M; inner = pic
-        if first: out[:] = inner; s.floor(out, d + DEPTH[first - 1] + .54, gx, gy + BASE / max(.4, d + DEPTH[first] - .3), FLOORC[first] * .85) if .75 < d + DEPTH[first] < 1.2 else None
+        if first: out[:] = inner
         k = s.level(s.rest, t, 1.)
         for c, i, sd in LAMPS:
             q = s.lamp_at(c, t); z = d + DEPTH[i]
-            if q and z > .3: on = s.level(s.lit[c], t); s.lamp(out, *q, on, max(k, s.level(s.swell[c], t)), "l" + c, gy + float(prof(np.array([sd * R]))[0]) / z + 4, name="lamp")
-    def floor(s, pic, z, gx, yb, col):
-        if yb > H: return
-        poly(pic, [[-20, yb], [W + 20, yb], [W + 20, H + 20], [-20, H + 20]], col)
-        for q in range(-12, 13): poly(pic, [[gx + q * 230 / z - 1, yb], [gx + q * 230 / z + 1, yb], [gx + q * 700 / z + 5, yb + 960 / z], [gx + q * 700 / z - 5, yb + 960 / z]], col * 1.5, .5)
-        poly(pic, [[-20, yb - 3], [W + 20, yb - 3], [W + 20, yb + 3], [-20, yb + 3]], BRONZE * .6, .8)
+            if q and z > .3: on = s.level(s.lit[c], t); s.lamp(out, *q, on, max(k, s.level(s.swell[c], t)) * ez((z - .3) / .3), "l" + c, gy + float(prof(np.array([sd * R]))[0]) / z + 4, name="lamp")
+    def floor(s, pic, z, gx, yb, col, a=1.):
+        if yb > H or a <= .01: return
+        poly(pic, [[-20, yb], [W + 20, yb], [W + 20, H + 20], [-20, H + 20]], col, a)
+        for q in range(-12, 13): poly(pic, [[gx + q * 230 / z - 1, yb], [gx + q * 230 / z + 1, yb], [gx + q * 700 / z + 5, yb + 960 / z], [gx + q * 700 / z - 5, yb + 960 / z]], col * 1.5, .5 * a)
+        poly(pic, [[-20, yb - 3], [W + 20, yb - 3], [W + 20, yb + 3], [-20, yb + 3]], BRONZE * .6, .8 * a)
     def night(s, out, z, gx, gy, t):
         """beyond the last arch: the same night, a low glow on the horizon"""
         y = (WD.Y - gy) * z; g = np.clip((y + 520) / 1000, 0, 1); c = WD.SKY * (.80 + .75 * g)[..., None] ; g_ = (.40 * np.exp(-((y - 330) / 170) ** 2) * (.45 + .55 * np.exp(-((WD.X[None] - gx) * z / 1500) ** 2)))[..., None]; c = c * (1 - g_) + AMB * .85 * g_; hl = 330 + 40 * np.sin((WD.X - gx) * z / 300 + 1); m = np.clip((y - hl[None]) / z + .5, 0, 1)[..., None]; c = c * (1 - m) + WD.MID * m; out[:] = c
@@ -141,5 +141,4 @@ class House:
         for sg in (-1, 1):
             a = np.arange(16) * math.pi / 8; k = np.where(np.arange(16) % 2, .62, 1); st = np.stack([sg * 800 + 78 * k * np.sin(a), -560 - 78 * k * np.cos(a)], 1); poly(out, P(st), BRONZE * .8, kk); poly(out, P((st - [sg * 800, -560]) * .72 + [sg * 800, -560]), C * 1.25, kk)
         poly(out, box(-1760, BASE, 1760, BASE + 60), C * 1.5, kk); poly(out, box(-1860, BASE + 60, 1860, BASE + 130), C * 1.15, kk)
-        if gy + (BASE + 130) / d < H and s.covers_ground(d, gx): poly(out, [[-20, gy + (BASE + 128) / d], [W + 20, gy + (BASE + 128) / d], [W + 20, H + 20], [-20, H + 20]], WD.NEAR)
-    def covers_ground(s, d, gx): return d < 2.6
+        if gy + (BASE + 130) / d < H: poly(out, [[-20, gy + (BASE + 128) / d], [W + 20, gy + (BASE + 128) / d], [W + 20, H + 20], [-20, H + 20]], WD.NEAR, float(np.clip((3. - d) / .7, 0, 1)))
