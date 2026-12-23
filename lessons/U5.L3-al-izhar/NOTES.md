@@ -103,3 +103,6 @@ The arc that joins the two letters in U5.L6 is not used here: joining would say 
 
 ## Images wished for
 None: everything new is drawn in code.
+
+## Second check of the Qur'an words (2026-12-23, asked by the coordinator)
+After merging `lessons`: every word of `quran.json` compared with `quran.py screen`: no difference; every coloured layer has the same letters as the word under it. The new stop of the engine for a wrong tanween does not fire. The stills do not change.
