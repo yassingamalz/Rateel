@@ -5,12 +5,6 @@ import places as PL, world as WD, focus as FO, mash as MA
 from kit import Stage, ez, cl, ribbon
 F = np.float32; W, H = WD.W, WD.H
 PL.Cam.slow = 1.5
-_drift = FO.drift
-def drift(out, at, t, under):
-    """petals and leaves pass only while the camera moves: over a text that stands still a petal looks like a vowel sign"""
-    a, b = at(t - .04), at(t + .04)
-    if abs(b[0] - a[0]) + abs(b[1] - a[1]) + abs(b[2] - a[2]) > 14: _drift(out, at, t, under)
-FO.drift = drift
 # Qur'an words: always from `curriculum/tools/quran.py screen <sura:aya>` (17:33, 92:3, 2:44, 2:25, 2:20, 88:12, 17:11, 84:19)
 Q = {k: v.split() for k, v in {"84:19": "لَتَرۡكَبُنَّ طَبَقًا عَن طَبَقٖ", "92:3": "وَمَا خَلَقَ ٱلذَّكَرَ وَٱلۡأُنثَىٰٓ", "88:12": "فِيهَا عَيۡنٞ جَارِيَةٞ"}.items()}
 BAYT = ("صِفْ ذَا ثَنَا كَمْ جَادَ شَخْصٌ قَدْ سَمَا", "دُمْ طَيِّبًا زِدْ فِي تُقًى ضَعْ ظَالِمَا"); L15 = "ص ذ ث ك ج ش ق س د ط ز ف ت ض ظ".split()
@@ -116,12 +110,16 @@ def setup(E):
         if abs(dx) < W + 300 and h < 1450: MA.wall(out, 1420 + dx, 3000 + dx, -330 + h); kiosk(out, t, dx, h); pot(out, 1530 + dx, 1000 + h, 150); WD_floor(out, 1420 + dx, 1000 + h)
     def last(out, t, dx):
         """our house again, whole, at home: the picture to remember"""
-        def f():
-            o = np.zeros((H, W, 3), F); MA.wall(o, 100, 860, 60); m = main(); draw_window(o, m, 480 - m.w / 2, 130, 1e3, [(0, "ص")], 1.); shed(o); a = np.zeros((H, W, 4), F); a[..., :3] = o; a[60:, 100:860, 3] = 1; cv2.rectangle(a, (100, 60), (860, 74), tuple(float(v) * .8 for v in WD.GOLD) + (1.,), -1)
-            for i in range(7): x = 100 + i * 760 / 7 + 16; p = [(x, 60), (x, 26), (x + 38, 0), (x + 76, 26), (x + 76, 60)]; cv2.fillPoly(a, [np.int32(p)], tuple(float(v) for v in MA.STONE) + (1.,), cv2.LINE_AA)
-            return cv2.resize(a[:1060, 90:870], None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA)
-        s = get("last", f); blit(out, s, 120 + dx, 1000 - s.shape[0])
-        k = ez((t - at("s16", "أَوَّلًا") + .3) / 1.) * (1 - ez((t - at("s16", "بَارَكَ") + .3) / .6)); L.ghunna(out, t, (290 + dx, 600), (560, 545), k, 1., wide=18, thick=3)
+        def f():   # drawn twice as large: a whole house, with cornice, battlements, door and foot; it goes on beyond the left edge of the screen
+            o = np.zeros((H, W, 3), F); MA.wall(o, 0, 1130, 60, rimL=False); m = main(); draw_window(o, m, 740 - m.w / 2, 170, 1e3, [(0, "ص")], 1.); shed(o); a = np.zeros((H, W, 4), F); a[..., :3] = o; a[60:, :1130, 3] = 1; c4 = lambda v, k=1.: tuple(float(q) * k for q in v) + (1.,)
+            for i_ in range(11): x = i_ * 103 + 8; cv2.fillPoly(a, [np.int32([(x, 62), (x, 26), (x + 43, 0), (x + 86, 26), (x + 86, 62)])], c4(MA.STONE, 1.15), cv2.LINE_AA)
+            cv2.rectangle(a, (0, 60), (1150, 78), c4(WD.GOLD, .75), -1); cv2.rectangle(a, (0, 78), (1142, 112), c4(MA.STONE2, .9), -1); cv2.rectangle(a, (0, 112), (1130, 116), c4(WD.GOLD, .5), -1); [cv2.fillPoly(a, [np.int32([(x, 84), (x + 11, 95), (x, 106), (x - 11, 95)])], c4(WD.GOLD, .55), cv2.LINE_AA) for x in range(30, 1130, 50)]; cv2.rectangle(a, (1124, 116), (1130, H), c4(WD.GOLD, .55), -1)
+            for w_, col in ((118, WD.CREAM * .72), (92, WD.NEAR * .55)): q = np.linspace(0, np.pi, 40); p = np.vstack([[(250 + w_, H)], np.stack([250 + w_ * np.cos(q), 700 - w_ * 1.25 * np.sin(q) ** .9], 1), [(250 - w_, H)]]); cv2.fillPoly(a, [np.int32(p)], c4(col), cv2.LINE_AA)
+            return cv2.resize(a[:, :1156], None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA)
+        s = get("last", f); blit(out, s, -70 + dx, 1000 - s.shape[0])
+        u = np.clip((WD.X - dx) / 1050, 0, 1); WD.fill(out, 988 + 110 * u * u * (3 - 2 * u), WD.NEAR * .92)   # its foot stands on a rise of the meadow
+        for n_, i_, x, hh, yb in (("trees", 4, 500, 130, 1012), ("trees", 4, 215, 90, 1010), ("garden", 2, 385, 110, 1020), ("garden", 3, 610, 90, 1016)): q = WD.tint(E, n_, i_, hh, WD.NEAR, .05); WD.put(out, q, x + dx - q.shape[1] / 2, yb - q.shape[0])
+        k = ez((t - at("s16", "أَوَّلًا") + .3) / 1.) * (1 - ez((t - at("s16", "بَارَكَ") + .3) / .6)); L.ghunna(out, t, (300 + dx, 600), (585, 545), k, 1., wide=18, thick=3)
     L.label("sad", "ص", 200)
     def WD_floor(out, x0, y0):
         a, b = int(max(0, x0 - 12)), int(max(0, min(H, y0)))
@@ -247,7 +245,7 @@ def setup(E):
         L.say(fg, "nosh2", 360, 130, win(t, at("s02", "عَارٍ") - .1, at("s03", "فِي") - .5), CREAM)
         e = at("s07", "الْقَافِ") + .6; L.say(fg, "nose", 1650, 230, win(t, at("s07", "غُنَّةٍ"), c["s08"] - .3, .5, .3), GOLD); L.say(fg, "mouth", 1650, 540, win(t, at("s07", "وَصُوَيْتٍ"), at("s07", "إِلَّا") - .1, .5, .3), CREAM); L.say(fg, "noqk", 1650, 540, win(t, e, c["s08"] - .3, .5, .3), CREAM)
         L.say(fg, "heavy", 1010, 170, win(t, at("s08", "مُفَخَّمًا"), c["s09"] - .3, .5, .3), GOLD); L.say(fg, "light", 1090, 690, win(t, at("s08", "وَمُرَقَّقًا"), c["s09"] - .3, .5, .3), GOLD)
-        L.say(fg, "sad", 660, 555, win(t, at("s16", "أَوَّلًا"), at("s16", "بَارَكَ") - .3)); L.say(fg, "nosh", 760, 500, win(t, t3 + .2, c["s14"] - .2, .5, .3), CREAM)
+        L.say(fg, "sad", 690, 555, win(t, at("s16", "أَوَّلًا"), at("s16", "بَارَكَ") - .3)); L.say(fg, "nosh", 760, 500, win(t, t3 + .2, c["s14"] - .2, .5, .3), CREAM)
         t_ = at("s14", "تَطْوِيلُ"); ext = 220 * ez((t - t_) / 1.1) * (1 - ez((t - t_ - 1.9) / .8))
         if ext > 4 and t < c["s15"]:
             u = np.linspace(0, 1, 60)

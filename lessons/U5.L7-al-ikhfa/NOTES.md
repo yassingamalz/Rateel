@@ -55,12 +55,12 @@ A dark wooden window at night; the noon is not there; an opening in the shape of
 | s14 | كاملة، في المرتبة الثانية | four openings one above the other, four threads: the second lights up |
 | | تطويل زمنها | the second thread grows too long, turns coral, goes back |
 | s15 | على أي هيئة يكون الفم | three small windows; the right one shines |
-| s16 | أولًا ... رابعًا | four stars; the window of the picture to remember lights up below |
+| s16 | أولًا ... رابعًا | four stars; the window of the picture to remember, on a whole house beside the garden, lights up below |
 | | بارك الله فيك | the stars are again the moon |
 
 ## The four tests of STORY-RULES
 - **Without sound:** the noon is in front of the window; it goes behind; its place is empty; the window lights up in the shape of the next letter; threads reach that letter. One understands "not seen, still there, already going towards the next". With qaf the shutter closes and only the upper light goes on.
-- **Take it away:** the empty opening before the letter (the mouth must be ready first), the shutter (qaf, kaf), the width of the threads (weight), the falling sukoon (sign) each carry one point of the book. The passing petals carried nothing and looked like vowel signs over the words: they now pass only while the camera moves.
+- **Take it away:** the empty opening before the letter (the mouth must be ready first), the shutter (qaf, kaf), the width of the threads (weight), the falling sukoon (sign) each carry one point of the book. The passing petals carried nothing and looked like vowel signs over the words: they now keep away from still words (engine).
 - **Right meaning:** the next letter stays outside, whole, without shadda: not a merging (U5.L4, U5.L5). The noon does not turn over (U5.L6). The threads of heavy and light ghunna have the same length: the weight changes, not the time. Point to confirm: see Doubts 1.
 - **Beauty after:** the windows are the explanation, not a decoration.
 
@@ -95,7 +95,7 @@ On screen some phrases are shorter than the voice (quiz questions, third line of
 ## Notes for the coordinator (engine)
 - Qur'an words on screen come from `quran.py screen` (since the merge of `lessons`, 2026-12-23); every one compared with it, tanween and sukoon looked at in the stills. `script.json` keeps the draft's encoding: it is for the voice, not for the pictures.
 - The Arabic comma «،» is drawn by the font as an ornament: no commas in texts on screen.
-- `FO.drift` (petals) passes over still texts and looks like a vowel sign; here it is switched off when the camera is still, from `lesson.py`.
+- Petals over still texts: solved in the engine (2026-12-23), the limit in `lesson.py` is removed.
 - Coming back to a place, things drawn close up are displaced by the slow drift: solved with `off=1.5 * seconds`.
 - `txt/`, `stills/`, `quiz.json` of new lessons are not covered by a `.gitignore`.
 
