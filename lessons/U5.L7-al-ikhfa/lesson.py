@@ -204,7 +204,7 @@ def setup(E):
     # seconds of the recording, read on its energy: the hidden noon sounds 4.78-5.62, 4.86-5.56, 3.45-4.22
     s9 = [(.45, 2.92), (2.93, 4.20), (4.21, 5.66), (5.67, 6.55)]; s10 = [(.40, 1.26), (1.27, 2.30), (2.31, 3.62), (3.63, 6.25)]; s12 = [(.56, 1.92), (1.93, 4.22), (4.23, 5.85)]
     V9 = L.verse(w9, 146, VX, 330, r9, .35, s9, fo(w9, [i_(w9[0]), i_(w9[1]), "<i>عَ</i>ن", i_(w9[3])], 4.78, 5.66) + fo(w9, [i_(w9[0]), i_(w9[1]), i_(w9[2]), "طَ<i>بَقٖ</i>"], 5.62, 6.5), (4.78, 5.62), until=c["s09"] + 1e3); V9_end = at("s10", "وَهٰذِهِ") - .3
-    V10 = L.verse(w10, 136, VX, 330, r10, .30, s10, fo(w10, [i_(w10[0]), i_(w10[1]), i_(w10[2]), "<i>وَٱلۡأُ</i>نثَ<i>ىٰٓ</i>"], 4.86, 5.9)); V12 = L.verse(w12, 170, VX, 330, r12, .45, s12, fo(w12, [i_(w12[0]), "<i>عَيۡ</i>نٞ", i_(w12[2])], 3.45, 4.22) + fo(w12, [i_(w12[0]), i_(w12[1]), "جَ<i>ارِيَةٞ</i>"], 4.22, 5.0), (3.45, 4.22))
+    V10 = L.verse(w10, 136, VX, 330, r10, .30, s10, fo(w10, [i_(w10[0]), i_(w10[1]), i_(w10[2]), "<i>وَٱلۡأُ</i>ن<i>ثَىٰٓ</i>"], 4.86, 5.56) + fo(w10, [i_(w10[0]), i_(w10[1]), i_(w10[2]), "<i>وَٱلۡأُن</i>ثَ<i>ىٰٓ</i>"], 5.56, 6.3)); V12 = L.verse(w12, 170, VX, 330, r12, .45, s12, fo(w12, [i_(w12[0]), "<i>عَيۡ</i>نٞ", i_(w12[2])], 3.45, 4.22) + fo(w12, [i_(w12[0]), i_(w12[1]), "جَ<i>ارِيَةٞ</i>"], 4.22, 5.0), (3.45, 4.22))
     L.verses[0] = (V9, r9, V9.end + 1.2)
     B += [(c["s09"] + .1, 1.6, None, dot("q9", 694, 700))]; M += [(c["s09"] + .4, 2., pl(L.stars([(694, 700, 30)]))), (at("s09", "سُورَةِ") - .5, 1.5, pl(V9)), (V9_end, 1.5, pl(V10)), (c["s11"] + .5, 1.8, pl(tx("فِي أَيِّ كَلِمَةٍ تُفَخَّمُ الْغُنَّةُ<q>؟</q>", 104, 960, 112))), (c["s12"] + .5, 1.8, pl(L.stars([(694, 700, 30)]))), (at("s12", "مُخْفًى") - .3, 1.5, pl(V12))]
     # s13: the sukoon falls; the two signs of the tanween move one after the other
@@ -257,6 +257,11 @@ def setup(E):
             for j in range(3): xx = 850 - ext * u; yy = KY[1] + (j - 1) * 13 * (1 - .3 * u) + 7 * np.sin(u * 5 - t * 3.2 + j * .9); cv2.fillPoly(fg, [ribbon((xx, yy), 5.5 * np.sin(np.pi * np.clip(u, .03, .97)) ** .5 + .3)], tuple(float(v) for v in CORAL) + (1.,), cv2.LINE_AA, 3)
         # the mark of the sukoon falls off the noon; the shadda comes near the next letter and does not stay
         if c["s13"] + 2.2 < t < t3 - .4: a_, x_, y_ = mark("نۡ", 420, 1120, 300); u = cl((t - t1 + .1) / .8); y_ += (930 - y_) * u * u; k_ = win(t, c["s13"] + 2.2, t3 - .9, .4, .5); q_ = ez((t - t1) / .5); E.put(fg, np.dstack([a_[..., None] * (GOLD * (1 - q_) + CREAM * q_) * k_, a_ * k_]), x_ - 150 * u, y_)
+        # 92:3: noon and tha are one body, the arc of the engine (centre to centre, 34 px) becomes a "V": here from the edge of one to the edge of the other, less deep
+        q0, q1, q2 = r10 + 4.86 - .30, r10 + 5.56 - .30, V10.end
+        if q0 < t < q2 + .5:
+            o = 1 - ez((t - q2) / .45); p = np.linspace(0, ez((t - q0) / (q1 - q0)), 60); xx = 1026 - 92 * p; yy = 468 + 34 * np.sin(p * np.pi) ** .8; col = tuple(float(v) * o for v in MINT) + (o,)
+            cv2.polylines(fg, [(np.stack([xx, yy], 1) * 8).astype(np.int32)], False, col, 7, cv2.LINE_AA, 3); cv2.circle(fg, (int(xx[-1]), int(yy[-1])), int(10 + 3 * np.sin(t * 14)), col, -1, cv2.LINE_AA)
         ts = at("s02", "عَارٍ")
         if ts - .5 < t < ts + 2.2: a_, x_, y_ = mark("صّ", 430, sx, sy); k_ = win(t, ts - .4, ts + 1.1, .5, .7) * .9; E.put(fg, np.dstack([a_[..., None] * CORAL * k_, a_ * k_]), x_, y_ - 50 * (1 - ez((t - ts + .4) / .6)))
         for i in range(4): L.say(fg, f"d{i}", 1560 - LN[i] - 130 - (ext if i == 1 else 0), KY[i] - 6, win(t, t14 + .3 + .2 * i, c["s15"] - .3, .5, .3), GOLD if i == 1 else CREAM * .8)
