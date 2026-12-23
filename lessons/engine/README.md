@@ -36,6 +36,9 @@ Several `still` commands can run together (4 cores). `txt/`, `stills/`, `clips/`
 5. **Signs** already there: `L.ghunna(out, t, from, to, ...)`, `L.level(i)`, `L.lips(gap)`, `L.verse(...)`, `L.think(...)`, `L.closing(...)`, `L.spin` (only for noon that becomes meem). Do not draw another version of them.
 
 ## Good to know
+- **Qur'an words for the pictures: `python3 lessons/curriculum/tools/quran.py screen <sura:aya>`**, never `words` nor the examples in `curriculum/content` (found by the U5.L4 session, checked 2026-12-23). Both are the text of quran.com, but `words` has another encoding: our font draws its following tanween with a small meem, **the sign of the iqlab**, and its sukoon as a small circle. With `screen`: tanween before a throat letter = stacked, before idgham / ikhfa = following, before ba = one vowel and the small meem, sukoon = head of a kha. The engine stops at a wrong tanween; the sukoon is for your eyes: in every Qur'an word and wherever the *sign* is taught it must be «ۡ» (U+06E1).
+- No «،» in the texts on screen: the font draws an ornament.
+- The font has no «ں»; an isolated «ي» comes out without dots: write «يـ».
 - Texts of Tx are measured at rest; `L.say` labels are for lines that uncover from right to left. Clouds avoid Tx texts by themselves; for labels add `L.boxes.append((t0, t1, x0, y0, x1, y1))`.
 - `L.answers(step, [(x, y, rx, ry)...])` writes `quiz.json`; answers in the order a, b, c from right to left.
 - Going back with `off=`: everything placed in that place moves by `off * .85`.
