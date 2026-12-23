@@ -2,6 +2,7 @@
 """Quran helper (quran.com API v4, cached in lessons-video/quran/cache.json).
 
   quran.py words <surah:ayah>     -> "pos<TAB>uthmani word" lines
+  quran.py screen <surah:ayah>    -> the same words in the encoding of lessons/fonts/hafs.woff2 (quran.com text_qpc_hafs): USE THIS for every picture
   quran.py segments <surah:ayah>  -> al-Husary Muallim (recitation 12) word segments [pos, start_ms, end_ms]
 """
 import json, os, sys, urllib.request
@@ -33,6 +34,11 @@ def _get(url):
     return data
 
 
+def screen(key):
+    d = _get(f'{API}/verses/by_key/{key}?words=true&word_fields=text_qpc_hafs')
+    return [(w['position'], w['text_qpc_hafs']) for w in d['verse']['words'] if w['char_type_name'] == 'word']
+
+
 def words(key):
     d = _get(f'{API}/verses/by_key/{key}?words=true&word_fields=text_uthmani&fields=text_uthmani')
     v = d['verse']
@@ -51,6 +57,9 @@ if __name__ == '__main__':
     if cmd == 'words':
         ws, v = words(key)
         for p, w in ws:
+            print(f'{p}\t{w}')
+    elif cmd == 'screen':
+        for p, w in screen(key):
             print(f'{p}\t{w}')
     elif cmd == 'segments':
         segs, url = segments(key)
