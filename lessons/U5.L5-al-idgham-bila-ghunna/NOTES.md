@@ -125,4 +125,6 @@ None: wall, gates and street are drawn in `gate.py`; domes, palms, lanterns and 
 7. Sound (`snd.py`: whole track without the pictures, in 20 s; missing voice files left silent): night bed under the whole lesson, breath on every change and camera move, chime on the answers and on the points of the summary (engine); the gates: a soft thud when a gate shuts, a breath when it opens, taken from the movement of the gates themselves (`lesson.py`, end of `setup`), so they follow the new voice times. Result with 13 voices of 17: peak below -1 dB, no silent second.
 8. Only whole videos (25 frames a second, all the sound) go to the owner (2026-12-23); the light preview is for us.
 
-**Next:** `review/` from the preview, tell the coordinator; then wait for the turn of the voice (9 requests, pro).
+9. `review/`: 4 sheets, one frame a second of the preview (4:21, estimated times for s07, s09, s14 x, s15), all looked at: no new fault.
+
+**Next:** wait for the turn of the voice (9 requests, pro).
