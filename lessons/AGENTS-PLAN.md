@@ -70,7 +70,7 @@ Neighbours must also *differ in meaning*: clear (U5.L3) = whole and apart; merge
 | Wave | Lessons | State |
 |---|---|---|
 | 0 | shared engine `engine/` | done 2026-12-23: same pictures as U5.L6 on 32 frames; voice, word times, al-Husary and quran.com tried and working |
-| 1 | U5.L1 U5.L2 U5.L3 U5.L4 U5.L5 U5.L7 | phase 1 (stories and stills), started 2026-12-23 |
+| 1 | U5.L1 U5.L2 U5.L3 U5.L4 U5.L5 U5.L7 | phase 1 done 2026-12-23: six stories reviewed by the coordinator and shown on one page (claude.ai artifact 75VHy7vqcjtvVDMDXHwpHz, answers in its db `answers/L1`…`L7`, made with `tools/story-page/`). **Waiting for the owner's yes, lesson by lesson; no video before** |
 
 Sessions of wave 1 (branch = `lesson/` + folder name):
 | Lesson | Folder | Session |
