@@ -1,5 +1,5 @@
 # U5.L3 «الإِظْهَارُ الْحَلْقِيُّ»: story and video (2026-12-23)
-State: story approved by the owner; whole lesson built on real word times; light silent preview made. **No final render yet**: it waits for the coordinator (one voice for the whole lesson, see "Voice").
+State: story approved by the owner; whole lesson built on real word times; whole video with sound made. Still to do: 6 pieces of voice with the pro model (owner's choice: one voice, see "Voice").
 
 ## The rule in one sentence
 Before one of the six letters of the throat (ء هـ ع ح غ خ) the noon with sukoon, or the tanween, is said clear and whole from its own place; then the next letter
@@ -110,7 +110,10 @@ In 2:62 and 17:51 he does not stop after the words on screen: the cut goes on to
 - After the coordinator's look: verse 17:51 smaller (130) and further left, clear of the book of the shaykh.
 - Silent preview, 2690 frames = 269 s, seen at one frame a second: `review/sheet-1..4.jpg` (the number is the second).
 - Not listened to by the session: pronunciation, timbre and the cuts of the recitation are for the owner's ear.
-- To do after the final render: number of frames, loudest point below -1 dB.
+- **Whole video with sound** (`out/final.mp4`, not in git): 6727 frames at 25/s = 269.1 s, 1920x1080, 38 MB. Every frame compared with the one before: no isolated jump. `review/sheet-1..4.jpg` now come from it.
+- Sound: true peak -1.7 dB, -17.3 LUFS; every piece of voice and recitation between -19.5 and -22 dB, the night at -50 to -48 dB, no gap (the joints of the night every 40 s now overlap).
+- Sounds: a soft bell for every light that is lit, a breath of air for the cloud, the Mushaf, the threads and the camera; none over the recitation.
+- When the 6 flash pieces are redone: the lengths change, so everything after 98 s moves; the clips before s07-x (about c0-c12) stay good.
 
 ## Limits found in the engine (solved here, engine not touched)
 - `L.ghunna` closes the three threads in a point: a short ghunna looks like a leaf. Here `short()` draws the first half of longer threads.
