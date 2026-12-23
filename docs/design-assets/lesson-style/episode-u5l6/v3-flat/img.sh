@@ -1,0 +1,7 @@
+#!/bin/bash
+# img.sh <id> "<elements>" [base]
+id=$1; mkdir -p w/$id; cp ref/flat.png ref/style.jpg w/$id/; R="-i flat.png -i style.jpg"; [ -n "$3" ] && cp img/$3.png w/$id/base.png && R="$R -i base.png"; cd w/$id
+STY="Style: modern anime background-art elements with a flat design base: clean simple silhouettes like the attached flat.png, but NOT too flat: anime CEL SHADING with 4 or 5 clear tones per element, crisp hard-edged light and shadow shapes, cool moonlight from the upper left with a thin light rim, a few well-chosen details, warm lantern and window light. Colour world of style.jpg: night greens and teal, cream #F6EBCB, warm gold #FFD77A for lights, small touches of soft rose. NO outlines, NO 3D render, NO bevel, NO texture, not realistic. Elegant, calm, Islamic world. ABSOLUTELY NO text, letters, numbers, logos."
+BG="Everything on a perfectly flat uniform pure magenta #FF00FF background, no magenta or pink in the elements, no ground, no cast shadows or glow on the background."
+for n in 1 2 3; do timeout 540 codex exec --skip-git-repo-check -s workspace-write "Generate an image using your built-in image generation tool. $2 $BG $STY Landscape 16:9, highest resolution available. Save the PNG in the current directory as $id.png. Do not write code to draw it." $R </dev/null >log 2>&1; [ -f $id.png ] && break; done
+[ -f $id.png ] && cp $id.png ../../img/ && echo ok $id || echo FAIL $id

@@ -112,10 +112,10 @@ def setup(E):
         if r["s05"] - .3 < t: V.light(out, t)
         gg = ez((t - hz) / .5) * (1 - ez((t - s3) / .5))   # "hidden, with ghunna": soft rings leave the meem
         if gg > .01:
-            for j in range(3): p = ((t - hz) * .7 + j / 3) % 1; x, y = E._g[1][::4, ::4], E._g[0][::4, ::4]; d = np.hypot(x - 1230, y - 420); out += cv2.resize((np.abs(d - 150 - 330 * p) < 5).astype(F), (E.W, E.H))[..., None] * F((.30, .55, .62)) * gg * (1 - p) * .8
+            for j in range(3): p = ((t - hz) * .7 + j / 3) % 1; d = np.hypot(E._g[1] - 1230, E._g[0] - 420); out += np.clip(3.2 - np.abs(d - 150 - 330 * p), 0, 1)[..., None] * F((.30, .55, .62)) * gg * (1 - p) * .8
         g = ez((t - k4 - .4) / .5) * (1 - ez((t - e4) / .5))   # ghunna: the hidden meem sounds from inside the shell
         if g > .01:
-            for j in range(3): p = ((t - k4) * .8 + j / 3) % 1; x, y = E._g[1][::4, ::4], E._g[0][::4, ::4]; d = np.hypot(x - 1240, y - 490); out += cv2.resize((np.abs(d - 150 - 400 * p) < 5).astype(F), (E.W, E.H))[..., None] * F((.30, .55, .62)) * g * .8 * (1 - p)
+            for j in range(3): p = ((t - k4) * .8 + j / 3) % 1; d = np.hypot(E._g[1] - 1240, E._g[0] - 490); out += np.clip(3.2 - np.abs(d - 150 - 400 * p), 0, 1)[..., None] * F((.30, .55, .62)) * g * .8 * (1 - p)
     def under(fg, t):
         if r["s05"] < t: V.under(fg, t)
     AU.append((0, "audio/night.wav", "0.8", (0, c3 + .6))); AU += [(c3 + .3 + i * 20, "audio/water.wav", "0.7", (0, min(20, c5 + 1 - c3 - .3 - i * 20))) for i in range(3) if c5 + 1 - c3 - .3 - i * 20 > 1]; 

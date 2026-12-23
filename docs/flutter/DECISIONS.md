@@ -601,3 +601,5 @@ Newest entries at the bottom. Status: ✅ decided by the owner · 🟡 proposed,
 | 2026-12-23 | **Letters are always flat**, matching the drawn world: solid colour, no relief, thickness or 3D (owner) | ✅ |
 | 2026-12-23 | **A letter's morph must carry the meaning of what is being told**, not only change shape (owner) | ✅ |
 | 2026-12-23 | **U5.L6 v3 sample (s01-s05) made** with the two rules above; table voice → shape in `docs/design-assets/lesson-style/episode-u5l6/v3/README.md` | 🟡 |
+| 2026-12-23 | **U5.L6 v3 in two videos to compare** (owner): A = painted world, elements close to the environment; B = flat environment and flat elements. Same morph mechanism, to be consolidated; letters flat in both, never 3D | ✅ |
+| 2026-12-23 | **Flat elements are "flat, but not too flat"**: they keep a sense of anime (owner); done with hard-edged light and shadow and a thin rim | ✅ |
