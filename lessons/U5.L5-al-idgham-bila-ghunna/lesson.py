@@ -3,7 +3,7 @@ Gold = the noon and its ghunna; cream = the letter; when a gate shuts all the go
 import math, numpy as np, cv2
 import gate as G, world as WD
 from kit import Stage, ez, cl
-F = np.float32; B0 = G.BASE
+F = np.float32; B0 = G.BASE; W, H = WD.W, WD.H
 def keys(v0, *k):
     """a value that changes: (second, how long, new value)"""
     def f(t):
@@ -15,8 +15,8 @@ def setup(E):
     L = Stage(E, drift=.6, rest=0.); at, tx, pl, S, M, B, C, X = L.at, L.tx, L.pl, L.S, L.M, L.B, L.C, L.X; GOLD, CREAM, MINT, CORAL = L.GOLD, L.CREAM, L.MINT, L.CORAL
     # ------------------------------------------------------------ the clock
     L.nar("s01", 1.8, 1.6); L.nar("s02", .8, 1.2); L.nar("s03", .9, 1.3); L.nar("s04", 2.6, 4.6); L.nar("s05", 2.4, 2.6)
-    L.nar("s06", .9, .5); r6 = L.recite("s06", "018002", 0., 7., .9); L.nar("s07", .5, .5); r7 = L.recite("s07", "054027", 0., 8., .9)
-    L.nar("s08", .9, .5); r8 = L.recite("s08", "002147", 0., 5., .9); L.nar("s09", .5, .5); r9 = L.recite("s09", "002173", 0., 7., .9)
+    L.nar("s06", .9, .5); r6 = L.recite("s06", "018002", 3.5, 20.45, .9); L.nar("s07", .5, .5); r7 = L.recite("s07", "054027", .38, 12.5, .9)
+    L.nar("s08", .9, .5); r8 = L.recite("s08", "002147", 1.97, 10.6, .9); L.nar("s09", .5, .5); r9 = L.recite("s09", "002173", 37.85, 44.5, .9)
     a10, b10 = L.quiz("s10"); L.nar("s11", .9, 1.4); L.nar("s12", .9, 1.2); L.nar("s13", .9, 1.6); a14, b14 = L.quiz("s14"); L.nar("s15", .9, 4.4)
     c = {k: S[k] - .1 for k in S}
     # ------------------------------------------------------------ the way: along the wall, from gate to gate
@@ -68,7 +68,7 @@ def setup(E):
     L.behind.append(behind); thread = lambda f: L.behind.append(f)
     # ------------------------------------------------------------ s01: the moon becomes the light in a gateway
     w1, h1 = 380, 455; t1 = at("s01", "وَسَهْلًا"); tz = at("s01", "غُنَّةٍ") + 1.2
-    g1 = gate("city", 960, w1, h1, "lam", keys(0., (t1 - .9, 1.7, 1.), (tz, 1.3, 0.)), keys(0., (t1 + .5, 1., 1.), (tz + .2, 1.1, 0.)))
+    g1 = gate("city", 960, w1, h1, "lam", keys(0., (t1 - .9, 1.7, 1.), (tz - .4, 1.9, 0.)), keys(0., (t1 + .5, 1., 1.), (tz + .2, 1.1, 0.)))
     ax, ay = G.arch("lam", w1 * .52, h1 * .60); lane = L.poly(lambda t: [np.stack([960 + ax, B0 - h1 * .10 - ay], 1)])
     M += [(0, 0, pl(L.moon(960, 165, 105))), (t1 - .3, 1.8, pl(lane)), (at("s01", "الإِدْغَامِ") - .6, 1.3, pl(tx("الإِدْغَامُ", 220, 960, 135))), (at("s01", "بِغَيْرِ") - .5, 1.1, pl(tx("الإِدْغَامُ بِغَيْرِ غُنَّةٍ", 170, 960, 135)))]
     # ------------------------------------------------------------ s02: six letters; two of them have a gate of their own
@@ -84,32 +84,45 @@ def setup(E):
     M += [(at("s03", "النُّونُ") - .6, 1.3, pl(tx("نۡ", 310, 960, 490, GOLD)))]; X += [(at("s03", "التَّنْوِينُ") - .4, 1.2, pl(tx("ـٌ", 290, 960, 770, GOLD)), L.MM)]
     # ------------------------------------------------------------ s04: the noon goes in, the gate shuts (the picture to remember)
     P4 = "city4"; n4, l4, m4, e4 = at("s04", "النُّونُ"), at("s04", "لَامًا"), at("s04", "مُشَدَّدٌ"), at("s04", "غُنَّةٍ"); x4 = 600
-    g4 = gate(P4, x4, 480, 660, "lam", keys(1., (l4 + 1.1, 1.5, 0.)), keys(1., (l4 + 1.3, 1.4, 0.)), keys(1., (e4 - .5, .8, 0.)), side=.36, up=.22)
+    g4 = gate(P4, x4, 480, 660, "lam", keys(1., (l4 + .9, 2.2, 0.)), keys(1., (l4 + 1.2, 1.9, 0.)), keys(1., (e4 - .5, .8, 0.)), side=.36, up=.22)
     B += [(c["s04"] + .4, 2.0, pl(on("ل", 300, P4, x4, g4.y, mid=1))), (m4 - .45, .8, pl(on("لّ", 310, P4, x4, g4.y, mid=1)))]
     X += [(c["s04"] - 1.1, 1., None, L.MM)]; M += [(c["s04"] + .4, 2.1, pl(tx("نۡ", 440, 1480, 560, GOLD))), (l4 - .1, 1.4, None, L.BB)]
     def go(out, fg, t):   # the threads arrive with the noon and go in after it
-        q = ez((t - l4 - .2) / 1.5); L.ghunna(out, t, (1340 - 640 * q, 640), (750 - 60 * q, 650 + 10 * q), ez((t - c["s04"] - 2.6) / .5) * (1 - ez((t - l4 - 1.3) / .4)), cl((t - c["s04"] - 2.6) / .9), 34, 5.2, 16)
+        q = ez((t - l4 - .2) / 1.5); L.ghunna(out, t, (1340 - 640 * q, 640), (750 - 60 * q, 650 + 10 * q), ez((t - c["s04"] - 2.6) / .5) * (1 - ez((t - l4 - .85) / .5)), cl((t - c["s04"] - 2.6) / .9), 34 * (1 - .8 * q), 5.2, 16 * (1 - .9 * q))
     thread(go); dark.append((e4 - .3, c["s05"] - .2, .30)); z4 = L.n0["s04"] + L.dur("s04") + .5
     note("w4a", "مِّن لَّدُنۡهُ", 165, P4, 1420, 440, z4, c["s05"] + 3); note("w4b", "مِلَّدُنۡهُ", 165, P4, 1420, 785, z4 + 1.5, c["s05"] + 3); note("w4c", "تُقْرَأُ", 84, P4, 1420, 610, z4 + 1.1, c["s05"] + 3, L.SOFT, .5)
     # ------------------------------------------------------------ s05: the tanween, and a gate in the middle of the word
     P5 = "city5"; u5 = at("s05", "التَّنْوِينُ"); r5, m5, w5 = at("s05", "رَاءً"), at("s05", "مُشَدَّدَةً"), at("s05", "مُدْغَمَتَانِ"); y5 = 640
-    g5 = gate(P5, 960, 430, 610, "ra", keys(1., (r5 + .9, 1.4, 0.)), keys(1., (r5 + 1.1, 1.3, 0.)), keys(1., (w5 - .5, .8, 0.)), side=.32, up=.40)
-    j5 = c["s05"] + .05; M += [(j5, 0, pl(on("غَفُورٞ", 290, P5, 1610, y5))), (u5, 1.1, pl(on("غَفُورُ", 290, P5, 1610, y5)))]; C += [(j5, 0, pl(on("رَ", 310, P5, 960, y5))), (m5 + .1, .8, pl(on("رَّ", 310, P5, 960, y5)))]
+    g5 = gate(P5, 960, 430, 610, "ra", keys(1., (r5 + .5, 2., 0.)), keys(1., (r5 + .8, 1.7, 0.)), keys(1., (w5 - .5, .8, 0.)), side=.32, up=.40)
+    j5 = c["s05"] + .05; M += [(j5, 0, pl(on("غَفُورٞ", 290, P5, 1610, y5))), (u5, 1.1, pl(on("غَفُورُ", 290, P5, 1610, y5)))]; C += [(j5, 0, pl(on("رَ", 310, P5, 960, y5))), (m5 + .95, .8, pl(on("رَّ", 310, P5, 960, y5)))]
     note("w5", "حِيمٌ", 290, P5, 310, y5, j5, c["s06"] + 3, wipe=0); X += [(u5, 1.2, pl(tx("نۡ", 200, 1610, 362, GOLD)), L.MM), (r5 - .3, 1.3, None, L.CC)]; dark.append((w5 - .3, c["s06"] - .2, .30))
-    def go5(out, fg, t): q = ez((t - r5) / 1.3); L.ghunna(out, t, (1530 - 470 * q, 370 + 200 * q), (1110 - 100 * q, 520 + 80 * q), ez((t - u5 - 1.2) / .4) * (1 - ez((t - r5 - .9) / .4)), cl((t - u5 - 1.2) / .7), 26, 4.6, 12)
+    def go5(out, fg, t): q = ez((t - r5) / 1.3); L.ghunna(out, t, (1530 - 470 * q, 370 + 200 * q), (1110 - 100 * q, 520 + 80 * q), ez((t - u5 - 1.2) / .4) * (1 - ez((t - r5 - .55) / .5)), cl((t - u5 - 1.2) / .7), 26 * (1 - .8 * q), 4.6, 12 * (1 - .9 * q))
     thread(go5)
-    note("w5r", "تُقْرَأُ", 90, P5, 1610, 365, m5 + 1., c["s06"] + 3, L.SOFT, .5)   # how it is read (book p. 282), not the writing of the Mushaf
+    note("w5r", "تُقْرَأُ", 90, P5, 1610, 365, m5 + 1.7, c["s06"] + 3, L.SOFT, .5)   # how it is read (book p. 282), not the writing of the Mushaf
     # ------------------------------------------------------------ s06-s09: the shaykh against the wall, by the two small gates
-    def recital(st, place, words, r, dur, focus, size, x, gx, shut):
-        seg = L.even(words, .2, dur); i = focus[0][1]; f = [(h, seg[j][0] + (seg[j][1] - seg[j][0]) * q, seg[j][1]) for h, j, q in focus]
-        v = L.verse(words, size, x, 300, r, 0., seg, f, (f[0][1], f[1][1] + .4)); L.quiet(at(st, "سُورَةِ"), S[nxt[st]] - .3, x, 310, 640, 210, .42); shut.append(r + f[1][1]); return v
+    def motes(t0, t1, x):
+        """while the recitation goes on after the words of the lesson: small warm lights rise slowly from the Mushaf, between the shaykh and the words"""
+        P = [(t0 + i * .62, x + 52 * math.sin(i * 2.4), 6.5 + 1.5 * math.sin(i * 1.7), 7 + 3 * ((i * 5) % 3)) for i in range(max(0, int((t1 - t0) / .62)))]
+        def f(out, fg, t):
+            if not t0 < t < t1 + 1.6: return
+            m = np.zeros((H, W), F)
+            for a, xx, d, R in P:
+                u = (t - a) / d
+                if not 0 < u < 1: continue
+                px, py = xx + 16 * math.sin(t * .9 + a * 3), 610 - 300 * u; k = ez(u / .2) * (1 - ez((u - .6) / .4)) * (.75 + .25 * math.sin(t * 2.1 + a)); X0, Y0 = int(px) - 60, int(py) - 60; yy, xq = np.mgrid[Y0:Y0 + 120, X0:X0 + 120]; r2 = (xq - px) ** 2 + (yy - py) ** 2; m[Y0:Y0 + 120, X0:X0 + 120] += (np.exp(-r2 / (R * .55) ** 2) * .9 + np.exp(-r2 / (R * 2.4) ** 2) * .28).astype(F) * k
+            WD.lit_(out, m * (1 - ez((t - t1) / 1.4)))
+        L.behind.append(f)
+    def recital(st, place, words, r, cuts, focus, size, x, gx, shut):
+        seg = [(a, b - .01) for a, b in zip(cuts, cuts[1:])]; off = cuts[0]   # seconds in the file of al-Husary, one cut for every beginning of a word
+        f = [(h, seg[j][0] + (seg[j][1] - seg[j][0]) * q, seg[j][1]) for h, j, q in focus]
+        v = L.verse(words, size, x, 300, r, off, seg, f, (f[0][1], f[1][1] + .4)); L.quiet(at(st, "سُورَةِ"), S[nxt[st]] - .3, x, 310, 640, 210, .42); shut.append(r + f[1][1] - off); motes(r + f[1][2] - off + .4, S[nxt[st]] - 1.6, 1262 if x < 960 else 658); return v
     nxt = dict(s06="s07", s07="s08", s08="s09", s09="s10"); sh6, sh8 = [], []
     p6 = L.shaykh("city6", 1520, 690, page=(c["s06"] + 1.6, c["s08"])); p8 = L.shaykh("city7", 400, 690, flip=True, page=(c["s08"] + 1.6, c["s10"]))
-    V6 = recital("s06", "city6", ["بَأۡسٗا", "شَدِيدٗا", "مِّن", "لَّدُنۡهُ"], r6, 6.6, [("<w><i>بَأۡسٗا</i></w> <w><i>شَدِيدٗا</i></w> <w><i>مِّ</i>ن</w> <w>لَّ<i>دُنۡهُ</i></w>", 2, .4), ("<w><i>بَأۡسٗا</i></w> <w><i>شَدِيدٗا</i></w> <w><i>مِّن</i></w> <w>لَّ<i>دُنۡهُ</i></w>", 3, 0.)], 150, 610, 610, sh6)
-    V7 = recital("s07", "city6", ["إِنَّا", "مُرۡسِلُواْ", "ٱلنَّاقَةِ", "فِتۡنَةٗ", "لَّهُمۡ"], r7, 7.6, [("<w><i>إِنَّا</i></w> <w><i>مُرۡسِلُواْ</i></w> <w><i>ٱلنَّاقَةِ</i></w> <w><i>فِتۡنَ</i>ةٗ</w> <w><i>لَّهُمۡ</i></w>", 3, .5), ("<w><i>إِنَّا</i></w> <w><i>مُرۡسِلُواْ</i></w> <w><i>ٱلنَّاقَةِ</i></w> <w><i>فِتۡنَةٗ</i></w> <w>لَّ<i>هُمۡ</i></w>", 4, 0.)], 130, 610, 610, sh6)
-    V8 = recital("s08", "city7", ["ٱلۡحَقُّ", "مِن", "رَّبِّكَ"], r8, 4.6, [("<w><i>ٱلۡحَقُّ</i></w> <w><i>مِ</i>ن</w> <w><i>رَّبِّكَ</i></w>", 1, .4), ("<w><i>ٱلۡحَقُّ</i></w> <w><i>مِن</i></w> <w>رَّ<i>بِّكَ</i></w>", 2, 0.)], 160, 1290, 1290, sh8)
-    V9 = recital("s09", "city7", ["إِنَّ", "ٱللَّهَ", "غَفُورٞ", "رَّحِيمٌ"], r9, 6.6, [("<w><i>إِنَّ</i></w> <w><i>ٱللَّهَ</i></w> <w><i>غَفُو</i>رٞ</w> <w><i>رَّحِيمٌ</i></w>", 2, .5), ("<w><i>إِنَّ</i></w> <w><i>ٱللَّهَ</i></w> <w><i>غَفُورٞ</i></w> <w>رَّ<i>حِيمٌ</i></w>", 3, 0.)], 160, 1290, 1290, sh8)
-    for place, x, kind, sh, st in (("city6", 610, "lam", sh6, "s07"), ("city7", 1290, "ra", sh8, "s09")): f = keys(1., (sh[0], 1.1, 0.), (S[st] + .2, 1.2, 1.), (sh[1], 1.1, 0.)); gate(place, x, 220, 300, kind, f, side=.30, up=.20, lit=False)
+    V6 = recital("s06", "city6", ["بَأۡسٗا", "شَدِيدٗا", "مِّن", "لَّدُنۡهُ"], r6, (3.5, 4.2, 5.9, 6.75, 7.8), [("<w><i>بَأۡسٗا</i></w> <w><i>شَدِيدٗا</i></w> <w><i>مِّ</i>ن</w> <w>لَّ<i>دُنۡهُ</i></w>", 2, .4), ("<w><i>بَأۡسٗا</i></w> <w><i>شَدِيدٗا</i></w> <w><i>مِّن</i></w> <w>لَّ<i>دُنۡهُ</i></w>", 3, 0.)], 150, 610, 610, sh6)
+    V7 = recital("s07", "city6", ["إِنَّا", "مُرۡسِلُواْ", "ٱلنَّاقَةِ", "فِتۡنَةٗ", "لَّهُمۡ"], r7, (.38, 2.12, 3.5, 5.5, 6.88, 8.22), [("<w><i>إِنَّا</i></w> <w><i>مُرۡسِلُواْ</i></w> <w><i>ٱلنَّاقَةِ</i></w> <w><i>فِتۡنَ</i>ةٗ</w> <w><i>لَّهُمۡ</i></w>", 3, .5), ("<w><i>إِنَّا</i></w> <w><i>مُرۡسِلُواْ</i></w> <w><i>ٱلنَّاقَةِ</i></w> <w><i>فِتۡنَةٗ</i></w> <w>لَّ<i>هُمۡ</i></w>", 4, 0.)], 130, 610, 610, sh6)
+    V8 = recital("s08", "city7", ["ٱلۡحَقُّ", "مِن", "رَّبِّكَ"], r8, (1.97, 3., 3.3, 4.5), [("<w><i>ٱلۡحَقُّ</i></w> <w><i>مِ</i>ن</w> <w><i>رَّبِّكَ</i></w>", 1, .4), ("<w><i>ٱلۡحَقُّ</i></w> <w><i>مِن</i></w> <w>رَّ<i>بِّكَ</i></w>", 2, 0.)], 160, 1290, 1290, sh8)
+    V9 = recital("s09", "city7", ["إِنَّ", "ٱللَّهَ", "غَفُورٞ", "رَّحِيمٌ"], r9, (37.85, 39.2, 40.65, 41.75, 44.4), [("<w><i>إِنَّ</i></w> <w><i>ٱللَّهَ</i></w> <w><i>غَفُو</i>رٞ</w> <w><i>رَّحِيمٌ</i></w>", 2, .5), ("<w><i>إِنَّ</i></w> <w><i>ٱللَّهَ</i></w> <w><i>غَفُورٞ</i></w> <w>رَّ<i>حِيمٌ</i></w>", 3, 0.)], 160, 1290, 1290, sh8)
+    for place, x, kind, sh, st in (("city6", 610, "lam", sh6, "s07"), ("city7", 1290, "ra", sh8, "s09")): f = keys(1., (sh[0] - .45, 1.7, 0.), (S[st] + .2, 1.5, 1.), (sh[1] - .45, 1.7, 0.)); gate(place, x, 220, 300, kind, f, side=.30, up=.20, lit=False)
     M += [(c["s06"] + .2, 2., pl(L.stars([(*p6, 30)]))), (c["s08"] + .2, 2., pl(L.stars([(*p8, 30)])))]
     M += [(at("s06", "سُورَةِ") - .5, 1.5, pl(V6)), (at("s07", "سُورَةِ") - .5, 1.3, pl(V7)), (at("s08", "سُورَةِ") - .5, 1.5, pl(V8)), (at("s09", "سُورَةِ") - .5, 1.3, pl(V9))]
     # ------------------------------------------------------------ s10: three gates; the right one shuts and goes dark
@@ -117,23 +130,23 @@ def setup(E):
     ty = at("s10", "بِغُنَّةٍ", "x") - .3
     M += [(q8, 2., pl(tx("فِي أَيِّ مِثَالٍ إِدْغَامٌ بِلَا غُنَّةٍ<q>؟</q>", 103, 960, 111)))]; L.answers("s10", [(x, 640, 250, 320) for x, *_ in ask])
     for i, (x, h, kind) in enumerate(ask):
-        right = i == 1; g = gate(P8, x, 300, 395, kind, keys(.0, (q8 + 1.5 + .25 * i, 1.2, 1.), *([(z8 + .5, 1.2, 0.)] if right else [(ty - .4, 1.1, 0.)] if i == 0 else [])), keys(0., (q8 + 1.5 + .25 * i, 1.2, 1.), *([(z8 + .5, 1.2, 0.)] if right else [(ty - .4, 1.1, 0.)] if i == 0 else [(at("s10", "يُظْهَرُ", "x") - .9, .9, .35)])), side=.27, up=.20, lit=False)
+        right = i == 1; g = gate(P8, x, 300, 395, kind, keys(.0, (q8 + 1.5 + .25 * i, 1.2, 1.), *([(z8 + .2, 1.8, 0.)] if right else [(ty - .8, 1.7, 0.)] if i == 0 else [])), keys(0., (q8 + 1.5 + .25 * i, 1.2, 1.), *([(z8 + .2, 1.8, 0.)] if right else [(ty - .8, 1.7, 0.)] if i == 0 else [(at("s10", "يُظْهَرُ", "x") - .9, .9, .35)])), side=.27, up=.20, lit=False)
         note(f"q8{i}", h, 130, P8, x, 322, q8 + 1.7 + .25 * i, d8, (lambda t: CREAM + (MINT - CREAM) * ez((t - z8) / .5)) if right else CREAM, .8, None if right else z8)
-        if right: note("d8b", "لَّ", 158, P8, x, g.y, z8 + 1., d8, MINT, .7, mid=True)
+        if right: note("d8b", "لَّ", 158, P8, x, g.y, z8 + 1.25, d8, MINT, .7, mid=True)
         if i == 0: note("d8a", "يَـ", 190, P8, x, g.y - 34, ty + .3, d8, wipe=.7, mid=True)
         if i == 2: note("d8c", "نۡ", 235, P8, x, g.y, at("s10", "يُظْهَرُ", "x") - .3, d8, GOLD, .7, mid=True)
     thread(lambda out, fg, t: L.ghunna(out, t, (1720, 862), (1300, 862), ez((t - ty) / .4) * (1 - ez((t - c["s11"]) / .3)), cl((t - ty) / .9), 26, 4.8, 12))
     # ------------------------------------------------------------ s11: the difference
     P9 = "city9"; k9 = at("s11", "مُدْغَمٌ"); y9 = at("s11", "فَتَبْقَى"); n9 = at("s11", "وَتُدْغَمُ"); D9 = c["s12"] + 3
-    gw = gate(P9, 1450, 400, 540, "plain", keys(1., (k9 - .3, 1.3, 0.)), None, keys(1., (k9, 1., 0.), (y9 - .2, .6, 1.)), side=.34, up=.24); gn = gate(P9, 470, 400, 540, "ra", keys(1., (k9 - .3, 1.3, 0.)), None, keys(1., (k9, 1., 0.)), side=.34, up=.24)
-    B += [(c["s11"] + .05, 0, pl(on("وَ", 255, P9, 1450, gw.y - 34, mid=1)))]; C += [(c["s11"] + .05, 0, pl(on("رَ", 285, P9, 470, gn.y, mid=1))), (k9 + .3, .8, pl(on("رَّ", 295, P9, 470, gn.y, mid=1)))]
-    z = c["s11"]; M += [(z + .3, 2., pl(tx("نۡ", 260, 960, 640, GOLD))), (k9 - .6, 1.2, None, L.BB)]; X += [(z + 2.6, .8, pl(tx("نۡ", 260, 960, 640, GOLD)), L.MM), (k9 - .6, 1.2, None, L.CC)]; D = c["s12"]
+    gw = gate(P9, 1450, 400, 540, "plain", keys(1., (k9 - .1, 1.9, 0.)), None, keys(1., (k9 + .5, 1., 0.), (y9 - .2, .6, 1.)), side=.34, up=.24); gn = gate(P9, 470, 400, 540, "ra", keys(1., (k9 - .1, 1.9, 0.)), None, keys(1., (k9 + .5, 1., 0.)), side=.34, up=.24)
+    B += [(c["s11"] + .05, 0, pl(on("وَ", 255, P9, 1450, gw.y - 34, mid=1)))]; C += [(c["s11"] + .05, 0, pl(on("رَ", 285, P9, 470, gn.y, mid=1))), (k9 + 1.25, .8, pl(on("رَّ", 295, P9, 470, gn.y, mid=1)))]
+    z = c["s11"]; M += [(z + .3, 2., pl(tx("نۡ", 260, 960, 640, GOLD))), (k9 - .9, 1.3, None, L.BB)]; X += [(z + 2.6, .8, pl(tx("نۡ", 260, 960, 640, GOLD)), L.MM), (k9 - .9, 1.3, None, L.CC)]; D = c["s12"]
     note("n9a", "بِغُنَّةٍ", 130, P9, 1450, 118, y9 + .6, D9, GOLD); note("n9b", "بِلَا غُنَّةٍ", 130, P9, 470, 118, n9 + .3, D9); note("n9c", "مِن وَلِيّٖ", 72, P9, 1450, 992, y9 + 1.6, D9); note("n9d", "مِن رَّبِّكَ", 72, P9, 470, 992, n9 + 1.2, D9)
     thread(lambda out, fg, t: L.ghunna(out, t, (1850, 852), (1050, 852), ez((t - y9 + .2) / .5) * (1 - ez((t - D) / .3)), cl((t - y9 + .2) / 2.2), 30, 5.6, 14))
     # ------------------------------------------------------------ s12: how the Mushaf shows it
     P10 = "city10"; g10 = gate(P10, 960, 400, 560, "lam", side=.30, up=.24); tj, tt, td = at("s12", "تَجْرِيدُ"), at("s12", "تَتَابُعُ"), at("s12", "تَشْدِيدِ"); D10 = c["s13"] + 3; j = c["s12"] + .05
     X += [(j, 0, pl(on("لَ", 215, P10, 960, g10.y, mid=1))), (td - .3, .9, pl(on("لَّ", 222, P10, 960, g10.y, MINT, mid=1)))]
-    M += [(j + 1.2, 1.3, pl(on("نۡ", 400, P10, 1590, 520)), L.XX), (tj + .1, 1., pl(on("ن", 400, P10, 1590, 520)))]; B += [(tt - .9, 1.1, pl(on("ـٌ", 400, P10, 330, 560)), L.MM), (tt + .5, 1., pl(on("ـٞ", 400, P10, 330, 560)))]
+    M += [(j + 1.2, 1.3, pl(on("نۡ", 360, P10, 1590, 560)), L.XX), (tj + .1, 1., pl(on("ن", 360, P10, 1590, 560)))]; B += [(tt - .9, 1.1, pl(on("ـٌ", 400, P10, 330, 560)), L.MM), (tt + .5, 1., pl(on("ـٞ", 400, P10, 330, 560)))]
     note("n10a", "بِلَا سُكُونٍ", 100, P10, 1590, 790, tj + 1., D10); note("n10b", "حَرَكَتَانِ مُتَتَابِعَتَانِ", 84, P10, 318, 790, tt + 1.3, D10); note("n10c", "تَشْدِيدُ الْحَرْفِ التَّالِي", 100, P10, 960, 106, td + .4, D10, MINT)
     # ------------------------------------------------------------ s13: the mistake: the noon stays on the threshold
     P11 = "city11"; ti, tn, tg = at("s13", "إِظْهَارُ"), at("s13", "تُظْهِرِ"), at("s13", "تُبْقِ"); x11 = 560; fl, fr = keys(1., (ti - .4, 1., 0.)), keys(1., (ti - .2, .9, .62), (tg + .2, 1.3, 0.))

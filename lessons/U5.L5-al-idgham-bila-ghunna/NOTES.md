@@ -108,13 +108,17 @@ None: wall, gates and street are drawn in `gate.py`; domes, palms, lanterns and 
    - Done, 13 of 17, in `audio/`: s01-s06, s08, s10 (n, x), s11, s12, s13, s14 n. Not listened to yet.
    - **Missing, 4: s07 n, s09 n, s14 x, s15 n.** Same command: `cd audio && ~/lessons-venv/bin/python ../../tools/tts.py ../script.json` (skips the files already there).
    - s05, s06, s10 n, s12, s14 n came from the fallback model `gemini-2.5-flash-preview-tts` (same voice, Orus), the others from pro: compare the timbre; if it differs, delete those five and make them again with pro.
-3. Recitation downloaded (al-Husary, everyayah.com, `audio/husary-*.mp3`). Times measured in the file (Whisper word times, checked against the loudness), seconds; **not yet in `lesson.py`**, which still has the estimates (`L.even`):
+3. Recitation downloaded (al-Husary, everyayah.com, `audio/husary-*.mp3`). Times measured in the file (Whisper word times, checked against the loudness), seconds; now in `lesson.py`, `recital(..., cuts, ...)`, refined on the loudness (the cuts there are the good ones):
    | Step | File | Take from - to | Words |
    |---|---|---|---|
    | s06 | 018002 | about 3.45 (quiet point before «بَأۡسٗا», to be checked) - end of the phrase 20.40 (no pause after «لَّدُنۡهُ», about 7.9) | Whisper: «بَأۡسٗا» 2.96 (loudness suggests about 3.7, check by ear), «شَدِيدٗا» 4.08, «مِّن» 5.86, «لَّدُنۡهُ» 6.80-7.90 |
    | s07 | 054027 | .40 - 12.40 (goes on to the end of the verse) | «إِنَّا» .40, «مُرۡسِلُواْ» 1.74, «ٱلنَّاقَةِ» 3.28, «فِتۡنَةٗ» 5.16, «لَّهُمۡ» 6.66-8.02 |
    | s08 | 002147 | 1.95 - 10.50 (whole verse) | «ٱلۡحَقُّ» 2.00, «مِن» 2.82, «رَّبِّكَ» 3.28-4.34 |
    | s09 | 002173 | 37.85 - 44.45 (between two pauses) | «إِنَّ» 37.90, «ٱللَّهَ» 39.10, «غَفُورٞ» 40.50, «رَّحِيمٌ» 42.08-44.34 |
-   For s06 the whole phrase is 17 s on four words: decide between that and a fade after «لَّدُنۡهُ».
+   s06 goes on to the end of the phrase (17 s): rule of the owner in the README, confirmed by the coordinator.
 
-**Next:** the 4 missing files; delete the draft `align.json` (estimates) and run `align.py`; real times in `recital()`; then movement strips, gaps at .5 s, render, checks, `review/`.
+4. `align.json`: real times for the 13 files that exist; s07 n, s09 n, s14 x, s15 n are still estimates. Tomorrow the 5 flash files are made again with pro: delete them and their keys (and the 4 estimated keys) before `tts.py` and `align.py`. No calls to the voice until the coordinator gives the turn.
+5. Movement looked at in strips (`strip.py <name> <from> <to> <per second>`), corrected: gates shut slower (about 1.7-2.2 s) in s01, s04-s11; the golden threads no longer end in a knot; the shadda comes when the gate is shut (s05, s11); s11 the noon goes in first; s12 the noon no longer touches the band of the wall; small warm lights rise from the Mushaf while the recitation goes on after the words (s06-s08).
+6. After that, `check_changes.py`: 0; `check_gaps.py` at .5 s: only words that leave with the camera, and «مِن وَلِيّٖ» (s11) 12 px, once -2 px, from the bottom edge. **To correct: raise n9c / n9d.**
+
+**Stopped 2026-12-23, waiting for the coordinator's turn. Next:** merge origin/lessons (b94344b or later); look at `stills/strip-G` again (s11, s12, s10 after the corrections: not yet seen); strip of s15; `trans.py` on the camera moves; n9c; then `tools/preview.sh` in the background, `review/`, push, tell the coordinator.
