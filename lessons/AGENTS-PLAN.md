@@ -42,6 +42,7 @@ Answers of the owner (2026-12-23, all 17): the advised ones, except: **U5.L4** k
 Pieces to make with pro: L3 6, L5 9, L7 10, L4 10 (new sentence of step 13 approved by the owner 2026-12-23), L1 11, L2 16 (50 a day for the whole key).
 
 ### Phase 2, step by step (wave 1)
+**The owner only gets whole videos, 25 frames a second, with all the sound** (voice, al-Husary, place and animation sounds). The light silent preview (10 frames a second) looks jerky and is for the workers and the coordinator only (owner, 2026-12-23).
 **The voice does not hold up the work** (owner, 2026-12-23): steps 2-4 are done first on estimated times (real ones where the voice is there), with a silent preview in place of the final render. The voice comes later, in the turns given by the coordinator (50 requests a day for the whole key); then real times, a check of what moved, the final render. All moments must hang on words (`at(step, word)`), never on fixed seconds, so that the lesson follows the voice by itself.
 1. Apply the owner's answers to script and lesson; voice; `align.py`; recitation; real word times in place of the estimates.
 2. Look at the **movement**: strips of frames (8 a second) of every change of the letter, every route of the camera, every verse; `check_gaps.py` on the whole lesson at .5 s.
