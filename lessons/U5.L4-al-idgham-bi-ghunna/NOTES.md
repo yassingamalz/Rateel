@@ -117,8 +117,17 @@ The coordinator reported the owner's approval on 2026-12-23 (`AGENTS-PLAN.md`, S
 - The golden drop as the dot of the noon stays. Read through after the cuts: no sentence points to something removed.
 - Step ids are not renumbered: there is no s06 and no s13.
 
-## Where it stopped: the daily limit of the voice (20:0x UTC, about 12 hours to wait)
-- Voice made: 13 of 16 pieces. With the pro model: s01, s04, s10-x, s11, s12, s14, s15-n, s15-x, s16. With the flash model (fallback of `tts.py`, after a limit per minute): s02, s03, s05, s07. **To hear: whether the two models sound like the same voice.**
-- **Missing: `s08-listen-baqara-n`, `s09-alama-n`, `s10-quiz-mithal-n`.** `cd audio && python3 ../../tools/tts.py ../script.json` makes only the missing ones.
-- `align.json`: real times of 12 pieces; `align.py` adds s04 and the missing three. The same run wrote «فَتَظْهَرُ» for «فَتُظْهَرُ» in s12: to hear.
-- **`lesson.py` is still the one of phase 1**: it asks for s06 and s13, so it does not run with the new script. To do: clock, route, s05/s06 on one clock, s13 out, s14 with one brook; then the word times inside the two recitations, the strips of the movement, render, checks.
+## Voice: waiting for the coordinator's turn (limit: 50 requests a day for the whole key)
+- **To make with the pro model, 7 requests:** missing `s08-listen-baqara-n`, `s09-alama-n`, `s10-quiz-mithal-n`; to make again, now from the flash model, `s02-tarif-n`, `s03-yarmalun-n`, `s05-nisfan-n`, `s07-listen-zalzala-n`. One model only, so that the voice is one.
+- Good, pro model, 9: s01, s04, s10-x, s11, s12, s14, s15-n, s15-x, s16.
+- Before making them: delete those four wav and all **seven** keys from `align.json` (s08, s09, s10-n hold ESTIMATED times, marked `draft`), then `tts.py`, `align.py`, `run.py text`.
+- To hear: in s12 the machine wrote «فَتَظْهَرُ» for «فَتُظْهَرُ».
+
+## Movement (looked at 2026-12-23, on strips of frames; not yet as a video)
+- **The merging was wrong and is made again**: the noon turned into a second copy of the letter and lay over it. Now `Flow`: the body runs like water in a thread that ends inside the stroke of the letter, which grows a little (`Swell`). At every moment there is one letter. Used in s02 and s05.
+- s05: the golden drop waits above while the body goes in, then lies on the water and opens into the threads.
+- s05+s06: how it is read begins at «فَتُقْرَأُ»; the old s06 words are taken from the voice of s05.
+- s08: the verse of the waw comes at «وَهٰذِهِ» (before, the old verse was still there while «قَبْلَ الْوَاوِ» was heard). s11: the four words come at «إِذَا», and leave before the stones do. s14: one brook, then «و» and «يـ» under it, then the mistake in coral.
+- **Recitation: real times**, read on the spectrogram (99:7, 2:107); the ghunna of 2:107 sounds from 20.25 to 21.1 s of the file and the threads grow with it.
+- `check_gaps.py`, whole lesson, step .5 s: 0 to look at in all four parts. Length now 258 s (4:18), three pieces of voice estimated.
+- To do after the voice: word times, strips of s08-s10 and of the changed steps again, render, sound, `review/`.
