@@ -87,7 +87,7 @@ def setup(E):
     def mushaf(out, t):
         k = win(t, p0, p1 - .1, 1.2, .6)
         if k <= .01: return
-        dy = 700 * (1 - k); v = np.linspace(0, 1, 40); cx = 960
+        dy = 940 * (1 - k); v = np.linspace(0, 1, 40); cx = 960
         for sg in (1, -1):   # cover, thickness of the leaves, page
             top = lambda e, w: np.stack([cx + sg * v * w, 196 + dy - 34 * np.sin(np.pi * np.minimum(1, v * 1.25)) * (1 - v * .4) + e], 1); bot = lambda e, w: np.stack([cx + sg * v * w, 958 + dy - 34 * np.sin(np.pi * np.minimum(1, v * 1.25)) * (1 - v * .4) + e], 1)[::-1]
             poly(out, np.vstack([top(-14, 812), bot(26, 812)]), hx("#14563F")); poly(out, np.vstack([top(0, 790), bot(14, 790)]), SH); poly(out, np.vstack([top(0, 772), bot(0, 772)]), PAPER)
