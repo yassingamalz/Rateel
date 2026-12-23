@@ -237,7 +237,7 @@ def setup(E):
             threads(out, t, A, (sx + 190, sy - 90), win(t, g2 - .2, at("s03", "فِي") - .6, .4, .4), ez((t - g2 + .2) / 1.4), thick=5); threads(out, t, A, (sx + 190, sy - 90), win(t, g3 - 1.2, c["s04"] - .1, .4, .3), ez((t - g3 + 1.2) / 1.4), thick=5)
             threads(out, t, (1790, 178), (1500, 178), win(t, at("s03", "وَالْغُنَّةُ") - .5, at("s03", "فَيُعْدَمُ") - .5, .4, .4), ez((t - at("s03", "وَالْغُنَّةُ") + .5) / 1.))
             k6 = win(t, h6 + .9, n7 - .5, .4, .4); threads(out, t, A, (620, 230), k6, ez((t - h6 - .9) / 1.)); threads(out, t, (A[0] + 10, A[1] + 90), (665, 470), k6, ez((t - h6 - .9) / 1.2), wide=26)
-            tn, tm = at("s07", "غُنَّةٍ"), at("s07", "وَصُوَيْتٍ"); threads(out, t, A, (540, 330), win(t, tn - .3, c["s08"] - .1, .4, .3), ez((t - tn + .3) / 1.4)); mx, my = opxy(); breath(out, t, (mx - 190, my + 40), (570, 510), win(t, tm - .2, at("s07", "الْقَافِ") + .7, .4, .3), ez((t - tm + .2) / 1.1))
+            tn, tm = at("s07", "غُنَّةٍ"), at("s07", "وَصُوَيْتٍ"); threads(out, t, A, (540, 330), win(t, tn - .3, c["s08"] - .1, .4, .3), ez((t - tn + .3) / 1.4)); mx, my = opxy(); breath(out, t, (mx - 190, my + 40), (570, 510), win(t, tm - .2, at("s07", "إِلَّا") - .1, .4, .3), ez((t - tm + .2) / 1.1))
         if c["s08"] < t < c["s09"] + 2:
             ka, kb = at("s08", "مُفَخَّمًا"), at("s08", "وَمُرَقَّقًا"); threads(out, t, (1270, 330), (770, 330), win(t, ka - .1, c["s09"] - .1, .4, .3), ez((t - ka + .1) / 1.4), wide=62, thick=11, wave=13); threads(out, t, (1360 - 30, 830), (830, 830), win(t, kb - .1, c["s09"] - .1, .4, .3), ez((t - kb + .1) / 1.4), wide=17, thick=2.6, wave=9)
         if c["s16"] < t:   # the picture to remember comes back, small, on our house
