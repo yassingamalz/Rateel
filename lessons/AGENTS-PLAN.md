@@ -36,7 +36,10 @@ Voice, word times, animation, checks (`README.md`), video sent **as a file** by 
 **mp4 of new lessons are not put in git**: 65 videos would be about 3 GB in a public repository that is already 2.3 GB. The place to keep them is still to be decided with the owner.
 If the voice service says the daily limit is reached: stop, write where you are, go on the next day.
 
+Open questions of all the lessons, one page for the owner: claude.ai artifact SoWhWf4R6CHqNA6N5xn57h, answers in its db `choices/all` (`<lesson>-<n>`: index of the option, 0 = advised), made with `tools/choices-page/`. Workers send their questions to the coordinator, who puts them there; they do not ask the owner in their own chat.
+
 ### Phase 2, step by step (wave 1)
+**The voice does not hold up the work** (owner, 2026-12-23): steps 2-4 are done first on estimated times (real ones where the voice is there), with a silent preview in place of the final render. The voice comes later, in the turns given by the coordinator (50 requests a day for the whole key); then real times, a check of what moved, the final render. All moments must hang on words (`at(step, word)`), never on fixed seconds, so that the lesson follows the voice by itself.
 1. Apply the owner's answers to script and lesson; voice; `align.py`; recitation; real word times in place of the estimates.
 2. Look at the **movement**: strips of frames (8 a second) of every change of the letter, every route of the camera, every verse; `check_gaps.py` on the whole lesson at .5 s.
 3. Render in the background, assemble, then the checks of `README.md`.
