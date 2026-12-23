@@ -38,7 +38,7 @@ def keys(g):
     M += [(g.c8 + .5, 1.7, pl(g.stars([(1376, 640, 30)])))]
     g.V13 = verse("s13", ["جَزَآءَۢ", "بِمَا", "كَسَبَا"], 200, 690, [(10.69, 14.10), (14.11, 15.15), (15.16, 16.87)], ("<w><i>جَزَآ</i>ءَۢ</w> <w><i>بِمَا</i></w> <w><i>كَسَبَا</i></w>", "<w><i>جَزَآءَۢ</i></w> <w>بِ<i>مَا</i></w> <w><i>كَسَبَا</i></w>"), (12.9, 14.1)); M += [(at("s13", 5) - .6, 1.5, pl(g.V13))]
     # s14: home, the city of the beginning
-    q14 = g.n0["s14"] - .3; M += [(q14, 1.6, pl(tx("فِي أَيِّ مِثَالٍ إِقْلَابٌ<q>؟</q>", 135, 960, 130, CREAM)))]; g.q14 = q14
+    q14 = g.n0["s14"] - .3; M += [(q14, 1.6, pl(tx("فِي أَيِّ مِثَالٍ إِقْلَابٌ<q>؟</q>", 135, 960, 105, CREAM)))]; g.q14 = q14
     M += [(X("s14", 0) - .5, 1.4, pl(tx("مِنۢ بَعۡدِ", 270, 960, 400, GOLD)))]
     # s15: well done; four stars, one for each thing learned; at the end they are again the moon of the beginning
     M += [(at("s15", 2) - .3, 1.3, pl(tx("أَحْسَنْتَ", 300, 960, 380, GOLD))), (at("s15", 5) - .5, 1.2, pl(g.stars([(1590, y, 30) for y in YS]))), (at("s15", 28) - .3, 1.9, pl(E.Sh(E.moon(960, 330, 135), GOLD)))]
@@ -78,7 +78,7 @@ def draw(g):
         if wipe < 1: al = al * np.clip((np.arange(w, dtype=F) - (w + 60) * (1 - wipe) + 60) / 60, 0, 1)[None]
         E.put(cv, np.dstack([al[..., None] * col, al]), x - (w - m["w"] / 2 * 0 if right else w / 2), y - h / 2)
     q9, q14 = g.q9, g.q14; (a9, b9), (a14, b14) = g.Q["s09"], g.Q["s14"]; blow = at("s09", 2) - .1; SH2 = hinge.Shell(lambda t: g.SW["f"](t), 400, at("s11", 3) - .1, blow - .35, 1e6, 1e6 + 1, 1e6 + 3); CX = (1530, 960, 390); up9 = at("s10", 2) - .4; dv = X("s09", 7) - .1
-    TB = [(1500, 430), (960, 430), (420, 430)]; g.rects = {"s09": [dict(id=i, x=x, y=490, rx=235, ry=215) for i, x in zip("abc", CX)], "s14": [dict(id=i, x=x, y=y, rx=225, ry=215) for i, (x, y) in zip("abc", TB)]}
+    TB = [(1500, 465), (960, 465), (420, 465)]; g.rects = {"s09": [dict(id=i, x=x, y=490, rx=235, ry=215) for i, x in zip("abc", CX)], "s14": [dict(id=i, x=x, y=y, rx=225, ry=195) for i, (x, y) in zip("abc", TB)]}
     def think(out, a, b, y, t):   # the time to think: a thread of light that grows shorter
         k = ez((t - a + .5) / .5) * (1 - ez((t - b) / .3)); w = 430 * (1 - cl((t - a) / (b - a)))
         if k > .01 and w > 2: p = lambda e: cv2.line(out, (int((960 - w) * 8), y * 8), (int((960 + w) * 8), y * 8), tuple(float(v) * k for v in GOLD * e) + ((k,) if out.shape[2] == 4 else ()), 6, cv2.LINE_AA, 3); p(1.); cv2.circle(out, (int(960 - w), y), 9, tuple(float(v) * k for v in GOLD) + (k,), -1, cv2.LINE_AA); cv2.circle(out, (int(960 + w), y), 9, tuple(float(v) * k for v in GOLD) + (k,), -1, cv2.LINE_AA)
@@ -117,7 +117,7 @@ def draw(g):
         if q14 + .4 < t < X("s14", 0) + 1.2:
             for i, (x, y) in enumerate(TB):
                 k = ez((t - q14 - .7 - .25 * i) / .8) * (1 - ez((t - X("s14", 0) + .4) / .8)); ok = i == 2; h = ez((t - b14) / .4) * ok; d = ez((t - b14) / .5) * (not ok)
-                if k > .01: tablet(out, x, y + 40 * (1 - k), 430, 380, k, h, d); say(out, "abc"[i] + "14", x, y + 45 + 40 * (1 - k), k * (1 - .65 * d), CREAM * (1 - h) + GOLD * h, 1.)
+                if k > .01: tablet(out, x, y + 40 * (1 - k), 430, 350, k, h, d); say(out, "abc"[i] + "14", x, y + 45 + 40 * (1 - k), k * (1 - .65 * d), CREAM * (1 - h) + GOLD * h, 1.)
         c0, o1, c1 = g.lipt; k = ez((t - o1 - .1) / .5) * (1 - ez((t - c1) / .6))   # the wrong gap: the sound leaks out
         if k > .01: gp = g.gap(t); m = (np.exp(-((WD.X[None] - 960) / 215) ** 4 - ((WD.Y - 350) / (6 + gp * .5)) ** 2) * k * .85)[..., None]; out[:] = out * (1 - m) + CORAL * m
         if k > .01:

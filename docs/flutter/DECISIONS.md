@@ -624,3 +624,6 @@ Newest entries at the bottom. Status: ✅ decided by the owner · 🟡 proposed,
 | 2026-12-23 | **No «!» in Arabic text on screen** (owner: "! non si usa in arabo"), in every lesson; «؟» stays. Verified: «أَحْسَنْتَ» in U5.L6 | ✅ |
 | 2026-12-23 | Quiz times and answer places are written by the video itself (`episode-u5l6/v5-focus/quiz.json`) | 🟡 |
 | 2026-12-23 | **U5.L6 complete lesson delivered in both looks**, A (painted) and B (flat), 4:10 each, 6263 frames; waiting for the owner: which look becomes the sample for all lessons | 🟡 |
+| 2026-12-23 | **U5.L6 video B: "è fantastica"** (owner, after seeing the complete lesson) | ✅ |
+| 2026-12-23 | **Standard for all lessons: nothing touches the text** (frames, lines, clouds of light, other words). The line that runs under the verse lies **just under the lowest stroke, never touching, not far**: it is placed from the ink really drawn (24 px + half the line), not from the box of the text | ✅ rule / 🟡 values |
+| 2026-12-23 | U5.L6 B: the first arrival of the lake showed a cut edge of water; proposal: a grassy bank that goes down into the water. The owner wants to **confirm the stills before the video is made** (`v5-focus/fixes-2026-12-23.jpg`) | 🟡 |

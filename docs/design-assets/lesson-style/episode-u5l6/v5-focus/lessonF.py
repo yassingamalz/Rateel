@@ -40,19 +40,19 @@ def setup(E):
                     sp = np.zeros((E.H, E.W, 3), F); al = cv2.resize(A[:, xa:xb], None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA); WD.put(sp, np.dstack([al] * 4), L0 + xa / 2, T0_ - 12 * on); q = cv2.resize(sp[::4, ::4, 0].copy(), None, fx=1, fy=1); q = cv2.GaussianBlur(q, (0, 0), 7) * 1.0 + cv2.GaussianBlur(q, (0, 0), 2.2) * .35; WD.lit_(out, cv2.resize(q, (E.W, E.H)) * on * .8)   # the word glows in its own shape
         def under(s, fg, t):
             """a bead of light runs under the word; during the ghunna an arc of light joins the noon to its ba"""
-            A, m, P = s.parts(); L0 = s.x - m["w"] / 2; yb = int(s.y + m["h"] * .30)
+            A, m, P = s.parts(); L0 = s.x - m["w"] / 2; ink = np.where((A > .3).any(1))[0]; yb = int(s.y - m["h"] / 2 + ink.max() / 2) + 24   # always just under the lowest stroke
             ends = [(L0 + xb / 2 - 14, L0 + xa / 2 + 14) for xa, xb in P]; hd = ends[0][0]
             for (x1, x0), (a0, a1) in zip(ends, s.seg):
                 if t > a0: hd = x1 + (x0 - x1) * cl((t - a0) / (a1 - a0))
             o = ez((t - s.seg[0][0]) / .3) * (1 - ez((t - s.end - .3) / .6)); x1 = ends[0][0]
             if o > .01 and x1 - hd > 6:
-                xx = np.linspace(x1, hd, 160); u = (x1 - xx); yy = yb + 6 + 9 * np.sin(u / 62 - t * 1.6); wd = 5.5 * np.clip(u / 160, .12, 1) * np.clip(1.15 - .5 * (x1 - xx < 0), 0, 1); c = tuple(float(v) * o for v in GOLD) + (o,); g_ = tuple(float(v) * o * .28 for v in WD.AMB) + (o * .28,)
-                for k_, cc in ((3.2, g_), (1., c)): p = np.vstack([np.stack([xx, yy - wd * k_], 1), np.stack([xx, yy + wd * k_], 1)[::-1]]); cv2.fillPoly(fg, [(p * 8).astype(np.int32)], cc, cv2.LINE_AA, 3)
+                xx = np.linspace(x1, hd, 160); u = (x1 - xx); yy = yb + 6 + 4 * np.sin(u / 62 - t * 1.6); wd = 5.5 * np.clip(u / 160, .12, 1) * np.clip(1.15 - .5 * (x1 - xx < 0), 0, 1); c = tuple(float(v) * o for v in GOLD) + (o,); g_ = tuple(float(v) * o * .28 for v in WD.AMB) + (o * .28,)
+                for k_, cc in ((2.2, g_), (1., c)): p = np.vstack([np.stack([xx, yy - wd * k_], 1), np.stack([xx, yy + wd * k_], 1)[::-1]]); cv2.fillPoly(fg, [(p * 8).astype(np.int32)], cc, cv2.LINE_AA, 3)
                 cv2.circle(fg, (int(hd), int(yy[-1])), 11, c, -1, cv2.LINE_AA)
             if s.link and s.link[0] < t < s.end + .5:
                 a = []
                 for id, *_ in s.fc: al = E.tp(id)[0]; xs = np.where(al.max(0) > .4)[0]; a.append(L0 + (xs.min() + xs.max()) / 4)
-                u = ez((t - s.link[0]) / (s.link[1] - s.link[0])); o = 1 - ez((t - s.end) / .45); y0 = yb + 26; xx = np.linspace(a[0], a[0] + (a[1] - a[0]) * u, 60); p = (xx - a[0]) / (a[1] - a[0] - 1e-6); yy = y0 + 58 * np.sin(p * math.pi) ** .8; col = tuple(float(c) * o for c in MINT) + (o,)
+                u = ez((t - s.link[0]) / (s.link[1] - s.link[0])); o = 1 - ez((t - s.end) / .45); y0 = yb + 30; xx = np.linspace(a[0], a[0] + (a[1] - a[0]) * u, 60); p = (xx - a[0]) / (a[1] - a[0] - 1e-6); yy = y0 + 58 * np.sin(p * math.pi) ** .8; col = tuple(float(c) * o for c in MINT) + (o,)
                 cv2.polylines(fg, [(np.stack([xx, yy], 1) * 8).astype(np.int32)], False, col, 7, cv2.LINE_AA, 3); cv2.circle(fg, (int(xx[-1]), int(yy[-1])), int(10 + 3 * math.sin(t * 14)), col, -1, cv2.LINE_AA)
 
     nar("s01", 1.6); nar("s02", .7, .9); nar("s03", .6); nar("s04", .5, 1.1); nar("s05", .6)
@@ -194,12 +194,17 @@ def setup(E):
             WL.layer(out, cx, cy, .22, 765, 40, 1., WD.FAR, FARL, .55, t); mist(out, 800 - cy * .22); out[:] = FO.lens(out, 0)
             WL.layer(out, cx, cy, .5, 860, 36, 2.6, WD.MID, MIDL, .22, t)
             WL.layer(out, cx, cy, .85, 965, 30, 4.2, WD.NEAR, NEARL, .05, t)
-        sea = ez((t - c2 - .3) / 1.6) * (1 - ez((t - c8 - .3) / 1.6))   # the lake comes in from the right with the camera
-        u = WD.X + cx * .85; shore = 1300 - 1300 * sea; yw = 742 - cy
-        if c2 + .2 < t < c8 + 2.2 and h < 1500:
-            y = yw + 7 * np.sin(u / 95 + t * 1.6) + 5 * np.sin(u / 41 - t * 2.1) + 900 * np.clip(1 - (WD.X - shore * 1.6) / 260, 0, 1) ** 2 * (sea < 1); y = y + h
+        crest = 2700 - 1.4 * (cx - WL.at(c2)[0]); sea = ez((1500 - crest) / 1900)   # the lake comes in from the right with the camera
+        yw = 742 - cy
+        if t > c2 - .1 and crest < E.W + 760 and h < 1500:
+            u = WD.X + cx * .85; y = yw + 7 * np.sin(u / 95 + t * 1.6) + 5 * np.sin(u / 41 - t * 2.1) + 3000 * (WD.X < crest) + h
             for j, c_ in enumerate(WD.SEA): WD.fill(out, y + j * (150 + cy * .16) + (14 * np.sin(u / 160 + j * 2 + t * .7) if j else 0), c_, 0. if j else 1.)
             cv2.polylines(out, [(np.stack([WD.X, y + 5], 1) * 8).astype(np.int32)], False, tuple(float(v) for v in WD.FOAM), 7, cv2.LINE_AA, 3)
+            if crest > -760:   # the bank: the meadow rises gently, then goes down into the water
+                d = WD.X - crest; bk = np.where(d < 0, 1015 - 318 * (.5 + .5 * np.cos(np.pi * np.clip(d / 800, -1, 0))) ** 1.15, 697 + 420 * (.5 - .5 * np.cos(np.pi * np.clip(d / 760, 0, 1)))) + 5 * np.sin((WD.X + cx * 1.4) / 90) - cy
+                for n_, i_, dx_, h_ in (("garden", 3, -330, 120), ("lake", 1, 250, 250), ("garden", 2, -120, 120), ("lake", 1, 60, 170)):
+                    if WL.has(n_): q_ = WD.tint(E, n_, i_, h_, WD.NEAR, .05); k_ = float(np.interp(crest + dx_, WD.X, bk)); WD.put(out, q_, crest + dx_ - q_.shape[1] / 2, k_ - q_.shape[0] + 12)
+                WD.fill(out, bk, WD.NEAR)
             if cy < 700:   # light of the moon on the water
                 for j in range(9): w_ = (150 - j * 12) * (1 + .15 * math.sin(t * 2 + j)); yy_ = yw + 34 + j * 26; q = 960 + 30 * math.sin(t * .9 + j * 1.7); o = (1 - ez(cy / 700)) * sea * .30; x0, x1 = int(q - w_), int(q + w_); y_ = int(yy_); 
                 for j in range(9):
