@@ -11,3 +11,25 @@ Owner's decisions:
 
 `elements/chatgpt-scene-*.jpg`: whole scenes painted by ChatGPT, for comparison.
 Check a piece: `mF.py part <name> <t0> <t1>`. mp4, fonts and audio are not in git.
+
+## Rule: movement tells the lesson (owner, 2026-12-23)
+"Movements and elements that are born from one another must help to tell the lesson, not exist only because there is a movement", and the voice must match what happens. For every step write the pairs *word heard / thing seen* first, then animate. Checks:
+1. Nothing appears from nowhere: it comes from what was there (or was already lying in the scene).
+2. Each change starts on its word (from the word times in `align.json`).
+3. The same idea always has the same sign (ghunna = threads of light towards the ba; light in the slit = hidden).
+
+| Heard | Seen |
+|---|---|
+| النون الساكنة أو التنوين | the noon gives birth to the tanween beside it |
+| عند الباء | the boat becomes the ba |
+| ميمًا | noon and tanween go through the water surface and turn into one meem |
+| مخفاة بغنة | threads of light from the meem to the ba; light inside the shell on the sea floor |
+| وحرفه واحد، الباء | everything gathers in one ba |
+| تأتي بعد النون الساكنة أو التنوين | the ba steps aside, the noon comes out of it, then the tanween |
+| في كلمة أو كلمتين | the shell breathes out one bubble with one word; the bubble divides in two |
+| فتتحول النون إلى ميم | each word gives back its own letter, the noon turns over into the meem |
+| وتخفى هذه الميم | the meem becomes the pearl, the shell closes on it |
+| بغنة | the sound comes out of the closed shell as threads of light towards the ba |
+| قبل الباء | the shell opens, the pearl is again a meem, next to the ba |
+| استمع إلى الشيخ | meem and ba become one light that enters the Mushaf; the verse comes out of it |
+| نون ساكنة، بعدها باء | the noon, then the ba, light up in the verse |

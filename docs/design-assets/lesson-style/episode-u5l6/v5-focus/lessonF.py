@@ -80,29 +80,33 @@ def setup(E):
     f0 = at("s02", 2) - .1; c2 = at("s02", 6) - .5; fx = lambda t: 960 + 190 * math.sin(max(0, t - f0 - 1.3) * .9) * ez((t - f0 - 1.3) / .8); fy = lambda t: 430 - 60 * math.sin(max(0, t - f0 - 1.3) * 1.5)
     M += [(f0, 1.5, pl(Im("butterfly", fx, fy, 760, flap=f0 + 1.4)))]
     # the lake: the butterfly rests as the noon; the ba arrives, it is a boat with one lantern: one bowl, one dot
-    M += [(c2 + .1, 2.0, pl(tx("نۡ", 420, 1230, 400, GOLD)))]; bt = at("s02", 8) - .2; ba = at("s02", 11) - .1
+    M += [(c2 + .1, 2.0, pl(tx("نۡ", 420, 1230, 400, GOLD)))]; bt = at("s02", 8) - .2; ba = at("s02", 12) - .1
     bx = lambda t: -420 + 1120 * ez((t - bt) / (ba - bt)); B += [(bt, 0, pl(Im("boat", bx, lambda t: 655 + 7 * math.sin(t * 2.2), 560))), (ba, 1.1, pl(tx("ب", 420, 700, 400)))]
     # above the water it is written as noon; it goes through the surface and turns over: under the water it is heard as meem
-    c3 = at("s02", 14) - .85; M += [(c3 + .25, 1.8, pl(tx("م", 420, 1230, 400, GOLD)))]; SP += [(c3 + .25, 1)]
+    c3 = at("s02", 14) - .65; M += [(c3 + .25, 1.8, pl(tx("م", 420, 1230, 400, GOLD)))]; SP += [(c3 + .25, 1)]
     hz = at("s02", 15)
+    C += [(at("s02", 10) - .15, 1.0, pl(tx("ـً ـٍ ـٌ", 190, 1590, 430, GOLD)), MM), (c3 + .25, 1.8, None, MM)]   # "or the tanween": born from the noon; both become the same meem
     # one letter only, with one dot
     s3 = S["s03"] + .1; M += [(s3, 1.5, pl(tx("ب", 520, 960, 400, GOLD)))]; B += [(s3, 1.5, None, MM)]
+    M += [(at("s03", 3) - .1, 1.2, pl(tx("نۡ", 420, 1230, 400, GOLD))), (at("s03", 7) - .05, .95, pl(tx("ـً ـٍ ـٌ", 280, 1230, 420, GOLD)))]; B += [(at("s03", 3) - .1, 1.2, pl(tx("ب", 420, 680, 400)), MM)]
     one, two = at("s03", 10) - .55, at("s03", 12) - .6
-    M += [(one, 1.2, pl(tx("أَنۢبِئۡهُم", 230, 960, 430, GOLD))), (two, 1.3, pl(tx("أَنۢ", 230, 1290, 430, GOLD), tx("بُورِكَ", 230, 640, 430)))]
-    M += [(S["s04"] - .1, 1.1, pl(tx("نۡ", 420, 1240, 400, GOLD)))]; B += [(S["s04"] - .1, 1.1, pl(tx("ب", 420, 680, 400)), MM)]
+    M += [(one, 1.2, pl(tx("أَنۢبِئۡهُم", 230, 960, 430, GOLD))), (two, 1.3, pl(tx("أَنۢ", 230, 1290, 430, GOLD)))]; B += [(one, 1.2, None, MM), (two, 1.3, pl(tx("بُورِكَ", 230, 640, 430)), MM)]
+    M += [(S["s04"] - .1, 1.1, pl(tx("نۡ", 420, 1240, 400, GOLD)))]; B += [(S["s04"] - .1, 1.1, pl(tx("ب", 420, 680, 400)))]   # each word gives back its own letter
     m4 = at("s04", 1) - .1; h4 = at("s04", 4) - .25; k4 = at("s04", 6) - .1; e4 = at("s04", 8) - .15
     # noon turns into meem, the meem is hidden like a pearl, the ghunna sounds from inside, then it meets the ba
-    import hinge; SH_ = hinge.Shell(1240, 480, 600, h4 + 1.15, 1.05); hit = SH_.hit; print("shell", round(m4, 2), round(h4, 2), round(k4, 2), round(hit, 2), round(e4, 2))
-    M += [(m4, 1.3, pl(tx("م", 420, 1240, 400, GOLD))), (h4, 1.15, pl(SH_)), (e4, 1.25, pl(tx("م", 420, 1100, 400, GOLD)))]; B += [(e4, 1.25, pl(tx("ب", 420, 800, 400)))]; SP += [(m4, 1)]
+    import hinge; SW = {}; land = h4 + 1.15; SH_ = hinge.Shell(lambda t: SW["f"](t), 400, hz - .1, one - .35, h4 - .45, land, e4 - .15); hit = SH_.hit; print("shell", round(h4, 2), round(land, 2), round(hit, 2), round(e4, 2))
+    # "the meem is hidden": the meem itself becomes the pearl of the shell that was lying there; the ghunna sounds from inside; "before the ba": it comes out again as meem, next to the ba
+    M += [(m4, 1.25, pl(tx("م", 420, 1240, 400, GOLD))), (h4, 1.15, pl(hinge.Pearl(SH_, land))), (e4 + .15, 1.25, pl(tx("م", 420, 1100, 360, GOLD)))]; B += [(e4 + .15, 1.25, pl(tx("ب", 420, 800, 360)))]; SP += [(m4, 1)]
     # up again, into the hall (E)
-    c5 = S["s05"] - .1; R += [(c5, 2.1, pl(Im("reciter", 1480, 690, 600, breathe=.004)), BB)]; B += [(c5, 2.1, None, RR)]
+    c5 = S["s05"] - .1; REC = Im("reciter", 1480, 690, 600, breathe=.004); B += [(c5 + .5, 1.8, None, MM)]   # the shaykh is already there; meem and ba become one light that enters the Mushaf, the verse comes out of it
     a_ = lambda x: x
-    V = Verse(["نُودِيَ", "أَنۢ", "بُورِكَ"], 205, 700, 400, r["s05"], off, [(5.39, 6.85), (6.86, 7.94), (7.95, 9.33)], [("<w><i>نُودِيَ</i></w> <w><i>أَ</i>نۢ</w> <w><i>بُورِكَ</i></w>", 7.15, 7.95), ("<w><i>نُودِيَ</i></w> <w><i>أَنۢ</i></w> <w>بُ<i>ورِكَ</i></w>", 7.93, 8.6)], (7.2, 7.95))
+    rel_ = lambda i: at("s05", i) - r["s05"] + off
+    V = Verse(["نُودِيَ", "أَنۢ", "بُورِكَ"], 205, 700, 400, r["s05"], off, [(5.39, 6.85), (6.86, 7.94), (7.95, 9.33)], [("<w><i>نُودِيَ</i></w> <w><i>أَ</i>نۢ</w> <w><i>بُورِكَ</i></w>", rel_(7) + .35, rel_(9)), ("<w><i>نُودِيَ</i></w> <w><i>أَنۢ</i></w> <w>بُ<i>ورِكَ</i></w>", rel_(9), rel_(13) + .6), ("<w><i>نُودِيَ</i></w> <w><i>أَ</i>نۢ</w> <w><i>بُورِكَ</i></w>", 7.15, 7.95), ("<w><i>نُودِيَ</i></w> <w><i>أَنۢ</i></w> <w>بُ<i>ورِكَ</i></w>", 7.93, 8.6)], (7.2, 7.95))
     # the voice goes on to the end of the phrase (end), the screen keeps only the words of the rule
-    M += [(c5 + .5, 1.8, pl(stars([(1262, 792, 30)]))), (at("s05", 6) - .7, 1.6, pl(V))]
-    for k, L in zip("MBCR", (M, B, C, R)): Track.__init__(TR[k], k, *L)
+    M += [(c5 + .5, 1.8, pl(stars([(1376, 640, 30)]))), (at("s05", 6) - .7, 1.6, pl(V))]
+    for k, L in zip("MBC", (M, B, C)): Track.__init__(TR[k], k, *L)
     for t0, sp in SP: TR["M"].spins[round(t0, 3)] = sp
-    TRS = [TR["R"], TR["M"], TR["B"]]
+    TRS = [TR["C"], TR["M"], TR["B"]]
     CAM = [(0, 0, "A", (0, 0)), (c1, 2.1, "B", (0, 1)), (c2, 2.2, "C", (1, 0)), (c3, 2.1, "D", (0, 1)), (c5, 2.3, "E", (0, -1))]
     def bubble(out, *a): flatbub(out, *a)
     def light(out, fg, t):
@@ -115,7 +119,12 @@ def setup(E):
             g = ez((t - one + .2) / 1.3); q = ez((t - two) / 1.2); up = ez((t - t3) / 1.6) * 1100; w = 10 * math.sin(t * 1.9)
             for sg, cx, a, b in ((1, 1290, 250, 235), (-1, 640, 345, 255)):
                 if sg == -1 and q <= 0: continue
-                X = 960 + (cx - 960) * q; A_, B_ = (430 + (a - 430) * q + w) * g, (270 + (b - 270) * q - w) * g; bubble(out, X, 425 + (1 - g) * 620 - up * (1 + .15 * sg) + 5 * math.sin(t + sg), max(A_, 5), max(B_, 5), 1.)
+                X = 960 + (cx - 960) * q; A_, B_ = (430 + (a - 430) * q + w) * g, (270 + (b - 270) * q - w) * g; X = X + (SH_.rim(one)[0] - X) * (1 - g) if q <= 0 else X; bubble(out, X, 425 + (1 - g) * (SH_.rim(one)[1] - 425) - up * (1 + .15 * sg) + 5 * math.sin(t + sg), max(A_, 5), max(B_, 5), 1.)
+        if c3 < t < c5 + 2.4: SH_.draw(out, t)
+        hh_ = WL.at(t)[2]
+        if hh_ > 300:
+            ly = np.zeros((E.H, E.W, 4), F); REC.y = 690 - (1500 - hh_); REC.draw(ly, t); sh_ = cv2.resize(cv2.GaussianBlur(ly[::4, ::4, 3], (0, 0), 12), (E.W, E.H)); out *= 1 - np.clip(sh_ * .5, 0, .4)[..., None]; out *= 1 - ly[..., 3:]; out += ly[..., :3]
+            g = ez((t - c5 - 1.6) / 1.); WD.lit_(out, (.30 + .05 * math.sin(t * 2)) * g * np.exp(-((WD.X[None] - 1372) / 190) ** 2 - ((WD.Y - 640) / 120) ** 2))   # light on the open pages
         q = ez((t - at("s05", 6) + .5) / 1.4)   # the hall grows quiet behind the verse
         if q > 0: out *= 1 - .5 * q * np.exp(-(((E._g[1] - 700) / 560) ** 4 + ((E._g[0] - 410) / 250) ** 4))[..., None]
         if r["s05"] - .3 < t: V.light(out, t)
@@ -125,14 +134,16 @@ def setup(E):
             xx = np.linspace(1110, 860, 90); q_ = (1110 - xx) / 250   # and flows as threads of light towards the ba (no circles)
             for j in range(3):
                 yy = 400 + (j - 1) * 30 + 15 * np.sin(q_ * 7 - t * 3.4 + j * .9); L_ = np.zeros((E.H, E.W), F); wd = (3.4 - .5 * abs(j - 1)) * np.sin(np.pi * q_) ** .7 + .2; p = np.vstack([np.stack([xx, yy - wd], 1), np.stack([xx, yy + wd], 1)[::-1]]); cv2.fillPoly(L_, [(p * 8).astype(np.int32)], 1., cv2.LINE_AA, 3); m = (L_ * gg * (.85 - .25 * abs(j - 1)))[..., None]; out[:] = out * (1 - m) + GOLD * m
-        g = ez((t - k4 - .4) / .5) * (1 - ez((t - e4) / .5))   # ghunna: the hidden meem sounds from inside the shell
+        g = ez((t - hit - .1) / .4) * (1 - ez((t - e4) / .4))   # the same threads of ghunna, now from the closed shell to the ba
         if g > .01:
-            WD.lit_(out, .42 * g * (.8 + .2 * math.sin(t * 4)) * np.exp(-((WD.X[None] - 1240) / 330) ** 2 - ((WD.Y - 490) / 270) ** 2))
+            rx, ry = SH_.rim(t); u = np.linspace(0, 1, 90)
+            for j in range(3):
+                xx = rx - 190 - 130 * u + 15 * u * u + (j - 1) * 24 * np.sin(u * 2.4) + 11 * np.sin(u * 8 - t * 9 + j * .9); yy = ry - 6 - 262 * u; L_ = np.zeros((E.H, E.W), F); wd = (5. - .8 * abs(j - 1)) * np.sin(np.pi * u) ** .7 + .3; p = np.vstack([np.stack([xx - wd, yy], 1), np.stack([xx + wd, yy], 1)[::-1]]); cv2.fillPoly(L_, [(p * 8).astype(np.int32)], 1., cv2.LINE_AA, 3); m = (L_ * g * (.9 - .25 * abs(j - 1)))[..., None]; out[:] = out * (1 - m) + GOLD * m
     def under(fg, t):
         if hit - .3 < t < hit + 2.2: hinge.burst(fg, SH_, t, bubble)
         if r["s05"] < t: V.under(fg, t)
     import world as WD, focus as FO
-    FC = FO.Focus([(a, b) for a, b, *_ in CAM[1:]], [(h4 + .2, e4 + .6, 9.)]); E.FOCUS = FC; WARM = WD.GOLD
+    FC = FO.Focus([(a, b) for a, b, *_ in CAM[1:]], [(h4 - .2, e4 + .8, 8.)]); E.FOCUS = FC; WARM = WD.GOLD
     T = 2500; WL = WD.World(E, [(c2, 2.4, T, 0, 0), (c1, 2.2, T, 0, 0), (c3, 2.2, 0, 1050, 0), (c5, 2.4, 300, 0, 1500)])
     # where the camera is in the middle of each screen; objects are placed around it, layer by layer
     xa, xb, xc, xd, xe = [WL.at(v)[0] for v in (7., c1 + 3.3, c2 + 3.2, c3 + 10, r["s05"] + 1.5)]
@@ -144,6 +155,7 @@ def setup(E):
     SEAFL = around(.35, (xd, [("sea", 3, 420, 120), ("sea", 3, 1500, 150)])); SEAML = []; SEANL = around(.85, (xd, [("sea", 3, 1800, 150)]))
     if WL.has("sea"): SEAFL += around(.35, (xd, [("sea", 0, 300, 260), ("sea", 2, 700, 330), ("sea", 0, 1010, 200), ("sea", 2, 1700, 380)])); SEAML += around(.6, (xd, [("sea", 1, 120, 330), ("sea", 0, 1690, 390), ("sea", 3, 620, 170), ("sea", 3, 1180, 150)])); SEANL += around(.85, (xd, [("sea", 0, 250, 330), ("sea", 4, 640, 150), ("sea", 2, 1850, 520), ("sea", 3, 1450, 170)]))
     FL = [(n, i, c * 1.9 + x, h, yb, *o) for c, it in ((xa, [("trees", 2, -40, 1150, 1230), ("trees", 4, 2350, 500, 1190)]), ((xa + xb) / 2, [("trees", 4, 1500, 480, 1160)]), (xb, [("trees", 1, 2080, 900, 1330)]), ((xb + xc) / 2, [("trees", 4, 900, 520, 1180, "f")]), (xc, [("lake", 1, 60, 640, 1190), ("lake", 1, 1880, 520, 1180, "f")])) for n, i, x, h, yb, *o in it]
+    SX = 1070 + WL.at(hit)[0] * .85; SW['f'] = lambda t: (SX - WL.at(t)[0] * .85, 1012 + 1050 - WL.at(t)[1] + WL.at(t)[2])
     SFL = [(n, i, xd * 1.9 + x, h_, 1050 * 1.5 + yb, *o) for n, i, x, h_, yb, *o in ([("sea", 2, 60, 760, 1200), ("sea", 0, 1960, 520, 1270, "f"), ("sea", 2, 1760, 420, 1200)] if WL.has("sea") else [])]
     st = WL.st
     def lantern(out, x, y, k, t):
