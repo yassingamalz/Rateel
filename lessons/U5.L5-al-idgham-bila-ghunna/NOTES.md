@@ -108,14 +108,14 @@ None: wall, gates and street are drawn in `gate.py`; domes, palms, lanterns and 
    - Done, 13 of 17, in `audio/`: s01-s06, s08, s10 (n, x), s11, s12, s13, s14 n. Not listened to yet.
    - **Missing, 4: s07 n, s09 n, s14 x, s15 n.** Same command: `cd audio && ~/lessons-venv/bin/python ../../tools/tts.py ../script.json` (skips the files already there).
    - s05, s06, s10 n, s12, s14 n came from the fallback model `gemini-2.5-flash-preview-tts` (same voice, Orus), the others from pro: compare the timbre; if it differs, delete those five and make them again with pro.
-3. Recitation downloaded (al-Husary, everyayah.com, `audio/husary-*.mp3`). Times measured in the file (Whisper word times, checked against the loudness), seconds; now in `lesson.py`, `recital(..., cuts, ...)`, refined on the loudness (the cuts there are the good ones):
+3. Recitation downloaded (al-Husary, everyayah.com, `audio/husary-*.mp3`). Times measured in the file (Whisper word times, checked against the loudness), seconds; now in `lesson.py`, `recital(..., cuts, ...)`, refined on the spectrogram (the cuts there are the good ones, not the table):
    | Step | File | Take from - to | Words |
    |---|---|---|---|
    | s06 | 018002 | about 3.45 (quiet point before «بَأۡسٗا», to be checked) - end of the phrase 20.40 (no pause after «لَّدُنۡهُ», about 7.9) | Whisper: «بَأۡسٗا» 2.96 (loudness suggests about 3.7, check by ear), «شَدِيدٗا» 4.08, «مِّن» 5.86, «لَّدُنۡهُ» 6.80-7.90 |
    | s07 | 054027 | .40 - 12.40 (goes on to the end of the verse) | «إِنَّا» .40, «مُرۡسِلُواْ» 1.74, «ٱلنَّاقَةِ» 3.28, «فِتۡنَةٗ» 5.16, «لَّهُمۡ» 6.66-8.02 |
    | s08 | 002147 | 1.95 - 10.50 (whole verse) | «ٱلۡحَقُّ» 2.00, «مِن» 2.82, «رَّبِّكَ» 3.28-4.34 |
    | s09 | 002173 | 37.85 - 44.45 (between two pauses) | «إِنَّ» 37.90, «ٱللَّهَ» 39.10, «غَفُورٞ» 40.50, «رَّحِيمٌ» 42.08-44.34 |
-   **s06 (18:2) is an exception decided by the owner (2026-12-23):** the recitation does not go on to the end of the phrase, it fades right after «لَّدُنۡهُ» (`audio/husary-018002-fade.mp3`: the same recording up to 7.84 s, soft fade 7.58-7.84). The other three follow the rule of the README. The small lights from the Mushaf remain only in s07 and s08, where the voice goes on.
+   **s06 (18:2) is an exception decided by the owner (2026-12-23):** the recitation does not go on to the end of the phrase, it fades right after «لَّدُنۡهُ» (`audio/husary-018002-fade.mp3`: the same recording up to 8.07 s, fade 7.91-8.07; on the spectrogram the last «هُ» is 7.82-8.0, then the «و» of the next word begins). The other three follow the rule of the README. The small lights from the Mushaf remain only in s07 and s08, where the voice goes on.
    Voice: one model only, all pro (owner): 9 requests at our turn, the 5 flash pieces and the 4 missing ones.
 
 4. `align.json`: real times for the 13 files that exist; s07 n, s09 n, s14 x, s15 n are still estimates. Tomorrow the 5 flash files are made again with pro: delete them and their keys (and the 4 estimated keys) before `tts.py` and `align.py`. No calls to the voice until the coordinator gives the turn.
