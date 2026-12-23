@@ -23,7 +23,7 @@ s+='''    import world as WD, focus as FO
     SW["f"] = lambda t: (1070 + .75 * sway(t)[0], 1016 + .4 * sway(t)[1] + 1.1 * off("D", t))
     def drift(out, t):
         a, b, p, _ = E.travel(t); wet = (a == "D") * (1 - p) + (b == "D") * p if a != b else float(a == "D")
-        if b != "E" or p < .7: FO.drift(out, WL.at, t, wet > .5)
+        if b != "E" or p < .7: FO.drift(out, lambda v: (*E.camera_px(v), 0.), t, wet > .5)
     def soft(out, t):   # while the shell is the subject only the far painted planes go soft
         q = 11 * ez((t - h4 + .2) / .7) * (1 - ez((t - e4 - .8) / .8))
         if q > .8: d = E.scr("D")[1]; y0, x0 = (E.SH - E.H) // 2, (E.SW - E.W) // 2; m = np.clip((.52 - d[y0:y0 + E.H, x0:x0 + E.W]) / .16, 0, 1)[..., None]; out[:] = out * (1 - m) + FO.lens(out, q) * m
@@ -32,7 +32,7 @@ s+='''    import world as WD, focus as FO
         if hit - .3 < t < hit + 2.2: hinge.burst(fg, SH_, t, bubble)
         if r["s05"] < t < S["s06"] + .6: V.under(fg, t)
 '''
-r('REC.y = 690 - (1500 - hh_)','REC.y = 700 + off("E", t)')
+r('REC.y = 690 - (1500 - hh_)','REC.y = 700 + off("E", t)'); r('REC.draw(ly, t)','REC.draw(ly, t); ly *= E.fade_("E", t)')
 s+=au[:0] + au.replace('[under]','[under, U2]').replace('    return TRS, [light]','    AU.append((hit - .03, "audio/shut.wav", "0.8", None))\n    def bed(f, v, a, b):\n        while a < b - 1: d = min(40, b - a); AU.append((a, f, v, (0, d))); a += d\n    bed("audio/water.wav", "0.7", c6 + .3, c7 + 1); bed("audio/night.wav", "0.8", c7 + .6, TOTAL - .2)\n    return TRS, [light, L2]')
 open('lessonA.py','w').write(s)
 m=open('../ep9/m9.py').read()

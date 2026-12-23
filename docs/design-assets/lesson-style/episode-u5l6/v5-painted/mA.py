@@ -225,6 +225,9 @@ def view(n, ox, oy, t, pz):
     dd = cv2.remap(d, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE) - .45; sx, sy = 17 * math.sin(t * .21), 8 * math.sin(t * .27 + 1)
     mx2, my2 = mx - dd * (sx + ox * pz) - sx * .4, my - dd * (sy + oy * pz); o = cv2.remap(im, mx2, my2, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT); L = cv2.remap(lum, mx2, my2, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
     return o * (1 + L * .16 * math.sin(t * 2.1 + ox * .001) * math.sin(t * 1.3 + 2))[..., None]
+def fade_(n, t):
+    """the next screen comes in softly at its edge (no sudden strip on the first and last frame of a move)"""
+    a, b, p, _ = travel(t); return 1. if a == b else ez((p if n == b else 1 - p) / .08)
 def background(t):
     a, b, p, (dx, dy) = travel(t); Lx, Ly = SW - OV, SH - OV
     if a == b: out = view(a, 0, 0, t, 0)
@@ -232,7 +235,7 @@ def background(t):
         A = view(a, -dx * p * Lx, -dy * p * Ly, t, .22); B = view(b, dx * (1 - p) * Lx, dy * (1 - p) * Ly, t, .22)
         if dx: e = ((_g[1] if dx > 0 else W - _g[1]) - ((1 - p) * Lx - (SW - W) / 2)) / OV
         else: e = ((_g[0] if dy > 0 else H - _g[0]) - ((1 - p) * Ly - (SH - H) / 2)) / OV
-        m = nez(np.clip(e, 0, 1))[..., None]; out = A * (1 - m) + B * m; v = 4 * p * (1 - p); k = int(1 + 46 * v) | 1; out = cv2.blur(out, (k, 1) if dx else (1, k))
+        m = nez(np.clip(e, 0, 1))[..., None]; m = 1 - (1 - m * fade_(b, t)) * fade_(a, t); out = A * (1 - m) + B * m; v = 4 * p * (1 - p); k = int(1 + 46 * v) | 1; out = cv2.blur(out, (k, 1) if dx else (1, k))
     return out
 r_ = np.random.default_rng(8); MO = r_.random((70, 6))
 def camera_px(t):
@@ -321,7 +324,7 @@ if __name__ == "__main__":
         for f in range(f0, f1): p.stdin.write(frame(f / FPS).tobytes())
         p.stdin.close(); p.wait()
     elif c == "rest":   # rest i n f0: frames f0..end in n parts (the frames before f0 are already made)
-        i, n, f0 = [int(v) for v in a]; f1 = round(TOTAL * FPS); q = [f0 + round((f1 - f0) * j / n) for j in range(n + 1)]; p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "fast", "-crf", "15", "-threads", "1", "-pix_fmt", "yuv420p", f"clips/c{15 + i}.mp4"], stdin=subprocess.PIPE)
+        i, n, f0 = [int(v) for v in a]; f0 = 307; f1 = round(TOTAL * FPS); q = [f0 + round((f1 - f0) * j / n) for j in range(n + 1)]; p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "fast", "-crf", "15", "-threads", "1", "-pix_fmt", "yuv420p", f"clips/c{3 + i}.mp4"], stdin=subprocess.PIPE)
         for f in range(q[i], q[i + 1]): p.stdin.write(frame(f / FPS).tobytes())
         p.stdin.close(); p.wait(); print("done", i, flush=True)
-    elif c == "assemble": assemble(int(a[0]))
+    elif c == "assemble": assemble(35)

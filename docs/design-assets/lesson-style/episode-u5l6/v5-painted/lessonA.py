@@ -128,7 +128,7 @@ def setup(E):
         if c3 < t < c5 + 2.4: SH_.draw(out, t)
         hh_ = WL.at(t)[2]
         if hh_ > 300:
-            ly = np.zeros((E.H, E.W, 4), F); REC.y = 700 + off("E", t); REC.draw(ly, t); sh_ = cv2.resize(cv2.GaussianBlur(ly[::4, ::4, 3], (0, 0), 12), (E.W, E.H)); out *= 1 - np.clip(sh_ * .5, 0, .4)[..., None]; out *= 1 - ly[..., 3:]; out += ly[..., :3]
+            ly = np.zeros((E.H, E.W, 4), F); REC.y = 700 + off("E", t); REC.draw(ly, t); ly *= E.fade_("E", t); sh_ = cv2.resize(cv2.GaussianBlur(ly[::4, ::4, 3], (0, 0), 12), (E.W, E.H)); out *= 1 - np.clip(sh_ * .5, 0, .4)[..., None]; out *= 1 - ly[..., 3:]; out += ly[..., :3]
             g = ez((t - c5 - 1.6) / 1.) * (1 - ez((t - c6) / .5)); WD.lit_(out, (.30 + .05 * math.sin(t * 2)) * g * np.exp(-((WD.X[None] - 1372) / 190) ** 2 - ((WD.Y - 640) / 120) ** 2))   # light on the open pages
         q = ez((t - at("s05", 6) + .5) / 1.4) * (1 - ez((t - c6) / .6))   # the hall grows quiet behind the verse
         if q > 0: out *= 1 - .5 * q * np.exp(-(((E._g[1] - 700) / 560) ** 4 + ((E._g[0] - 410) / 250) ** 4))[..., None]
@@ -160,7 +160,7 @@ def setup(E):
     SW["f"] = lambda t: (1070 + .75 * sway(t)[0], 1016 + .4 * sway(t)[1] + 1.1 * off("D", t))
     def drift(out, t):
         a, b, p, _ = E.travel(t); wet = (a == "D") * (1 - p) + (b == "D") * p if a != b else float(a == "D")
-        if b != "E" or p < .7: FO.drift(out, WL.at, t, wet > .5)
+        if b != "E" or p < .7: FO.drift(out, lambda v: (*E.camera_px(v), 0.), t, wet > .5)
     def soft(out, t):   # while the shell is the subject only the far painted planes go soft
         q = 11 * ez((t - h4 + .2) / .7) * (1 - ez((t - e4 - .8) / .8))
         if q > .8: d = E.scr("D")[1]; y0, x0 = (E.SH - E.H) // 2, (E.SW - E.W) // 2; m = np.clip((.52 - d[y0:y0 + E.H, x0:x0 + E.W]) / .16, 0, 1)[..., None]; out[:] = out * (1 - m) + FO.lens(out, q) * m
