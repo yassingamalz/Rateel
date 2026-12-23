@@ -29,13 +29,14 @@ class Flow:
             u = (q[:, 0] - s.x0) / (s.x1 - s.x0); e = np.clip(p * 1.9 - .9 * u, 0, 1); a = e * e * (3 - 2 * e); b = np.clip(e * 1.35, 0, 1); b = b * b * (3 - 2 * b); wide = 14 * (1 - e) + 5; my = s.to[1]; y = q[:, 1] * (1 - b) + (my + np.clip((q[:, 1] - s.P[0][:, 1].mean()) / 90, -1, 1) * wide) * b + 26 * np.sin(np.pi * a); Q.append((np.stack([q[:, 0] * (1 - a) + s.to[0] * a, y], 1) * 8).astype(np.int32))
         m = np.zeros((H, W), F); cv2.fillPoly(m, Q, 1., cv2.LINE_AA, 3); k = cl(p * 1.6); k = k * k * (3 - 2 * k); c = s.col * (1 - k) + s.col2 * k; cv *= 1 - m[..., None]; cv[..., :3] += c * m[..., None]; cv[..., 3] += m
 class Swell:
-    """the letter that receives: it grows a little while the other one flows in, and comes back"""
+    """a letter that comes up by itself on the water at t_in (it is not born from another letter), and grows a little while another one flows into it (t0, d)"""
     rel = 1
-    def __init__(s, E, T, t0, d): s.T, s.t0, s.d, s.c = T, t0, d, None
+    def __init__(s, T, t_in, t0=1e9, d=1.): s.T, s.t_in, s.t0, s.d, s.x, s.y = T, t_in, t0, d, T.x, T.y
     def draw(s, cv, t):
-        p = (t - s.t0) / s.d
-        if not 0 < p < 1: return s.T.draw(cv, t)
-        a = np.zeros((H, W, 4), F); s.T.draw(a, t); k = 1 + .07 * math.sin(math.pi * p) ** 1.5; a = cv2.warpAffine(a, F([[k, 0, s.T.x * (1 - k)], [0, k, s.T.y * (1 - k)]]), (W, H)); cv *= 1 - a[..., 3:]; cv += a
+        q, p = ez((t - s.t_in) / .9), (t - s.t0) / s.d
+        if q >= 1 and not 0 < p < 1: return s.T.draw(cv, t)
+        if q <= 0: return
+        a = np.zeros((H, W, 4), F); s.T.draw(a, t); k = (.88 + .12 * q) * (1 + .07 * math.sin(math.pi * cl(p)) ** 1.5); a = cv2.warpAffine(a, F([[k, 0, s.x * (1 - k)], [0, k, s.y * (1 - k)]]), (W, H)) * q; cv *= 1 - a[..., 3:]; cv += a
 def setup(E):
     L = Stage(E); job0 = L.job; L.job = lambda h, size, lh=1.5: job0(h.replace("\u0652", "\u06e1"), size, lh);   # one sukoon in the whole lesson: the head of a khaa (book p. 278). Verses: quran.py screen, never converted here
     at, tx, pl, S, M, B, C, X = L.at, L.tx, L.pl, L.S, L.M, L.B, L.C, L.X; GOLD, CREAM, MM, BB, CC = L.GOLD, L.CREAM, L.MM, L.BB, L.CC
@@ -104,7 +105,7 @@ def setup(E):
         if 0 < g: z = V.scr(path, t); u_ = np.clip((np.arange(len(z)) / len(z) - .40) / .12, 0, 1); z = z + np.stack([0 * u_, 165 * u_ * u_ * (3 - 2 * u_)], 1); threads(out, z, t, 1 - ez((t - e + .1) / .5), .03 + .77 * g, 22 + 14 * ez(g * 2 - .6), 4.4, 11, start=max(0., .8 * g - .45))
     # ================================================================ s02 what idgham is: two letters, one
     n_, m_, one, sh_ = [at("s02", w) for w in ("سَاكِنٍ", "مُتَحَرِّكٍ", "يَصِيرَانِ", "مُشَدَّدًا")]
-    mim = tx("مَ", 330, 640, 520); M += [(at("s02", "إِيصَالُ") - .5, 1.3, pl(Flow(E, tx("نْ", 330, 1380, 370, GOLD), mim, one - .1, 1.6, GOLD, CREAM)))]; B += [(m_ - .9, 1.2, pl(Swell(E, mim, one + .6, 1.2)), MM), (sh_ - .3, .9, pl(tx("مّ", 360, 640, 520, GOLD)))]
+    mim = tx("مَ", 330, 640, 520); M += [(at("s02", "إِيصَالُ") - .5, 1.3, pl(Flow(E, tx("نْ", 330, 1380, 370, GOLD), mim, one - .1, 1.6, GOLD, CREAM)))]; B += [(m_ - .8, 0, pl(Swell(mim, m_ - .8, one + .6, 1.2))), (sh_ - .3, .9, pl(tx("مّ", 360, 640, 520, GOLD)))]
     L.label("one", "حَرْفٌ وَاحِدٌ مُشَدَّدٌ", 110); x2 = c["s03"]
     def s02(out, fg, t):
         if not e < t < x2 + 1: return
@@ -123,7 +124,7 @@ def setup(E):
         L.say(out, "bi", 1270, 840, f_(y4 + 1.4, x5, .1)(t), GOLD, wipe=cl((t - y4 - 1.4) / .9)); L.say(out, "bila", 370, 640, f_(ylr + .3, x5, .1)(t), CREAM * .8, wipe=cl((t - ylr - .3) / .9))
     # ================================================================ s05 the two halves of the noon: the body goes in, the gold stays (the picture to remember)
     h0 = at("s05", "نِصْفَانِ") - .7; go = at("s05", "يَتَحَوَّلُ") - .2; stay = at("s05", "وَتَبْقَى") - .3; x6 = c["s06"]; NX, NY = 1500, 370; body = Body(E, tx("ن", 330, NX, NY))
-    yaa = tx("يَـ", 400, 700, 470); M.append((h0 - .5, 1.5, pl(Flow(E, body.T, yaa, go, 1.9, CREAM, CREAM, body)))); B += [(h0 - .4, 1.5, None, MM), (at("s05", "الإِدْغَامِ") - .4, 1.3, pl(Swell(E, yaa, go + .7, 1.5)), MM)]
+    yaa = tx("يَـ", 400, 700, 470); M.append((h0 - .5, 1.5, pl(Flow(E, body.T, yaa, go, 1.9, CREAM, CREAM, body)))); B += [(h0 - .4, 1.5, None, MM), (at("s05", "الإِدْغَامِ") - .3, 0, pl(Swell(yaa, at("s05", "الإِدْغَامِ") - .3, go + .7, 1.5)))]
     for k, h in dict(li="اللِّسَانِيُّ", gh="الْغُنَّةُ").items(): L.label(k, h, 110)
     L.label("st", "الْغُنَّةُ ظَاهِرَةٌ مُطَوَّلَةٌ", 110); no = at("s05", "الإِدْغَامِ") - .5; LX = [(1130, 690), (880, 760), (600, 775), (330, 755), (60, 725), (-60, 715)]
     def s05(out, fg, t):
@@ -131,7 +132,7 @@ def setup(E):
         P = np.vstack([V.scr(way(.80, .97), t), LX]); ln = np.r_[0, np.cumsum(np.hypot(*np.diff(P, axis=0).T))]; ln /= ln[-1]; g0 = .24; on = [np.interp(g0, ln, P[:, i]) for i in (0, 1)]   # the drop waits above while the body goes in, then lies on the water and opens into the threads
         k = f_(h0 + .4, stay + .3)(t); d = ez((t - go) / 1.4); d2 = ez((t - go - 1.9) / 1.3); body.cut(); xy = [(body.dot[0] - 170 * d) * (1 - d2) + on[0] * d2, (body.dot[1] + 125 * d) * (1 - d2) + on[1] * d2]; dot(out, *xy, 30 + 3 * math.sin(t * 3), k)
         ring(out, 700, 515, 318, t, f_(no + 1., x6)(t))
-        L.say(out, "li", 1190, 420, f_(at("s05", "لِسَانِيٌّ") - .1, no, .1, .4)(t), CREAM, wipe=cl((t - at("s05", "لِسَانِيٌّ") + .1) / .7)); L.say(out, "gh", 1250, 235, f_(at("s05", "الْغُنَّةُ") - .1, no, .1, .4)(t), GOLD, wipe=cl((t - at("s05", "الْغُنَّةُ") + .1) / .7))
+        L.say(out, "li", 1190, 420, f_(at("s05", "لِسَانِيٌّ") - .1, no, .1, .4)(t), CREAM, wipe=cl((t - at("s05", "لِسَانِيٌّ") + .1) / .7)); L.say(out, "gh", 1000, 260, f_(at("s05", "الْغُنَّةُ") - .1, no, .1, .4)(t), GOLD, wipe=cl((t - at("s05", "الْغُنَّةُ") + .1) / .7))
         g = cl((t - stay) / 2.6); threads(out, P, t, f_(stay, x6 + .6, .5, 1.)(t), g0 + (1 - g0) * g, 30, 5.2, 12, start=g0 * (1 - ez(g * 1.6)))
         L.say(out, "st", 760, 945, f_(at("s05", "ظَاهِرَةً") - .1, x6, .1)(t), GOLD, wipe=cl((t - at("s05", "ظَاهِرَةً") + .1) / 1.2))
     # ================================================================ s06 how it is read
@@ -175,13 +176,13 @@ def setup(E):
     def s10(out, fg, t): t0 = at("s10", 1, "x") + .8; threads(out, [(1600, 745), (1100, 765), (700, 745), (260, 760), (-60, 745)], t, f_(t0, x11, .5)(t), cl((t - t0) / 2.4), 28, 5., 11)
     # ================================================================ s11 one word, one stone: nothing enters
     four = at("s11", "إِذَا") - .4; w4 = ["قِنۡوَانٞ", "صِنۡوَانٞ", "ٱلدُّنۡيَا", "بُنۡيَٰنٞ"]; on4 = [I("قِ") + "نْوَ" + I("انٞ"), I("صِ") + "نْوَ" + I("انٞ"), I("ٱلدُّ") + "نْيَ" + I("ا"), I("بُ") + "نْيَٰ" + I("نٞ")]; pos4 = [(1640, 455), (1185, 590), (725, 455), (270, 590)]; x12 = c["s12"]
-    M.append((x11 + .7, 1.5, pl(tx("فِي كَلِمَةٍ وَاحِدَةٍ", 120, 960, 130)))); C.append((four, 1.5, pl(*[tx(w, 150, x, y) for w, (x, y) in zip(w4, pos4)], *[tx(w, 150, x, y, L.MINT) for w, (x, y) in zip(on4, pos4)]), MM))
+    M.append((x11 + .7, 1.5, pl(tx("فِي كَلِمَةٍ وَاحِدَةٍ", 120, 960, 130)))); C.append((four, 0, pl(*[Swell(q, four + .3 * i) for i, (w, o, (x, y)) in enumerate(zip(w4, on4, pos4)) for q in (tx(w, 150, x, y), tx(o, 150, x, y, L.MINT))])))
     def s11(out, fg, t):
         if not x11 < t < x12 + 1.5: return
         for i, (x, y) in enumerate(pos4): stone(out, x, y, 200, 124, f_(x11 + 1.4 + .2 * i, x12 + .4, .7, .8)(t), i + 1.)
     # ================================================================ s12 the noon on the bank, the waw on the lake
     ws = at("s12", "يَاسِينَ") - .6; wq = at("s12", "وَالْقَلَمِ") - .6; x13 = c["s14"]; C.append((x12 + .25, 1.3, None, MM))
-    M.append((x12 + .2, 1.2, pl(tx("نْ", 330, 1400, 300, GOLD)))); B.append((at("s12", "الْوَاوِ") - .7, 1.3, pl(tx("و", 330, 540, 330)), MM)); HALF = [("ya", "يسٓ", 1500, 672, ws, GOLD, 145), ("yr", "يَا سِينْ", 1190, 682, ws + .3, CREAM, 88), ("yb", "وَٱلۡقُرۡءَانِ", 540, 672, ws + .5, CREAM, 145), ("na", "نٓۚ", 1500, 906, wq, GOLD, 145), ("nr", "نُونْ", 1190, 916, wq + .3, CREAM, 88), ("nb", "وَٱلۡقَلَمِ", 540, 906, wq + .5, CREAM, 145)]   # large = the Mushaf (36:1-2, 68:1), small = how the name of the letter is read
+    M.append((x12 + .2, 1.2, pl(tx("نْ", 330, 1400, 300, GOLD)))); B.append((at("s12", "الْوَاوِ") - .5, 0, pl(Swell(tx("و", 330, 540, 330), at("s12", "الْوَاوِ") - .5)))); HALF = [("ya", "يسٓ", 1500, 672, ws, GOLD, 145), ("yr", "يَا سِينْ", 1190, 682, ws + .3, CREAM, 88), ("yb", "وَٱلۡقُرۡءَانِ", 540, 672, ws + .5, CREAM, 145), ("na", "نٓۚ", 1500, 906, wq, GOLD, 145), ("nr", "نُونْ", 1190, 916, wq + .3, CREAM, 88), ("nb", "وَٱلۡقَلَمِ", 540, 906, wq + .5, CREAM, 145)]   # large = the Mushaf (36:1-2, 68:1), small = how the name of the letter is read
     for k, h, *_, z in HALF: L.label("s12" + k, h, z)
     def s12(out, fg, t):
         """what is read on the bank, the waw on the water: the shore stays between them and nothing crosses it"""
@@ -195,7 +196,7 @@ def setup(E):
         if not x14 < t < x15 + 1.5: return
         threads(out, [(1232, 520), (900, 535), (500, 515), (150, 535), (-60, 530)], t, f_(best - .4, bad, .5)(t), cl((t - best + .4) / 2.2), 26, 5.2, 10)
         L.say(out, "best", 600, 300, f_(best, bad, .1)(t), CREAM, wipe=cl((t - best) / 1.2)); [L.say(out, k, x, 750, f_(t0, bad, .1)(t), CREAM, wipe=cl((t - t0) / .6)) for k, x, t0 in (("w", 800, wy), ("y", 400, wy + .5))]; L.say(out, "bad", 620, 760, f_(bad + 1.2, x15, .1)(t), L.CORAL, wipe=cl((t - bad - 1.2) / 1.))
-    x16 = c["s16"]; quiz("s15", x15, 0, "كَيْفَ تُدْغَمُ النُّونُ السَّاكِنَةُ وَالتَّنْوِينُ فِي الْوَاوِ وَالْيَاءِ<q>؟</q>", 92, 130, [(1400, 420), (960, 780), (520, 420)], 330, 165, ("بِلَا غُنَّةٍ", "بِغُنَّةٍ مُطَوَّلَةٍ", "لَا يُدْغَمَانِ<br>بَلْ يُظْهَرَانِ"), 105, "b", 240, pl(tx("بِغُنَّةٍ مُطَوَّلَةٍ", 260, 960, 420, GOLD)), x16)
+    x16 = c["s16"]; quiz("s15", x15, 0, "كَيْفَ تُدْغَمُ النُّونُ السَّاكِنَةُ وَالتَّنْوِينُ فِي الْوَاوِ وَالْيَاءِ<q>؟</q>", 92, 130, [(1400, 420), (960, 765), (520, 420)], 330, 165, ("بِلَا غُنَّةٍ", "بِغُنَّةٍ مُطَوَّلَةٍ", "لَا يُدْغَمَانِ<br>بَلْ يُظْهَرَانِ"), 105, "b", 985, pl(tx("بِغُنَّةٍ مُطَوَّلَةٍ", 260, 960, 420, GOLD)), x16)
     def s15(out, fg, t): t0 = at("s15", 1, "x") + .5; threads(out, [(1980, 660), (1500, 690), (960, 665), (420, 690), (-60, 665)], t, f_(t0, x16 + .5, .5)(t), cl((t - t0) / 2.4), 30, 5., 12)
     # ================================================================ s16 the lake under the moon, the gold still on the water
     def s16(out, fg, t): threads(out, [(1990, 985), (1500, 1000), (960, 985), (420, 1000), (-70, 985)], t, ez((t - x16 - 2.2) / 1.), cl((t - x16 - 2.2) / 4), 20, 4., 9)
