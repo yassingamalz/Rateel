@@ -64,3 +64,40 @@ The water stands higher than in U5.L6: half the picture is reflection.
 
 ## Why it is not like its neighbours
 Opening on water with two moons (U5.L6 opens on the city; L1 the moon parts; L3 clouds; L4 a drop; L5 a gateway; L7 a carved window). Here the water is never crossed by the letter that changes: it is the border between writing and sound. No sea, no hall, no city. The shaykh sits on a jetty and in a lane of lanterns. Answers = lanterns on posts.
+
+## Corrections made to the script (book = `sources/10`, page numbers of the book)
+- «الْقَلْبُ» → «الإِقْلَابُ» everywhere (owner's rule; the book itself, p. 292, says القلب). No «!» left.
+- Third quiz («كَمْ حُكْمًا») removed. Second quiz: answers in the order of the paths, the right one is now c.
+- The single step with the four rules and their letters became s09-s13, with a few words for each rule in the sense of pp. 231, 260, 262, 275, 280, 292, 295.
+- Comma left out of the first line of the summary: the font draws «،» as a verse sign.
+- 2:256 words 22-24 and 27:8 words 4-10 compared with quran.com; spelling of the field `text_qpc_hafs`, the one made for the Hafs font.
+
+## Doubts for the owner
+See `story/story.json` (`doubts`): the short sentences added, the lam as the example of idgham, which kasra falls in the water, where the recitation of 27:8 starts.
+
+## Proposed signs (for `SIGNS.md`)
+| Idea | Sign |
+|---|---|
+| written / heard | the line of the water: above what is written, below what is heard |
+| the letter that decides | it comes down beside the noon, then a lantern lights and its path opens |
+| wrong way | the path and the lantern turn coral |
+
+## Images wished for
+None. All drawn in `draw.py` with flat shapes and the sheets of `engine/img`.
+
+## Checks (2026-12-23)
+`check_gaps.py`, whole lesson, step 2 s. What is still printed is wanted or passing:
+- 51-55 s and 61 s: the body of a word and its golden noon are one joined word, drawn in two colours.
+- 171 s: names of the paths leaving the screen while the camera moves.
+- Everything else passes: no text nearer than 14 px to another text, a frame, a line or the screen edge.
+
+`draft_align.py` times and `L.even` segments are estimates: in phase 2 take the word times of 2:256 and 27:8 from the recordings.
+Movement has not been watched as video, only as stills.
+
+## Limits found in the engine (for the coordinator)
+- The slow drift of the camera (10 px/s) moves everything fixed in a place when the lesson stays there more than a minute: set to 0 here (`Cam.slow` has no option in `Stage`).
+- No option to keep the camera lower or to pan inside a place: moves are added by hand to `L.world.way`.
+- Fish of the sea are drawn in the lake when the water stands higher: hidden here through the cache `WD._t`.
+- `Stage` draws the shaykh before `L.behind`: scenery that must stay behind him needs a wrapper of `L.world.background`.
+- `L.closing` takes the label names `p0`..`p3` and `bk`: a lesson that uses them gets the wrong text, with no warning.
+- `L.ghunna` is not seen by `check_gaps.py`.

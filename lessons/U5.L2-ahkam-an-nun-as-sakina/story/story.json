@@ -1,0 +1,85 @@
+{
+ "code": "U5.L2",
+ "title": "أَحْكَامُ النُّونِ السَّاكِنَةِ وَالتَّنْوِينِ",
+ "rule": "Il tanwīn è una noon che si sente e non si scrive. Per la noon sākina e il tanwīn è la lettera che viene dopo a decidere quale delle quattro regole si applica.",
+ "action": "La noon arriva a un bivio e incontra una lettera: quella lettera accende una lanterna e apre uno dei quattro sentieri, dove alla noon succede qualcosa. Prima, la linea dell'acqua separa ciò che si scrive (sopra) da ciò che si sente (sotto).",
+ "object": "Il bivio nel giardino, con quattro sentieri di pietra e quattro lanterne su pali",
+ "picture": "08.jpg",
+ "stills": [
+  {
+   "file": "01.jpg",
+   "heard": "أَهْلًا وَسَهْلًا",
+   "seen": "La luna sopra il lago e, capovolto nell'acqua, il suo riflesso."
+  },
+  {
+   "file": "02.jpg",
+   "heard": "وَالتَّنْوِينِ",
+   "seen": "Prima c'era نْ sopra e نْ sotto. Ora sopra la scrittura è cambiata in ـٌ, ma nell'acqua c'è ancora la stessa noon: stesso suono, scrittura diversa."
+  },
+  {
+   "file": "03.jpg",
+   "heard": "لَفْظًا لَا خَطًّا، وَوَصْلًا لَا وَقْفًا",
+   "seen": "Sopra l'acqua ciò che si scrive (بَيْتٌ), sotto ciò che si sente (la noon d'oro). Il filo di voce prosegue verso la parola dopo; quando la voce si ferma il filo si spegne e la noon sparisce."
+  },
+  {
+   "file": "04.jpg",
+   "heard": "وَالثَّانِيَةُ دَلَالَةٌ عَلَى تَنْوِينِهِ",
+   "seen": "La prima kasra è della lettera. La seconda si accende, una sua copia cade nell'acqua e diventa noon."
+  },
+  {
+   "file": "05.jpg",
+   "heard": "فِي اللَّفْظِ لَا فِي الْخَطِّ",
+   "seen": "Primo quiz: le risposte sono tre lanterne su pali nell'acqua. Si accende quella giusta e il suo riflesso è una noon."
+  },
+  {
+   "file": "06.jpg",
+   "heard": "تَسْمَعُ نُونًا ... وَلَا تَرَاهَا مَكْتُوبَةً",
+   "seen": "Lo shaykh sul pontile. Mentre si recita «سَمِيعٌ» la noon brilla nell'acqua, sotto la parola; al versetto non si aggiunge nulla."
+  },
+  {
+   "file": "07.jpg",
+   "heard": "حَرْفٌ مِنْ أَحْرُفِ الْحَلْقِ السِّتَّةِ",
+   "seen": "Il bivio: la noon è ferma nella piazza, i quattro sentieri sono ancora spenti. Una delle sei lettere, la ḥāʾ, scende accanto a lei: è la lettera che decide."
+  },
+  {
+   "file": "08.jpg",
+   "heard": "تُخْفَى النُّونُ، وَتَبْقَى غُنَّتُهَا",
+   "seen": "Il quadro da ricordare: quattro sentieri di luce e, sopra ognuno, che cosa è successo alla noon. Resta intera; entra nella lām; diventa mīm; si nasconde dietro il cespuglio e la sua luce passa tra le foglie."
+  },
+  {
+   "file": "09.jpg",
+   "heard": "لِكُلٍّ مِنْهَا حُكْمٌ بِحَسَبِ الْحَرْفِ الَّذِي بَعْدَهَا",
+   "seen": "Il viale delle quattro lanterne: a ogni noon del versetto una scintilla va ad accendere la lanterna della sua regola. Resta spenta solo l'idghām, che qui non c'è."
+  },
+  {
+   "file": "10.jpg",
+   "heard": "مَا حُكْمُ النُّونِ السَّاكِنَةِ إِذَا جَاءَ بَعْدَهَا حَرْفُ الْبَاءِ؟",
+   "seen": "Secondo quiz: tre lanterne del bivio si avvicinano e portano le risposte."
+  },
+  {
+   "file": "11.jpg",
+   "heard": "إِظْهَارُ النُّونِ السَّاكِنَةِ وَالتَّنْوِينِ عِنْدَ أَحْرُفِ الإِدْغَامِ وَالإِقْلَابِ وَالإِخْفَاءِ",
+   "seen": "L'errore: le lettere aspettano sugli altri tre sentieri, ma la noon prende quello dell'iẓhār, dove non c'è nessuno. Tutto diventa corallo; poi torna indietro e si accendono i sentieri giusti."
+  },
+  {
+   "file": "12.jpg",
+   "heard": "رَابِعًا، الْحُكْمُ بِحَسَبِ الْحَرْفِ الَّذِي بَعْدَهُمَا",
+   "seen": "Il riepilogo sopra il bivio acceso. Subito dopo le quattro stelle ridiventano la luna sul lago, con il suo riflesso."
+  }
+ ],
+ "doubts": [
+  "Nella bozza le quattro regole con le loro lettere passavano in una sola frase. L'ho divisa in cinque passi (s09-s13) e a ogni regola ho aggiunto poche parole, prese dal senso delle definizioni del libro: «تَبْقَى النُّونُ وَاضِحَةً», «تَدْخُلُ النُّونُ فِي الْحَرْفِ الَّذِي بَعْدَهَا», «تُقْلَبُ النُّونُ مِيمًا», «تُخْفَى النُّونُ، وَتَبْقَى غُنَّتُهَا». Vanno bene?",
+  "Per l'idghām l'esempio è la lām, il caso senza ghunna, il più semplice da vedere; la differenza tra con e senza ghunna resta a U5.L4 e U5.L5. Va bene, o preferisci una lettera con ghunna?",
+  "In تٍ la kasra che cade nell'acqua è quella di sotto. Il libro dice solo «la prima» e «la seconda», senza dire quale delle due sia nel disegno. Va bene?",
+  "Nella recitazione di 27:8 si parte da «أَنۢ بُورِكَ», come nella bozza, e la voce prosegue fino alla fine della frase. Va bene l'inizio da lì?"
+ ],
+ "corrections": [
+  "«الْقَلْبُ» → «الإِقْلَابُ» dappertutto, anche in quiz, spiegazioni ed errore",
+  "tolti tutti i «!»",
+  "tolto il terzo quiz («كَمْ حُكْمًا»): ne restano due",
+  "secondo quiz: risposte nell'ordine dei sentieri, la giusta ora è la c, così le due giuste non sono nello stesso posto",
+  "il passo dei quattro ḥukm con le lettere diviso in cinque passi, con una breve frase per ogni regola (libro pp. 231, 260, 262, 275, 280, 292, 295)",
+  "versetti 2:256 (parole 22-24) e 27:8 (parole 4-10) uguali a quran.com, nella grafia Hafs del Mushaf (campo text_qpc_hafs)"
+ ],
+ "images": []
+}
