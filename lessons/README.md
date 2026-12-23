@@ -75,6 +75,15 @@ bash ../../tools/render.sh $P mF.py              # everything, about 40 minutes 
 - Ask before launching the critic. No pull request unless asked.
 - Final approved videos go in `video/` of the lesson on this branch (owner, 2026-12-23; before, no mp4 in git). Under 100 MB each, no drafts. The repository is **public**: no keys, no personal data.
 
+## Notes for lessons in look B (flat)
+The owner asked to keep these for when the lessons are made (2026-12-23). **B is very likely to win, but it is not decided yet.**
+They are the session's advice, kept at the owner's wish; the owner can still change them.
+- **Why B:** the calm background sends the eye to the letter and to the small signs, also on a phone; places are made of separate pieces that can be moved and used again, so 66 lessons keep one look; flat letters are of the same matter as the world, so the changes seem born from the scene.
+- **Keep it so:** nothing in the background may compete with the text. Quiet, dark ground behind the words; bright gold for the thing being taught.
+- **Reuse** the elements already drawn (`B-flat/img/`) before asking for new ones; new ones in the same line and colours.
+- **Against repetition: each unit has its own main place**, always with the same colours and the same line (examples: the sea for the rules of the noon, the desert or the mountain for the mudud). Propose the list of places to the owner before the first lesson of a unit.
+- **Where the painted look A is still useful:** YouTube covers, the trailer, perhaps the opening of each unit: strong at first sight, little to read.
+
 ## Checks before the owner sees a video
 Run from the folder of the video:
 - `$P ../../tools/check_gaps.py k n [step]`: distances between texts and everything else (run k = 0..n-1 in parallel). It does not measure the scenery (trees, domes): look at the stills. Wrong answers leaving the screen are wanted.
