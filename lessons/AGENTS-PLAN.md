@@ -58,6 +58,8 @@ A starting point, not an order: a worker may find something better **inside its 
 Neighbours must also *differ in meaning*: clear (U5.L3) = whole and apart; merged with ghunna (U5.L4) = one, gold remains; merged without (U5.L5) = one, no gold; turned (U5.L6) = another letter; hidden (U5.L7) = not seen, still shines.
 **Names**: the rule is called «الإِقْلَابُ» in every lesson (owner), also where a draft says «الْقَلْبُ».
 
+**Owner, again on 2026-12-23, while the wave was starting: the lessons must not be identical to each other; they are a continuation through colours and signs.** So `engine/proof/` and `engine/example/` are tests of the tool, never a story, a route or a composition to copy: a still that could belong to U5.L6 or to a neighbour (except moon, shaykh with verse, summary) is made again.
+
 ### What each worker hands over in phase 1, in `lessons/<code>-<slug>/`
 - `script.json` (corrected), `lesson.py`, `align.json` (draft), `NOTES.md`: rule in one sentence, action, picture to remember, table heard / seen for every step, the four tests of `STORY-RULES.md` answered, why it does not look like its neighbours, corrections made to the script with the page of the book, doubts for the owner, proposed signs, images wished for.
 - `story/01.jpg` ... (8-12 stills, 1280x720, quality 85, in the order of the lesson, texts still and complete, not in the middle of a change unless the change is the lesson) and `story/story.json`:
