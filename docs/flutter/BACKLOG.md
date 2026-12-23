@@ -436,5 +436,6 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] U0.L3 episode: same pipeline once U0.L2 is approved (needs the teacher's recording of the فَكَثَّرَكُمْ mistake as a demonstration, or the scene stays silent).
 - [x] U6.L1 anime: images, animation and episode v1 (2026-12-23).
 - [ ] U6.L1 anime v1: owner's review; critic if they say yes; final yāʾ is dotless (Madinah muṣḥaf form of KFGQPC Hafs): owner to say if learners should see the two dots.
+- [ ] U5.L6 «الإِقْلَابُ» all-morph v1 (2026-12-23): owner's review; critic if they say yes; then choose which lessons use morph and which anime, and update `docs/design/LESSON-STYLE.md`.
 - [ ] Apply the U6.L1 motion pipeline (pose drawings + RIFE) and the word timing to U0.L2 and the next episodes.
 - [ ] U0.L2 v2: remove the grey highlighter box behind words on paper (visible on the lawḥ).
