@@ -2,7 +2,7 @@
 and holds it up, the highest of all. Story and table heard / seen: NOTES.md. Shapes: fountain.py"""
 import math, cv2, numpy as np
 from kit import Stage, ez, cl, W, H
-import world as WD, fountain as FT
+import world as WD, fountain as FT, profile as PF
 FY = 815   # rim of the bowl of the fountain
 def setup(E):
     L = Stage(E, drift=0., rest=1e6); at, tx, pl, S, M, B, C, X = L.at, L.tx, L.pl, L.S, L.M, L.B, L.C, L.X; F = np.float32
@@ -141,8 +141,8 @@ def setup(E):
     def on(t, a, b, d0=.6, d1=.5): return ez((t - a) / d0) * (1 - ez((t - b) / d1))
     def behind(out, fg, t):
         if t < d0 + 1.2:   # s02: the nose
-            k = on(t, g3 - .2, d0 - .1, 1., .6); FT.head(out, L, 1340, 385, t, k)
-            if k > .02: ln = 1 - .42 * (.5 - .5 * math.cos((t - g4) * 2.2)) if t > g4 else 1.; L.ghunna(out, t, (1550, 388), (1550 - 570 * ln, 370), k * ez((t - g3 - .7) / .6), ez((t - g3 - .7) / 1.3), 24, 5.2, 10)
+            k = on(t, g3 - .2, d0 - .1, 1., .6); ln = 1 - .42 * (.5 - .5 * math.cos((t - g4) * 2.2)) if t > g4 else 1.
+            PF.head(out, L, 1335, 372, t, k, ez((t - g3 - .5) / .8), ez((t - g3 - .5) / 1.6), (1315 - 340 * ln, 385))
         if d0 - .6 < t < e0 + .6:   # s03: the drops
             FT.branch(out, L, BRY, t, on(t, d0 - .5, f1 + .5, 1., 1.2), (DXR, DXL))
             for h in (hR, hL):

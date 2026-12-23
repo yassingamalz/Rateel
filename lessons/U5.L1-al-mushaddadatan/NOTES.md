@@ -121,3 +121,8 @@ None: everything new is drawn in `fountain.py`.
 - `check_gaps.py`, whole lesson, step 2 s, all four parts: **0 to look at**.
 - 12 stills of `story/` and 18 other moments looked at one by one (title, fall of the drops, overflow, 8:43, 28:7, quiz 2, first jet, three speeds, blessing).
 - Draft length with estimated times: about 4:10.
+
+## The head of s02, redrawn (2026-12-23, owner: "the face must be more correct")
+`engine/profile.py`, shared: a head cut in half, traced from the app's `khayshum-head.webp`. The tip of the tongue closes the mouth on the gum of the
+upper teeth, the sound rises from the throat, fills the cavity of the nose and comes out as the three threads. `fountain.head` is no longer used.
+Drawn for the noon; the meem (lips closed, tongue at rest) would need its own mouth.
