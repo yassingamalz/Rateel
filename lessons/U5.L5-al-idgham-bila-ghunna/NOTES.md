@@ -122,4 +122,7 @@ None: wall, gates and street are drawn in `gate.py`; domes, palms, lanterns and 
 5. Movement looked at in strips (`strip.py <name> <from> <to> <per second>`), corrected: gates shut slower (about 1.7-2.2 s) in s01, s04-s11; the golden threads no longer end in a knot; the shadda comes when the gate is shut (s05, s11); s11 the noon goes in first; s12 the noon no longer touches the band of the wall; small warm lights rise from the Mushaf while the recitation goes on after the words (s06-s08).
 6. After that, `check_changes.py`: 0; `check_gaps.py` at .5 s: only words that leave with the camera, and «مِن وَلِيّٖ» (s11) 12 px, once -2 px, from the bottom edge. Corrected afterwards (n9c / n9d raised, s12 smaller noon); `trans.py` on the 12 camera moves: smooth rise and fall, no flash.
 
-**Next:** preview (`tools/preview.sh`), `review/`, tell the coordinator; then wait for the turn of the voice.
+7. Sound (`snd.py`: whole track without the pictures, in 20 s; missing voice files left silent): night bed under the whole lesson, breath on every change and camera move, chime on the answers and on the points of the summary (engine); the gates: a soft thud when a gate shuts, a breath when it opens, taken from the movement of the gates themselves (`lesson.py`, end of `setup`), so they follow the new voice times. Result with 13 voices of 17: peak below -1 dB, no silent second.
+8. Only whole videos (25 frames a second, all the sound) go to the owner (2026-12-23); the light preview is for us.
+
+**Next:** `review/` from the preview, tell the coordinator; then wait for the turn of the voice (9 requests, pro).

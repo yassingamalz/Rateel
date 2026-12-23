@@ -15,7 +15,7 @@ def setup(E):
     L = Stage(E, drift=.6, rest=0.); at, tx, pl, S, M, B, C, X = L.at, L.tx, L.pl, L.S, L.M, L.B, L.C, L.X; GOLD, CREAM, MINT, CORAL = L.GOLD, L.CREAM, L.MINT, L.CORAL
     # ------------------------------------------------------------ the clock
     L.nar("s01", 1.8, 1.6); L.nar("s02", .8, 1.2); L.nar("s03", .9, 1.3); L.nar("s04", 2.6, 4.6); L.nar("s05", 2.4, 2.6)
-    L.nar("s06", .9, .5); r6 = L.recite("s06", "018002-fade", 3.5, 8.07, 2.2); L.nar("s07", .5, .5); r7 = L.recite("s07", "054027", .38, 12.5, .9)
+    L.nar("s06", .9, .5); r6 = L.recite("s06", "018002-fade", 3.5, 8.45, 1.82); L.nar("s07", .5, .5); r7 = L.recite("s07", "054027", .38, 12.5, .9)
     L.nar("s08", .9, .5); r8 = L.recite("s08", "002147", 1.97, 10.6, .9); L.nar("s09", .5, .5); r9 = L.recite("s09", "002173", 37.85, 44.5, .9)
     a10, b10 = L.quiz("s10"); L.nar("s11", .9, 1.4); L.nar("s12", .9, 1.2); L.nar("s13", .9, 1.6); a14, b14 = L.quiz("s14"); L.nar("s15", .9, 4.4)
     c = {k: S[k] - .1 for k in S}
@@ -168,4 +168,12 @@ def setup(E):
     # ------------------------------------------------------------ s15: the shut gate under the moon
     P13 = "city13"; g13 = gate(P13, 300, 320, 430, "lam", side=.26, up=.22, lit=False); C += [(c["s15"] + .05, 0, pl(on("لَّ", 180, P13, 300, g13.y, mid=1)))]
     L.closing("s15", [("الإِدْغَامُ بِلَا غُنَّةٍ فِي اللَّامِ وَالرَّاءِ", at("s15", "أَوَّلًا")), ("النُّونُ وَغُنَّتُهَا مُدْغَمَتَانِ<q>،</q> وَيُشَدَّدُ الْحَرْفُ التَّالِي", at("s15", "ثَانِيًا")), ("فِي الإِدْغَامِ بِغُنَّةٍ تَبْقَى الْغُنَّةُ<q>،</q> وَهُنَا تُدْغَمُ", at("s15", "ثَالِثًا"))], at("s15", "بَارَكَ") - .3, praise=at("s15", "أَحْسَنْتَ"))
+    # ------------------------------------------------------------ the sound of the gates: taken from the gates themselves, so it follows the voice when the times change
+    ts_, done = np.arange(.5, L.t, .08), []
+    for g in gates:
+        seen = [t for t in ts_ if L.world.visible(g.place, t)]; v = np.array([(lambda o: o if isinstance(o, tuple) else (o, o))(g.op(t)) for t in seen]).reshape(-1, 2); big = min(1., g.w / 460)
+        for leaf in (0, 1):
+            for t, a, b in zip(seen[1:], v[:-1, leaf], v[1:, leaf]):
+                for hit, name, vol in ((a > .07 >= b, "shut", .30 + .45 * big), (a < .12 <= b, "swish", .22 + .2 * big)):
+                    if hit and not any(n == name and abs(t - q) < .3 for q, n in done): done.append((t, name)); L.sound(t - .04, name, f"{vol:.2f}")
     return L
