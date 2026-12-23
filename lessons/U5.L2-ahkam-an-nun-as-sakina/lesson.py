@@ -244,4 +244,8 @@ def setup(E):
     L.boxes += [(G0[0], c14, 60, 300, 1860, 570), (s16, pr, 60, 300, 1860, 570)]
     L.boxes += [(q6 + .6, c7 + .5, 200, 170, 1720, 660), (q15 + .6, X15 + 1., 200, 190, 1720, 660)]
     L.over.insert(0, over)
+    # ------------------------------------------------------------ sounds (besides those of the engine: every change of L.M, every camera move, the quizzes). Never one over the recitation
+    for t0 in (e2 + .5, k1, k3, *[q[4] - .45 for q in w5], *A0): L.sound(t0, "swish", "0.4")                                          # something falls in the water, a letter comes down
+    for t0 in (*[g - .1 for g in G0], *[ok + .7 + .3 * j for j in range(3)], *[at("s17", w) - .05 for w in ("التَّنْوِينُ", "عَلَامَتُهُ", "لَهُمَا", "الْحُكْمُ")]): L.sound(t0, "chime", "0.26")   # a lantern, a star
+    L.sound(wr + .5, "shut", "0.30")   # the wrong path
     return L
