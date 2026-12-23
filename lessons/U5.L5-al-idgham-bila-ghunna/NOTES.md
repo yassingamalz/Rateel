@@ -13,10 +13,10 @@ Outside nothing is left: no noon, no gold.
 
 - **Gold = ghunna, cream = the letter.** In this lesson gold really disappears, and that is the rule.
 - Two halves become one: two leaves make one gate, as two letters make one doubled letter.
-- Two gates with two shapes: the lam has a **tall pointed** arch, the ra a **round** horseshoe arch. The learner knows which gate it is before reading.
+- Two gates with two shapes: the lam has a **tall pointed** arch, the ra a **round** horseshoe arch, any other letter a plain arch. The learner knows which gate it is before reading.
 
 ## The picture to remember
-`story/05.jpg`: the shut dark gate, the lanterns out, one large «لّ». It comes back shut in the closing, under the moon.
+`story/04.jpg`: the shut dark gate, the lanterns out, one large «لّ». It comes back shut in the closing, under the moon.
 
 ## Word heard / thing seen
 | Step | Heard | Seen |
@@ -33,17 +33,17 @@ Outside nothing is left: no noon, no gold.
 | s04 | لاما | it flows into the lam, the threads go in after it |
 | s04 | حرف واحد مشدد | the leaves shut, the lam grows, the shadda lands on it |
 | s04 | من غير نون ولا غنة | the street on the right is empty; the last light and the lanterns go out |
-| s04 | (silence) | on the wall «مِن لَّدُنْهُ», under it how it is read, «مِلَّدُنْهُ» |
-| s05 | وكذلك التنوين قبل الراء | the round gate stands in the middle of the word: «غَفُورٌۭ» on the right, «حِيمٌ» on the left, the ra on the threshold |
+| s04 | (silence) | on the wall «مِّن لَّدُنۡهُ», under it how it is read, «مِلَّدُنۡهُ» (p. 282) |
+| s05 | وكذلك التنوين قبل الراء | the round gate stands in the middle of the word: «غَفُورٞ» on the right, «حِيمٌ» on the left, the ra on the threshold |
 | s05 | يصير راء مشددة | the second damma comes off as a golden noon and flows into the ra; the ra takes the shadda |
 | s05 | وتذهب النون والغنة | shut and dark: the word is read straight across the gate, «غَفُورُ رَّ حِيمٌ» |
 | s06-s07 | الكهف / القمر | the shaykh sits against the wall by the small gate of the lam, open and lit; when the reciter reaches the lam it shuts and goes dark |
 | s08-s09 | البقرة | the same with the small gate of the ra |
-| s10 | quiz | three gates open, an example over each. Answer: that of «فِتْنَةًۭ لَّهُمْ» shuts and goes dark. In «خَيْرًۭا يَرَهُۥ» the threads stay, in «سَمِيعٌ عَلِيمٌ» the noon stays standing in the light |
+| s10 | quiz | three gates open, an example over each. Answer: that of «فِتۡنَةٗ لَّهُمۡ» shuts and goes dark. That of «خَيۡرٗا يَرَهُۥ» shuts too but its threads stay outside, in «سَمِيعٌ عَلِيمٌ» the noon stays standing in the light |
 | s11 | الجزء اللساني مدغم في الحالين | two gates, both shut: on each one letter, no noon |
 | s11 | تبقى ظاهرة مطولة | right, و: the golden threads go on flowing across the gate, outside |
 | s11 | وتدغم | left, رّ: nothing, dark |
-| s12 | تجريد النون من السكون | right of the gate «مِن»: the sukoon of the noon falls off |
+| s12 | تجريد النون من السكون | right of the gate a noon: the sukoon of the noon falls off |
 | s12 | تتابع حركتي التنوين | left of the gate the two dammas one after the other |
 | s12 | تشديد الحرف التالي | the shadda on the shut gate between them: the same in both cases |
 | s13 | إظهار النون | the noon stops on the threshold and the leaves cannot shut: coral, the sound leaks out |
@@ -66,8 +66,38 @@ L3 keeps noon and letter apart, L4 leaves gold on the water, L6 breathes light f
 | Step | Before | After | Why |
 |---|---|---|---|
 | s15 | «أَحْسَنْتَ!» (voice and title) | full stop, comma | no «!» |
-| s06 | 18:2 words 5-6 | words 3-6, «بَأْسًۭا شَدِيدًۭا مِّن لَّدُنْهُ» | «مِّن» carries a shadda only because of «شَدِيدًۭا» before it: started there, the recitation would begin in the middle of a merging |
+| s06 | 18:2 words 5-6 | words 3-6, «بَأۡسٗا شَدِيدٗا مِّن لَّدُنۡهُ» | «مِّن» carries a shadda only because of «شَدِيدٗا» before it: started there, the recitation would begin in the middle of a merging |
 | s07 | 54:27 words 3-5 | words 1-5, from the beginning of the verse | «ٱلنَّاقَةِ» begins with a joining hamza, the reciter does not start there |
 
+| all | `text_uthmani` of quran.com | `text_qpc_hafs` of quran.com | see "Limits of the engine", 1 |
+
 Checked against the book: letters p. 280, examples and how they are read p. 282, tongue part and nasal part p. 285, signs pp. 288-289, mistake p. 306. All agree.
-Checked on quran.com: 18:2, 54:27, 2:147, 2:173, 99:7 «خَيْرًۭا يَرَهُۥ», 9:103 «سَمِيعٌ عَلِيمٌ», 13:37 «مِن وَلِىٍّۢ», 4:170 «خَيْرًۭا لَّكُمْ». All agree with the script.
+Checked on quran.com, `text_qpc_hafs`: 18:2, 54:27, 2:147, 2:173, 99:7 «خَيۡرٗا يَرَهُۥ», 9:103 «سَمِيعٌ عَلِيمٌ», 13:37 «مِن وَلِيّٖ», 4:170 «خَيۡرٗا لَّكُمۡ». This edition has no pause sign after «رَّبِّكَ» in 2:147, the other one had «ۖ».
+
+## Doubts for the owner
+1. The script says the noon and its ghunna «تَذْهَبُ» (go away); the book, p. 285, says the ghunna is «مُدْغَمَةٌ» (merged). Keep the simpler word or use the book's?
+2. «مَنۡۜ رَاقٖ» (75:27): Hafs reads it with sakt, so without idgham, though the noon is before a ra. The book has it only in the chapter of the waqf. One sentence here, or is U9.L2 enough?
+
+## Proposed signs
+| Idea | Sign |
+|---|---|
+| idgham without ghunna | the gate of the letter shuts and **every light goes out** (doorway, lanterns, threads); one cream letter with the shadda stays on it |
+| idgham with ghunna, when compared | the same shut gate, but the golden threads go on outside and the lanterns stay lit |
+| the noon pronounced where it should merge | coral noon on the threshold, one leaf that cannot shut |
+
+## Limits of the engine (worked around in `lesson.py`, nothing shared was touched)
+1. **Font and Qur'an text.** `fonts/hafs.woff2` follows the QPC spelling. With `text_uthmani` the successive tanween (U+06ED, U+06E2) is drawn with a **small meem**, the sign of iqlab, and U+06DF as a rosette. `text_qpc_hafs` from the same service is drawn correctly and is the spelling of the book. `curriculum/tools/quran.py` should give that field.
+2. The Arabic comma «،» is drawn as a rosette too, also in `L.closing`: written here as `<q>،</q>`, which uses the other font.
+3. Stars and the leaves in the wind can stand by a word and look like a dot or a vowel. Here no star shines behind a word and leaves fly only while the camera moves.
+4. Shapes that cover the landscape must go *behind* the shaykh, but `L.behind` is drawn in front of him: `world.background` is wrapped.
+5. Letters fixed to a place need an item that follows the camera (`On` in `lesson.py`).
+
+## Images wished for
+None: wall, gates and street are drawn in `gate.py`; domes, palms, lanterns and shaykh are the shared ones.
+
+## Checks (2026-12-23)
+- `check_gaps.py`, whole lesson, step 1.5 s: no text at rest is nearer than 14 px to anything. What it still prints is words leaving with the camera (56.5, 149.5, 182.5, 221.5 s), a cloud at 128.5 s while the camera is still moving, and «مِن وَلِيّٖ», 28 px from the bottom edge (the tool asks for 30).
+- `check_changes.py`: every change of a letter starts and ends on something visible.
+- By eye on full-size stills, because the tool does not see wall and gates: letters inside the door panel, words clear of battlements and star course.
+- Not checked: movement, camera moves and sound (phase 2). Word times and the times of the recitation are estimates.
+- The second quiz (s14) and the split of «يَرْمُلُونَ» (s02) are in `lesson.py` but not among the 12 stills.
