@@ -71,3 +71,13 @@ Neighbours must also *differ in meaning*: clear (U5.L3) = whole and apart; merge
 |---|---|---|
 | 0 | shared engine `engine/` | done 2026-12-23: same pictures as U5.L6 on 32 frames; voice, word times, al-Husary and quran.com tried and working |
 | 1 | U5.L1 U5.L2 U5.L3 U5.L4 U5.L5 U5.L7 | phase 1 (stories and stills), started 2026-12-23 |
+
+Sessions of wave 1 (branch = `lesson/` + folder name):
+| Lesson | Folder | Session |
+|---|---|---|
+| U5.L1 | `U5.L1-al-mushaddadatan` | `session_017kS8iUZPB2ETbpzYnQyBck` |
+| U5.L2 | `U5.L2-ahkam-an-nun-as-sakina` | `session_017kS8iWugNaVDiZmwZ48RCG` |
+| U5.L3 | `U5.L3-al-izhar` | `session_017kS8iXxbm9YwU4uXUF9ibq` |
+| U5.L4 | `U5.L4-al-idgham-bi-ghunna` | `session_017kS8iXdDwUvRPRCbK99M6g` |
+| U5.L5 | `U5.L5-al-idgham-bila-ghunna` | `session_017kS8iVjGmi3vSu3rwcuo7R` |
+| U5.L7 | `U5.L7-al-ikhfa` | `session_017kS8iVGKndBQyxrCBhiB4y` |
