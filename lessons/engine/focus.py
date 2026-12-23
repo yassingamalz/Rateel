@@ -26,13 +26,15 @@ def smear(im, dx, dy):
     s = cv2.resize(im, None, fx=1 / q, fy=1 / q, interpolation=cv2.INTER_AREA); return cv2.resize(cv2.filter2D(s, -1, k, borderType=cv2.BORDER_REPLICATE), (im.shape[1], im.shape[0]), interpolation=cv2.INTER_LINEAR)
 _q = np.random.default_rng(77).random((44, 9))
 LEAF = [F((.30, .46, .22)), F((.72, .92, .97)), F((.62, .66, .95)), F((.36, .78, 1.))]   # leaf, white petal, rose petal, gold spark
-def drift(out, at, t, water):
+def drift(out, at, t, water, calm=None):
     """small things carried by the air (petals, leaves, sparks) or by the water (bubbles): they pass near the lens and leave a trail when the camera moves"""
     H, W = out.shape[:2]; c0, c1 = at(t - .02), at(t + .02); vx, vy = [(q1 - q0) * .85 for q0, q1 in ((c0[0], c1[0]), (c0[1] - c0[2], c1[1] - c1[2]))]; mv = min(1., math.hypot(vx, vy) / 26.); cx, cy, h = at(t); cy -= h; L = np.zeros((H // 2, W // 2, 4), F)
     for a, b, c, d, e, f, g, u, v in _q:
         if u > .16 + .84 * mv: continue
         z = 1.15 + 1.5 * c; size = 5 + 11 * c * c + 3 * d; x = (a * 2700 - cx * z + 40 * math.sin(t * (.5 + d) + f * 6) - 22 * t) % 2700 - 390; y = (b * 1500 - cy * z + (30 if cy < 600 else -46) * t * (.6 + d) + 24 * math.sin(t * .9 + e * 6)) % 1500 - 200
         fade = min(1., (.16 + .84 * mv - u) / .12); al = (.55 + .4 * d) * fade; tr = math.hypot(vx, vy) * z   # length of the trail in this frame
+        if calm and tr < 14: al *= calm(t, x - 2 * size, y - 2 * size, x + 2 * size, y + 2 * size) * (1 - tr / 14.) + tr / 14.   # at rest nothing small passes over the words: it would look like a vowel sign
+        if al < .01: continue
         if water and tr < 5: cv2.circle(L, (int(x * 4), int(y * 4)), int(size * .8 * 4), (.80 * al, .97 * al, .88 * al, al), max(1, int(size * .14)), cv2.LINE_AA, 3); continue
         k = int(v * 4); col = F((.80, .97, .88)) if water else LEAF[k]; r1 = size * (1. if k < 3 else .4); r2 = r1 * (.42 if k < 3 else .8) * (.45 + .55 * abs(math.sin(t * 1.7 + e * 9))); q = min(1., tr / 14.); th = t * (1.2 + 2 * e) + g * 6; th = th * (1 - q) + math.atan2(vy, vx) * q if q < 1 else math.atan2(vy, vx)
         r1, r2 = r1 + tr * .62, r2 * (1 - q) + size * .26 * q + .8; al *= 1 - .38 * q; st = 5 if q > .3 else 1; p = np.linspace(0, 2 * math.pi, 26)

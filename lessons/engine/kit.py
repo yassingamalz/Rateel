@@ -58,6 +58,7 @@ class Stage:
     # ---------------------------------------------------------------- texts
     def job(s, html, size, lh=1.5):
         assert "!" not in re.sub("<[^>]*>", "", html), "no «!» in Arabic"
+        assert not re.search("[\u064b-\u064d][\u06e2\u06ed]", html), ("the font would draw a small meem (the sign of the iqlab): take the word from curriculum/tools/quran.py screen", html)
         k = (html, size)
         if k not in s._seen: s._seen[k] = f"j{len(s.J)}"; s.J.append(dict(id=s._seen[k], html=html, size=size, lh=lh))
         return s._seen[k]
