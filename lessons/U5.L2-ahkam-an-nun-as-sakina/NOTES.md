@@ -104,3 +104,12 @@ Movement has not been watched as video, only as stills.
 - `Stage` draws the shaykh before `L.behind`: scenery that must stay behind him needs a wrapper of `L.world.background`.
 - `L.closing` takes the label names `p0`..`p3` and `bk`: a lesson that uses them gets the wrong text, with no warning.
 - `L.ghunna` is not seen by `check_gaps.py`.
+
+## Phase 2: where the work stopped (2026-12-23, unfinished)
+Story approved by the owner; open questions = the advised answers.
+- **Voice**: all 19 pieces are in `audio/`, none missing. The voice service fell back to its second model for part of them: first model (pro) s07-n, s10-n, s17-n; second (flash) s06-n, s06-x, s08-n, s09-n, s11-n, s12-n, s13-n, s14-n, s15-n, s15-x, s16-n; s01-s05 not known (the log was cut). The timbre may differ: listen before the final render. No more calls until the coordinator gives the turn.
+- **Word times**: `align.json` is real (`tools/align.py`, then `align_fix.py` here: words after a pause were marked up to .6 s early). A new voice piece needs both again.
+- **Checked on the spectrum**: every word with tanween (s03, s05) ends with the nasal sound of the noon.
+- **Recitation**: 2:256 from 25.86 to 30.2 s, 27:8 from 6.90 to 23.6 s (end of the aya), word times read on the spectrum.
+- **Movement**: looked at 9-37 s; corrected after it, not looked at again: the end of «بَيْتٌ» when the voice stops (25 s), the start of the second «بَيْتٍ» (s03). Still to look at: everything from 38 s on.
+- **To do**: merge `origin/lessons`, rest of the movement, `check_gaps.py` at .5 s, preview, `review/`. The stills in `story/` are the approved ones, made with the estimated times.

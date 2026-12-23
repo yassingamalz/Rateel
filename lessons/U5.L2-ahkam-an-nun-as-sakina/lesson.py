@@ -26,8 +26,9 @@ def setup(E):
     def rest(x, y, w, h): return y <= 1.66
     def word(html, size, x, y, pick): i = L.job(html, size); return [E.Tx(i, x, y, CREAM), Part(i, size, pick, x, y, GOLD)]
     # ------------------------------------------------------------ the clock
-    L.nar("s01", 1.6, 3.4); L.nar("s02", .5, 1.6); L.nar("s03", .7, 1.3); L.nar("s04", .8, 1.8); L.nar("s05", .8, 1.5); a6, b6 = L.quiz("s06", 1.8); L.nar("s07", 1.6, .6); L.recite("s07", "002256", 0., 7.6, 1.)
-    L.nar("s08", 1.9, .9); L.nar("s09", .5, 1.3); L.nar("s10", .5, 1.6); L.nar("s11", .6, 1.6); L.nar("s12", .6, 2.2); L.nar("s13", .6, 3.); L.nar("s14", 1.7, .6); L.recite("s14", "027008", 0., 11., 1.2)
+    O7, O14 = 25.86, 6.90   # where the recitation starts inside the two files; the times of the words below were read on their spectrum
+    L.nar("s01", 1.6, 3.4); L.nar("s02", .5, 1.6); L.nar("s03", .7, 1.3); L.nar("s04", .8, 1.8); L.nar("s05", .8, 1.5); a6, b6 = L.quiz("s06", 1.8); L.nar("s07", 1.6, .6); L.recite("s07", "002256", O7, 30.2, 1.2)
+    L.nar("s08", 1.9, .9); L.nar("s09", .5, 1.3); L.nar("s10", .5, 1.6); L.nar("s11", .6, 1.6); L.nar("s12", .6, 2.2); L.nar("s13", .6, 3.); L.nar("s14", 1.7, .6); L.recite("s14", "027008", O14, 23.6, .9)
     a15, b15 = L.quiz("s15", 2.6); L.nar("s16", 1.1, 2.2); L.nar("s17", .6, 5.)
     c7, c8, c14, c15 = S["s07"] - .1, S["s08"] - .1, S["s14"] - .1, S["s15"] - .1; mo = at("s17", "بَارَكَ") - .3
     # ------------------------------------------------------------ the way: lake, crossroads, lane, crossroads, lake
@@ -51,11 +52,16 @@ def setup(E):
     # ------------------------------------------------------------ s02: a noun; the noon goes on with the voice, and stops with it
     e2 = at("s02", "آخِرَ") - .3; w1, w2 = at("s02", "وَوَصْلًا") - .1, at("s02", "وَقْفًا") - .25; I2 = lambda a, b, s: [tx(a, s, 960, YB, WET), tx(b, s, 960, YB, GOLD)]
     M += [(at("s02", "نُونٌ") - .4, 1.0, pl(tx("ـٌ", 400, 960, 290, GOLD))), (e2, 1.2, pl(*word("بَيْتٌ", 300, 960, YA, damm)))]
+    class Right(E.Tx):
+        """a word that keeps the right edge of the longer one before it: only its end changes"""
+        def __init__(s, old, id, y, col): s.old = old; super().__init__(id, 0, y, col)
+        x = property(lambda s: 960 + (E.tp(s.old)[1]["w"] - E.tp(s.id)[1]["w"]) / 2, lambda s, v: None)
+    def out_(t): a = np.arange(12) * math.pi / 6; k = 26 * (1 - ez((t - w2 - .7) / .35)); return [np.stack([800 + k * np.sin(a), YB + 20 - k * np.cos(a)], 1)]   # the noon closes in a point of light and goes out
     body = lambda w, s=300: pl(tx(w, s, 960, YB, WET)); X += [(e2 + .5, 1.1, body("بَيْتُ<i>نۡ</i>"), L.MM)]
-    C += [(e2 + .5, 1.1, pl(tx("<i>بَيْتُ</i>نۡ", 300, 960, YB, GOLD))), (w2, .9, None, L.XX)]; X += [(w2, .9, body("بَيْتۡ"))]
+    C += [(e2 + .5, 1.1, pl(tx("<i>بَيْتُ</i>نۡ", 300, 960, YB, GOLD))), (w2, .7, pl(L.poly(out_)))]; X += [(w2, .9, pl(Right(L.job("بَيْتُ<i>نۡ</i>", 300), L.job("بَيْتۡ", 300), YB, WET)))]
     L.label("khatt", "خَطًّا", 120); L.label("lafz", "لَفْظًا", 120); L.label("wasl", "وَصْلًا", 104); L.label("waqf", "وَقْفًا", 104)
     # ------------------------------------------------------------ s03: three words, one noon
-    d3 = [at("s03", w) - .35 for w in ("بَيْتٌ", "بَيْتٍ", "بَيْتًا")]; s3 = at("s03", "مُضَاعَفَةُ") - .4
+    d3 = [at("s03", "بَيْت", nth=1) - .45, at("s03", "بَيْت", nth=2) - .35, at("s03", "بَيْتًا") - .35]; s3 = at("s03", "مُضَاعَفَةُ") - .4
     M += [(d3[0], 1., pl(*word("بَيْتٌ", 270, 1500, YA, damm)))]; B += [(d3[1], 1., pl(*word("بَيْتٍ", 270, 960, YA, kasr)), L.MM)]; X += [(s3, 1., pl(noon()))]; C += [(d3[2], 1., pl(*word("بَيْتًا", 270, 420, YA, fath)), L.BB)]
     # ------------------------------------------------------------ s04: two kasras, the second one is the noon
     s4 = S["s04"] + .1; k1, k2, k3 = at("s04", "الأُولَى") - .4, at("s04", "وَالثَّانِيَةُ") - .1, at("s04", "دَلَالَةٌ") - .2; Y4 = 215; T4 = L.job("تٍ", 430); big = [E.Tx(T4, 960, Y4, CREAM)]
@@ -66,7 +72,8 @@ def setup(E):
     class Left(E.Tx):
         x = property(lambda s: 800 + E.tp(s.id)[1]["w"] / 2 - 135, lambda s, v: None)
     left = lambda h, col: Left(L.job(h, 300), 0, YB, col)
-    w5 = [("عَلِيمًا", fath, "عَلِيمَ", at("s05", "عَلِيمًا"), at("s05", "عَلِيمَنْ")), ("رَحِيمٌ", damm, "رَحِيمُ", at("s05", "رَحِيمٌ"), at("s05", "رَحِيمُنْ")), ("بَيْتٍ", kasr, "بَيْتِ", at("s05", "بَيْتٍ"), at("s05", "بَيْتِنْ"))]
+    # by number: written and heard form sound the same (1, 5, 9 the word as written, 3, 7, 11 as it is said)
+    w5 = [("عَلِيمًا", fath, "عَلِيمَ", at("s05", 1), at("s05", 3)), ("رَحِيمٌ", damm, "رَحِيمُ", at("s05", 5), at("s05", 7)), ("بَيْتٍ", kasr, "بَيْتِ", at("s05", 9), at("s05", 11))]
     for i, (w, p, b, ta, tb) in enumerate(w5):
         M.append((ta - .5, .95, pl(*word(w, 300, 960, YA, p)))); X.append((tb - .45, .95, pl(left(b + "<i>نۡ</i>", WET))))
         if i == 0: B.append((tb - .45, .95, pl(left(f"<i>{b}</i>نۡ", GOLD))))
@@ -75,9 +82,9 @@ def setup(E):
     for k, h in zip("abc", ("فِي اللَّفْظِ<br>لَا فِي الْخَطِّ", "فِي الْخَطِّ<br>لَا فِي اللَّفْظِ", "فِي الْوَقْفِ<br>لَا فِي الْوَصْلِ")): L.label("q6" + k, h, 78)
     L.answers("s06", [(x, QY, 225, 245) for x in QX])
     # ------------------------------------------------------------ s07: the shaykh on the jetty; the noon shines in the water only while it is heard
-    pan = PAN * .85; bx, by = L.shaykh("lake", 1500 + pan, 640 + CY * .85, 570, page=(c7 + 1.7, c8)); w = ["وَٱللَّهُ", "سَمِيعٌ", "عَلِيمٌ"]; g7 = L.even(w, .2, 7.); f7 = "<w><i>وَٱللَّهُ</i></w> <w><i>سَمِي</i>عٌ</w> <w><i>عَلِيمٌ</i></w>"
-    V7 = L.verse(w, 190, 610, 262, r["s07"], 0., g7, [(f7, g7[1][0] + .9, g7[1][1] + .3)]); v7 = at("s07", "الشَّيْخِ") - .2; M += [(c7 + .4, 1.7, pl(L.stars([(1500 - 103, 592, 28)]))), (v7, 1.6, pl(V7))]; L.quiet(v7, c8, 610, 262, 640, 210, .40); L.label("n7", NUN, 270); L.label("k7", "لَفْظًا", 84)
-    n7 = (r["s07"] + g7[1][0] + .9, r["s07"] + g7[1][1] + .5)
+    pan = PAN * .85; bx, by = L.shaykh("lake", 1500 + pan, 640 + CY * .85, 570, page=(c7 + 1.7, c8)); w = ["وَٱللَّهُ", "سَمِيعٌ", "عَلِيمٌ"]; g7 = [(25.98, 26.96), (26.97, 28.03), (28.04, 29.90)]; N7 = (27.62, 29.0); f7 = "<w><i>وَٱللَّهُ</i></w> <w><i>سَمِي</i>عٌ</w> <w><i>عَلِيمٌ</i></w>"
+    V7 = L.verse(w, 190, 610, 262, r["s07"], O7, g7, [(f7, *N7)]); v7 = at("s07", "الشَّيْخِ") - .2; M += [(c7 + .4, 1.7, pl(L.stars([(1500 - 103, 592, 28)]))), (v7, 1.6, pl(V7))]; L.quiet(v7, c8, 610, 262, 640, 210, .40); L.label("n7", NUN, 270); L.label("k7", "لَفْظًا", 84)
+    n7 = tuple(r["s07"] + v - O7 for v in N7)
     # ------------------------------------------------------------ s08, s09: the crossroads
     ST, LT, YS = 1078, 838, 930; ns = lambda x=ST, col=GOLD: tx(NUN, 220, x, YS, col); star = lambda: pl(L.stars([(960, 926, 24)]))
     M += [(at("s08", "وَلِلنُّونِ") - 1.0, 1.4, pl(ns()))]; B += [(at("s08", "وَالتَّنْوِينِ") - .4, 1., pl(tx("ـٌ", 240, LT, YS - 4, GOLD)), L.MM), (at("s09", "بِحَسَبِ") - .5, 1., None, L.MM)]
@@ -104,10 +111,10 @@ def setup(E):
     # what stays over the paths while the noon goes on: the same texts at the same points
     L.label("c0n", NUN, SP); L.label("c0l", "ح", SP); L.label("c1", "لّ", SP); L.label("c2n", "م", SP); L.label("c2l", "ب", SP); L.label("c3l", "ف", SP); L.label("c1l", "ل", SP)
     # ------------------------------------------------------------ s14: the lane of the lanterns, the verse with three noons
-    LX = (1770, 1430, 1090, 750); L.shaykh("garden2", 318, 704 + CY * .85, 500, flip=True, page=(c14 + 1.7, c15)); w = ["أَنۢ", "بُورِكَ", "مَن", "فِي", "ٱلنَّارِ", "وَمَنۡ", "حَوۡلَهَا"]; g14 = L.even(w, .3, 10.4); i_ = lambda *q: " ".join(f"<w>{v}</w>" for v in q); h_ = lambda v: f"<i>{v}</i>"
-    f14 = [(i_("<i>أَ</i>نۢ", "بُ<i>ورِكَ</i>", *map(h_, w[2:])), g14[0][0] + .5, g14[1][0] + .6), (i_(h_(w[0]), h_(w[1]), "<i>مَ</i>ن", "فِ<i>ي</i>", *map(h_, w[4:])), g14[2][0] + .5, g14[3][0] + .5), (i_(*map(h_, w[:5]), "<i>وَمَ</i>نۡ", "حَ<i>وۡلَهَا</i>"), g14[5][0] + .7, g14[6][0] + .5)]
-    V14 = L.verse(w, 150, 990, 172, r["s14"], 0., g14, f14); v14 = at("s14", "سُورَةِ") - .3; M += [(c14 + .4, 1.8, pl(L.stars([(318 + 90, 662, 28)]))), (v14, 1.6, pl(V14))]; B += [(c14 - .3, 1.2, None, L.MM)]; L.quiet(v14, c15, 990, 172, 900, 150, .35)
-    h14 = [(2, r["s14"] + f14[0][1]), (3, r["s14"] + f14[1][1]), (0, r["s14"] + f14[2][1])]   # which lantern, when
+    LX = (1770, 1430, 1090, 750); L.shaykh("garden2", 318, 704 + CY * .85, 500, flip=True, page=(c14 + 1.7, c15)); w = ["أَنۢ", "بُورِكَ", "مَن", "فِي", "ٱلنَّارِ", "وَمَنۡ", "حَوۡلَهَا"]; g14 = [(6.93, 8.09), (8.10, 9.41), (9.42, 10.41), (10.42, 10.74), (10.75, 12.41), (12.42, 13.35), (13.36, 15.08)]; i_ = lambda *q: " ".join(f"<w>{v}</w>" for v in q); h_ = lambda v: f"<i>{v}</i>"
+    f14 = [(i_("<i>أَ</i>نۢ", "بُ<i>ورِكَ</i>", *map(h_, w[2:])), 7.20, 8.45), (i_(h_(w[0]), h_(w[1]), "<i>مَ</i>ن", "فِ<i>ي</i>", *map(h_, w[4:])), 9.75, 10.75), (i_(*map(h_, w[:5]), "<i>وَمَ</i>نۡ", "حَ<i>وۡلَهَا</i>"), 13.08, 13.90)]
+    V14 = L.verse(w, 150, 990, 172, r["s14"], O14, g14, f14); v14 = at("s14", "سُورَةِ") - .3; M += [(c14 + .4, 1.8, pl(L.stars([(318 + 90, 662, 28)]))), (v14, 1.6, pl(V14))]; B += [(c14 - .3, 1.2, None, L.MM)]; L.quiet(v14, c15, 990, 172, 900, 150, .35)
+    h14 = [(2, r["s14"] + f14[0][1] - O14 + .3), (3, r["s14"] + f14[1][1] - O14 + .3), (0, r["s14"] + f14[2][1] - O14 + .3)]   # which lantern, when
     # ------------------------------------------------------------ s15: the lanterns of the crossroads come near
     q15 = L.n0["s15"] - .4; X15 = XE("s15", "تُقْلَبُ") - .7; go = X15 + 1.7; tu = XE("s15", "مِيمًا") - .2; tu = max(tu, go + 1.5); QX15 = (1500, 960, 420)
     M += [(q15, 1.6, pl(tx("مَا حُكْمُ النُّونِ السَّاكِنَةِ إِذَا جَاءَ بَعْدَهَا حَرْفُ الْبَاءِ<q>؟</q>", 92, 960, 96))), (X15, 1.2, pl(ns())), (go, 1.3, pl(tx(NUN, SP, PN[2], YP, GOLD))), (tu, 1., pl(tx("م", SP, PN[2], LY[2], GOLD)))]; L.spin(tu)
