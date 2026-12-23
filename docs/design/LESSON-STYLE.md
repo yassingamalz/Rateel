@@ -14,6 +14,8 @@ it with the steps in "Producing a lesson" below, or ask the owner for the file.
 > episodes a continuous story. Still valid: §3 grid, §4 highlighting, §6 content rules, no text in generated images, Arabic
 > drawn by the engine inside the scene, no cross-dissolves. Storyboards: `storyboard-anime/`.
 
+> **Update 2026-12-23 (owner): look B confirmed for all lessons.** The current rules are in `lessons/README.md` (branch `lessons`); they win over this file wherever the two differ.
+
 ## 1. The idea in one paragraph
 
 Lessons are **illustrated and continuous**: one camera, from the first scene to the last, every change of scene is a

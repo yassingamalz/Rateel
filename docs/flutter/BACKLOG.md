@@ -453,4 +453,4 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] Screen 07: the tap layer and the pause veil already lie **in front of** the YouTube player, which YouTube's required minimum functionality forbids ("You must not display overlays, frames, or other visual elements in front of any part of a YouTube embedded player"): decide before release (controls beside the player, or own hosting).
 - [ ] Remove «!» from the on-screen Arabic texts of the lesson data (e.g. `title` of the summary steps «أَحْسَنْتَ! أَتْمَمْتَ الدَّرْسَ») and check the app strings (owner 2026-12-23).
 - [ ] U5.L6: the fixes of 2026-12-23 are in video B only; carry them to A if the owner wants A too (`check_gaps.py` works for both).
-- [ ] Lessons: once the look is decided, propose one main place for each unit (U0–U12) to the owner; covers and trailer in the painted look A.
+- [ ] Lessons (look B confirmed 2026-12-23): owner to approve `lessons/PLACES.md` and to choose the next lesson; covers and trailer in the painted look A.

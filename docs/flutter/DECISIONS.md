@@ -631,3 +631,5 @@ Newest entries at the bottom. Status: ✅ decided by the owner · 🟡 proposed,
 | 2026-12-23 | **Dedicated branch `lessons`** for all the lesson videos (owner): sources, engine, audio, images, the two final videos of U5.L6 and the guide `lessons/README.md`, so that one agent can go on with every lesson. Final approved mp4 are allowed there (exception to "no mp4 in git") | ✅ |
 | 2026-12-23 | U5.L6 video B with the corrections delivered and stored in `lessons/U5.L6-al-iqlab/video/`. The owner will say when a look is confirmed as the sample ("quando confermo te la dico io"): do not ask again, do not take B as confirmed | ✅ |
 | 2026-12-23 | Notes for the lessons in look B kept in `lessons/README.md` at the owner's wish (why B, calm background, reuse of elements, one main place per unit, A for covers and trailer). **B "molto probabile che vincerà", not decided yet** | ✅ notes / 🟡 B |
+| 2026-12-23 | **Look B (flat, anime feeling) confirmed as the sample for all the lessons** (owner: "Confermo la b"); reference: `lessons/U5.L6-al-iqlab/video/U5.L6-B-flat.mp4` | ✅ |
+| 2026-12-23 | One main place per unit: draft in `lessons/PLACES.md` | 🟡 |

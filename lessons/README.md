@@ -7,7 +7,7 @@ Talk to the owner in **Italian**; write docs in English. Read this file, then `U
 ## Where we are (2026-12-23)
 - **U5.L6 «الإِقْلَابُ» is complete, 4:10, in two looks** with the same story, voice and times:
   **B flat** ("è fantastica", with the owner's corrections of 2026-12-23) and **A painted** (as delivered, without those corrections).
-- B is proposed as the **sample for every lesson**; not confirmed: **the owner will say so** ("quando confermo te la dico io"), do not keep asking and do not start a batch before.
+- **B is the confirmed sample for every lesson** (owner, 2026-12-23: "Confermo la b"). New lessons are made in look B. Each lesson still goes to the owner: stills first, then the video.
 - The next lesson is the owner's choice. Suggested: the neighbours of U5.L6 (U5.L3, U5.L4, U5.L5, U5.L7), because letters, places and signs are the same.
 - Not built yet: the stop for the quiz inside the app (see "Quizzes").
 
@@ -76,12 +76,12 @@ bash ../../tools/render.sh $P mF.py              # everything, about 40 minutes 
 - Final approved videos go in `video/` of the lesson on this branch (owner, 2026-12-23; before, no mp4 in git). Under 100 MB each, no drafts. The repository is **public**: no keys, no personal data.
 
 ## Notes for lessons in look B (flat)
-The owner asked to keep these for when the lessons are made (2026-12-23). **B is very likely to win, but it is not decided yet.**
+The owner asked to keep these for when the lessons are made (2026-12-23). **B was then confirmed the same day.**
 They are the session's advice, kept at the owner's wish; the owner can still change them.
 - **Why B:** the calm background sends the eye to the letter and to the small signs, also on a phone; places are made of separate pieces that can be moved and used again, so 66 lessons keep one look; flat letters are of the same matter as the world, so the changes seem born from the scene.
 - **Keep it so:** nothing in the background may compete with the text. Quiet, dark ground behind the words; bright gold for the thing being taught.
 - **Reuse** the elements already drawn (`B-flat/img/`) before asking for new ones; new ones in the same line and colours.
-- **Against repetition: each unit has its own main place**, always with the same colours and the same line (examples: the sea for the rules of the noon, the desert or the mountain for the mudud). Propose the list of places to the owner before the first lesson of a unit.
+- **Against repetition: each unit has its own main place**, always with the same colours and the same line (examples: the sea for the rules of the noon, the desert or the mountain for the mudud). Draft list: `lessons/PLACES.md`, waiting for the owner.
 - **Where the painted look A is still useful:** YouTube covers, the trailer, perhaps the opening of each unit: strong at first sight, little to read.
 
 ## Checks before the owner sees a video
