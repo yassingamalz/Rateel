@@ -437,7 +437,9 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [x] U6.L1 anime: images, animation and episode v1 (2026-12-23).
 - [ ] U6.L1 anime v1: owner's review; critic if they say yes; final yāʾ is dotless (Madinah muṣḥaf form of KFGQPC Hafs): owner to say if learners should see the two dots.
 - [x] U5.L6 «الإِقْلَابُ» all-morph v1: owner's review (2026-12-23, style kept).
-- [ ] U5.L6 v2: owner's ok on the s01-s05 sample, then s06-s15 with the same method (new narration already recorded for the renamed steps); then update `docs/design/LESSON-STYLE.md` with the morph rules.
+- [x] U5.L6 v2 sample: owner's review (2026-12-23, world kept, letters to be flat).
+- [ ] U5.L6 v3: owner's ok on the s01-s05 sample, then s06-s15 with the same method (narration already recorded for the renamed steps); then update `docs/design/LESSON-STYLE.md` with the morph rules.
+- [ ] U5.L6: repaint the boat in the style of the world with ChatGPT (usage limit reached on 2026-12-23, the present one is cut from a flat sheet).
 - [ ] Rename «الْقَلْب» to «الإِقْلَاب» in the app's lesson data and the other lesson scripts too (owner's decision 2026-12-23).
 - [ ] Apply the U6.L1 motion pipeline (pose drawings + RIFE) and the word timing to U0.L2 and the next episodes.
 - [ ] U0.L2 v2: remove the grey highlighter box behind words on paper (visible on the lawḥ).

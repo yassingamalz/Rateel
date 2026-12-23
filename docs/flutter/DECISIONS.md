@@ -597,3 +597,7 @@ Newest entries at the bottom. Status: ✅ decided by the owner · 🟡 proposed,
 | 2026-12-23 | **All-morph style kept** (owner on U5.L6 v1: «questa versione è fantastica dal punto di vista di morphing. Teniamola»), to be improved: backgrounds made with ChatGPT and richer; 3D look consistent between morph and rest; more metaphors like the butterfly; morph while the camera passes from one screen to another; better highlight of the words being read | ✅ |
 | 2026-12-23 | **Name of the rule: «الإِقْلَاب»**, like «الإِخْفَاء», never «الْقَلْب», in narration and on screen (owner; «الْقَلْب» reads as "heart") | ✅ |
 | 2026-12-23 | **U5.L6 v2 started gradually: sample of steps s01-s05** (62 s): five connected ChatGPT screens crossed by one camera, one soft 3D material, pearl in the shell for the hidden mīm, bubbles for one/two words, new reading highlight. Sources `docs/design-assets/lesson-style/episode-u5l6/v2/` | 🟡 |
+| 2026-12-23 | **U5.L6 v2 world approved** (owner: «il video che hai fatto è buonissimo»): connected ChatGPT screens, camera journeys, metaphors, reading highlight stay | ✅ |
+| 2026-12-23 | **Letters are always flat**, matching the drawn world: solid colour, no relief, thickness or 3D (owner) | ✅ |
+| 2026-12-23 | **A letter's morph must carry the meaning of what is being told**, not only change shape (owner) | ✅ |
+| 2026-12-23 | **U5.L6 v3 sample (s01-s05) made** with the two rules above; table voice → shape in `docs/design-assets/lesson-style/episode-u5l6/v3/README.md` | 🟡 |
