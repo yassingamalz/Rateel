@@ -41,13 +41,13 @@ def setup(E):
     L = Stage(E); job0 = L.job; L.job = lambda h, size, lh=1.5: job0(h.replace("\u0652", "\u06e1"), size, lh);   # one sukoon in the whole lesson: the head of a khaa (book p. 278). Verses: quran.py screen, never converted here
     at, tx, pl, S, M, B, C, X = L.at, L.tx, L.pl, L.S, L.M, L.B, L.C, L.X; GOLD, CREAM, MM, BB, CC = L.GOLD, L.CREAM, L.MM, L.BB, L.CC
     # ---------------------------------------------------------------- 1. the clock
-    L.nar("s01", 1.6); L.nar("s02", .9); L.nar("s03", .9); L.nar("s04"); L.nar("s05", 1.2, .9)
+    L.nar("s01", 1.6); L.nar("s02", .9); L.nar("s03", .9); L.nar("s04"); L.nar("s05", 1.2, .9); L.nar("s06", 1.0, .9)
     L.nar("s07", 1.0, .5); r7 = L.recite("s07", "099007", .80, 10.3, 1.); L.nar("s08", 1.0, .5); r8 = L.recite("s08", "002107", 13.80, 26.5, 1.); L.nar("s09", 1.0, 1.2); qa, qb = L.quiz("s10")
-    L.nar("s11", 1.4, 1.6); L.nar("s12", 1.2, 1.2); L.nar("s14", 1.2, 1.); ra, rb = L.quiz("s15"); L.nar("s16", 1., 4.4)
+    L.nar("s11", 1.4, 1.6); L.nar("s12", 1.2, 1.2); L.nar("s13", 1.0, .5); r13 = L.recite("s13", "068001", .3, 9.1, 1.); L.nar("s14", 1.2, 1.); ra, rb = L.quiz("s15"); L.nar("s16", 1., 4.4)
     # ---------------------------------------------------------------- 2. the way: from the sky down the stream to the lake, and back to the moon
-    drop0 = at("s01", "الدَّرْسِ") - .5; hit = drop0 + 1.15; c = {k: S[k] - .1 for k in S}; c["s06"] = at("s05", "فَتُقْرَأُ")   # s05 and s06 are one step: how it is read starts here
+    drop0 = at("s01", "الدَّرْسِ") - .5; hit = drop0 + 1.15; c = {k: S[k] - .1 for k in S}
     V = Valley(E, L, [("sky", 0, 4300, -60, 1., 0), ("ford", at("s01", "مَوْضُوعُنَا") - .5, 3900, 1000, 1., 2.8), ("mouth", c["s02"], 2700, 1400, 1., 2.4), ("open", at("s03", "أَتَى"), 1700, 1700, 1., 2.2), ("mouth2", c["s05"], 2330, 1500, .74, 2.4), ("deep", c["s06"], 1250, 1300, 1., 2.4),
-        ("shore", c["s07"], 650, 2250, 1., 2.4), ("wide", c["s08"], 1500, 1780, .86, 2.4), ("sign", c["s09"], 1600, 1250, 1., 2.2), ("cove", c["s10"], 2060, 1950, .9, 2.2), ("ford2", c["s11"], 3930, 1000, 1., 2.8), ("bank", c["s12"], 2960, 1960, 1., 2.6), ("brooks", c["s14"], 2680, 2010, 1., 2.2), ("cove2", c["s15"], 820, 1320, .9, 2.4), ("end", c["s16"], 1300, -40, .8, 3.)])
+        ("shore", c["s07"], 650, 2250, 1., 2.4), ("wide", c["s08"], 1500, 1780, .86, 2.4), ("sign", c["s09"], 1600, 1250, 1., 2.2), ("cove", c["s10"], 2060, 1950, .9, 2.2), ("ford2", c["s11"], 3930, 1000, 1., 2.8), ("bank", c["s12"], 2960, 1960, 1., 2.6), ("shore2", c["s13"], 2700, 2300, 1., 2.), ("brooks", c["s14"], 2680, 2010, 1., 2.2), ("cove2", c["s15"], 820, 1320, .9, 2.4), ("end", c["s16"], 1300, -40, .8, 3.)])
     L.world = V; L.spot = V.spot; f_ = lambda t0, t1, d0=.6, d1=.5: (lambda t: ez((t - t0) / d0) * (1 - ez((t - t1) / d1)))
     # ---------------------------------------------------------------- drawing on the water
     say0 = L.say
@@ -136,8 +136,8 @@ def setup(E):
         g = cl((t - stay) / 2.6); threads(out, P, t, f_(stay, x6 + .6, .5, 1.)(t), g0 + (1 - g0) * g, 30, 5.2, 12, start=g0 * (1 - ez(g * 1.6)))
         L.say(out, "st", 760, 945, f_(at("s05", "ظَاهِرَةً") - .1, x6, .1)(t), GOLD, wipe=cl((t - at("s05", "ظَاهِرَةً") + .1) / 1.2))
     # ================================================================ s06 how it is read
-    y_ = at("s05", "يَاءً") - .05; lon = at("s05", "الْغُنَّةُ", nth=3) - .1; stop = at("s05", "انْقَطَعَتْ"); x7 = c["s07"]
-    M.append((x6, 1.3, pl(tx("فَمَن يَعْمَلْ", 210, 960, 250)), BB)); B += [(x6 + .1, 1.3, None, MM), (max(y_, x6 + 1.45), 1.5, pl(tx("فَمَيـــــــــيَعْمَلْ", 225, 860, 610, GOLD)), MM)]; L.label("ap", "لِلتَّقْرِيبِ", 92); L.label("ya", "يَاءٌ بِغُنَّةٍ مُطَوَّلَةٍ", 110)
+    y_ = at("s06", "يَاءً") - .45; lon = at("s06", "مُطَوَّلَةٌ") - .5; stop = at("s06", "انْقَطَعَتِ"); x7 = c["s07"]
+    M.append((at("s06", "فَتُقْرَأُ") - 1., 1.3, pl(tx("فَمَن يَعْمَلْ", 210, 960, 250)), BB)); B += [(at("s06", "فَتُقْرَأُ") - .9, 1.3, None, MM), (y_, 1.5, pl(tx("فَمَيـــــــــيَعْمَلْ", 225, 860, 610, GOLD)), MM)]; L.label("ap", "لِلتَّقْرِيبِ", 92); L.label("ya", "يَاءٌ بِغُنَّةٍ مُطَوَّلَةٍ", 110)
     def s06(out, fg, t):
         if not x6 < t < x7 + 2: return
         p = L.kash = getattr(L, "kash", (1157, 662)); threads(out, [(p[0], 770), ((p[0] + p[1]) / 2, 776), (p[1], 770)], t, f_(lon, x7, .4)(t), cl((t - lon) / 1.6), 20, 4.6, 8)
@@ -181,7 +181,7 @@ def setup(E):
         if not x11 < t < x12 + 1.5: return
         for i, (x, y) in enumerate(pos4): stone(out, x, y, 200, 124, f_(x11 + 1.4 + .2 * i, x12 + .4, .7, .8)(t), i + 1.)
     # ================================================================ s12 the noon on the bank, the waw on the lake
-    ws = at("s12", "يَاسِينَ") - .6; wq = at("s12", "وَالْقَلَمِ") - .6; x13 = c["s14"]; C.append((x12 + .25, 1.3, None, MM))
+    ws = at("s12", "يَاسِينَ") - .6; wq = at("s12", "وَالْقَلَمِ") - .6; x13 = c["s13"]; C.append((x12 + .25, 1.3, None, MM))
     M.append((x12 + .2, 1.2, pl(tx("نْ", 330, 1400, 300, GOLD)))); B.append((at("s12", "الْوَاوِ") - .5, 0, pl(Swell(tx("و", 330, 540, 330), at("s12", "الْوَاوِ") - .5)))); HALF = [("ya", "يسٓ", 1500, 672, ws, GOLD, 145), ("yr", "يَا سِينْ", 1190, 682, ws + .3, CREAM, 88), ("yb", "وَٱلۡقُرۡءَانِ", 540, 672, ws + .5, CREAM, 145), ("na", "نٓۚ", 1500, 906, wq, GOLD, 145), ("nr", "نُونْ", 1190, 916, wq + .3, CREAM, 88), ("nb", "وَٱلۡقَلَمِ", 540, 906, wq + .5, CREAM, 145)]   # large = the Mushaf (36:1-2, 68:1), small = how the name of the letter is read
     for k, h, *_, z in HALF: L.label("s12" + k, h, z)
     def s12(out, fg, t):
@@ -189,19 +189,28 @@ def setup(E):
         if not x12 < t < x13 + 1.5: return
         ring(out, 540, 425, 190, t, f_(at("s12", "الْوَاوِ"), x13)(t))
         for k, h, x, y, t0, col, _ in HALF: L.say(out, "s12" + k, x, y, f_(t0, x13, .1)(t), col, wipe=cl((t - t0) / .8))
-    # ================================================================ s14 the longest ghunna: one brook from the bank over the whole lake, also over the waw and the ya
-    x14, x15 = c["s14"], c["s15"]; best = at("s14", "أَكْمَلُ") - .4; wy = at("s14", "الْوَاوِ") - .5; bad = at("s14", "أَبْرَزِ") - .6
-    M.append((x14 + .3, 1.5, pl(tx("الْغُنَّةُ", 190, 1530, 330, GOLD)))); B += [(x14 + .4, 1.5, None, MM),]; L.label("w", "و", 260); L.label("y", "يـ", 260); M.append((bad, 1.4, pl(tx("مِن وَلِيّٖ", 300, 620, 420, L.CORAL)))); L.label("best", "أَكْمَلُ مَا تَكُونُ", 150); L.label("bad", "مِنْ غَيْرِ غُنَّةٍ", 120)
+    bx, by = L.shaykh("shore2", 1500, 715, 560, page=(x13 + 1.4, c["s14"])); w13 = ["نٓۚ", "وَٱلۡقَلَمِ"]
+    V13 = L.verse(w13, 230, 520, 400, r13, .3, [(.33, 3.45), (5.54, 8.95)], [("<w>نٓۚ</w> <w>" + I(w13[1]) + "</w>", .6, 3.4)]); M += [(x13 + .4, 1.6, pl(L.stars([(bx, by, 26)]))), (at("s13", "الْقَلَمِ") - .6, 1.6, pl(V13))]; B.append((x13 + .5, 1.6, None, MM)); keep(x13, c["s14"], 200, 250, 900, 560)
+    st0 = at("s13", "يَقِفُ") - .2; L.label("stop", "يَقِفُ هُنَا", 110)
+    def s13(out, fg, t):
+        """the pause of the reciter after the noon (3.45-5.54 s of the file) is shown: said once by the voice, then again while it happens"""
+        q = f_(st0, st0 + 2.6, .1)(t) + f_(r13 + 3.2, r13 + 5.2, .1, .3)(t)
+        if q > .01: L.say(out, "stop", 700, 725, q, CREAM, wipe=cl((t - (st0 if t < r13 else r13 + 3.2)) / .7))
+    # ================================================================ s14 four brooks of ghunna
+    x14, x15 = c["s14"], c["s15"]; best = at("s14", "أَكْمَلُ") - .4; bad = at("s14", "أَبْرَزِ") - .6; Q4 = list(zip(("أَكْمَلُ", "كَامِلَةٌ", "نَاقِصَةٌ", "أَنْقَصُ"), (190, 370, 550, 730), (1150, 860, 570, 300)))
+    for i, (h, *_) in enumerate(Q4): L.label(f"g{i}", h, 120)
+    M.append((x14 + .3, 1.5, pl(tx("أَكْمَلُ", 120, 1560, 190, GOLD)))); M.append((bad, 1.4, pl(tx("مِن وَلِيّٖ", 300, 620, 420, L.CORAL)))); L.label("bad", "مِنْ غَيْرِ غُنَّةٍ", 120)
     def s14(out, fg, t):
         if not x14 < t < x15 + 1.5: return
-        threads(out, [(1232, 520), (900, 535), (500, 515), (150, 535), (-60, 530)], t, f_(best - .4, bad, .5)(t), cl((t - best + .4) / 2.2), 26, 5.2, 10)
-        L.say(out, "best", 600, 300, f_(best, bad, .1)(t), CREAM, wipe=cl((t - best) / 1.2)); [L.say(out, k, x, 750, f_(t0, bad, .1)(t), CREAM, wipe=cl((t - t0) / .6)) for k, x, t0 in (("w", 800, wy), ("y", 400, wy + .5))]; L.say(out, "bad", 620, 760, f_(bad + 1.2, x15, .1)(t), L.CORAL, wipe=cl((t - bad - 1.2) / 1.))
+        for i, (h, y, ln) in enumerate(Q4):
+            k = f_(x14 + 1.8 + .25 * i, bad, .5)(t); hi = ez((t - best) / .6); g = cl((t - x14 - 1.8 - .25 * i) / 1.8); r0 = 1222 - 12 * (i == 3); threads(out, [(r0, y + 6), (r0 - ln * .5, y + 14), (r0 - ln, y + 4)], t + i, k * (1 if i == 0 else 1 - .55 * hi), g, 22, 5., 9, None if i == 0 else CREAM * .8); i and L.say(out, f"g{i}", 1560, y, k * (1 - .4 * hi), CREAM)
+        L.say(out, "bad", 620, 760, f_(bad + 1.2, x15, .1)(t), L.CORAL, wipe=cl((t - bad - 1.2) / 1.))
     x16 = c["s16"]; quiz("s15", x15, 0, "كَيْفَ تُدْغَمُ النُّونُ السَّاكِنَةُ وَالتَّنْوِينُ فِي الْوَاوِ وَالْيَاءِ<q>؟</q>", 92, 130, [(1400, 420), (960, 765), (520, 420)], 330, 165, ("بِلَا غُنَّةٍ", "بِغُنَّةٍ مُطَوَّلَةٍ", "لَا يُدْغَمَانِ<br>بَلْ يُظْهَرَانِ"), 105, "b", 985, pl(tx("بِغُنَّةٍ مُطَوَّلَةٍ", 260, 960, 420, GOLD)), x16)
     def s15(out, fg, t): t0 = at("s15", 1, "x") + .5; threads(out, [(1980, 660), (1500, 690), (960, 665), (420, 690), (-60, 665)], t, f_(t0, x16 + .5, .5)(t), cl((t - t0) / 2.4), 30, 5., 12)
     # ================================================================ s16 the lake under the moon, the gold still on the water
     def s16(out, fg, t): threads(out, [(1990, 985), (1500, 1000), (960, 985), (420, 1000), (-70, 985)], t, ez((t - x16 - 2.2) / 1.), cl((t - x16 - 2.2) / 4), 20, 4., 9)
-    L.behind += [s01, s02, s03, s05, s06, s08, s09, s10, s11, s12, s14, s15, s16]
-    V.calmbox += [(x7, c["s08"] + 2, 60, 380, 620, 1080)]
+    L.behind += [s01, s02, s03, s05, s06, s08, s09, s10, s11, s12, s13, s14, s15, s16]
+    V.calmbox += [(x7, c["s08"] + 2, 60, 380, 620, 1080), (x13, c["s14"] + 2, 1180, 380, 1860, 1080)]
     L.YS = (92, 210, 328, 446)   # a little more air than the common one: two lines with marks above and below touched
     L.closing("s16", [("الإِدْغَامُ بِغُنَّةٍ فِي أَحْرُفِ يَنْمُو", at("s16", "أَوَّلًا")), ("تَبْقَى الْغُنَّةُ ظَاهِرَةً أَكْمَلَ مَا تَكُونُ", at("s16", "ثَانِيًا")), ("لَا إِدْغَامَ فِي الْوَاوِ وَالْيَاءِ دَاخِلَ الْكَلِمَةِ", at("s16", "ثَالِثًا")), ("تُظْهَرُ النُّونُ فِي أَوَّلِ يَاسِينَ وَالْقَلَمِ", at("s16", "رَابِعًا"))], at("s16", "بَارَكَ") - .3, praise=at("s16", "أَحْسَنْتَ"), size=72)
     L.behind.append(V.strokes); return L

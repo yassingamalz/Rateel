@@ -110,24 +110,21 @@ About 4:50 with estimated word times (203 s of voice, 3 recitations, 2 quizzes).
 None: everything new (valley, mountains, leaves, stones, drop) is drawn in code; the plants and the shaykh are the shared sheets.
 
 # Phase 2 (video), started 2026-12-23
-The coordinator reported the owner's approval on 2026-12-23 (`AGENTS-PLAN.md`, State); questions not answered one by one = the advised answer:
-- s13 (listening to 68:1) taken out of `script.json`, its recording removed; s12 stays.
-- s05 and s06 are one step, `s05-nisfan`, with the pictures of both (`transform` in the script holds the words of the old s06). New sentence: «فَتُقْرَأُ النُّونُ هُنَا يَاءً تُصَاحِبُهَا الْغُنَّةُ، فَإِذَا وَصَلْتَ إِلَى الْحَرْفِ الْمُدْغَمِ فِيهِ انْقَطَعَتْ».
-- s14 has only the first degree: «فِي الْمَرْتَبَةِ الأُولَى» taken out too, because no other degree is shown.
-- The golden drop as the dot of the noon stays. Read through after the cuts: no sentence points to something removed.
-- Step ids are not renumbered: there is no s06 and no s13.
+The owner approved the story on 2026-12-23. The owner's answers, passed on by the coordinator (they replace the "advised answers" applied for a few hours):
+- **s13 stays, with al-Husary, and the lesson says that he stops**: new sentence, **waiting for the owner**: «وَهُوَ يَقِفُ هُنَا بَعْدَ النُّونِ، فَلَا يُسْمَعُ فِي تِلَاوَتِهِ إِظْهَارُهَا عِنْدَ الْوَصْلِ» (here he stops after the noon, so in his recitation its izhar when joining is not heard). «يَقِفُ هُنَا» is written under the verse when it is said and again while he is silent (3.45-5.54 s of the file).
+- **Not shortened**: s05 and s06 apart, the four degrees of the ghunna in s14, as in the approved story.
+- The dot of the noon as a golden drop stays.
 
-## Voice: waiting for the coordinator's turn (limit: 50 requests a day for the whole key)
-- **To make with the pro model, 7 requests:** missing `s08-listen-baqara-n`, `s09-alama-n`, `s10-quiz-mithal-n`; to make again, now from the flash model, `s02-tarif-n`, `s03-yarmalun-n`, `s05-nisfan-n`, `s07-listen-zalzala-n`. One model only, so that the voice is one.
-- Good, pro model, 9: s01, s04, s10-x, s11, s12, s14, s15-n, s15-x, s16.
-- Before making them: delete those four wav and all **seven** keys from `align.json` (s08, s09, s10-n hold ESTIMATED times, marked `draft`), then `tts.py`, `align.py`, `run.py text`.
+## Voice: waiting for the coordinator's turn (limit: 50 requests a day for the whole key), pro model only
+- Good, pro, 8 of 18: s01, s04, s10-x, s11, s12, s15-n, s15-x, s16.
+- **To make, 10 requests:** s02, s03, s05, s06, s07, s08, s09, s10-n, s13, s14. Of these s02, s03 and s07 have a wav of the flash model, only for their times: delete the wav and the keys in `align.json`; the other seven keys are estimates, marked `draft`: delete them too. Then `tts.py`, `align.py`, `run.py text`.
 - To hear: in s12 the machine wrote «فَتَظْهَرُ» for «فَتُظْهَرُ».
 
-## Movement (looked at 2026-12-23, on strips of frames; not yet as a video)
-- **The merging was wrong and is made again**: the noon turned into a second copy of the letter and lay over it. Now `Flow`: the body runs like water in a thread that ends inside the stroke of the letter, which grows a little (`Swell`). At every moment there is one letter. Used in s02 and s05.
+## Movement
+- **The merging** (`Flow`): the body runs like water in a thread that ends inside the stroke of the letter, which grows a little (`Swell`): one letter at every moment (s02, s05). Before, the noon turned into a second copy of the letter and lay over it.
+- The letter that receives (meem s02, ya s05, waw s12) comes up by itself on the water: before, it was born from a copy of the noon, and in s12 it crossed the shore that nothing must cross.
 - s05: the golden drop waits above while the body goes in, then lies on the water and opens into the threads.
-- s05+s06: how it is read begins at «فَتُقْرَأُ»; the old s06 words are taken from the voice of s05.
-- s08: the verse of the waw comes at «وَهٰذِهِ» (before, the old verse was still there while «قَبْلَ الْوَاوِ» was heard). s11: the four words come at «إِذَا», and leave before the stones do. s14: one brook, then «و» and «يـ» under it, then the mistake in coral.
-- **Recitation: real times**, read on the spectrogram (99:7, 2:107); the ghunna of 2:107 sounds from 20.25 to 21.1 s of the file and the threads grow with it.
-- `check_gaps.py`, whole lesson, step .5 s: 0 to look at in all four parts. Length now 258 s (4:18), three pieces of voice estimated.
-- To do after the voice: word times, strips of s08-s10 and of the changed steps again, render, sound, `review/`.
+- s08: the verse comes at «وَهٰذِهِ». s11: the four words come up on the stones one after the other from «إِذَا», and leave before the stones do.
+- **Recitation: real times**, read on the spectrogram (99:7, 2:107) and on the sound level (68:1); in 2:107 the ghunna sounds from 20.25 to 21.1 s of the file and the threads grow with it.
+- Every moment hangs on a word (`at`), or on the reciter's file. Length 4:46, seven pieces of voice estimated.
+- After the voice: strips of the steps with a new voice, `check_gaps.py`, final render, sound.
