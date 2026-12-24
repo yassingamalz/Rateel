@@ -21,14 +21,12 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       whether the videos are then made in that order. **Proposal (Claude, 🟡):** two doors on the same 66 lessons: short path = intro →
       noon sakina and tanwin (U5.L2–L7) → ghunna and doubled noon / meem (U3.L10, U5.L1) → meem sakina (U5.L8–L11) → natural
       madd (U6.L1); complete path = the order of the book. Nothing is locked and progress is shared between the two.
-      **Owner, 2026-12-24 (coordinator chat), idea 🟡:** on YouTube all the lessons go up in the order of the book; in the app the
+      **Owner, 2026-12-24 (coordinator chat), accepted as suggestions 🟡; production: U5 right after U0:** on YouTube all the lessons go up in the order of the book; in the app the
       learner may enter from a short path (doubled noon and meem...), so the videos open on «island 5»: the app must say
       clearly that a **short path** was chosen and what it skips (letters, places, qualities), with a way back to it. Claude's
       proposal: choice at the start (short / complete), a line on the lesson page («المسار المختصر · الدرس ١»: number inside the
       path, never that of the book), a second YouTube playlist with the short path; the app can start the video after the map.
-- [ ] **YouTube channel of the lessons**: the owner thinks of using a channel they already have («Siraj al-Ahadith», about 3000 subscribers; the link
-      is still to come) without renaming channel nor app: the app Rateel as a part of the channel. Claude's proposal 🟡: keep both
-      names, playlist and covers «رَتِّلْ», the channel as the publisher. The sessions have no access to it; the owner uploads by hand (video, cover and texts from Drive).
+- [x] **YouTube channel of the lessons**: سراج الأحاديث, @siraajalahadith (owner, 2026-12-24; `DECISIONS.md`).
 - [ ] **Stale items found at the app review of 2026-12-19**: some items are done in the code but were still open here
       (reminders 2026-11-30, points of most lessons). Before planning, check an item against the code.
 - [ ] **Owner's phone check of APK 1.0.903 (2026-12-02)**, to fix:

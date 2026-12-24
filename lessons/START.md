@@ -11,6 +11,7 @@ Testo coranico solo da quran.com. Niente critic e niente pull request senza il m
 **One lesson in its own chat: `LESSON-PROMPT.md`** (only the number changes).
 
 ## Where we are
+- **Order (owner, 2026-12-24): U0.L1 to U0.L5, then unit 5 (N. 26 to 37), then U1 and the rest.** YouTube channel: سراج الأحاديث, @siraajalahadith (`LEARNED.md`, last sections).
 - Look B (flat) with **painted objects** (Codex, `docs/CODEX.md`: a new container needs the owner's ChatGPT login). In the order of the course the owner confirms the objects of a lesson, then its video is made. The owner gets whole videos only. Confirmed video: on Drive (method in `LEARNED.md`), link in `STATUS.md`, with cover and texts for YouTube.
 - **U0.L0** done: video, cover (the standard for all), texts on Drive.
 - **U0.L1**: corrected whole video, cover (scene C, chosen) and texts ready in its chat, `session_017kS8iVcD7gHsTSnZ4cuZGf`; the video is not confirmed yet, nothing on Drive.
