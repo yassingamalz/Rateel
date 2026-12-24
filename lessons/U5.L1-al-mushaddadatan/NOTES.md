@@ -143,6 +143,6 @@ Drawn for the noon; the meem (lips closed, tongue at rest) would need its own mo
 ## Recitation from the beginning of the aya (owner's new rule, 2026-12-24; not rendered yet)
 - **8:43 -> 108:1** «إِنَّآ أَعۡطَيۡنَٰكَ ٱلۡكَوۡثَرَ», **28:7 -> 101:9** «فَأُمُّهُۥ هَاوِيَةٞ», **111:4** now whole. All four ayas are heard and shown whole, from the beginning.
   Why another aya: the breath that holds «وَلَٰكِنَّ ٱللَّهَ سَلَّمَ» begins at «وَلَوۡ أَرَىٰكَهُمۡ» (10 words, 16 s), the one of «فِي ٱلۡيَمِّ» at «فَإِذَا خِفۡتِ» (10 words, 15 s): too long for one line of large text.
-  8:43 and 28:7 are examples of the book (p. 256), the two new ones are **ours: to be confirmed by the owner**. «سَلَّمَ» stays in quiz 2.
+  8:43 and 28:7 are examples of the book (p. 256), the two new ones are ours, **confirmed by the owner on 2026-12-24** («Usa i versetti nuovi», in this session). «سَلَّمَ» stays in quiz 2.
 - Text of steps 6 and 9: only the name of the sura changed (الْكَوْثَرِ, الْقَارِعَةِ). **Their voice files still say the old names**: to be replaced by the new voice.
 - Seconds of the files: 111:4 .30-7.1 (ghunna 3.23-4.05); 108:1 .15-8.2 (.41-1.42); 101:9 .30-5.2 (.90-1.69).
