@@ -18,7 +18,7 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 | Logo | the real one of the app (`app_flutter/assets/ui/splash/emblem.webp`) | 24 Dec, intro |
 | Things that change | they really flow into the new thing (`U0.L0-intro/morph.py`); never vanish and come back | 24 Dec, intro |
 | Voice | Orus of `gemini-2.5-pro-preview-tts` for everything: "piu' autentica, con un po' di rumore"; one timbre in a lesson; what is heard and what is shown go together | 24 Dec |
-| **Recitation** | **starts from the beginning of the aya**, and is shown whole; never in the middle of a word or of a phrase | 24 Dec, intro |
+| **Recitation** | **only the words that are needed**, beginning at the very first letter of the first word shown, never inside a word; words that come before are not added only to reach the beginning of the aya (intro: only «وَرَتِّلِ ٱلۡقُرۡءَانَ تَرۡتِيلًا»); 1-2 s of quiet nature before it | 24 Dec, intro |
 | Recitation, end | goes on to a real pause of the reciter; the words on screen do not change (exception decided for 18:2 in U5.L5) | 23 Dec |
 | Sounds | few bells and soft; birds are heard; nature first | 24 Dec, intro |
 | Examples | one right after each rule, recited by al-Husary | 24 Dec, U5.L2 |
@@ -32,7 +32,7 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 | Arabic | no «!»; Qur'an text only from quran.com; «الإِقْلَابُ», never «القلب» | standing |
 
 ## 2. Recitation: how to cut it
-- Listen to where the aya begins and start there. If the aya is long, start at a real pause of the reciter (silence of about .4 s or more on the energy), never at the first word shown if he is in the middle of a breath.
+- Best: a short whole aya, or a phrase after a real pause of the reciter. If the phrase wanted is inside a breath, cut exactly at its first letter, read on the spectrogram (in the intro the و begins at 2.03 s, where the ه of «عليه» ends), fade in .04 s, and transcribe the cut alone. Do not add the words before it: the owner refused that (24 Dec, intro).
 - Whisper alone is wrong by up to .8 s on recitation. Take the word limits from the energy of the sound (steps of .05 s), then **transcribe the cut alone**: in the intro the old cut gave «تل القرآن» instead of «ورتل القرآن», and nobody had checked.
 - A doubled letter has a silence inside the word (the ت of «رَتِّلِ»: .35 s): that silence is not the limit of a word.
 - An example in which he does not stop: look for another aya with the same words and a real pause (U5.L2: 5:43 in place of 2:27).
@@ -42,6 +42,8 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 - To find an example: search the two words in the whole text of quran.com, keep the places with a pause sign or the end of the aya within a few words, then measure the pause on the file (1 minute; 19 places for «مِنۢ بَعۡدِ»). The pause sign is not enough: al-Husary does not always stop there; the energy decides (U5.L2).
 - Whisper completes well-known ayat by heart: its text alone does not prove that the beginning is whole; there must also be **silence before the cut** (U5.L2).
 - A recited word rises 12 px when it is lit: a verse near the top needs that margin (U5.L2).
+- A short silence can be **inside** a word: in «بَأۡسٗا» hamza and sin are .37 s almost mute and look like a pause on the energy; the spectrogram shows the breath of the sin. Whisper may still write the whole word when its beginning is cut: energy, spectrogram and transcription together (U5.L5).
+- The same at the **end**: .2-.35 s of silence can be the closing of a letter (ط ق ت ب), not a pause. Transcribe the cut alone and compare it with the words written on the screen (U5.L4: 68:1 stopped inside «يَسۡطُرُونَ»).
 
 ## 3. Voice (Google)
 - `tools/tts_whole.py script.json --model=gemini-2.5-pro-preview-tts --parts=2`: whole lesson in 2 requests. Limit: **50 requests a day for the whole key**, open again at 08:00 UTC; every session draws from the same 50, so the coordinator gives the turns.
@@ -71,6 +73,9 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 - Letters that join: first bring one onto the other, then change them; changed from far away they stretch and cross (U5.L1).
 - Texts and drawings that do not belong to the place leave **before** the camera moves, or the trees pass in front of them; `check_gaps` does not see it (U5.L1).
 - `L.quiet` at .4-.5 is seen as a dark box: .2-.32 and wider (U5.L1).
+- If the words on screen change, `run.py text` again before stills and `check_gaps` (U5.L5).
+- Tanwin with three signs also in the staggered form of idgham and ikhfa «ـٗ ـٖ ـٞ»; the kasra goes under the line: leave room for the writing below (U5.L5).
+- `Track`: a text that gives its place to one born from another track must first go out (key `None`), or it vanishes in one frame; `check_gaps` does not see it, comparing each frame with the one before does (U5.L4).
 
 ## 6. Checks before the owner sees a video
 Number of frames; no jump between two frames (compare each with the one before: things that appear in one frame are flashes); no silence; peak under -1.5 dB; one frame a second looked at; `check_gaps.py` every .5 s; every camera move in strips.
@@ -83,4 +88,5 @@ In `docs/flutter/BACKLOG.md`. New places drawn by the lessons and worth taking i
 - The owner talks in any of the chats: corrections given there reach the coordinator by message and are written here.
 - Videos are never in git; `lessons/U5.L6-al-iqlab/video/` is the only exception.
 - `python -m py_compile lesson.py` before any parallel job: with a syntax error the `Pool` starts again without end (U5.L2).
+- ffmpeg in scripts always with `-nostdin -y`, or it stops waiting for an answer (U5.L4).
 - Long commands: in the background, in parts, never a waiting loop that looks for its own name. Push after every step: the machine is temporary.
