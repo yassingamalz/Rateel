@@ -13,7 +13,9 @@ def ask(ps, out):
     b = {"contents": [{"parts": [{"text": t}]}], "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Orus"}}}}}
     try: r = json.load(urllib.request.urlopen(urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent", data=json.dumps(b).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]}), timeout=600))
     except urllib.error.HTTPError as e: sys.exit(f"{MODEL} {e.code}: {e.read().decode('utf8', 'ignore')[:400]}")
-    c = r["candidates"][0]; pcm = base64.b64decode(c["content"]["parts"][0]["inlineData"]["data"]); pcm = pcm[pcm.find(b"data") + 8:] if pcm[:4] == b"RIFF" else pcm
+    c = r["candidates"][0]
+    if "content" not in c: sys.exit(f"no sound: {c.get('finishReason')} {c.get('finishMessage', '')}")
+    pcm = base64.b64decode(c["content"]["parts"][0]["inlineData"]["data"]); pcm = pcm[pcm.find(b"data") + 8:] if pcm[:4] == b"RIFF" else pcm
     print(out, c.get("finishReason"), round(len(pcm) / 2 / SR, 1), "s"); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-", out], input=pcm, check=True)
 def cut(ps, f, R, m):
     a = np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", f, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)
