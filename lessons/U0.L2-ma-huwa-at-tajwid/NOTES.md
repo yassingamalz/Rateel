@@ -42,3 +42,9 @@ ChatGPT was asked again: the weak point was one bench for the whole lesson. The 
 - `scenes.py` = places and objects for any camera; `story.py` = the stills. Objects of the first round are toned down there (`matte`) to match the places.
 - By code: words, moon, stars that twinkle, light, threads, water of the map.
 - To correct in the script before the voice: the «!» of s15; sukun at the stops.
+
+## The video (2026-12-24; the owner said yes to story, painted places and voice on the questions page)
+- Code: `lesson.py` (class `Way` stands in place of `places.Places`; camera moves inside `scene()`), `scenes.py`, voice `voice.py` (once, from the whole takes), verse `verse.json` (seconds read on the spectrogram).
+- One way, no cut: street → arch → workshop → through the flat face of the emerald (the inside is seen through `scenes.table`) → back → out of the window, the city → in through the arch of the hall → the camera rises, the roof comes down from above while the night becomes dawn.
+- Taught by pictures alone: rough stone and cloth (the letter in it never changes); point, facets, neighbour with three threads; five small acts for the five subjects; model wave first, learner's answer nearer each time; four errors in coral, each put right by the model; the same string with a light slow, middle, fast; at the star all three rest.
+- Voice said again: s12 (the text had been changed by the voice), s06 question, s13 answer.

@@ -1,0 +1,19 @@
+"""the finished voice: takes from rt/ for the three sentences said again, light cleaning (the same for all), breath in the closing (recap.py). Once, from whole takes: voice.py"""
+import json, os, shutil, subprocess, numpy as np
+SR = 24000; A = json.load(open("align.json")); R = json.load(open("rt/align.json")); os.makedirs("raw", exist_ok=True)
+rd = lambda f: np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", f, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)
+wr = lambda f, x: subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", f], input=x.astype(np.float32).tobytes(), check=True)
+for k, r in (("s12-tartil-n", "r1b"), ("s06-quiz-lugha-n", "r2a"), ("s13-quiz-tadwir-x", "r3b")): shutil.copy(f"rt/audio/orus-{r}-n.wav", f"audio/orus-{k}.wav"); A["orus-" + k] = R[f"orus-{r}-n"]
+for k in A:
+    if not os.path.exists(f"raw/{k}.wav"): shutil.copy(f"audio/{k}.wav", f"raw/{k}.wav")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"raw/{k}.wav", "-af", "afftdn=nr=8:nf=-45", f"audio/{k}.wav"], check=True)
+k = "orus-s15-summary-n"; x = rd(f"audio/{k}.wav"); W = A[k]["words"]; e = np.sqrt(np.convolve(x ** 2, np.ones(1200) / 1200, "same"))
+bare = lambda w: "".join(c for c in w if "\u0621" <= c <= "\u064a").replace("أ", "ا")
+cuts = []
+for w, d in (("اولا", .5), ("ثانيا", .9), ("ثالثا", .9), ("رابعا", .9), ("بارك", 3.)):
+    i = [j for j, q in enumerate(W) if bare(q[0]) == w][0]; a, b = int((W[i][1] - .55) * SR), int((W[i][1] + .12) * SR); c = a + int(np.argmin(e[a:b])); cuts.append((c, d, i)); print(w, round(c / SR, 2), W[i], "level", round(20 * np.log10(e[c] / e.max() + 1e-9)))
+q = min(((e[i:i + 4800].max(), i) for i in range(0, len(x) - 4800, 480)))[1]; room = x[q:q + 4800]; room = np.concatenate([room, room[::-1]]); out, p = [], 0
+for c, d, i in cuts:
+    out += [x[p:c], np.resize(room, int(d * SR))]; p = c
+    for w in W[i:]: w[1] = round(w[1] + d, 2); w[2] = round(w[2] + d, 2)
+x = np.concatenate(out + [x[p:]]); wr(f"audio/{k}.wav", x); A[k]["dur"] = round(len(x) / SR, 3); json.dump(A, open("align.json", "w"), ensure_ascii=False, indent=0); print(A[k]["dur"])
