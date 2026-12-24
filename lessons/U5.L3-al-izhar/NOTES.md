@@ -100,10 +100,11 @@ The timbre may differ between the two: if the owner hears it, delete the 6 flash
 | 92:5 | 092005 | .55-6.88 (whole aya; in place of 2:62, owner's yes 2026-12-24) |
 | 13:7 | 013007 | 25.60-31.20 |
 | 17:51 | 017051 | 27.30-38.35 |
-| 79:12 | 079012 | .55-8.30 (whole aya, since 2026-12-24) |
+| 79:12 | 079012 | 2.75-8.30 |
 
-Starts checked on the energy and by transcribing each cut alone (owner's rule of 2026-12-24: from the beginning of the aya or from a real pause):
-13:7 good (pause 24.63-25.71 before it); 17:51 good (pause 25.51-27.32), and it goes on to his next pause, beyond the words shown; 79:12 corrected: it started inside the breath, now the whole aya is heard and shown, five words.
+Rule (owner, corrected on 2026-12-24): only the words that are needed, from the very first letter of the first one, 1-2 s of quiet before (1.9 s here); words before them are not added.
+Starts read on the energy every .01 s, all of them in silence; 92:5 and 79:12 also transcribed as cut: 92:5 speaks from .59; 13:7 from 25.71 (real pause); 17:51 from 27.39 (real pause; the recitation goes on to his next pause, beyond the words shown);
+79:12 from 2.77, in the closing of the hamza of «إِذٗا» (silent from 2.66). For a few hours that day it was the whole aya, from «قَالُواْ»: taken back to the three words approved in the story.
 2:62 did not follow the rule (one breath from 2.01 to 24.60, we started at 14.60): replaced by 92:5 «فَأَمَّا مَنۡ أَعۡطَىٰ وَٱتَّقَىٰ», and in s05 «سُورَةِ الْبَقَرَةِ» became «سُورَةِ اللَّيْلِ» (`script.json`, and the word in `align.json` until the new voice is made: **the present s05 file still says al-Baqara**).
 The book (p. 276) gives only the two words «مَنۡ ءَامَنَ», with no aya; they open 18:88, but eight words do not fit whole on the screen.
 Words of 92:5 read on the energy, each piece transcribed alone: فَأَمَّا .55-2.50, مَنۡ 2.50-3.20 (noon from 2.85), أَعۡطَىٰ 3.20-4.82, وَٱتَّقَىٰ 4.82-6.75.
