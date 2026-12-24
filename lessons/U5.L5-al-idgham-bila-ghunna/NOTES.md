@@ -134,4 +134,6 @@ None: wall, gates and street are drawn in `gate.py`; domes, palms, lanterns and 
 
 13. 2026-12-24, cap raised: voice made again whole with gemini-3.1-flash-tts-preview (Orus), 4 requests (two answers for the second half came back empty; the third, with the instruction worded a little differently, is good).
 
-**Next, when the cap is raised:** `rm align.json; ~/lessons-venv/bin/python ../tools/tts_whole.py script.json --model=gemini-3.1-flash-tts-preview --parts=2` (all the pieces again, one timbre; at most 4 requests); then `run.py text`, strips, `check_gaps.py` .5 s, `snd.py`, render (`tools/render.sh`), one frame a second, peak below -1 dB, video to the owner.
+14. **Voice in doubt: the «د» of «إدغام».** Whisper, without the text to help it, writes «ض» in most of the pieces of 3.1 flash; on the same five pieces the pro voice of 2026-12-23 is written right in 4 of 5. The owner is choosing the voice. The 17 pieces of 3.1 flash with their times are in `voice-3.1-flash/`, copied also in `audio/`, where the lesson uses them; the 13 older ones are in git at 9b37f60. The lesson is checked with these times (strips, gaps at .5 s, sound); the whole render was started and stopped (coordinator).
+
+**Next:** wait for the choice of the voice. If 3.1 stays: `bash ../tools/render.sh ~/lessons-venv/bin/python ../engine/run.py` in the background (about 40 minutes), one frame a second, peak below -1 dB, video to the owner. If it changes: `tts_whole.py` with the new model after emptying `whole/` and `align.json`, then the checks again.
