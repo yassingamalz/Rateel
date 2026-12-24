@@ -46,7 +46,7 @@ class History:
     def draw(s, out, t):
         for i, (a, b) in enumerate(s.win):
             k = ez((t - a) / .8) * (1 - ez((t - b) / .6))
-            if k > .01: o = np.zeros_like(out); s.t = t; s.M.draw(o, s.cam(t), t, 1 + .0032 * cl((t - a) / 1.) * (t - a) / (1 + .02 * (t - a))); (s.one, s.two, s.six)[i](o, t); m = np.exp(-((WD.X[None] - 960) / 900) ** 4 - ((WD.Y - 70) / 120) ** 2)[..., None] * .7; o[..., :3] = o[..., :3] * (1 - m) + hx("#04201B") * m; out[..., :3] = out[..., :3] * (1 - k) + o[..., :3] * k
+            if k > .01: o = np.zeros_like(out); s.t = t; s.M.draw(o, s.cam(t), t, 1 + .0032 * cl((t - a) / 1.) * (t - a) / (1 + .06 * (t - a))); (s.one, s.two, s.six)[i](o, t); m = np.exp(-((WD.X[None] - 960) / 900) ** 4 - ((WD.Y - 70) / 120) ** 2)[..., None] * .7; o[..., :3] = o[..., :3] * (1 - m) + hx("#04201B") * m; out[..., :3] = out[..., :3] * (1 - k) + o[..., :3] * k
     def seen(s, t): return max(ez((t - a) / .8) * (1 - ez((t - b) / .6)) for a, b in s.win)
     def one(s, o, t):
         M = s.M; e = [ez((t - q) / .8) for q in s.w1]; dots(o, trim(M.road(CITY["makka"], CITY["madina"], 0) + F((-34, 0)) * np.sin(np.linspace(0, np.pi, 140))[:, None], 88, 52), ez((t - s.w1[0] - .5) / max(.6, s.w1[1] - s.w1[0] - .4)), t, .9)
@@ -64,7 +64,7 @@ class History:
             u = [ez((t - q) / 1.1) for q in (s.w3[3] - .5, s.w3[4] - .5)]; b = f(s.w3[5] - .2, e4)
             for q, c_, up, k in ((u[0], "sham", 60, ARM), (u[1], "kufa", -50, ADH)): q > .01 and dots(o, trim(M.road(CITY[c_], k, up), 66 if c_ == "sham" else 90, 78), q, t, a)
             for (q, i, k, col) in ((ARM, 0, "armin", GOLD), (ADH, 1, "adhar", CORAL)):
-                x, y = M.p(*q); g = f(s.w3[i], e4); lx, ly = M.p(*((39.4, 40.2) if i == 0 else (51.6, 38.4))); s.say(o, k, lx, ly, g); v = ez((t - s.w3[3 + i]) / .6) * a
+                x, y = M.p(*q); g = f(s.w3[i], e4); lx, ly = M.p(*((39.3, 39.7) if i == 0 else (51.6, 38.4))); s.say(o, k, lx, ly, g); v = ez((t - s.w3[3 + i]) / .6) * a
                 if v > .01: opened(o, x, y, 124, v, .6, 3, wide=ez((t - s.w3[3 + i]) / .9), t=t + i); path(o, voice(curve((x - 70, y + 66), (x + 70, y + 66), 0), t + i, 14 * (1 + i), 30), col, 5, v)
             if b > .01: a_, b_ = M.p(43.4, 35.6), M.at("madina"); v = np.linspace(0, 1, 140); p = trim(np.stack([a_[0] + (b_[0] - a_[0]) * (1 - (1 - v) ** 3.2), a_[1] + (b_[1] - a_[1]) * v], 1), 0, 112); wy = Way(p, s.w3[5] - .1, s.w3[6] + .5); q = wy.u(t); dots(o, p, max(.02, q), t, b, col=CREAM); X, gone, sl, rt, go = wy.at(t); camel(o, X[0], X[1] + 12, 126, t, b * (1 - ez((t - s.w3[6] - 1.8) / .8)), rt, False, gone, sl, go); s.say(o, "hudh", X[0] - 34, X[1] + 52, b * (1 - ez((q - .74) / .12)))
             g = f(s.w3[6], e4); s.say(o, "h", 1480, 850, g); s.say(o, "b", 1480, 935, f(s.w3[6] + .5, e4), GOLD, .2)
