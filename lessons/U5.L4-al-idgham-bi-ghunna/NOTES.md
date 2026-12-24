@@ -165,3 +165,7 @@ The owner approved the story on 2026-12-23. The owner's answers, passed on by th
 ## 2026-12-24: corrected whole video, 4:24 (takes the place of the 4:21 one)
 - 263.6 s, 6590 frames, 25 a second, peak -2.0 dB, no jump between frames (the joint at 171.3 s too), `check_gaps.py` .5 s: 0. `review/1-5.jpg` = one frame a second of this file.
 - 68:1 transcribed on the final file: complete, «يَسۡطُرُونَ» fades to the level of the place before the cut.
+
+## 2026-12-24: map of the islands and sounds of things, ready in the code, not rendered
+- `opening(L, E, 5, d=3.7, moon=(960, 330))`: called after `L.world = V` (it lies over this valley), the voice starts at 4.2 s. The lesson becomes 266.2 s; everything after the start moves by 2.6 s, so the whole video has to be rendered again, together with the owner's corrections.
+- Real water drops (`sfx/drop`) in place of my made one (`audio/drop.wav`, taken out); `sfx/stone` when each stone comes (s11); `sfx/page` when the light reaches the Mushaf (s07, s13). All .2-.6, no bell added.

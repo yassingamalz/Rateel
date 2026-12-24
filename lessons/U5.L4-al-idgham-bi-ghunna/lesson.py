@@ -41,14 +41,16 @@ def setup(E):
     L = Stage(E); job0 = L.job; L.job = lambda h, size, lh=1.5: job0(h.replace("\u0652", "\u06e1"), size, lh);   # one sukoon in the whole lesson: the head of a khaa (book p. 278). Verses: quran.py screen, never converted here
     at, tx, pl, S, M, B, C, X = L.at, L.tx, L.pl, L.S, L.M, L.B, L.C, L.X; GOLD, CREAM, MM, BB, CC = L.GOLD, L.CREAM, L.MM, L.BB, L.CC
     # ---------------------------------------------------------------- 1. the clock
-    L.nar("s01", 1.6); L.nar("s02", .9); L.nar("s03", .9); L.nar("s04"); L.nar("s05", 1.2, .9); L.nar("s06", 1.0, .9)
+    MAP = 3.7; L.nar("s01", MAP + .5); L.nar("s02", .9); L.nar("s03", .9); L.nar("s04"); L.nar("s05", 1.2, .9); L.nar("s06", 1.0, .9)
     L.nar("s07", 1.0, .5); r7 = L.recite("s07", "099007", .80, 10.3, 1.); L.nar("s08", 1.0, .5); r8 = L.recite("s08", "002107", 13.80, 26.5, 1.); L.nar("s09", 1.0, 1.2); qa, qb = L.quiz("s10")
     L.nar("s11", 1.4, 1.6); L.nar("s12", 1.2, 1.2); L.nar("s13", 1.0, .5); r13 = L.recite("s13", "068001", .3, 11.62, 1.); L.nar("s14", 1.2, 3.4); ra, rb = L.quiz("s15"); L.nar("s16", 1., 4.4)
     # ---------------------------------------------------------------- 2. the way: from the sky down the stream to the lake, and back to the moon
     drop0 = at("s01", "الدَّرْسِ") - .5; hit = drop0 + 1.15; c = {k: S[k] - .1 for k in S}
     V = Valley(E, L, [("sky", 0, 4300, -60, 1., 0), ("ford", at("s01", "مَوْضُوعُنَا") - .5, 3900, 1000, 1., 2.8), ("mouth", c["s02"], 2700, 1400, 1., 2.4), ("open", at("s03", "أَتَى"), 1700, 1700, 1., 2.2), ("mouth2", c["s05"], 2330, 1500, .74, 2.4), ("deep", c["s06"], 1250, 1300, 1., 2.4),
         ("shore", c["s07"], 650, 2250, 1., 2.4), ("wide", c["s08"], 1500, 1780, .86, 2.4), ("sign", c["s09"], 1600, 1250, 1., 2.2), ("cove", c["s10"], 2060, 1950, .9, 2.2), ("ford2", c["s11"], 3930, 1000, 1., 2.8), ("bank", c["s12"], 2960, 1960, 1., 2.6), ("shore2", c["s13"], 2700, 2300, 1., 2.), ("brooks", c["s14"], 2680, 2010, 1., 2.2), ("cove2", c["s15"], 820, 1320, .9, 2.4), ("end", c["s16"], 1300, -40, .8, 3.)])
-    L.world = V; L.spot = V.spot; f_ = lambda t0, t1, d0=.6, d1=.5: (lambda t: ez((t - t0) / d0) * (1 - ez((t - t1) / d1)))
+    from opening import opening
+    L.world = V; assert opening(L, E, 5, d=MAP, moon=(960, 330)) == MAP   # the map of the islands: after L.world, because it lies over this valley
+    L.spot = V.spot; f_ = lambda t0, t1, d0=.6, d1=.5: (lambda t: ez((t - t0) / d0) * (1 - ez((t - t1) / d1)))
     # ---------------------------------------------------------------- drawing on the water
     say0 = L.say
     def say(cv, key, x, y, a=1., *q, **k):
@@ -225,8 +227,10 @@ def setup(E):
     # ================================================================ the sound: night and the swish of every change come from the engine; here the water of the valley and what happens in it
     t0 = hit
     while t0 < L.t - 1: d = min(40., L.t - .2 - t0); L.AU.append((t0, "audio/water.wav", "0.4", (0, d + .12))); t0 += d
-    L.sound(hit, "drop", "0.9"); L.sound(hit + .2, "flow", "0.6")
+    L.sound(hit, "sfx/drop", "0.6"); L.sound(hit + .2, "flow", "0.6")
     for t0 in (one - .1, go): L.sound(t0, "flow", "0.9")                        # the body of the noon goes in
-    for t0 in (m_ - .8, at("s05", "الإِدْغَامِ") - .3, at("s12", "الْوَاوِ") - .5, T4[0]): L.sound(t0, "drop", "0.22")   # a letter comes up on the water
-    L.sound(stay, "drop", "0.6"); L.sound(at("s06", "انْقَطَعَتِ"), "drop", "0.3"); L.sound(sk, "drop", "0.3"); L.sound(best, "flow", "0.5"); L.sound(fx + .3, "flow", "0.6")   # the gold opens; the ghunna stops; the sukoon leaves; the longest brook
+    for t0 in (m_ - .8, at("s05", "الإِدْغَامِ") - .3, at("s12", "الْوَاوِ") - .5): L.sound(t0, "sfx/drop", "0.2")   # a letter comes up on the water
+    L.sound(stay, "sfx/drop", "0.45"); L.sound(at("s06", "انْقَطَعَتِ"), "sfx/drop", "0.22"); L.sound(sk, "sfx/drop", "0.22"); L.sound(best, "flow", "0.5"); L.sound(fx + .3, "flow", "0.6")   # the gold opens; the ghunna stops; the sukoon leaves; the longest brook
+    for t0 in T4: L.sound(t0, "sfx/stone", "0.25")                                # each stone comes with its word
+    for t0 in (x7 + 2.2, x13 + 1.9): L.sound(t0, "sfx/page", "0.3")              # the light reaches the open Mushaf
     L.behind.append(V.strokes); return L
