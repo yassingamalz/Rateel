@@ -2,6 +2,77 @@
  "title": "Lezione 2: le tue scelte",
  "rounds": [
   {
+   "id": "cover",
+   "name": "Copertina e testi",
+   "intro": "Il buco nella parola «التحسين» è corretto: ascolta il video nuovo a 4:07. Poi scegli la copertina: tocca una foto per vederla grande.",
+   "q": [
+    {
+     "id": "fix",
+     "t": "La parola «التَّحْسِين» adesso si sente intera?",
+     "p": [
+      [
+       "video/247.jpg",
+       "4:07 «التحسين»"
+      ]
+     ],
+     "c": "La pausa era finita dentro la parola. Ora sta dopo la parola, prima di «ثَانِيًا».",
+     "w": "Ho corretto anche la pausa prima di «بَارَكَ اللَّهُ فِيكَ», che era troppo vicina alla parola precedente.",
+     "o": [
+      "Sì, è a posto",
+      "No (scrivo che cosa)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "cover",
+     "t": "Quale copertina scegli?",
+     "p": [
+      [
+       "cover-a.jpg",
+       "A · la pietra a metà"
+      ],
+      [
+       "cover-b.jpg",
+       "B · la custodia del tartil"
+      ],
+      [
+       "cover-c.jpg",
+       "C · la bottega"
+      ]
+     ],
+     "c": "Stesso carattere, stessa luce e stessa posizione delle scritte dell'intro. Cambia solo la scena.",
+     "w": "La A si riconosce meglio quando è piccola sul telefono e racconta la lezione: da grezza a lucida.",
+     "o": [
+      "A, la pietra",
+      "B, la custodia",
+      "C, la bottega"
+     ],
+     "r": 0
+    },
+    {
+     "id": "text",
+     "t": "Il titolo per YouTube va bene?",
+     "p": [],
+     "c": "«ما هو علم التجويد؟ معناه ومباحثه وسرعات التلاوة | رَتِّلْ، الدرس 2». Descrizione, capitoli e parole chiave seguono il modello della lezione 1.",
+     "w": "Il titolo contiene le parole che la gente cerca.",
+     "o": [
+      "Sì, va bene",
+      "Più corto: «ما هو علم التجويد؟ | رَتِّلْ، الدرس 2»"
+     ],
+     "r": 0
+    },
+    {
+     "id": "ok",
+     "end": true,
+     "t": "Posso caricare tutto su Drive?",
+     "o": [
+      "Sì, carica",
+      "No, prima cambia quello che ho scritto"
+     ]
+    }
+   ]
+  },
+  {
    "id": "video",
    "name": "Video intero",
    "intro": "Prima guarda il video che ti ho mandato in chat, con l'audio. Poi tocca una risposta per ogni domanda: si salva da sola. Se qualcosa non va, scrivi il minuto nella nota.",

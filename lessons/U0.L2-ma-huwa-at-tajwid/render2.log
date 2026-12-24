@@ -1,0 +1,16 @@
+[ WARN:0@0.189] global loadsave.cpp:279 findDecoder imread_('/home/user/Rateel/lessons/engine/img/l2b_sky.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.234] global loadsave.cpp:279 findDecoder imread_('/home/user/Rateel/lessons/engine/img/l2b_sky.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.235] global loadsave.cpp:279 findDecoder imread_('/home/user/Rateel/lessons/engine/img/l2b_sky.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.276] global loadsave.cpp:279 findDecoder imread_('/home/user/Rateel/lessons/engine/img/l2b_sky.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.309] global loadsave.cpp:279 findDecoder imread_('/home/user/Rateel/lessons/engine/img/l2b_dawn.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.340] global loadsave.cpp:279 findDecoder imread_('/home/user/Rateel/lessons/engine/img/l2b_dawn.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.276] global loadsave.cpp:279 findDecoder imread_('/home/user/Rateel/lessons/engine/img/l2b_dawn.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.317] global loadsave.cpp:279 findDecoder imread_('/home/user/Rateel/lessons/engine/img/l2b_dawn.png'): can't open/read file: check file path/integrity
+done clips/c27.mp4
+[ WARN:0@0.246] global loadsave.cpp:279 findDecoder imread_('/home/user/Rateel/lessons/engine/img/l2b_sky.png'): can't open/read file: check file path/integrity
+[ WARN:0@0.312] global loadsave.cpp:279 findDecoder imread_('/home/user/Rateel/lessons/engine/img/l2b_dawn.png'): can't open/read file: check file path/integrity
+done clips/c28.mp4
+done clips/c29.mp4
+done clips/c30.mp4
+done clips/c31.mp4
+total 278.92

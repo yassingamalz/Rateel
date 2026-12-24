@@ -1,6 +1,7 @@
 """the finished voice: takes from rt/ for the three sentences said again, light cleaning (the same for all), breath in the closing (recap.py). Once, from whole takes: voice.py"""
 import json, os, shutil, subprocess, numpy as np
-SR = 24000; A = json.load(open("align.json")); R = json.load(open("rt/align.json")); os.makedirs("raw", exist_ok=True)
+SR = 24000;
+A = json.load(open("align.json")); R = json.load(open("rt/align.json")); os.makedirs("raw", exist_ok=True)
 rd = lambda f: np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", f, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)
 wr = lambda f, x: subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", f], input=x.astype(np.float32).tobytes(), check=True)
 for k, r in (("s12-tartil-n", "r1b"), ("s06-quiz-lugha-n", "r2a"), ("s13-quiz-tadwir-x", "r3b")): shutil.copy(f"rt/audio/orus-{r}-n.wav", f"audio/orus-{k}.wav"); A["orus-" + k] = R[f"orus-{r}-n"]
@@ -9,9 +10,16 @@ for k in A:
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f"raw/{k}.wav", "-af", "afftdn=nr=8:nf=-45", f"audio/{k}.wav"], check=True)
 k = "orus-s15-summary-n"; x = rd(f"audio/{k}.wav"); W = A[k]["words"]; e = np.sqrt(np.convolve(x ** 2, np.ones(1200) / 1200, "same"))
 bare = lambda w: "".join(c for c in w if "\u0621" <= c <= "\u064a").replace("أ", "ا")
-cuts = []
-for w, d in (("اولا", .5), ("ثانيا", .9), ("ثالثا", .9), ("رابعا", .9), ("بارك", 3.)):
-    i = [j for j, q in enumerate(W) if bare(q[0]) == w][0]; a, b = int((W[i][1] - .55) * SR), int((W[i][1] + .12) * SR); c = a + int(np.argmin(e[a:b])); cuts.append((c, d, i)); print(w, round(c / SR, 2), W[i], "level", round(20 * np.log10(e[c] / e.max() + 1e-9)))
+def pauses(x, th=-42.):
+    """the real silences of the voice, seconds"""
+    v = 20 * np.log10(np.sqrt(np.convolve(x ** 2, np.ones(480) / 480, "same")[::240]) + 1e-9) < th; r, a = [], None
+    for n, q in enumerate(list(v) + [False]):
+        if q and a is None: a = n
+        elif not q and a is not None: r += [(a / 100, n / 100)] * (n - a >= 18); a = None
+    return r
+cuts, PS = [], pauses(x)
+for w, d in (("اولا", .5), ("ثانيا", .9), ("ثالثا", .9), ("رابعا", .9), ("بارك", 3.)):   # breath goes in the MIDDLE of a real silence, never at a time taken from align.json alone (it opened a hole inside «التحسين», owner 2026-12-24)
+    i = [j for j, q in enumerate(W) if bare(q[0]) == w][0]; a, b = max((p for p in PS if abs((p[0] + p[1]) / 2 - W[i][1]) < .75), key=lambda p: p[1] - p[0]); assert b - a >= .28, (w, a, b); c = int((a + b) / 2 * SR); W[i][1] = b; W[i - 1][2] = min(W[i - 1][2], a); cuts.append((c, d, i)); print(w, "silence", a, b)
 q = min(((e[i:i + 4800].max(), i) for i in range(0, len(x) - 4800, 480)))[1]; room = x[q:q + 4800]; room = np.concatenate([room, room[::-1]]); out, p = [], 0
 for c, d, i in cuts:
     out += [x[p:c], np.resize(room, int(d * SR))]; p = c
