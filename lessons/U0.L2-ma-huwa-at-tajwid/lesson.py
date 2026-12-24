@@ -67,24 +67,24 @@ def setup(E):
             L.probe("stone", box=(x - GW / 2, GY_ - 197, x + GW / 2, GY_ + 197))
             return
         e = ez((t - S["s07"] - .2) / 1.1); x, y, w = 800 + (XM - 800) * e, GY_ + (YG - GY_) * e - 90 * math.sin(math.pi * e), round(GW + (WG - GW) * e)
-        fade(o, ez((t - S["s07"] - .5) / .7), lambda c, d: stand(c, XM, 0), 26.); shadow(o, REST[0], 905, 110, 16, .4)
+        fade(o, ez((t - S["s07"] - .8) / .6), lambda c, d: stand(c, XM, 0), 26.); rs = (REST[0] + (1150 - REST[0]) * ez((t - S["s07"] - .1) / .9), REST[1]); shadow(o, rs[0], 905, 110, 16, .4)   # the cloth now rests between the two stands: it never passes in front of the model
         n = sum(t > q for q in R7); cu = CUTS[n - 1] + (CUTS[n] - CUTS[n - 1]) * ez((t - R7[n - 1] - .9) / .7) if n else CUTS[0]; bad = max(win(t, a, b - .5, .35, .45) for a, b in zip(B8, E8)); i8 = sum(t > b - .1 for b in B8) - 1; shake = 3.2 * math.sin(t * 47) * win(t, B8[2], E8[2] - .5, .3, .4)
-        bx, by, bk = REST[0], REST[1], 0
+        bx, by, bk = rs[0], rs[1], 0
         def pupil(c, d): stand(c, XL, 1); gem(c, XL + shake, YG + d, WG, None if cu >= 1.1 else cu, .5 + .5 * cl(cu) - .5 * bad, jim, GOLD + (CORAL - GOLD) * bad)
         fade(o, ez((t - S["s07"] - .9) / .8), pupil, 26.); stone_k = 1. + .8 * max([math.sin(math.pi * cl((t - q) / 1.1)) for q in R7 + [b - .55 for b in E8]] + [0.]); gem(o, x, y, w, None, stone_k, jim)
         [pulse(o, t, S["s07"] + 2.2 + 2.6 * j, XM, YG, -1, .8, d=2.) for j in range(int((R7[0] - S["s07"] - 3.) / 2.6))]   # the model speaks, the pupil listens
         for i, q in enumerate(R7): pulse(o, t, q, XM, YG, -1); pulse(o, t, q + .85, XL, YG, 1, .8, max(0., 15 - 4.6 * i) if i < 4 else 0., CREAM, 2, reach=170, d=1.2)   # model first, then the learner: nearer every time
         if i8 >= 0:
             a, b = B8[i8], E8[i8]; u = t - a; k = win(t, a, b - .5, .35, .45)
-            if i8 == 0: bk = 1; q = k; bx, by = REST[0] + (XL + 30 * math.sin(t * 13) - REST[0]) * q, REST[1] + (YG + 40 + 22 * math.sin(t * 17) - REST[1]) * q
-            elif i8 == 1: bk = 2; q = k; bx, by = REST[0] + (XL - REST[0]) * q, REST[1] + (YG + 70 + 5 * math.sin(t * 5) - REST[1]) * q
+            if i8 == 0: bk = 1; q = k; bx, by = rs[0] + (XL + 30 * math.sin(t * 13) - rs[0]) * q, rs[1] + (YG + 40 + 22 * math.sin(t * 17) - rs[1]) * q
+            elif i8 == 1: bk = 2; q = k; bx, by = rs[0] + (XL - rs[0]) * q, rs[1] + (YG + 70 + 5 * math.sin(t * 5) - rs[1]) * q
             elif i8 == 2 and k > .01: [ring(o, XL, YG, 165 + 46 * j, .8 * k * (1 - .2 * j), 5, CORAL, -.7, .7, 11, t) for j in range(4)]; [ring(o, XL, YG, 165 + 46 * j, .8 * k * (1 - .2 * j), 5, CORAL, math.pi - .7, math.pi + .7, 11, t) for j in range(2)]
             elif i8 == 3 and k > .01: [ring(o, XL, YG, 160 + 260 * v, .85 * k * (1 - v) ** .5, 5, CORAL, -.62, .62) for j in range(9) for v in (((t * .55 + j / 9) % 1),)]; [ring(o, XL, YG, 160 + 110 * v, .85 * k * (1 - v) ** .5, 5, CORAL, math.pi - .62, math.pi + .62) for j in range(4) for v in (((t * .55 + j / 4) % 1),)]
             pulse(o, t, b - .55, XM, YG, -1, 1., 0., GOLD, 2, d=.9)
         c_ = win(t, c9, c9 + 2.6, .8, .9)
-        if c_ > 0 and i8 == 3 and t > c9: bk = 0; u = cl((t - c9 - .5) / 1.7); bx, by = REST[0] + (XL + 95 - 190 * u * u * (3 - 2 * u) - REST[0]) * c_, REST[1] + (YG + 20 - REST[1]) * c_ - 50 * math.sin(math.pi * c_)
+        if c_ > 0 and i8 == 3 and t > c9: bk = 0; u = cl((t - c9 - .5) / 1.7); bx, by = rs[0] + (XL + 95 - 190 * u * u * (3 - 2 * u) - rs[0]) * c_, rs[1] + (YG + 20 - rs[1]) * c_ - 50 * math.sin(math.pi * c_)
         if t > S["s09"]: cloth(o, bx, by, 0)
-        else: cloth(o, bx, by, bk if math.hypot(bx - REST[0], by - REST[1]) > 40 or bk == 0 else 0, CW if bk != 1 else 178)
+        else: cloth(o, bx, by, bk if math.hypot(bx - rs[0], by - rs[1]) > 40 or bk == 0 else 0, CW if bk != 1 else 178)
         if t > c9 + 2.2: v = ((t - c9 - 2.2) % 2.3); T_ = t - v; [pulse(o, t, T_, xx, YG, w_, .9, 0., GOLD, 2, reach=120, d=2.0) for xx, w_ in ((XM, -1), (XL, 1))] if T_ < T10 - 1.4 else None
         L.probe("stones", box=(XL - 135, YG - 150, XM + 135, YG + 150))
     # ---- 4. inside the stone
@@ -92,7 +92,7 @@ def setup(E):
     near = lambda t: max(win(t, n3, S["s04"] - .1, 1.3, 1.1), win(t, n4, gone, 1.3, 1.1))   # a neighbour is there
     def five(o, t, i, k, y0=470):
         """the five subjects, each does its own thing"""
-        x = X5[i]; u = max(0., t - I5[i] - .5); y = y0 + 30 * (1 - k); st = lambda j, w: ob("l2_five", FV[j], w, .78, .86); T_ = lambda j, xx, yy, h, kk=1., c=CREAM: text(o, j, xx, yy, h, c, kk)
+        x = X5[i]; u = max(0., t - I5[i] - .5); y = y0 + 30 * (1 - k); st = lambda j, w: lapis(w) if j == 4 else ob("l2_five", FV[j], w, .78, .86); T_ = lambda j, xx, yy, h, kk=1., c=CREAM: text(o, j, xx, yy, h, c, kk)
         I.glow(o, x, y, 210, GOLD, .20)
         if i == 0:   # two twins become one
             q = ez((u - .5) / 1.1); d = 78 * (1 - q); [(stamp(o, st(0, 128), x + s * d, y), q < .97 and T_(ba, x + s * d, y, 44, 1 - q)) for s in (1, -1)]; q > .5 and T_(baa, x, y, 84, ez((q - .6) / .4)); v = (u - 1.4) / .9; 0 < v < 1 and ring(o, x, y, 90 + 60 * v, .8 * (1 - v), 5)
@@ -104,7 +104,7 @@ def setup(E):
             for j in range(4):
                 th = a + j * math.pi / 2; w_ = .5 + .5 * math.cos(th - math.pi); px, py = x + 40 + 142 * math.cos(th), y + 142 * math.sin(th) * .95; I.glow(o, px, py, 34 + 26 * w_, GOLD, .75 * w_ * ez(u / .8)); I.put_e(o, px, py, 10 + 5 * w_, 10 + 5 * w_, (CREAM, GOLD, F((.62, .82, .60)), F((.62, .72, .95)))[j], .95 * ez(u / .8))
         else:   # long light, short light
-            b = st(4, 260); stamp(o, b, x, y - 62); stamp(o, ob("l2_five", FV[4], 130, .78, .86), x + 65, y + 72)
+            b = st(4, 260); stamp(o, b, x, y - 62); stamp(o, lapis(130), x + 65, y + 72)
             for yy, ln, d_, x1 in ((y - 62, 196, 2.2, x + 98), (y + 72, 86, .75, x + 108)): v = ((max(0., t - I5[4] - .5)) % 3.2) / d_; q = cl(v); f = 1 - ez((v * d_ - 2.5) / .4); xx = np.linspace(x1, x1 - ln * q, 24); q > .03 and f > .02 and I.line_(o, F(np.stack([xx, np.full(24, yy)], 1)), WD.CREAM, 13, .95 * f)
     def cave(o, t):
         inside(o, t, 1.02 + .02 * math.sin((t - T3) * .22)); q = near(t); out_ = ez((t - gone) / 1.) * (1 - ez((t - back) / 1.3)); x = IX - 200 * q - 1200 * out_; xn = 2150 - 910 * q
@@ -119,7 +119,7 @@ def setup(E):
         for i in range(5):
             k = win(t, I5[i], back - .6, .7, .5); fade(o, k, lambda c, d: five(c, t, i, 1., 450 + d), 30.); L.say(o, f"c{i}", X5[i], 780 + 24 * (1 - k), k, CREAM)
     # ---- 5. the roof: one string, three speeds; the case
-    ROW, X1, X0, NB, STOP = (320, 495, 670), 1160, 130, 13, 8; SP = (.62, .36, .19); LV = [at("s11", w) - .4 for w in ("التَّحْقِيقُ", "التَّدْوِيرُ", "الْحَدْرُ")]; stop_ = at("s12", "الْوُقُوفِ") - .3
+    ROW, X1, X0, NB, STOP = (300, 465, 630), 1160, 130, 13, 8; SP = (.62, .36, .19); LV = [at("s11", w) - .4 for w in ("التَّحْقِيقُ", "التَّدْوِيرُ", "الْحَدْرُ")]; stop_ = at("s12", "الْوُقُوفِ") - .3
     def beads(t, i, t0, hold=0.):
         """which beads are lit: one after the other, each by itself; at the star the light rests"""
         s = SP[i]; T_ = (NB + 2.6) * s + 1.1; v = ((t - t0) % T_) / s; lit = {}
@@ -192,7 +192,7 @@ def setup(E):
         for i in range(4): L.say(fg, f"e{i}", 1200, 285, win(t, B8[i], (B8[i + 1] if i < 3 else S["s09"]) - .4, .35, .35), F((.60, .66, 1.)), wipe=cl((t - B8[i]) / .7))
         z1, z2 = at("s09", "تَعَسُّفَ") - .5, at("s09", "طِبَاعِ") - .5; L.say(fg, "z1", 1200, 300, win(t, z1, z2 - .35, .4, .35), CREAM, wipe=cl((t - z1) / 1.3)); L.say(fg, "z2", 1200, 300, win(t, z2, T10 - .1, .4, .4), CREAM, wipe=cl((t - z2) / 1.6))
         q = at("s10", "الْفَاتِحَةِ") - .5; L.say(fg, "su", 615, 662, win(t, q, T11 - .1), CREAM, wipe=cl((t - q) / .9))
-        for i in range(3): k = win(t, LV[i] + .1, case0 - .1); L.say(fg, f"v{i}", 1520, ROW[i] - 54 * win(t, LV[i] + .5, (LV[i + 1] if i < 2 else case0) + .2, .5, .5), k, GOLD); L.say(fg, f"w{i}", 1520, ROW[i] + 54, win(t, LV[i] + .9, (LV[i + 1] if i < 2 else case0) - .1, .5, .4), CREAM)
+        for i in range(3): k = win(t, LV[i] + .1, case0 - .1); L.say(fg, f"v{i}", 1490, ROW[i] - 54 * win(t, LV[i] + .5, (LV[i + 1] if i < 2 else case0) + .2, .5, .5), k, GOLD); L.say(fg, f"w{i}", 1490, ROW[i] + 54, win(t, LV[i] + .9, (LV[i + 1] if i < 2 else case0) - .1, .5, .4), CREAM)
         q = at("s12", "تَجْوِيدُ") - .3; L.say(fg, "a1", 960, 125, win(t, q, S["s13"] - .1), CREAM, wipe=cl((t - q) / 1.8)); q = at("s12", "مَهْمَا") - .3; L.say(fg, "a2", 960, 262, win(t, q, S["s13"] - .1), GOLD, wipe=cl((t - q) / 1.3))
         L.think(fg, "s06", 772, t, 1370); [L.think(fg, st, 800, t, 1310) for st in ("s13", "s14")]
     L.over.append(over); L.answers("s06", [(1370, y, 330, 75) for y in (325, 487, 649)]); [L.answers(st, [(AN[0], y, 460, 80) for y in AN[3]]) for st in ("s13", "s14")]
@@ -221,6 +221,11 @@ def setup(E):
             for i, (b, a0, a1) in enumerate(((377, 200, 1160), (448, 180, 1180), (523, 160, 1200))): strand(c, y + (b - 351) * q, MX + (a0 - 680) * q, MX + (a1 - 680) * q, NB, beads(t, i, IN[3] + .3, h), 58 * q, (STOP,))
         fade(out, k, f, 24.)
     IN = [q - .15 for q in O]; closing(L, "s15", [(p.replace("،", "<q>،</q>"), q) for p, q in zip(st["points"], O)], [polished, spoken, speeds, cased], at("s15", "بَارَكَ") - .3, at("s15", "أَحْسَنْتَ")); return _quieter(L)
+def lapis(w):
+    """the bar of the madd, painted rose, in lapis blue: rose is near the coral of the mistakes"""
+    if ("lapis", w) not in _c:
+        a = ob("l2_five", (946, 495, 367, 186), w, .78, .86).copy(); al = np.maximum(a[..., 3:], 1e-3); h = cv2.cvtColor(np.clip(a[..., :3] / al, 0, 1), cv2.COLOR_BGR2HSV); h[..., 0] = 214; h[..., 1] = np.clip(h[..., 1] * 1.3 + .1, 0, .6); a[..., :3] = cv2.cvtColor(h, cv2.COLOR_HSV2BGR) * al; _c["lapis", w] = a
+    return _c["lapis", w]
 def clear(fn):
     """what fn paints, with its holes: painted once on black and once on white"""
     a, b = np.zeros((H, W, 3), F), np.ones((H, W, 3), F); fn(a); fn(b); return np.dstack([a, np.clip(1 - (b - a).mean(2), 0, 1)]).astype(F)

@@ -57,8 +57,8 @@ def street(o, t, u, shop=None, moon=1., inner=1.):
     """the way in: u 0 = the whole street, 1 = inside the shop. shop(out) paints the things of the shop at scale 1"""
     z = math.exp(math.log(5.) * u); q = math.exp(math.log(.44) * (1 - u) ** 1.0) if u < 1 else 1.
     lay(o, "l2b_sky"); stars(o, t); moon > .01 and crescent(o, 1500 + 500 * u, 190 - 160 * u, 62, moon); lay(o, "l2b_city", 1 + .5 * u, 960, 760, 0, -190 - 120 * u)
-    r = np.zeros((H, W, 3), F); room(r, t, moon=inner); shop and shop(r)
-    r = cv2.copyMakeBorder(r, 0, 0, 0, 700, cv2.BORDER_REFLECT_101); m = F([[q, 0, (960 - SX * q) * (1 - u) ** 1.3], [0, q, (892 - 1080 * q) * (1 - u) ** 1.3]]); s = cv2.warpAffine(r, m, (W, H), flags=cv2.INTER_AREA if q < .7 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+    r = np.zeros((H, W, 3), F); room(r, t, moon=inner); wide = cv2.copyMakeBorder(r, 0, 0, 0, 700, cv2.BORDER_REFLECT_101); shop and shop(r); wide[:, :W] = r; r = wide
+    m = F([[q, 0, (960 - SX * q) * (1 - u) ** 1.3], [0, q, (892 - 1080 * q) * (1 - u) ** 1.3]]); s = cv2.warpAffine(r, m, (W, H), flags=cv2.INTER_AREA if q < .7 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
     a, b = cv2.warpAffine(np.ones((H, W), F), F([[z, 0, 960 * (1 - z)], [0, z, 720 * (1 - z)]]), (W, H)), None; h = np.zeros((H, W), F); f = at(z, 960, 720); x0, y0 = f(690, 470); x1, y1 = f(1232, 900); cv2.rectangle(h, (int(x0), int(y0)), (int(x1), int(y1)), 1., -1); o[:] = o * (1 - h[..., None]) + s * h[..., None]
     lay(o, "l2b_street", z, 960, 720)
     if u < .9: [I.glow(o, *f(x, 690), 150 * z, GOLD, .12) for x in (576, 1342)]
@@ -90,7 +90,7 @@ def plate(o, x, y, w, h, kind=0):
     """the plaque of an answer: 0 normal, 1 right, 2 wrong; the ends keep their shape, only the middle is stretched"""
     k = ("plate", w, h, kind)
     if k not in _c:
-        b = ((353, 63, 694, 173), (353, 307, 694, 173), (353, 552, 694, 172))[kind]; a = matte(pic(E, "l2_plate", b, b[2], None, 1.), .85, (.9, .80, .72)[kind]); q = h / a.shape[0]; a = cv2.resize(a, None, fx=q, fy=q, interpolation=cv2.INTER_AREA); e = int(90 * q); m = cv2.resize(a[:, e:-e], (w - 2 * e, a.shape[0]), interpolation=cv2.INTER_LINEAR); _c[k] = np.hstack([a[:, :e], m, a[:, -e:]]).astype(F)
+        b = ((353, 63, 694, 173), (353, 307, 694, 173), (353, 552, 694, 172))[kind]; a = matte(pic(E, "l2_plate", b, b[2], None, 1.), .85, (.9, 1.06, .72)[kind]); q = h / a.shape[0]; a = cv2.resize(a, None, fx=q, fy=q, interpolation=cv2.INTER_AREA); e = int(90 * q); m = cv2.resize(a[:, e:-e], (w - 2 * e, a.shape[0]), interpolation=cv2.INTER_LINEAR); _c[k] = np.hstack([a[:, :e], m, a[:, -e:]]).astype(F)
     stamp(o, _c[k], x, y)
 def gem(o, x, y, w, cut=None, k=1., jim="jim", col=GOLD):
     """the stone; cut 0..1 = how far it has been polished, from the right. The letter in it never changes"""
