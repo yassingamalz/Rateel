@@ -44,6 +44,7 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 - A recited word rises 12 px when it is lit: a verse near the top needs that margin (U5.L2).
 - A short silence can be **inside** a word: in «بَأۡسٗا» hamza and sin are .37 s almost mute and look like a pause on the energy; the spectrogram shows the breath of the sin. Whisper may still write the whole word when its beginning is cut: energy, spectrogram and transcription together (U5.L5).
 - The same at the **end**: .2-.35 s of silence can be the closing of a letter (ط ق ت ب), not a pause. Transcribe the cut alone and compare it with the words written on the screen (U5.L4: 68:1 stopped inside «يَسۡطُرُونَ»).
+- Transcribe the cut as it will be heard, with its fade and a little silence before: a dry cut makes whisper add a letter («لأن»). It cannot write the meem of an iqlab («بُورِكَ» after «أَنۢ»): there the ear decides (U5.L2).
 
 ## 3. Voice (Google)
 - `tools/tts_whole.py script.json --model=gemini-2.5-pro-preview-tts --parts=2`: whole lesson in 2 requests. Limit: **50 requests a day for the whole key**, open again at 08:00 UTC; every session draws from the same 50, so the coordinator gives the turns.
