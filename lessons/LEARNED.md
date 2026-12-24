@@ -37,6 +37,7 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 - A doubled letter has a silence inside the word (the ت of «رَتِّلِ»: .35 s): that silence is not the limit of a word.
 - An example in which he does not stop: look for another aya with the same words and a real pause (U5.L2: 5:43 in place of 2:27).
 - Check the **end** too: it goes on until the sound is about 30 dB under its loudest; whisper closes the last word too early (U5.L7: .3 s of the final ta of 81:2 were missing).
+- Choosing an example: look first for a **short aya** that holds the rule (it is recited and shown whole, and the rule of the beginning is kept by itself), and first of all in the book (U5.L3, U5.L7).
 
 ## 3. Voice (Google)
 - `tools/tts_whole.py script.json --model=gemini-2.5-pro-preview-tts --parts=2`: whole lesson in 2 requests. Limit: **50 requests a day for the whole key**, open again at 08:00 UTC; every session draws from the same 50, so the coordinator gives the turns.
@@ -60,6 +61,8 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 - An arc between two joined letters goes from edge to edge, not from centre to centre: it would be a V (U5.L7).
 - A sign goes out when the voice says «إلا» (the exception), or it stays lit on the wrong letter (U5.L7).
 - `Track` with a source track: if the source is changing at that second the old text flashes back; an empty source stops the program, and inside a `Pool` it hangs without an error: check all the keys at the start (U5.L7).
+- A sign under the letters should not be an object (flames, drops): the owner finds them not suited (U5.L3).
+- What enters from outside must really start outside the screen: the Mushaf came up from a point already visible and jumped (U5.L3).
 
 ## 6. Checks before the owner sees a video
 Number of frames; no jump between two frames (compare each with the one before: things that appear in one frame are flashes); no silence; peak under -1.5 dB; one frame a second looked at; `check_gaps.py` every .5 s; every camera move in strips.
