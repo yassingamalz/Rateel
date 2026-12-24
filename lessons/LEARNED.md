@@ -52,6 +52,7 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 - There is also a monthly cap on the money, which only the owner can raise. The message 429 says which of the two it is.
 - 3.1 flash: sometimes refuses an ordinary lesson (SAFETY), and its د is heard as ض. Not used.
 - After every voice: each piece transcribed alone and compared with the text; light cleaning, the same for all (`afftdn=nr=8:nf=-45`).
+- Whisper writes sometimes «ض» in «إدغام» also with the pro voice, and changes its answer with the length of the audio: a weak sign, not enough to refuse a voice; the ear of the owner decides (U5.L5).
 - `faster_whisper` wants the sound as an array (decoded with ffmpeg), not the path of the file.
 - `align.py` can skip words that are repeated: compare the number of words with the text; transcribing that piece alone finds them (U5.L1).
 
