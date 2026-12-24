@@ -5,8 +5,8 @@ import subprocess, re
 ez = WO.ez; cl = lambda x: min(1., max(0., x)); win = lambda t, a, b, d0=.5, d1=.45: ez((t - a) / d0) * (1 - ez((t - b) / d1))
 AL = json.load(open("align.json")); bare = lambda w: re.sub("[\u064b-\u0652]", "", w)
 # ---- the clock. Every island has its own sentence: its name and its little event come when they are said
-# the verse is recited whole, from its first word (owner); the clock starts OFF seconds before 0
-R0, RA, RB = 2.3, 2.93, 7.35; T0 = {}; END = {}; OFF = 2.8; AU = [(R0 - RA, "audio/husary-073004.mp3", "voice", (0, RB))]; R1 = R0 + RB - RA
+# only «wa-rattili l-qur'ana tartila» (owner), from the very beginning of its first letter: 2.03 s, read on the spectrogram; the clock starts OFF seconds before 0
+R0, RA, RB = 1.4, 2.03, 7.35; T0 = {}; END = {}; OFF = 2.4; AU = [(R0, "audio/husary-073004.mp3", "voice", (RA, RB))]; R1 = R0 + RB - RA
 def nar(s, t): T0[s] = t; AU.append((t, f"audio/orus-{s}-n.wav", "voice", None)); END[s] = t + AL[f"orus-{s}-n"]["dur"]; return END[s]
 def at(s, w, d=0.): return T0[s] + d + next(a for v, a, b in AL[f"orus-{s}-n"]["words"] if bare(v) == w)
 e_ = nar("s02", R1 + 1.6); LOGO = at("s02", "رتل", .1); FLY = at("s02", "هنا", -.1); LAND = at("s02", "نتعلم", .35)
@@ -59,13 +59,13 @@ def emblem(o, x, y, s, a=1., up=1., word=1.):
         r = int(min(h - 1, max(0, front + 6))); on_ = g[r] > .5; e = np.flatnonzero(np.diff(np.r_[0, on_.astype(int), 0])); [glow(o, x0 + (b + c) / 2, y0 + r, 62, CREAM, .75 * a) for b, c in zip(e[::2], e[1::2])]
     if word > 0: al = (cv2.resize(LW, (w, h), interpolation=cv2.INTER_AREA) * a * word)[..., None]; WO.put(o, np.dstack([al * LWC, al]).astype(F), x0, y0)
 # ---- the opening: the moon in the water; the words of the verse come up when they are recited
-SAY = [(0, .42), (.42, .74), (.74, 1.98), (2.0, 3.74), (3.8, 5.34), (5.38, 7.15)]   # the six words in the recording (energy and whisper)
+SAY = [(2.03, 3.74), (3.8, 5.34), (5.38, 7.15)]   # the three words in the recording (energy and whisper)
 v_ = cv2.imread("txt/vv.png", -1).astype(F) / 255; ys_, xs_ = np.where(v_[..., 3] > .2); v_ = v_[ys_.min():ys_.max() + 1, xs_.min():xs_.max() + 1]
-KC = F([(1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 1, 0), (0, 1, 1), (1, 0, 1)])[:, ::-1]; lab = ((v_[..., None, :3] - KC) ** 2).sum(-1).argmin(-1)   # every word was drawn in a colour of its own, only to know which ink is whose
-half = lambda m: cv2.resize(m, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA); WS = [half(v_[..., 3] * (lab == k)) for k in range(6)]; A3 = half(v_[..., 3]); VH, VW = A3.shape; VX, VY = 960 - VW / 2, 565 - VH / 2; SPAN = [(np.where((m > .3).any(0))[0].min(), np.where((m > .3).any(0))[0].max() + 1) for m in WS]
+KC = F([(1, 0, 0), (0, 1, 0), (0, 0, 1)])[:, ::-1]; lab = ((v_[..., None, :3] - KC) ** 2).sum(-1).argmin(-1)   # every word was drawn in a colour of its own, only to know which ink is whose
+half = lambda m: cv2.resize(m, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA); WS = [half(v_[..., 3] * (lab == k)) for k in range(3)]; A3 = half(v_[..., 3]); VH, VW = A3.shape; VX, VY = 960 - VW / 2, 565 - VH / 2; SPAN = [(np.where((m > .3).any(0))[0].min(), np.where((m > .3).any(0))[0].max() + 1) for m in WS]
 from morph import Morph
 def full(m, x, y): o_ = np.zeros((H, W), F); WO_ = np.dstack([m] * 4).astype(F); q = np.zeros((H, W, 3), F); WO.put(q, WO_, x, y); return q[..., 0]
-waw, word = split(WS[3]); FR = full(np.clip(A3 - word, 0, 1), VX, VY); WD0 = full(word, VX, VY)
+waw, word = split(WS[0]); FR = full(np.clip(A3 - word, 0, 1), VX, VY); WD0 = full(word, VX, VY)
 def shot(up, w):
     q = np.zeros((H, W, 3), F); k = LS; g_ = cv2.resize(LG if not w else LW, None, fx=k, fy=k, interpolation=cv2.INTER_AREA); return full(g_, LX - g_.shape[1] / 2, LY - (YB + YT) / 2 * k)
 MF, MW = Morph(FR, shot(1, 0), 4200, "frame"), Morph(WD0, shot(1, 1), 1500, "word")
@@ -77,12 +77,12 @@ def moon(o, t, a):
 def opening(o, t):
     k = 1 - ez((t - FLY) / 1.4)
     if k < .01: return
-    o *= 1 - .50 * k * np.exp(-((WO.X[None] - 960) / 900) ** 4 - ((WO.Y - 560) / 420) ** 4)[..., None]; moon(o, t + OFF, ez((t + OFF) / 1.2) * (1 - ez((t - M0) / 1.)))
-    v = t + OFF
+    o *= 1 - .50 * k * np.exp(-((WO.X[None] - 960) / 900) ** 4 - ((WO.Y - 560) / 420) ** 4)[..., None]; moon(o, t + .8, ez((t + OFF) / 1.2) * (1 - ez((t - M0) / 1.)))
+    v = t + .8   # before the drop: a quiet second and a half, only nature (owner)
     if .55 < v < 1.3: u = (v - .55) / .72; y = 330 + 250 * u * u; glow(o, 960, y, 60, CREAM, .9); put_e(o, 960, y, 7, 11, CREAM)   # a drop of light: the sea wakes up
     for j in range(4):
         u = (v - 1.27 - .28 * j) / 2.6
-        if 0 < u < 1: I.ring(o, 960, 585, 50 + 330 * u, 20 + 120 * u, GOLD, .55 * (1 - u) ** 1.5, 3)
+        if 0 < u < 1: I.ring(o, 960, 585, 50 + 230 * u, 20 + 80 * u, GOLD, .55 * (1 - u) ** 1.5, 3)
     f = t - R0 + RA
     if t < M0:
         for (b, e), (xa, xb), m_ in zip(SAY, SPAN, WS):

@@ -18,7 +18,7 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 | Logo | the real one of the app (`app_flutter/assets/ui/splash/emblem.webp`) | 24 Dec, intro |
 | Things that change | they really flow into the new thing (`U0.L0-intro/morph.py`); never vanish and come back | 24 Dec, intro |
 | Voice | Orus of `gemini-2.5-pro-preview-tts` for everything: "piu' autentica, con un po' di rumore"; one timbre in a lesson; what is heard and what is shown go together | 24 Dec |
-| **Recitation** | **starts from the beginning of the aya**, and is shown whole; never in the middle of a word or of a phrase | 24 Dec, intro |
+| **Recitation** | **only the words that are needed**, beginning at the very first letter of the first word shown, never inside a word; words that come before are not added only to reach the beginning of the aya (intro: only «وَرَتِّلِ ٱلۡقُرۡءَانَ تَرۡتِيلًا»); 1-2 s of quiet nature before it | 24 Dec, intro |
 | Recitation, end | goes on to a real pause of the reciter; the words on screen do not change (exception decided for 18:2 in U5.L5) | 23 Dec |
 | Sounds | few bells and soft; birds are heard; nature first | 24 Dec, intro |
 | Examples | one right after each rule, recited by al-Husary | 24 Dec, U5.L2 |
@@ -32,7 +32,7 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 | Arabic | no «!»; Qur'an text only from quran.com; «الإِقْلَابُ», never «القلب» | standing |
 
 ## 2. Recitation: how to cut it
-- Listen to where the aya begins and start there. If the aya is long, start at a real pause of the reciter (silence of about .4 s or more on the energy), never at the first word shown if he is in the middle of a breath.
+- Best: a short whole aya, or a phrase after a real pause of the reciter. If the phrase wanted is inside a breath, cut exactly at its first letter, read on the spectrogram (in the intro the و begins at 2.03 s, where the ه of «عليه» ends), fade in .04 s, and transcribe the cut alone. Do not add the words before it: the owner refused that (24 Dec, intro).
 - Whisper alone is wrong by up to .8 s on recitation. Take the word limits from the energy of the sound (steps of .05 s), then **transcribe the cut alone**: in the intro the old cut gave «تل القرآن» instead of «ورتل القرآن», and nobody had checked.
 - A doubled letter has a silence inside the word (the ت of «رَتِّلِ»: .35 s): that silence is not the limit of a word.
 - An example in which he does not stop: look for another aya with the same words and a real pause (U5.L2: 5:43 in place of 2:27).
