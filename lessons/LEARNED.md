@@ -38,6 +38,7 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 - An example in which he does not stop: look for another aya with the same words and a real pause (U5.L2: 5:43 in place of 2:27).
 - Check the **end** too: it goes on until the sound is about 30 dB under its loudest; whisper closes the last word too early (U5.L7: .3 s of the final ta of 81:2 were missing).
 - Choosing an example: look first for a **short aya** that holds the rule (it is recited and shown whole, and the rule of the beginning is kept by itself), and first of all in the book (U5.L3, U5.L7).
+- The limits of a ghunna are read on the spectrogram: in the doubled noon and meem the harmonics stay straight and even and the band of the vowel goes out; whisper does not give them (U5.L1).
 
 ## 3. Voice (Google)
 - `tools/tts_whole.py script.json --model=gemini-2.5-pro-preview-tts --parts=2`: whole lesson in 2 requests. Limit: **50 requests a day for the whole key**, open again at 08:00 UTC; every session draws from the same 50, so the coordinator gives the turns.
@@ -45,6 +46,7 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 - 3.1 flash: sometimes refuses an ordinary lesson (SAFETY), and its د is heard as ض. Not used.
 - After every voice: each piece transcribed alone and compared with the text; light cleaning, the same for all (`afftdn=nr=8:nf=-45`).
 - `faster_whisper` wants the sound as an array (decoded with ffmpeg), not the path of the file.
+- `align.py` can skip words that are repeated: compare the number of words with the text; transcribing that piece alone finds them (U5.L1).
 
 ## 4. Sounds
 - `engine/audio/birds.wav` (45 s, loops) and `bird.wav`: National Park Service, Yellowstone sound library, public domain ("credit the National Park Service where appropriate"), cleaned.
@@ -63,6 +65,9 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 - `Track` with a source track: if the source is changing at that second the old text flashes back; an empty source stops the program, and inside a `Pool` it hangs without an error: check all the keys at the start (U5.L7).
 - A sign under the letters should not be an object (flames, drops): the owner finds them not suited (U5.L3).
 - What enters from outside must really start outside the screen: the Mushaf came up from a point already visible and jumped (U5.L3).
+- Letters that join: first bring one onto the other, then change them; changed from far away they stretch and cross (U5.L1).
+- Texts and drawings that do not belong to the place leave **before** the camera moves, or the trees pass in front of them; `check_gaps` does not see it (U5.L1).
+- `L.quiet` at .4-.5 is seen as a dark box: .2-.32 and wider (U5.L1).
 
 ## 6. Checks before the owner sees a video
 Number of frames; no jump between two frames (compare each with the one before: things that appear in one frame are flashes); no silence; peak under -1.5 dB; one frame a second looked at; `check_gaps.py` every .5 s; every camera move in strips.
