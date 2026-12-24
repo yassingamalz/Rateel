@@ -39,11 +39,6 @@ def pool(out, x, y, r, k=1., hot=0., bad=0.):
 def glow(out, x, y, r, k):
     x0, y0, x1, y1 = [int(v) for v in (max(0, x - r * 2), max(0, y - r * 2), min(W, x + r * 2), min(H, y + r * 2))]
     if x1 > x0 and y1 > y0 and k > .01: WD.lit_(out[y0:y1, x0:x1], k * np.exp(-((WD.X[None, x0:x1] - x) ** 2 + (WD.Y[y0:y1] - y) ** 2) / r ** 2))
-def flame(out, x, y, h, k=1., t=0.):
-    """one rising of the voice: a small flame that stands at y"""
-    if k <= .01: return
-    s = h * (.35 + .65 * k); a = np.linspace(0, 2 * np.pi, 60); f = lambda q: np.stack([x + q * s * .30 * np.sin(a) * (1 - .55 * np.cos(a / 2) ** 6) + q * s * .05 * math.sin(t * 5 + x) * np.clip(np.cos(a), 0, 1), y - q * s * (.42 + .42 * np.cos(a) + .16 * np.cos(a / 2) ** 40 * 0 + .22 * np.exp(-(np.minimum(a, 2 * np.pi - a) / .42) ** 2))], 1)
-    poly(out, f(1.), BRONZE, k); poly(out, f(.78), GOLD, k); poly(out, f(.42), CREAM, k)
 def puff(out, x, y, w, col, edge, k=1., e=7):
     """a flat cloud of the same family as those of the sky, larger: three rounded bars"""
     for c, g in ((edge, e), (col, 0)):
