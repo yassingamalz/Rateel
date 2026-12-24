@@ -19,6 +19,6 @@ Testo coranico solo da quran.com. Niente critic e niente pull request senza il m
 - **U5.L1 to U5.L5, U5.L7** paused (sessions in `AGENTS-PLAN.md`): they use objects drawn by code; list in the `NOTES.md` of each.
 
 ## To do before the next video is rendered
-1. (done with U0.L2) Engine: the paths on the islands are one continuous way.
+1. Engine: the paths on the islands are one continuous way (done with U0.L2); still to do: the check of the joints in `places.py` (`docs/flutter/BACKLOG.md`).
 2. Entrance of unit 0 with the painted objects (`engine/img/u0fort.png`, `u0door.png`, `engine/unit.py`); its voice text (`U0.L0-intro/unit/U0.md`) is still to be confirmed.
 3. (done with U0.L2, but for `_quieter`: copy it from the end of `U0.L2-ma-huwa-at-tajwid/lesson.py`) Shared now: `engine/recap.py` (closing), `tools/mark.sh` (small emblem, file under 50 MB), `tools/stops.py` (voice at the stops).
