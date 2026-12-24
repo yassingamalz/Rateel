@@ -229,7 +229,7 @@ class Stage:
         W_ = s.world; s.focus = FO.Focus([(a, b) for a, b, *_ in W_.moves[1:]], s.heroes)
         if sounds:
             def bed(f, v, a, b):
-                while a < b - 1: d = min(40, b - a); s.AU.append((a, f"audio/{f}.wav", v, (0, d))); a += d
+                while a < b - 1: d = min(40, b - a); s.AU.append((a, f"audio/{f}.wav", v, (0, min(d + .12, b - a)))); a += d
             for q, n in zip(W_.stops, W_.stops[1:] + [None]): bed("water" if q["kind"] == "sea" else "night", "1.0" if q["kind"] == "sea" else "1.6", q["t0"] + .3 * (q["t0"] > 0), n["t0"] + .6 if n else s.t - .2); q["kind"] != "sea" and bed("birds", "0.45", q["t0"] + .3 * (q["t0"] > 0), n["t0"] + .6 if n else s.t - .2)   # real birds, soft (owner, 2026-12-24)
             for k in s.M: k[1] > 0 and s.sound(k[0], "swish", "0.3")
             for t0, *_ in W_.moves[1:]: s.sound(t0 + .1, "swish", "0.5")
