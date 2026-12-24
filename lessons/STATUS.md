@@ -10,7 +10,7 @@ Stati: ⬜ da fare · 🖼️ immagini da approvare · 🎬 in lavorazione · �
 |---|---|---|---|---|
 | 00 | U0.L0 | Intro del corso | ✅ fatto (versione 7, 1:46) | [video](https://drive.google.com/file/d/1f4fl_NpShw5bL6tCox8aPLf3u-sXhKB2/view) |
 | | **U0** | **الْمُقَدِّمَاتُ** | 🖼️ ingresso con le isolette: immagini da approvare | |
-| 01 | U0.L1 | الْقُرْآنُ الْكَرِيمُ | 🎬 due correzioni chieste, nuovo video in lavorazione nella sua chat | |
+| 01 | U0.L1 | الْقُرْآنُ الْكَرِيمُ | 👀 video corretto da vedere nella sua chat; copertina scelta, testi pronti | |
 | 02 | U0.L2 | مَا هُوَ عِلْمُ التَّجْوِيدِ؟ | 🖼️ storia ed elementi da confermare | |
 | 03 | U0.L3 | حُكْمُ التَّجْوِيدِ | ⬜ da fare | |
 | 04 | U0.L4 | التَّعَوُّذُ | ⬜ da fare | |
