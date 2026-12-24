@@ -10,7 +10,7 @@ def setup(E):
     def lab(key, html, size): L.label(key, html, size); L.sizes[key] = size
     X = House(L); go = X.go; win = lambda t, a, b, d0=.6, d1=.5: ez((t - a) / d0) * (1 - ez((t - b) / d1))
     # ---------------------------------------------------------------- 1. the clock (recitations: al-Husary, cut from the recording; the voice goes on to the end of his phrase)
-    L.nar("s01", 3.4, .9); L.nar("s02", .9, 1.6); L.nar("s03", .6, 1.4); L.nar("s04", 1., 1.4)
+    D = 3.7; L.nar("s01", D + .5, .9); L.nar("s02", .9, 1.6); L.nar("s03", .6, 1.4); L.nar("s04", 1., 1.4)
     L.nar("s05", 1.4, 1.2); r5 = L.recite("s05", "092005", .55, 6.88, .8); L.nar("s06", .9, 1.2); r6 = L.recite("s06", "013007", 25.60, 31.20, .7)
     q7 = L.quiz("s07"); L.nar("s08", 1.2, 1.2); L.nar("s09", 1.3, 1.2); r9 = L.recite("s09", "017051", 27.30, 38.35, .7)
     L.nar("s10", 1.2, 1.6); L.nar("s11", 1.2, 1.2); r11 = L.recite("s11", "079012", 2.75, 8.30, .8); q12 = L.quiz("s12"); L.nar("s13", 1.3, 1.4); L.nar("s14", 1.4, 1.4); L.nar("s15", 1.2, 4.2)
@@ -32,7 +32,8 @@ def setup(E):
     def clouds(fg, t):
         k = ez((t - u) / 2.6)
         if t < u + 3:
-            c, e = hx("#2C7A5B"), hx("#3E9470"); puff(fg, 1010 + 1150 * k + 10 * math.sin(t * .5), 360, 520, c, e); puff(fg, 850 - 1050 * k - 8 * math.sin(t * .6), 285, 400, hx("#236A4E"), hx("#358563"))
+            c, e, q = hx("#2C7A5B"), hx("#3E9470"), 1 - ez((t - D + .3) / 2.4) + k   # after the map the clouds come over the moon, one from each side; they go back the same way
+            puff(fg, 1010 + 1150 * q + 10 * math.sin(t * .5), 360, 520, c, e); puff(fg, 850 - 1050 * q - 8 * math.sin(t * .6), 285, 400, hx("#236A4E"), hx("#358563"))
         if tb - .2 < t < te + 1.6:   # s10: the same cloud, now over the noon
             q = ez((t - tb) / 1.) * (1 - ez((t - te) / 1.3)); x = NC[0] + 900 * (1 - ez((t - tb) / 1.)) + 1050 * ez((t - te) / 1.3)
             puff(fg, x, 520, 480, hx("#1B4635"), CORAL, 1., 7)
@@ -173,12 +174,9 @@ def setup(E):
         X.word(fg, "d5", 800, 752, 180, GOLD, win(t, g13, e13 - .2));
         X.word(fg, "c14", 960, 985, 92, CREAM, win(t, at("s14", "زِيَادَةً"), e14 - .3))
     L.behind.append(behind); L.over.append(over)
-    # ---------------------------------------------------------------- the sounds: night and birds (engine), a breath of air for what passes; no bells for the lamps (owner, 2026-12-24). Never over the recitation
-    [L.sound(q, "swish", v) for q, v in ((u, "0.4"), (p0, "0.3"), (k1, "0.25"), (tb, "0.4"), (te, "0.35"), (a14, "0.35"), (z14, "0.3"))]
-    fin = L.finish
-    def finish(*a):   # the night goes on without a gap: each piece runs a little into the next
-        r = fin(*a); r[5][:] = [(t, f, v, (c[0], c[1] + .1) if ("night" in f or "birds" in f) and c[1] == 40 else c) for t, f, v, c in r[5]]; return r
-    L.finish = finish
+    # ---------------------------------------------------------------- the sounds: night and birds (engine); a small flame for every lamp that is lit, air for the clouds, the page of the Mushaf; no bells (owner, 2026-12-24). Never over the recitation
+    sfx = lambda t, f, v: L.AU.append((t, f"audio/sfx/{f}.wav", v, None)); [sfx(t, "flame", "0.40") for t in [b2] + [at("s03", w) - .3 for w in ("الْهَمْزَةُ", "وَالْهَاءُ", "وَالْعَيْنُ", "وَالْحَاءُ", "وَالْغَيْنُ", "وَالْخَاءُ")] + [at(q, w) - .3 for q, w in (("s05", "هَمْزَةٌ"), ("s06", "هَاءٌ"), ("s09", "غَيْنٌ"), ("s11", "خَاءٌ"))] + ws]
+    [sfx(t, f, v) for t, f, v in ((D, "air", "0.30"), (u, "air", "0.45"), (tb, "air", "0.45"), (te, "air", "0.40"), (p0, "page", "0.45"), (p1 - .1, "page", "0.35"))]; [L.sound(q, "swish", v) for q, v in ((k1, "0.25"), (a14, "0.35"), (z14, "0.3"))]
     # ---------------------------------------------------------------- the closing: the house lit under the moon
     L.YS = (98, 216, 334, 452); L.closing("s15", [("الإِظْهَارُ: إِخْرَاجُ كُلِّ حَرْفٍ مِنْ مَخْرَجِهِ", at("s15", "أَوَّلًا")), ("أَحْرُفُهُ أَحْرُفُ الْحَلْقِ السِّتَّةُ", at("s15", "ثَانِيًا")), ("عَلَامَتُهُ: رَأْسُ الْخَاءِ<q>،</q> وَتَرَاكُبُ الْحَرَكَتَيْنِ", at("s15", "ثَالِثًا")), ("الْغُنَّةُ فِيهِ نَاقِصَةٌ", at("s15", "رَابِعًا"))], at("s15", "بَارَكَ") - .3, praise=at("s15", "أَحْسَنْتَ"))
     for t0, st in ((S["s05"] - .2, "s05"), (S["s06"] - .1, "s06"), (S["s07"] - .2, "s07"), (S["s10"] - .2, "s10"), (S["s12"] - .2, "s12")): B.append((t0, 1.2, None, L.MM))
@@ -193,7 +191,8 @@ def setup(E):
         d = X.view(t)[0]
         if d > 4.2: front(out, t)
         elif d > 3.2: a = out.copy(); front(out, t); q = ez(d - 3.2); out[:] = a * (1 - q) + out * q
-    W_.background, W_.front = background, leaves; return L
+    W_.background, W_.front = background, leaves
+    from opening import opening; assert abs(opening(L, E, 5) - D) < .01; return L   # the map of the islands: the light goes to the island of the noon and becomes the moon
 
 def HS_hours(n):
     import places; return dict(places.HOURS[n])
