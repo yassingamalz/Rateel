@@ -20,7 +20,7 @@ do not run 6 renders on one machine.
 4. Push to `lessons`. Only then start the workers.
 
 ## Phase 1: a wave of 6, up to the pictures
-Wave 1: **U5.L1, U5.L2, U5.L3, U5.L4, U5.L5, U5.L7** (city, garden, lake, sea and hall are already drawn). Wave 2: U5.L8-U5.L12 and U6.L1. Then unit by unit, in the order the owner prefers.
+Wave 1: **U5.L1, U5.L2, U5.L3, U5.L4, U5.L5, U5.L7** (city, garden, lake, sea and hall are already drawn). **From 2026-12-23 the order is the order of the course** (owner: start from the first lesson, to upload in order): introduction (`U0.L0-intro/PLAN.md`), U0.L1-U0.L5, then U1 and so on. Wave 1 (U5) is finished first, as it is already started.
 
 Each worker, on its branch `lesson/<code>-<slug>` made from `lessons`, only inside `lessons/<code>-<slug>/`:
 1. Check the script against the book (`curriculum/sources/`) and quran.com. Correct slips of writing; a doubt about a rule goes to the owner, never decided alone. No «!».
