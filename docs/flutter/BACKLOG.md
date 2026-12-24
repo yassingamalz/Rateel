@@ -482,4 +482,5 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [x] **YouTube, U0.L0 on سراج الأحاديث**: public since 2026-12-24 (https://youtu.be/21TSRR0CUjQ, `lessons/youtube.json`), first comment written by the session.
 - [ ] YouTube, U0.L0: the owner pins the first comment by hand (no API for it).
 - [ ] YouTube, U0.L1: upload, only when the owner asks.
-- [ ] **YouTube Shorts from the lessons** (owner, 2026-12-24: needed for more views on the channel): format, number and first subjects to be decided with the owner on a questions page (`lessons/tools/questions-page/`); samples before any batch.
+- [ ] **YouTube Shorts from the lessons** (owner, 2026-12-24: needed for more views on the channel): **studied in a separate chat** (owner, 2026-12-24). Claude's proposal to start from, not confirmed: one idea in 20-40 s, made vertical (9:16) and not cut from the lesson, 3 samples first (one from the intro, two from U0.L1), each one leading to its full lesson.
+- [ ] **Study: name and look of the YouTube channel closer to the app** (owner, 2026-12-24: to keep in mind, not now): new name, handle, picture, banner and style near «رَتِّلْ»; weigh what the channel already has (about 3,290 subscribers, 145 videos, mostly recitations). Until then everything stays as it is.
