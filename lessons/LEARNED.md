@@ -149,3 +149,9 @@ Asked by the owner against copies («piuttosto di avere la luna alla fine, avere
 - **A small emblem at half strength at the top left** (84 px, from the end of the opening to the closing), burned in when the final file is made: `U0.L1-al-quran/mark.sh <from s> <to s>`, after `assemble`. No word and no object may stand in that corner (x < 140, y < 130): check a frame every 2 s.
 - A copy cannot be prevented, only made of little use: publish first, keep the sources; YouTube finds copies by itself after the first removal request that it accepts.
 - Last steps of a lesson: `assemble` → `mark.sh` → checks → the owner confirms → Drive (video, cover, texts; same size in bytes) → `STATUS.md`, `START.md` → merge into `lessons`.
+
+## Backgrounds: painted, from lesson 2 on (owner's remark 2026-12-24; way of doing it proposed by Claude, to confirm on the lesson 2 sheet)
+The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked: buildings, trees, reciter and objects are painted pictures; **sky, clouds, hills, ground, the walls of the hall and the map are drawn by code** (`engine/world.py`, `engine/places.py`, `land.py`), and so look flatter than the objects on them. U0.L1 is confirmed and stays as it is.
+- Every place of a new lesson has a painted background: a room = one wide picture with the window as a hole (as `engine/img/l2_room.png`); outdoors = separate layers (sky, far hills, near ground), wider than the frame, so that the camera can still move with depth.
+- By code only: words, light, threads, stars that twinkle, moving water. Same dark matte teal as the intro, with a calm area where the words go; no text in the pictures.
+- Before the video: one real frame per place next to a frame of the intro, shown to the owner. Painted layers that turn out well go into the engine for the next lessons; the lesson still changes place, hour and dress.
