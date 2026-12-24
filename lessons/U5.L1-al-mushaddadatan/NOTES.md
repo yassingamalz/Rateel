@@ -127,7 +127,7 @@ None: everything new is drawn in `fountain.py`.
 upper teeth, the sound rises from the throat, fills the cavity of the nose and comes out as the three threads. `fountain.head` is no longer used.
 Drawn for the noon; the meem (lips closed, tongue at rest) would need its own mouth.
 
-## Phase 2: where it stands (2026-12-23, evening; paused at the coordinator's request)
+## Phase 2, first video (2026-12-23; replaced by the second one, last section)
 - **Voice: 17 files of 17**, `align.json` = real word times (17 files). s01: the first pass of `align.py` skipped «النُّونُ وَالْمِيمُ»; a second pass on the end of the file hears them, times written by hand.
   Model of each file: *pro* s03, s05, s06, s07-x, s11-n, s11-x; *flash* s02, s04, s07-n, s08, s09, s10, s12, s13, s14, s15; s01 not known (line lost from the log). **Two models in one lesson: the timbre may change, to be listened to.**
 - **Recitation** (al-Husary, everyayah.com 128 kbps): cuts, words and ghunna read on the spectrogram, in seconds of the file: 114:6 .50-7.5 (ghunna 1.92-3.07, 4.23-5.28); 8:43 20.60-26.3 (22.0-22.8); 111:4 2.83-7.1 (3.23-4.05); 28:7 22.96-31.75 (24.22-25.1).
@@ -140,9 +140,17 @@ Drawn for the noon; the meem (lips closed, tongue at rest) would need its own mo
 - **Video rendered (2026-12-23):** 4 min 21 s, 1920x1080, 6535 frames at 25 a second, 41.6 MB, with all the sound; not in git. Checked: number of frames, no lone jump between frames on the whole film, no frozen or black stretch but the closing fade, loudest point -1.9 dB, one frame a second looked at (`review/1-5.jpg`, now from the final film).
 - **Open:** listening is for the owner (mixed voice, *flash* files provisional; where the recitation starts; the end of 28:7).
 
-## Recitation from the beginning of the aya (owner's new rule, 2026-12-24; not rendered yet)
+## Recitation from the beginning of the aya (owner's new rule, 2026-12-24)
 - **8:43 -> 108:1** «إِنَّآ أَعۡطَيۡنَٰكَ ٱلۡكَوۡثَرَ», **28:7 -> 101:9** «فَأُمُّهُۥ هَاوِيَةٞ», **111:4** as approved in the stills: only «حَمَّالَةَ ٱلۡحَطَبِ» (rule corrected the same day: only the words that are needed, from the very first letter). The other three are whole short ayas.
   Why another aya: the breath that holds «وَلَٰكِنَّ ٱللَّهَ سَلَّمَ» begins at «وَلَوۡ أَرَىٰكَهُمۡ» (10 words, 16 s), the one of «فِي ٱلۡيَمِّ» at «فَإِذَا خِفۡتِ» (10 words, 15 s): too long for one line of large text.
   8:43 and 28:7 are examples of the book (p. 256), the two new ones are ours, **confirmed by the owner on 2026-12-24** («Usa i versetti nuovi», in this session). «سَلَّمَ» stays in quiz 2.
-- Text of steps 6 and 9: only the name of the sura changed (الْكَوْثَرِ, الْقَارِعَةِ). **Their voice files still say the old names**: to be replaced by the new voice.
+- Text of steps 6 and 9: only the name of the sura changed (الْكَوْثَرِ, الْقَارِعَةِ); in the new voice.
 - Seconds of the files: 111:4 2.85-7.1 (the breath of the ha begins at 2.85, where the long u of «وَٱمۡرَأَتُهُۥ» ends: spectrogram; the cut alone is heard as «حمالة الحطب»; ghunna 3.23-4.05); 108:1 .15-8.2 (.41-1.42); 101:9 .30-5.2 (.90-1.69).
+
+## Phase 2, second video (2026-12-24)
+- **Voice:** the whole lesson again with one model (pro), 2 pieces, 3 requests (one cut by the connection). Every piece transcribed alone: all the words of the text (Whisper writes «الغنى» for «الغنة» and «الغناني» for «الغنن»). Light cleaning `afftdn=nr=8:nf=-45`.
+- **Map of the islands** at the beginning (3.7 s, island 5); the voice starts at 4.2 s.
+- **Sounds of things** from `engine/audio/sfx/`: leaves when the branch comes, a drop at each fall, bubbles and water under the jets, the overflow at «وَصْلًا», the page of the reciter. `audio/drop.wav` removed.
+- **Movement:** the drops fall .4 s later than before (time to read سَاكِنٌ / مُتَحَرِّكٌ), the crown flies 1 s, the meems come .75 s later; at the end of s02 the two letters rise and become two stars **before** the camera leaves, then come down into the drops (before, a tree passed behind them); clouds keep away from the moon; 111:4 a little smaller, its line no longer at the edge.
+- A letter track cannot start again from nothing: after a `None` the next key needs another track as source, or `AttributeError` in `morph`.
+- **Checks before the render:** `check_gaps.py` whole lesson at .5 s: 0; strips of the whole lesson every 1-1.8 s.
