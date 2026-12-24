@@ -138,4 +138,6 @@ None: wall, gates and street are drawn in `gate.py`; domes, palms, lanterns and 
 
 15. **The owner chose the pro voice (Orus, gemini-2.5-pro-preview-tts) for all the lessons** (told by the coordinator, 2026-12-24). At 00:30 UTC refused: daily limit of 50 requests, open again about 08:00 UTC (three long requests refused; one short trial of a single word was answered). `audio/` and `align.json` are still those of 3.1 flash.
 
+16. **New rules of the owner taken in** (STORY-RULES.md section 3, engine merged): real birds under the night, few bells (the two right answers and one at the end), the swishes of the lesson at 60%; the tanwin with its three signs in s03 («ـً ـٍ ـٌ») and in s12 («ـٗ ـٖ ـٞ», the successive form). Sound measured with the 3.1 flash voice still in place: peak -1.94 dB, no silent second.
+
 **Next, only when the coordinator writes (after 08:00 UTC, 2026-12-24):** `rm -rf whole align.json`; `~/lessons-venv/bin/python voice_pro.py 0`, then `1`; `tts_whole.py script.json --model=gemini-2.5-pro-preview-tts --parts=2` (cuts, no request); `run.py text`, `check_changes.py`, strips, `check_gaps.py` .5 s, `snd.py`; commit; `bash ../tools/render.sh ~/lessons-venv/bin/python ../engine/run.py` in the background (about 40 minutes); one frame a second, peak below -1 dB; video to the owner; push; tell the coordinator.
