@@ -156,3 +156,8 @@ The owner approved the story on 2026-12-23. The owner's answers, passed on by th
 - Video 261.08 s (4:21), 1920x1080, 25 a second, 6527 frames. Peak -1.9 dB. Where nobody speaks the place is at about -34 to -37 dB, voice and recitation at about -17. Three bells in all (two right answers, one near the end); fewer and softer drops; birds and softer bell from the engine.
 - One frame a second of the final file looked at (`review/1-5.jpg`); fix after it: at 72.9 s «فَمَن يَعْمَلْ» vanished in one frame, now it flows into the gold word. No jump between frames left; `check_gaps.py` .5 s: 0.
 - Measured, not heard: the owner judges voice, «فَتُظْهَرُ» in s12 and the balance of the sounds. The opening map is not in it: the coordinator adds it later.
+
+## 2026-12-24, later: 68:1 was cut inside a word; ready in the code, NOT in the video sent
+- **The video sent to the owner (4:21) has a mistake at about 3:12**: 68:1 stopped at 9.1 s of the file, inside «يَسۡطُرُونَ» (one hears «وما يس»); the .2 s of silence at 9.0-9.2 is the closing of the ط, not a pause. Now the whole aya is recited and shown, end at 11.62 s; words read on the spectrogram: 5.54-7.13, 7.13-8.42, 8.42-11.3. The lesson becomes 263.6 s (4:24).
+- Starts checked (energy, the cut transcribed alone): 99:7 and 68:1 from the beginning of the aya; 2:107 after a real pause of 1.3 s (12.5-13.85 s), at the waqf sign. Good.
+- The new video waits for the coordinator: it goes together with the owner's corrections and the map. The pictures change only from 171.3 s on (frame 4283): `run.py span i f0 f1` for the clips 21-31 over the frames 4283-6590, then `assemble 32`. The clips on this machine from 21 on are part old and part new: make them all again.

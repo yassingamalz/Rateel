@@ -229,8 +229,4 @@ def setup(E):
     for t0 in (one - .1, go): L.sound(t0, "flow", "0.9")                        # the body of the noon goes in
     for t0 in (m_ - .8, at("s05", "الإِدْغَامِ") - .3, at("s12", "الْوَاوِ") - .5, T4[0]): L.sound(t0, "drop", "0.22")   # a letter comes up on the water
     L.sound(stay, "drop", "0.6"); L.sound(at("s06", "انْقَطَعَتِ"), "drop", "0.3"); L.sound(sk, "drop", "0.3"); L.sound(best, "flow", "0.5"); L.sound(fx + .3, "flow", "0.6")   # the gold opens; the ghunna stops; the sukoon leaves; the longest brook
-    fin = L.finish
-    def finish(*a, **k):   # the pieces of the night and of the birds lie .12 s one over the other: no dip where they meet
-        o = list(fin(*a, **k)); o[5] = [(t, f, v, (q[0], q[1] + .12)) if f in ("audio/night.wav", "audio/birds.wav") and q else (t, f, v, q) for t, f, v, q in o[5]]; return tuple(o)
-    L.finish = finish
     L.behind.append(V.strokes); return L
