@@ -35,7 +35,7 @@ class Flow:
                 for dy in (0, 1): np.add.at(d, (np.clip(y0 + dy, 0, h - 1), np.clip(x0 + dx, 0, w_ - 1)), v4 * (np.abs(1 - dx - (x - x0)) * np.abs(1 - dy - (y - y0)))[:, None])
             d = cv2.GaussianBlur(d, (0, 0), float(R[i].mean()) * .95 + .55); D += d[..., 3]; C += d[..., :3]
         a = np.clip((D - .24) * 2.8, 0, 1); g = np.clip((u - np.clip(s.ink, 0, .34) - .60) / .06, 0, 1); g = g * g * (3 - 2 * g); a = (a * (1 - g) + s.B * g)[..., None]; C = C / np.maximum(D, 1e-3)[..., None]; C = C * (1 - g[..., None]) + s.col * g[..., None]; o[..., :3] = o[..., :3] * (1 - a) + C * a
-def closing(L, st, lines, shows, moon_at, praise, YS=(96, 200, 304, 408), size=74, blessing="بَارَكَ اللَّهُ فِيكَ", right=1540):
+def closing(L, st, lines, shows, moon_at, praise, YS=(94, 208, 322, 444), size=74, blessing="بَارَكَ اللَّهُ فِيكَ", right=1540):
     n = len(lines); YS = YS[:n]; t0 = lines[0][1]; L.label("bk", blessing, 150); L.M += [(praise - .3, 1.3, L.pl(L.tx("أَحْسَنْتَ", 300, 960, 380, L.GOLD))), (t0 - .75, 1.2, L.pl(L.stars([(right + 50, y, 30) for y in YS]))), (moon_at, 1.9, L.pl(L.moon()))]; L.end = moon_at
     IN = [q - .15 for _, q in lines]; GO = [q - FLY + .25 for _, q in lines[1:]] + [moon_at - 1.5 - FLY]; flows = {}   # each one leaves when its sentence has been told and is written when the next begins
     for i, (h, _) in enumerate(lines): L.label(f"p{i}", h, size); L.sound(GO[i] + .1, "swish", "0.4"); L.sound(GO[i] + FLY - .25, "chime", "0.26"); L.boxes.append(lambda i=i: (GO[i] + .4, moon_at + .8, right - L.label_size(f"p{i}")[0], YS[i] - 45, right, YS[i] + 45))

@@ -158,7 +158,7 @@ def setup(E):
         p = sheet(out, MX, MY - 60 + 24 * (1 - k), 390, 240, k, 4, cl((t - m5 + .9) / 1.9)); a = k * (1 - ez((t - m5 - 1.1) / .4)); a > .01 and pen(out, *p, 220, a, .03 * math.sin(t * 2.3)); q = cl((t - v5) / .8)
         q > 0 and path(out, voice(curve((MX + 330, MY + 125), (MX - 330, MY + 125), 0, 120, q), t, 30, 50), GOLD, 9, k)
     def five(out, t, k, u):
-        X5 = [MX + 480 - 240 * i for i in range(5)]; q = cl((u - .1) / 1.7); light(out, np.array([[MX + 580, MY + 125], [MX + 580 - 1160 * max(q, .01), MY + 110]]), k, 6)
+        X5 = [MX + 480 - 240 * i for i in range(5)]; q = cl((u - .1) / 1.7); light(out, np.array([[MX + 580, MY + 125], [MX + 580 - 1160 * max(q, .01), MY + 125]]), k, 6)
         for i, x in enumerate(X5):
             a = k * ez((u - .15 - .30 * i) / .5); y = MY - 10 + 20 * (1 - a)
             if a < .01: continue
