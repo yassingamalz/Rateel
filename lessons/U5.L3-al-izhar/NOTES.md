@@ -103,6 +103,10 @@ The timbre may differ between the two: if the owner hears it, delete the 6 flash
 | 79:12 | 079012 | 2.69-8.30 |
 In 2:62 and 17:51 he does not stop after the words on screen: the cut goes on to the end of his phrase, so that it is not broken in the middle.
 
+## Owner's look at the whole video (2026-12-24)
+He likes the lesson. One thing to change: **the two flames under the examples** (s04, s05, s06, s09, s11) are not the best sign; find another way.
+Three alternatives shown to him on the real frames: 1 two short separate strokes, 2 only the light of the letters with nothing below, 3 two small lamps. Small arches behind the letters were tried and dropped: they cut the letters. Waiting for his choice; then change it together with the 6 pieces of voice, one render only.
+
 ## Checks
 - `check_gaps.py`, whole lesson, real times, every .5 s: only wanted warnings: a letter on the glass of its own lamp; the same word in two colours (s04, 55-57 s); lamps leaving the screen in a camera move (132, 155, 225 s).
 - Movement looked at in strips (3-5 frames a second, not 8) of the letter changes and camera moves. Corrected: the title crossed the dome; floor, lamps and front leaves popped in the camera move; the ground slid under the shaykh between s05 and s06 (now one camera).
