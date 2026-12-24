@@ -155,3 +155,8 @@ The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked:
 - Every place of a new lesson has a painted background: a room = one wide picture with the window as a hole (as `engine/img/l2_room.png`); outdoors = separate layers (sky, far hills, near ground), wider than the frame, so that the camera can still move with depth.
 - By code only: words, light, threads, stars that twinkle, moving water. Same dark matte teal as the intro, with a calm area where the words go; no text in the pictures.
 - Before the video: one real frame per place next to a frame of the intro, shown to the owner. Painted layers that turn out well go into the engine for the next lessons; the lesson still changes place, hour and dress.
+
+- **How it was done in lesson 2** (`tools/bg.sh <list>`, list `tools/u0l2bg.list`): two frames of the intro attached as style, "matte, not glossy, no rays"; sky full frame, every other layer on magenta, `tools/key.py` to 1920 px. All in parallel, about 1-2 minutes. The colour matched the intro at the first try.
+- **Ask for the empty wall**: a window or arches in the middle stand behind the words. Say in the prompt which part is "one large plain calm wall (words will stand there)" and put windows and columns at the side, with percentages.
+- Older bright objects are toned down in code (less colour, darker, slightly warm); a cream object keeps its colour, or it turns grey.
+- **Paths of the islands** are one line now (`engine/painted.py`, `_land`, `_full`): door, lawn, slope to the shore, first stone on the water. The light runs on all of it.

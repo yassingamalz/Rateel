@@ -1,4 +1,4 @@
-# U0.L2 «مَا هُوَ عِلْمُ التَّجْوِيدِ؟»: story (proposed 2026-12-24, waits for the owner)
+# U0.L2 «مَا هُوَ عِلْمُ التَّجْوِيدِ؟»: story (second proposal 2026-12-24, waits for the owner: `story/tutto.jpg`)
 Source: the book, chapter 2, pp. 36-39 and 52 (`curriculum/sources/02-ilm-al-tajwid.md`); steps and words: `curriculum/content/U0.L2.json`. Ideas asked to ChatGPT (the stone already holds the perfect letter; the model first, then the learner; the risks), the string of beads and the case are ours.
 
 **In one sentence:** tajweed means making better: giving every letter its right sound, easily and without strain, at any speed.
@@ -26,3 +26,19 @@ Source: the book, chapter 2, pp. 36-39 and 52 (`curriculum/sources/02-ilm-al-taj
 False meanings to avoid: the Qur'an is not made better, only our reading: the letter never changes; no glitter or ornament added; the facets stay, the light between two stones comes and goes; the ghunna is not wrong, only its excess; fast is not careless; the model always comes first. Nobody is drawn: Ibn al-Jazari is only named; no hands.
 New signs proposed: clear stone = letter well said; string of beads = the letters of a reading, star = the stop.
 Painted objects: `engine/img/l2_*.png` (`tools/u0l2.list`).
+
+## Second proposal: a journey through painted places (2026-12-24, waits for the owner)
+ChatGPT was asked again: the weak point was one bench for the whole lesson. The stone now travels; the steps of the table above keep their action.
+| Place (painted, `tools/u0l2bg.list`) | Steps |
+|---|---|
+| map of the islands | opening |
+| jewellers' street: the camera goes through the arch into the shop | s01 |
+| workshop | s02, s06, s07, s08, s09 |
+| inside the emerald | s03, s04, s05 |
+| hall of recitation | s10 |
+| roof terrace at dawn, the case | s11 to s15 |
+- Inside the stone: the makhraj is one fixed point; the facets are always there; a noon with sukun comes near the jeem and the three threads of the ghunna are born, it goes away and they go out. The point and the facets never change. (A true rule: noon before jeem = ikhfa with ghunna. The point is a sign, not the anatomical place.)
+- From ChatGPT, to keep: the reciter anonymous; dawn, not a new speed, for the tartil: one case round the three strings; same beads in the three strings; the ghunna is put back to its measure, never to silence.
+- `scenes.py` = places and objects for any camera; `story.py` = the stills. Objects of the first round are toned down there (`matte`) to match the places.
+- By code: words, moon, stars that twinkle, light, threads, water of the map.
+- To correct in the script before the voice: the «!» of s15; sukun at the stops.

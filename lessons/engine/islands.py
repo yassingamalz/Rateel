@@ -181,8 +181,8 @@ class Map:
         for q in s.isl[i]:
             if q[0] == "s": _, a, x, y = q; d = im[y:y + a.shape[0], x:x + a.shape[1]]; d *= 1 - a[..., 3:]; d += a
             elif q[0] == "p":
-                f = np.clip((lit - i + .14) / .28, 0, 1); n = int(40 * f)
-                if n > 1: l = s.way[i][:n] + (C, GY); line(im, l, GOLD, 20, .45); line(im, l, CREAM * .5 + GOLD * .5, 7)
+                f = np.clip((lit - i + .14) / .28, 0, 1); g_ = getattr(s, "full", {}).get(i, s.way[i]); n = int(len(g_) * f)
+                if n > 1: l = g_[:n] + (C, GY); line(im, l, GOLD, 20, .45); line(im, l, CREAM * .5 + GOLD * .5, 7)
             elif q[0] == "f": q[1](im, t + i)
             elif q[0] == "j":   # a stone that jumps when its turn comes
                 u = s.A(i) - q[4]; over(im, q[1], q[2], q[3] - (54 * abs(math.sin(math.pi * min(u, 1.) / .5)) * math.exp(-1.6 * u) if 0 < u < 1 else 0))

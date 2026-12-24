@@ -18,11 +18,23 @@ class Painted(Map):
     def __init__(s, E, tx=None):
         I.DEEP = 88; I.person = lambda im, q, y, k, a: person(im, q, y, k, a, E); super().__init__(E, tx); s.st = [pic(E, "p_seaset", b, 64) for b in ((944, 136, 192, 102), (55, 451, 193, 103))]; s.fi = pic(E, "p_seaset", (323, 418, 248, 158), 248); s.bi = pic(E, "p_seaset", (623, 400, 250, 176), 250)
     def _way(s, i):   # nearer to the front edge than in the old map: the things have room behind it
-        a = s._shore(i, i - 1, .93) if i else F((0, 24)); b = s._shore(i, i + 1, .93) if i < 12 else F((-214, 74)); b = F((33, 18)) if i == 8 else b; u = np.linspace(0, 1, 40)[:, None]; m = F((0, 372)) if i != 3 else F((40, 360)); return a * (1 - u) ** 2 + 2 * m * u * (1 - u) + b * u ** 2
+        a = s._land(i, i - 1)[0] if i else F((0, 24)); b = s._land(i, i + 1)[0] if i < 12 else F((-214, 74)); b = F((33, 18)) if i == 8 else b; u = np.linspace(0, 1, 40)[:, None]; m = F((0, 372)) if i != 3 else F((40, 360)); return a * (1 - u) ** 2 + 2 * m * u * (1 - u) + b * u ** 2
     def road(s, i):   # the side towards us is higher now: the stones begin under it
-        a, b = F(POS[i][:2]) + s._shore(i, i + 1) * POS[i][2], F(POS[i + 1][:2]) + s._shore(i + 1, i) * POS[i + 1][2]; side = abs(b[0] - a[0]) > 230; a, b = a + (0, 26), b + (0, 26)
-        if not side: b = b + F((0, 84)) * POS[i + 1][2]; a = a - F((0, 14))
-        d = b - a; L = math.hypot(d[0], d[1] * 1.4); n = max(3, int(L / 74)); u = (np.arange(n) + .75) / (n + .5); return a + d * u[:, None] + F((0, 34) if side else (46, 0)) * np.sin(np.pi * u)[:, None]
+        a, b = F(POS[i][:2]) + s._land(i, i + 1)[1] * POS[i][2], F(POS[i + 1][:2]) + s._land(i + 1, i)[1] * POS[i + 1][2]; side = abs(b[0] - a[0]) > 230
+        d = b - a; L = math.hypot(d[0], d[1] * 1.4); n = max(2, int(round(L / 70)) - 1); u = (np.arange(n) + 1.) / (n + 1); return a + d * u[:, None] + F((0, 26) if side else (30, 0)) * np.sin(np.pi * u)[:, None]
+    def _land(s, i, j):
+        """where the path of island i meets the shore towards j: the point on the edge of the lawn, and the landing on the water under it (the first stone lies one step after it)"""
+        d = F(POS[j][:2]) - F(POS[i][:2])
+        if abs(d[0]) > 600: e = 1 if d[0] > 0 else -1; g = math.radians(24); r = F((e * RX * .955 * math.cos(g), RY * .955 * math.sin(g))); return r, F((e * (RX + 20), RY * math.sin(g) + 58))
+        if d[1] > 0: r = s._shore(i, j, .96); return r, r + F((d[0] * .06, 118))   # towards us: down the front
+        r = s._shore(i, j, .97); return r, r + F((d[0] * .04, -34))   # away from us: the back edge, no cliff is seen
+    def _full(s, i):
+        """the path of an island as ONE line: landing, slope, lawn, slope, landing (owner, 2026-12-24)"""
+        w = s.way[i]; P = [w]
+        for k, j in ((0, i - 1), (-1, i + 1)):
+            if not 0 <= j <= 12 or (i == 8 and k == -1): continue
+            r, q = s._land(i, j); v = w[0] - w[2] if k == 0 else w[-1] - w[-3]; v = v / (np.hypot(*v) + 1e-6) * np.hypot(*(q - r)) * .55; u = np.linspace(0, 1, 14)[1:, None]; c = r + v; l = r * (1 - u) ** 2 + 2 * c * u * (1 - u) + q * u ** 2; P = [l[::-1]] + P if k == 0 else P + [l]
+        return F(np.vstack(P))
     def pave(s, w, sand=False, seed=0, d=None):   # a paved path on the ground
         im = s.now; r = np.random.default_rng(seed); d = hx("#A97B3C") if sand else hx("#14523A"); line(im, w + (0, 4), d, 42, .55); line(im, w, hx("#8E7B55") if not sand else hx("#A0713A"), 36, .9); q = np.r_[0, np.cumsum(np.hypot(*np.diff(w, axis=0).T))]; n = int(q[-1] / 21)
         for j in range(n):
@@ -37,7 +49,7 @@ class Painted(Map):
         else: a = np.dstack([a[..., :3] * .88, a[..., 3]]).astype(F)
         over(s.now, a, C, GY - 238 + a.shape[0])
         if i == 9: s.pave(np.linspace(s.way[9][20], (0, 4), 20) + (C, GY), seed=40)
-        s.pave(s.way[i] + (C, GY), sand, i)
+        s.full = {**getattr(s, "full", {}), i: s._full(i)}; s.pave(s.full[i] + (C, GY), sand, i)
         s.flush(); s.L.append(("p",))
     def quill(s, im, t):
         u = s.A(1); g = ez(u / .7) * (1 - ez((u - 2.3) / .8)); v = min(1., max(0., (u - .7) / 1.5)); h, w = s.i1.shape[:2] if s.tx else (260, 260); col = min(w - 1, max(0, int(w * (1 - v)))); ys = np.where(s.i1[:, max(0, col - 8):col + 9, 3] > .4)[0] if s.tx else []; yy = float(np.median(ys)) if len(ys) else h * .55
