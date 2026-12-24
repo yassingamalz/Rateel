@@ -68,12 +68,21 @@ Proposals for the engine (coordinator): `opening.py`; `calm` for pictures, not o
 - Sounds of things (`engine/audio/sfx`): pen while it writes (s06, s07, s08, m04), pages, flames where a lamp lights up, four or five very soft steps for Hudhayfa's road, leaves on arriving in the open.
 - Length 5:49. The two-line verse and the opening are waiting for the owner's word: they are shown in the whole video.
 
-## PAUSED by the owner (2026-12-24, through the coordinator)
-New painted objects first. No render, no voice requests until the coordinator says so. Nothing was sent to the owner.
-- The render made 31 parts of 32; part 20 (218.55-229.5 s) stopped at 226.4 s: the pen of the third answer of quiz 2 got no point from `sheet` in the last moment of its fade. Corrected in `lesson.py`, not yet tried. `out/full.mp4` in the container is 3 s short: do not use it. The parts are not in git.
-- Not yet done: jumps, silences, peak and one frame a second on the finished video.
+## The whole video with the painted objects (2026-12-24)
+Paused at 09:20 for the painted objects, resumed at 09:30. Rendered whole: 8742 frames, 25 fps, 5:49.68; no failed part (part 20, which had stopped at 226.4 s, is there).
+- Checked: no silence of 0.5 s or more, peak -2.4 dB, no single-frame jump, one frame a second looked at, `check_gaps` every half second (only the soft clouds under the names of the map). The image changes more on every second frame: it is only the grain (12 a second); blurred, the movement is even.
+- Painted now (`engine/img/l1_*.png`): lamp, sheet, pile, bone, palm stalk, pen, closed and open Mushaf, camel, Ka'ba, towns, palms. In code: map, dots, lights, voice wave, panels, the wavy lines on pages (never writing).
+- Camel without the load (m03): the load is covered by the cloth on the hump, so one picture serves both.
 
-Objects drawn by code (to be painted), and what must move:
+What was learned:
+- Place pictures at fractions of a pixel (`stamp`): whole pixels tremble in slow moves. Lines too: `cv2` smooths edges only on 8-bit images, and a whole-number width jumps during a zoom.
+- Walking: the step is tied to the road made, the foot stays where it is put, hip and knee are worked out from it.
+- A road that turns back makes the animal turn round: keep it going one way.
+- Caravans leave one after the other and each arrives when its town is named; roads stop before the names.
+- The nib is computed by the same function that draws the line, and is lifted between lines.
+- `render.sh`: one failed part stops it before the assembling, and `tail` hides it: look for "Traceback" in the log.
+
+What each object does:
 | Object | Function | Steps | What moves |
 |---|---|---|---|
 | oil lamp | `lamp` | s04, s05, s11, s12, m05, m06 | off / lit, the flame trembles, the glow; one goes wrong (coral) |
