@@ -42,7 +42,7 @@ def setup(E):
     poolside = dict(far=T_(0, (780, 150), (930, 150), (1080, 150)), mid=T_(0, (700, 300), (1010, 300), (1320, 300), (1630, 300)) + [("city", 5, 1840, 330)], near=T_(4, (860, 130), (1165, 120), (1475, 130)) + [("garden", 2, 1790, 170)], front=[], gap=[])
     farside = dict(far=T_(0, (520, 130), (580, 110), (930, 120), (990, 130), (1340, 110), (1400, 130)), mid=T_(4, (640, 90), (1290, 90)), near=[], front=[], gap=[])
     O14, O15 = 420., 740.; F14, F15 = 960 - .85 * O14, 960 - .85 * O15; g_ = lambda **k: dict(kind="garden", d=2.8, **k)
-    L.route(("eve", 0, g_(hour=dict(sky=1.06, glow=.9, stars=.8), dress=avenue)), ("court", m3, g_(dx=3600., dress=court, hour="night")), ("pool", m5, g_(dx=3600., dress=poolside)), ("far", m7, g_(dx=4200., dress=farside)), ("hall", m8, dict(dress=dict(lanterns=[(150, 210, .5), (560, 130, .42), (1130, 170, .5), (1790, 230, .6)]))),
+    L.route(("eve", 0, g_(hour=dict(sky=1.06, glow=.9, stars=.8), dress=avenue)), ("court", m3, g_(dx=3600., dress=court, hour="night")), ("pool", m5, g_(dx=3600., dress=poolside)), ("far", m7, g_(dx=4200., dress=farside)), ("hall", m8, dict(dress=dict(lanterns=[(70, 190, .5), (560, 130, .42), (1130, 170, .5), (1790, 230, .6)]))),
             ("court", m10, g_(hour="deep")), ("far", m12, g_()), ("court", m14, g_(hour=dict(sky=1.10, glow=.9, stars=.6), off=O14)), ("court", m15, g_(hour=dict(sky=1.18, glow=1.2, stars=.4), off=O15)))
     vis = L.world.visible; pe, pf, pp, ph = L.spot("eve", 960, 862), L.spot("court", 960, FY), L.spot("pool", 0, 0), L.spot("hall", 660, 850)
 
