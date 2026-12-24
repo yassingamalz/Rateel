@@ -1,5 +1,5 @@
 # U0.L1 «الْقُرْآنُ الْكَرِيمُ»: story (2026-12-24)
-State: story and stills, waiting for the owner's yes. Times are estimated until the voice is made. Source: the book, chapter 1, pp. 8-20 and 32 (`curriculum/sources/01-al-quran-al-karim.md`).
+State: whole video made (see the last section), waiting for the owner. Source: the book, chapter 1, pp. 8-20 and 32 (`curriculum/sources/01-al-quran-al-karim.md`).
 
 **In one sentence:** the Qur'an, the word of God, has reached us by two roads, written and recited, both handed on by so many that nobody can doubt them.
 **As one physical action:** one light handed on from lamp to lamp by two roads, the pen and the voice; it is never interrupted and reaches the open Mushaf of the one who reads today.
@@ -47,7 +47,7 @@ Place: 1 after s06; 2 to 5 take the place of s09 (after Zayd, s08); 6 opens s12.
 
 ## Before the voice (production session, 2026-12-24)
 Every step was looked at on frames every 1.5 s. Corrected:
-- **Opening** (`opening.py`, one file, `opening(L, E, island)`): 3.7 s. The sea with all the islands from high up, a light falls on island 0 (for the others it comes along the stones from the island before), the island wakes up, the light rises over its roofs and becomes the moon of the lesson. Pictures: `story/apertura.jpg`. Tried only with island 0. It needs `U0.L0-intro/islands.py`.
+- **Opening** (`opening.py`, one file, `opening(L, E, island)`): 3.7 s. The sea with all the islands from high up, a light falls on island 0 (for the others it comes along the stones from the island before), the island wakes up, the light rises over its roofs and becomes the moon of the lesson. Pictures: `story/apertura.jpg`. Tried with islands 0, 1, 2, 4, 6, 7, 9, 10, 12 (`TOP` = the two islands with mountains). It needs `U0.L0-intro/islands.py`.
 - **Recitation 35:32** measured on the spectrogram (`verse.json`): whisper was off by up to 0.25 s at the borders of the words. The voice ends at 7.76 s, then a true pause until 10.18; the file is cut at 9.0, in the silence.
 - The verse is now on two lines at size 134 (it was one line at 92, below the 130 of the engine's guide).
 - s04: the lamp that goes wrong has a coral ring (it was not seen). s08: the pen no longer passes over the title. s11: the waves no longer touch «نزل به جبريل»; two rings of light on «بألفاظه» and «ومعانيه» (there were 6 still seconds).
@@ -57,3 +57,43 @@ Every step was looked at on frames every 1.5 s. Corrected:
 - Sounds: birds as loud as in the introduction where we are in the open air, single birds at the changes of place, wind on the map; 10 soft bells in the whole lesson.
 
 Proposals for the engine (coordinator): `opening.py`; `calm` for pictures, not only for texts; hiding the front bushes (`hide_front` in `history.py`); `trim` for roads on the map; the reciter of a hall placed with `spot`.
+- After `LEARNED.md`: 1.3 s of quiet nature before the recitation; 35:32 begins at the first letter of «ثم», which is the beginning of the aya; the cut alone transcribed: the same seven words. The dark grounds are lighter and wider (.30-.42).
+
+## The voice and the whole video (2026-12-24)
+- Voice: Orus, `gemini-2.5-pro-preview-tts`, 3 requests (2 halves, then the first half once more). From the second take: `s08-zayd-n` (in the first, «عليّ» was heard «عليه»: another meaning) and `s05-quiz-tawatur-x`. All cleaned the same (`afftdn=nr=8:nf=-45`).
+- How the doubt was settled: whisper's own score of the two readings on the same sound (`model.align` → `text_token_probs`): first take «عليه» -0.2 against «علي» -5.0; second take «علي» -0.07 against -8.5.
+- **To be heard by a person:** the ض of «الْمُسْتَفِيضُ» in s04: whisper writes «المستفيد» in both takes, with the text fully vowelled. It may be only whisper's habit (the other word is much more common).
+- `align.json`: words repaired by hand where whisper had split, missed or invented one (m03, m05, s10, s08).
+- A word that comes twice in a step needs `nth=`: «طبقة» (s04) and «نسخ» / «نُسَخ» (s07) were taken at their first time, because the vowels are not compared.
+- Sounds of things (`engine/audio/sfx`): pen while it writes (s06, s07, s08, m04), pages, flames where a lamp lights up, four or five very soft steps for Hudhayfa's road, leaves on arriving in the open.
+- Length 5:49. The two-line verse and the opening are waiting for the owner's word: they are shown in the whole video.
+
+## The whole video with the painted objects (2026-12-24)
+Paused at 09:20 for the painted objects, resumed at 09:30. Rendered whole: 8742 frames, 25 fps, 5:49.68; no failed part (part 20, which had stopped at 226.4 s, is there).
+- Checked: no silence of 0.5 s or more, peak -2.4 dB, no single-frame jump, one frame a second looked at, `check_gaps` every half second (only the soft clouds under the names of the map). The image changes more on every second frame: it is only the grain (12 a second); blurred, the movement is even.
+- Painted now (`engine/img/l1_*.png`): lamp, sheet, pile, bone, palm stalk, pen, closed and open Mushaf, camel, Ka'ba, towns, palms. In code: map, dots, lights, voice wave, panels, the wavy lines on pages (never writing).
+- Camel without the load (m03): the load is covered by the cloth on the hump, so one picture serves both.
+
+What was learned:
+- Place pictures at fractions of a pixel (`stamp`): whole pixels tremble in slow moves. Lines too: `cv2` smooths edges only on 8-bit images, and a whole-number width jumps during a zoom.
+- Walking: the step is tied to the road made, the foot stays where it is put, hip and knee are worked out from it.
+- A road that turns back makes the animal turn round: keep it going one way.
+- Caravans leave one after the other and each arrives when its town is named; roads stop before the names.
+- The nib is computed by the same function that draws the line, and is lifted between lines.
+- `render.sh`: one failed part stops it before the assembling, and `tail` hides it: look for "Traceback" in the log.
+
+What each object does:
+| Object | Function | Steps | What moves |
+|---|---|---|---|
+| oil lamp | `lamp` | s04, s05, s11, s12, m05, m06 | off / lit, the flame trembles, the glow; one goes wrong (coral) |
+| parchment sheet, single, scattered or in a pile | `sheet` | s05, s06, s07, s08, s10, s14, m04 | appears; in s08 the lines are written from the right, a gap stays and is filled in gold |
+| reed pen | `pen` | s08, s10 | s08: the tip follows the line; s10: still |
+| closed Mushaf | `closed` | s03 (large), s07 (six small) | the cover lights up |
+| open Mushaf | `opened` | s02 (large), s07, s10, m03, m04, m05, m06 | appears, the pages light up; in s07 red lines of the rasm |
+| camel with box and lantern, no rider | `camel` | m03 (no load), m05 | legs walk, goes along the road, turned left or right |
+| Ka'ba on its ground | `Land.kaaba` | m01, m02, m05 | light only |
+| round ground under the towns (the buildings are painted) | `Land.town` | m01-m06 | appears, light |
+| map: sea, land, rivers | `Land` | m01-m06 | camera moves and zooms, small waves; must stay geographically true |
+| caravan road of dots | `dots` | m01, m03, m05 | draws itself |
+| light, road of light, wave of the voice, rings | `light`, `voice`, `glow` | s02, s03, s05, s06, s07, s11, s12, s14, m03, m04, m06 | runs, waves, shines (effects: may stay in code) |
+| answer panels | `panel` | s05, s10, s14 | appear, the right one lights up (interface: may stay in code) |

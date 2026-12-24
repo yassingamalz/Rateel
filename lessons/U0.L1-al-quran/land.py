@@ -38,38 +38,28 @@ class Land:
         for x, y in HILLS:
             X, Y = s.p(x, y); r = z * .62
             for dx, k in ((-.75, .62), (.8, .55), (0, 1)): poly(out, [[X + dx * r - r * k, Y], [X + dx * r, Y - r * 1.15 * k], [X + dx * r + r * k, Y]], hx("#3E7A5E")); poly(out, [[X + dx * r, Y - r * 1.15 * k], [X + dx * r + r * k, Y], [X + dx * r + r * .15 * k, Y]], hx("#1C5240"))
-        for i, (x, y) in enumerate(PALMS): X, Y = s.p(x, y); a_ = s.pic("trees", 2, int(z * 1.35 / 4) * 4); WD.put(out, a_, X - a_.shape[1] / 2, Y - a_.shape[0])
+        for i, (x, y) in enumerate(PALMS): X, Y = s.p(x, y); a_ = s.pic("trees", 2, 200); stamp(out, "palmtree", a_, X, Y, z * 1.35 / 200, piv=(.5, 1.))
         return out.astype(F)
-    def draw(s, out, cam, t):
+    def draw(s, out, cam, t, near=1.):
+        """cam = where the camera is; near = a very slow coming nearer (1 .. 1.03): the picture of the map is kept and only enlarged"""
         if cam != getattr(s, "bc", None): s.cam = cam; s.bc = cam; s.b = s.base()
-        out[..., :3] = s.b
+        s.cam = (cam[0], cam[1], cam[2] * near); out[..., :3] = s.b if near == 1. else cv2.warpAffine(s.b, F([[near, 0, W / 2 * (1 - near)], [0, near, H / 2 * (1 - near)]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
         for a, b, c in s.gl:
             X, Y = s.p(15 + a * 60, 5 + b * 46)
-            if 40 < X < W - 40 and 0 < Y < H - 4 and np.abs(s.b[int(Y), int(X)] - (SEA2 * (1 - Y / H) + SEA * Y / H)).sum() < .03: u = np.linspace(-1, 1, 9); path(out, np.stack([X + 5 * math.sin(t * .6 + c * 9) + 20 * u, Y + 4 * np.cos(u * 3.14)], 1), FOAM, 2, .25 + .2 * math.sin(t + c * 20))
-    def town(s, out, k, el, size, a=1., lit=1.):
-        """a town: a small building on its round of ground, with a light"""
+            if 40 < X < W - 40 and 0 < Y < H - 4 and np.abs(s.b[int(H / 2 + (Y - H / 2) / near), int(W / 2 + (X - W / 2) / near)] - (SEA2 * (1 - Y / H) + SEA * Y / H)).sum() < .03: u = np.linspace(-1, 1, 9); path(out, np.stack([X + 5 * math.sin(t * .6 + c * 9) + 20 * u, Y + 4 * np.cos(u * 3.14)], 1), FOAM, 2, .25 + .2 * math.sin(t + c * 20))
+    def town(s, out, k, el, size, a=1., lit=1., t=0.):
+        """a town: a small building on its painted round of ground (paved for Madina, sand for the others), with a light that breathes. It comes with its light, without growing"""
         if a < .01: return
-        if k == "makka": return s.kaaba(out, size, a)
-        X, Y = s.at(k); r = size * .62; poly(out, circ(X, Y + 6, r, r * .34), hx("#0A3023"), a); poly(out, circ(X, Y, r, r * .34), hx("#2B7E58"), a); glow(out, X, Y - size * .25, size * .8, .55 * lit * a); q = s.pic("city", el, int(size)); q = q if q.shape[1] < size * 1.35 else cv2.resize(q, None, fx=size * 1.35 / q.shape[1], fy=size * 1.35 / q.shape[1], interpolation=cv2.INTER_AREA); WD.put(out, q * a, X - q.shape[1] / 2, Y + r * .16 - q.shape[0])
-    def kaaba(s, out, size, a=1.):
-        """Makka: the Ka'ba on its round of ground"""
-        X, Y = s.at("makka"); r = size * .62; h, w = size * .62, size * .30; poly(out, circ(X, Y + 6, r, r * .34), hx("#0A3023"), a); poly(out, circ(X, Y, r, r * .34), hx("#E4D5A6"), a); poly(out, circ(X, Y, r * .9, r * .28), hx("#CDBB86"), a); glow(out, X, Y - size * .3, size * .8, .5 * a); d = w * .34
-        for sg, c in ((-1, "#1B1713"), (1, "#0F0C0A")):
-            q = lambda y0, y1: [[X, Y + d * .6 - y0], [X + sg * w, Y - d * .2 - y0], [X + sg * w, Y - d * .2 - y1], [X, Y + d * .6 - y1]]; poly(out, q(0, h), hx(c), a); poly(out, q(h * .66, h * .78), hx("#E0AE3E" if sg < 0 else "#B98A2A"), a)
-        poly(out, [[X, Y + d * .6 - h], [X - w, Y - d * .2 - h], [X, Y - d - h], [X + w, Y - d * .2 - h]], hx("#3A332B"), a)
+        X, Y = s.at(k); Y += 12 * (1 - a) ** 2; b = lit * (1 + .10 * math.sin(t * 1.5 + X * .01))
+        if k == "makka": return s.kaaba(out, X, Y, size, a, b)
+        pv = k == "madina"; g = raw("l1_town", (40, 225, 614, 369) if pv else (742, 247, 615, 347)); shadow(out, X, Y + size * .10, size * .72, size * .26, .45 * a); stamp(out, "gr" + str(pv), g, X, Y, 1.24 * size / g.shape[1], piv=(.5, .71 if pv else .65), k=a, col=.86)
+        glow(out, X, Y - size * .25, size * .8, .50 * b * a); q = s.pic("city", el, 260); f = min(size / 260, size * 1.0 / q.shape[1]); shadow(out, X, Y + size * .08, q.shape[1] * f * .5, size * .07, .45 * a); stamp(out, "city%d" % el, q, X, Y + size * .10, f, piv=(.5, 1.), k=a)
+    def kaaba(s, out, X, Y, size, a=1., b=1.):
+        """Makka: the painted Ka'ba on its round of ground"""
+        g = raw("l1_kaaba", (186, 66, 1015, 686)); shadow(out, X, Y + size * .10, size * .72, size * .26, .45 * a); glow(out, X, Y - size * .3, size * .8, .45 * a * b); stamp(out, "kaaba", g, X, Y, 1.24 * size / g.shape[1], piv=(.496, .82), k=a)
     def road(s, a, b, up, n=140): return curve(s.p(*a), s.p(*b), up, n)
 def dots(out, p, u, t, k=1., col=None):
     """a caravan road: dots of light, up to u 0..1"""
     p = np.asarray(p); d = np.r_[0, np.cumsum(np.hypot(*np.diff(p, axis=0).T))]; c = GOLD if col is None else col
     path(out, p[:max(2, int(len(p) * u))], c, 14, .13 * k)
     for q in np.arange(10, d[-1] * u, 22): poly(out, circ(np.interp(q, d, p[:, 0]), np.interp(q, d, p[:, 1]), 4.6), c, k)
-def camel(out, x, y, s, t, k=1., flip=False, load=True):
-    """a camel walking to the left, flat; x, y = the ground under it, s = its height. It carries the box of the Mushaf and a lantern. Nobody rides it: nobody is drawn"""
-    if k < .01: return
-    g = -1 if flip else 1; B_ = 3 * math.sin(t * 6) * s / 200; R = lambda q: np.stack([x + g * np.asarray(q, float)[:, 0] * s, y + B_ * 0 + (np.asarray(q, float)[:, 1]) * s], 1); C1, C2 = hx("#D9A860"), hx("#A97739"); glow(out, x, y - s * .5, s * .8, .35 * k)
-    for i, (px, ph, c) in enumerate(((-.17, 0, C2), (.23, 2.6, C2), (-.12, 3.14, C1), (.28, 5.6, C1))):
-        a = .10 * math.sin(t * 5 + ph); li = max(0, math.cos(t * 5 + ph)) * .03; kx, ky = px + a * .45, -.26; path(out, R([(px, -.44), (kx, ky), (px + a, -.01 - li)]), c, max(3, s * .055), k); poly(out, R(circ(px + a - .015, -.012 - li, .038, .018)), c, k)
-    body = smooth(np.vstack([[(-.27, -.52), (-.20, -.62), (-.08, -.68), (.02, -.86), (.12, -.86), (.22, -.68), (.34, -.60), (.37, -.48), (.28, -.38), (.05, -.35), (-.16, -.37), (-.27, -.52)]]), 3); poly(out, R(body), C1, k); path(out, R([(.36, -.56), (.41, -.44), (.40, -.36)]), C2, max(2, s * .022), k)
-    neck = smooth([(-.20, -.46), (-.36, -.48), (-.44, -.62), (-.46, -.86), (-.44, -.93), (-.38, -.90), (-.37, -.72), (-.32, -.63), (-.16, -.62)], 3); poly(out, R(neck), C1, k); poly(out, R(smooth([(-.40, -.96), (-.50, -.95), (-.60, -.88), (-.59, -.83), (-.48, -.84), (-.38, -.86), (-.36, -.93)], 2)), C1, k); poly(out, R([(-.40, -.94), (-.37, -1.0), (-.36, -.93)]), C2, k); poly(out, R(circ(-.485, -.905, .010)), hx("#2A1B0C"), k)
-    if load:
-        poly(out, R([(-.05, -.76), (.22, -.76), (.27, -.50), (-.08, -.50)]), hx("#8E3B2E"), k); path(out, R([(-.075, -.53), (.265, -.53)]), GOLD, max(2, s * .016), k); poly(out, R([(-.05, -1.04), (.20, -1.04), (.20, -.78), (-.05, -.78)]), COVER2, k); path(out, R([(-.03, -1.02), (.18, -1.02), (.18, -.80), (-.03, -.80), (-.03, -1.02)]), GOLD, max(2, s * .014), k); poly(out, R(circ(.075, -.91, .045)), GOLD, k); lamp(out, *R([(-.30, -.36 + .0)])[0], s * .10, 1., k, t)
