@@ -692,3 +692,4 @@ Newest entries at the bottom. Status: ✅ decided by the owner · 🟡 proposed,
 | 2026-12-24 | **U0.L2, whole video**: fine for the owner, after a silence inside «التحسين» in the closing was removed | ✅ (owner) |
 | 2026-12-24 | **U0.L2 finished**: video confirmed, cover A (the stone half rough, half polished), on Drive in «Rateel 02 - Ilm at-Tajwid» | ✅ (owner) |
 | 2026-12-24 | **U0.L2 uploaded to سراج الأحاديث as a private video** (owner: publish on the channel as the intro's session did), https://youtu.be/3HEC2ATDF0k, in the course playlist after the intro; U0.L1 goes before it when it is uploaded | upload ✅, publication 🟡 (waits for the owner) |
+| 2026-12-24 | **U0.L1 and U0.L2 published on YouTube** (owner's yes): https://youtu.be/yTarQ09wE0E, https://youtu.be/3HEC2ATDF0k, in the order of the course in the playlist, first comments written by the session (new command `youtube.py comment`), to be pinned by hand | ✅ (owner) |

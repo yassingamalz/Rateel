@@ -6,7 +6,7 @@ Ogni video ha anche copertina e testi per YouTube (`cover.jpg` e `youtube.md` ne
 
 **Su YouTube:** U0.L0 **pubblico** dal 24 dicembre 2026: https://youtu.be/21TSRR0CUjQ, primo commento inserito, da fissare a mano (playlist pubblica «رَتِّلْ: تعلّم التجويد من الصفر»: https://www.youtube.com/playlist?list=PLG4WgSg4-qLo). Passi fatti: `youtube.json`.
 
-U0.L2 caricato il 24 dicembre 2026, **privato**, in attesa dell'ok per pubblicarlo: https://youtu.be/3HEC2ATDF0k. U0.L1 non è ancora su YouTube.
+U0.L1 **pubblico** dal 24 dicembre 2026: https://youtu.be/yTarQ09wE0E. U0.L2 **pubblico** dal 24 dicembre 2026: https://youtu.be/3HEC2ATDF0k. Primi commenti inseriti, da fissare a mano.
 
 Ordine di lavoro: lezioni 01-05, poi l'unità 5 (26-37), poi 06 e tutte le altre. Su YouTube la playlist segue sempre la colonna N. Canale: [سراج الأحاديث](https://www.youtube.com/@siraajalahadith).
 

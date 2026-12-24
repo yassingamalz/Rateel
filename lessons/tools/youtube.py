@@ -5,10 +5,11 @@
   python -I lessons/tools/youtube.py plan   U0.L0-intro VIDEO.mp4   # texts, cover, playlist, limits (no network)
   python -I lessons/tools/youtube.py upload U0.L0-intro VIDEO.mp4   # private video + cover + playlist
   python -I lessons/tools/youtube.py publish U0.L0-intro            # makes the uploaded video public
+  python -I lessons/tools/youtube.py comment U0.L0-intro            # first comment of the sheet, once the video is public
 
 Texts from <lesson>/youtube.md, cover from <lesson>/cover.jpg. Every write first checks that the key is for CHANNEL.
 Finished steps are kept in lessons/youtube.json, so running `upload` again goes on and never uploads twice.
-Upload and publish only after the owner's yes. The first comment is pinned by hand (no API for it).
+Upload and publish only after the owner's yes. The first comment is written by `comment`, pinned by hand (no API for it).
 Env: YOUTUBE_CLIENT_ID, YOUTUBE_CLIENT_SECRET, YOUTUBE_REFRESH_TOKEN_SIRAAJ (never printed). Needs `requests`.
 """
 import json, os, re, sys, time
@@ -176,6 +177,23 @@ def main():
                                                   # an update resets what it leaves out: without this the statistics get hidden
                                                   "publicStatsViewable": True}}), "publish")
         print(r.json()["status"]["privacyStatus"], f"https://youtu.be/{st[lesson]['video']}")
+    elif len(a) == 2 and a[0] == "comment":
+        st, lesson = load(), a[1].strip("/")
+        e = st.get(lesson, {})
+        if "video" not in e:
+            sys.exit(f"{lesson}: not uploaded")
+        if e.get("comment"):
+            print("already there")
+            return
+        m = re.search(r"^## First comment.*?^```\n(.*?)\n```", (ROOT / lesson / "youtube.md").read_text(), re.S | re.M)
+        if not m:
+            sys.exit(f"{lesson}/youtube.md: no first comment")
+        h = login()
+        r = ok(requests.post(f"{API}/commentThreads", params={"part": "snippet"}, headers=h, timeout=30, json={"snippet": {
+            "videoId": e["video"], "topLevelComment": {"snippet": {"textOriginal": m.group(1).strip()}}}}), "comment")
+        e["comment"] = r.json()["id"]
+        save(st)
+        print("comment written:", m.group(1).strip())
     else:
         sys.exit(__doc__)
 
