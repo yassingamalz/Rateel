@@ -672,3 +672,4 @@ Newest entries at the bottom. Status: ✅ decided by the owner · 🟡 proposed,
 | 2026-12-24 | U0.L1: all the painted objects confirmed (`lessons/engine/img/l1_*.png`); the video is made again with them, with special care for the movement | ✅ (owner) |
 | 2026-12-24 | Intro v7 (painted objects) confirmed, to go on Drive. The paths on its islands stay as they are | ✅ (owner) |
 | 2026-12-24 | From the next videos on, the paths on the islands and islets must be joined properly, as an engineer would do it: one continuous way from the stones on the sea to the door, no loose ends, nothing that flickers (`lessons/LEARNED.md`) | ✅ (owner) |
+| 2026-12-24 | The owner uploads the lesson videos to YouTube: **every video comes with a cover and the texts** (title, description with chapters, tags, first comment), the intro first (`lessons/U0.L0-intro/cover.jpg`, `youtube.md`; rule in `lessons/LEARNED.md`) | ✅ (owner; the first cover and texts 🟡) |

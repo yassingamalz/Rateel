@@ -98,6 +98,8 @@ They are the session's advice, kept at the owner's wish; the owner can still cha
 - **Against repetition: each unit has its own main place**, always with the same colours and the same line (examples: the sea for the rules of the noon, the desert or the mountain for the mudud). Draft list: `lessons/PLACES.md`, waiting for the owner.
 - **Where the painted look A is still useful:** YouTube covers, the trailer, perhaps the opening of each unit: strong at first sight, little to read.
 
+**Cover and texts for YouTube go with every video** (owner, 2026-12-24): `cover.jpg` + `youtube.md`, see the last section of `LEARNED.md`, sample `U0.L0-intro/`.
+
 ## Checks before the owner sees a video
 Run from the folder of the video:
 - `$P ../../tools/check_gaps.py k n [step]`: distances between texts and everything else (run k = 0..n-1 in parallel). It does not measure the scenery (trees, domes): look at the stills. Wrong answers leaving the screen are wanted.

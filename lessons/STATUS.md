@@ -2,6 +2,8 @@
 
 Aggiornata il 24 dicembre 2026. Una riga per ogni video, nell'ordine del corso. **✅ fatto** = confermato e caricato su Drive, con il link.
 
+Ogni video ha anche copertina e testi per YouTube (`cover.jpg` e `youtube.md` nella sua cartella, copia su Drive). Pronti: U0.L0.
+
 Stati: ⬜ da fare · 🖼️ immagini da approvare · 🎬 in lavorazione · ⏸️ in pausa · 👀 da vedere · 👍 confermato, da caricare · ✅ fatto
 
 | N. | Codice | Titolo | Stato | Drive |
