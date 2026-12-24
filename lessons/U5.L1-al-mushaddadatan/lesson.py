@@ -70,7 +70,7 @@ def setup(E):
     nR, nL = mov("نۡ", 330, *inside(hR)(0), CR, inside(hR)), mov("نَ", 330, *inside(hL)(0), G, inside(hL)); L.label("sak", "سَاكِنٌ", 108); L.label("mut", "مُتَحَرِّكٌ", 108)
     fm = f2 + .32   # the two meems do as the drops did: together into the water, out of it as one
     def two(x0): return lambda t: (lambda q: (x0 + (960 - x0) * q, 375 + 150 * q * q))(ez((t - f2 + .45) / .75))
-    M += [(m3 - .45, .75, None)]; B += [(m3 - .45, .75, None, L.MM)]   # the letters leave before the camera: no tree behind them
+    M += [(m3 - .55, .9, pl(L.stars([(DXR, 130, 30)])))]; B += [(m3 - .55, .9, pl(L.stars([(DXL, 130, 30)])))]; L.boxes += [(m3 - .5, d0 + .6, x - 60, 70, x + 60, 190) for x in (DXR, DXL)]   # the letters go up before the camera leaves: no tree behind them
     M += [(d0, 1.2, pl(nR)), (f1 + .56, .85, pl(mov("نَّ", 400, 960, 440, CR, None, Part, (0, 2, 3)))), (e0, .9, pl(mov("مۡ", 400, 1190, 375, CR, two(1190)))), (fm, 1., pl(tx("مَّ", 400, 960, 375, G)))]
     B += [(d0, 1.2, pl(nL)), (f1 + .56, .5, None, L.MM), (e0, .9, pl(mov("مَ", 400, 730, 375, G, two(730))), L.MM), (fm, .5, None, L.MM)]
     sh = mov("نَّ", 400, 960, 440, G, None, Part, (1,)); lf, ld = f1 + .9, f1 + 1.9     # the golden crown leaves the water, goes round the letter, lands on it: there it is the shadda
@@ -206,7 +206,7 @@ def setup(E):
     for i, a, b in ((big, n4, m5), (nn, c0, q11), (mm, c1, q11), (n14, m14, m15), (last, lines[0][1], mb)):   # clouds give way to the letters where they are carried
         def carried(i=i, a=a, b=b): i.x, i.y = i.pos(b) if i.pos else (i.x, i.y); return (a, b, *L._inkbox(i))
         L.boxes.append(carried)
-    L.boxes += [(-1, a1, 780, 180, 1150, 480), (mw - 1., mw + 3., 760, 160, 1170, 500), (a1 - .6, mw - .5, 440, 190, 830, 470), (a1 - .6, mw - .5, 1100, 190, 1490, 470)]
+    L.boxes += [(mb + .6, 1e6, 780, 180, 1150, 480), (-1, a1, 780, 180, 1150, 480), (mw - 1., mw + 3., 760, 160, 1170, 500), (a1 - .6, mw - .5, 440, 190, 830, 470), (a1 - .6, mw - .5, 1100, 190, 1490, 470)]
     sfx = lambda t_, n, v: L.AU.append((t_, f"audio/sfx/{n}.wav", v, None))   # the things are heard, softly, when they move
     water = lambda a, b, v, o: L.AU.append((a, "audio/water.wav", v, (o, o + b - a)))
     for t_, n, v in ((d0 - .3, "leaves", "0.22"), (f1 + .42, "drop", "0.6"), (f2 + .2, "drop", "0.5"), (j0, "bubbles", "0.35"), (wa - .1, "fall", "0.30"), (m5 + 1.7, "page", "0.35"), (m8 + 1.6, "page", "0.35"), (q7 + .3, "leaves", "0.2"), (q11 + .3, "leaves", "0.2"), (ck - .4, "bubbles", "0.35"), (lt[0] - .5, "bubbles", "0.3")): sfx(t_, n, v)
