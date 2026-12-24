@@ -1,0 +1,24 @@
+# The standard prompt of a lesson (owner, 2026-12-24)
+New cloud session on this repository, environment "plainsight" (it has the voice key and the way to Drive). Paste it and change **only the number** in the first line: it is the column N. of `STATUS.md`.
+
+```
+Fai il video della LEZIONE 2 di Rateel.
+
+Il numero è quello della colonna «N.» in lessons/STATUS.md: da lì prendi codice e titolo. Lavora partendo dal branch lessons e parlami in italiano, semplice.
+
+PRIMA leggi: lessons/START.md, lessons/LEARNED.md, lessons/README.md, lessons/STORY-RULES.md, lessons/SIGNS.md, il capitolo del libro in lessons/curriculum/sources/, il testo della lezione in lessons/curriculum/content/ e, se esiste già, la cartella della lezione con il suo NOTES.md. Se un pezzo è già pronto o confermato, riparti da lì.
+
+POI procedi in quest'ordine e fermati dove c'è scritto STOP:
+1. Dammi subito il link e il codice per collegare ChatGPT (docs/CODEX.md).
+2. Storia: un'azione, un oggetto e un percorso solo di questa lezione, presi dal libro. Chiedi suggerimenti anche a ChatGPT. Chi guarda senza audio deve capire la regola.
+3. Elementi dipinti da ChatGPT nello stile dell'intro, niente oggetti disegnati con il codice. Mostrami in una sola immagine la storia e gli elementi, con le tue domande. STOP: aspetta il mio ok.
+4. Video intero, 25 fotogrammi al secondo, con tutti i suoni: mappa delle isole all'inizio (3-4 secondi), voce Orus, recitazione di al-Husary tagliata giusta, natura e suoni leggeri sotto la voce. I sentieri ben collegati, come una strada vera. Niente oggetti sovrapposti o fuori posto, niente scatti.
+5. Fai tutti i controlli scritti in LEARNED.md e README.md, poi mandami il video qui e dimmi che cosa devo guardare o ascoltare con attenzione. STOP: aspetta il mio ok.
+6. Dopo il mio ok: copertina YouTube con lo standard confermato (modello lessons/U0.L0-intro/cover.jpg, istruzioni in fondo a lessons/LEARNED.md): tre scene diverse dipinte da ChatGPT, stesso carattere, stessa luce e stessa posizione delle scritte. Più i testi per YouTube (youtube.md). STOP: scelgo la copertina.
+7. Carica su Drive video, copertina e testi nella cartella «Rateel <numero> - <titolo>» (metodo in LEARNED.md) e segna ✅ con il link in lessons/STATUS.md.
+
+REGOLE: ogni lezione è diversa dalle altre, ma con gli stessi colori, segni, luna e shaykh. Testo coranico solo da quran.com. Nessuna persona santa disegnata. Nessuna scritta dentro le immagini generate. Niente video dentro git. Niente critic e niente pull request senza il mio ok.
+Lavora sul branch video/<numero>-<nome> e fai push spesso; dopo ogni mio ok unisci il lavoro in lessons (ti autorizzo a fare push su questi due branch). Scrivi in LEARNED.md tutto quello che impariamo, così vale per le lezioni dopo.
+```
+
+Notes for the session: `video/…` because old branches named `lesson/U0.L2…`, `lesson/U0.L3…`, `10-1`, `10-2` exist and must not be touched. If the point "paths" of `START.md` is still open, do it first in the engine. The plainsight repository (for the Drive script) is added with `add_repo`, read only; without it or its variables, send the files in the chat and say so.

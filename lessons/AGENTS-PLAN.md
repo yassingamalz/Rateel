@@ -48,7 +48,7 @@ Pieces to make with pro: L3 6, L5 9, L7 10, L4 10 (new sentence of step 13 appro
 2. Look at the **movement**: strips of frames (8 a second) of every change of the letter, every route of the camera, every verse; `check_gaps.py` on the whole lesson at .5 s.
 3. Render in the background, assemble, then the checks of `README.md`.
 4. Push code, `audio/`, `align.json`, `quiz.json`, `NOTES.md` and `review/` (contact sheets, one frame a second, JPEG, under 3 MB in all). Never the mp4. Tell the coordinator.
-   With them the YouTube cover and texts (`cover.py`, `cover.jpg`, `youtube.md`; `LEARNED.md`, last section).
+   With them the YouTube cover and texts (`cover.jpg`, `youtube.md`; `LEARNED.md`, last section).
 5. The coordinator looks at `review/`; after its yes the worker sends the mp4 as a file in its own session.
 
 ## Rules for everybody
