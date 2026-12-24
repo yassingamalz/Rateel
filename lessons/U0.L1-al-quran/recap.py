@@ -8,24 +8,25 @@ def points(m, n):
     ys, xs = np.nonzero(m > .5); P = np.stack([xs, ys], 1).astype(F); r = np.random.default_rng(3); c = P[r.choice(len(P), n, replace=len(P) < n)] + r.random((n, 2)) * .5
     for _ in range(9): i = cKDTree(c).query(P)[1]; k = np.bincount(i, minlength=n); s = np.stack([np.bincount(i, P[:, j], n) for j in (0, 1)], 1); c = np.where(k[:, None] > 0, s / np.maximum(k, 1)[:, None], c)
     return c.astype(F)
+def lines_of(A, rgb):
+    """what is written or shines on the thing: brown ink, gold, flames"""
+    d = np.min([np.abs(rgb - F(c)).max(-1) for c in (WD.hx("#7C5A25"), WD.GOLD)], 0); return ((A > .85) & (d < .16)).astype(F)
 class Flow:
-    """a painted thing becomes a line of writing: drops with the colours of the picture go to the ink; the right end of the line, where one begins to read, is filled first"""
+    """a painted thing becomes a line of writing: its own lines (ink, gold, flames) rise as light and go to the letters, from the right, where one begins to read. The thing stays WHOLE and fades: a Mushaf or a sheet must never look torn"""
     def __init__(s, A, rgb, B, col, soft, pre):
-        """A = the thing without its light, 0 or 1; soft, pre = the same place with the light round it, as it was drawn when it leaves"""
+        """A = the lines of the thing, 0 or 1; soft, pre = the whole thing with the light round it, as it was drawn when it leaves"""
         s.B, s.col, s.soft, s.pre = B, F(col), soft, pre; f = f"txt/flow-{hashlib.md5(np.uint8(A * 9).tobytes() + np.uint8(B * 9).tobytes() + np.uint8(rgb * 40).tobytes() + str(N).encode()).hexdigest()[:12]}.npz"
         if os.path.exists(f): z = np.load(f); s.a, s.b, s.c = z["a"], z["b"], z["c"]
         else:
             from scipy.optimize import linear_sum_assignment as lsa
-            a, b = points(A, N), points(B, N); na, nb = ((q - q.mean(0)) / q.std(0) * F((1., .5)) for q in (a, b)); i, j = lsa(((na[:, None] - nb[None]) ** 2).sum(-1)); s.a, s.b = a[i], b[j]; w = cv2.GaussianBlur(A, (0, 0), 2.)[..., None] + 1e-3
-            q = cv2.GaussianBlur(rgb * A[..., None], (0, 0), 2.) / w; p = np.clip(s.a.astype(int), 0, (A.shape[1] - 1, A.shape[0] - 1)); s.c = q[p[:, 1], p[:, 0]]; g = f"{f[:-4]}.{os.getpid()}.npz"; np.savez(g, a=s.a, b=s.b, c=s.c); os.replace(g, f)
+            a, b = points(A, N), points(B, N); na, nb = ((q - q.mean(0)) / q.std(0) * F((1., .5)) for q in (a, b)); i, j = lsa(((na[:, None] - nb[None]) ** 2).sum(-1)); s.a, s.b = a[i], b[j]; s.c = np.repeat(F(WD.GOLD)[None], N, 0); g = f"{f[:-4]}.{os.getpid()}.npz"; np.savez(g, a=s.a, b=s.b, c=s.c); os.replace(g, f)
         s.w = ((A > .5).sum() / N, (B > .5).sum() / N); x = s.b[:, 0]; s.q = (x.max() - x) / np.ptp(x)
-        h, w_ = B.shape; gy, gx = (q.astype(F).ravel()[:, None] for q in np.mgrid[0:h:20, 0:w_:20]); p, q = s.a[::4], s.q[::4]; k = 1 / ((gx - p[:, 0]) ** 2 + (gy - p[:, 1]) ** 2 + 300) ** 1.5
-        s.when = cv2.resize((.34 * (k @ q) / k.sum(1)).reshape(len(range(0, h, 20)), -1).astype(F), (w_, h), interpolation=cv2.INTER_CUBIC); s.ink = .34 * (x.max() - np.arange(w_, dtype=F)[None]) / np.ptp(x)   # when every part of the picture leaves; when every part of the line is written
+        s.ink = .34 * (x.max() - np.arange(B.shape[1], dtype=F)[None]) / np.ptp(x)   # when every part of the line is written
     def draw(s, out, u):
         if u <= 0 or u >= 1: return
         v = np.clip((u - .34 * s.q) / .66, 0, 1); e = v * v * v * (v * (6 * v - 15) + 10); P = s.a + (s.b - s.a) * e[:, None]; P[:, 0] += 46 * np.sin(np.pi * e) * np.sin(s.q * 5 + 1.); c = s.c + (s.col - s.c) * (e * e)[:, None]
-        z = np.clip((u - s.when - .01) / .16, 0, 1); z = z * z * (3 - 2 * z); k = (1 - z)[..., None]; o = out[Y0:Y1, X0:X1]; o[..., :3] = o[..., :3] * (1 - s.soft[..., None] * k) + s.pre * k   # the picture stays whole where its drops have not left yet
-        h, w_ = s.B.shape; m = s.w[0] * (1 - e) + s.w[1] * e; g_ = np.sin(np.pi * np.clip(e, 0, 1)); R = np.sqrt(m / np.pi) * (1 + .75 * g_); D = np.zeros((h, w_), F); C = np.zeros((h, w_, 3), F)
+        k = 1 - ez((u - .10) / .55); o = out[Y0:Y1, X0:X1]; o[..., :3] = o[..., :3] * (1 - s.soft[..., None] * k) + s.pre * k
+        h, w_ = s.B.shape; m = s.w[0] * (1 - e) + s.w[1] * e; g_ = np.sin(np.pi * np.clip(e, 0, 1)); R = np.sqrt(m / np.pi) * (1 + .9 * g_); D = np.zeros((h, w_), F); C = np.zeros((h, w_, 3), F)
         lo, hi = R.min(), R.max() + 1e-3; bins = np.minimum(((R - lo) / (hi - lo) * 5).astype(int), 4)   # big drops far from the line, small ones in it: five sizes
         for b in range(5):
             i = bins == b
@@ -34,7 +35,9 @@ class Flow:
             for dx in (0, 1):
                 for dy in (0, 1): np.add.at(d, (np.clip(y0 + dy, 0, h - 1), np.clip(x0 + dx, 0, w_ - 1)), v4 * (np.abs(1 - dx - (x - x0)) * np.abs(1 - dy - (y - y0)))[:, None])
             d = cv2.GaussianBlur(d, (0, 0), float(R[i].mean()) * .95 + .55); D += d[..., 3]; C += d[..., :3]
-        a = np.clip((D - .24) * 2.8, 0, 1); g = np.clip((u - np.clip(s.ink, 0, .34) - .60) / .06, 0, 1); g = g * g * (3 - 2 * g); a = (a * (1 - g) + s.B * g)[..., None]; C = C / np.maximum(D, 1e-3)[..., None]; C = C * (1 - g[..., None]) + s.col * g[..., None]; o[..., :3] = o[..., :3] * (1 - a) + C * a
+        a = np.clip((D - .24) * 2.8, 0, 1); g = np.clip((u - np.clip(s.ink, 0, .34) - .60) / .06, 0, 1); g = g * g * (3 - 2 * g); a = (a * (1 - g) + s.B * g)[..., None]; C = C / np.maximum(D, 1e-3)[..., None]; C = C * (1 - g[..., None]) + s.col * g[..., None]
+        hz = cv2.resize(cv2.GaussianBlur(cv2.resize(a[..., 0], None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA), (0, 0), 5.), (w_, h))[..., None] * (1.5 * min(1., u / .2) * min(1., (1 - u) / .25)); hz = np.clip(hz, 0, .5); o[..., :3] = o[..., :3] + (1 - o[..., :3]) * hz * F(WD.GOLD) * .8   # light round what flies
+        o[..., :3] = o[..., :3] * (1 - a) + C * a
 def closing(L, st, lines, shows, moon_at, praise, YS=(94, 208, 322, 444), size=74, blessing="بَارَكَ اللَّهُ فِيكَ", right=1540):
     n = len(lines); YS = YS[:n]; t0 = lines[0][1]; L.label("bk", blessing, 150); L.M += [(praise - .3, 1.3, L.pl(L.tx("أَحْسَنْتَ", 300, 960, 380, L.GOLD))), (t0 - .75, 1.2, L.pl(L.stars([(right + 50, y, 30) for y in YS]))), (moon_at, 1.9, L.pl(L.moon()))]; L.end = moon_at
     IN = [q - .15 for _, q in lines]; GO = [q - FLY + .25 for _, q in lines[1:]] + [moon_at - 1.5 - FLY]; flows = {}   # each one leaves when its sentence has been told and is written when the next begins
@@ -43,7 +46,7 @@ def closing(L, st, lines, shows, moon_at, praise, YS=(94, 208, 322, 444), size=7
     def line(cv, i, a=1.): L.say(cv, f"p{i}", right - L.label_size(f"p{i}")[0] / 2 + size * .45, YS[i] - 2, a)
     def flow(i):
         if i not in flows:
-            q = [np.full((H, W, 3), v, F) for v in (0, 1)]; [shows[i](o, GO[i], 1., GO[i] - IN[i]) for o in q]; A = np.clip(1 - (q[1] - q[0]).mean(-1), 0, 1)[Y0:Y1, X0:X1]; pre = q[0][Y0:Y1, X0:X1]; rgb = (pre / np.maximum(A, .05)[..., None]).clip(0, 1); z = np.zeros((H, W, 4), F); line(z, i); flows[i] = Flow((A > .9).astype(F), rgb, z[Y0:Y1, X0:X1, 3], L.CREAM, A, pre)
+            q = [np.full((H, W, 3), v, F) for v in (0, 1)]; [shows[i](o, GO[i], 1., GO[i] - IN[i]) for o in q]; A = np.clip(1 - (q[1] - q[0]).mean(-1), 0, 1)[Y0:Y1, X0:X1]; pre = q[0][Y0:Y1, X0:X1]; rgb = (pre / np.maximum(A, .05)[..., None]).clip(0, 1); z = np.zeros((H, W, 4), F); line(z, i); flows[i] = Flow(lines_of(A, rgb), rgb, z[Y0:Y1, X0:X1, 3], L.CREAM, A, pre)
         return flows[i]
     def back(out, fg, t):
         k = ez((t - moon_at - .8) / 1.2)
