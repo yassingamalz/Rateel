@@ -49,10 +49,10 @@ def text(o, i, x, y, h=None, col=CREAM, k=1., q=.5):
     a = E.tp(i)[0]; ys, xs = np.where(a > .2); a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; f = h / a.shape[0] if h else q; a = cv2.resize(a, None, fx=f, fy=f, interpolation=cv2.INTER_AREA)[..., None] * k; stamp(o, np.dstack([a * col, a]).astype(F), x, y)
 CORAL, AMBER = F((.36, .42, .92)), F((.30, .66, .96))
 # ---- places
-def sky(o, t, mx, my, R=50, day=0.):
+def sky(o, t, mx, my, R=50, day=0., k=1.):
     lay(o, "l2b_sky")
     if day > .01: d = np.empty_like(o); lay(d, "l2b_dawn", dy=-300); o += (d - o) * day
-    stars(o, t, 1 - day); day < .99 and crescent(o, mx, my, R, 1 - day)
+    stars(o, t, 1 - day); day < .99 and k > .01 and crescent(o, mx, my, R, (1 - day) * k)
 def quay(o, t=0., z=1.):
     """the harbour; through the door one sees the house of weights with its balance"""
     sky(o, t, 1560, 190, 58); r = np.zeros((H, W, 3), F); house(r, t); balance(r, 1000, 1010, 1.15); q = .32; s = warp(r, q, 1000, 1010, 960, 742); m = np.zeros((H, W, 1), F); m[360:750, 820:1090] = 1; o[:] = o * (1 - m) + s * m; lay(o, "l3b_quay", z, 960, 700)

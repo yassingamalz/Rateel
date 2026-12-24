@@ -56,8 +56,8 @@ def setup(E):
     J = {k: L.job(h, 330) for k, h in dict(tha="ث", sin="س", hha="ح", kha="خ", sad="ص", taa="ط", ta="ت").items()}
     # ---- 3. what the balance weighs: right = the letter as it is, left = the letter as it is read
     fall = at("s03", "سِينًا") - .1; back = S["s04"] - 1.1; h1 = at("s08", "فَمَخَارِجُ") - .1; h2 = at("s08", "وَالصِّفَاتُ") - .2; wj = at("s08", "وَاجِبٌ") - .9; hr = at("s08", "حَرَامٌ") - .3; ta1 = at("s09", "حَتَّى") - .3; tb = at("s09", "تَفْخِيمُ") + .25; t9 = at("s09", "أَوْ") + .35; ta2 = at("s09", "طَاءً") - .3; end9 = S["s10"] - 1.2; hot7 = L.quizzes["s07"][1]
-    PAIR = [(S["s03"] + 1.0, "tha"), (S["s08"] + .3, "hha"), (h2 - .5, "sin"), (S["s09"] + .1, "taa"), (tb, "ta")]   # the letter that is right, on both pans
-    TURN = [(fall, back, "tha", "sin"), (S["s07"] + 1.6, S["s08"] - .2, "tha", "sin"), (h1 + .7, h2 - .9, "hha", "kha"), (h2 + 1.3, wj - .2, "sin", "sad"), (hr, S["s09"] - .5, "sin", "sad"), (ta1, t9, "taa", "ta"), (ta2, end9, "ta", "taa")]   # on the left it becomes another one, then it is put right
+    PAIR = [(S["s03"] + 1.0, "tha"), (S["s08"] + .3, "hha"), (h2 + .5, "sin"), (S["s09"] + .1, "taa"), (tb, "ta")]   # the letter that is right, on both pans
+    TURN = [(fall, back, "tha", "sin"), (S["s07"] + 1.6, S["s08"] - .2, "tha", "sin"), (h1 - .65, h2 - .35, "hha", "kha"), (at("s08", "تَغْيِيرُهَا") - .1, wj - .2, "sin", "sad"), (hr, S["s09"] - .5, "sin", "sad"), (ta1, t9, "taa", "ta"), (ta2, end9, "ta", "taa")]   # on the left it becomes another one, then it is put right
     PAIR.insert(1, (S["s07"] + .2, "tha")); m_on, m_off = at("s02", "الْمَيْلُ") - .3, at("s02", "وَهُوَ") - .5
     TH = [(m_on, .15, 1.2), (m_off + .5, 0., 1.1)]; ND = []
     for a, b, *_ in TURN: TH += [(a + (hot7 - a if a == TURN[1][0] else 0) + .25, -.19, .9), (b + .1, 0., .9)]
@@ -163,7 +163,8 @@ def setup(E):
         """a room with an opening, the camera e of the way into the opening at x, y"""
         c = clear(fn); z = math.exp(math.log(Z) * e); c = cv2.warpAffine(c, F([[z, 0, x + (960 - x) * e - z * x], [0, z, y + (540 - y) * e - z * y]]), (W, H)); o *= 1 - c[..., 3:]; o += c[..., :3]
     def into(o, t, u):
-        z = math.exp(math.log(Z7) * u); py = 575; sky(o, t, 1560 + 900 * u, 190 - 300 * u, 58); q = .32 ** (1 - u); r = np.zeros((H, W, 3), F); weights(r, t); f = lambda x, y: (960 * (1 - z) + z * x, py * (1 - z) + z * y); x0, y0 = f(826, 410); x1, y1 = f(1092, 748)
+        z = math.exp(math.log(Z7) * u); py = 575; sky(o, t, 1560 + 900 * u, 190 - 300 * u, 58, 0., ez((t - at("s01", "مَوْضُوعُنَا") - .2) / 1.3))   # never two moons: the one of the lesson becomes the title first
+        q = .32 ** (1 - u); r = np.zeros((H, W, 3), F); weights(r, t); f = lambda x, y: (960 * (1 - z) + z * x, py * (1 - z) + z * y); x0, y0 = f(826, 410); x1, y1 = f(1092, 748)
         s = warp(r, q, 960, 1022, 960, 744 + (1022 - 744) * u); x0, y0, x1, y1 = (int(np.clip(v, 0, m)) for v, m in ((x0, W), (y0, H), (x1, W), (y1, H))); o[y0:y1, x0:x1] = s[y0:y1, x0:x1]; lay(o, "l3b_quay", z, 960, py); u < .9 and [I.glow(o, *f(x, 525), 130 * z, GOLD, .10) for x in (700, 1216)]
     def scene(o, t):
         if t < T2 + D2:
