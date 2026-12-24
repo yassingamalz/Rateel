@@ -1,18 +1,18 @@
 """Voice of a whole lesson in ONE request (Google counts the requests, not their length; and the timbre stays the same all along).
-  tts_whole.py <script.json> [--model=gemini-3.1-flash-tts-preview] [--parts=1] [--from=file.wav]
+  tts_whole.py <script.json> [--model=gemini-2.5-pro-preview-tts] [--parts=1] [--from=file.wav]
 Run it in the lesson's folder with the python of ~/lessons-venv. It asks for all the pieces with pauses between them, hears them again, cuts them where the text says,
 and writes audio/orus-<step>-n.wav (and -x.wav) and align.json (already with the true start of the words). Every piece is compared with its text: read the lines marked LOOK.
 --parts=2 or 3 for a lesson over about 3 minutes of voice. --from = cut again a file already made (no request). The whole files stay in whole/ (not in git).
 gemini-3.8-flash-tts reads the instruction aloud: do not use it here."""
 import base64, difflib, json, os, re, subprocess, sys, urllib.error, urllib.request, numpy as np
-o = {a[2:].split("=")[0]: a.split("=", 1)[1] for a in sys.argv[2:] if "=" in a}; D = json.load(open(sys.argv[1])); MODEL = o.get("model", "gemini-3.1-flash-tts-preview"); SR = 24000
+o = {a[2:].split("=")[0]: a.split("=", 1)[1] for a in sys.argv[2:] if "=" in a}; D = json.load(open(sys.argv[1])); MODEL = o.get("model", "gemini-2.5-pro-preview-tts"); SR = 24000
 bare = lambda w: re.sub("[أإآٱ]", "ا", re.sub("[^\u0621-\u064a\u0671]", "", re.sub("[\u0640\u064b-\u0670]", "", w))).replace("ى", "ي").replace("ة", "ه")
 P = [(f"orus-{s['id']}-{k}", s[f]) for s in D["steps"] for k, f in (("n", "narration"), ("x", "explanation")) if s.get(f)]
 def ask(ps, out):
     t = "اقرأ بصوت معلم هادئ ودافئ، بوضوح وبسرعة متوسطة، واسكت ثانيتين كاملتين بين كل فقرة والتي بعدها:\n\n" + "\n\n".join(p[1] for p in ps)
     b = {"contents": [{"parts": [{"text": t}]}], "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Orus"}}}}}
     try: r = json.load(urllib.request.urlopen(urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent", data=json.dumps(b).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]}), timeout=600))
-    except urllib.error.HTTPError as e: sys.exit(f"{MODEL} {e.code}: {e.read().decode('utf8', 'ignore')[:400]}")
+    except urllib.error.HTTPError as e: sys.exit(f"{MODEL} {e.code}: {e.read().decode('utf8', 'ignore')[:1600]}")
     c = r["candidates"][0]
     if "content" not in c: sys.exit(f"no sound: {c.get('finishReason')} {c.get('finishMessage', '')}")
     pcm = base64.b64decode(c["content"]["parts"][0]["inlineData"]["data"]); pcm = pcm[pcm.find(b"data") + 8:] if pcm[:4] == b"RIFF" else pcm
@@ -38,8 +38,9 @@ def cut(ps, f, R, m):
         c, d = int(B[i] * 100), int(B[i + 1] * 100); on = np.where(q[c:d])[0]
         if not len(on): sys.exit("empty piece " + k)
         s0, s1 = max(B[i], (c + on[0]) / 100 - .05), min(B[i + 1], (c + on[-1]) / 100 + .12); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{s0:.3f}", "-to", f"{s1:.3f}", "-i", f, f"audio/{k}.wav"], check=True); W = []
-        for w, x, y in H:
-            if s0 - .3 < (x + y) / 2 < s1 + .3:
+        own_ok = lambda j, i: own[j] is None or own[j] == i   # a word of the piece before or after is not of this one
+        for j, (w, x, y) in enumerate(H):
+            if own_ok(j, i) and s0 - .3 < (x + y) / 2 < s1 + .3:
                 g = int(max(x, s0) * 100)
                 while g < min(len(q) - 1, int(y * 100) - 12) and not q[g:g + 6].any(): g += 1   # a start that falls in a silence goes to where the sound begins
                 W.append((w, round(max(0, g / 100 - s0), 2), round(min(y, s1) - s0, 2)))

@@ -42,3 +42,5 @@ Owner: be concrete, tell the history too: Uthman sent the Mushaf to several land
 | 6 up to us | وَكَانَ مَعَ مُصْحَفِ الْكُوفَةِ أَبُو عَبْدِ الرَّحْمٰنِ السُّلَمِيُّ، وَعَنْهُ أَخَذَ عَاصِمٌ، وَعَنْ عَاصِمٍ حَفْصٌ، وَبِرِوَايَتِهِ نَقْرَأُ الْيَوْمَ. | same source; the chain of Hafs |
 
 Place: 1 after s06; 2 to 5 take the place of s09 (after Zayd, s08); 6 opens s12. Length: about 1:15 more, near 6:15. The readers' names of the other towns: Zayd (Madina), Ibn al-Sa'ib (Makka), al-Mughira (Sham), Amir (Basra): not said, to keep it light.
+
+**State, 2026-12-24 night:** pictures and scenes approved by the owner. `history.py` = the six scenes inside the lesson, every thing on its word; `script.json` has the new steps `m01`-`m06` (s09 became m02-m05). Times still estimated (`align.json` is a draft): 6:12. To do: voice with gemini 2.5 pro in 2 requests (from 08:00 UTC: delete `align.json` first), denoise, true times of the recitation, `check_gaps.py`, map of islands, whole video.

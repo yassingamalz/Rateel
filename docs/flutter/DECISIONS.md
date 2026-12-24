@@ -654,5 +654,6 @@ Newest entries at the bottom. Status: ✅ decided by the owner · 🟡 proposed,
 | 2026-12-24 | U0.L1 story: one light, two roads (pen and voice), lamps = those who hand the Qur'an on; nobody is drawn or stood for | 🟡 waiting for the owner |
 | 2026-12-24 | Introduction, version 2: the logo that is born is the app's real emblem, new opening, one sentence and one small event for each island, hung on the word heard | asked by the owner ✅, result 🟡 owner looks |
 | 2026-12-24 | Google monthly cap raised by the owner; the whole script of the introduction was voiced in one request | ✅ |
-| 2026-12-24 | Lessons tell the history concretely too: real map, names of lands and towns, why and where (first use U0.L1: the Mushafs of Uthman). What is not in the book carries its source; disputed numbers are not given | asked by the owner ✅, pictures 🟡 |
-| 2026-12-24 | Voice of the lessons: Orus with gemini 3.1 flash | ✅ (owner); its الإدغام still to be checked by ear before U5 |
+| 2026-12-24 | Lessons tell the history concretely too: real map, names of lands and towns, why and where (first use U0.L1: the Mushafs of Uthman). What is not in the book carries its source; disputed numbers are not given | ✅ (owner) |
+| 2026-12-24 | Voice of all the lessons: Orus with **gemini 2.5 pro**, chosen by the owner by ear ("more authentic", 3.1 flash "too professional"); 3.1 flash was also heard as الإضغام 19 times out of 21. One or two requests a lesson with `tts_whole.py`, 50 a day for the project, reopens at 08:00 UTC; light denoise (`afftdn=nr=8:nf=-45`) | ✅ (owner) |
+| 2026-12-24 | U0.L1: the 16 pictures and the 6 scenes on the real map | ✅ (owner) |
