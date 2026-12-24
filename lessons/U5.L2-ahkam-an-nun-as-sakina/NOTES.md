@@ -117,3 +117,10 @@ Story approved by the owner; open questions = the advised answers.
 - **Look of the coordinator** (sheets in `review/`, made before these two touches): the noon in the water stays to the end of 2:256; the lit lanterns breathe while the recitation of 27:8 goes on.
 - **First whole video** sent to the owner on 2026-12-24 (6903 frames, 276 s, loudest point -1.9 dB, one frame a second looked at; 66 minutes to make). Waiting for their view; pronunciation and pauses are theirs to judge.
 - **To do**: one voice only, the first model (16 pieces to make again: all but s07-n, s10-n, s17-n), then `tools/align.py`, `align_fix.py`, movement again, final render. The stills in `story/` are the approved ones.
+
+## Corrections asked by the owner (2026-12-24, after the first whole video; they like it a lot)
+1. **An example right after each rule**: «نَحْوُ قَوْلِهِ تَعَالَى» in the voice, then al-Husary: مِنۡ حَيۡثُ (65:3), مِن لَّدُنَّا (18:65), مِنۢ بَعۡدِ (2:27), مِن فَضۡلِهِۦٓ (4:32). Text of quran.com (`quran.py screen`); the recitation goes on to the end of the phrase, the words on screen stay two. In 65:3, 18:65 and 4:32 it stops at a real pause; in 2:27 at «مِيثَٰقِهِۦ», where the reciter goes on without a breath (cut on the change of sound at 12.86 s). The example comes down from the letters of the rule to the square; the noon and the letter shine when they are heard, and the letters over the path answer; then it goes back to being the noon that waits.
+2. **ikhfa**: «وَعِنْدَ بَاقِي الْحُرُوفِ» (the other letters) in place of «fifteen letters»; the fifteen are still seen in the sky.
+3. **The tanween with its three signs** (ـً ـٍ ـٌ) at the title, at «what is the tanween», and beside the noon at the crossroads.
+
+State: movement done with **estimated** times for s10-s13 (`align.json`; the sound files of these four steps are still the old ones: do not render before the new voice). Then, when the coordinator says so: whole voice again with one model (`tools/tts_whole.py`), `align.py`, `align_fix.py`, look at the movement again, `render.sh`.

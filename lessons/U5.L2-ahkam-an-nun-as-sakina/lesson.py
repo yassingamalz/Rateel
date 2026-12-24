@@ -28,7 +28,14 @@ def setup(E):
     # ------------------------------------------------------------ the clock
     O7, O14 = 25.86, 6.90   # where the recitation starts inside the two files; the times of the words below were read on their spectrum
     L.nar("s01", 1.6, 3.4); L.nar("s02", .5, 1.6); L.nar("s03", .7, 1.3); L.nar("s04", .8, 1.8); L.nar("s05", .8, 1.5); a6, b6 = L.quiz("s06", 1.8); L.nar("s07", 1.6, .6); L.recite("s07", "002256", O7, 30.2, 1.2)
-    L.nar("s08", 1.9, .9); L.nar("s09", .5, 1.3); L.nar("s10", .5, 1.6); L.nar("s11", .6, 1.6); L.nar("s12", .6, 2.2); L.nar("s13", .6, 3.); L.nar("s14", 1.7, .6); L.recite("s14", "027008", O14, 23.6, .9)
+    L.nar("s08", 1.9, .9); L.nar("s09", .5, 1.3); 
+    # after each rule its example, in the reciter's voice: file, words on screen, from - to, (from, to) of the two words, letters that shine, when
+    EX = [("s10", "065003", ["مِنۡ", "حَيۡثُ"], 1.90, 5.70, [(1.90, 2.42), (2.43, 3.25)], ("<i>مِ</i>نۡ", "حَ<i>يۡثُ</i>"), (2.18, 2.75)),
+          ("s11", "018065", ["مِن", "لَّدُنَّا"], 18.04, 22.30, [(18.04, 18.39), (18.40, 20.62)], ("<i>مِ</i>ن", "لَّ<i>دُنَّا</i>"), (18.38, 19.00)),
+          ("s12", "002027", ["مِنۢ", "بَعۡدِ"], 8.37, 12.86, [(8.37, 9.10), (9.11, 9.98)], ("<i>مِ</i>نۢ", "بَ<i>عۡدِ</i>"), (8.72, 9.40)),
+          ("s13", "004032", ["مِن", "فَضۡلِهِۦٓ"], 24.84, 26.75, [(24.84, 25.82), (25.83, 26.60)], ("<i>مِ</i>ن", "فَ<i>ضۡلِهِۦٓ</i>"), (25.10, 26.05))]
+    for (s_, f, _, a, b, *_), lead in zip(EX, (.5, .6, .6, .6)): L.nar(s_, lead, .35); L.recite(s_, f, a, b, 1.5)
+    L.nar("s14", 1.7, .6); L.recite("s14", "027008", O14, 23.6, .9)
     a15, b15 = L.quiz("s15", 2.6); L.nar("s16", 1.1, 2.2); L.nar("s17", .6, 5.)
     c7, c8, c14, c15 = S["s07"] - .1, S["s08"] - .1, S["s14"] - .1, S["s15"] - .1; mo = at("s17", "بَارَكَ") - .3
     # ------------------------------------------------------------ the way: lake, crossroads, lane, crossroads, lake
@@ -47,11 +54,12 @@ def setup(E):
         m, (x, y) = mf(t); m = cv2.resize(m[::-1], None, fx=1, fy=.80, interpolation=cv2.INTER_AREA); return m, (x, yw(t) + ((yw(99.) - 330) if t < 99 else (yw(t) - 330) * .87) * .80 - m.shape[0] / 2)
     n1, n2 = at("s01", "النُّونِ", nth=2) - .5, at("s01", "وَالتَّنْوِينِ") - .3; ti = n2 + 2.6
     noon = lambda: tx(NUN, 300, 960, YB, GOLD)
-    M += [(0, 0, pl(L.moon())), (n1, 1.2, pl(tx(NUN, 380, 960, 285, GOLD))), (n2, 1.1, pl(tx("ـٌ", 420, 960, 300, GOLD))), (ti, 1.4, pl(tx("أَحْكَامُ النُّونِ السَّاكِنَةِ وَالتَّنْوِينِ", 142, 960, 300, GOLD)))]
+    three = lambda size, x, y, gap: [tx(q, size, x + gap * i, y, GOLD) for q, i in zip(("ـً", "ـٍ", "ـٌ"), (1, 0, -1))]   # the tanween is always shown with its three signs
+    M += [(0, 0, pl(L.moon())), (n1, 1.2, pl(tx(NUN, 380, 960, 285, GOLD))), (n2, 1.1, pl(*three(350, 960, 262, 300))), (ti, 1.4, pl(tx("أَحْكَامُ النُّونِ السَّاكِنَةِ وَالتَّنْوِينِ", 142, 960, 300, GOLD)))]
     C += [(0, 0, pl(L.sh(moon2, GOLD * .94))), (n1, 1.2, pl(noon()))]
     # ------------------------------------------------------------ s02: a noun; the noon goes on with the voice, and stops with it
     e2 = at("s02", "آخِرَ") - .3; w1, w2 = at("s02", "وَوَصْلًا") - .1, at("s02", "وَقْفًا") - .25; I2 = lambda a, b, s: [tx(a, s, 960, YB, WET), tx(b, s, 960, YB, GOLD)]
-    M += [(at("s02", "نُونٌ") - .4, 1.0, pl(tx("ـٌ", 400, 960, 290, GOLD))), (e2, 1.2, pl(*word("بَيْتٌ", 300, 960, YA, damm)))]
+    M += [(at("s02", "نُونٌ") - .4, 1.0, pl(*three(350, 960, 262, 300))), (e2, 1.2, pl(*word("بَيْتٌ", 300, 960, YA, damm)))]
     class Right(E.Tx):
         """a word that keeps the right edge of the longer one before it: only its end changes"""
         def __init__(s, old, id, y, col): s.old = old; super().__init__(id, 0, y, col)
@@ -87,7 +95,7 @@ def setup(E):
     n7 = (r["s07"] + N7[0] - O7, r["s07"] + 29.9 - O7)   # in the water it stays to the end of the phrase, to be seen
     # ------------------------------------------------------------ s08, s09: the crossroads
     ST, LT, YS = 1078, 838, 930; ns = lambda x=ST, col=GOLD: tx(NUN, 220, x, YS, col); star = lambda: pl(L.stars([(960, 926, 24)]))
-    M += [(at("s08", "وَلِلنُّونِ") - 1.0, 1.4, pl(ns()))]; B += [(at("s08", "وَالتَّنْوِينِ") - .4, 1., pl(tx("ـٌ", 240, LT, YS - 4, GOLD)), L.MM), (at("s09", "بِحَسَبِ") - .5, 1., None, L.MM)]
+    M += [(at("s08", "وَلِلنُّونِ") - 1.0, 1.4, pl(ns()))]; B += [(at("s08", "وَالتَّنْوِينِ") - .4, 1., pl(*three(190, 796, YS - 10, 106)), L.MM), (at("s09", "بِحَسَبِ") - .5, 1., None, L.MM)]
     names = ("الإِظْهَارُ", "الإِدْغَامُ", "الإِقْلَابُ", "الإِخْفَاءُ"); o8 = [at("s08", w) - .1 for w in ("الإِظْهَارُ", "وَالإِدْغَامُ", "وَالإِقْلَابُ", "وَالإِخْفَاءُ")]
     for i, n in enumerate(names): L.label(f"n{i}", n, 88)
     YN, YP, SP = 222, 440, 256; BU = 374   # names, letters at the end of the paths, their size, centre of the bush
@@ -96,8 +104,8 @@ def setup(E):
     rows = (list("ءهعحغخ"), ["يـ", *"رملون"], ["ب"], list("صذثكجشقسدطزفتضظ")); pick = "حلبف"; YR = 96
     rx = [[960 + ((len(q) - 1) / 2 - j) * (150 if len(q) < 10 else 114) for j in range(len(q))] for q in rows]; ry = lambda c: YR - (18 if c in "حعغخجي" else 6 if c in "رمولنقصضزسش" else 0)
     row = lambda i: pl(*[tx(c, 104, x, ry(c), GOLD if c == pick[i] else CREAM) for c, x in zip(rows[i], rx[i])]); one = lambda i: tx(pick[i], 104, rx[i][rows[i].index(pick[i])], ry(pick[i]), GOLD)
-    R0 = [at("s10", "أَحْرُفِ") - .5, at("s11", "أَحْرُفِ") - .4, at("s12", "الْبَاءِ") - .8, at("s13", "خَمْسَةَ") - .4]   # the letters are seen in the sky
-    A0 = [at("s10", "السِّتَّةِ،") + .1, at("s11", "يَرْمُلُونَ،") + .1, at("s12", "الْبَاءِ") + .1, at("s13", "حَرْفًا")]         # one of them comes down beside the noon
+    R0 = [at("s10", "أَحْرُفِ") - .5, at("s11", "أَحْرُفِ") - .4, at("s12", "الْبَاءِ") - .8, at("s13", "بَاقِي") - .4]   # the letters are seen in the sky
+    A0 = [at("s10", "السِّتَّةِ،") + .1, at("s11", "يَرْمُلُونَ،") + .1, at("s12", "الْبَاءِ") + .1, at("s13", "الْحُرُوفِ") + .1]; A0[3] = max(A0[3], R0[3] + 1.05)         # one of them comes down beside the noon
     G0 = [max(at(s, w) - .1, a + 1.15) for s, w, a in zip(("s10", "s11", "s12", "s13"), names, A0)]                                  # its lantern lights, they walk
     F0 = [at("s10", "وَاضِحَةً."), at("s11", "تَدْخُلُ"), at("s12", "تُقْلَبُ"), at("s13", "تُخْفَى")]; F0 = [max(f, g + 1.45) for f, g in zip(F0, G0)]   # what becomes of the noon
     ends = [S["s11"], S["s12"], S["s13"], c14]; Z = (76, 70, 112, 92)
@@ -107,6 +115,10 @@ def setup(E):
         if i: M += [(ends[i - 1] - .5, 0, star()), (ends[i - 1] - .5, 1., pl(ns()))]
         if i < 3: M += [(G0[i], 1.3, pl(tx(NUN, SP, PN[i], YP, GOLD)))]
     M += [(F0[1], .9, None, L.BB), (F0[2], 1.0, pl(tx("م", SP, PN[2], LY[2], GOLD))), (F0[3], 1.5, pl(tx(NUN, 72, BU, D.CREST - 58, GOLD)))]; L.spin(F0[2]); B += [(F0[1], .9, pl(tx("لّ", SP, XI[1], LY[1], GOLD)))]
+    # the example: it comes down from the letters of the rule to the square, where the noon had met the letter; at the end it goes back to being the noon that waits
+    V = []; T0 = [max(at(q[0], "نَحْوُ") - .2, f + d) for q, f, d in zip(EX, F0, (.2, 1.1, 1.2, 1.7))]
+    for i, (s_, _, w, a, b, seg, f, n) in enumerate(EX):
+        V.append(L.verse(w, 184, 960 if i < 3 else 974, 916, r[s_], a, seg, [(" ".join(f"<w>{q}</w>" for q in f), *n)], until=ends[i])); X += [(T0[i], 1.2, pl(V[i]), L.BB if i == 1 else L.MM), (ends[i] - .5, 1., None, L.MM)]
     # M flows into B for the merging: it is born again from the star of the crossroads
     # what stays over the paths while the noon goes on: the same texts at the same points
     L.label("c0n", NUN, SP); L.label("c0l", "ح", SP); L.label("c1", "لّ", SP); L.label("c2n", "م", SP); L.label("c2l", "ب", SP); L.label("c3l", "ف", SP); L.label("c1l", "ل", SP)
@@ -154,7 +166,7 @@ def setup(E):
             cv2.polylines(out, [(np.stack([WD.X, y + 5 + 4 * np.sin((WD.X + L.cam.at(t)[0] * .85) / 95 + t * 1.6)], 1) * 8).astype(np.int32)], False, tuple(float(v) for v in WD.FOAM), 6, cv2.LINE_AA, 3)
             if t < c8 + 3: D.jetty(out, 1085 + ox + pan, 900 + oy, 2600 + ox + pan)
         if L.world.visible("garden", t):
-            ox, oy = off("garden", t); P, Q = state(t); D_ = 1 - .85 * grow(t); CR.draw(out, t, ox, oy, P, [(a * D_, c) for a, c in Q])
+            ox, oy = off("garden", t); P, Q = state(t); D_ = 1 - .85 * grow(t); CR.draw(out, t, ox, oy, P, [(a * D_, c) for a, c in Q], 1 - max(on(t, a, b - .1, .5, .5) for a, b in [*zip(T0, ends), (at("s08", "وَالتَّنْوِينِ") - .6, at("s09", "بِحَسَبِ") + .3)]))   # no star under an example
         if L.world.visible("garden2", t):
             ox, oy = off("garden2", t); Q = [(0., None)] * 4
             for i, t0 in h14: Q[i] = (on(t, t0 + .75, u=.35), None)
@@ -193,6 +205,7 @@ def setup(E):
                 g = on(t, at("s13", "غُنَّتُهَا.") - .3); threads(out, t, (BU + 40 + ox, 566 + oy), (BU - 84 + ox, 332 + oy), g)
                 g = on(t, F0[2] + 1.); threads(out, t, (PN[2] - 24 + ox, 352 + oy), (PN[2] - 250 + ox, 348 + oy), g)
                 g = on(t, F0[0] - .1, S["s11"]); g > .01 and L.glow(out, PN[0] + ox, YP, 150, 160, .34 * g)
+                for i, q in enumerate(EX): g = on(t, r[q[0]] + q[7][0] - q[3], r[q[0]] + q[7][1] - q[3] + .5, .25, .7); g > .01 and L.glow(out, (PN[i] + PL[i]) / 2 + ox if i not in (1, 3) else (XI[1], BU)[i // 3] + ox, 440 if i < 3 else D.CREST - 76, 230, 170, .42 * g)   # the letters of the rule answer when the reciter says them
                 g = on(t, at("s09", "الْحَرْفِ") - .2, A0[0] + .6)   # an empty place beside the noon: who will come
                 if g > .01: th = np.linspace(0, 2 * math.pi, 70); L.glow(out, LT + ox, YS, 120, 90, .30 * g * (.75 + .25 * math.sin(t * 3.4))); cv2.ellipse(out, (int(LT + ox), YS + 58), (84, 22), 0, 0, 360, tuple(float(v) for v in GOLD * (.35 + .65 * g)), 4, cv2.LINE_AA)
             if c15 < t < c15 + 90:

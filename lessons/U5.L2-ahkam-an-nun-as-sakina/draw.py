@@ -89,7 +89,7 @@ class Crossroads:
         for (m, g, inn), cut in zip(s.c, s.cuts): lay(B, m, edge); lay(B, inn, dark); lay(B, cut, edge, .8)
         lay(B, s.stem, edge); lay(B, s.stemi, dark); lay(B, s.plaza, edge); lay(B, s.plazai, WD.hx("#154836")); lay(B, s.ring, RIM, .55); lay(B, s.tile, edge, .55); s.base = B
         for sp, i, x, yb, h, fl in (("garden", 3, 942, 775, 54, 0), ("garden", 3, 1370, 762, 50, 1), ("garden", 3, 640, 800, 50, 0), ("trees", 4, 1800, 752, 70, 0), ("garden", 3, 310, 775, 44, 1)): q = WD.tint(s.E, sp, i, h, WD.NEAR, .10, 0, bool(fl)); s.E.put(B, q, x - q.shape[1] / 2, yb - q.shape[0])
-    def draw(s, out, t, ox, oy, paths, lamps, bush=None):
+    def draw(s, out, t, ox, oy, paths, lamps, star=1.):
         """paths = [(progress 0..1, brightness 0..1, colour or None)] and lamps = [(lit, colour or None)], right to left"""
         if abs(ox) > W + 300: return
         if s.c is None: s.build()
@@ -98,12 +98,13 @@ class Crossroads:
         y = CREST + oy + 26 * ((u - 960) / 960) ** 2 + 5 * np.sin(u / 170 + 1); WD.fill(out, y, WD.hx("#0C3628"))
         M = lambda m: shift(m, ox) if round(ox) else m
         b_ = M(s.base); out *= 1 - b_[..., 3:]; out += b_[..., :3]
+        if star < .99: lay(out, M(np.clip(s.ring * 1.6 + s.tile + (s.plaza - s.plazai) * 1.2, 0, 1)), WD.hx("#154836"), 1 - star)   # the ornaments of the square give way to a word
         any_ = 0.
         for (m, g, inn), cut, (pr, br, col) in zip(s.c, s.cuts, paths):
             if pr <= .01 or br <= .01: continue
             any_ = max(any_, br * min(1, pr * 5)); lm = M(m * np.clip((pr * 1.12 - g) / .08, 0, 1)) * br; gl = cv2.resize(cv2.GaussianBlur(lm[::4, ::4], (0, 0), 9), (W, H)); WD.lit_(out, gl * .5) if col is None else out.__setitem__(slice(None), out * (1 - .45 * gl[..., None]) + col * .45 * gl[..., None])
             lay(out, lm, F((.33, .70, .96)) if col is None else col * .92); lay(out, M(inn) * lm, F((.50, .84, 1.)) if col is None else col); lay(out, M(cut) * lm, F((.26, .58, .84)) if col is None else col * .75, .75)
-        lay(out, M(s.star), WD.hx("#C79A48") * (.75 + .25 * any_) + F((.05, .10, .12)) * any_)
+        lay(out, M(s.star), WD.hx("#C79A48") * (.75 + .25 * any_) + F((.05, .10, .12)) * any_, star)
         for sp, i, x, yb, h, fl in (("garden", 3, 1822, 880, 120, 0), ("garden", 3, 118, 860, 110, 1), ("trees", 4, 1742, 1020, 150, 0), ("trees", 4, 205, 1020, 160, 1), ("garden", 2, 440, 1000, 120, 0), ("garden", 3, 1560, 930, 95, 1)): q = WD.tint(E, sp, i, h, WD.NEAR, .08, 0, bool(fl)); WD.put(out, q, x + ox - q.shape[1] / 2, yb + oy - q.shape[0])
         for x, (lit, col) in zip(POST, lamps): post(E, out, x + ox, 764 + oy, 172, t, lit, col, 114, -1)
 def lane(E, out, t, ox, oy, xs, lamps):
