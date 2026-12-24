@@ -230,9 +230,15 @@ class Stage:
         if sounds:
             def bed(f, v, a, b):
                 while a < b - 1: d = min(40, b - a); s.AU.append((a, f"audio/{f}.wav", v, (0, d))); a += d
-            for q, n in zip(W_.stops, W_.stops[1:] + [None]): bed("water" if q["kind"] == "sea" else "night", "0.7" if q["kind"] == "sea" else "0.8", q["t0"] + .3 * (q["t0"] > 0), n["t0"] + .6 if n else s.t - .2)
-            for k in s.M: k[1] > 0 and s.sound(k[0], "swish", "0.5")
-            for t0, *_ in W_.moves[1:]: s.sound(t0 + .1, "swish", "0.9")
+            for q, n in zip(W_.stops, W_.stops[1:] + [None]): bed("water" if q["kind"] == "sea" else "night", "1.0" if q["kind"] == "sea" else "1.6", q["t0"] + .3 * (q["t0"] > 0), n["t0"] + .6 if n else s.t - .2); q["kind"] != "sea" and bed("birds", "0.45", q["t0"] + .3 * (q["t0"] > 0), n["t0"] + .6 if n else s.t - .2)   # real birds, soft (owner, 2026-12-24)
+            for k in s.M: k[1] > 0 and s.sound(k[0], "swish", "0.3")
+            for t0, *_ in W_.moves[1:]: s.sound(t0 + .1, "swish", "0.5")
+        bells, last = [], -99.   # few bells: the right answers of the quiz always, the others not nearer than 45 s to another one (owner, 2026-12-24)
+        keep = [t0 for t0, f, v, *_ in s.AU if f.endswith("chime.wav") and float(v) >= .6]
+        for c in sorted((c for c in s.AU if c[1].endswith("chime.wav") and float(c[2]) < .6), key=lambda c: c[0]):
+            if c[0] - last > 45 and all(abs(c[0] - k) > 20 for k in keep): last = c[0]
+            else: bells.append(c)
+        s.AU[:] = [c for c in s.AU if c not in bells]
         if s.rects: json.dump(dict(quiz={k: dict(ask=round(a, 2), resume=round(b, 2), answers=s.rects.get(k, [])) for k, (a, b) in s.quizzes.items()}, size=[W, H]), open("quiz.json", "w"), indent=1)
         return TRS, [s._behind], [s._over], W_.moves, s.t, s.AU, s.J, W_.background, W_.front
     def print_times(s):
