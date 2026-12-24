@@ -4,6 +4,10 @@ Aggiornata il 24 dicembre 2026. Una riga per ogni video, nell'ordine del corso. 
 
 Ogni video ha anche copertina e testi per YouTube (`cover.jpg` e `youtube.md` nella sua cartella, copia su Drive). Pronti: U0.L0, U0.L1.
 
+**Su YouTube:** U0.L0 **pubblico** dal 24 dicembre 2026: https://youtu.be/21TSRR0CUjQ, primo commento inserito, da fissare a mano (playlist pubblica «رَتِّلْ: تعلّم التجويد من الصفر»: https://www.youtube.com/playlist?list=PLG4WgSg4-qLo). Passi fatti: `youtube.json`.
+
+U0.L2 caricato il 24 dicembre 2026, **privato**, in attesa dell'ok per pubblicarlo: https://youtu.be/3HEC2ATDF0k. U0.L1 non è ancora su YouTube.
+
 Ordine di lavoro: lezioni 01-05, poi l'unità 5 (26-37), poi 06 e tutte le altre. Su YouTube la playlist segue sempre la colonna N. Canale: [سراج الأحاديث](https://www.youtube.com/@siraajalahadith).
 
 Stati: ⬜ da fare · 🖼️ immagini da approvare · 🎬 in lavorazione · ⏸️ in pausa · 👀 da vedere · 👍 confermato, da caricare · ✅ fatto
