@@ -483,6 +483,6 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] YouTube, U0.L0: the owner pins the first comment by hand (no API for it).
 - [x] YouTube, U0.L1 and U0.L2: public since 2026-12-24 (`lessons/youtube.json`), first comments written.
 - [ ] YouTube, U0.L1 and U0.L2: the owner pins the first comments by hand.
-- [ ] **YouTube, U0.L3**: private since 2026-12-24 (https://youtu.be/bAHujsZN0Us). Waits for the owner: choice of the cover (page of the lesson, round `cover`; A is on it for now) and the day; then `youtube.py publish` and `comment`, and the owner pins the comment.
+- [ ] **YouTube, U0.L3**: private since 2026-12-24 (https://youtu.be/bAHujsZN0Us). Cover A chosen by the owner. Waits for the owner's yes to publish; then `youtube.py publish` and `comment`, and the owner pins the comment.
 - [ ] **YouTube Shorts from the lessons** (owner, 2026-12-24: needed for more views on the channel): **studied in a separate chat** (owner, 2026-12-24). Claude's proposal to start from, not confirmed: one idea in 20-40 s, made vertical (9:16) and not cut from the lesson, 3 samples first (one from the intro, two from U0.L1), each one leading to its full lesson.
 - [ ] **Study: name and look of the YouTube channel closer to the app** (owner, 2026-12-24: to keep in mind, not now): new name, handle, picture, banner and style near «رَتِّلْ»; weigh what the channel already has (about 3,290 subscribers, 145 videos, mostly recitations). Until then everything stays as it is.
