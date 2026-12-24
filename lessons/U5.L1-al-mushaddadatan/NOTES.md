@@ -141,8 +141,8 @@ Drawn for the noon; the meem (lips closed, tongue at rest) would need its own mo
 - **Open:** listening is for the owner (mixed voice, *flash* files provisional; where the recitation starts; the end of 28:7).
 
 ## Recitation from the beginning of the aya (owner's new rule, 2026-12-24; not rendered yet)
-- **8:43 -> 108:1** «إِنَّآ أَعۡطَيۡنَٰكَ ٱلۡكَوۡثَرَ», **28:7 -> 101:9** «فَأُمُّهُۥ هَاوِيَةٞ», **111:4** now whole. All four ayas are heard and shown whole, from the beginning.
+- **8:43 -> 108:1** «إِنَّآ أَعۡطَيۡنَٰكَ ٱلۡكَوۡثَرَ», **28:7 -> 101:9** «فَأُمُّهُۥ هَاوِيَةٞ», **111:4** as approved in the stills: only «حَمَّالَةَ ٱلۡحَطَبِ» (rule corrected the same day: only the words that are needed, from the very first letter). The other three are whole short ayas.
   Why another aya: the breath that holds «وَلَٰكِنَّ ٱللَّهَ سَلَّمَ» begins at «وَلَوۡ أَرَىٰكَهُمۡ» (10 words, 16 s), the one of «فِي ٱلۡيَمِّ» at «فَإِذَا خِفۡتِ» (10 words, 15 s): too long for one line of large text.
   8:43 and 28:7 are examples of the book (p. 256), the two new ones are ours, **confirmed by the owner on 2026-12-24** («Usa i versetti nuovi», in this session). «سَلَّمَ» stays in quiz 2.
 - Text of steps 6 and 9: only the name of the sura changed (الْكَوْثَرِ, الْقَارِعَةِ). **Their voice files still say the old names**: to be replaced by the new voice.
-- Seconds of the files: 111:4 .30-7.1 (ghunna 3.23-4.05); 108:1 .15-8.2 (.41-1.42); 101:9 .30-5.2 (.90-1.69).
+- Seconds of the files: 111:4 2.85-7.1 (the breath of the ha begins at 2.85, where the long u of «وَٱمۡرَأَتُهُۥ» ends: spectrogram; the cut alone is heard as «حمالة الحطب»; ghunna 3.23-4.05); 108:1 .15-8.2 (.41-1.42); 101:9 .30-5.2 (.90-1.69).

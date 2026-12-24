@@ -32,7 +32,7 @@ def setup(E):
     # ------------------------------------------------ 1. the clock
     L.nar("s01", 1.4); L.nar("s02", .8); L.nar("s03", .9, 1.6); L.nar("s04", .4, 1.)
     L.nar("s05", .9, .4); r1 = L.recite("s05", "114006", .53, 7.5, .9); L.nar("s06", .3, .4); r2 = L.recite("s06", "108001", .18, 8.2, .9)
-    qa, qb = L.quiz("s07"); L.nar("s08", .9, .4); r3 = L.recite("s08", "111004", .33, 7.1, .9); L.nar("s09", .3, .4); r4 = L.recite("s09", "101009", .33, 5.2, .9)
+    qa, qb = L.quiz("s07"); L.nar("s08", .9, .4); r3 = L.recite("s08", "111004", 2.88, 7.1, .9); L.nar("s09", .3, .4); r4 = L.recite("s09", "101009", .33, 5.2, .9)
     L.nar("s10", .9, 1.); ra, rb = L.quiz("s11"); L.nar("s12", .9, .8); L.nar("s13", .5, 1.); L.nar("s14", .9, 2.4); L.nar("s15", .5, 4.6)
     t7x, t11x = L.n0["s07x"], L.n0["s11x"]
     # ------------------------------------------------ 2. one garden, all round it
@@ -44,7 +44,7 @@ def setup(E):
     O14, O15 = 420., 740.; F14, F15 = 960 - .85 * O14, 960 - .85 * O15; g_ = lambda **k: dict(kind="garden", d=2.8, **k)
     L.route(("eve", 0, g_(hour=dict(sky=1.06, glow=.9, stars=.8), dress=avenue)), ("court", m3, g_(dx=3600., dress=court, hour="night")), ("pool", m5, g_(dx=3600., dress=poolside)), ("far", m7, g_(dx=4200., dress=farside)), ("hall", m8, dict(dress=dict(lanterns=[(70, 190, .5), (560, 130, .42), (1130, 170, .5), (1790, 230, .6)]))),
             ("court", m10, g_(hour="deep")), ("far", m12, g_()), ("court", m14, g_(hour=dict(sky=1.10, glow=.9, stars=.6), off=O14)), ("court", m15, g_(hour=dict(sky=1.18, glow=1.2, stars=.4), off=O15)))
-    vis = L.world.visible; pe, pf, pp, ph = L.spot("eve", 960, 862), L.spot("court", 960, FY), L.spot("pool", 0, 0), L.spot("hall", 660, 850)
+    vis = L.world.visible; pe, pf, pp, ph = L.spot("eve", 960, 862), L.spot("court", 960, FY), L.spot("pool", 0, 0), L.spot("hall", 760, 850)
 
     # ------------------------------------------------ 3. s01-s02: the moon that is two and one; the sound from the nose
     a1 = at("s01", "الأَوَّلِ"); mw = at("s01", "مَوْضُوعُنَا"); a2 = at("s01", "الْمُشَدَّدَتَانِ")
@@ -95,9 +95,9 @@ def setup(E):
     star = lambda x, y: pl(L.stars([(x, y, 30)])); M += [(m5 + .5, 1.8, star(bx, by)), (at("s05", "سُورَةِ") - .5, 1.5, pl(V1)), (S["s06"] + .1, 1.2, star(bx, by)), (at("s06", "سُورَةِ") - .5, 1.5, pl(V2))]
     L.quiet(at("s05", "سُورَةِ"), m7, VX, 330, 700, 330, .32)
     # ------------------------------------------------ 7. s08-s09: the verses of the meem, in the hall
-    hx_, hy = L.shaykh("hall", 1500, 690, page=(m8 + 1.6, m10)); w3 = ["وَٱمۡرَأَتُهُۥ", "حَمَّالَةَ", "ٱلۡحَطَبِ"]; w4 = ["فَأُمُّهُۥ", "هَاوِيَةٞ"]; sg3, sg4 = [(.3, 2.8), (2.81, 5.49), (5.5, 6.8)], [(.31, 2.78), (2.8, 4.7)]   # whole ayas, from their beginning
-    fc3 = [("<w><i>وَٱمۡرَأَتُهُۥ</i></w> <w><i>حَ</i>مَّ<i>الَةَ</i></w> <w><i>ٱلۡحَطَبِ</i></w>", 3.23, 4.05)]; fc4 = [("<w><i>فَأُ</i>مُّ<i>هُۥ</i></w> <w><i>هَاوِيَةٞ</i></w>", .9, 1.69)]
-    V3 = L.verse(w3, 150, 645, 330, r3, .3, sg3, fc3, until=S["s09"] + .6); V4 = L.verse(w4, 185, 520, 330, r4, .3, sg4, fc4, until=m10 + .2)
+    hx_, hy = L.shaykh("hall", 1500, 690, page=(m8 + 1.6, m10)); w3 = ["حَمَّالَةَ", "ٱلۡحَطَبِ"]; w4 = ["فَأُمُّهُۥ", "هَاوِيَةٞ"]; sg3, sg4 = [(2.86, 5.49), (5.5, 6.8)], [(.31, 2.78), (2.8, 4.7)]   # 111:4 from the first letter of its second word
+    fc3 = [("<w><i>حَ</i>مَّ<i>الَةَ</i></w> <w><i>ٱلۡحَطَبِ</i></w>", 3.23, 4.05)]; fc4 = [("<w><i>فَأُ</i>مُّ<i>هُۥ</i></w> <w><i>هَاوِيَةٞ</i></w>", .9, 1.69)]
+    V3 = L.verse(w3, 190, 487, 330, r3, 2.85, sg3, fc3, until=S["s09"] + .6); V4 = L.verse(w4, 185, 620, 330, r4, .3, sg4, fc4, until=m10 + .2)
     M += [(m8 + .5, 1.8, star(hx_, hy)), (at("s08", "سُورَةِ") - .5, 1.5, pl(V3)), (S["s09"] + .1, 1.2, star(hx_, hy)), (at("s09", "سُورَةِ") - .5, 1.5, pl(V4))]; L.quiet(at("s08", "سُورَةِ"), m10, 620, 330, 700, 330, .32)
     def under(V, i):
         """x of the shining letter and lowest place where water may come"""
@@ -161,7 +161,7 @@ def setup(E):
         for V, i, t1 in ((V1, 0, S["s06"]), (V1, 1, S["s06"]), (V2, 0, m7 - .2), (V3, 0, S["s09"]), (V4, 0, m10 - .2)):   # verses: a jet under each doubled letter while it sounds
             _, a, b = V.fc[i]; k = on(t, V.seg[0][0] - .3, t1, .4)
             if k > .01:
-                x, top = under(V, i); hall_ = V in (V3, V4); y0 = 846 if hall_ else FT.POOL_Y; hh = (y0 - top) * (.10 + .90 * on(t, a, b + .1, .55, 1.3) + .30 * ez((t - b - .1) / 1.3)); x = 660 if hall_ else x
+                x, top = under(V, i); hall_ = V in (V3, V4); y0 = 846 if hall_ else FT.POOL_Y; hh = (y0 - top) * (.10 + .90 * on(t, a, b + .1, .55, 1.3) + .30 * ez((t - b - .1) / 1.3)); x = 760 if hall_ else x
                 if not hall_: nozzle(out, x)
                 FT.jet(out, L, x, y0, min(hh, y0 - top), t, k, .8)
         for st, q, ta, tb, xx, ok, t0, lab in (("s07", q7, qa, qb, x7, 1, m8, "7"), ("s11", q11, ra, rb, x11, 2, m12, "11")):   # quizzes
@@ -207,5 +207,5 @@ def setup(E):
     for t_, v in ((f1 + .5, "0.55"), (f2 + .25, "0.6")): L.sound(t_, "drop", v)
     L.sound(ld - .02, "chime", "0.35"); L.AU += [(j0 + .2, "audio/water.wav", "1.6", (3, 3 + m5 - j0)), (ck, "audio/water.wav", "1.2", (6, 6 + q11 - ck)), (lt[0] - .4, "audio/water.wav", "1.1", (9, 9 + m14 - lt[0])), (m14 + 1.8, "audio/water.wav", "1.1", (2, 2 + m15 - m14 - 1.8))]   # a drop in the water, the crown that lands, the jets
     # the stills of story/: moment of each one
-    L.story = [a1 + 1.8, g4 - .3, dm + .9, f1 + 1.52, wq + .7, r1 + 4.6, t7x + 1.4, r3 + 3.6, ck + 2.2, hi + 2., w14 + 1.6, lines[3][1] + 2.2]
+    L.story = [a1 + 1.8, g4 - .3, dm + .9, f1 + 1.52, wq + .7, r1 + 4.6, t7x + 1.4, r3 + 1.1, ck + 2.2, hi + 2., w14 + 1.6, lines[3][1] + 2.2]
     return L
