@@ -115,4 +115,5 @@ Story approved by the owner; open questions = the advised answers.
 - **Camera moves** (`tools/trans.py`): no flashes. **`check_gaps.py` at .5 s**: only the words in two colours (52-67 s) and names leaving with the camera (178-179 s, 209.5 s).
 - **Clock**: everything is tied to words (`at`) except the words of s05, taken by number (`at("s05", 3)`), because written and spoken form are recognised as the same word. The recitation has its own seconds of the file.
 - **Look of the coordinator** (sheets in `review/`, made before these two touches): the noon in the water stays to the end of 2:256; the lit lanterns breathe while the recitation of 27:8 goes on.
+- **First whole video** sent to the owner on 2026-12-24 (6903 frames, 276 s, loudest point -1.9 dB, one frame a second looked at; 66 minutes to make). Waiting for their view; pronunciation and pauses are theirs to judge.
 - **To do**: one voice only, the first model (16 pieces to make again: all but s07-n, s10-n, s17-n), then `tools/align.py`, `align_fix.py`, movement again, final render. The stills in `story/` are the approved ones.
