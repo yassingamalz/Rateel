@@ -38,8 +38,14 @@ class Flow:
         a = np.clip((D - .24) * 2.8, 0, 1); g = np.clip((u - np.clip(s.ink, 0, .34) - .60) / .06, 0, 1); g = g * g * (3 - 2 * g); a = (a * (1 - g) + s.B * g)[..., None]; C = C / np.maximum(D, 1e-3)[..., None]; C = C * (1 - g[..., None]) + s.col * g[..., None]
         hz = cv2.resize(cv2.GaussianBlur(cv2.resize(a[..., 0], None, fx=.25, fy=.25, interpolation=cv2.INTER_AREA), (0, 0), 5.), (w_, h))[..., None] * (1.5 * min(1., u / .2) * min(1., (1 - u) / .25)); hz = np.clip(hz, 0, .5); o[..., :3] = o[..., :3] + (1 - o[..., :3]) * hz * F(WD.GOLD) * .8   # light round what flies
         o[..., :3] = o[..., :3] * (1 - a) + C * a
+def emblem(L, x, y, h):
+    """the emblem of Rateel as shapes for the letters in flight: the stars become it (owner, 2026-12-24: the logo at the end in place of the moon)"""
+    from PIL import Image; a = np.asarray(Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../U0.L0-intro/emblem.webp")).convert("RGBA")).astype(F) / 255; K = 4; hh, w = a.shape[:2]; yy, xx = np.mgrid[0:hh, 0:w]
+    big = lambda m: np.clip((cv2.GaussianBlur(cv2.resize(m, (w * K, hh * K), interpolation=cv2.INTER_CUBIC), (0, 0), 2.6) - .5) * 5 + .5, 0, 1); cream = (a[..., 2] > .42) & (xx > 80) & (xx < 235) & (yy > 60) & (yy < 232)
+    k = h / (hh * K); G, C = (cv2.resize(big(m), None, fx=k, fy=k, interpolation=cv2.INTER_AREA) for m in (a[..., 3] * ~cream, a[..., 3] * cream * (a[..., 2] > .62))); p = (x - G.shape[1] / 2, y - G.shape[0] / 2)
+    return L.pl(L.E.Sh(lambda t: (G, p), F(WD.hx("#F0B10C"))), L.E.Sh(lambda t: (C, p), F(WD.hx("#F9F2D0"))))
 def closing(L, st, lines, shows, moon_at, praise, YS=(94, 208, 322, 444), size=74, blessing="بَارَكَ اللَّهُ فِيكَ", right=1540):
-    n = len(lines); YS = YS[:n]; t0 = lines[0][1]; L.label("bk", blessing, 150); L.M += [(praise - .3, 1.3, L.pl(L.tx("أَحْسَنْتَ", 300, 960, 380, L.GOLD))), (t0 - .75, 1.2, L.pl(L.stars([(right + 50, y, 30) for y in YS]))), (moon_at, 1.9, L.pl(L.moon()))]; L.end = moon_at
+    n = len(lines); YS = YS[:n]; t0 = lines[0][1]; L.label("bk", blessing, 150); L.M += [(praise - .3, 1.3, L.pl(L.tx("أَحْسَنْتَ", 300, 960, 380, L.GOLD))), (t0 - .75, 1.2, L.pl(L.stars([(right + 50, y, 30) for y in YS]))), (moon_at, 1.9, emblem(L, 960, 285, 330))]; L.end = moon_at
     IN = [q - .15 for _, q in lines]; GO = [q - FLY + .25 for _, q in lines[1:]] + [moon_at - 1.5 - FLY]; flows = {}   # each one leaves when its sentence has been told and is written when the next begins
     for i, (h, _) in enumerate(lines): L.label(f"p{i}", h, size); L.sound(GO[i] + .1, "swish", "0.4"); L.sound(GO[i] + FLY - .25, "chime", "0.26"); L.boxes.append(lambda i=i: (GO[i] + .4, moon_at + .8, right - L.label_size(f"p{i}")[0], YS[i] - 45, right, YS[i] + 45))
     L.boxes += [(t0 - .3, moon_at - 1.5, CX - 560, CY - 230, CX + 560, CY + 200), lambda: (moon_at + .5, 1e6, 960 - L.label_size("bk")[0] / 2, 525, 960 + L.label_size("bk")[0] / 2, 615)]

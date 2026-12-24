@@ -15,6 +15,8 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       (owner 2026-11-28, `flutter/24-29-fixes`).
 
 ## App-wide
+- [ ] **Is the repository to be private?** (Claude, 2026-12-24; the owner decides): it is public, so texts, voices, pictures and code of the
+      videos can be copied from here. Before changing it: check that the cloud sessions still reach it (mode B clones it without login).
 - [ ] **Shorter learning paths, to agree with the owner** (owner, 2026-12-24, in the U0.L1 chat: in the app we thought of
       shorter paths to help people, perhaps starting from the noon rather than from the history of the Qur'an; videos go on meanwhile).
       To decide: which lessons make the short path and in which order, whether the history lesson (U0.L1) is optional in it, and

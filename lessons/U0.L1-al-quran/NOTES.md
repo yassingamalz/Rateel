@@ -111,3 +111,10 @@ What each object does:
 ## Surroundings under the voice, cover (owner, 2026-12-24)
 - «Abbassare leggermente» the surroundings: water, night, birds, wind and small sounds at half (-6 dB, `_quieter` at the end of `lesson.py`); from 16 to 22 dB under the voice. Voice, recitation and bell of the right answer as before; pictures the same, only the sound was mixed again. Valid for every lesson (`LEARNED.md`, section 4).
 - Cover: the owner chose scene C, the chain of lamps on the islands (`cover.jpg`).
+
+## The emblem (2026-12-24; the owner's idea, confirmed)
+- The owner confirmed the video, then asked how to protect it from copies and proposed the logo at the end in place of the moon. Done: the stars become the emblem (`recap.emblem`); only frames 8664-8926 rendered again (clips c39..c42, `assemble 43`).
+- Added by the session, confirmed by the owner with the whole video: small emblem at half strength at the top left from 0:16 to 5:48 (`mark.sh`, burned in when the final file is made; that corner is free in every scene, checked every 2 s).
+
+## Closed (2026-12-24)
+Confirmed by the owner. Drive: «Rateel 01 - Al-Quran al-Karim» (video 48,679,330 bytes, cover, texts). Made again from the sources: `../engine/run.py text`, `span` for the clips, `assemble`, then `./mark.sh 16 347`. Clips c0..c24 = frames 0-6830, c25..c38 = sixteenths of 6830-8926, c39..c42 = 8664, 8730, 8795, 8860, 8926; any other cut gives the same film.
