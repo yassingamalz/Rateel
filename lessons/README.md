@@ -11,11 +11,13 @@ Talk to the owner in **Italian**; write docs in English. Read this file, then `S
 - **Shared engine** ready in `engine/` (2026-12-23). First wave of 6 lessons started, up to the stills: `AGENTS-PLAN.md`.
 - Not built yet: the stop for the quiz inside the app (see "Quizzes").
 
+**`STATUS.md` = the table of all the videos for the owner (state, link on Drive): update it in the same commit as the work.**
+
 ## Folders (2026-12-24)
 **One folder for each lesson, and common folders.** Before any work read `LEARNED.md`: everything decided or found out in all the chats.
 | Lesson | State |
 |---|---|
-| `U0.L0-intro/` | introduction, version 5 sent to the owner on 24 Dec |
+| `U0.L0-intro/` | introduction, version 6 **confirmed by the owner on 24 Dec** |
 | `U0.L1-al-quran/` | stills approved, own session; voice from 24 Dec 08:00 UTC |
 | `U5.L1` to `U5.L5`, `U5.L7` | whole videos seen or being made; final voice from 24 Dec 08:00 UTC |
 | `U5.L6-al-iqlab/` | complete, the sample |

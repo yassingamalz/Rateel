@@ -18,8 +18,8 @@ def opening(L, E, island=0, t0=.35, fall=1.0, d=3.7, moon=(960, 330)):
             a = E.tp(ids[k])[0]; ys, xs = np.where(a > .2); a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; q = h / a.shape[0] if h else .5; a = cv2.resize(a, None, fx=q, fy=q, interpolation=cv2.INTER_AREA); C[k, h] = np.dstack([a[..., None] * E.CREAM, a]).astype(F)
         return C[k, h]
     def start():   # made only when a frame of the map is asked for
-        import islands as I
-        box.append((I, I.Map(E, T))); return box[0]
+        import islands as I; from painted import Painted
+        box.append((I, Painted(E, T))); return box[0]
     def cam(t, I):
         x, y, _ = I.POS[island]; a = (2550 + (x - 2550) * .03, 1410 + (y - 1410) * .03, .352); b = (x, y - (235 + .5 * (LIFT.get(island, 385) - 385)), 1.22); e = ez((t - hit + .25) / (d - hit + .35)); z = math.exp(math.log(a[2]) * (1 - e) + math.log(b[2]) * e); w = (1 / z - 1 / a[2]) / (1 / b[2] - 1 / a[2])
         return a[0] * (1 - w) + b[0] * w, a[1] * (1 - w) + b[1] * w, z * (1 + .012 * t)

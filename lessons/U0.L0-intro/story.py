@@ -13,7 +13,7 @@ def T(k, h=None):
     return _c[k, h]
 def text(o, k, x, y, h=None, a=1., dark=.45):
     s = T(k, h); hh, w = s.shape[:2]; m = np.exp(-((WO.X[None] - x) / (w * .62)) ** 2 - ((WO.Y - y) / (hh * 1.0)) ** 2)[..., None] * dark; o[:] = o * (1 - m) + I.SEA1 * .5 * m; WO.put(o, s * a, x - w / 2, y - hh / 2)
-M = I.Map(E, T); o = np.zeros((H, W, 3), F)
+import painted; M = (painted.Painted if os.environ.get("ART", "1") == "1" else I.Map)(E, T); o = np.zeros((H, W, 3), F)
 def on(i, z, dx=0, dy=40): return (POS[i][0] + dx, POS[i][1] + dy, z)
 def arch(o, x, y, w, h):
     glow(o, x, y, h * .8, GOLD, .28); im = np.zeros((H, W, 4), F)

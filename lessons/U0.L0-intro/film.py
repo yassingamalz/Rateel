@@ -134,18 +134,19 @@ def frame(t):
         for j, (x, lb, w) in enumerate(((1500, "w1", "صورة"), (960, "w2", "وآيات"), (420, "w3", "وأسئلة"))):
             s0 = at("s06", w); a = ez((t - s0 + .35) / .7) * (1 - ez((t - B1) / .8))
             if a < .01: continue
-            g = o.copy(); dy = 40 * (1 - a); arch(g, x, 470 + dy, 400, 640); text(g, lb, x, 910 + dy, None, 1, 0)
-            if j != 1: s = I.flat(T("i5" if j == 0 else "q", 300 if j == 0 else 330), GOLD); WO.put(g, s, x - s.shape[1] / 2, 480 + dy + 6 * math.sin(t * 1.3 + j) - s.shape[0] / 2)
-            else: glow(g, 890, 505 + dy, 190, GOLD, .30 + .06 * math.sin(t * 2)); WO.put(g, REC, 960 - REC.shape[1] / 2, 330 + dy)
+            g = o.copy(); dy = 40 * (1 - a); glow(g, x, 470, 460, GOLD, .20); m = np.zeros((H, W, 4), F); xx = np.linspace(-1, 1, 60); I.poly(m, np.vstack([[(x - 150, 118 + dy + AH * .92)], np.stack([x + 150 * xx, 118 + dy + AH * (.12 + .30 * np.abs(xx) ** 2.2)], 1), [(x + 150, 118 + dy + AH * .92)]]), I.hx("#0C3B2F")); g[:] = g * (1 - m[..., 3:]) + m[..., :3]; WO.put(g, ARCH, x - ARCH.shape[1] / 2, 118 + dy); text(g, lb, x, 915 + dy, None, 1, 0)
+            if j != 1: s = I.flat(T("i5" if j == 0 else "q", 250 if j == 0 else 280), GOLD); WO.put(g, s, x - s.shape[1] / 2, 480 + dy + 6 * math.sin(t * 1.3 + j) - s.shape[0] / 2)
+            else: glow(g, 890, 600 + dy, 170, GOLD, .30 + .06 * math.sin(t * 2)); WO.put(g, REC, 960 - REC.shape[1] / 2, 445 + dy)
             if j == 0:   # the noon with its ghunna, three threads
-                for h in range(3): xx = np.linspace(x - 140, x + 140, 60); u = (xx - x) / 140; f = cl((t - s0 - .8) / 1.2); n_ = max(2, int(60 * f)); f > 0 and line_(g, np.stack([xx, 690 + dy + (h - 1) * 13 * np.sqrt(1 - u * u) + 7 * np.sin(u * 5 - t * 3.4 + h * .9)], 1)[::-1][:n_], GOLD, 4, .9)
+                for h in range(3): xx = np.linspace(x - 112, x + 112, 60); u = (xx - x) / 112; f = cl((t - s0 - .8) / 1.2); n_ = max(2, int(60 * f)); f > 0 and line_(g, np.stack([xx, 690 + dy + (h - 1) * 13 * np.sqrt(1 - u * u) + 7 * np.sin(u * 5 - t * 3.4 + h * .9)], 1)[::-1][:n_], GOLD, 4, .9)
             o[:] = o * (1 - a) + g * a
     g = ez((t - T0["s08"] + .3) / 1.)
-    if g > .01: glow(o, X(POS[0][0]), Yy(POS[0][1] - 50), 330 + 260 * ez((t - e8) / 1.6), GOLD, (.4 + .25 * ez((t - e8) / 1.2)) * g); M.name(o, "go", 960, 1010 + 30 * (1 - g), t, 165, g * (1 - ez((t - at("s08", "بسم", .35)) / .45)), GOLD)
+    if g > .01: glow(o, X(POS[0][0]), Yy(POS[0][1] - 50), 330 + 260 * ez((t - e8) / 1.6), GOLD, (.4 + .25 * ez((t - e8) / 1.2)) * g); M.name(o, "go", 960, max(1018, Yy(POS[0][1] + 490)) + 30 * (1 - g), t, 165, g * (1 - ez((t - at("s08", "بسم", .35)) / .45)), GOLD)
     if t > UP:   # and the mosque becomes the logo again
         e = ez((t - UP) / 1.3); b = cv2.resize(cv2.GaussianBlur(cv2.resize(o, (W // 2, H // 2), interpolation=cv2.INTER_AREA), (0, 0), .3 + 3 * e), (W, H)); q = min(1, e * 4); o[:] = (b * q + o * (1 - q)) * (1 - .66 * e); emblem(o, mx * (1 - e) + 960 * e, my * (1 - e) + 520 * e, .70 + .36 * e, ez((t - UP) / .5)); u = (t - UP - 1.2) / 1.4; 0 < u < 1 and glow(o, 960, 520, 760, GOLD, .4 * ez(u / .22) * (1 - u) ** 2)
     k = min(1, (t + OFF) / .8) * (1 - ez((t - TOTAL + 1.1) / 1.)); return np.uint8(np.clip((o + GR[int((t + OFF) * 12) % 6]) * k, 0, 1) * 255)
-REC = E.img("reciter"); REC = cv2.resize(REC, None, fx=430 / REC.shape[0], fy=430 / REC.shape[0], interpolation=3)
+ARCH = painted.pic(E, "p_arch", (569, 41, 535, 855), 445); AH = ARCH.shape[0]
+REC = E.img("reciter"); REC = cv2.resize(REC, None, fx=330 / REC.shape[0], fy=330 / REC.shape[0], interpolation=3)
 g_ = np.random.default_rng(5).normal(0, 1, (H, W)).astype(F); GR = [np.roll(g_, (i * 97, i * 53), (0, 1))[..., None] * .008 for i in range(6)]
 if __name__ == "__main__":
     c = A_[0]; cv2.setNumThreads(1); os.makedirs("clips", exist_ok=True); os.makedirs("out", exist_ok=True); os.makedirs("stills", exist_ok=True)

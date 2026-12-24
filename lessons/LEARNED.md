@@ -52,6 +52,7 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 - There is also a monthly cap on the money, which only the owner can raise. The message 429 says which of the two it is.
 - 3.1 flash: sometimes refuses an ordinary lesson (SAFETY), and its د is heard as ض. Not used.
 - After every voice: each piece transcribed alone and compared with the text; light cleaning, the same for all (`afftdn=nr=8:nf=-45`).
+- Whisper writes sometimes «ض» in «إدغام» also with the pro voice, and changes its answer with the length of the audio: a weak sign, not enough to refuse a voice; the ear of the owner decides (U5.L5).
 - `faster_whisper` wants the sound as an array (decoded with ffmpeg), not the path of the file.
 - `align.py` can skip words that are repeated: compare the number of words with the text; transcribing that piece alone finds them (U5.L1).
 
@@ -61,6 +62,8 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 - Beds that follow each other must overlap by about .1 s, or a hole is heard.
 - `silencedetect` wants `d=0.5`: with `.5` it stops with an error that, if the output is filtered, looks like "no silence". The same for `afade=d=`.
 - **Sounds of things** (owner, 24 Dec, intro): what happens is also heard, softly, under the voice: steps on the stones, clouds that go, pen, door, water, wind. Ready in `engine/audio/sfx/` (list in its README): `L.AU.append((t, "audio/sfx/quill.wav", "0.45", None))`. On the very moment of the movement; no bells.
+
+- **An object that matters is painted, not drawn with shapes by code** (owner, 24 Dec: "sembrano troppo banali"): Codex with a frame of the film as reference, one object for each picture, on magenta; what must move is asked in separate parts (stand, beam, pan); then `tools/key.py`. Code draws sea, stones, light, texts and every movement.
 
 ## 5. Text on screen
 - Font `hafs.woff2` wants the spelling of `quran.py screen`; other spellings draw a small meem or a rosette. It has no Arabic comma and no plain digits: `<q>،</q>`, `<q>٣</q>`.
@@ -94,3 +97,11 @@ In `docs/flutter/BACKLOG.md`. New places drawn by the lessons and worth taking i
 - `python -m py_compile lesson.py` before any parallel job: with a syntax error the `Pool` starts again without end (U5.L2).
 - ffmpeg in scripts always with `-nostdin -y`, or it stops waiting for an answer (U5.L4).
 - Long commands: in the background, in parts, never a waiting loop that looks for its own name. Push after every step: the machine is temporary.
+
+## The painted map (2026-12-24)
+- `engine/painted.py` (`Painted`, same use as `islands.Map`): every object of the thirteen islands is painted (Codex, `tools/intro.list`, `intro2.list`), the code only moves and lights them. The owner: "molto più buoni rispetto a quelli vecchi".
+- **Places are checked, not guessed:** `tools/places.py` reads the feet of every thing on every island and lists what stands on the path, out of the lawn, or on another thing. Run it after every change, then look at each island alone (`art.py 100 .. 112`). It found 32 wrong places on the first storyboard. The few lines left are meant: the path ends at the door of the mosque and of the town, goes through the gate of the garden, the kiosk is on top of the mountain.
+- The path runs near the front edge: the things have the room behind it. A path always ends at a door, a gate or the edge where the stones begin.
+- A painted cloud has a flat bottom: its last third fades out, else a hard line shows while it opens.
+- A picture with two or three things is cut by their real boxes (`cv2.connectedComponents`), never by eye: a wrong box gives a black rectangle.
+- From the lessons: a word flagged by whisper is heard again with a second model before new voice is made (U5.L7); the starts in `align.json` after a pause can be early, up to 0.66 s: compare with the energy (U5.L3); something drawn with `world.front` covers the opening map: switch it on from D - .6 (U5.L7); a letter born from a track still changing shows the old figure for a moment: compare near frames (U5.L1).

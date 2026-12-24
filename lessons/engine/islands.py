@@ -101,7 +101,7 @@ class Map:
                 u = s.A(0)
                 for k in range(10):
                     v = (u - .25 * (k % 5) - 2.3 * (k // 5)) / 3.2; k %= 5
-                    if 0 < v < 1: x, y = C + (k - 2) * 50 + (k - 1.6) * 210 * v, GY - 300 - 330 * v ** .8 + 20 * math.sin(6 * v + k); w = 26; b = math.sin(t * 13 + k * 2); a_ = min(1, 6 * v) * min(1, 4 * (1 - v)); poly(im, [(x - w, y - w * .8 * b), (x, y - 5), (x + w, y - w * .8 * b), (x + 3, y + 9)], CREAM, a_)
+                    if 0 < v < 1: x, y = C + (k - 2) * 50 + (k - 1.6) * 210 * v, GY - 300 - 330 * v ** .8 + 20 * math.sin(6 * v + k); w = 26; b = math.sin(t * 13 + k * 2); a_ = min(1, 6 * v) * min(1, 4 * (1 - v)); s.bird(im, x, y, k, t, a_) if hasattr(s, "bird") else poly(im, [(x - w, y - w * .8 * b), (x, y - 5), (x + w, y - w * .8 * b), (x + 3, y + 9)], CREAM, a_)
             s.move(doves)
             def door(im, t):   # the last words: the traveller goes up the path, on «bismillah» the door opens and he goes in
                 u = s.A(13)
@@ -109,7 +109,7 @@ class Map:
                 d, hw, x0, y1, ys_, y0 = ez((u - s.go13) / .9), 32.5, C, GY + 14.5, GY - 41., GY - 73.
                 arch_ = lambda a, b: [(x0 + a, y1)] + [(x0 + v, y0 + (ys_ - y0) * (abs(v) / hw) ** 1.7) for v in np.linspace(a, b, 14)] + [(x0 + b, y1)]
                 if d > .01:
-                    poly(im, arch_(-hw, hw), hx("#C98425")); poly(im, [(x0 + v * .62, y1 + (p - y1) * .86) for v, p in [(q[0] - x0, q[1]) for q in arch_(-hw, hw)]], hx("#E9A940")); glow4(im, x0, GY - 60, 90, .55 * d); poly(im, [(x0 - hw, y1), (x0 + hw, y1), (x0 + hw + 46, y1 + 74), (x0 - hw - 46, y1 + 74)], hx("#FFE9B0"), .30 * d)
+                    poly(im, arch_(-hw, hw), hx("#C98425")); poly(im, [(x0 + v * .62, y1 + (p - y1) * .86) for v, p in [(q[0] - x0, q[1]) for q in arch_(-hw, hw)]], hx("#E9A940")); glow4(im, x0, GY - 60, 90, .55 * d); poly(im, [(x0 - hw, y1), (x0 + hw, y1), (x0 + hw + 46, y1 + 74), (x0 - hw - 46, y1 + 74)], hx("#FFE9B0"), .17 * d)
                 w = s.way[0] + (C, GY); v = ez(u / 2.1); g = ez((u - s.go13 - .6) / 1.25); p = 17 * (1 - v); i_ = int(p); q = w[i_] + (w[min(i_ + 1, len(w) - 1)] - w[i_]) * (p - i_); q = np.array([q[0], q[1] - 30 * g]); k = (1.25 - .33 * v) * (1 - .16 * g); a = min(1, u * 3) * (1 - ez((g - .72) / .28))
                 if a > 0: person(im, q, q[1] - 5 * abs(math.sin(u * 7)) * (0 < v < .97 or 0 < g < 1), k, a)
                 if d > .01:   # the two leaves, hinged at the sides
