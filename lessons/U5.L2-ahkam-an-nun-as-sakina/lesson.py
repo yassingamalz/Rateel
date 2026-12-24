@@ -3,6 +3,7 @@ Story, table heard / seen and reasons: NOTES.md. Things drawn only here: draw.py
 import math, cv2, numpy as np, world as WD, draw as D
 from kit import Stage, MINT, CORAL, W, H, F, ez, cl
 from draw import CY, XI
+from opening import opening
 NUN = "نۡ"
 def setup(E):
     L = Stage(E, drift=0.); type(L.world.cam).slow = 0.   # the camera stands still: what is written and its reflection stay in their place
@@ -27,7 +28,8 @@ def setup(E):
     def word(html, size, x, y, pick): i = L.job(html, size); return [E.Tx(i, x, y, CREAM), Part(i, size, pick, x, y, GOLD)]
     # ------------------------------------------------------------ the clock
     O7, O14 = 25.86, 6.95   # where the recitation starts inside the two files; the times of the words below were read on their spectrum (the hamza of 27:8 closes at 6.91). Before each one more than a second of quiet
-    L.nar("s01", 1.6, 3.4); L.nar("s02", .5, 1.6); L.nar("s03", .7, 1.3); L.nar("s04", .8, 1.8); L.nar("s05", .8, 1.5); a6, b6 = L.quiz("s06", 1.8); L.nar("s07", 1.6, 1.2); L.recite("s07", "002256", O7, 30.2, 1.2)
+    D0 = opening(L, E, 5, moon=(960, 330))   # the map of the islands: the light becomes the moon of the first scene
+    L.nar("s01", D0 + .5, 3.4); L.nar("s02", .5, 1.6); L.nar("s03", .7, 1.3); L.nar("s04", .8, 1.8); L.nar("s05", .8, 1.5); a6, b6 = L.quiz("s06", 1.8); L.nar("s07", 1.6, 1.2); L.recite("s07", "002256", O7, 30.2, 1.2)
     L.nar("s08", 1.9, .9); L.nar("s09", .5, 1.3); 
     # after each rule its example, in the reciter's voice, from the beginning of the aya or from a real pause to a real pause; all that is recited is written.
     # file, from - to, words with their start (each ends where the next begins), end of the last, which two words hold the rule, their letters that shine, when
@@ -263,6 +265,12 @@ def setup(E):
     L.boxes += [(q6 + .6, c7 + .5, 200, 170, 1720, 660), (q15 + .6, X15 + 1., 200, 190, 1720, 660)]
     L.over.insert(0, over)
     # ------------------------------------------------------------ sounds (besides those of the engine: every change of L.M, every camera move, the quizzes). Never one over the recitation
-    for t0 in (e2 + .5, k1, k3, *[q[4] - .45 for q in w5], *A0): L.sound(t0, "swish", "0.4")                                          # something falls in the water, a letter comes down
+    fx = lambda t0, name, v: L.AU.append((t0, f"audio/sfx/{name}.wav", str(v), None))
+    for t0 in (e2 + .9, k1 + .4, k3 + .5, *[q[4] - .2 for q in w5], w2 + .7): fx(t0, "drop", .35)              # something falls in the water; the noon goes out
+    for t0 in A0: L.sound(t0, "swish", "0.4")                                                                # a letter comes down
+    for g in (*G0, go, ok + .75): [fx(g + .15 + .27 * j, f"step{j + 1}", .35) for j in range(4)]             # the noon walks on the stones
+    for t0 in (*[g - .3 for g in G0], *[ok + .7 + .3 * j for j in range(3)], pr + .6, b6 + .3, b15 + .3): fx(t0, "flame", .30)   # a lantern lights up
+    fx(F0[3] + .7, "leaves", .45)                                                                            # the noon hides in the bush
+    for t0 in (c7 + 1.9, c14 + 1.9): fx(t0, "page", .40)                                                     # the shaykh opens the Mushaf
     L.sound(wr + .5, "shut", "0.30")   # the wrong path
     return L
