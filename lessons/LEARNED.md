@@ -107,3 +107,12 @@ In `docs/flutter/BACKLOG.md`. New places drawn by the lessons and worth taking i
 - From the lessons: a word flagged by whisper is heard again with a second model before new voice is made (U5.L7); the starts in `align.json` after a pause can be early, up to 0.66 s: compare with the energy (U5.L3); something drawn with `world.front` covers the opening map: switch it on from D - .6 (U5.L7); a letter born from a track still changing shows the old figure for a moment: compare near frames (U5.L1).
 - Before the elements, the story: ask ChatGPT (Codex, text only, `exec -s read-only`) for ideas with the lesson's text and a frame of the look, and above all for what could give a **false meaning**; the coordinator chooses. Then the sheets, then three or four real scenes put together with them (`U0.L2.../story.py`): the owner judges scenes better than loose pieces.
 - States of one thing (rough, cloudy, clear) are asked on one sheet with "exactly the same outline, size and position": they came out identical to the pixel, so one can wipe into the other. A window whose opening is asked magenta becomes a real hole: sky, city and moon stay in code.
+
+## Movement (from U0.L1, 2026-12-24)
+- Place pictures at fractions of a pixel: whole pixels tremble in slow moves. cv2 smooths line edges only on 8-bit images, and a whole-number line width jumps during a zoom.
+- Walking: the step is tied to the road made, the foot stays planted, hip and knee are worked out from it. A road that turns back makes the animal turn round: keep it going one way. Caravans leave one after the other, each arrives when its town is named.
+- The nib is computed by the same function that draws the line, and is lifted between the lines.
+- `L.at` ignores the vowels: a word that comes twice in a step needs `nth=`.
+- `render.sh`: a failed part stops it before the assembling: look for Traceback in the log.
+- The picture changes more on every second frame because of the grain (12 a second): blur before measuring jumps.
+- Under 50 MB: two passes at 975k from `out/full.mp4`.
