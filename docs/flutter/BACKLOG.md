@@ -15,6 +15,12 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       (owner 2026-11-28, `flutter/24-29-fixes`).
 
 ## App-wide
+- [ ] **Shorter learning paths, to agree with the owner** (owner, 2026-12-24, in the U0.L1 chat: in the app we thought of
+      shorter paths to help people, perhaps starting from the noon rather than from the history of the Qur'an; videos go on meanwhile).
+      To decide: which lessons make the short path and in which order, whether the history lesson (U0.L1) is optional in it, and
+      whether the videos are then made in that order. **Proposal (Claude, 🟡):** two doors on the same 66 lessons: short path = intro →
+      noon sakina and tanwin (U5.L2–L7) → ghunna and doubled noon / meem (U3.L10, U5.L1) → meem sakina (U5.L8–L11) → natural
+      madd (U6.L1); complete path = the order of the book. Nothing is locked and progress is shared between the two.
 - [ ] **Stale items found at the app review of 2026-12-19**: some items are done in the code but were still open here
       (reminders 2026-11-30, points of most lessons). Before planning, check an item against the code.
 - [ ] **Owner's phone check of APK 1.0.903 (2026-12-02)**, to fix:
