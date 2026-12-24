@@ -115,7 +115,7 @@ def setup(E):
     # ------------------------------------------------ 9. s10: one jet for both
     c0 = at("s10", "النُّونُ") - .3; c1 = at("s10", "وَالْمِيمُ") - .3; ck = at("s10", "حُكْمُهُمَا"); cu = lambda t: ez((t - ck + .4) / 1.6); CX, CU = 420, 170
     nn, mm = mov("نَّ", 380, 960 + CX, 478, G, lambda t: (960 + CX, 478 - CU * cu(t))), mov("مَّ", 380, 960 - CX, 450, G, lambda t: (960 - CX, 420 - (CU + 5) * cu(t)))
-    M += [(max(c0, m10 + 1.), 1.2, pl(nn))]; B += [(max(c1, m10 + 2.), 1.1, pl(mm), L.MM), (q11 - .05, 1.2, None, L.MM)]; L.label("wah", "حُكْمُهُمَا وَاحِدٌ", 118)
+    M += [(max(c0, m10 + 1.), 1.2, pl(nn))]; B += [(max(c1, m10 + 2.), 1.1, pl(mm), L.MM), (q11 - .05, 1.7, None, L.MM)]; L.label("wah", "حُكْمُهُمَا وَاحِدٌ", 118)
     M += [(q11, 1.5, pl(tx("فِي أَيِّ كَلِمَةٍ مِيمٌ مُشَدَّدَةٌ<q>؟</q>", 100, 960, 108)))]
     # ------------------------------------------------ 10. s12-s13: four jets, then three rows of four
     LV = ("أَكْمَلُ", "كَامِلَةٌ", "نَاقِصَةٌ", "أَنْقَصُ"); LH = [q * .5 for q in (900, 740, 470, 250)]; LX = (1590, 1170, 750, 330); lt = [at("s12", w) for w in LV]; hi = at("s12", "الأُولَى") - .6; h13 = at("s13", "يَبْقَى") - .3
@@ -131,7 +131,7 @@ def setup(E):
     L.label("tat", "تَطْنِينُ الْغُنَّةِ", 124); L.LAB["tam"] = L.job("تَمْوِيجُ الْغُنَّةِ<br>وَهَزْهَزَةُ صَوْتِهَا", 96, 1.42); L.quiet(e14 - .3, S["s15"], 1230, 430, 540, 400, .2)
     # ------------------------------------------------ 12. s15: stars, and the picture of the lesson under them
     lines = [("الْغُنَّةُ صَوْتٌ يَخْرُجُ مِنَ الْخَيْشُومِ", at("s15", "أَوَّلًا")), ("النُّونُ الْمُشَدَّدَةُ نُونَانِ وَالْمِيمُ الْمُشَدَّدَةُ مِيمَانِ", at("s15", "ثَانِيًا")), ("حُكْمُهُمَا: غُنَّةٌ أَكْمَلَ مَا تَكُونُ وَصْلًا وَوَقْفًا", at("s15", "ثَالِثًا")), ("لِلْغُنَنِ أَرْبَعُ مَرَاتِبَ", at("s15", "رَابِعًا"))]
-    mb = at("s15", "بَارَكَ") - .4; pr = at("s15", "أَحْسَنْتَ"); L.closing("s15", lines, mb, praise=pr, size=78); last = mov("نَّ", 380, F15, 275, G); B += [(lines[0][1] - .3, 1.2, pl(last), L.MM), (mb, 1.6, None, L.MM)]
+    mb = at("s15", "بَارَكَ") - .4; pr = at("s15", "أَحْسَنْتَ"); L.closing("s15", lines, mb, praise=pr, size=78); last = mov("نَّ", 380, F15, 275, G); B += [(lines[0][1] - .3, 1.2, pl(last), L.MM), (mb, 2., None, L.MM)]
 
     # ================================================ drawn things
     def furniture(out, fg, t):
@@ -174,13 +174,13 @@ def setup(E):
                 k = on(t, q + 1. + .25 * i, t0 - .4, .8, .6); hot = ez((t - tb) / .4) * (i == ok); dim = ez((t - tb) / .5) * (i != ok); y0 = FT.POOL_Y if lab == "7" else FY + 160
                 if lab == "7": nozzle(out, x)
                 if i == ok: FT.jet(out, L, x, y0, (y0 - QC - QR * 1.2 - 22) * ez((t - tb - .2) / 1.1), t, k, .75)
-                FT.drop(out, L, x, QC, QR, t, k, hot, dim); L.say(out, "abc"[i] + lab, x, QC + 44, k * (1 - .42 * dim), G if hot > .5 else CR)
+                FT.drop(out, L, x, QC, QR, t, k, hot, dim); L.say(out, "abc"[i] + lab, x, QC + 44, k * (1 - .42 * dim), CR * (1 - hot) + G * hot)
                 if lab == "11": L.say(out, "abc"[i] + "11+", x, QC + 44, k * on(t, s11[i] - .1, t0, .35), CR if i == ok else G)
         if ck - .6 < t < q11 + .8: k = 1 - ez((t - q11) / .5); FT.palm(out, L, 960, FY - 4, max(0, FY - 4 - max(foot(nn, t), foot(mm, t)) - 26) * cu(t), CX, t, k)
         if m12 + 1.5 < t < h13 + 1.2:   # s12
             k = 1 - ez((t - h13) / .7)
             for i, x in enumerate(LX):
-                u = ez((t - lt[i] + .5) / 1.); dim = ez((t - hi) / .6) * (i > 0); nozzle(out, x); FT.jet(out, L, x, FT.POOL_Y, LH[i] * u, t, k * (1 - .55 * dim), .9); L.say(out, f"lv{i}", x, FT.POOL_Y - LH[i] - 88, k * u * (1 - .28 * dim), G if i == 0 and t > hi else CR)
+                u = ez((t - lt[i] + .5) / 1.); dim = ez((t - hi) / .6) * (i > 0); nozzle(out, x); FT.jet(out, L, x, FT.POOL_Y, LH[i] * u, t, k * (1 - .55 * dim), .9); L.say(out, f"lv{i}", x, FT.POOL_Y - LH[i] - 88, k * u * (1 - .28 * dim), CR + (G - CR) * ez((t - hi) / .6) * (i == 0))
         if h13 < t < m14 + .6:   # s13: the row of the four shrinks and grows again all together (the proportion stays), draws aside, and the other speeds rise when they are named
             q = cl((t - tn) / (th - tn)); br = 1 - .42 * math.sin(math.pi * q) ** 2; p = ez((t - th) / 1.5)
             for g, (gx, z, _) in enumerate(TS):
