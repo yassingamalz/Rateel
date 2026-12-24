@@ -24,7 +24,7 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 | Examples | one right after each rule, recited by al-Husary | 24 Dec, U5.L2 |
 | Tanwin | always with its three signs | 24 Dec, U5.L2 |
 | Ikhfa in the introduction of the rules | «باقي الحروف», not "fifteen letters" | 24 Dec, U5.L2 |
-| Two flames under the letters of izhar | not the best sign: the owner is choosing another one | 24 Dec, U5.L3 |
+| Sign of the izhar | the two letters light up **and** each has its own short stroke, separate; no flames | 24 Dec, U5.L3 |
 | History | concrete: who, where, when, on the real map (`U0.L1-al-quran/land.py`), with its source; what is disputed is not said | 24 Dec, U0.L1 |
 | Moon reflected in the water, cut by the ripples | liked, stays in the intro | 24 Dec, intro |
 | End of the intro | on «hayya nabda'» the traveller goes up the path, on «bismillah» the door opens and he goes in | 24 Dec, intro |
