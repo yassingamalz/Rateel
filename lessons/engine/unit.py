@@ -7,34 +7,44 @@ N = 640; CX, CY = 320, 440; rx, ry, dp = 236, 128, 46; WOOD, WOODL, WOODD = hx("
 P = lambda *p: [(CX + x, CY + y) for x, y in p]
 def lum(im, x, y, r, a): d = np.clip(1 - np.hypot(np.arange(N, dtype=F)[None] - CX - x, np.arange(N, dtype=F)[:, None] - CY - y) / r, 0, 1); I.lay(im, (d * d * a)[..., None], GOLD)
 # ---- the objects: f(U, im, t, u): u = seconds since the light arrived (big = always)
-def mushaf(U, im, t, u):
-    b = 1 + .25 * math.exp(-u) if u > 0 else 1; lum(im, 0, -130, 210, .5 * min(1, max(0, u)) * b)
-    for q in (-1, 1): line(im, P((-92 * q, 34), (74 * q, -66)), WOODD, 26); line(im, P((-92 * q, 30), (74 * q, -70)), WOOD, 17)   # the stand, two crossed boards
-    e = ez(u / 1.2) if u < 50 else 1
-    for q in (-1, 1):
-        x = np.linspace(0, 1, 30); sw = .35 + .65 * e; up = np.stack([CX + q * 168 * x * sw, CY - 196 - 26 * np.sin(np.pi * np.minimum(1, x * 1.15)) - 34 * x], 1); lo = up + F([[0, 122]]) * 1.; lo[:, 1] += 6 * x
-        poly(im, np.vstack([up + (q * 9, 9), (lo + (q * 9, 13))[::-1]]), hx("#0E5A3E")); poly(im, np.vstack([up, lo[::-1]]), CREAM if q < 0 else hx("#E9DDB8"))
-        for k in range(1, 6): m = up * (1 - k / 6.6) + lo * (k / 6.6); n = int(24 * min(1., max(0., (u - .8 - .12 * k) / .5))) if u < 50 else 24; n > 2 and line(im, (m[4:4 + n] if q < 0 else m[4:27][::-1][:n]), hx("#9C8A5C"), 5, .8)
-def polished(U, im, t, u):   # tajwid = to make beautiful: a rough letter is wiped and shines
-    poly(im, P((-96, 34), (96, 34), (72, -12), (-72, -12)), hx("#9A8A60")); poly(im, P((-72, -12), (72, -12), (58, -34), (-58, -34)), hx("#EADFB8")); a = U.T("ob", 190); h, w = a.shape[:2]; k = 1. if u > 50 else ez((u - .3) / 1.6); xx = np.arange(w, dtype=F); m = np.clip((xx - w * (1 - k) * 1.05) / 16 + (k > .999), 0, 1)[None, :, None]
-    r = np.random.default_rng(1); g = cv2.GaussianBlur(F(r.normal(0, 1, (h, w))), (0, 0), 5); g = np.clip(.62 + g / g.std() * .13, .3, .9)[..., None]; al = a[..., 3:]; rough = np.dstack([hx("#8C8468") * g * al, al]); fine = np.dstack([GOLD * al, al]); over(im, rough * (1 - m) + fine * m, CX, CY - 22); lum(im, 0, -120, 200, .42 * k)
-    if 0 < k < 1: x = -w / 2 + w * (1 - k); y = -120 + 34 * math.sin(u * 13); poly(im, ell(CX + x, CY + y, 38, 27, wob=.12, seed=2), CREAM); line(im, ell(CX + x, CY + y, 28, 17)[:40], hx("#CDBE93"), 4)
-    for q, (x, y) in enumerate(((78, -208), (-90, -176), (96, -96))):
-        s = max(0., math.sin(t * 1.7 + q * 2.1)) * k * 17; s > 2 and [line(im, P((x - s * c, y - s * d), (x + s * c, y + s * d)), CREAM, 4) for c, d in ((1, 0), (0, 1))]
-def balance(U, im, t, u):   # the manifest mistake is heavy, the hidden one is light
-    th = .20 * (1. if u > 50 else ez((u - .4) / 1.4) + .12 * math.exp(-1.4 * max(0, u - 1.8)) * math.sin(6 * max(0, u - 1.8))) + .012 * math.sin(t * 1.3); poly(im, P((-70, 34), (70, 34), (44, 10), (-44, 10)), WOODL); line(im, P((0, 16), (0, -218)), WOODL, 17); line(im, P((-4, 10), (-4, -212)), hx("#E9B75C"), 5); lum(im, 0, -140, 190, .3 * min(1, max(0, u)))
-    c, s = math.cos(th), math.sin(th); a, b = (-136 * c, -206 - 136 * s), (136 * c, -206 + 136 * s); line(im, P(a, b), WOODL, 14); line(im, P((a[0], a[1] - 3), (b[0], b[1] - 3)), hx("#E9B75C"), 4); poly(im, ell(CX, CY - 206, 17, 17), GOLD)
-    for (x, y), r_, col in ((b, 34, hx("#D9654F")), (a, 13, hx("#E9A58F"))):
-        for q in (-54, 54): line(im, P((x, y), (x + q, y + 104)), CREAM, 3, .8)
-        poly(im, ell(CX + x, CY + y + 100 - r_ * .8, r_, r_ * .92), col); poly(im, ell(CX + x - r_ * .3, CY + y + 100 - r_ * 1.1, r_ * .3, r_ * .24), CREAM, .5); poly(im, np.vstack([ell(CX + x, CY + y + 102, 64, 34, 0, 180)]), GOLD); poly(im, ell(CX + x, CY + y + 102, 64, 9), hx("#B9822F")); poly(im, ell(CX + x, CY + y + 100 - r_ * .8, r_, r_ * .92)[45:], col)
+_p = {}
+def pic(E, name, box, w):
+    """a painted object: box = (x, y, w, h) in the picture of engine/img, made w wide"""
+    if (name, box, w) not in _p: x, y, bw, h = box; a = cv2.imread(E.path(f"img/{name}.png"), -1).astype(F)[y:y + h, x:x + bw] / 255; a[..., :3] *= a[..., 3:]; _p[name, box, w] = cv2.resize(a, None, fx=w / bw, fy=w / bw, interpolation=cv2.INTER_AREA).astype(F)
+    return _p[name, box, w]
+def at(im, a, x, y): h, w = a.shape[:2]; m = np.zeros_like(im); m2 = cv2.warpAffine(a, F([[1, 0, x], [0, 1, y]]), (N, N), flags=cv2.INTER_LINEAR); im *= 1 - m2[..., 3:]; im += m2
+def spin(im, a, piv, x, y, th): c, s = math.cos(th), math.sin(th); m = cv2.warpAffine(a, F([[c, -s, x - c * piv[0] + s * piv[1]], [s, c, y - s * piv[0] - c * piv[1]]]), (N, N), flags=cv2.INTER_LINEAR); im *= 1 - m[..., 3:]; im += m
+def shade(im, x, y, a, b, k=.34): d = np.clip(1.25 - np.hypot((np.arange(N, dtype=F)[None] - CX - x) / a, (np.arange(N, dtype=F)[:, None] - CY - y) / b), 0, 1) * k; im[..., :3] *= 1 - d[..., None]
+def green(U, im, L):
+    for sp, i, h, x, y in L: a = WO.tint(U.E, sp, i, h, TOP, .02); over(im, a, CX + x, CY + y)
+def mushaf(U, im, t, u):   # the light comes: the lantern is lit, the lines appear on the pages
+    green(U, im, [("trees", 0, 150, -178, 2), ("trees", 4, 62, 176, 6)]); shade(im, 0, 74, 214, 30); k = 1. if u > 50 else ez(u / 1.2); lum(im, 0, -70, 250, .42 * k); q = 392 / 883; a = pic(U.E, "u0mushaf", (101, 51, 883, 528), 392); X0, Y0 = CX - 196, CY + 88 - a.shape[0]; at(im, a, X0, Y0)
+    for g in (0, 1):
+        tl, tr, br, bl = [np.array(v, F) for v in (((378, 92), (524, 126), (524, 250), (356, 214)) if not g else ((577, 126), (724, 92), (746, 214), (577, 250)))]
+        for j in range(6):
+            v = (j + .9) / 6.6; n = 1. if u > 50 else min(1., max(0., (u - .7 - .16 * j - .1 * (1 - g)) / .5)); z = np.linspace(0, n * (1 if j < 5 else .6), 16); z = 1 - z
+            if n > .05: L_ = (tl * (1 - v) + bl * v)[None] * (1 - z[:, None]) + (tr * (1 - v) + br * v)[None] * z[:, None]; L_[:, 1] -= 9 * np.sin(np.pi * z); line(im, np.stack([X0 + (L_[:, 0] - 101) * q, Y0 + (L_[:, 1] - 51) * q], 1), hx("#7A6A45"), 4, .75)
+    lum(im, -139, 12, 90, .6 * k * (1 + .12 * math.sin(t * 5)))
+def polished(U, im, t, u):   # tajwid = to make beautiful: on the bench of the craftsman a rough letter is polished and shines
+    green(U, im, [("trees", 3, 150, -172, 4), ("garden", 2, 58, 178, 48)]); shade(im, 0, 78, 186, 28); q = 318 / 674; a = pic(U.E, "u0bench", (213, 48, 674, 517), 318); at(im, a, CX - 159, CY + 92 - a.shape[0]); y0 = CY + 92 - a.shape[0] + 178 * q; k = 1. if u > 50 else ez((u - .3) / 1.7); lum(im, 0, -210, 210, .45 * k)
+    a = U.T("ob", 172); h, w = a.shape[:2]; xx = np.arange(w, dtype=F); e = w * (1 - k) * 1.1 - 10; m = np.clip((xx - e) / 14, 0, 1)[None, :, None]; r = np.random.default_rng(1); g = cv2.GaussianBlur(F(r.normal(0, 1, (h, w))), (0, 0), 4); g = np.clip(.60 + g / g.std() * .16, .28, .9)[..., None]; al = a[..., 3:]; yy = np.arange(h, dtype=F)[:, None, None] / h
+    rough = np.dstack([hx("#8C8468") * g * al, al]); G = hx("#FFC94F") * (1 - yy) + hx("#D98A1C") * yy; rim = np.clip(al - np.pad(al, ((5, 0), (4, 0), (0, 0)))[:h, :w], 0, 1); fine = np.dstack([G * al * (1 - rim) + hx("#FFF0C2") * rim, al]); s_ = np.exp(-((xx - e - 6) / 9) ** 2)[None, :, None] * al * (0 < k < 1); c = rough * (1 - m) + fine * m; c[..., :3] = np.clip(c[..., :3] + s_, 0, 1) * 1.; poly(im, ell(CX + 4, y0 - 2, w * .40, 11), hx("#8E7B55"), .5); dk = cv2.dilate(cv2.copyMakeBorder(al[..., 0], 6, 6, 6, 6, cv2.BORDER_CONSTANT, value=0), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))); dk = cv2.GaussianBlur(dk, (0, 0), .8)[..., None]; over(im, np.dstack([hx("#5E3B12") * dk, dk]).astype(F), CX, y0 + 6); over(im, c.astype(F), CX, y0)
+    for q_, (x, y) in enumerate(((84, -262), (-92, -236), (104, -170))):
+        s = max(0., math.sin(t * 1.7 + q_ * 2.1)) * k * 17; s > 2 and [line(im, P((x - s * c, y - s * d), (x + s * c, y + s * d)), CREAM, 4) for c, d in ((1, 0), (0, 1))]
+def balance(U, im, t, u):   # the manifest mistake is a heavy stone, the hidden one a pebble
+    green(U, im, [("garden", 1, 74, -186, 40), ("garden", 3, 44, 118, 76)]); shade(im, 0, 72, 96, 20); th = .17 * (1. if u > 50 else ez((u - .4) / 1.4) + .12 * math.exp(-1.4 * max(0, u - 1.8)) * math.sin(6 * max(0, u - 1.8)) * (u > 1.8)) + .010 * math.sin(t * 1.3); a = pic(U.E, "u0scale", (77, 25, 192, 569), 128); lum(im, 0, -190, 210, .32 * min(1, max(0, u))); y0 = CY + 86 - a.shape[0]; at(im, a, CX - 64, y0)
+    q = 372 / 719; b = pic(U.E, "u0scale", (330, 25, 719, 133), 372); py = y0 + 58; pan = pic(U.E, "u0scale", (521, 188, 329, 398), 140); g = 140 / 329
+    for hk, hs in (((15, 116), 22), ((703, 116), 62)):
+        dx, dy = (hk[0] - 357) * q, (hk[1] - 75) * q; x = CX + dx * math.cos(th) - dy * math.sin(th); y = py + dx * math.sin(th) + dy * math.cos(th); X0, Y0 = x - 70, y - 8; at(im, pan, X0, Y0); st = WO.tint(U.E, "lake", 6, hs, TOP, .02); over(im, st, x, Y0 + 296 * g); H_, W_ = pan.shape[:2]; xs = (np.arange(W_, dtype=F) / g - 165) / 158; f = 279 + 24 * np.sqrt(np.clip(1 - xs ** 2, 0, 1)); fr = pan * np.clip(np.arange(H_, dtype=F)[:, None] / g - f[None], 0, 1)[..., None]; at(im, fr.astype(F), X0, Y0)
+    spin(im, b, (357 * q, 75 * q), CX, py, th)
 def refuge(U, im, t, u):   # to take shelter: the gate of the fortress closes, light inside
-    a = WO.tint(U.E, "city", 4, 250, TOP, .02); over(im, a, CX, CY + 34); k = 1. if u > 50 else ez((u - .4) / 1.3); lum(im, 0, -60, 170, .55 * k); h = 96.
+    green(U, im, [("trees", 0, 170, -176, 0), ("trees", 2, 210, 176, 4)]); a = WO.tint(U.E, "city", 4, 250, TOP, .02); over(im, a, CX, CY + 34); k = 1. if u > 50 else ez((u - .4) / 1.3); lum(im, 0, -60, 170, .55 * k); h = 96.
     for q in (-1, 1):
         w = 41 * (.22 + .78 * k); x0 = 41 * q; y0 = 32; arc = [(x0 - q * w * v, y0 - h - 38 * math.sin(math.pi / 2 * v)) for v in np.linspace(0, 1, 12)]; pts = [(x0, y0)] + arc + [(x0 - q * w, y0)]; poly(im, P(*pts), hx("#7A4A22")); line(im, P(*(pts + pts[:1])), WOODD, 4)
         for z in (.35, .68): line(im, P((x0 - q * w * z, y0 - 4), (x0 - q * w * z, y0 - h - 12)), WOODD, 3, .8)
         poly(im, ell(CX + x0 - q * w * .82, CY - 30, 5, 6), GOLD)
 def firstdoor(U, im, t, u):   # the basmala: the open door at the beginning of a surah
-    k = 1. if u > 50 else ez((u - .3) / 1.4); lum(im, 0, -80, 210, .55 * k); poly(im, P((-42, 30), (42, 30), (78, 96), (-78, 96)), hx("#FFE9B0"), .45 * k); poly(im, P((-52, 30), (-52, -84), (-30, -122), (0, -140), (30, -122), (52, -84), (52, 30)), hx("#FFDF96"), .85 * k); a = WO.tint(U.E, "garden", 4, 236, TOP, .02); over(im, a, CX, CY + 34)
+    green(U, im, [("trees", 3, 150, -160, 0), ("garden", 1, 80, 128, 44)]); k = 1. if u > 50 else ez((u - .3) / 1.4); lum(im, 0, -80, 210, .55 * k); poly(im, P((-42, 30), (42, 30), (78, 96), (-78, 96)), hx("#FFE9B0"), .45 * k); poly(im, P((-52, 30), (-52, -84), (-30, -122), (0, -140), (30, -122), (52, -84), (52, 30)), hx("#FFDF96"), .85 * k); a = WO.tint(U.E, "garden", 4, 236, TOP, .02); over(im, a, CX, CY + 34)
 class Unit:
     def __init__(s, M, T, i, objects, stretch=1.):
         s.M, s.T, s.E, s.i, s.ob = M, T, M.E, i, objects; n = len(objects); s.n = n; s.k = .82 if n <= 6 else .64; A = np.radians(np.linspace(50, -230, n)) if n > 1 else [math.pi / 2]; s.pos = [(1010 * math.cos(a), 40 + 560 * math.sin(a)) for a in A]; s.base = [[s.islet(j, d) for d in (0, 1)] for j in range(n)]; s.roads = [s.road(j) for j in range(n - 1)]; s.boxes = {}

@@ -1,0 +1,5 @@
+"""magenta -> transparent: key.py in.png out.png [width]   (soft edge, the magenta taken out of the edge)"""
+import cv2, sys, numpy as np
+a = cv2.imread(sys.argv[1]).astype(np.float32) / 255; b, g, r = a[..., 0], a[..., 1], a[..., 2]; m = np.minimum(r, b) - g; al = np.clip(1 - (m - .12) / .62, 0, 1); al[al < .03] = 0; al[al > .97] = 1
+c = np.clip((a - (1 - al[..., None]) * np.float32([1, 0, 1])) / np.maximum(al[..., None], .05), 0, 1); e = (al < 1) | (cv2.erode(al, np.ones((3, 3))) < 1); lim = np.maximum(c[..., 1], np.minimum(c[..., 0], c[..., 2])); s = np.clip(np.minimum(c[..., 0], c[..., 2]) - c[..., 1], 0, 1) * e; c[..., 0] -= s; c[..., 2] -= s * .6
+o = np.uint8(np.dstack([c.clip(0, 1), al]) * 255 + .5); w = int(sys.argv[3]) if len(sys.argv) > 3 else o.shape[1]; q = w / o.shape[1]; p = o.astype(np.float32); p[..., :3] *= p[..., 3:] / 255; p = cv2.resize(p, None, fx=q, fy=q, interpolation=cv2.INTER_AREA); p[..., :3] /= np.maximum(p[..., 3:] / 255, 1e-3); cv2.imwrite(sys.argv[2], np.uint8(p.clip(0, 255)), [cv2.IMWRITE_PNG_COMPRESSION, 9])

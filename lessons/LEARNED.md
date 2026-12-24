@@ -63,6 +63,8 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 - `silencedetect` wants `d=0.5`: with `.5` it stops with an error that, if the output is filtered, looks like "no silence". The same for `afade=d=`.
 - **Sounds of things** (owner, 24 Dec, intro): what happens is also heard, softly, under the voice: steps on the stones, clouds that go, pen, door, water, wind. Ready in `engine/audio/sfx/` (list in its README): `L.AU.append((t, "audio/sfx/quill.wav", "0.45", None))`. On the very moment of the movement; no bells.
 
+- **An object that matters is painted, not drawn with shapes by code** (owner, 24 Dec: "sembrano troppo banali"): Codex with a frame of the film as reference, one object for each picture, on magenta; what must move is asked in separate parts (stand, beam, pan); then `tools/key.py`. Code draws sea, stones, light, texts and every movement.
+
 ## 5. Text on screen
 - Font `hafs.woff2` wants the spelling of `quran.py screen`; other spellings draw a small meem or a rosette. It has no Arabic comma and no plain digits: `<q>،</q>`, `<q>٣</q>`.
 - A sentence is drawn whole, on one baseline, and its words are lit one by one. To know which ink belongs to which word: draw every word in a colour of its own (`U0.L0-intro/film.py`, `WS`).
