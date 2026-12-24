@@ -126,6 +126,8 @@ In `docs/flutter/BACKLOG.md`. New places drawn by the lessons and worth taking i
 
 ## YouTube: every video has its cover and its texts (owner, 2026-12-24)
 The owner uploads the videos to YouTube. **With every video, the intro included, the session that makes it also makes `cover.jpg` and `youtube.md`** in the lesson's folder; sample: `U0.L0-intro/`. Without them a lesson is not finished.
+- **Channel (owner, 2026-12-24): سراج الأحاديث, https://www.youtube.com/@siraajalahadith.** Channel and app keep their names: the channel publishes, «رَتِّلْ» is its tajweed course, with its own playlist and covers. The sessions have no access to it: the owner uploads by hand from Drive.
+- **Order:** the playlist «رَتِّلْ» follows the order of the book, whatever the day of the upload (a lesson made earlier is put in its place). Suggested: a second playlist with the short path of the app.
 - **Cover: THE STANDARD, chosen by the owner on 2026-12-24 («fantastica… mettere come uno standard, non dimenticarlo»): `U0.L0-intro/cover.jpg`.** Every cover follows it; only the scene and the words change.
   1. `tools/cover.sh scene.png "scene in English"`: ChatGPT (Codex) paints the scene, with the fixed prompt `tools/cover-prompt.txt` and two frames of the film as model; three ideas in parallel, the owner chooses. One large object of that lesson, at the right; never the same picture twice.
   2. `tools/cover.py scene.png cover.jpg "first line" "second line"`: puts the emblem and the words: first line ivory and smaller, second line gold and larger with the 1-3 most important words, round letters (`fonts/cover.woff2`), soft warm light.

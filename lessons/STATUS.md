@@ -4,6 +4,8 @@ Aggiornata il 24 dicembre 2026. Una riga per ogni video, nell'ordine del corso. 
 
 Ogni video ha anche copertina e testi per YouTube (`cover.jpg` e `youtube.md` nella sua cartella, copia su Drive). Pronti: U0.L0.
 
+Ordine di lavoro: lezioni 01-05, poi l'unità 5 (26-37), poi 06 e tutte le altre. Su YouTube la playlist segue sempre la colonna N. Canale: [سراج الأحاديث](https://www.youtube.com/@siraajalahadith).
+
 Stati: ⬜ da fare · 🖼️ immagini da approvare · 🎬 in lavorazione · ⏸️ in pausa · 👀 da vedere · 👍 confermato, da caricare · ✅ fatto
 
 | N. | Codice | Titolo | Stato | Drive |
