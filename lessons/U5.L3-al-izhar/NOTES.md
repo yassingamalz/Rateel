@@ -1,5 +1,5 @@
 # U5.L3 «الإِظْهَارُ الْحَلْقِيُّ»: story and video (2026-12-23)
-State: story approved by the owner; whole lesson built on real word times; whole video with sound made. Still to do: 6 pieces of voice with the pro model (owner's choice: one voice, see "Voice").
+State: story approved by the owner; whole lesson built on real word times; whole video with sound made. Still to do, in one single render: the whole voice again with pro in one go (`tts_whole.py`, when the coordinator says so), the sign that replaces the flames (owner's choice awaited), the new sounds.
 
 ## The rule in one sentence
 Before one of the six letters of the throat (ء هـ ع ح غ خ) the noon with sukoon, or the tanween, is said clear and whole from its own place; then the next letter
@@ -116,7 +116,8 @@ Three alternatives shown to him on the real frames: 1 two short separate strokes
 - Not listened to by the session: pronunciation, timbre and the cuts of the recitation are for the owner's ear.
 - **Whole video with sound** (`out/final.mp4`, not in git): 6727 frames at 25/s = 269.1 s, 1920x1080, 38 MB. Every frame compared with the one before: no isolated jump. `review/sheet-1..4.jpg` now come from it.
 - Sound: true peak -1.7 dB, -17.3 LUFS; every piece of voice and recitation between -19.5 and -22 dB, the night at -50 to -48 dB, no gap (the joints of the night every 40 s now overlap).
-- Sounds: a soft bell for every light that is lit, a breath of air for the cloud, the Mushaf, the threads and the camera; none over the recitation.
+- Sounds in that video: a soft bell for every light. **Changed on 2026-12-24 (owner: few bells, birds heard)**: no bell for the lamps, only the engine's; night and birds from the engine, a light breath of air for the cloud, the Mushaf and the threads; none over the recitation. To be heard in the next render.
+- Rules of 2026-12-24 (`STORY-RULES.md` 3): the recited examples come right after the rule (s05, s06); the tanwin is shown with its three signs in s08 and recited with kasr (s06) and damm (s11): nothing to change.
 - When the 6 flash pieces are redone: the lengths change, so everything after 98 s moves; the clips before s07-x (about c0-c12) stay good.
 
 ## Limits found in the engine (solved here, engine not touched)

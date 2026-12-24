@@ -166,12 +166,11 @@ def setup(E):
         X.word(fg, "d5", 800, 752, 180, GOLD, win(t, g13, e13 - .2));
         X.word(fg, "c14", 960, 985, 92, CREAM, win(t, at("s14", "زِيَادَةً"), e14 - .3))
     L.behind.append(behind); L.over.append(over)
-    # ---------------------------------------------------------------- the sounds: a soft bell for every light that is lit, a breath of air for what passes. Never over the recitation
-    bell = [a2, b2] + [at("s03", w) - .3 for w in ("الْهَمْزَةُ", "وَالْهَاءُ", "وَالْعَيْنُ", "وَالْحَاءُ", "وَالْغَيْنُ", "وَالْخَاءُ")] + [at(q, w) - .3 for q, w in (("s05", "نُونٌ"), ("s05", "هَمْزَةٌ"), ("s06", "تَنْوِينٌ"), ("s06", "هَاءٌ"), ("s09", "نُونٌ"), ("s09", "غَيْنٌ"), ("s11", "تَنْوِينٌ"), ("s11", "خَاءٌ"))] + [f4, h4] + ws
-    [L.sound(q, "chime", "0.22") for q in bell]; [L.sound(q, "swish", v) for q, v in ((u, "0.7"), (p0, "0.5"), (k1, "0.4"), (tb, "0.7"), (te, "0.6"), (a14, "0.6"), (z14, "0.5"))]
+    # ---------------------------------------------------------------- the sounds: night and birds (engine), a breath of air for what passes; no bells for the lamps (owner, 2026-12-24). Never over the recitation
+    [L.sound(q, "swish", v) for q, v in ((u, "0.4"), (p0, "0.3"), (k1, "0.25"), (tb, "0.4"), (te, "0.35"), (a14, "0.35"), (z14, "0.3"))]
     fin = L.finish
     def finish(*a):   # the night goes on without a gap: each piece runs a little into the next
-        r = fin(*a); r[5][:] = [(t, f, v, (c[0], c[1] + .1) if "night" in f and c[1] == 40 else c) for t, f, v, c in r[5]]; return r
+        r = fin(*a); r[5][:] = [(t, f, v, (c[0], c[1] + .1) if ("night" in f or "birds" in f) and c[1] == 40 else c) for t, f, v, c in r[5]]; return r
     L.finish = finish
     # ---------------------------------------------------------------- the closing: the house lit under the moon
     L.YS = (98, 216, 334, 452); L.closing("s15", [("الإِظْهَارُ: إِخْرَاجُ كُلِّ حَرْفٍ مِنْ مَخْرَجِهِ", at("s15", "أَوَّلًا")), ("أَحْرُفُهُ أَحْرُفُ الْحَلْقِ السِّتَّةُ", at("s15", "ثَانِيًا")), ("عَلَامَتُهُ: رَأْسُ الْخَاءِ<q>،</q> وَتَرَاكُبُ الْحَرَكَتَيْنِ", at("s15", "ثَالِثًا")), ("الْغُنَّةُ فِيهِ نَاقِصَةٌ", at("s15", "رَابِعًا"))], at("s15", "بَارَكَ") - .3, praise=at("s15", "أَحْسَنْتَ"))
