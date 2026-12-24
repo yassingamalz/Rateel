@@ -133,3 +133,4 @@ None: everything is drawn in `mash.py` or comes from the existing sheets.
 - `opening(L, E, 5, moon=(960, 420))`: the light of the island becomes our moon; the wooden lattice appears only after the map (drawn over it, it hid the islands).
 - Sounds of things: `sfx/slide` for the plaques, `sfx/latch` for the shutter and the lattice, `sfx/air` for the letters that go behind the wood. Bells: right answers and summary only.
 - Length 4 min 49 s.
+- Rendered once (289.08 s, 7227 frames, 25 fps); part 9 alone made again: the light of the great window dropped by 12 % in one frame at 81.6 s. No silence, peak -1.9 dB, one frame a second looked at. `review/01-06.jpg` come from this video. Nobody has listened to it yet.

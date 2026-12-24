@@ -96,7 +96,7 @@ def setup(E):
         if abs(dx) < W + 300 and h < 1450:
             MA.wall(out, -200 + dx, 2300 + dx, -330 + h); b = bay(); x, y = 960 - b.w / 2 + dx, -6 + h; shadow(out, x + 20, y + 40, x + b.w - 20, y + b.h - 20); MA.light(out, x + 34, y + 70, x + b.w - 34, y + b.h - 105, 0.)
             for i, (cx, cy) in enumerate(b.c):
-                sweep = ez((t - t15 + 1.5 - i * .1) / .3); k = sweep * (1 - .84 * ez((t - at("s05", 0) + .1) / .6)) if t < bayk[i] - .1 else .16 + .84 * ez((t - bayk[i] + .1) / .3); k *= 1 - .12 * (t > bayk[-1] + 1)
+                sweep = ez((t - t15 + 1.5 - i * .1) / .3); k = sweep * (1 - .84 * ez((t - at("s05", 0) + .1) / .6)) if t < bayk[i] - .1 else .16 + .84 * ez((t - bayk[i] + .1) / .3); k *= 1 - .12 * ez((t - bayk[-1] - 1) / .8)
                 MA.light(out, x + cx - b.cw / 2, y + cy - b.ch / 2, x + cx + b.cw / 2, y + cy + b.ch / 2, k, x + cx, y + cy, 170)
             blit(out, b.spr, x, y)
             if L.PROBE is not None and abs(dx) < 1: L.probe("window", box=(x + 16, y + 8, x + b.w - 16, y + b.h - 10))
