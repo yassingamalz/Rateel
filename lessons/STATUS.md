@@ -6,7 +6,7 @@ Stati: ⬜ da fare · 🖼️ immagini da approvare · 🎬 in lavorazione · �
 
 | N. | Codice | Titolo | Stato | Drive |
 |---|---|---|---|---|
-| 00 | U0.L0 | Intro del corso | 👍 versione 7 confermata (1:46), da mettere nella cartella | [cartella](https://drive.google.com/drive/folders/16zhPBb3390K1T94_mzLg7W8uED9ZQnaT) (vuota) |
+| 00 | U0.L0 | Intro del corso | ✅ fatto (versione 7, 1:46) | [video](https://drive.google.com/file/d/1f4fl_NpShw5bL6tCox8aPLf3u-sXhKB2/view) |
 | | **U0** | **الْمُقَدِّمَاتُ** | 🖼️ ingresso con le isolette: immagini da approvare | |
 | 01 | U0.L1 | الْقُرْآنُ الْكَرِيمُ | 👀 video con gli elementi dipinti (5:49), nella sua chat, da vedere | |
 | 02 | U0.L2 | مَا هُوَ عِلْمُ التَّجْوِيدِ؟ | 🖼️ storia ed elementi da confermare | |
