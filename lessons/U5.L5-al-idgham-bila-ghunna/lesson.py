@@ -3,6 +3,7 @@ Gold = the noon and its ghunna; cream = the letter; when a gate shuts all the go
 import math, numpy as np, cv2
 import gate as G, world as WD
 from kit import Stage, ez, cl
+from opening import opening
 F = np.float32; B0 = G.BASE; W, H = WD.W, WD.H
 def keys(v0, *k):
     """a value that changes: (second, how long, new value)"""
@@ -14,7 +15,8 @@ def keys(v0, *k):
 def setup(E):
     L = Stage(E, drift=.6, rest=0.); at, tx, pl, S, M, B, C, X = L.at, L.tx, L.pl, L.S, L.M, L.B, L.C, L.X; GOLD, CREAM, MINT, CORAL = L.GOLD, L.CREAM, L.MINT, L.CORAL
     # ------------------------------------------------------------ the clock
-    L.nar("s01", 1.8, 1.6); L.nar("s02", .8, 1.2); L.nar("s03", .9, 1.3); L.nar("s04", 2.6, 4.6); L.nar("s05", 2.4, 2.6)
+    D = opening(L, E, 5, moon=(960, 170)); L.nar("s01", D + .5, 1.6)   # the map of the islands first
+    L.nar("s02", .8, 1.2); L.nar("s03", .9, 1.3); L.nar("s04", 2.6, 4.6); L.nar("s05", 2.4, 2.6)
     L.nar("s06", .9, 1.2); r6 = L.recite("s06", "018002-fade", 3.15, 8.45, 1.82); L.nar("s07", .5, 1.2); r7 = L.recite("s07", "054027", .38, 12.5, .9)
     L.nar("s08", .9, 1.2); r8 = L.recite("s08", "002147", 1.97, 10.6, .9); L.nar("s09", .5, 1.2); r9 = L.recite("s09", "002173", 37.85, 44.5, .9)
     a10, b10 = L.quiz("s10"); L.nar("s11", .9, 1.4); L.nar("s12", .9, 1.2); L.nar("s13", .9, 1.6); a14, b14 = L.quiz("s14"); L.nar("s15", .9, 4.4)
@@ -175,5 +177,9 @@ def setup(E):
         for leaf in (0, 1):
             for t, a, b in zip(seen[1:], v[:-1, leaf], v[1:, leaf]):
                 for hit, name, vol in ((a > .07 >= b, "shut", .30 + .45 * big), (a < .12 <= b, "swish", .22 + .2 * big)):
-                    if hit and not any(n == name and abs(t - q) < .3 for q, n in done): done.append((t, name)); L.sound(t - .04, name, f"{vol * (.6 if name == 'swish' else 1):.2f}")
+                    if hit and not any(n == name and abs(t - q) < .3 for q, n in done): 
+                        done.append((t, name)); quiet = g.w < 260   # the small gates beside the shaykh: no creak over the recitation
+                        if name == "shut": L.sound(t - .04, name, f"{vol * (1 if quiet else .55):.2f}"); quiet or L.AU.append((t - 1.08, "audio/sfx/door.wav", f"{.30 + .22 * big:.2f}", None))   # its knock is 1.05 s after its beginning: on the closing
+                        elif quiet: L.sound(t - .04, name, f"{vol * .6:.2f}")
+                        else: L.AU.append((t - .1, "audio/sfx/door.wav", f"{.28 + .18 * big:.2f}", (0, .9)))   # it opens: the creak without the knock
     return L
