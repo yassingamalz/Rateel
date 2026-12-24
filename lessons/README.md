@@ -15,7 +15,7 @@ Talk to the owner in **Italian**; write docs in English. Read this file, then `S
 **One folder for each lesson, and common folders.** Before any work read `LEARNED.md`: everything decided or found out in all the chats.
 | Lesson | State |
 |---|---|
-| `U0.L0-intro/` | introduction, version 5 sent to the owner on 24 Dec |
+| `U0.L0-intro/` | introduction, version 6 sent to the owner on 24 Dec |
 | `U0.L1-al-quran/` | stills approved, own session; voice from 24 Dec 08:00 UTC |
 | `U5.L1` to `U5.L5`, `U5.L7` | whole videos seen or being made; final voice from 24 Dec 08:00 UTC |
 | `U5.L6-al-iqlab/` | complete, the sample |
