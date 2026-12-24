@@ -106,6 +106,7 @@ Starts checked on the energy and by transcribing each cut alone (owner's rule of
 13:7 good (pause 24.63-25.71 before it); 17:51 good (pause 25.51-27.32); 79:12 corrected: it started inside the breath, now the whole aya is heard and shown, five words.
 **2:62 does not follow the rule**: his first breath goes from 2.01 to 24.60 without a pause and we start at 14.60. From the beginning it would be 22.6 s and 13 words. Proposal to the owner:
 92:5 «فَأَمَّا مَنۡ أَعۡطَىٰ وَٱتَّقَىٰ» (file 092005: .52-6.75, whole aya, noon with sukoon before a hamza); then in s05 «سُورَةِ الْبَقَرَةِ» becomes «سُورَةِ اللَّيْلِ». To be decided before the voice is made.
+The book (p. 276) gives only the two words «مَنۡ ءَامَنَ», with no aya. They open 18:88 «وَأَمَّا مَنۡ ءَامَنَ وَعَمِلَ صَٰلِحٗا فَلَهُۥ جَزَآءً ٱلۡحُسۡنَىٰ» (file 018088: 0-9.89, then a real pause): second choice, because eight words do not fit whole on the screen.
 In 2:62 and 17:51 he does not stop after the words on screen: the cut goes on to the end of his phrase, so that it is not broken in the middle.
 
 ## Owner's look at the whole video (2026-12-24)
