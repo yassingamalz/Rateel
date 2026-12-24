@@ -685,3 +685,4 @@ Newest entries at the bottom. Status: ✅ decided by the owner · 🟡 proposed,
 | 2026-12-24 | **U0.L2, answers of the owner**: ghunna between ن and ج (three threads) as the example of a neighbour; the four wrong ways of the text shown in coral, each put right at once; only al-Fatiha 2 is recited; voice and whole video may be made | ✅ (owner) |
 | 2026-12-24 | **U0.L2, whole video**: fine for the owner, after a silence inside «التحسين» in the closing was removed | ✅ (owner) |
 | 2026-12-24 | **U0.L2 finished**: video confirmed, cover A (the stone half rough, half polished), on Drive in «Rateel 02 - Ilm at-Tajwid» | ✅ (owner) |
+| 2026-12-24 | **U0.L3, story and painted places proposed**: a balance weighs the letter (jali = the letter changes and the beam falls; khafi = only the needle moves), harbour → house of weights → three arches → stairs → sea wall at dawn; questions on its page, round `story` | 🟡 (Claude) |

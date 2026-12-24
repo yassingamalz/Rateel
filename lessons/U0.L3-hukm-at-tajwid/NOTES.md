@@ -15,11 +15,13 @@ Source: the book, chapter 2, pp. 40-50 (`curriculum/sources/02-ilm-al-tajwid.md`
 | | s04-s06 | khafi: the beam seems level; the camera goes near and the needle is a little out; al-Husary, 2:49 and 2:54, and the needle stands on its mark |
 | | s07 | quiz |
 | | s08-s09 | the makhraj and the sifat that change the letter: ح/خ, س/ص, ط/ت: each time the beam falls |
-| three thresholds | s10-s12 | the SAME small lean carried through: the teacher's circle (talaqqi) = coral, must be put right; the skilled reader = amber, a blemish; the ordinary reader = the more complete is left, and no mark against him |
+| three arches | s10-s12 | the SAME needle, out by the same angle, in all three, all visible together; first talaqqi / ordinary recitation, then the second divides into skilled reader / ordinary reader; only the written ruling differs |
 | stairway to the sea wall | s13-s14 | from letter to letter one may go up or down a step; inside one letter the light stays level; if it goes up and down inside, the letter breaks into pieces; the length is weighed by the measures of the imams |
 | sea wall at dawn, open country, birds | s15-s16 | لحون العرب: the voice by nature, easy; closing, emblem |
 
 False meanings to avoid: the balance weighs the LETTER, never the reader or his deeds (no two pans of good and evil, no fire); the ordinary reader gets no coral; the Qur'an is never on the pan as a thing to be judged; changing height between letters is allowed, so no coral there; no musical instrument is drawn; the wrong word is always marked as wrong and is put right at once, never recited.
 New signs proposed: level beam = the letter is right; beam that falls = jali; needle out of its mark = khafi; step = height of the voice.
 To correct in the script before the voice: every «!»; sukun at the stops; the wrong words («فكسّركم») are not Qur'an and are not shown in its lettering colour.
-Still to do: ideas and risks from ChatGPT, painted places (`tools/u0l3bg.list`), one real frame for each place, the questions page.
+
+**From ChatGPT (2026-12-24), taken:** s02 the beam is put right by a deliberate act (an odd weight is taken off), it does not cure itself; jali = the letter changes identity, khafi = the letter stays whole (not only big and small lean); the needle is centred before al-Husary begins and never moves; both words of s09 are valid Qur'an: only ط and ت are compared, neither word is "wrong"; the needle is amber for khafi everywhere, the ruling is a caption; on the stairs the light goes up, down and level, all equally good; the sound breaks, never the written letter; the error of i'rab is named too.
+**Done:** painted places (`tools/u0l3bg.list`), objects (`tools/u0l3.list`), `scenes.py`, `story.py` (frames), `sheet.py` (`story/tutto.jpg`). Questions page: https://claude.ai/artifact/QBAimeFRTSmEWKF5uR3bJ9 (slug bbad9dfd-40b6-4924-8923-522d53ece8fa, round `story`). **STOP: waits for the owner.** Then: voice, cuts of 2:49 and 2:54 (does he pause there?), video.

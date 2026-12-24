@@ -1,0 +1,142 @@
+{
+ "title": "Lezione 3: le tue scelte",
+ "rounds": [
+  {
+   "id": "story",
+   "name": "Storia e luoghi",
+   "intro": "Tocca una foto per vederla grande, poi una risposta per ogni domanda: si salva da sola. Alla fine scrivi «fatto» in chat.",
+   "q": [
+    {
+     "id": "story",
+     "t": "Ti piace la storia della bilancia?",
+     "p": [
+      [
+       "story/02-molo.jpg",
+       "Il molo: si entra nella casa dei pesi"
+      ],
+      [
+       "story/03-pende.jpg",
+       "Lahn = pendere via dal giusto"
+      ],
+      [
+       "story/04-chiaro.jpg",
+       "Errore chiaro: la lettera cambia, la bilancia cade"
+      ],
+      [
+       "story/05-nascosto.jpg",
+       "Errore nascosto: solo l'ago si sposta"
+      ]
+     ],
+     "c": "La lettera giusta sta su un piatto, quella letta sull'altro. Se la lettera cambia, la bilancia cade. Se la lettera resta la stessa ma le manca qualcosa, si sposta solo l'ago.",
+     "w": "Il libro spiega «lahn» con «pendere» (p. 40) e parla delle «bilance degli imam» (p. 49). La bilancia pesa la lettera, mai la persona.",
+     "o": [
+      "Sì, va bene",
+      "Sì, ma cambia qualcosa (lo scrivo)",
+      "No, voglio un'altra idea"
+     ],
+     "r": 0
+    },
+    {
+     "id": "arches",
+     "t": "I tre casi dell'errore nascosto sono chiari e giusti?",
+     "p": [
+      [
+       "story/07-tre-archi.jpg",
+       "Lo stesso errore in tre situazioni"
+      ]
+     ],
+     "c": "L'ago è spostato allo stesso modo in tutti e tre gli archi. Cambia solo la regola: davanti al maestro «حَرَامٌ», dal lettore esperto «مَعِيبٌ», dal musulmano comune «لَا شَيْءَ عَلَيْهِ».",
+     "w": "Sono le parole del libro (p. 46). La voce dirà anche il motivo del primo caso (è una falsità nella trasmissione) e che il musulmano comune ha lasciato la forma più completa.",
+     "o": [
+      "Sì, tienili così",
+      "Scrivi le frasi intere del libro, anche se più piccole",
+      "Cambia (lo scrivo)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "wrong",
+     "t": "Mostro scritta la parola sbagliata «فَكَسَّرَكُمْ»?",
+     "p": [
+      [
+       "story/04-chiaro.jpg",
+       "ث diventa س"
+      ]
+     ],
+     "c": "La parola giusta è «فَكَثَّرَكُمۡ». Il libro scrive accanto anche quella sbagliata, per far capire che il significato cambia.",
+     "w": "Se la mostro, è in rosso, per poco, e torna subito giusta. Nessuno la recita. Senza, si vedono solo le due lettere.",
+     "o": [
+      "Sì, in rosso e per poco, come nel libro",
+      "No, solo le lettere ث e س"
+     ],
+     "r": 0
+    },
+    {
+     "id": "husary",
+     "t": "Quali esempi di al-Husary metto?",
+     "p": [
+      [
+       "story/06-husary.jpg",
+       "al-Baqara 49, con l'ago al centro"
+      ]
+     ],
+     "c": "Il libro dà due esempi: «سُوٓءَ ٱلۡعَذَابِ» per il madd e «أَنفُسَكُم» per la nun. L'ago resta fermo al centro mentre lui recita.",
+     "w": "Prima di tagliare controllo dove lo shaykh fa davvero una pausa. Se in uno dei due non si ferma, cerco le stesse parole in un altro versetto.",
+     "o": [
+      "Tutti e due",
+      "Solo il madd",
+      "Solo la nun"
+     ],
+     "r": 0
+    },
+    {
+     "id": "stairs",
+     "t": "La scala spiega bene la melodia della voce?",
+     "p": [
+      [
+       "story/08-scala.jpg",
+       "In oro: giusto. In rosso: la voce sale e scende dentro una sola lettera"
+      ]
+     ],
+     "c": "Ogni gradino è una lettera. Tra un gradino e l'altro la voce può salire, scendere o restare uguale. Dentro un gradino la luce resta dritta; se ondeggia, si spezza.",
+     "w": "Nel video la luce farà tutte e tre le strade, così nessuno pensa che salire sia meglio.",
+     "o": [
+      "Sì, va bene",
+      "Non si capisce: cambia idea"
+     ],
+     "r": 0
+    },
+    {
+     "id": "places",
+     "t": "I luoghi dipinti sono belli e vicini all'intro?",
+     "p": [
+      [
+       "story/tutto.jpg",
+       "Tutto insieme, con un fotogramma dell'intro"
+      ],
+      [
+       "story/09-mura.jpg",
+       "Le mura sul mare all'alba"
+      ]
+     ],
+     "c": "Il viaggio: mappa delle isole, molo, casa dei pesi, tre archi, scala, mura sul mare all'alba. Tutto dipinto da ChatGPT.",
+     "w": "Dopo il tuo sì li uso per il video intero, senza stacchi, come nella lezione 2.",
+     "o": [
+      "Sì, tutti",
+      "Uno non va (scrivo quale)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "ok",
+     "end": true,
+     "t": "Posso fare la voce e il video intero?",
+     "o": [
+      "Sì, vai",
+      "No, prima cambia quello che ho scritto"
+     ]
+    }
+   ]
+  }
+ ]
+}
