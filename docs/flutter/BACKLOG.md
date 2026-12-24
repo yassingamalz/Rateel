@@ -15,6 +15,15 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       (owner 2026-11-28, `flutter/24-29-fixes`).
 
 ## App-wide
+- [ ] **Which YouTube channel for the lessons, to agree with the owner** (owner, 2026-12-24, in the U0.L1 chat): the owner has a
+      channel «Siraj al-Ahadith» with about 3,000 subscribers and asks whether to use it as it is, without changing the name of the channel
+      or of the app, so that the app belongs to the channel. The owner will send its details (link, subject, activity, monetization) in
+      another chat; write them here. **Proposal (Claude, 🟡):** use that channel, both names stay; the lessons are the playlist «رَتِّلْ» there,
+      the emblem in every video, «from the makers of» in the app; a channel of its own only if the app grows. To check first: are the
+      3,000 still watching, and is the channel already in the Partner Program.
+- [ ] **Copies of the videos** (owner, 2026-12-24): emblem at the end of every lesson in place of the moon, small light emblem at the top
+      left (`U0.L1-al-quran/mark.sh`); being shown to the owner. Open: this repository is public, so texts, pictures and code can be copied from here
+      too: the owner decides whether to make it private.
 - [ ] **Shorter learning paths, to agree with the owner** (owner, 2026-12-24, in the U0.L1 chat: in the app we thought of
       shorter paths to help people, perhaps starting from the noon rather than from the history of the Qur'an; videos go on meanwhile).
       To decide: which lessons make the short path and in which order, whether the history lesson (U0.L1) is optional in it, and
