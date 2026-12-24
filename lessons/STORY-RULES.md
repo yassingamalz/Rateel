@@ -34,3 +34,6 @@ Tests, answered in writing in the lesson's `NOTES.md`:
 - **The tanwin is shown with its three signs** (fath, kasr, damm), not only the damma (same).
 - **History is told concretely**: where, when, which town, on the real map (`U0.L1-al-quran/land.py`); what is not in the book carries its source.
 - **Voice and picture together**: a thing appears when its word is heard.
+- **Sounds: nature first, few bells.** Birds must be heard (`engine/audio/birds.wav`, `bird.wav`), soft, under the voice; the bell is rare and soft: the engine keeps those of the right answers and keeps the others at least 45 s apart (said on the intro: «quel bing bing si sente spessissimo»). Bird sounds: National Park Service (Yellowstone, dawn chorus and American robin), public domain, nps.gov/yell sound library, cleaned.
+- **Words that become something else really flow into it** (`U0.L0-intro/morph.py`), never vanish and reappear.
+- **Text written on one line has one baseline**: render the whole sentence, then light its words.

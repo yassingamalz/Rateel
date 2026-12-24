@@ -103,6 +103,21 @@ class Map:
                     v = (u - .25 * (k % 5) - 2.3 * (k // 5)) / 3.2; k %= 5
                     if 0 < v < 1: x, y = C + (k - 2) * 50 + (k - 1.6) * 210 * v, GY - 300 - 330 * v ** .8 + 20 * math.sin(6 * v + k); w = 26; b = math.sin(t * 13 + k * 2); a_ = min(1, 6 * v) * min(1, 4 * (1 - v)); poly(im, [(x - w, y - w * .8 * b), (x, y - 5), (x + w, y - w * .8 * b), (x + 3, y + 9)], CREAM, a_)
             s.move(doves)
+            def door(im, t):   # the last words: the traveller goes up the path, on «bismillah» the door opens and he goes in
+                u = s.A(13)
+                if not 0 < u < 60: return
+                d, hw, x0, y1, ys_, y0 = ez((u - s.go13) / .9), 32.5, C, GY + 14.5, GY - 41., GY - 73.
+                arch_ = lambda a, b: [(x0 + a, y1)] + [(x0 + v, y0 + (ys_ - y0) * (abs(v) / hw) ** 1.7) for v in np.linspace(a, b, 14)] + [(x0 + b, y1)]
+                if d > .01:
+                    poly(im, arch_(-hw, hw), hx("#C98425")); poly(im, [(x0 + v * .62, y1 + (p - y1) * .86) for v, p in [(q[0] - x0, q[1]) for q in arch_(-hw, hw)]], hx("#E9A940")); glow4(im, x0, GY - 60, 90, .55 * d); poly(im, [(x0 - hw, y1), (x0 + hw, y1), (x0 + hw + 46, y1 + 74), (x0 - hw - 46, y1 + 74)], hx("#FFE9B0"), .30 * d)
+                w = s.way[0] + (C, GY); v = ez(u / 2.1); g = ez((u - s.go13 - .6) / 1.25); p = 17 * (1 - v); i_ = int(p); q = w[i_] + (w[min(i_ + 1, len(w) - 1)] - w[i_]) * (p - i_); q = np.array([q[0], q[1] - 30 * g]); k = (1.25 - .33 * v) * (1 - .16 * g); a = min(1, u * 3) * (1 - ez((g - .72) / .28))
+                if a > 0: person(im, q, q[1] - 5 * abs(math.sin(u * 7)) * (0 < v < .97 or 0 < g < 1), k, a)
+                if d > .01:   # the two leaves, hinged at the sides
+                    c_ = 1 - .74 * d
+                    for m in (-1, 1):
+                        L_ = [(x0 + m * (hw - (hw - abs(x - x0)) * c_), y + (5 * d * (hw - abs(x - x0)) / hw if y == y1 else -4 * d * (hw - abs(x - x0)) / hw)) for x, y in (arch_(0, hw) if m > 0 else arch_(-hw, 0))]
+                        poly(im, L_, hx("#B9822F")); line(im, L_ + L_[:1], hx("#5A361C"), 2.5); [line(im, [(x0 + m * (hw - hw * c_ * .5), y) for y in (yy, yy + 12)], hx("#FFD77A"), 4 * c_ + 1) for yy in (GY - 34, GY - 14, GY + 0)]
+            s.go13 = 1e3; s.move(door)
         if i == 1:
             e("trees", 1, 230, -270, -70, .01); e("trees", 5, 240, 285, -78, .01); e("trees", 0, 180, 60, -140, .012)
             poly(im(), P([(-250, 90), (-170, -50), (100, -50), (90, 90)]), hx("#2A170C")); poly(im(), P([(-250, 80), (-170, -60), (100, -60), (90, 80)]), hx("#5A361C")); line(im(), P([(-226, 68), (-160, -48), (88, -48), (78, 68), (-226, 68)]), hx("#8A5A2F"), 4); s.write(); [poly(im(), ell(C + 226, GY + y, 62, 34), k) for y, k in ((60, hx("#0A2B22")),)]; poly(im(), P([(164, 0), (288, 0), (288, 60), (164, 60)]), hx("#12402F")); poly(im(), ell(C + 226, GY, 62, 34), GOLD); poly(im(), ell(C + 226, GY, 49, 25), hx("#081C16")); s.move(s.quill); e("trees", 4, 70, -330, 60, .012); e("garden", 3, 76, 150, 190, .05)
@@ -143,7 +158,7 @@ class Map:
                 u = s.A(9); v = .62 * ez((u - .6) / 1.7) + .38 * ez((u - s.go9) / 1.4)
                 if u > 60: v = .62
                 w = s.way[9] + (C, GY); q = np.array([w[20][0], w[20][1]]) * (1 - v) + np.array([C, GY - 2.]) * v; k = 1.6 * (1 - .30 * v); a = 1 - ez((v - .86) / .12); y = q[1] - 6 * abs(math.sin(u * 7)) * (0 < v < .61 or .63 < v < 1)
-                if a > 0: glow4(im, q[0] + 24 * k, y - 60 * k, 120, .7 * a); poly(im, soft([(q[0] - 20 * k, y), (q[0] - 15 * k, y - 62 * k), (q[0] + 15 * k, y - 62 * k), (q[0] + 20 * k, y)]), CREAM, a); poly(im, ell(q[0], y - 74 * k, 13 * k, 14 * k), hx("#C98F4C"), a); poly(im, ell(q[0], y - 82 * k, 14 * k, 9 * k), CREAM, a); line(im, [(q[0] + 10 * k, y - 48 * k), (q[0] + 28 * k, y - 48 * k)], CREAM, 6, a); poly(im, ell(q[0] + 28 * k, y - 36 * k, 7 * k, 11 * k), GOLD, a)
+                if a > 0: person(im, q, y, k, a)
             s.go9 = 1e3; s.move(walk)
         if i == 10: e("city", 2, 400, 230, 0); e("city", 2, 340, -240, -30); s.word("i10", 300, 0, 60, 5.); e("trees", 4, 74, -150, 90, .012); e("garden", 1, 100, 330, 60)
         if i == 11:
@@ -239,6 +254,7 @@ class Map:
         m = np.exp(-((WO.X[None] - x) / (w * .6)) ** 2 - ((WO.Y - y + hh * .4) / (hh * .95)) ** 2)[..., None] * .42 * a; out[:] = out * (1 - m) + DARK * m
         WO.put(out, (r * a).astype(F), x - w / 2 - 12, y + 4); [ring(out, x, y + 2, w * (.5 + .1 * u), 20 + 26 * u, FOAM, .3 * a * (1 - u), 2) for u in ((t * .3) % 1, (t * .3 + .5) % 1)]; WO.put(out, (q * a).astype(F), x - w / 2, y - hh + 6)
 def ring(out, x, y, rx, ry, c, a, w): line_(out, ell(x, y, rx, ry), c, w, a)
+def person(im, q, y, k, a): glow4(im, q[0] + 24 * k, y - 60 * k, 120, .7 * a); poly(im, soft([(q[0] - 20 * k, y), (q[0] - 15 * k, y - 62 * k), (q[0] + 15 * k, y - 62 * k), (q[0] + 20 * k, y)]), CREAM, a); poly(im, ell(q[0], y - 74 * k, 13 * k, 14 * k), hx("#C98F4C"), a); poly(im, ell(q[0], y - 82 * k, 14 * k, 9 * k), CREAM, a); line(im, [(q[0] + 10 * k, y - 48 * k), (q[0] + 28 * k, y - 48 * k)], CREAM, 6, a); poly(im, ell(q[0] + 28 * k, y - 36 * k, 7 * k, 11 * k), GOLD, a)
 def glow4(im, x, y, r, a):
     x0, y0, x1, y1 = [int(v) for v in (max(0, x - r), max(0, y - r), min(S, x + r), min(S, y + r))]; d = np.clip(1 - np.hypot(np.arange(x0, x1, dtype=F)[None] - x, np.arange(y0, y1, dtype=F)[:, None] - y) / r, 0, 1); m = (d * d * a)[..., None]; lay(im[y0:y1, x0:x1], m, GOLD)
 def line_(out, p, c, w, a):
