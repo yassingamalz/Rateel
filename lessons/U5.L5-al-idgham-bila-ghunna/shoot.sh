@@ -1,0 +1,3 @@
+#!/bin/bash
+# stills in 4 parallel jobs: shoot.sh 4 12.5 ...
+P=~/lessons-venv/bin/python; a=("$@"); for k in 0 1 2 3; do l=(); for ((i=k;i<${#a[@]};i+=4)); do l+=(${a[$i]}); done; [ ${#l[@]} -gt 0 ] && $P ../engine/run.py ${CMD:-still} ${l[@]} & done; wait
