@@ -5,20 +5,20 @@ import places as PL, world as WD, focus as FO, mash as MA
 from kit import Stage, ez, cl, ribbon
 F = np.float32; W, H = WD.W, WD.H
 PL.Cam.slow = 1.5
-# Qur'an words: always from `curriculum/tools/quran.py screen <sura:aya>` (17:33, 92:3, 2:44, 2:25, 2:20, 88:12, 17:11, 84:19)
-Q = {k: v.split() for k, v in {"84:19": "لَتَرۡكَبُنَّ طَبَقًا عَن طَبَقٖ", "92:3": "وَمَا خَلَقَ ٱلذَّكَرَ وَٱلۡأُنثَىٰٓ", "88:12": "فِيهَا عَيۡنٞ جَارِيَةٞ"}.items()}
+# Qur'an words: always from `curriculum/tools/quran.py screen <sura:aya>` (17:33, 92:3, 2:44, 2:25, 2:20, 88:12, 17:11, 84:19, 82:11)
+Q = {k: v.split() for k, v in {"84:19": "لَتَرۡكَبُنَّ طَبَقًا عَن طَبَقٖ", "92:3": "وَمَا خَلَقَ ٱلذَّكَرَ وَٱلۡأُنثَىٰٓ", "88:12": "فِيهَا عَيۡنٞ جَارِيَةٞ", "17:33": "إِنَّهُۥ كَانَ مَنصُورٗا", "82:11": "كِرَامٗا كَٰتِبِينَ"}.items()}
 BAYT = ("صِفْ ذَا ثَنَا كَمْ جَادَ شَخْصٌ قَدْ سَمَا", "دُمْ طَيِّبًا زِدْ فِي تُقًى ضَعْ ظَالِمَا"); L15 = "ص ذ ث ك ج ش ق س د ط ز ف ت ض ظ".split()
 def win(t, a, b, d0=.6, d1=.6): return ez((t - a) / d0) * (1 - ez((t - b) / d1))
 def setup(E):
     L = Stage(E, drift=1.5); at, tx, pl, S, M, B, C, X = L.at, L.tx, L.pl, L.S, L.M, L.B, L.C, L.X; GOLD, CREAM, MINT, CORAL = L.GOLD, L.CREAM, L.MINT, L.CORAL
     # ------------------------------------------------------------ 1. the clock
-    L.nar("s01", 1.8, .9); L.nar("s02", .9, 1.2); L.nar("s03", .5, 1.4); L.nar("s04", .9, .6); L.nar("s05", .3, 1.4); L.nar("s06", .9, 1.6); L.nar("s07", .7, 2.2); L.nar("s08", .9, 1.6)
-    L.nar("s09", 1., .4); r9 = L.recite("s09", "084019", .35, 7.0, .8); L.nar("s10", .5, .4); r10 = L.recite("s10", "092003", .30, 6.6, .9); a11, b11 = L.quiz("s11"); L.nar("s12", 1., .4); r12 = L.recite("s12", "088012", .45, 6.4, .9); L.nar("s13", 1., 1.6); L.nar("s14", .6, 1.6); a15, b15 = L.quiz("s15"); L.nar("s16", 1.1, 4.4)
+    L.nar("s01", 1.8, .9); L.nar("s02", .9, 1.2); L.nar("s03", .5, 1.); L.nar("s03b", .5, .5); r3 = L.recite("s03b", "017033", 31.2, 37.9, 1.); L.nar("s04", .9, .6); L.nar("s05", .3, 1.4); L.nar("s06", .9, 1.6); L.nar("s12", .5, .5); r12 = L.recite("s12", "088012", .45, 6.4, 1.1); L.nar("s07", .7, 1.6); L.nar("s07b", .4, .5); r7 = L.recite("s07b", "082011", .32, 5.35, 1.); L.nar("s08", .9, 1.6)
+    L.nar("s09", 1., .4); r9 = L.recite("s09", "084019", .35, 7.0, .8); L.nar("s10", .5, .4); r10 = L.recite("s10", "092003", .30, 6.6, .9); a11, b11 = L.quiz("s11"); L.nar("s13", 1., 1.6); L.nar("s14", .6, 1.6); a15, b15 = L.quiz("s15"); L.nar("s16", 1.1, 4.4)
     c = {k: S[k] - .1 for k in S}
     # ------------------------------------------------------------ 2. the way
     bare = dict(front=[], gap=[]); town = dict(front=[], gap=[], far=[("city0", 3, 150, 120), ("trees0", 5, 420, 90)], near=[("trees0", 4, 70, 120), ("trees", 4, 420, 110)], mid=[("city0", 4, 250, 170), ("city0", 1, 600, 170), ("trees", 1, 440, 130)])
     L.route(("city", 0, dict(hour="deep", dress=dict(front=[], gap=[], mid=[("city0", 0, 330, 330), ("trees", 2, 800, 170), ("trees", 1, 1080, 130)], near=[("trees", 2, 70, 330), ("trees0", 4, 620, 110), ("city", 3, 1580, 390), ("trees", 1, 1880, 340)]))), ("city2", c["s02"], dict(dress=town, hour="night")), ("city3", c["s04"], dict(dress=bare)), ("city2", c["s06"], dict(off=1.5 * (c["s06"] - c["s02"] + .7))), ("city4", c["s08"], dict(goal=7500., dress=bare)), ("hall", c["s09"], dict(hour="night")),
-            ("city5", c["s11"], dict(goal=10500., dress=bare)), ("hall", c["s12"]), ("garden", c["s13"], dict(goal=13500., hour="dusk", dress=dict(front=[], gap=[], mid=[("trees", 3, 260, 300), ("trees", 0, 620, 210), ("city", 5, 1450, 330), ("trees", 1, 900, 200)], near=[("trees", 1, 60, 400), ("trees", 4, 430, 150), ("garden", 2, 640, 180), ("garden", 3, 330, 120)]))), ("city5", c["s15"], dict(hour="night", off=1.5 * (c["s15"] - c["s11"] + .7))), ("city", c["s16"], dict(d=3., hour="dusk")))
+            ("city5", c["s11"], dict(goal=10500., dress=bare)), ("garden", c["s13"], dict(goal=13500., hour="dusk", dress=dict(front=[], gap=[], mid=[("trees", 3, 260, 300), ("trees", 0, 620, 210), ("city", 5, 1450, 330), ("trees", 1, 900, 200)], near=[("trees", 1, 60, 400), ("trees", 4, 430, 150), ("garden", 2, 640, 180), ("garden", 3, 330, 120)]))), ("city5", c["s15"], dict(hour="night", off=1.5 * (c["s15"] - c["s11"] + .7))), ("city", c["s16"], dict(d=3., hour="dusk")))
     WL = L.world; still = lambda t: WL.cam.at(t)[0] - 1.5 * t; ax = {k: q["x"] - 1.5 * (q["t0"] + 3.3) for k, q in WL.first.items()}
     def off(p, t): cx, cy, h = WL.cam.at(t); return ax[p] - still(t), h    # the houses close up: fixed on the screen while we stay, they go by faster than the hills
     _w = {}
@@ -42,8 +42,8 @@ def setup(E):
     def opxy(): m = main(); return AX + m.op[0], AY + m.op[1]
     def fanxy(): m = main(); return AX + m.fan[0], AY + m.fan[1]
     # what the plaque of the main window shows: (second, letter); "|" = the shutter is closed
-    P2 = [(0, "*"), (at("s02", "الإِظْهَارِ") + .1, "ص"), (at("s06", "وَالنُّونُ") - .4, "*"), (at("s06", "حُكْمُهُمَا"), "ق"), (at("s07", "وَعِنْدَ") - .3, "*"), (at("s07", "هَيِّئْ") + .2, "ت"), (at("s07", "إِلَّا") - .2, "ق"), (at("s07", "الْقَافِ") + .5, "|")]
-    LT = [(at("s02", "بَقَاءِ") - .3, 1.), (at("s03", "فِي") - .2, 0.), (at("s03", "وَتَبْقَى") - 1.9, 1.), (c["s04"] + 2, 0.), (at("s06", "حُكْمُهُمَا") - .2, 1.), (at("s07", "وَعِنْدَ") - .3, .0), (at("s07", "غُنَّةٍ") - .3, 1.)]
+    P2 = [(0, "*"), (at("s02", "الإِظْهَارِ") + .1, "ص"), (at("s06", "وَالنُّونُ") - .4, "*"), (at("s06", "حُكْمُهُمَا"), "ق"), (at("s12", "الْجِيمِ") - .4, "ج"), (at("s07", "وَعِنْدَ") - .3, "*"), (at("s07", "هَيِّئْ") + .2, "ت"), (at("s07", "إِلَّا") - .2, "ق"), (at("s07", "الْقَافِ") + .5, "|")]
+    LT = [(at("s02", "بَقَاءِ") - .3, 1.), (at("s03", "فِي") - .2, 0.), (at("s03", "وَتَبْقَى") - 1.9, 1.), (c["s03b"] + .2, 0.), (r3 + 3.8, 1.), (c["s04"] + 2, 0.), (at("s06", "حُكْمُهُمَا") - .2, 1.), (c["s12"] + .2, 0.), (r12 + 2.85, 1.), (at("s07", "وَعِنْدَ") - .3, .0), (at("s07", "غُنَّةٍ") - .3, 1.), (c["s07b"] + .2, 0.), (r7 + 1.23, 1.)]
     def level(LT, t):
         v = 0.
         for q, k in LT: v += (k - v) * ez((t - q) / .8)
@@ -129,7 +129,7 @@ def setup(E):
     for s, z in (("s11", 118), ("s15", 84)): [L.label(s + str(i), h_, z) for i, h_ in enumerate(ANS[s])]
     L.answers("s11", [(x, YQ, 205, 125) for x in XS]); L.answers("s15", [(x, YQ, 205, 125) for x in XS])
     def lane(out, t, dx, h):
-        s, q, b, good = ("s11", q11, b11, 1) if t < c["s12"] + 2.6 else ("s15", q15, b15, 0); m = small(1)
+        s, q, b, good = ("s11", q11, b11, 1) if t < c["s13"] + 2.6 else ("s15", q15, b15, 0); m = small(1)
         for i, x in enumerate(XS):
             k = ez((t - q - .7 - .25 * i) / .8); hot = ez((t - b) / .5) * (i == good); dim = ez((t - b) / .5) * (i != good); ox, oy = x - m.w / 2 + dx, YQ - m.op[1] + h; shadow(out, ox + 20, oy + 40, ox + m.w - 20, oy + m.h - 20); MA.light(out, ox + m.in_[0], oy + m.in_[1], ox + m.in_[2], oy + m.in_[3], (.55 * k * (1 - dim) + .45 * hot), x + dx, YQ + h, 330); pw, ph = m.plaque
             oct_ = lambda e: (MA.octa(x + dx, YQ + h, pw / 2 + e, ph / 2 + e, 44) * 8).astype(np.int32); g = np.zeros((H, W), F); cv2.fillPoly(g, [oct_(0)], 1., cv2.LINE_AA, 3); L.paint(out, g, MA.NIGHT * .9 + F((.02, .10, .10)) * hot); L.say(out, s + str(i), x + dx, YQ + h, k * (1 - .6 * dim), GOLD if hot > .5 else CREAM); blit(out, np.dstack([m.spr[..., :3] * (1 - .45 * dim), m.spr[..., 3]]), ox, oy)
@@ -188,12 +188,14 @@ def setup(E):
     M += [(tb - .6, 1.2, pl(E.Tx(ba[0], 960, 836, CREAM, words=wt(1, 8)), E.Tx(ba[1], 960, 966, CREAM, words=wt(9, 7))))]
     # s06: noon and tanween go behind the same window; the same light goes to one example of each
     n6, t6, h6 = at("s06", "وَالنُّونُ"), at("s06", "وَالتَّنْوِينُ"), at("s06", "حُكْمُهُمَا")
-    M += [(c["s06"] + .5, 1.2, slide("نۡ", 340, 1650, 250, 1110, 390, (h6 - .1, 1.5, 1)))]; B += [(max(t6 - .4, c["s06"] + 1.75), 1.1, slide("ـٞ", 340, 1650, 680, 1110, 420, (h6 - .1, 1.5, 1)), L.MM)]
+    M += [(c["s06"] + .5, 1.2, slide("نۡ", 340, 1650, 250, 1110, 390, (h6 - .1, 1.5, 1)))]; B += [(max(t6 - .4, c["s06"] + 1.75), 1.1, slide("ـٗ ـٖ ـٞ", 250, 1620, 690, 1110, 420, (h6 - .1, 1.5, 1)), L.MM)]
     ex = [("مِن قَبۡلُ", "<i>مِ</i>ن <i>قَبۡلُ</i>", 250), ("شَيۡءٖ قَدِيرٞ", "<i>شَيۡ</i>ءٖ <i>قَدِيرٞ</i>", 600), ("عَيۡنٞ جَارِيَةٞ", "<i>عَيۡ</i>نٞ <i>جَارِيَةٞ</i>", 600)]
     M += [(h6 + 1.4, 1.4, pl(tx(ex[0][0], 158, 350, 250), tx(ex[0][1], 158, 350, 250, MINT)), dot("o6", 640, 240))]; B += [(h6 + 1.4, 1.4, pl(tx(ex[1][0], 158, 350, 500), tx(ex[1][1], 158, 350, 500, MINT)), dot("p6", 680, 480))]
+    # s12, the example of the tanween, on the same window: the jim outside, the jim in the wood; the light when al-Husary holds the ghunna
+    j12 = at("s12", "الْجِيمِ") - .5; M += [(j12, 1.3, pl(tx("ج", 430, 330, 400)))]; B += [(j12, 1.3, None, L.MM)]
     # s07: the next letter first; the mouth is already there
     n7 = at("s07", "وَعِنْدَ"); q7 = at("s07", "إِلَّا") - .1
-    M += [(n7 - .2, 1.4, pl(tx("ت", 430, 330, 420))), (q7, 1.2, pl(tx("ق", 430, 330, 400)))]; B += [(n7 - .2, 1.4, None, L.MM)]
+    M += [(n7 - .2, 1.4, pl(tx("ت", 430, 330, 420))), (q7, 1.2, pl(tx("ق", 430, 330, 400))), (c["s07b"] + .5, 1.2, pl(tx("ك", 430, 330, 420)))]
     L.label("nose", "غُنَّةٌ مِنَ الْخَيْشُومِ", 84); L.label("mouth", "صُوَيْتٌ مِنَ الْفَمِ", 84)
     # s08: two windows, two words
     M += [(c["s08"] + .4, 1.7, pl(tx("مَنصُورٗا", 210, 420, 260), tx("<i>مَ</i>نصُ<i>ورٗا</i>", 210, 420, 260, MINT)))]; B += [(at("s08", "وَمُرَقَّقًا") - .4, 1.3, pl(tx("ٱلۡإِنسَٰنُ", 210, 420, 770), tx("<i>ٱلۡإِ</i>نسَ<i>ٰنُ</i>", 210, 420, 770, MINT)), L.MM)]
@@ -204,13 +206,19 @@ def setup(E):
     # seconds of the recording, read on its energy: the hidden noon sounds 4.78-5.62, 4.86-5.56, 3.45-4.22
     s9 = [(.45, 2.92), (2.93, 4.20), (4.21, 5.66), (5.67, 6.55)]; s10 = [(.40, 1.26), (1.27, 2.30), (2.31, 3.62), (3.63, 6.25)]; s12 = [(.56, 1.92), (1.93, 4.22), (4.23, 5.85)]
     V9 = L.verse(w9, 146, VX, 330, r9, .35, s9, fo(w9, [i_(w9[0]), i_(w9[1]), "<i>عَ</i>ن", i_(w9[3])], 4.78, 5.66) + fo(w9, [i_(w9[0]), i_(w9[1]), i_(w9[2]), "طَ<i>بَقٖ</i>"], 5.62, 6.5), (4.78, 5.62), until=c["s09"] + 1e3); V9_end = at("s10", "وَهٰذِهِ") - .3
-    V10 = L.verse(w10, 136, VX, 330, r10, .30, s10, fo(w10, [i_(w10[0]), i_(w10[1]), i_(w10[2]), "<i>وَٱلۡأُ</i>ن<i>ثَىٰٓ</i>"], 4.86, 5.56) + fo(w10, [i_(w10[0]), i_(w10[1]), i_(w10[2]), "<i>وَٱلۡأُن</i>ثَ<i>ىٰٓ</i>"], 5.56, 6.3)); V12 = L.verse(w12, 170, VX, 330, r12, .45, s12, fo(w12, [i_(w12[0]), "<i>عَيۡ</i>نٞ", i_(w12[2])], 3.45, 4.22) + fo(w12, [i_(w12[0]), i_(w12[1]), "جَ<i>ارِيَةٞ</i>"], 4.22, 5.0), (3.45, 4.22))
+    V10 = L.verse(w10, 136, VX, 330, r10, .30, s10, fo(w10, [i_(w10[0]), i_(w10[1]), i_(w10[2]), "<i>وَٱلۡأُ</i>ن<i>ثَىٰٓ</i>"], 4.86, 5.56) + fo(w10, [i_(w10[0]), i_(w10[1]), i_(w10[2]), "<i>وَٱلۡأُن</i>ثَ<i>ىٰٓ</i>"], 5.56, 6.3))
+    # the examples right after their rule, on the wall beside the window (owner, 2026-12-24). Seconds of the recordings: 17:33 from a real pause (silence 29.36-31.30), noon 35.17-35.98; 82:11 tanween 1.73-2.46; 88:12 tanween 3.45-4.22
+    w3, w7 = Q["17:33"], Q["82:11"]; EX = 1641
+    V3 = L.verse(w3, 92, EX, 400, r3, 31.2, [(31.33, 33.20), (33.66, 34.72), (34.74, 37.45)], fo(w3, [i_(w3[0]), i_(w3[1]), "<i>مَ</i>ن<i>صُورٗا</i>"], 35.17, 35.98) + fo(w3, [i_(w3[0]), i_(w3[1]), "<i>مَن</i>صُ<i>ورٗا</i>"], 35.98, 36.9))
+    V12 = L.verse(w12, 99, EX, 400, r12, .45, s12, fo(w12, [i_(w12[0]), "<i>عَيۡ</i>نٞ", i_(w12[2])], 3.45, 4.22) + fo(w12, [i_(w12[0]), i_(w12[1]), "جَ<i>ارِيَةٞ</i>"], 4.22, 5.0), (3.45, 4.22))
+    V7 = L.verse(w7, 110, EX, 400, r7, .32, [(.42, 2.48), (2.60, 5.12)], fo(w7, ["<i>كِرَا</i>مٗا", i_(w7[1])], 1.73, 2.46) + fo(w7, [i_(w7[0]), "كَٰ<i>تِبِينَ</i>"], 2.60, 3.4), (1.73, 2.46))
+    for n_, v_, a_, b_ in (("v3", V3, at("s03b", "سُورَةِ") - .4, c["s04"] - .1), ("v12", V12, at("s12", "مِنْ") - .3, c["s07"] - .1), ("v7", V7, at("s07b", "سُورَةِ") - .4, c["s08"] - .1)): d_ = dot(n_, EX, 400); C += [(a_, 1.3, pl(v_), d_), (b_, .9, None, d_)]
     L.verses[0] = (V9, r9, V9.end + 1.2)
-    B += [(c["s09"] + .1, 1.6, None, dot("q9", 694, 700))]; M += [(c["s09"] + .4, 2., pl(L.stars([(694, 700, 30)]))), (at("s09", "سُورَةِ") - .5, 1.5, pl(V9)), (V9_end, 1.5, pl(V10)), (c["s11"] + .5, 1.8, pl(tx("فِي أَيِّ كَلِمَةٍ تُفَخَّمُ الْغُنَّةُ<q>؟</q>", 104, 960, 112))), (c["s12"] + .5, 1.8, pl(L.stars([(694, 700, 30)]))), (at("s12", "مُخْفًى") - .3, 1.5, pl(V12))]
+    B += [(c["s09"] + .1, 1.6, None, dot("q9", 694, 700))]; M += [(c["s09"] + .4, 2., pl(L.stars([(694, 700, 30)]))), (at("s09", "سُورَةِ") - .5, 1.5, pl(V9)), (V9_end, 1.5, pl(V10)), (c["s11"] + .5, 1.8, pl(tx("فِي أَيِّ كَلِمَةٍ تُفَخَّمُ الْغُنَّةُ<q>؟</q>", 104, 960, 112)))]
     # s13: the sukoon falls; the two signs of the tanween move one after the other
     t1, t2, t3 = at("s13", "تَجْرِيدُ"), at("s13", "تَتَابُعُ"), at("s13", "عَدَمِ")
     M += [(c["s13"] + .5, 1.9, pl(tx("ن", 420, 1120, 300, GOLD)))]
-    C += [(t2 - 1.1, 1.0, pl(tx("ـٌ", 380, 480, 300, GOLD)), L.MM), (t2 + .1, 1.1, pl(tx("ـٞ", 380, 480, 300, GOLD)))]
+    C += [(t2 - 1.1, 1.0, pl(tx("ـً ـٍ ـٌ", 270, 480, 300, GOLD)), L.MM), (t2 + .1, 1.1, pl(tx("ـٗ ـٖ ـٞ", 270, 480, 300, GOLD)))]
     M += [(t3 - .5, 1.4, pl(tx("مِن قَبۡلُ", 170, 1080, 260), tx(ex[0][1], 170, 1080, 260, MINT)))]; C += [(t3 - .5, 1.4, pl(tx(ex[2][0], 170, 430, 260), tx(ex[2][1], 170, 430, 260, MINT)))]
     L.label("nosh", "الْحَرْفُ التَّالِي بِلَا شَدَّةٍ", 92)
     # s14: four threads out of four openings
@@ -223,10 +231,9 @@ def setup(E):
     M += [(c["s16"] + .2, 1.3, pl(L.stars([(960, 380, 30)])))]   # the question does not travel over the windows
     L.closing("s16", lines, at("s16", "بَارَكَ") - .3, praise=at("s16", "أَحْسَنْتَ"))
     # the sounds of the wood: the plaque that slides and stops, the shutter that closes, the letter that goes behind, the light that comes on
-    for q, k in P2[1:]: L.sound(q, "swish", "0.45"); L.sound(q + (.6 if k != "|" else .62), "shut", "0.5" if k == "|" else "0.13")
-    for q in (hide2, back3, hide3, h6 - .1): L.sound(q, "swish", "0.8")
-    for q in (at("s02", "بَقَاءِ") - .2, at("s03", "وَتَبْقَى") - 1.2, at("s04", "خَمْسَةَ"), at("s07", "غُنَّةٍ") - .3): L.sound(q, "chime", "0.22")
-    L.sound(at("s01", "مَوْضُوعُنَا") - .2, "swish", "0.9"); L.sound(t1 + .68, "shut", "0.14")   # the lattice opens; the sukoon reaches the ground
+    for q, k in P2[1:]: L.sound(q, "swish", "0.3"); L.sound(q + (.6 if k != "|" else .62), "shut", "0.5" if k == "|" else "0.13")
+    for q in (hide2, back3, hide3, h6 - .1): L.sound(q, "swish", "0.45")
+    L.sound(at("s01", "مَوْضُوعُنَا") - .2, "swish", "0.5"); L.sound(t1 + .68, "shut", "0.14")   # the lattice opens; the sukoon reaches the ground
     # ------------------------------------------------------------ 8. light, threads, labels
     def threads(out, t, a, b, k, g=1., wide=30, thick=3.4, **kw): L.ghunna(out, t, a, b, k, g, wide=wide, thick=thick, **kw)
     def breath(out, t, a, b, k, g):
@@ -239,10 +246,11 @@ def setup(E):
     def behind(out, fg, t):
         if c["s02"] < t <= c["s08"] + 2.5:
             fx, fy = fanxy(); A = (fx - 60, fy + 30)
-            threads(out, t, A, (sx + 190, sy - 90), win(t, g2 - .2, at("s03", "فِي") - .6, .4, .4), ez((t - g2 + .2) / 1.4), thick=5); threads(out, t, A, (sx + 190, sy - 90), win(t, g3 - 1.2, c["s04"] - .1, .4, .3), ez((t - g3 + 1.2) / 1.4), thick=5)
+            threads(out, t, A, (sx + 190, sy - 90), win(t, g2 - .2, at("s03", "فِي") - .6, .4, .4), ez((t - g2 + .2) / 1.4), thick=5); threads(out, t, A, (sx + 190, sy - 90), win(t, g3 - 1.2, c["s03b"] - .1, .4, .3), ez((t - g3 + 1.2) / 1.4), thick=5)
+            for ra, rb in ((r3 + 3.97, r3 + 4.78), (r12 + 3.0, r12 + 3.77), (r7 + 1.41, r7 + 2.14)): threads(out, t, A, (540, 330), win(t, ra, rb + .5, .3, .5), ez((t - ra) / .8), thick=5)   # the ghunna, just as long as he holds it
             threads(out, t, (1790, 178), (1500, 178), win(t, at("s03", "وَالْغُنَّةُ") - .5, at("s03", "فَيُعْدَمُ") - .5, .4, .4), ez((t - at("s03", "وَالْغُنَّةُ") + .5) / 1.))
-            k6 = win(t, h6 + .9, n7 - .5, .4, .4); threads(out, t, A, (620, 230), k6, ez((t - h6 - .9) / 1.)); threads(out, t, (A[0] + 10, A[1] + 90), (665, 470), k6, ez((t - h6 - .9) / 1.2), wide=26)
-            tn, tm = at("s07", "غُنَّةٍ"), at("s07", "وَصُوَيْتٍ"); threads(out, t, A, (540, 330), win(t, tn - .3, c["s08"] - .1, .4, .3), ez((t - tn + .3) / 1.4)); mx, my = opxy(); breath(out, t, (mx - 190, my + 40), (570, 510), win(t, tm - .2, at("s07", "إِلَّا") - .1, .4, .3), ez((t - tm + .2) / 1.1))
+            k6 = win(t, h6 + .9, c["s12"] - .1, .4, .4); threads(out, t, A, (620, 230), k6, ez((t - h6 - .9) / 1.)); threads(out, t, (A[0] + 10, A[1] + 90), (665, 470), k6, ez((t - h6 - .9) / 1.2), wide=26)
+            tn, tm = at("s07", "غُنَّةٍ"), at("s07", "وَصُوَيْتٍ"); threads(out, t, A, (540, 330), win(t, tn - .3, c["s07b"] - .1, .4, .3), ez((t - tn + .3) / 1.4)); mx, my = opxy(); breath(out, t, (mx - 190, my + 40), (570, 510), win(t, tm - .2, at("s07", "إِلَّا") - .1, .4, .3), ez((t - tm + .2) / 1.1))
         if c["s08"] < t < c["s09"] + 2:
             ka, kb = at("s08", "مُفَخَّمًا"), at("s08", "وَمُرَقَّقًا"); threads(out, t, (1270, 330), (770, 330), win(t, ka - .1, c["s09"] - .1, .4, .3), ez((t - ka + .1) / 1.4), wide=62, thick=11, wave=13); threads(out, t, (1360 - 30, 830), (830, 830), win(t, kb - .1, c["s09"] - .1, .4, .3), ez((t - kb + .1) / 1.4), wide=17, thick=2.6, wave=9)
         if c["s16"] < t:   # the picture to remember comes back, small, on our house
@@ -250,10 +258,10 @@ def setup(E):
     L.behind.append(lambda out, fg, t: behind(out, fg, t) if t > c["s08"] + 2.5 else None)
     def over(fg, t):
         L.think(fg, "s11", 880, t); L.think(fg, "s15", 880, t)
-        k = win(t, at("s03", "الْجُزْءُ") - .1, c["s04"] - .3, .5, .3); gone = ez((t - at("s03", "فَيُعْدَمُ")) / .6)
-        L.say(fg, "body", 1650, 720, k * (1 - .5 * gone), CREAM); L.say(fg, "ghn", 1650, 92, win(t, at("s03", "وَالْغُنَّةُ") - .1, at("s03", "فَيُعْدَمُ") - .3), GOLD); L.say(fg, "stay", 360, 130, win(t, g3 - .1, c["s04"] - .3, .5, .3), GOLD); L.say(fg, "gone", 1650, 830, win(t, at("s03", "فَيُعْدَمُ") + .3, c["s04"] - .3, .5, .3), CORAL)
+        k = win(t, at("s03", "الْجُزْءُ") - .1, c["s03b"] - .3, .5, .3); gone = ez((t - at("s03", "فَيُعْدَمُ")) / .6)
+        L.say(fg, "body", 1650, 720, k * (1 - .5 * gone), CREAM); L.say(fg, "ghn", 1650, 92, win(t, at("s03", "وَالْغُنَّةُ") - .1, at("s03", "فَيُعْدَمُ") - .3), GOLD); L.say(fg, "stay", 360, 130, win(t, g3 - .1, c["s03b"] - .3, .5, .3), GOLD); L.say(fg, "gone", 1650, 830, win(t, at("s03", "فَيُعْدَمُ") + .3, c["s03b"] - .3, .5, .3), CORAL)
         L.say(fg, "nosh2", 360, 130, win(t, at("s02", "عَارٍ") - .1, at("s03", "فِي") - .5), CREAM)
-        e = at("s07", "الْقَافِ") + .6; L.say(fg, "nose", 1650, 230, win(t, at("s07", "غُنَّةٍ"), c["s08"] - .3, .5, .3), GOLD); L.say(fg, "mouth", 1650, 540, win(t, at("s07", "وَصُوَيْتٍ"), at("s07", "إِلَّا") - .1, .5, .3), CREAM); L.say(fg, "noqk", 1650, 540, win(t, e, c["s08"] - .3, .5, .3), CREAM)
+        e = at("s07", "الْقَافِ") + .6; L.say(fg, "nose", 1650, 230, win(t, at("s07", "غُنَّةٍ"), c["s07b"] - .3, .5, .3), GOLD); L.say(fg, "mouth", 1650, 540, win(t, at("s07", "وَصُوَيْتٍ"), at("s07", "إِلَّا") - .1, .5, .3), CREAM); L.say(fg, "noqk", 1650, 540, win(t, e, c["s07b"] - .3, .5, .3), CREAM)
         L.say(fg, "heavy", 1010, 170, win(t, at("s08", "مُفَخَّمًا"), c["s09"] - .3, .5, .3), GOLD); L.say(fg, "light", 1090, 690, win(t, at("s08", "وَمُرَقَّقًا"), c["s09"] - .3, .5, .3), GOLD)
         L.say(fg, "sad", 690, 555, win(t, at("s16", "أَوَّلًا"), at("s16", "بَارَكَ") - .3)); L.say(fg, "nosh", 760, 500, win(t, t3 + .2, c["s14"] - .2, .5, .3), CREAM)
         t_ = at("s14", "تَطْوِيلُ"); ext = 220 * ez((t - t_) / 1.1) * (1 - ez((t - t_ - 1.9) / .8))
@@ -262,10 +270,11 @@ def setup(E):
             for j in range(3): xx = 850 - ext * u; yy = KY[1] + (j - 1) * 13 * (1 - .3 * u) + 7 * np.sin(u * 5 - t * 3.2 + j * .9); cv2.fillPoly(fg, [ribbon((xx, yy), 5.5 * np.sin(np.pi * np.clip(u, .03, .97)) ** .5 + .3)], tuple(float(v) for v in CORAL) + (1.,), cv2.LINE_AA, 3)
         # the mark of the sukoon falls off the noon; the shadda comes near the next letter and does not stay
         if c["s13"] + 2.2 < t < t3 - .4: a_, x_, y_ = mark("نۡ", 420, 1120, 300); u = cl((t - t1 + .1) / .8); y_ += (930 - y_) * u * u; k_ = win(t, c["s13"] + 2.2, t3 - .9, .4, .5); q_ = ez((t - t1) / .5); E.put(fg, np.dstack([a_[..., None] * (GOLD * (1 - q_) + CREAM * q_) * k_, a_ * k_]), x_ - 150 * u, y_)
-        # 92:3: noon and tha are one body, the arc of the engine (centre to centre, 34 px) becomes a "V": here from the edge of one to the edge of the other, less deep
-        q0, q1, q2 = r10 + 4.86 - .30, r10 + 5.56 - .30, V10.end
-        if q0 < t < q2 + .5:
-            o = 1 - ez((t - q2) / .45); p = np.linspace(0, ez((t - q0) / (q1 - q0)), 60); xx = 1026 - 92 * p; yy = 468 + 34 * np.sin(p * np.pi) ** .8; col = tuple(float(v) * o for v in MINT) + (o,)
+        # 92:3, 17:33: the noon and the next letter are one body, the arc of the engine (centre to centre, 34 px) becomes a "V": here from the edge of one to the edge of the other, less deep
+        for V in (V10, V3):
+            (ia, q0, q1), (ib, *_) = V.fc[:2]
+            if not q0 < t < V.end + .5: continue
+            m = V.parts()[1]; L0 = V.x - m["w"] / 2; x0, x1 = (L0 + np.where(E.tp(i)[0].max(0) > .4)[0][k] / 2 for i, k in ((ia, -1), (ib, 0))); o = 1 - ez((t - V.end) / .45); p = np.linspace(0, ez((t - q0) / (q1 - q0)), 60); xx = x0 + 6 + (x1 - x0 - 12) * p; yy = V.ink() + 54 + 34 * np.sin(p * np.pi) ** .8; col = tuple(float(v) * o for v in MINT) + (o,)
             cv2.polylines(fg, [(np.stack([xx, yy], 1) * 8).astype(np.int32)], False, col, 7, cv2.LINE_AA, 3); cv2.circle(fg, (int(xx[-1]), int(yy[-1])), int(10 + 3 * np.sin(t * 14)), col, -1, cv2.LINE_AA)
         ts = at("s02", "عَارٍ")
         if ts - .5 < t < ts + 2.2: a_, x_, y_ = mark("صّ", 430, sx, sy); k_ = win(t, ts - .4, ts + 1.1, .5, .7) * .9; E.put(fg, np.dstack([a_[..., None] * CORAL * k_, a_ * k_]), x_, y_ - 50 * (1 - ez((t - ts + .4) / .6)))
@@ -287,5 +296,5 @@ def setup(E):
             behind(out, None, t)
     WL.front = front
     # ------------------------------------------------------------ 10. calm ground behind the words
-    L.quiet(at("s09", "سُورَةِ") - .3, c["s11"], VX, 330, 640, 230, .35); L.quiet(at("s12", "مُخْفًى"), c["s13"], VX, 330, 640, 230, .35)
+    L.quiet(at("s09", "سُورَةِ") - .3, c["s11"], VX, 330, 640, 230, .35)
     return L
