@@ -2,7 +2,7 @@
 import json,re,sys,subprocess,numpy as np
 from faster_whisper import WhisperModel
 from faster_whisper.tokenizer import Tokenizer
-R=""   # run it in the folder of the lesson: stops.py <i> <n>; k,n=int(sys.argv[1]),int(sys.argv[2])
+R=""; k,n=int(sys.argv[1]),int(sys.argv[2])   # run it in the folder of the lesson: stops.py <i> <n>
 rd=lambda f: np.frombuffer(subprocess.run(["ffmpeg","-loglevel","error","-i",f,"-ac","1","-ar","16000","-f","f32le","-"],capture_output=True,check=True).stdout,np.float32)
 cl=lambda w: re.sub("[\u0640\u064b-\u0670]","",w)
 m=WhisperModel("large-v3-turbo",compute_type="int8",cpu_threads=2); D=json.load(open(R+"script.json")); J=[(s["id"]+"-"+q,s[f]) for s in D["steps"] for q,f in(("n","narration"),("x","explanation")) if s.get(f)]

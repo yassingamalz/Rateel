@@ -90,7 +90,7 @@ Two, both valid **for every lesson**:
    - The voice needs breath: .5 s before the first, .9 s between the points, 3 s after the last (silence taken from the same recording, `align.json` moved with it).
    - The picture stays sharp where its drops have not left yet; the drops carry the colours of the picture; the light round an object is not made of drops.
    - `recap.closing(L, step, lines, shows, moon_at, praise)`: ready to go into the engine in place of `L.closing`; `shows[i](out, t, k, u)` draws the object.
-Length now 5:57. Only the part from 273.2 s was rendered again: 31 frames of the part before were compared with the old video and are the same.
+Length now 5:57. Only the part from 273.2 s was rendered again: 33 frames of the part before were compared with the old video and are the same.
 
 What each object does:
 | Object | Function | Steps | What moves |
