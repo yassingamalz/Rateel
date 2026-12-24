@@ -14,7 +14,7 @@ def cover(o, lines, path, x=510, y=610, gap=-30, emblem=(510, 180, 250)):
     H, W = o.shape[:2]; o = o.copy(); X, Y = np.arange(W, dtype=F)[None], np.arange(H, dtype=F)[:, None]
     T = words(lines); hs = [t.shape[0] for t in T]; cy = y - (sum(hs) + gap * (len(T) - 1)) / 2
     for t, h in zip(T, hs):
-        a = t[..., 3]; k = cv2.copyMakeBorder(a, 60, 60, 60, 60, 0); k = cv2.dilate(k, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (17, 17))); k = np.clip(cv2.GaussianBlur(k, (0, 0), 7) * 1.1, 0, 1); put(o, np.dstack([k * .10, k * .13, k * .02, k * .85]), x, cy + h / 2 + 5); put(o, t, x, cy + h / 2); cy += h + gap
+        put(o, t, x, cy + h / 2); cy += h + gap
     if emblem:
         ex, ey, eh = emblem; g = np.exp(-((X - ex) ** 2 + (Y - ey) ** 2) / (eh * .75) ** 2)[..., None] * .09; o = o * (1 - g) + F((122, 215, 255)) / 255 * g
         e = cv2.imread(R + "/U0.L0-intro/emblem.webp", -1).astype(F) / 255; e[..., :3] *= e[..., 3:]; ys, xs = np.where(e[..., 3] > .1); e = e[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; put(o, cv2.resize(e, None, fx=eh / e.shape[0], fy=eh / e.shape[0], interpolation=cv2.INTER_AREA), ex, ey)
