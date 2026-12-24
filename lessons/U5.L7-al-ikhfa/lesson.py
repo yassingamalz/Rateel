@@ -3,6 +3,7 @@ Story and reasons: NOTES.md. The object is drawn in mash.py."""
 import math, cv2, numpy as np
 import places as PL, world as WD, focus as FO, mash as MA
 from kit import Stage, ez, cl, ribbon
+from opening import opening
 F = np.float32; W, H = WD.W, WD.H
 PL.Cam.slow = 1.5
 # Qur'an words: always from `curriculum/tools/quran.py screen <sura:aya>` (17:33, 92:3, 2:44, 2:25, 2:20, 88:12, 17:11, 84:19, 82:11)
@@ -12,7 +13,8 @@ def win(t, a, b, d0=.6, d1=.6): return ez((t - a) / d0) * (1 - ez((t - b) / d1))
 def setup(E):
     L = Stage(E, drift=1.5); at, tx, pl, S, M, B, C, X = L.at, L.tx, L.pl, L.S, L.M, L.B, L.C, L.X; GOLD, CREAM, MINT, CORAL = L.GOLD, L.CREAM, L.MINT, L.CORAL
     # ------------------------------------------------------------ 1. the clock
-    L.nar("s01", 1.8, .9); L.nar("s02", .9, 1.2); L.nar("s03", .5, 1.); L.nar("s03b", .5, .5); r3 = L.recite("s03b", "017033", 31.2, 37.9, 1.); L.nar("s04", .9, .6); L.nar("s05", .3, 1.4); L.nar("s06", .9, 1.6); L.nar("s12", .5, .5); r12 = L.recite("s12", "088012", .45, 6.4, 1.1); L.nar("s07", .7, 1.6); L.nar("s07b", .4, .5); r7 = L.recite("s07b", "082011", .32, 5.35, 1.); L.nar("s08", .9, 1.6)
+    D = opening(L, E, 5, moon=(960, 420))   # the map of the islands: the light of the island becomes our moon
+    L.nar("s01", D + .5, .9); L.nar("s02", .9, 1.2); L.nar("s03", .5, 1.); L.nar("s03b", .5, .5); r3 = L.recite("s03b", "017033", 31.2, 37.9, 1.); L.nar("s04", .9, .6); L.nar("s05", .3, 1.4); L.nar("s06", .9, 1.6); L.nar("s12", .5, .5); r12 = L.recite("s12", "088012", .45, 6.4, 1.1); L.nar("s07", .7, 1.6); L.nar("s07b", .4, .5); r7 = L.recite("s07b", "082011", .32, 5.35, 1.); L.nar("s08", .9, 1.6)
     L.nar("s09", 1., .4); r9 = L.recite("s09", "084019", .35, 7.0, .8); L.nar("s10", .5, .4); r10 = L.recite("s10", "092003", .30, 6.6, .9); a11, b11 = L.quiz("s11"); L.nar("s13", 1., 1.6); L.nar("s14", .6, 1.6); a15, b15 = L.quiz("s15"); L.nar("s16", 1.1, 4.4)
     c = {k: S[k] - .1 for k in S}
     # ------------------------------------------------------------ 2. the way
@@ -181,7 +183,7 @@ def setup(E):
     M += [(0, 0, pl(L.moon(960, 420, 135))), (at("s01", "الإِخْفَاءُ") - .7, 1.5, pl(tx("الإِخْفَاءُ", 330, 900, 380, GOLD)))]
     M += [(c["s02"] + .35, 1.9, pl(tx("الإِخْفَاءُ", 210, 365, 230, GOLD))), (at("s02", "نُطْقٌ") - .3, 1.3, slide("نۡ", 400, 1650, 430, 1110, 400, (hide2, 1.6, 1), (back3, 1.3, 0), (hide3, 1.6, 1)))]
     dot = lambda n, x, y: E.Track(n, (0, 0, pl(L.stars([(x, y, 22)]))))   # where a text is born when the letter before it stays behind the wood
-    B += [(at("s02", "السَّتْرُ") - .5, 1.1, pl(tx("السَّتْرُ", 220, 365, 500)), L.MM), (at("s02", "بِصِفَةٍ") - .3, 1.3, pl(tx("ص", 430, sx, sy)))]
+    B += [(max(at("s02", "السَّتْرُ") - .5, c["s02"] + 2.3), 1.1, pl(tx("السَّتْرُ", 220, 365, 500)), L.MM), (at("s02", "بِصِفَةٍ") - .3, 1.3, pl(tx("ص", 430, sx, sy)))]
     # s04-05: the light goes behind the great window; the verse of al-Jamzuri below
     ba = [L.job(" ".join(f"<w>{w}</w>" for w in h_.split()), 100) for h_ in BAYT]; tb = at("s05", "وَهُوَ"); wt = lambda i, n: [(at("s05", i + j), at("s05", i + j) + .55) for j in range(n)]
     B += [(c["s04"] + .1, 1.6, None, dot("q4", 960, 1050))]; M += [(c["s04"] + 1.75, 1.2, pl(tx("خَمْسَةَ عَشَرَ حَرْفًا", 130, 960, 880, GOLD)), dot("o4", 960, 1050))]
@@ -231,9 +233,11 @@ def setup(E):
     M += [(c["s16"] + .2, 1.3, pl(L.stars([(960, 380, 30)])))]   # the question does not travel over the windows
     L.closing("s16", lines, at("s16", "بَارَكَ") - .3, praise=at("s16", "أَحْسَنْتَ"))
     # the sounds of the wood: the plaque that slides and stops, the shutter that closes, the letter that goes behind, the light that comes on
-    for q, k in P2[1:]: L.sound(q, "swish", "0.3"); L.sound(q + (.6 if k != "|" else .62), "shut", "0.5" if k == "|" else "0.13")
-    for q in (hide2, back3, hide3, h6 - .1): L.sound(q, "swish", "0.45")
-    L.sound(at("s01", "مَوْضُوعُنَا") - .2, "swish", "0.5"); L.sound(t1 + .68, "shut", "0.14")   # the lattice opens; the sukoon reaches the ground
+    for q, k in P2[1:]:
+        L.sound(q, "sfx/slide", "0.32" if k == "|" else "0.24")
+        if k == "|": L.sound(q + .62, "sfx/latch", "0.40")
+    for q in (hide2, back3, hide3, h6 - .1): L.sound(q, "sfx/air", "0.30")
+    L.sound(at("s01", "مَوْضُوعُنَا") - .2, "sfx/latch", "0.45"); L.sound(t1 + .68, "shut", "0.12")   # the lattice opens; the sukoon reaches the ground
     # ------------------------------------------------------------ 8. light, threads, labels
     def threads(out, t, a, b, k, g=1., wide=30, thick=3.4, **kw): L.ghunna(out, t, a, b, k, g, wide=wide, thick=thick, **kw)
     def breath(out, t, a, b, k, g):
@@ -288,8 +292,8 @@ def setup(E):
         c_ = MA.Cv(1920, 1080); R = 300; ok = lambda x, y: math.hypot(x - 960, y - 420) > R + 6; MA.spindles(c_, -30, -30, 1950, 1140, 90, 23, 12, ok); t = np.linspace(0, 2 * np.pi, 90); ring = lambda r: np.stack([960 + r * np.cos(t), 420 + r * np.sin(t)], 1); c_.poly(ring(R + 34), MA.EDGE); c_.poly(ring(R + 30), MA.WOOD); c_.poly(ring(R + 6), MA.DARK); c_.poly(MA.star(960, 420, R + 2, .80, 8), None); a = c_.out(); a[..., :3] *= F((.42, .42, .40)); return a
     def front(out, t):
         base_front(out, t)
-        if t < go + 2.2:
-            a = get("lattice", lattice); z = 1 + 5.5 * ez((t - go) / 2.) ** 1.5; q = cv2.warpAffine(a, F([[z, 0, 960 * (1 - z)], [0, z, 420 * (1 - z)]]), (W, H)); q = cv2.GaussianBlur(q, (0, 0), .01 + (z - 1) * 2) if z > 1.05 else q; k = 1 - ez((t - go - 1.4) / .7); out[:] = out * (1 - q[..., 3:] * k) + q[..., :3] * k
+        if D - .6 < t < go + 2.2:   # the lattice comes with the night of the lesson, after the map
+            a = get("lattice", lattice); z = 1 + 5.5 * ez((t - go) / 2.) ** 1.5; q = cv2.warpAffine(a, F([[z, 0, 960 * (1 - z)], [0, z, 420 * (1 - z)]]), (W, H)); q = cv2.GaussianBlur(q, (0, 0), .01 + (z - 1) * 2) if z > 1.05 else q; k = (1 - ez((t - go - 1.4) / .7)) * ez((t - D + .6) / .6); out[:] = out * (1 - q[..., 3:] * k) + q[..., :3] * k
         if c["s02"] + 2.5 < t <= c["s08"] + 2.5:   # the wood again, over what goes behind it; then the light that comes out of it
             dx, h = off("city2", t)
             if abs(dx) < W + 300: draw_window(out, main(), AX + dx, AY + h, t, P2, 0, over=True)

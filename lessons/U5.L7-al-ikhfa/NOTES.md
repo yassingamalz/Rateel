@@ -127,3 +127,9 @@ None: everything is drawn in `mash.py` or comes from the existing sheets.
 - New texts for the voice: s03b «اِسْتَمِعْ إِلَى الشَّيْخِ الْحُصَرِيِّ، مِنْ سُورَةِ الإِسْرَاءِ: نُونٌ مُخْفَاةٌ قَبْلَ الصَّادِ.» and s07b «وَهٰذَا تَنْوِينٌ مُخْفًى قَبْلَ الْكَافِ، مِنْ سُورَةِ الِانْفِطَارِ.» Their times in `align.json` are estimates. Whole voice to be made again in one request (`tts_whole.py`): this replaces the list of 10 pieces above.
 - Length about 5 min 6 s. `check_gaps.py` at .5 s: only letters going behind the window, and one answer leaving with the camera at 270 s.
 - **Recitation starts at the beginning of the aya** (owner, 24 Dec): checked for all five clips. 84:19, 92:3, 88:12, 82:11 are whole ayat, 17:33 starts at the real pause; before the cut there is only silence (-58 to -60 dB); each cut transcribed alone starts with its first word. The end is checked too: the cut comes after the sound has died.
+
+## Whole voice, map, sounds of things (2026-12-24, after 08:00 UTC)
+- Voice: Orus, `gemini-2.5-pro-preview-tts`, whole lesson in 2 requests; a third one for the first half, because three hearing models heard «يودد» for «يُوجَدُ» in s03: only s03 comes from it (pitch and level like its neighbours). Every piece transcribed alone: the only other differences are spellings that sound the same.
+- `opening(L, E, 5, moon=(960, 420))`: the light of the island becomes our moon; the wooden lattice appears only after the map (drawn over it, it hid the islands).
+- Sounds of things: `sfx/slide` for the plaques, `sfx/latch` for the shutter and the lattice, `sfx/air` for the letters that go behind the wood. Bells: right answers and summary only.
+- Length 4 min 49 s.
