@@ -14,7 +14,7 @@ POI procedi in quest'ordine e fermati dove c'è scritto STOP:
 3. Elementi dipinti da ChatGPT nello stile dell'intro, niente oggetti disegnati con il codice. Mostrami in una sola immagine la storia e gli elementi, con le tue domande. STOP: aspetta il mio ok.
 4. Video intero, 25 fotogrammi al secondo, con tutti i suoni: mappa delle isole all'inizio (3-4 secondi), voce Orus, recitazione di al-Husary tagliata giusta, natura e suoni leggeri sotto la voce. I sentieri ben collegati, come una strada vera. Niente oggetti sovrapposti o fuori posto, niente scatti.
 5. Fai tutti i controlli scritti in LEARNED.md e README.md, poi mandami il video qui e dimmi che cosa devo guardare o ascoltare con attenzione. STOP: aspetta il mio ok.
-6. Dopo il mio ok: tre idee di copertina con lo standard (lessons/tools/cover.sh e cover.py), con i colori e la luce morbida del video e i testi per YouTube (youtube.md, modello in lessons/U0.L0-intro). STOP: scelgo la copertina.
+6. Dopo il mio ok: copertina YouTube con lo standard confermato (modello lessons/U0.L0-intro/cover.jpg, istruzioni in fondo a lessons/LEARNED.md): tre scene diverse dipinte da ChatGPT, stesso carattere, stessa luce e stessa posizione delle scritte. Più i testi per YouTube (youtube.md). STOP: scelgo la copertina.
 7. Carica su Drive video, copertina e testi nella cartella «Rateel <numero> - <titolo>» (metodo in LEARNED.md) e segna ✅ con il link in lessons/STATUS.md.
 
 REGOLE: ogni lezione è diversa dalle altre, ma con gli stessi colori, segni, luna e shaykh. Testo coranico solo da quran.com. Nessuna persona santa disegnata. Nessuna scritta dentro le immagini generate. Niente video dentro git. Niente critic e niente pull request senza il mio ok.

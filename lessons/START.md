@@ -12,7 +12,7 @@ Testo coranico solo da quran.com. Niente critic e niente pull request senza il m
 
 ## Where we are
 - Look B (flat) with **painted objects** (Codex, `docs/CODEX.md`: a new container needs the owner's ChatGPT login). In the order of the course the owner confirms the objects of a lesson, then its video is made. The owner gets whole videos only. Confirmed video: on Drive (method in `LEARNED.md`), link in `STATUS.md`, with cover and texts for YouTube.
-- **U0.L0** done: video, cover, texts on Drive.
+- **U0.L0** done: video, cover (the standard for all), texts on Drive.
 - **U0.L1**: whole video (5:49) in its chat, `session_017kS8iVcD7gHsTSnZ4cuZGf`; the owner has to see it. To be listened to: the ض of «الْمُسْتَفِيضُ», about 0:43.
 - **U0.L2**: story and objects ready (`U0.L2-ma-huwa-at-tajwid/NOTES.md`, `story/all.jpg`, `engine/img/l2_all.jpg`); the owner has to confirm. Its session is not open yet: ask first (it would be the eighth). Not on the old branch `lesson/U0.L2-ma-huwa-at-tajwid`: another name.
 - **U5.L1 to U5.L5, U5.L7** paused (sessions in `AGENTS-PLAN.md`): they use objects drawn by code; list in the `NOTES.md` of each.

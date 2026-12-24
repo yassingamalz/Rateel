@@ -1,0 +1,1 @@
+`cover.woff2` = El Messiri Bold (copyright 2015 The El Messiri Project Authors, SIL Open Font License 1.1, https://openfontlicense.org), only the Arabic letters, renamed; the joined signs shadda + vowel are taken out, because they had no fixing point and fell on the dots of the letter: now each sign goes to its own place. Only for the YouTube covers, never for Qur'an words.
