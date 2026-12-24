@@ -5,7 +5,8 @@ import subprocess, re
 ez = WO.ez; cl = lambda x: min(1., max(0., x)); win = lambda t, a, b, d0=.5, d1=.45: ez((t - a) / d0) * (1 - ez((t - b) / d1))
 AL = json.load(open("align.json")); bare = lambda w: re.sub("[\u064b-\u0652]", "", w)
 # ---- the clock. Every island has its own sentence: its name and its little event come when they are said
-R0, RA, RB = 2.3, 2.93, 7.35; T0 = {}; END = {}; AU = [(R0, "audio/husary-073004.mp3", "voice", (RA, RB))]; R1 = R0 + RB - RA
+# the verse is recited whole, from its first word (owner); the clock starts OFF seconds before 0
+R0, RA, RB = 2.3, 2.93, 7.35; T0 = {}; END = {}; OFF = 2.8; AU = [(R0 - RA, "audio/husary-073004.mp3", "voice", (0, RB))]; R1 = R0 + RB - RA
 def nar(s, t): T0[s] = t; AU.append((t, f"audio/orus-{s}-n.wav", "voice", None)); END[s] = t + AL[f"orus-{s}-n"]["dur"]; return END[s]
 def at(s, w, d=0.): return T0[s] + d + next(a for v, a, b in AL[f"orus-{s}-n"]["words"] if bare(v) == w)
 e_ = nar("s02", R1 + 1.6); LOGO = at("s02", "رتل", .1); FLY = at("s02", "هنا", -.1); LAND = at("s02", "نتعلم", .35)
@@ -18,7 +19,7 @@ SHOW, HIDE, LONG, HOPS = at("k05", "تظهر"), at("k05", "تختفي"), at("k06
 M0, M1 = R1 + .95, LOGO - .1   # the verse stays a second after the recitation, then it becomes the logo
 bed = lambda f, v: [(k * 38., f"audio/{f}.wav", v, (0, min(40, TOTAL - k * 38.))) for k in range(int(TOTAL // 38) + 1)]; ch = lambda t, v=".30": (t, "audio/chime.wav", v, None); sw = lambda t, v=".55": (t, "audio/swish.wav", v, None)
 part = lambda f, v, a, b: [(t0, f"audio/{f}.wav", v, (0, min(45, b - t0) if b - t0 > .5 else .5)) for t0 in np.arange(a, b, 44.7)]
-AU += part("night", "1.6", 0, TOTAL) + part("water", ".8", 0, TOTAL) + part("birds", ".35", 0, FLY) + part("birds", ".75", FLY, TOTAL) + [(t0, "audio/bird.wav", v, None) for t0, v in ((LAND + .4, ".8"), (ARR[3] + .2, ".8"), (ARR[5] - .4, ".55"), (ARR[10] + .3, ".6"), (GO + 1., ".7"))] + [sw(ARR[i] - HOP + .1, ".28") for i in range(1, 13)] + [sw(M0, ".45"), ch(M1, ".6"), sw(FLY, ".5"), sw(B0, ".4"), sw(GO, ".45"), sw(UP, ".45"), ch(UP + 1.3, ".6")]   # the owner: only two soft bells (the logo), the birds are heard
+AU += part("night", "1.6", -OFF, TOTAL) + part("water", ".8", -OFF, TOTAL) + part("birds", ".35", -OFF, FLY) + part("birds", ".75", FLY, TOTAL) + [(t0, "audio/bird.wav", v, None) for t0, v in ((LAND + .4, ".8"), (ARR[3] + .2, ".8"), (ARR[5] - .4, ".55"), (ARR[10] + .3, ".6"), (GO + 1., ".7"))] + [sw(ARR[i] - HOP + .1, ".28") for i in range(1, 13)] + [sw(M0, ".45"), ch(M1, ".6"), sw(FLY, ".5"), sw(B0, ".4"), sw(GO, ".45"), sw(UP, ".45"), ch(UP + 1.3, ".6")]   # the owner: only two soft bells (the logo), the birds are heard
 # ---- the camera
 SEA = (3120, 1950, 1.5); ALL = (2550, 1410, .355); CAM = [(-1, .1, SEA), (FLY - .1, 2.2, on(0, 1.0, 0, 45))] + [(ARR[i] - HOP, HOP + .15, on(i, .88 if i == 2 else 1.0 if i in (3, 5) else 1.08, 0, 40 if i not in (2, 12) else -30)) for i in range(1, 13)] + [(B0 - 1.6, 3., ALL), (GO, 2.2, on(0, 1.0, 0, 45)), (at("s08", "نبدأ"), 2.4, on(0, 1.5, 0, 25))]
 def cam(t):
@@ -58,11 +59,13 @@ def emblem(o, x, y, s, a=1., up=1., word=1.):
         r = int(min(h - 1, max(0, front + 6))); on_ = g[r] > .5; e = np.flatnonzero(np.diff(np.r_[0, on_.astype(int), 0])); [glow(o, x0 + (b + c) / 2, y0 + r, 62, CREAM, .75 * a) for b, c in zip(e[::2], e[1::2])]
     if word > 0: al = (cv2.resize(LW, (w, h), interpolation=cv2.INTER_AREA) * a * word)[..., None]; WO.put(o, np.dstack([al * LWC, al]).astype(F), x0, y0)
 # ---- the opening: the moon in the water; the words of the verse come up when they are recited
-SAY = [("va", 2.98, 4.15), ("vb", 4.35, 5.75), ("vc", 5.95, 7.15)]
-VV = T("vv"); VH, VW = VV.shape[:2]; VX, VY = 960 - VW / 2, 565 - VH / 2; ink_ = (VV[..., 3] > .1).any(0); e_ = np.flatnonzero(np.diff(np.r_[1, ink_.astype(int), 1])); gaps = sorted(zip(e_[::2], e_[1::2]), key=lambda g: g[0] - g[1])[:2]; CUT = sorted((a + b) / 2 for a, b in gaps); SPAN = [(CUT[1], VW), (CUT[0], CUT[1]), (0, CUT[0])]   # one line of writing, one baseline; the three words are its parts
+SAY = [(0, .42), (.42, .74), (.74, 1.98), (2.0, 3.74), (3.8, 5.34), (5.38, 7.15)]   # the six words in the recording (energy and whisper)
+v_ = cv2.imread("txt/vv.png", -1).astype(F) / 255; ys_, xs_ = np.where(v_[..., 3] > .2); v_ = v_[ys_.min():ys_.max() + 1, xs_.min():xs_.max() + 1]
+KC = F([(1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 1, 0), (0, 1, 1), (1, 0, 1)])[:, ::-1]; lab = ((v_[..., None, :3] - KC) ** 2).sum(-1).argmin(-1)   # every word was drawn in a colour of its own, only to know which ink is whose
+half = lambda m: cv2.resize(m, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA); WS = [half(v_[..., 3] * (lab == k)) for k in range(6)]; A3 = half(v_[..., 3]); VH, VW = A3.shape; VX, VY = 960 - VW / 2, 565 - VH / 2; SPAN = [(np.where((m > .3).any(0))[0].min(), np.where((m > .3).any(0))[0].max() + 1) for m in WS]
 from morph import Morph
 def full(m, x, y): o_ = np.zeros((H, W), F); WO_ = np.dstack([m] * 4).astype(F); q = np.zeros((H, W, 3), F); WO.put(q, WO_, x, y); return q[..., 0]
-A3 = VV[..., 3].astype(F); m1 = A3.copy(); m1[:, :int(CUT[1])] = 0; waw, word = split(m1); FR = full(np.clip(A3 - word, 0, 1), VX, VY); WD0 = full(word, VX, VY)
+waw, word = split(WS[3]); FR = full(np.clip(A3 - word, 0, 1), VX, VY); WD0 = full(word, VX, VY)
 def shot(up, w):
     q = np.zeros((H, W, 3), F); k = LS; g_ = cv2.resize(LG if not w else LW, None, fx=k, fy=k, interpolation=cv2.INTER_AREA); return full(g_, LX - g_.shape[1] / 2, LY - (YB + YT) / 2 * k)
 MF, MW = Morph(FR, shot(1, 0), 4200, "frame"), Morph(WD0, shot(1, 1), 1500, "word")
@@ -74,20 +77,21 @@ def moon(o, t, a):
 def opening(o, t):
     k = 1 - ez((t - FLY) / 1.4)
     if k < .01: return
-    o *= 1 - .50 * k * np.exp(-((WO.X[None] - 960) / 900) ** 4 - ((WO.Y - 560) / 420) ** 4)[..., None]; moon(o, t, ez(t / 1.2) * (1 - ez((t - M0) / 1.)))
-    if .55 < t < 1.3: u = (t - .55) / .72; y = 330 + 250 * u * u; glow(o, 960, y, 60, CREAM, .9); put_e(o, 960, y, 7, 11, CREAM)   # a drop of light: the sea wakes up
+    o *= 1 - .50 * k * np.exp(-((WO.X[None] - 960) / 900) ** 4 - ((WO.Y - 560) / 420) ** 4)[..., None]; moon(o, t + OFF, ez((t + OFF) / 1.2) * (1 - ez((t - M0) / 1.)))
+    v = t + OFF
+    if .55 < v < 1.3: u = (v - .55) / .72; y = 330 + 250 * u * u; glow(o, 960, y, 60, CREAM, .9); put_e(o, 960, y, 7, 11, CREAM)   # a drop of light: the sea wakes up
     for j in range(4):
-        u = (t - 1.27 - .28 * j) / 2.6
-        if 0 < u < 1: I.ring(o, 960, 585, 60 + 1050 * u, 24 + 400 * u, GOLD, .55 * (1 - u) ** 1.5, 3)
+        u = (v - 1.27 - .28 * j) / 2.6
+        if 0 < u < 1: I.ring(o, 960, 585, 50 + 330 * u, 20 + 120 * u, GOLD, .55 * (1 - u) ** 1.5, 3)
     f = t - R0 + RA
     if t < M0:
-        for (key, b, e), (xa, xb) in zip(SAY, SPAN):
+        for (b, e), (xa, xb), m_ in zip(SAY, SPAN, WS):
             a = ez((f - b + .32) / .5)
             if a < .01: continue
-            xa, xb = int(xa), int(xb); gold = cl((f - b) / (e - b)); s = VV[:, xa:xb]; h, w = s.shape[:2]; al = s[..., 3:] * a; q = np.clip((np.arange(w, dtype=F) - w * (1 - gold) * 1.03 + 30 * gold) / 46, 0, 1)[None, :, None] if gold < 1 else 1.; col = CREAM * (1 - q) + GOLD * q
+            xa, xb = int(xa), int(xb); gold = cl((f - b) / (e - b)); w = xb - xa; al = m_[:, xa:xb, None] * a; q = np.clip((np.arange(w, dtype=F) - w * (1 - gold) * 1.03 + 30 * gold) / 46, 0, 1)[None, :, None] if gold < 1 else 1.; col = CREAM * (1 - q) + GOLD * q
             WO.put(o, np.dstack([al * col, al]).astype(F), VX + xa, VY + 34 * (1 - a)); u = (f - b + .3) / 1.5
             if 0 < u < 1: I.ring(o, VX + (xa + xb) / 2, 700, w * (.3 + .4 * u), 22 + 34 * u, I.FOAM, .5 * (1 - u), 2)
-    al = ez((t - 1.6) / .8) * (1 - ez((t - M0 + .1) / .6)); al > .01 and text(o, "ref", 960, 815, None, al, 0)
+    al = ez((v - 1.8) / .8) * (1 - ez((t - M0 + .1) / .6)); al > .01 and text(o, "ref", 960, 815, None, al, 0)
     if t >= M0:   # the whole verse becomes the logo: its رَتِّلِ is the word, all the other letters flow around it and are the frame
         u = (t - M0) / (M1 - M0)
         if t < FLY:
@@ -123,7 +127,7 @@ def frame(t):
     if g > .01: glow(o, X(POS[0][0]), Yy(POS[0][1] - 50), 330 + 260 * ez((t - e8) / 1.6), GOLD, (.4 + .25 * ez((t - e8) / 1.2)) * g); M.name(o, "go", 960, 1010 + 30 * (1 - g), t, 165, g * (1 - ez((t - at("s08", "بسم", .35)) / .45)), GOLD)
     if t > UP:   # and the mosque becomes the logo again
         e = ez((t - UP) / 1.3); b = cv2.resize(cv2.GaussianBlur(cv2.resize(o, (W // 2, H // 2), interpolation=cv2.INTER_AREA), (0, 0), .3 + 3 * e), (W, H)); q = min(1, e * 4); o[:] = (b * q + o * (1 - q)) * (1 - .66 * e); emblem(o, mx * (1 - e) + 960 * e, my * (1 - e) + 520 * e, .70 + .36 * e, ez((t - UP) / .5)); u = (t - UP - 1.2) / 1.4; 0 < u < 1 and glow(o, 960, 520, 760, GOLD, .4 * ez(u / .22) * (1 - u) ** 2)
-    k = min(1, t / .8) * (1 - ez((t - TOTAL + 1.1) / 1.)); return np.uint8(np.clip((o + GR[int(t * 12) % 6]) * k, 0, 1) * 255)
+    k = min(1, (t + OFF) / .8) * (1 - ez((t - TOTAL + 1.1) / 1.)); return np.uint8(np.clip((o + GR[int((t + OFF) * 12) % 6]) * k, 0, 1) * 255)
 REC = E.img("reciter"); REC = cv2.resize(REC, None, fx=430 / REC.shape[0], fy=430 / REC.shape[0], interpolation=3)
 g_ = np.random.default_rng(5).normal(0, 1, (H, W)).astype(F); GR = [np.roll(g_, (i * 97, i * 53), (0, 1))[..., None] * .008 for i in range(6)]
 if __name__ == "__main__":
@@ -137,6 +141,6 @@ if __name__ == "__main__":
             f = f"clips/c{j}.mp4"
             if os.path.exists(f): continue
             p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", "1920x1080", "-r", "25", "-i", "-", "-c:v", "libx264", "-preset", "fast", "-crf", "15", "-threads", "1", "-pix_fmt", "yuv420p", "clips/tmp%d.mp4" % j], stdin=subprocess.PIPE)
-            for q in range(N * j // P, N * (j + 1) // P): p.stdin.write(frame(q / 25).tobytes())
+            for q in range(N * j // P if j else -round(OFF * 25), N * (j + 1) // P): p.stdin.write(frame(q / 25).tobytes())
             p.stdin.close(); assert p.wait() == 0; os.replace("clips/tmp%d.mp4" % j, f); print("done", j, flush=True)
-    if c == "assemble": E.AU, E.TOTAL = AU, TOTAL; E.assemble(int(A_[1]) if len(A_) > 1 else 24)
+    if c == "assemble": E.AU, E.TOTAL = [(a + OFF, *b) for a, *b in AU], TOTAL + OFF; E.assemble(int(A_[1]) if len(A_) > 1 else 24)

@@ -1,0 +1,85 @@
+{
+ "code": "U5.L1",
+ "title": "النُّونُ وَالْمِيمُ الْمُشَدَّدَتَانِ",
+ "rule": "La noon o la meem con la shadda sono due lettere uguali, la prima ferma e la seconda in movimento, unite in una; la loro ghunna si allunga al massimo grado, sia continuando sia fermandosi.",
+ "action": "Due gocce uguali cadono insieme nella fontana e diventano una lettera sola, con lo schizzo che diventa la shadda. Il getto del suono la solleva e la tiene in alto, più di tutti gli altri.",
+ "object": "La fontana del giardino (con la vasca lunga e la fontana bassa della sala)",
+ "picture": "05.jpg",
+ "stills": [
+  {
+   "file": "01.jpg",
+   "heard": "فِي الدَّرْسِ الأَوَّلِ",
+   "seen": "La luna si divide in due lune uguali e poi torna una sola. In fondo al viale la fontana dorme: acqua ferma, nessun getto."
+  },
+  {
+   "file": "02.jpg",
+   "heard": "وَهِيَ صَوْتٌ يَخْرُجُ مِنَ الْخَيْشُومِ",
+   "seen": "La testa vista in sezione: la punta della lingua chiude la bocca, il suono sale dalla gola, riempie la cavità del naso e ne esce con i tre fili d'oro, verso la noon e la meem."
+  },
+  {
+   "file": "03.jpg",
+   "heard": "الأَوَّلُ سَاكِنٌ، وَالثَّانِي مُتَحَرِّكٌ",
+   "seen": "Due gocce uguali appese al ramo d'arancio, ognuna con la sua noon: quella di destra è ferma, quella di sinistra dondola."
+  },
+  {
+   "file": "04.jpg",
+   "heard": "فَالنُّونُ الْمُشَدَّدَةُ نُونَانِ",
+   "seen": "Le due gocce sono cadute insieme nella fontana e resta una noon sola. L'acqua sale in una corona a tre punte: la sua forma d'oro si stacca e vola sopra la lettera, dove diventa la shadda."
+  },
+  {
+   "file": "05.jpg",
+   "heard": "تَطْوِيلُ الْغُنَّةِ فِيهِمَا أَكْمَلَ مَا تَكُونُ، وَصْلًا وَوَقْفًا",
+   "seen": "La fontana si sveglia: il getto (i fili d'oro della ghunna) solleva la lettera e la tiene su. Continuando l'acqua trabocca e va avanti, fermandosi si calma: il getto resta alto uguale."
+  },
+  {
+   "file": "06.jpg",
+   "heard": "مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ",
+   "seen": "Lo shaykh sul bordo della vasca lunga: sotto ogni noon raddoppiata si alza un getto, per tutto il tempo in cui la ghunna suona."
+  },
+  {
+   "file": "07.jpg",
+   "heard": "مَاذَا نَفْعَلُ بِالْغُنَّةِ فِي النُّونِ وَالْمِيمِ الْمُشَدَّدَتَيْنِ؟",
+   "seen": "Le risposte sono tre gocce appese al ramo. Alla spiegazione il getto si alza sotto quella giusta e la sostiene; le altre si spengono."
+  },
+  {
+   "file": "08.jpg",
+   "heard": "حَمَّالَةَ ٱلۡحَطَبِ",
+   "seen": "Nella sala, una fontana bassa: il getto sale sotto la meem raddoppiata mentre viene letta."
+  },
+  {
+   "file": "09.jpg",
+   "heard": "حُكْمُهُمَا وَاحِدٌ",
+   "seen": "Un solo getto si apre in due e tiene la noon e la meem: una regola sola per tutte e due."
+  },
+  {
+   "file": "10.jpg",
+   "heard": "أَكْمَلُ، ثُمَّ كَامِلَةٌ، ثُمَّ نَاقِصَةٌ، ثُمَّ أَنْقَصُ",
+   "seen": "Quattro getti sempre più bassi, ognuno porta il suo nome. Noon e meem raddoppiate stanno sul più alto."
+  },
+  {
+   "file": "11.jpg",
+   "heard": "بِتَمْوِيجِ الْغُنَّةِ وَهَزْهَزَةِ صَوْتِهَا",
+   "seen": "L'errore: il getto diventa rosso corallo e ondeggia, la noon ci trema sopra. Poi torna dritto e d'oro, e la lettera sta ferma."
+  },
+  {
+   "file": "12.jpg",
+   "heard": "أَوَّلًا ... رَابِعًا",
+   "seen": "Le quattro stelle delle cose imparate e, accanto, l'immagine da ricordare. Alla fine le stelle tornano una luna sola."
+  }
+ ],
+ "doubts": [
+  "Al posto del terzo quiz ho messo l'errore da evitare, che nella bozza mancava: «تَطْنِينُ الْغُنَّةِ», la ghunna che ondeggia e trema. È nel libro a p. 221, proprio con l'esempio مِنَ ٱلۡجِنَّةِ وَٱلنَّاسِ. Va bene tenerlo?",
+  "Il libro lo elenca fra gli errori della noon e non lo ripete per la meem: nella lezione si parla quindi solo della noon. Va bene così?",
+  "Per far vedere che la ghunna esce dal naso c'è ora una sezione della testa, ricalcata da quella dell'app: palato, lingua, denti, gola e cavità del naso accesa (immagine 02). Va bene come segno, da riusare nelle altre lezioni?",
+  "L'altezza dei quattro getti segue le proporzioni già usate in U5.L6: il libro dà solo l'ordine dei gradi, senza numeri. Va bene?"
+ ],
+ "corrections": [
+  "Spiegazione del secondo quiz: diceva che in «سَلَّمَ» non c'è la meem. C'è, ma non è raddoppiata: lì è raddoppiata la lam.",
+  "Quiz da tre a due: tolto quello sul grado, che ripeteva la risposta del primo.",
+  "Aggiunto il passo s14 (errore da evitare), con le parole del libro, p. 221.",
+  "Il riepilogo era numerato s16 dopo s14: ora i passi vanno da s01 a s15.",
+  "Le risposte giuste non sono più sempre la prima.",
+  "Tolti i punti esclamativi."
+ ],
+ "images": []
+}
