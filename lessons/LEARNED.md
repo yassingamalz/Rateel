@@ -43,6 +43,7 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 - Whisper completes well-known ayat by heart: its text alone does not prove that the beginning is whole; there must also be **silence before the cut** (U5.L2).
 - A recited word rises 12 px when it is lit: a verse near the top needs that margin (U5.L2).
 - A short silence can be **inside** a word: in «بَأۡسٗا» hamza and sin are .37 s almost mute and look like a pause on the energy; the spectrogram shows the breath of the sin. Whisper may still write the whole word when its beginning is cut: energy, spectrogram and transcription together (U5.L5).
+- The same at the **end**: .2-.35 s of silence can be the closing of a letter (ط ق ت ب), not a pause. Transcribe the cut alone and compare it with the words written on the screen (U5.L4: 68:1 stopped inside «يَسۡطُرُونَ»).
 
 ## 3. Voice (Google)
 - `tools/tts_whole.py script.json --model=gemini-2.5-pro-preview-tts --parts=2`: whole lesson in 2 requests. Limit: **50 requests a day for the whole key**, open again at 08:00 UTC; every session draws from the same 50, so the coordinator gives the turns.
@@ -74,6 +75,7 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 - `L.quiet` at .4-.5 is seen as a dark box: .2-.32 and wider (U5.L1).
 - If the words on screen change, `run.py text` again before stills and `check_gaps` (U5.L5).
 - Tanwin with three signs also in the staggered form of idgham and ikhfa «ـٗ ـٖ ـٞ»; the kasra goes under the line: leave room for the writing below (U5.L5).
+- `Track`: a text that gives its place to one born from another track must first go out (key `None`), or it vanishes in one frame; `check_gaps` does not see it, comparing each frame with the one before does (U5.L4).
 
 ## 6. Checks before the owner sees a video
 Number of frames; no jump between two frames (compare each with the one before: things that appear in one frame are flashes); no silence; peak under -1.5 dB; one frame a second looked at; `check_gaps.py` every .5 s; every camera move in strips.
@@ -86,4 +88,5 @@ In `docs/flutter/BACKLOG.md`. New places drawn by the lessons and worth taking i
 - The owner talks in any of the chats: corrections given there reach the coordinator by message and are written here.
 - Videos are never in git; `lessons/U5.L6-al-iqlab/video/` is the only exception.
 - `python -m py_compile lesson.py` before any parallel job: with a syntax error the `Pool` starts again without end (U5.L2).
+- ffmpeg in scripts always with `-nostdin -y`, or it stops waiting for an answer (U5.L4).
 - Long commands: in the background, in parts, never a waiting loop that looks for its own name. Push after every step: the machine is temporary.
