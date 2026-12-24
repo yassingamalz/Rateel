@@ -139,3 +139,10 @@ Drawn for the noon; the meem (lips closed, tongue at rest) would need its own mo
 - **After the coordinator's look:** the white light in the drops is higher and shorter (beside a word it looked like «(»); in s13 the row of the four jets shrinks and grows again all together while the proportion is said, draws aside at «مَهْمَا كَانَتْ», and each other speed rises when it is named. `check_gaps.py` whole lesson at 1 s after these changes: 0 to look at.
 - **Video rendered (2026-12-23):** 4 min 21 s, 1920x1080, 6535 frames at 25 a second, 41.6 MB, with all the sound; not in git. Checked: number of frames, no lone jump between frames on the whole film, no frozen or black stretch but the closing fade, loudest point -1.9 dB, one frame a second looked at (`review/1-5.jpg`, now from the final film).
 - **Open:** listening is for the owner (mixed voice, *flash* files provisional; where the recitation starts; the end of 28:7).
+
+## Recitation from the beginning of the aya (owner's new rule, 2026-12-24; not rendered yet)
+- **8:43 -> 108:1** «إِنَّآ أَعۡطَيۡنَٰكَ ٱلۡكَوۡثَرَ», **28:7 -> 101:9** «فَأُمُّهُۥ هَاوِيَةٞ», **111:4** now whole. All four ayas are heard and shown whole, from the beginning.
+  Why another aya: the breath that holds «وَلَٰكِنَّ ٱللَّهَ سَلَّمَ» begins at «وَلَوۡ أَرَىٰكَهُمۡ» (10 words, 16 s), the one of «فِي ٱلۡيَمِّ» at «فَإِذَا خِفۡتِ» (10 words, 15 s): too long for one line of large text.
+  8:43 and 28:7 are examples of the book (p. 256), the two new ones are **ours: to be confirmed by the owner**. «سَلَّمَ» stays in quiz 2.
+- Text of steps 6 and 9: only the name of the sura changed (الْكَوْثَرِ, الْقَارِعَةِ). **Their voice files still say the old names**: to be replaced by the new voice.
+- Seconds of the files: 111:4 .30-7.1 (ghunna 3.23-4.05); 108:1 .15-8.2 (.41-1.42); 101:9 .30-5.2 (.90-1.69).
