@@ -38,3 +38,10 @@ Voice: 7 pieces.
 ## Making it (2026-12-23, late)
 `bash film.sh` makes the whole video (74 s of film, `film.py`: clock, camera, light, sounds), `out/final.mp4`. `film.py still 12 30` = single frames, `film.py times`.
 Voice: `gemini-3.1-flash-tts-preview`, Orus, all the text in ONE request (`script.json`, then `../tools/tts_whole.py`); the owner has not judged it yet. Recitation: `audio/husary-073004.mp3` from 2.0 to 7.3 s.
+
+## Version 2 (owner's words on version 1, 2026-12-24)
+The owner asked: the logo that is born must be **the logo of the app**; the first part did not convince; the voice must go with what is seen; **a small thing happens on every island**.
+- **Opening:** the moon in the living water, a drop of light falls, the words of 73:4 rise and turn gold when al-Husary says them; the others go away, رَتِّلِ becomes the word of the app's emblem (`emblem.webp` = `app_flutter/assets/ui/splash/emblem.webp`, made larger, same two colours), the light draws the open book and the dome; whole when the voice says «رتل». It comes down on the first island and becomes the mosque. At the end the mosque becomes the logo again.
+- **Voice = picture:** each island has its own sentence (`k01`-`k12` in `script.json`); arrival, name and event hang on the word (`KEY`, `ARR`, `ACT` in `film.py`, from the real times in `align.json`). The table of voices above is the one of version 1.
+- **What happens:** 0 doves; 1 the pen writes ض; 2 ع and ق come out of the springs; 3 butterflies; 4 the missing piece of the bridge falls into place on «نصلحها»; 5 the noon fades on «تختفي»; 6 the alif grows on «نطيل»; 7 the three stones jump; 8 the lanterns light one by one; 9 a traveller stops on «نقف» and goes on at «نبدأ»; 10 the hamza jumps; 11 the lines write themselves; 12 the light climbs to the top.
+`sheet.py [columns]` = one page of the stills. Length 97 s, about 35 min of work on 4 cores.

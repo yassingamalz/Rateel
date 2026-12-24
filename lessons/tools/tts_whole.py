@@ -13,7 +13,9 @@ def ask(ps, out):
     b = {"contents": [{"parts": [{"text": t}]}], "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": "Orus"}}}}}
     try: r = json.load(urllib.request.urlopen(urllib.request.Request(f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent", data=json.dumps(b).encode(), headers={"Content-Type": "application/json", "x-goog-api-key": os.environ["GEMINI_API_KEY"]}), timeout=600))
     except urllib.error.HTTPError as e: sys.exit(f"{MODEL} {e.code}: {e.read().decode('utf8', 'ignore')[:400]}")
-    c = r["candidates"][0]; pcm = base64.b64decode(c["content"]["parts"][0]["inlineData"]["data"]); pcm = pcm[pcm.find(b"data") + 8:] if pcm[:4] == b"RIFF" else pcm
+    c = r["candidates"][0]
+    if "content" not in c: sys.exit(f"no sound: {c.get('finishReason')} {c.get('finishMessage', '')}")
+    pcm = base64.b64decode(c["content"]["parts"][0]["inlineData"]["data"]); pcm = pcm[pcm.find(b"data") + 8:] if pcm[:4] == b"RIFF" else pcm
     print(out, c.get("finishReason"), round(len(pcm) / 2 / SR, 1), "s"); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "s16le", "-ar", str(SR), "-ac", "1", "-i", "-", out], input=pcm, check=True)
 def cut(ps, f, R, m):
     a = np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", f, "-ac", "1", "-ar", "16000", "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)
@@ -36,8 +38,9 @@ def cut(ps, f, R, m):
         c, d = int(B[i] * 100), int(B[i + 1] * 100); on = np.where(q[c:d])[0]
         if not len(on): sys.exit("empty piece " + k)
         s0, s1 = max(B[i], (c + on[0]) / 100 - .05), min(B[i + 1], (c + on[-1]) / 100 + .12); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{s0:.3f}", "-to", f"{s1:.3f}", "-i", f, f"audio/{k}.wav"], check=True); W = []
-        for w, x, y in H:
-            if s0 - .3 < (x + y) / 2 < s1 + .3:
+        own_ok = lambda j, i: own[j] is None or own[j] == i   # a word of the piece before or after is not of this one
+        for j, (w, x, y) in enumerate(H):
+            if own_ok(j, i) and s0 - .3 < (x + y) / 2 < s1 + .3:
                 g = int(max(x, s0) * 100)
                 while g < min(len(q) - 1, int(y * 100) - 12) and not q[g:g + 6].any(): g += 1   # a start that falls in a silence goes to where the sound begins
                 W.append((w, round(max(0, g / 100 - s0), 2), round(min(y, s1) - s0, 2)))

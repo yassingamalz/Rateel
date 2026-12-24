@@ -652,3 +652,7 @@ Newest entries at the bottom. Status: ✅ decided by the owner · 🟡 proposed,
 | 2026-12-23 | Voice asked in one request for the whole lesson (`lessons/tools/tts_whole.py`): the limit counts requests. Introduction voiced with gemini 3.1 flash (Orus), because pro had reached its daily limit; the owner allowed another model | method ✅ tried, timbre 🟡 owner listens |
 | 2026-12-24 | Order of work: the introduction and U0.L1 first; the wave 1 lessons already begun are finished too. **The book is the strong point: every lesson is checked against its chapter** and keeps what the book has (U0.L1 got back four passages the draft had dropped) | ✅ (owner) |
 | 2026-12-24 | U0.L1 story: one light, two roads (pen and voice), lamps = those who hand the Qur'an on; nobody is drawn or stood for | 🟡 waiting for the owner |
+| 2026-12-24 | Introduction, version 2: the logo that is born is the app's real emblem, new opening, one sentence and one small event for each island, hung on the word heard | asked by the owner ✅, result 🟡 owner looks |
+| 2026-12-24 | Google monthly cap raised by the owner; the whole script of the introduction was voiced in one request | ✅ |
+| 2026-12-24 | Lessons tell the history concretely too: real map, names of lands and towns, why and where (first use U0.L1: the Mushafs of Uthman). What is not in the book carries its source; disputed numbers are not given | asked by the owner ✅, pictures 🟡 |
+| 2026-12-24 | Voice of the lessons: Orus with gemini 3.1 flash | ✅ (owner); its الإدغام still to be checked by ear before U5 |
