@@ -2,13 +2,13 @@
 
 Aggiornata il 24 dicembre 2026. Una riga per ogni video, nell'ordine del corso. **✅ fatto** = confermato e caricato su Drive, con il link.
 
-Stati: ⬜ da fare · 🖼️ immagini da approvare · 🎬 in lavorazione · 👀 da vedere · 👍 confermato, da caricare · ✅ fatto
+Stati: ⬜ da fare · 🖼️ immagini da approvare · 🎬 in lavorazione · ⏸️ in pausa · 👀 da vedere · 👍 confermato, da caricare · ✅ fatto
 
 | N. | Codice | Titolo | Stato | Drive |
 |---|---|---|---|---|
-| 00 | U0.L0 | Intro del corso | 👍 confermato (1:46), da mettere nella cartella | [cartella](https://drive.google.com/drive/folders/16zhPBb3390K1T94_mzLg7W8uED9ZQnaT) (vuota) |
+| 00 | U0.L0 | Intro del corso | 🎬 si rimonta con gli elementi dipinti (la versione 6 era confermata) | [cartella](https://drive.google.com/drive/folders/16zhPBb3390K1T94_mzLg7W8uED9ZQnaT) (vuota) |
 | | **U0** | **الْمُقَدِّمَاتُ** | 🖼️ ingresso con le isolette: immagini da approvare | |
-| 01 | U0.L1 | الْقُرْآنُ الْكَرِيمُ | 🎬 video in lavorazione (5:49) | |
+| 01 | U0.L1 | الْقُرْآنُ الْكَرِيمُ | ⏸️ in pausa: prima gli elementi dipinti da confermare | |
 | 02 | U0.L2 | مَا هُوَ عِلْمُ التَّجْوِيدِ؟ | ⬜ da fare | |
 | 03 | U0.L3 | حُكْمُ التَّجْوِيدِ | ⬜ da fare | |
 | 04 | U0.L4 | التَّعَوُّذُ | ⬜ da fare | |
@@ -38,13 +38,13 @@ Stati: ⬜ da fare · 🖼️ immagini da approvare · 🎬 in lavorazione · �
 | | **U4** | **أَبْرَزُ الأَخْطَاءِ فِي النُّطْقِ** | ⬜ ingresso con le isolette | |
 | 25 | U4.L1 | أَخْطَاءُ نُطْقِ الْحُرُوفِ | ⬜ da fare | |
 | | **U5** | **أَحْكَامُ النُّونِ وَالْمِيمِ** | ⬜ ingresso con le isolette | |
-| 26 | U5.L1 | النُّونُ وَالْمِيمُ الْمُشَدَّدَتَانِ | 🎬 voce definitiva e video in lavorazione | |
-| 27 | U5.L2 | أَحْكَامُ النُّونِ السَّاكِنَةِ وَالتَّنْوِينِ | 🎬 voce definitiva fatta, video in lavorazione | |
-| 28 | U5.L3 | الإِظْهَارُ الْحَلْقِيُّ | 🎬 voce definitiva e video in lavorazione | |
-| 29 | U5.L4 | الإِدْغَامُ بِغُنَّةٍ | 👀 video da vedere nella sua chat (4:24) | |
-| 30 | U5.L5 | الإِدْغَامُ بِغَيْرِ غُنَّةٍ | 🎬 voce definitiva fatta, video in lavorazione | |
+| 26 | U5.L1 | النُّونُ وَالْمِيمُ الْمُشَدَّدَتَانِ | ⏸️ in pausa: prima gli elementi dipinti da confermare | |
+| 27 | U5.L2 | أَحْكَامُ النُّونِ السَّاكِنَةِ وَالتَّنْوِينِ | ⏸️ in pausa: prima gli elementi dipinti da confermare | |
+| 28 | U5.L3 | الإِظْهَارُ الْحَلْقِيُّ | ⏸️ in pausa: prima gli elementi dipinti da confermare | |
+| 29 | U5.L4 | الإِدْغَامُ بِغُنَّةٍ | ⏸️ in pausa: prima gli elementi dipinti da confermare | |
+| 30 | U5.L5 | الإِدْغَامُ بِغَيْرِ غُنَّةٍ | ⏸️ in pausa: prima gli elementi dipinti da confermare | |
 | 31 | U5.L6 | الإِقْلَابُ | 👀 video pronto (4:10): il campione; recitazione da ricontrollare | |
-| 32 | U5.L7 | الإِخْفَاءُ الْحَقِيقِيُّ | 🎬 voce definitiva e video in lavorazione | |
+| 32 | U5.L7 | الإِخْفَاءُ الْحَقِيقِيُّ | ⏸️ in pausa: prima gli elementi dipinti da confermare | |
 | 33 | U5.L8 | أَحْكَامُ الْمِيمِ السَّاكِنَةِ | ⬜ da fare | |
 | 34 | U5.L9 | الإِخْفَاءُ الشَّفَوِيُّ | ⬜ da fare | |
 | 35 | U5.L10 | الإِدْغَامُ الشَّفَوِيُّ | ⬜ da fare | |
