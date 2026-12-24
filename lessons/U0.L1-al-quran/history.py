@@ -3,6 +3,9 @@ import math, numpy as np, world as WD
 from kit import ez, cl, CORAL
 from things import *
 from land import Land, CITY, dots, camel
+def trim(p, r0, r1):
+    """a road begins and ends outside the buildings, so that it never runs over a name"""
+    a, b = np.hypot(*(p - p[0]).T), np.hypot(*(p - p[-1]).T); q = p[(a >= r0) & (b >= r1)]; return q if len(q) > 3 else p
 SOFTG = hx("#A9D3BF"); EL = dict(madina=0, sham=3, kufa=4, basra=4, bahrayn=2); ARM, ADH = (43.6, 40.), (47.4, 38.)
 class History:
     def __init__(s, L, E):
@@ -13,7 +16,7 @@ class History:
         s.w5 = [A("m05", "أَرْسَلَ"), A("m05", "قَارِئٍ")]; s.g5 = {k: at("m05", w) for k, w in (("makka", "مَكَّةَ"), ("sham", "وَالشَّامِ"), ("kufa", "وَالْكُوفَةِ"), ("basra", "وَالْبَصْرَةِ"), ("madina", "الْمَدِينَةِ"), ("yaman", "الْيَمَنِ"), ("bahrayn", "وَالْبَحْرَيْنِ"))}
         s.w6 = [A("m06", w) for w in ("الْكُوفَةِ", "أَبُو", "عَاصِمٌ", "حَفْصٌ", "الْيَوْمَ")]
         s.win = [(S["m01"] + .1, S["s07"] - .25), (S["m02"] + .1, L.n0["s10"] - .8), (S["m06"] + .1, S["s12"] - .1)]
-        s.K = [(-1, .1, (41.2, 23.4, 104)), (S["m01"], 6., (41.5, 23.6, 92)), (S["m02"] - 1.5, .1, (41, 25, 62)), (S["m02"] + .1, 3.2, (42, 31, 36)), (S["m03"] - .3, 2.4, (43, 33.4, 40)), (S["m04"] - .3, 2.4, (39.9, 24.9, 150)), (S["m05"] - .3, 2.4, (43.2, 28.8, 46)), (S["m06"] - 1.5, .1, (44.6, 30.8, 70)), (S["m06"] + .1, 2.6, (45.8, 31.2, 100))]
+        s.K = [(-1, .1, (41.2, 23.4, 104)), (S["m01"], 6., (41.5, 23.6, 92)), (S["m02"] - 1.5, .1, (41, 25, 62)), (S["m02"] + .1, 3.2, (42, 31, 36)), (S["m03"] - .3, 2.4, (43, 33.4, 40)), (S["m04"] - .3, 2.4, (39.9, 24.9, 150)), (S["m05"] - .3, 2.4, (43.2, 28.8, 46)), (S["m06"] - 1.5, .1, (44.6, 30.8, 70)), (S["m06"] + .1, 2.6, (45.8, 32.05, 100))]
         for q in s.w1 + list(s.w2.values()) + s.w3[:2] + [s.w3[6]] + list(s.g5.values()) + s.w6[1:]: L.sound(q, "chime", "0.2")
         for q in [S["m02"] + .1, S["m03"] - .3, S["m04"] - .3, S["m05"] - .3, s.w3[5], s.w4[1]]: L.sound(q, "swish", "0.5")
     def cam(s, t):
@@ -26,52 +29,66 @@ class History:
     def say(s, o, k, x, y, a, col=None, dark=.42):
         if a < .01: return
         w, h = s.L.label_size("m_" + k); m = np.exp(-((WD.X[None] - x) / (w * .62)) ** 2 - ((WD.Y - y) / (h * .6)) ** 2)[..., None] * dark * a; o[..., :3] = o[..., :3] * (1 - m) + hx("#06211C") * m; s.L.say(o, "m_" + k, x, y, a, CREAM if col is None else col)
-    def town(s, o, k, size, a=1., dy=None, lit=1.):
+    def town(s, o, k, size, a=1., dy=None, lit=1., name="under", an=None):
+        """name = where its name stands: under, right, over (where no road passes); an = how much of the name is seen"""
         if a < .01: return
-        s.M.town(o, k, EL.get(k, 1), size * (.8 + .2 * a), a, lit); x, y = s.M.at(k); s.say(o, k, x, y + (dy or 20 + size * .28), a)
+        s.M.town(o, k, EL.get(k, 1), size * (.8 + .2 * a), a, lit); x, y = s.M.at(k); an = a if an is None else an; s.say(o, k, x, y + (dy or 20 + size * .28), an) if name == "under" else s.name(o, k, size, an, name)
+    def name(s, o, k, size, a, name="right"):
+        x, y = s.M.at(k); w = s.L.label_size("m_" + k)[0]; s.say(o, k, *((x + size * .66 + w / 2, y + 14) if name == "right" else (x, y - size * (.98 if k != "sham" else .72) - 20) if name == "over" else (x, y + 20 + size * .28)), a)
     def draw(s, out, t):
         for i, (a, b) in enumerate(s.win):
             k = ez((t - a) / .8) * (1 - ez((t - b) / .6))
             if k > .01: o = np.zeros_like(out); s.M.draw(o, s.cam(t), t); (s.one, s.two, s.six)[i](o, t); m = np.exp(-((WD.X[None] - 960) / 900) ** 4 - ((WD.Y - 70) / 120) ** 2)[..., None] * .7; o[..., :3] = o[..., :3] * (1 - m) + hx("#04201B") * m; out[..., :3] = out[..., :3] * (1 - k) + o[..., :3] * k
+    def seen(s, t): return max(ez((t - a) / .8) * (1 - ez((t - b) / .6)) for a, b in s.win)
     def one(s, o, t):
-        M = s.M; e = [ez((t - q) / .8) for q in s.w1]; dots(o, M.road(CITY["makka"], CITY["madina"], 0) + F((-34, 0)) * np.sin(np.linspace(0, np.pi, 140))[:, None], ez((t - s.w1[0] - .5) / max(.6, s.w1[1] - s.w1[0] - .4)), t, .9)
+        M = s.M; e = [ez((t - q) / .8) for q in s.w1]; dots(o, trim(M.road(CITY["makka"], CITY["madina"], 0) + F((-34, 0)) * np.sin(np.linspace(0, np.pi, 140))[:, None], 88, 52), ez((t - s.w1[0] - .5) / max(.6, s.w1[1] - s.w1[0] - .4)), t, .9)
         for q, k in zip(e, ("makka", "madina")): x, y = M.at(k); q > .01 and WD.lit_(o, np.exp(-((WD.X[None] - x) / 70) ** 2) * np.clip((y - WD.Y) / 80, 0, 1) * .45 * q)
-        s.town(o, "madina", 130, .45 * ez((t - s.w1[0]) / .8) + .55 * e[1]); s.town(o, "makka", 130, e[0]); s.say(o, "arab", *M.p(46, 22.6), ez((t - s.L.S["m01"] - .8) / .8), SOFTG)
+        s.town(o, "madina", 130, .45 * ez((t - s.w1[0]) / .8) + .55 * e[1], name="right"); s.town(o, "makka", 130, e[0], name="right"); s.say(o, "arab", *M.p(46, 22.6), ez((t - s.L.S["m01"] - .8) / .8), SOFTG)
     def two(s, o, t):
         M, S = s.M, s.L.S; f = lambda a, b, d=.6: ez((t - a) / d) * (1 - ez((t - b) / .5)); e3, e4, e5 = S["m03"] - .4, S["m04"] - .4, S["m05"] - .4; z = M.cam[2]
         # the lands
         for k, q in (("shamr", (37.6, 33.9)), ("iraq", (43, 31.6)), ("misr", (27.8, 27.6)), ("fars", (54.5, 32.6)), ("rum", (32.4, 38.6))):
             a = f(s.w2[k], e3); x, y = M.p(*q); a > .01 and glow(o, x, y, 120, .4 * a * (k != "rum") * (1 - .6 * ez((t - s.w2[k] - .6) / 1.))); s.say(o, k, x, y, a, hx("#E9A08B") if k == "rum" else CREAM)
-        s.say(o, "arab", *M.p(46.4, 21.8), f(S["m02"] + .8, e3), SOFTG)
+        s.say(o, "arab", *M.p(50.6, 22.4), f(S["m02"] + .8, e3), SOFTG)
         # why
         a = f(e3 + .6, e4)
         if a > .01:
             u = [ez((t - q) / 1.1) for q in (s.w3[3] - .5, s.w3[4] - .5)]; b = f(s.w3[5] - .2, e4)
-            for q, c_, up, k in ((u[0], "sham", 60, ARM), (u[1], "kufa", -50, ADH)): q > .01 and dots(o, M.road(CITY[c_], k, up), q, t, a)
+            for q, c_, up, k in ((u[0], "sham", 60, ARM), (u[1], "kufa", -50, ADH)): q > .01 and dots(o, trim(M.road(CITY[c_], k, up), 66 if c_ == "sham" else 90, 78), q, t, a)
             for (q, i, k, col) in ((ARM, 0, "armin", GOLD), (ADH, 1, "adhar", CORAL)):
                 x, y = M.p(*q); g = f(s.w3[i], e4); lx, ly = M.p(*((39.4, 40.2) if i == 0 else (51.6, 38.4))); s.say(o, k, lx, ly, g); v = ez((t - s.w3[3 + i]) / .6) * a
                 if v > .01: opened(o, x, y, 120, v, .6, 3); path(o, voice(curve((x - 70, y + 66), (x + 70, y + 66), 0), t + i, 14 * (1 + i), 30), col, 5, v)
-            if b > .01: p = M.road((45.2, 38.4), CITY["madina"], 0) - F((150, 0)) * np.sin(np.linspace(0, np.pi, 140))[:, None]; q = ez((t - s.w3[5]) / max(1.6, s.w3[6] - s.w3[5] + .4)); dots(o, p, max(.02, q), t, b, col=CREAM); X = p[int(139 * min(q, .93))]; camel(o, X[0], X[1] + 12, 118, t if q < .98 else 0, b * (1 - ez((t - s.w3[6] - 1.6) / .6)), load=False); s.say(o, "hudh", X[0] - 130, X[1] - 50, b * (1 - ez((q - .8) / .1)))
+            if b > .01: p = trim(M.road((45.2, 38.4), CITY["madina"], 0) - F((150, 0)) * np.sin(np.linspace(0, np.pi, 140))[:, None], 0, 112); q = ez((t - s.w3[5]) / max(1.6, s.w3[6] - s.w3[5] + .4)); dots(o, p, max(.02, q), t, b, col=CREAM); X = p[int((len(p) - 1) * q)]; camel(o, X[0], X[1] + 12, 118, t if q < .98 else 0, b * (1 - ez((t - s.w3[6] - 1.6) / .6)), load=False); s.say(o, "hudh", X[0], X[1] + 52, b * (1 - ez((q - .8) / .1)))
             g = f(s.w3[6], e4); s.say(o, "h", 1480, 850, g); s.say(o, "b", 1480, 935, f(s.w3[6] + .5, e4), GOLD, .2)
         # the towns stand as long as they are needed
-        five = ez((t - e5 - 1.4) / .8); s.town(o, "sham", 94, max(a, five)); s.town(o, "kufa", 94, max(a, five)); four = f(e4 + 1., e5, 1.); s.town(o, "madina", 74 + 24 * ez((t - e3) / 2) + 150 * ez((t - e4) / 2.4) * (1 - ez((t - e5) / 2.4)), 1.); s.town(o, "makka", 74 + 22 * five, ez((t - S["m02"] - .1) / .6) * (1 - ez((t - e3) / .6)) + five)
+        five = ez((t - e5 - 1.4) / .8); [(s.town(o, c_, 94, max(a, five), an=a), five > .01 and s.name(o, c_, 94, five, "over" if c_ == "kufa" else "under")) for c_ in ("sham", "kufa")]; four = f(e4 + 1., e5, 1.); big = f(e4, e5); s.town(o, "madina", 74 + 24 * ez((t - e3) / 2) + 150 * ez((t - e4) / 2.4) * (1 - ez((t - e5) / 2.4)), 1., an=big); s.name(o, "madina", 74 + 24 * ez((t - e3) / 2), 1 - big); m2 = ez((t - S["m02"] - .1) / .6) * (1 - ez((t - e3) / .6)); s.town(o, "makka", 74 + 22 * five, m2 + five, name="right")
         if four > .01:   # the copying
             x, y = M.at("madina"); g = four * ez((t - s.w4[0] + .6) / .7); [sheet(o, 1500 + 13 * (3 - q), 440 + 11 * (3 - q), 210, 240, g, 6, seed=q) for q in range(4)]; s.say(o, "zayd", 1500, 760, four * ez((t - s.w4[0]) / .6)); u = ez((t - s.w4[0] - .4) / 1.); u > 0 and light(o, curve((1390, 470), (x + 150, y - 90), 50, 120, u), four, 5)
             for i, (X, Y) in enumerate(((620, 330), (430, 480), (430, 680), (620, 850))):
                 u = ez((t - s.w4[1] - .3 * i) / .8); g = ez((u - .7) / .3) * four
                 if u > 0: light(o, curve((x - 140, y - 80), (X + 85, Y), 20, 120, u), .8 * four, 4, head=u < .98); opened(o, X, Y, 170, g, .5, 4)
         if five > .01:   # the caravans
-            s.town(o, "basra", 94, five); y = ez((t - s.g5["bahrayn"] + .4) / .5) * .75; s.town(o, "bahrayn", 88, y * five); mx, my = M.at("madina"); r0 = ez((t - s.w5[1]) / .5)
+            s.town(o, "basra", 94, five, name="over"); y = ez((t - s.g5["bahrayn"] + .4) / .5) * .75; s.town(o, "bahrayn", 88, y * five); mx, my = M.at("madina"); r0 = ez((t - s.w5[1]) / .5)
             for k, up, dx, dy in (("yaman", -110, 0, 0), ("bahrayn", 50, 0, 0), ("makka", -40, -84, 0), ("basra", 50, 92, -4), ("kufa", 60, -84, 4), ("sham", 50, -96, 0)):
                 g = s.g5[k]; old = k in ("yaman", "bahrayn"); u = ez((t - g + 1.5) / 1.7)
                 if u <= .005: continue
-                p = M.road(CITY["madina"], CITY[k], up); dots(o, p, u, t, (.55 if old else 1.) * five); q = p[int(139 * u)]; h = p[min(139, int(139 * u) + 3)] - p[max(0, int(139 * u) - 3)]; v = ez((t - g - .1) / .4)
+                p = trim(M.road(CITY["madina"], CITY[k], up), 236 if k == "yaman" else 74, 0 if k == "yaman" else 104 if k == "sham" else 78 if k != "makka" else 60); n_ = len(p) - 1; dots(o, p, u, t, (.55 if old else 1.) * five); q = p[int(n_ * u)]; h = p[min(n_, int(n_ * u) + 3)] - p[max(0, int(n_ * u) - 3)]; v = ez((t - g - .1) / .4)
+                if k == "makka": x, yy = M.at(k); a_, b_ = F((mx - 98, my - 6)), F((x + dx, yy + dy)); c_ = a_ + (b_ - a_) * u; opened(o, *c_, 74, min(1, u * 9) * five, .6, 3); lamp(o, c_[0] - 62, c_[1] - 14, 40, 1., min(1, u * 9) * five, t); continue   # near: the Mushaf and its reader's lamp go by themselves
                 camel(o, q[0], q[1] + 10, 96, t, five * min(1, u * 12) * (1 - v) * (.6 if old else 1.), flip=h[0] > 0)
-                if k == "yaman": s.say(o, "yaman", 1040, 985, .8 * ez((t - g + .3) / .5) * five)
+                if k == "yaman": s.say(o, "yaman", 1056, 1012, .8 * ez((t - g + .3) / .5) * five)
                 elif not old: x, yy = M.at(k); opened(o, x + dx, yy + dy, 74, v * five, .6, 3); lamp(o, x + dx + (62 if dx > 0 else -62), yy + dy - 14, 40, v, v * five, t)
             g = ez((t - s.w5[0]) / .6) * five; opened(o, mx - 98, my - 6, 80, g, .6, 3); lamp(o, mx - 166, my - 20, 44, r0, g * r0, t); v = cl((t - s.g5["madina"] + .3) / 1.2); 0 < v < 1 and glow(o, mx - 98, my - 6, 90, .8 * math.sin(math.pi * v))
     def six(s, o, t):
-        M = s.M; o[..., :3] *= .82; w = s.w6; s.town(o, "kufa", 230, 1., 84); x, y = M.at("kufa"); g = ez((t - w[0]) / .6); opened(o, x - 170, y - 10, 130, g, .7, 4); P = [(x + 60, y - 160), (1290, 350), (1370, 530), (1450, 710), (1530, 890)]
+        M = s.M; o[..., :3] *= .82; w = s.w6; s.town(o, "kufa", 230, 1., 84); x, y = M.at("kufa"); g = ez((t - w[0]) / .6); opened(o, x - 170, y - 10, 130, g, .7, 4); P = [(x + 130, y - 60), (1230, 360), (1310, 520), (1390, 680), (1470, 840)]
         for i, (k, dx) in enumerate((("sulami", 250), ("asim", 170), ("hafs", 170), ("you", 230))):
             u = ez((t - w[i + 1] + .3) / .9); a, b = P[i], P[i + 1]
             if u > 0: path(o, voice(curve(a, b, 12, 120, u), t, 9, 30), GOLD, 5, .95); q = ez((t - w[i + 1]) / .5); lamp(o, *b, 84, q, min(1, u * 2), t); s.say(o, k, b[0] + dx, b[1], q, GOLD if k == "you" else CREAM)
+def hide_front(L, HI):
+    """the bushes near the lens belong to the places, not to the map: they would cover its names"""
+    front = L.world.front
+    def f(out, t):
+        k = HI.seen(t)
+        if k > .99: return
+        o = out.copy() if k > .01 else None; front(out, t)
+        if o is not None: out[..., :3] = out[..., :3] * (1 - k) + o[..., :3] * k
+    L.world.front = f
