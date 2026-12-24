@@ -39,6 +39,9 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 - Check the **end** too: it goes on until the sound is about 30 dB under its loudest; whisper closes the last word too early (U5.L7: .3 s of the final ta of 81:2 were missing).
 - Choosing an example: look first for a **short aya** that holds the rule (it is recited and shown whole, and the rule of the beginning is kept by itself), and first of all in the book (U5.L3, U5.L7).
 - The limits of a ghunna are read on the spectrogram: in the doubled noon and meem the harmonics stay straight and even and the band of the vowel goes out; whisper does not give them (U5.L1).
+- To find an example: search the two words in the whole text of quran.com, keep the places with a pause sign or the end of the aya within a few words, then measure the pause on the file (1 minute; 19 places for «مِنۢ بَعۡدِ»). The pause sign is not enough: al-Husary does not always stop there; the energy decides (U5.L2).
+- Whisper completes well-known ayat by heart: its text alone does not prove that the beginning is whole; there must also be **silence before the cut** (U5.L2).
+- A recited word rises 12 px when it is lit: a verse near the top needs that margin (U5.L2).
 
 ## 3. Voice (Google)
 - `tools/tts_whole.py script.json --model=gemini-2.5-pro-preview-tts --parts=2`: whole lesson in 2 requests. Limit: **50 requests a day for the whole key**, open again at 08:00 UTC; every session draws from the same 50, so the coordinator gives the turns.
@@ -79,4 +82,5 @@ In `docs/flutter/BACKLOG.md`. New places drawn by the lessons and worth taking i
 - One lesson, one session, one branch `lesson/<code>-<slug>`, one folder; only the coordinator touches the common folders. Because of that all branches merge without conflicts: **the coordinator merges them into `lessons` often**, not only at the end.
 - The owner talks in any of the chats: corrections given there reach the coordinator by message and are written here.
 - Videos are never in git; `lessons/U5.L6-al-iqlab/video/` is the only exception.
+- `python -m py_compile lesson.py` before any parallel job: with a syntax error the `Pool` starts again without end (U5.L2).
 - Long commands: in the background, in parts, never a waiting loop that looks for its own name. Push after every step: the machine is temporary.
