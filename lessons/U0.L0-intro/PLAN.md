@@ -45,3 +45,5 @@ The owner asked: the logo that is born must be **the logo of the app**; the firs
 - **Voice = picture:** each island has its own sentence (`k01`-`k12` in `script.json`); arrival, name and event hang on the word (`KEY`, `ARR`, `ACT` in `film.py`, from the real times in `align.json`). The table of voices above is the one of version 1.
 - **What happens:** 0 doves; 1 the pen writes ض; 2 ع and ق come out of the springs; 3 butterflies; 4 the missing piece of the bridge falls into place on «نصلحها»; 5 the noon fades on «تختفي»; 6 the alif grows on «نطيل»; 7 the three stones jump; 8 the lanterns light one by one; 9 a traveller stops on «نقف» and goes on at «نبدأ»; 10 the hamza jumps; 11 the lines write themselves; 12 the light climbs to the top.
 `sheet.py [columns]` = one page of the stills. Length 97 s, about 35 min of work on 4 cores.
+
+**2026-12-24:** version 2 rendered whole (103.2 s, 25 fps, voice A) and sent to the owner; waiting for the owner's judgement. Checked: no jump, no silence, peak -2 dB, one frame per second seen. `film.py assemble` writes only `out/full.mp4`; `out/final.mp4` comes from the last line of `film.sh`.

@@ -85,7 +85,7 @@ def opening(o, t):
         if t < FLY: q_ = ez((t - R1 - .75) / .4); al = np.clip(aff(WR, e) * (1 - q_) + WB * q_ + WAW * (1 - ez((t - R1) / .4)), 0, 1)[..., None]; col = GOLD * (1 - e) + LWC * e; up > 0 and emblem(o, LX, LY, 1., 1., up, 0); WO.put(o, np.dstack([al * col, al]).astype(F), x - CW / 2, y - CHH / 2)
         if R1 + .45 < t < R1 + 1.35: u = (t - R1 - .45) / .5; yb = WORD[1] + 120 + (by - WORD[1] - 120) * min(1, u) ** 2; glow(o, 960, yb, 70, CREAM, .95); put_e(o, 960, yb, 8, 13, CREAM)
         u = (t - LOGO) / 1.4
-        if 0 < u < 1: glow(o, LX, LY, 760, GOLD, .45 * (1 - u) ** 2)
+        if 0 < u < 1: glow(o, LX, LY, 760, GOLD, .45 * ez(u / .22) * (1 - u) ** 2)
 def frame(t):
     c, p = cam(t), light(t); X = lambda x: 960 + (x - c[0]) * c[2]; Yy = lambda y: 540 + (y - c[1]) * c[2]
     M.act = {i: t - a for i, a in ACT.items()}; M.go9 = GO9; u = t - HOPS; M.fx = {5: (1 - .92 * ez((t - HIDE) / .8) * (1 - ez((t - ARR[6] + .2) / .5)), 1 + .10 * math.sin(math.pi * cl((t - SHOW) / .8))), 6: (1., 1 + .40 * ez((t - LONG) / 1.5)), 10: (1., 1., 62 * abs(math.sin(math.pi * u / .5)) * math.exp(-1.3 * u) if 0 < u < 1.5 else 0.)}
@@ -110,7 +110,7 @@ def frame(t):
     g = ez((t - T0["s08"] + .3) / 1.)
     if g > .01: glow(o, X(POS[0][0]), Yy(POS[0][1] - 50), 330 + 260 * ez((t - e8) / 1.6), GOLD, (.4 + .25 * ez((t - e8) / 1.2)) * g); M.name(o, "go", 960, 1010 + 30 * (1 - g), t, 165, g * (1 - ez((t - UP) / .5)), GOLD)
     if t > UP:   # and the mosque becomes the logo again
-        e = ez((t - UP) / 1.3); b = cv2.resize(cv2.GaussianBlur(cv2.resize(o, (W // 2, H // 2), interpolation=cv2.INTER_AREA), (0, 0), .3 + 3 * e), (W, H)); q = min(1, e * 4); o[:] = (b * q + o * (1 - q)) * (1 - .66 * e); emblem(o, mx * (1 - e) + 960 * e, my * (1 - e) + 520 * e, .70 + .36 * e, ez((t - UP) / .5)); u = (t - UP - 1.2) / 1.4; 0 < u < 1 and glow(o, 960, 520, 760, GOLD, .4 * (1 - u) ** 2)
+        e = ez((t - UP) / 1.3); b = cv2.resize(cv2.GaussianBlur(cv2.resize(o, (W // 2, H // 2), interpolation=cv2.INTER_AREA), (0, 0), .3 + 3 * e), (W, H)); q = min(1, e * 4); o[:] = (b * q + o * (1 - q)) * (1 - .66 * e); emblem(o, mx * (1 - e) + 960 * e, my * (1 - e) + 520 * e, .70 + .36 * e, ez((t - UP) / .5)); u = (t - UP - 1.2) / 1.4; 0 < u < 1 and glow(o, 960, 520, 760, GOLD, .4 * ez(u / .22) * (1 - u) ** 2)
     k = min(1, t / .8) * (1 - ez((t - TOTAL + 1.1) / 1.)); return np.uint8(np.clip((o + GR[int(t * 12) % 6]) * k, 0, 1) * 255)
 REC = E.img("reciter"); REC = cv2.resize(REC, None, fx=430 / REC.shape[0], fy=430 / REC.shape[0], interpolation=3)
 g_ = np.random.default_rng(5).normal(0, 1, (H, W)).astype(F); GR = [np.roll(g_, (i * 97, i * 53), (0, 1))[..., None] * .008 for i in range(6)]
