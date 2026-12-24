@@ -657,3 +657,6 @@ Newest entries at the bottom. Status: ✅ decided by the owner · 🟡 proposed,
 | 2026-12-24 | Lessons tell the history concretely too: real map, names of lands and towns, why and where (first use U0.L1: the Mushafs of Uthman). What is not in the book carries its source; disputed numbers are not given | ✅ (owner) |
 | 2026-12-24 | Voice of all the lessons: Orus with **gemini 2.5 pro**, chosen by the owner by ear ("more authentic", 3.1 flash "too professional"); 3.1 flash was also heard as الإضغام 19 times out of 21. One or two requests a lesson with `tts_whole.py`, 50 a day for the project, reopens at 08:00 UTC; light denoise (`afftdn=nr=8:nf=-45`) | ✅ (owner) |
 | 2026-12-24 | U0.L1: the 16 pictures and the 6 scenes on the real map | ✅ (owner) |
+| 2026-12-24 | Intro: far fewer and softer bells, birds heard; the verse flows into the logo; the traveller enters the mosque on «bismillah»; the recitation starts from the beginning of the aya (rule for all the lessons) | ✅ (owner) |
+| 2026-12-24 | Branch `lessons` = one folder for each lesson plus common folders; everything learned in any chat goes into `lessons/LEARNED.md`; the coordinator merges the lesson branches into it often (first merge: U5.L1-L5, L7) | ✅ (owner) |
+| 2026-12-24 | U0.L1 has its own session, started at the owner's request (7 lesson sessions at the same time) | ✅ (owner) |
