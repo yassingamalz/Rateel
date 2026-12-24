@@ -1,0 +1,46 @@
+# U0.L1 «الْقُرْآنُ الْكَرِيمُ»: story (2026-12-24)
+State: story and stills, waiting for the owner's yes. Times are estimated until the voice is made. Source: the book, chapter 1, pp. 8-20 and 32 (`curriculum/sources/01-al-quran-al-karim.md`).
+
+**In one sentence:** the Qur'an, the word of God, has reached us by two roads, written and recited, both handed on by so many that nobody can doubt them.
+**As one physical action:** one light handed on from lamp to lamp by two roads, the pen and the voice; it is never interrupted and reaches the open Mushaf of the one who reads today.
+**Picture to remember:** s06, one light, two roads, one Mushaf. It comes back in the third quiz.
+**Nobody is ever drawn or stood for by a thing:** the Prophet, the angel and the companions are only named; what is seen is light, lamps, sheets, pens. On the sheets there are lines, never writing.
+
+| Step | Book | Heard → seen |
+|---|---|---|
+| s01 | | the moon becomes the title over the city |
+| s02 | p. 8 | المنزل: light comes down on the open Mushaf |
+| s03 | p. 8 | four qualities, four threads out of the closed Mushaf; الدفتين: the covers light up |
+| s04 | p. 9 | طبقة بعد طبقة: rows of lamps, each lit by many; يحيل العقل: one lamp goes coral, its threads go out, all the others stay lit |
+| s05 | p. 9 | three pictures: the net / one broken thread / a sheet alone |
+| s06 | p. 10 | مكتوبا: the road with the sheets; ومنطوقا: the road that moves like a wave; both arrive at the reader's Mushaf |
+| s07 | pp. 11-18 | five stops of the written road: pieces, sheets together, Mushaf, many Mushafs, rules of the rasm |
+| s08 | p. 11 | the reed pen writes; سقط: a gap ringed in coral; أقامه: the gap is filled in gold; the hadith to its end, with its source |
+| s09 | p. 13 | to every town a Mushaf, then beside it a lamp = the reader. How many towns: the book does not say, five are only a picture |
+| s10 | | sheets / many Mushafs / pen |
+| s11 | p. 19 | light comes down; the lamps receive it; أعادوه: a green wave goes back; only then it goes on to those after them |
+| s12 | pp. 20-31 | the chain of lamps from today's reader up to the light |
+| s13 | p. 32 | al-Husary, Fatir 32, to «عبادنا» |
+| s14 | p. 10 | sheet / wave / both |
+| s15 | | stars, moon |
+
+Taken back from the book on 2026-12-24 (the draft had dropped them): «من أول الإسناد إلى آخره» (s04), «ثم أخرج به إلى الناس» and «رواه الطبراني» (s08), «بألفاظه ومعانيه» (s11). Added: «رضي الله عنهما» in s07.
+To do after the yes: voice in one request, true times of the recitation, the map for 3-4 s before the moon, whole video.
+New signs proposed: lamp = one who hands the Qur'an on; wave = what is heard and said; sheet = what is written.
+
+## The history on a real map (asked by the owner, 2026-12-24)
+Owner: be concrete, tell the history too: Uthman sent the Mushaf to several lands; show where (the lands of the Rum and so on), so that the video helps to understand and is not only symbols. Voice of gemini 3.1 flash judged good («Le voci vanno bene»); the sound of الإدغام is still to be heard.
+`land.py` = the map (real coast from Natural Earth, public domain, `coast.json`; rivers, towns by their coordinates; camels, caravan roads, the Ka'ba), `story_map.py` = its pictures, `mapsheet.sh` = one page. `story/storia-mappa.jpg` sent, **waits for the yes**. Nobody is drawn: caravans have no riders. No borders, only names of lands.
+
+| Picture | Proposed words | Source |
+|---|---|---|
+| 1 where it came down | نَزَلَ الْقُرْآنُ فِي مَكَّةَ وَالْمَدِينَةِ. | known; not in the book |
+| 2 the lands in Uthman's time; outside them the Rum | وَفِي زَمَنِ عُثْمَانَ رَضِيَ اللَّهُ عَنْهُ اتَّسَعَتْ بِلَادُ الْمُسْلِمِينَ: الشَّامُ، وَالْعِرَاقُ، وَمِصْرُ، وَفَارِسُ، وَمِنْ وَرَائِهَا بِلَادُ الرُّومِ. | known; not in the book |
+| 3 why | وَفِي فَتْحِ أَرْمِينِيَةَ وَأَذْرَبِيجَانَ اخْتَلَفَ أَهْلُ الشَّامِ وَأَهْلُ الْعِرَاقِ فِي الْقِرَاءَةِ، فَرَجَعَ حُذَيْفَةُ إِلَى عُثْمَانَ وَقَالَ: أَدْرِكْ هٰذِهِ الأُمَّةَ. | al-Bukhari 4987 (hadeethenc.com/ar/browse/hadith/10575) |
+| 4 the copying | فَأَمَرَ عُثْمَانُ زَيْدَ بْنَ ثَابِتٍ وَثَلَاثَةً مِنْ قُرَيْشٍ، فَنَسَخُوا الصُّحُفَ فِي الْمَصَاحِفِ. | al-Bukhari 4987; book p. 13 |
+| 5 the sending | وَأَرْسَلَ مُصْحَفًا إِلَى كُلِّ مِصْرٍ، مَعَ قَارِئٍ مُتْقِنٍ يُقْرِئُ النَّاسَ: إِلَى مَكَّةَ، وَالشَّامِ، وَالْكُوفَةِ، وَالْبَصْرَةِ، وَأَبْقَى فِي الْمَدِينَةِ مُصْحَفًا، وَقِيلَ: وَإِلَى الْيَمَنِ وَالْبَحْرَيْنِ. | book p. 13; towns and readers: shamela.ws/book/1484 pp. 39-42. **The number is disputed** (al-Dani: most say four: Kufa, Basra, Sham, Madina; others five to seven), so the lesson gives no number |
+| 6 up to us | وَكَانَ مَعَ مُصْحَفِ الْكُوفَةِ أَبُو عَبْدِ الرَّحْمٰنِ السُّلَمِيُّ، وَعَنْهُ أَخَذَ عَاصِمٌ، وَعَنْ عَاصِمٍ حَفْصٌ، وَبِرِوَايَتِهِ نَقْرَأُ الْيَوْمَ. | same source; the chain of Hafs |
+
+Place: 1 after s06; 2 to 5 take the place of s09 (after Zayd, s08); 6 opens s12. Length: about 1:15 more, near 6:15. The readers' names of the other towns: Zayd (Madina), Ibn al-Sa'ib (Makka), al-Mughira (Sham), Amir (Basra): not said, to keep it light.
+
+**State, 2026-12-24 night:** pictures and scenes approved by the owner. `history.py` = the six scenes inside the lesson, every thing on its word; `script.json` has the new steps `m01`-`m06` (s09 became m02-m05). Times still estimated (`align.json` is a draft): 6:12. To do: voice with gemini 2.5 pro in 2 requests (from 08:00 UTC: delete `align.json` first), denoise, true times of the recitation, `check_gaps.py`, map of islands, whole video.

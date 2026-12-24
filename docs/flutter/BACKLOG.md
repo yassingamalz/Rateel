@@ -456,3 +456,7 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] Lessons (look B confirmed 2026-12-23): owner to approve `lessons/PLACES.md` and to choose the next lesson; covers and trailer in the painted look A.
 - [ ] Lessons: decide with the owner where the 65 new videos are kept (about 3 GB, not in git): YouTube unlisted, Drive or other.
 - [ ] Lessons, wave 1 (U5.L1-L5, U5.L7): stories and stills to the owner on one page, then the videos of the approved ones (`lessons/AGENTS-PLAN.md`).
+- [x] Lessons: Google monthly spending cap raised by the owner (2026-12-24).
+- [ ] Lessons, voice in one request: U0.L1, U5.L4, U5.L5, then U5.L1, L2, L3, L7 again with one voice.
+- [ ] Lessons: the map of islands in front of every lesson (3-4 s), as a piece of the engine.
+- [ ] Lessons, limits of the engine met in wave 1: a `Track` whose key goes from one changing track to another draws the old text; the arc of `verse` is a V for joined letters; a custom place needs `kind`; slow drift moves objects off their marks; `L.behind` stands in front of the shaykh; `Tx` cannot move; `L.ghunna` is straight and not seen by check_gaps; «،» drawn as a rosette; stars behind words; closing rows closer than 14 px; label names of `L.closing`; fish when the water is high; `words` and `screen` differ on pause signs; the head for meem needs a closed mouth; the night sound dips every 40 s (overlap by 0.1 s).

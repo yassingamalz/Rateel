@@ -28,3 +28,12 @@ Tests, answered in writing in the lesson's `NOTES.md`:
 - **Take it away:** if a movement is removed, is something of the lesson lost? If not, remove it or change it.
 - **Right meaning:** does the action say exactly the rule, and nothing false? (A merged letter must not look hidden.) In doubt, ask the owner.
 - **Beauty comes after:** no effect only because it is beautiful.
+
+## 3. The owner's corrections that hold for every lesson (2026-12-24)
+- **An example right after each rule**, recited by al-Husary, not only at the end (said on U5.L2, reported by its session).
+- **The tanwin is shown with its three signs** (fath, kasr, damm), not only the damma (same).
+- **History is told concretely**: where, when, which town, on the real map (`U0.L1-al-quran/land.py`); what is not in the book carries its source.
+- **Voice and picture together**: a thing appears when its word is heard.
+- **Sounds: nature first, few bells.** Birds must be heard (`engine/audio/birds.wav`, `bird.wav`), soft, under the voice; the bell is rare and soft: the engine keeps those of the right answers and keeps the others at least 45 s apart (said on the intro: «quel bing bing si sente spessissimo»). Bird sounds: National Park Service (Yellowstone, dawn chorus and American robin), public domain, nps.gov/yell sound library, cleaned.
+- **Words that become something else really flow into it** (`U0.L0-intro/morph.py`), never vanish and reappear.
+- **Text written on one line has one baseline**: render the whole sentence, then light its words.
