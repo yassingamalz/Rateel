@@ -38,8 +38,9 @@ def cut(ps, f, R, m):
         c, d = int(B[i] * 100), int(B[i + 1] * 100); on = np.where(q[c:d])[0]
         if not len(on): sys.exit("empty piece " + k)
         s0, s1 = max(B[i], (c + on[0]) / 100 - .05), min(B[i + 1], (c + on[-1]) / 100 + .12); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{s0:.3f}", "-to", f"{s1:.3f}", "-i", f, f"audio/{k}.wav"], check=True); W = []
-        for w, x, y in H:
-            if s0 - .3 < (x + y) / 2 < s1 + .3:
+        own_ok = lambda j, i: own[j] is None or own[j] == i   # a word of the piece before or after is not of this one
+        for j, (w, x, y) in enumerate(H):
+            if own_ok(j, i) and s0 - .3 < (x + y) / 2 < s1 + .3:
                 g = int(max(x, s0) * 100)
                 while g < min(len(q) - 1, int(y * 100) - 12) and not q[g:g + 6].any(): g += 1   # a start that falls in a silence goes to where the sound begins
                 W.append((w, round(max(0, g / 100 - s0), 2), round(min(y, s1) - s0, 2)))
