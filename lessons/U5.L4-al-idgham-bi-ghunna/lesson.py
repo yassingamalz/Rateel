@@ -43,7 +43,7 @@ def setup(E):
     # ---------------------------------------------------------------- 1. the clock
     L.nar("s01", 1.6); L.nar("s02", .9); L.nar("s03", .9); L.nar("s04"); L.nar("s05", 1.2, .9); L.nar("s06", 1.0, .9)
     L.nar("s07", 1.0, .5); r7 = L.recite("s07", "099007", .80, 10.3, 1.); L.nar("s08", 1.0, .5); r8 = L.recite("s08", "002107", 13.80, 26.5, 1.); L.nar("s09", 1.0, 1.2); qa, qb = L.quiz("s10")
-    L.nar("s11", 1.4, 1.6); L.nar("s12", 1.2, 1.2); L.nar("s13", 1.0, .5); r13 = L.recite("s13", "068001", .3, 9.1, 1.); L.nar("s14", 1.2, 3.4); ra, rb = L.quiz("s15"); L.nar("s16", 1., 4.4)
+    L.nar("s11", 1.4, 1.6); L.nar("s12", 1.2, 1.2); L.nar("s13", 1.0, .5); r13 = L.recite("s13", "068001", .3, 11.62, 1.); L.nar("s14", 1.2, 3.4); ra, rb = L.quiz("s15"); L.nar("s16", 1., 4.4)
     # ---------------------------------------------------------------- 2. the way: from the sky down the stream to the lake, and back to the moon
     drop0 = at("s01", "الدَّرْسِ") - .5; hit = drop0 + 1.15; c = {k: S[k] - .1 for k in S}
     V = Valley(E, L, [("sky", 0, 4300, -60, 1., 0), ("ford", at("s01", "مَوْضُوعُنَا") - .5, 3900, 1000, 1., 2.8), ("mouth", c["s02"], 2700, 1400, 1., 2.4), ("open", at("s03", "أَتَى"), 1700, 1700, 1., 2.2), ("mouth2", c["s05"], 2330, 1500, .74, 2.4), ("deep", c["s06"], 1250, 1300, 1., 2.4),
@@ -148,7 +148,7 @@ def setup(E):
     bx, by = L.shaykh("shore", 330, 730, 520, flip=True, page=(x7 + 1.6, c["s08"])); I = lambda s: f"<i>{s}</i>"
     w7 = ["فَمَن", "يَعۡمَلۡ", "مِثۡقَالَ", "ذَرَّةٍ", "خَيۡرٗا", "يَرَهُۥ"]; hide = lambda ws, on: " ".join(f"<w>{on.get(i, I(w))}</w>" for i, w in enumerate(ws)); seg7 = [(.85, 1.75), (1.75, 3.55), (3.55, 5.38), (5.38, 7.2), (7.2, 8.95), (8.95, 10.15)]
     V7 = L.verse(w7, 130, 1235, 400, r7, .80, seg7, [(hide(w7, {0: I("فَمَ") + "ن"}), 1.35, 2.3), (hide(w7, {1: "يَ" + I("عْمَلْ")}), 1.35, 2.3), (hide(w7, {4: I("خَيْ") + "رٗا"}), 8.5, 9.5), (hide(w7, {5: "يَ" + I("رَهُۥ")}), 8.5, 9.5)], (1.35, 2.2))
-    M += [(x7 + .6, 1.8, pl(L.stars([(bx, by, 26)])), BB), (at("s07", "الزَّلْزَلَةِ") - .4, 1.6, pl(V7))]; B.append((x7 + .7, 1.8, None, MM)); keep(x7, c["s08"], 740, 300, 1860, 560)
+    M += [(x7 - .15, .95, None, BB), (x7 + .85, 1.6, pl(L.stars([(bx, by, 26)])), BB), (at("s07", "الزَّلْزَلَةِ") - .4, 1.6, pl(V7))]; B.append((x7 + .95, 1.6, None, MM)); keep(x7, c["s08"], 740, 300, 1860, 560)
     w8 = ["وَمَا", "لَكُم", "مِّن", "دُونِ", "ٱللَّهِ", "مِن", "وَلِيّٖ", "وَلَا", "نَصِيرٍ"]; seg8 = [(13.85, 14.88), (14.88, 16.), (16., 17.6), (17.6, 18.4), (18.4, 20.03), (20.03, 20.7), (20.7, 22.75), (22.75, 24.33), (24.33, 26.2)]; x8, x9 = c["s08"], c["s09"]; sg = 20.25   # from the spectrogram: the ghunna of noon + waw sounds from 20.25 to 21.1 of the file
     V8 = L.verse(w8, 134, 960, 420, r8, 13.80, seg8, [(hide(w8, {5: I("مِ") + "ن"}), sg, sg + 1.15), (hide(w8, {6: "وَ" + I("لِيّٖ")}), sg, sg + 1.15)], (sg, sg + .85)); M.append((at("s08", "وَهٰذِهِ") - .3, 1.6, pl(V8))); keep(x8, x9, 200, 300, 1720, 600)
     def s08(out, fg, t):
@@ -190,8 +190,8 @@ def setup(E):
         if not x12 < t < x13 + 1.5: return
         ring(out, 540, 425, 190, t, f_(at("s12", "الْوَاوِ"), x13)(t))
         for k, h, x, y, t0, col, _ in HALF: L.say(out, "s12" + k, x, y, f_(t0, x13, .1)(t), col, wipe=cl((t - t0) / .8))
-    bx, by = L.shaykh("shore2", 1500, 715, 560, page=(x13 + 1.4, c["s14"])); w13 = ["نٓۚ", "وَٱلۡقَلَمِ"]
-    V13 = L.verse(w13, 230, 520, 400, r13, .3, [(.33, 3.45), (5.54, 8.95)], [("<w>نٓۚ</w> <w>" + I(w13[1]) + "</w>", .6, 3.4)]); M += [(x13 + .4, 1.6, pl(L.stars([(bx, by, 26)]))), (at("s13", "الْقَلَمِ") - .6, 1.6, pl(V13))]; B.append((x13 + .5, 1.6, None, MM)); keep(x13, c["s14"], 200, 250, 900, 560)
+    bx, by = L.shaykh("shore2", 1500, 715, 560, page=(x13 + 1.4, c["s14"])); w13 = ["نٓۚ", "وَٱلۡقَلَمِ", "وَمَا", "يَسۡطُرُونَ"]   # the whole aya: he does not stop after «وَٱلۡقَلَمِ» (the short silence at 9.0-9.2 of the file is the ط of «يَسۡطُرُونَ»)
+    V13 = L.verse(w13, 138, 610, 400, r13, .3, [(.33, 3.45), (5.54, 7.13), (7.13, 8.42), (8.42, 11.3)], [(hide(w13, {0: "نٓۚ"}), .6, 3.4)]); M += [(x13 + .4, 1.6, pl(L.stars([(bx, by, 26)]))), (at("s13", "الْقَلَمِ") - .6, 1.6, pl(V13))]; B.append((x13 + .5, 1.6, None, MM)); keep(x13, c["s14"], 200, 250, 900, 560)
     st0 = at("s13", "يَقِفُ") - .2; L.label("stop", "يَقِفُ هُنَا", 110)
     def s13(out, fg, t):
         """the pause of the reciter after the noon (3.45-5.54 s of the file) is shown: said once by the voice, then again while it happens"""
@@ -227,10 +227,6 @@ def setup(E):
     while t0 < L.t - 1: d = min(40., L.t - .2 - t0); L.AU.append((t0, "audio/water.wav", "0.4", (0, d + .12))); t0 += d
     L.sound(hit, "drop", "0.9"); L.sound(hit + .2, "flow", "0.6")
     for t0 in (one - .1, go): L.sound(t0, "flow", "0.9")                        # the body of the noon goes in
-    for t0 in (m_ - .8, at("s05", "الإِدْغَامِ") - .3, at("s12", "الْوَاوِ") - .5, *T4): L.sound(t0, "drop", "0.3")   # a letter comes up on the water
+    for t0 in (m_ - .8, at("s05", "الإِدْغَامِ") - .3, at("s12", "الْوَاوِ") - .5, T4[0]): L.sound(t0, "drop", "0.22")   # a letter comes up on the water
     L.sound(stay, "drop", "0.6"); L.sound(at("s06", "انْقَطَعَتِ"), "drop", "0.3"); L.sound(sk, "drop", "0.3"); L.sound(best, "flow", "0.5"); L.sound(fx + .3, "flow", "0.6")   # the gold opens; the ghunna stops; the sukoon leaves; the longest brook
-    fin = L.finish
-    def finish(*a, **k):   # the pieces of the night (40 s each) lie .12 s one over the other: no dip where they meet
-        o = list(fin(*a, **k)); o[5] = [(t, f, v, (q[0], q[1] + .12)) if f == "audio/night.wav" and q else (t, f, v, q) for t, f, v, q in o[5]]; return tuple(o)
-    L.finish = finish
     L.behind.append(V.strokes); return L
