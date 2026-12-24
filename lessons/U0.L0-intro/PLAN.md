@@ -55,3 +55,5 @@ The owner asked: the logo that is born must be **the logo of the app**; the firs
 **2026-12-24, version 5 (sent to the owner):** the owner refused the whole aya: only «وَرَتِّلِ ٱلۡقُرۡءَانَ تَرۡتِيلًا», cut at the first letter (2.03 s of the recording), after 3.8 s of quiet nature (1.6 s more than before, asked by the owner). `OFF` = 2.4; 105.6 s; no jump, no silence, peak -1.9 dB.
 
 **2026-12-24, version 6 (sent to the owner):** steps on the stones, air and leaves when an island opens, clouds that let go one after the other (`M.open`), fish in the view from above (`M.leaps`, clock of the map = t + 3), the soft sound of what happens on every island (`fx`, `engine/audio/sfx/`). 105.6 s, no jump, no silence, peak -1.8 dB.
+
+**Rebuild from a clean clone (tried 24 Dec):** `python story.py text`, then `bash film.sh`. All the sources are in git; the video itself goes to Google Drive.

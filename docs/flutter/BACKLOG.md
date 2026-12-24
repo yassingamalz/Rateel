@@ -463,3 +463,4 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] Lessons: check in every lesson, U5.L6 included, that each recitation starts at the first letter of its first word and ends at a real pause (owner, 2026-12-24; done in U5.L1-L5 and L7; to do in U5.L6)
 - [ ] Lessons engine: take in the new pieces of the lessons listed in `lessons/LEARNED.md` 7 (threads along a line, carried letter, fixed item, flowing ink, real map, scenery behind the shaykh)
 - [ ] Lessons: entrance of every unit (13 short films, 20-30 s, islets of its lessons): sketch b chosen by the owner on 2026-12-24 (`lessons/U0.L0-intro/unit/`); then the map at the start of a lesson ends on its small island.
+- [ ] Lessons: upload the confirmed intro to Google Drive, folder `Rateel 00 - Intro` (no Drive connector in the session on 2026-12-24), then link in `lessons/STATUS.md`.
