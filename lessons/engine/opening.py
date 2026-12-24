@@ -2,7 +2,7 @@
 The whole sea from high up; a light goes to the island of the unit (from the island before it, along the stones; for the first island it falls from the sky), the island wakes up,
 the camera goes down to it, the light leaves the island, rises and becomes the moon with which every lesson begins.
     from opening import opening
-    D = opening(L, E, 0)              # 0..12 = the island of the unit; BEFORE L.finish(), nothing else to do. D = when the lesson is alone on the screen
+    D = opening(L, E, 0)              # 0..12 = the island of the unit; BEFORE L.finish(); if the lesson has a world of its own, AFTER `L.world = ...` (U5.L4). Nothing else to do. D = when the lesson is alone on the screen
     L.nar("s01", D + .5, .9)          # the voice starts after it
 Needs islands.py, here beside it. The first letters' track of the lesson must be the moon at second 0 (L.moon() with its usual place), as always."""
 import cv2, math, os, sys, numpy as np, world as WD
