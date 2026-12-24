@@ -14,7 +14,7 @@ Stati: ⬜ da fare · 🖼️ immagini da approvare · 🎬 in lavorazione · �
 | | **U0** | **الْمُقَدِّمَاتُ** | 🖼️ ingresso con le isolette: immagini da approvare | |
 | 01 | U0.L1 | الْقُرْآنُ الْكَرِيمُ | ✅ fatto (5:57) | [video](https://drive.google.com/file/d/1buXXdS6sGArvFKFyGTal-kCpZqSKDBY5/view) |
 | 02 | U0.L2 | مَا هُوَ عِلْمُ التَّجْوِيدِ؟ | ✅ fatto (4:39) | [video](https://drive.google.com/file/d/13IcL5798xCPvH7xm1xH_zXL6FTYhJ8Gu/view) |
-| 03 | U0.L3 | حُكْمُ التَّجْوِيدِ | 🖼️ storia e luoghi dipinti da approvare | |
+| 03 | U0.L3 | حُكْمُ التَّجْوِيدِ | 🎬 video intero in preparazione | |
 | 04 | U0.L4 | التَّعَوُّذُ | ⬜ da fare | |
 | 05 | U0.L5 | الْبَسْمَلَةُ وَأَحْكَامُهَا بَيْنَ السُّورَتَيْنِ | ⬜ da fare | |
 | | **U1** | **الْحُرُوفُ وَجِهَازُ النُّطْقِ** | ⬜ ingresso con le isolette | |

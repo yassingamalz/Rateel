@@ -1,4 +1,4 @@
-# U0.L3 «حُكْمُ التَّجْوِيدِ»: story (first proposal 2026-12-24, waits for the owner)
+# U0.L3 «حُكْمُ التَّجْوِيدِ»: story (confirmed by the owner 2026-12-24)
 Source: the book, chapter 2, pp. 40-50 (`curriculum/sources/02-ilm-al-tajwid.md`); steps and words: `curriculum/content/U0.L3.json`. The storyboard of 2026-12-21 (branch `lesson/U0.L3-hukm-at-tajwid`) is in the older style and is not used.
 
 **In one sentence:** lahn is leaning away from what is right: a big lean changes the letter or the meaning, a small one only takes away from its perfection; how serious the small one is depends on who reads and where.
@@ -24,4 +24,7 @@ New signs proposed: level beam = the letter is right; beam that falls = jali; ne
 To correct in the script before the voice: every «!»; sukun at the stops; the wrong words («فكسّركم») are not Qur'an and are not shown in its lettering colour.
 
 **From ChatGPT (2026-12-24), taken:** s02 the beam is put right by a deliberate act (an odd weight is taken off), it does not cure itself; jali = the letter changes identity, khafi = the letter stays whole (not only big and small lean); the needle is centred before al-Husary begins and never moves; both words of s09 are valid Qur'an: only ط and ت are compared, neither word is "wrong"; the needle is amber for khafi everywhere, the ruling is a caption; on the stairs the light goes up, down and level, all equally good; the sound breaks, never the written letter; the error of i'rab is named too.
-**Done:** painted places (`tools/u0l3bg.list`), objects (`tools/u0l3.list`), `scenes.py`, `story.py` (frames), `sheet.py` (`story/tutto.jpg`). Questions page: https://claude.ai/artifact/QBAimeFRTSmEWKF5uR3bJ9 (slug bbad9dfd-40b6-4924-8923-522d53ece8fa, round `story`). **STOP: waits for the owner.** Then: voice, cuts of 2:49 and 2:54 (does he pause there?), video.
+**Done:** painted places (`tools/u0l3bg.list`), objects (`tools/u0l3.list`), `scenes.py`, `story.py` (frames), `sheet.py` (`story/tutto.jpg`). Questions page: https://claude.ai/artifact/QBAimeFRTSmEWKF5uR3bJ9 (slug bbad9dfd-40b6-4924-8923-522d53ece8fa, round `story`). Confirmed by the owner, every advised answer.
+
+**Voice (2026-12-24):** Orus, whole takes; `voice.py` cleans all pieces the same way, takes s04, s14, s16 from second takes and puts the breath in the closing. `doubts.py` scores doubtful words, `../tools/stops.py` the stops. **Recitation:** al-Husary (Muallim), `verse.json`: 2:49 «سُوٓءَ ٱلۡعَذَابِ», 2:54 «أَنفُسَكُمۡ» (the second one, before his pause); checked with `cutcheck.py`.
+**Video:** `lesson.py`, 5:14, one way without cuts. Render: `../tools/render.sh ~/lessons-venv/bin/python ../engine/run.py`, then `../tools/mark.sh`.

@@ -177,3 +177,12 @@ The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked:
 - Shared now: `engine/recap.py` (closing with the lines that become from the things), `tools/mark.sh <from> <to>` (emblem, file under 50 MB named after the folder), `tools/stops.py <i> <n>` (did the voice stop on the letter).
 - The voice of Gemini can change a sentence without a warning: compare every piece with its text by score, not only by ear (`doubts.py`), then say again only those pieces in one request.
 - **Breath put into the closing goes in the middle of a real silence, measured in the wave** (`voice.py`, `pauses`), never at a time taken from `align.json`: in U0.L2 it opened a hole of a second and more inside «التحسين» and the owner heard it. After inserting, list the silences of the piece again and check that each stands between two words; the check of whisper alone does not see it.
+
+**From U0.L3 (2026-12-24):**
+- Ask ChatGPT for the FALSE meanings a picture could give, before painting: it found that the beam must be put right by a deliberate act, that both words of ط/ت are valid Qur'an, that the needle must stand still before the shaykh begins.
+- When a word is needed alone from a recitation, look for the occurrence before a pause (2:54: the second «أنفسكم», not the first), read the limits on the spectrogram, then transcribe the cut alone.
+- A rare word may be said right and heard wrong («الغنن» / «الغنى»): if two takes stay doubtful, use the word of the same meaning that the voice says clearly.
+- **Going through a door or a window:** the layer behind (sea, sky) grows together with the opening, so its edge is never seen; the opening must be enlarged until no pixel of the frame is left (measure the alpha), otherwise the last frame jumps. An object that appears «when the camera stops» needs its fade to start after the stop.
+- During a camera move the title changes shape (one long morph) instead of standing still over walls that pass under it.
+- A quiz inside a painted place: choose the camera so that a plain piece of wall is free for the signs, and hide the objects that would stand behind them; the line of the time goes under the question.
+- Two letters inside tablets: `scenes.glyph` / `letter(to=, u=)` mixes the distances from the edge, so a letter flows into another at any size.
