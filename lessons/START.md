@@ -8,6 +8,8 @@ Ti autorizzo a fare push sul branch lessons e sui branch lesson/<codice>-<slug>.
 Testo coranico solo da quran.com. Niente critic e niente pull request senza il mio ok.
 ```
 
+**One lesson in its own chat: `LESSON-PROMPT.md`** (only the number changes).
+
 ## Where we are
 - Look B (flat) with **painted objects** (Codex, `docs/CODEX.md`: a new container needs the owner's ChatGPT login). In the order of the course the owner confirms the objects of a lesson, then its video is made. The owner gets whole videos only. Confirmed video: on Drive (method in `LEARNED.md`), link in `STATUS.md`, with cover and texts for YouTube.
 - **U0.L0** done: video, cover, texts on Drive.
@@ -16,5 +18,5 @@ Testo coranico solo da quran.com. Niente critic e niente pull request senza il m
 - **U5.L1 to U5.L5, U5.L7** paused (sessions in `AGENTS-PLAN.md`): they use objects drawn by code; list in the `NOTES.md` of each.
 
 ## To do before the next video is rendered
-1. Engine: the paths on the islands as one continuous way, with the check of the joints (`LEARNED.md`, `docs/flutter/BACKLOG.md`). `U0.L0-intro/cover.py` has a first clean path, only for a still picture.
+1. Engine: the paths on the islands as one continuous way, with the check of the joints (`LEARNED.md`, `docs/flutter/BACKLOG.md`).
 2. Entrance of unit 0 with the painted objects (`engine/img/u0fort.png`, `u0door.png`, `engine/unit.py`); its voice text (`U0.L0-intro/unit/U0.md`) is still to be confirmed.
