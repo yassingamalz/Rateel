@@ -13,7 +13,7 @@ Stati: ⬜ da fare · 🖼️ immagini da approvare · 🎬 in lavorazione · �
 | 00 | U0.L0 | Intro del corso | ✅ fatto (versione 7, 1:46) | [video](https://drive.google.com/file/d/1f4fl_NpShw5bL6tCox8aPLf3u-sXhKB2/view) |
 | | **U0** | **الْمُقَدِّمَاتُ** | 🖼️ ingresso con le isolette: immagini da approvare | |
 | 01 | U0.L1 | الْقُرْآنُ الْكَرِيمُ | ✅ fatto (5:57) | [video](https://drive.google.com/file/d/1buXXdS6sGArvFKFyGTal-kCpZqSKDBY5/view) |
-| 02 | U0.L2 | مَا هُوَ عِلْمُ التَّجْوِيدِ؟ | 🖼️ storia, elementi e sfondi dipinti pronti: da confermare | |
+| 02 | U0.L2 | مَا هُوَ عِلْمُ التَّجْوِيدِ؟ | 🎬 storia confermata; video in lavorazione (branch `video/02-ilm-at-tajwid`) | |
 | 03 | U0.L3 | حُكْمُ التَّجْوِيدِ | ⬜ da fare | |
 | 04 | U0.L4 | التَّعَوُّذُ | ⬜ da fare | |
 | 05 | U0.L5 | الْبَسْمَلَةُ وَأَحْكَامُهَا بَيْنَ السُّورَتَيْنِ | ⬜ da fare | |

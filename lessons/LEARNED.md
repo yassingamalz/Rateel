@@ -166,3 +166,13 @@ The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked:
 - `tools/questions-page/build.py` from the lesson's folder, with `questions/questions.json` (sample: `U0.L2-ma-huwa-at-tajwid/`). A new round goes first in the same page; old rounds stay closed below, their ids never change.
 - Publish `out/questions` with `publish_files`, then `declare_capabilities` `{"db": {...}}` (once); read with `db_get answers/<round>`: the number is the answer's index, `note_<question>` the note. The chat only gives the link; the owner writes «fatto».
 - Pages: U0.L2 https://claude.ai/artifact/Rh8Lrv62KLf6Hq5xLt5KZZ (slug c7f59a83-8765-4598-9867-3feb066e5758).
+
+## A lesson as one journey through painted places (U0.L2, 2026-12-24)
+- **Painted backgrounds for every lesson from now on** (owner's yes, 2026-12-24): each place = a few painted layers (far, middle, near) moved by one camera; by code only words, light, moving lines, moon and stars.
+- **Own places instead of `places.Places`:** give the stage `L.world = Way(E, L)` before `opening` (`U0.L2-ma-huwa-at-tajwid/lesson.py`): only `cam.at`, `visible`, `moves`, `stops`, `first`, `background(t)`, `front` are needed. All the camera moves are in one function `scene(out, t)`: no cut in the whole video.
+- **Passing through an opening:** paint the room once on black and once on white (`clear`): the difference is its hole. Enlarge it exponentially towards the opening (`plain`); the next room is the same move backwards. Aim at an empty part of the opening: a person near it becomes a giant face. While flying, the far layer must cover the whole screen (`far(fly=)`), otherwise its cut edge is seen.
+- **Entering an object:** the inside is shown through a mask of its flat face, and both have the same thing in the same place at the same size (`into`).
+- **The top left corner** (x < 140, y < 130) is for the small emblem: look at every painted place there; a lantern was moved by code (`scenes._hall`).
+- **A thing to be read stays free:** with three rows, only the row being spoken shows its explanation; the names stay.
+- Shared now: `engine/recap.py` (closing with the lines that become from the things), `tools/mark.sh <from> <to>` (emblem, file under 50 MB named after the folder), `tools/stops.py <i> <n>` (did the voice stop on the letter).
+- The voice of Gemini can change a sentence without a warning: compare every piece with its text by score, not only by ear (`doubts.py`), then say again only those pieces in one request.
