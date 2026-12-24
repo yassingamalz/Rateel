@@ -1,5 +1,5 @@
 # U0.L1 «الْقُرْآنُ الْكَرِيمُ»: story (2026-12-24)
-State: story and stills, waiting for the owner's yes. Times are estimated until the voice is made. Source: the book, chapter 1, pp. 8-20 and 32 (`curriculum/sources/01-al-quran-al-karim.md`).
+State: whole video made (see the last section), waiting for the owner. Source: the book, chapter 1, pp. 8-20 and 32 (`curriculum/sources/01-al-quran-al-karim.md`).
 
 **In one sentence:** the Qur'an, the word of God, has reached us by two roads, written and recited, both handed on by so many that nobody can doubt them.
 **As one physical action:** one light handed on from lamp to lamp by two roads, the pen and the voice; it is never interrupted and reaches the open Mushaf of the one who reads today.
@@ -58,3 +58,12 @@ Every step was looked at on frames every 1.5 s. Corrected:
 
 Proposals for the engine (coordinator): `opening.py`; `calm` for pictures, not only for texts; hiding the front bushes (`hide_front` in `history.py`); `trim` for roads on the map; the reciter of a hall placed with `spot`.
 - After `LEARNED.md`: 1.3 s of quiet nature before the recitation; 35:32 begins at the first letter of «ثم», which is the beginning of the aya; the cut alone transcribed: the same seven words. The dark grounds are lighter and wider (.30-.42).
+
+## The voice and the whole video (2026-12-24)
+- Voice: Orus, `gemini-2.5-pro-preview-tts`, 3 requests (2 halves, then the first half once more). From the second take: `s08-zayd-n` (in the first, «عليّ» was heard «عليه»: another meaning) and `s05-quiz-tawatur-x`. All cleaned the same (`afftdn=nr=8:nf=-45`).
+- How the doubt was settled: whisper's own score of the two readings on the same sound (`model.align` → `text_token_probs`): first take «عليه» -0.2 against «علي» -5.0; second take «علي» -0.07 against -8.5.
+- **To be heard by a person:** the ض of «الْمُسْتَفِيضُ» in s04: whisper writes «المستفيد» in both takes, with the text fully vowelled. It may be only whisper's habit (the other word is much more common).
+- `align.json`: words repaired by hand where whisper had split, missed or invented one (m03, m05, s10, s08).
+- A word that comes twice in a step needs `nth=`: «طبقة» (s04) and «نسخ» / «نُسَخ» (s07) were taken at their first time, because the vowels are not compared.
+- Sounds of things (`engine/audio/sfx`): pen while it writes (s06, s07, s08, m04), pages, flames where a lamp lights up, four or five very soft steps for Hudhayfa's road, leaves on arriving in the open.
+- Length 5:49. The two-line verse and the opening are waiting for the owner's word: they are shown in the whole video.
