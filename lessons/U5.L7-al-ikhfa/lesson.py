@@ -5,14 +5,14 @@ import places as PL, world as WD, focus as FO, mash as MA
 from kit import Stage, ez, cl, ribbon
 F = np.float32; W, H = WD.W, WD.H
 PL.Cam.slow = 1.5
-# Qur'an words: always from `curriculum/tools/quran.py screen <sura:aya>` (17:33, 92:3, 2:44, 2:25, 2:20, 88:12, 17:11, 84:19, 94:7, 81:2)
-Q = {k: v.split() for k, v in {"84:19": "لَتَرۡكَبُنَّ طَبَقًا عَن طَبَقٖ", "92:3": "وَمَا خَلَقَ ٱلذَّكَرَ وَٱلۡأُنثَىٰٓ", "88:12": "فِيهَا عَيۡنٞ جَارِيَةٞ", "94:7": "فَإِذَا فَرَغۡتَ فَٱنصَبۡ", "81:2": "وَإِذَا ٱلنُّجُومُ ٱنكَدَرَتۡ"}.items()}
+# Qur'an words: always from `curriculum/tools/quran.py screen <sura:aya>` (17:33, 92:3, 2:44, 2:25, 2:20, 88:12, 17:11, 84:19, 82:11)
+Q = {k: v.split() for k, v in {"84:19": "لَتَرۡكَبُنَّ طَبَقًا عَن طَبَقٖ", "92:3": "وَمَا خَلَقَ ٱلذَّكَرَ وَٱلۡأُنثَىٰٓ", "88:12": "فِيهَا عَيۡنٞ جَارِيَةٞ", "17:33": "إِنَّهُۥ كَانَ مَنصُورٗا", "82:11": "كِرَامٗا كَٰتِبِينَ"}.items()}
 BAYT = ("صِفْ ذَا ثَنَا كَمْ جَادَ شَخْصٌ قَدْ سَمَا", "دُمْ طَيِّبًا زِدْ فِي تُقًى ضَعْ ظَالِمَا"); L15 = "ص ذ ث ك ج ش ق س د ط ز ف ت ض ظ".split()
 def win(t, a, b, d0=.6, d1=.6): return ez((t - a) / d0) * (1 - ez((t - b) / d1))
 def setup(E):
     L = Stage(E, drift=1.5); at, tx, pl, S, M, B, C, X = L.at, L.tx, L.pl, L.S, L.M, L.B, L.C, L.X; GOLD, CREAM, MINT, CORAL = L.GOLD, L.CREAM, L.MINT, L.CORAL
     # ------------------------------------------------------------ 1. the clock
-    L.nar("s01", 1.8, .9); L.nar("s02", .9, 1.2); L.nar("s03", .5, 1.); L.nar("s03b", .5, .5); r3 = L.recite("s03b", "094007", .30, 5.2, 1.); L.nar("s04", .9, .6); L.nar("s05", .3, 1.4); L.nar("s06", .9, 1.6); L.nar("s12", .5, .5); r12 = L.recite("s12", "088012", .45, 6.4, 1.1); L.nar("s07", .7, 1.6); L.nar("s07b", .4, .5); r7 = L.recite("s07b", "081002", .12, 5.5, .9); L.nar("s08", .9, 1.6)
+    L.nar("s01", 1.8, .9); L.nar("s02", .9, 1.2); L.nar("s03", .5, 1.); L.nar("s03b", .5, .5); r3 = L.recite("s03b", "017033", 31.2, 37.9, 1.); L.nar("s04", .9, .6); L.nar("s05", .3, 1.4); L.nar("s06", .9, 1.6); L.nar("s12", .5, .5); r12 = L.recite("s12", "088012", .45, 6.4, 1.1); L.nar("s07", .7, 1.6); L.nar("s07b", .4, .5); r7 = L.recite("s07b", "082011", .32, 5.35, 1.); L.nar("s08", .9, 1.6)
     L.nar("s09", 1., .4); r9 = L.recite("s09", "084019", .35, 7.0, .8); L.nar("s10", .5, .4); r10 = L.recite("s10", "092003", .30, 6.6, .9); a11, b11 = L.quiz("s11"); L.nar("s13", 1., 1.6); L.nar("s14", .6, 1.6); a15, b15 = L.quiz("s15"); L.nar("s16", 1.1, 4.4)
     c = {k: S[k] - .1 for k in S}
     # ------------------------------------------------------------ 2. the way
@@ -43,7 +43,7 @@ def setup(E):
     def fanxy(): m = main(); return AX + m.fan[0], AY + m.fan[1]
     # what the plaque of the main window shows: (second, letter); "|" = the shutter is closed
     P2 = [(0, "*"), (at("s02", "الإِظْهَارِ") + .1, "ص"), (at("s06", "وَالنُّونُ") - .4, "*"), (at("s06", "حُكْمُهُمَا"), "ق"), (at("s12", "الْجِيمِ") - .4, "ج"), (at("s07", "وَعِنْدَ") - .3, "*"), (at("s07", "هَيِّئْ") + .2, "ت"), (at("s07", "إِلَّا") - .2, "ق"), (at("s07", "الْقَافِ") + .5, "|")]
-    LT = [(at("s02", "بَقَاءِ") - .3, 1.), (at("s03", "فِي") - .2, 0.), (at("s03", "وَتَبْقَى") - 1.9, 1.), (c["s03b"] + .2, 0.), (r3 + 3.0, 1.), (c["s04"] + 2, 0.), (at("s06", "حُكْمُهُمَا") - .2, 1.), (c["s12"] + .2, 0.), (r12 + 2.85, 1.), (at("s07", "وَعِنْدَ") - .3, .0), (at("s07", "غُنَّةٍ") - .3, 1.), (c["s07b"] + .2, 0.), (r7 + 2.85, 1.)]
+    LT = [(at("s02", "بَقَاءِ") - .3, 1.), (at("s03", "فِي") - .2, 0.), (at("s03", "وَتَبْقَى") - 1.9, 1.), (c["s03b"] + .2, 0.), (r3 + 3.8, 1.), (c["s04"] + 2, 0.), (at("s06", "حُكْمُهُمَا") - .2, 1.), (c["s12"] + .2, 0.), (r12 + 2.85, 1.), (at("s07", "وَعِنْدَ") - .3, .0), (at("s07", "غُنَّةٍ") - .3, 1.), (c["s07b"] + .2, 0.), (r7 + 1.23, 1.)]
     def level(LT, t):
         v = 0.
         for q, k in LT: v += (k - v) * ez((t - q) / .8)
@@ -207,11 +207,11 @@ def setup(E):
     s9 = [(.45, 2.92), (2.93, 4.20), (4.21, 5.66), (5.67, 6.55)]; s10 = [(.40, 1.26), (1.27, 2.30), (2.31, 3.62), (3.63, 6.25)]; s12 = [(.56, 1.92), (1.93, 4.22), (4.23, 5.85)]
     V9 = L.verse(w9, 146, VX, 330, r9, .35, s9, fo(w9, [i_(w9[0]), i_(w9[1]), "<i>عَ</i>ن", i_(w9[3])], 4.78, 5.66) + fo(w9, [i_(w9[0]), i_(w9[1]), i_(w9[2]), "طَ<i>بَقٖ</i>"], 5.62, 6.5), (4.78, 5.62), until=c["s09"] + 1e3); V9_end = at("s10", "وَهٰذِهِ") - .3
     V10 = L.verse(w10, 136, VX, 330, r10, .30, s10, fo(w10, [i_(w10[0]), i_(w10[1]), i_(w10[2]), "<i>وَٱلۡأُ</i>ن<i>ثَىٰٓ</i>"], 4.86, 5.56) + fo(w10, [i_(w10[0]), i_(w10[1]), i_(w10[2]), "<i>وَٱلۡأُن</i>ثَ<i>ىٰٓ</i>"], 5.56, 6.3))
-    # the examples right after their rule, on the wall beside the window (owner, 2026-12-24). Seconds of the recordings: noon 3.46-4.24 before the sad, 3.12-3.82 before the kaf, 3.45-4.22 before the jim
-    w3, w7 = Q["94:7"], Q["81:2"]; EX = 1641
-    V3 = L.verse(w3, 87, EX, 400, r3, .30, [(.33, 1.60), (1.70, 3.02), (3.10, 4.80)], fo(w3, [i_(w3[0]), i_(w3[1]), "<i>فَٱ</i>ن<i>صَبۡ</i>"], 3.46, 4.24) + fo(w3, [i_(w3[0]), i_(w3[1]), "<i>فَٱن</i>صَ<i>بۡ</i>"], 4.24, 4.9))
+    # the examples right after their rule, on the wall beside the window (owner, 2026-12-24). Seconds of the recordings: 17:33 from a real pause (silence 29.36-31.30), noon 35.17-35.98; 82:11 tanween 1.73-2.46; 88:12 tanween 3.45-4.22
+    w3, w7 = Q["17:33"], Q["82:11"]; EX = 1641
+    V3 = L.verse(w3, 92, EX, 400, r3, 31.2, [(31.33, 33.20), (33.66, 34.72), (34.74, 37.45)], fo(w3, [i_(w3[0]), i_(w3[1]), "<i>مَ</i>ن<i>صُورٗا</i>"], 35.17, 35.98) + fo(w3, [i_(w3[0]), i_(w3[1]), "<i>مَن</i>صُ<i>ورٗا</i>"], 35.98, 36.9))
     V12 = L.verse(w12, 99, EX, 400, r12, .45, s12, fo(w12, [i_(w12[0]), "<i>عَيۡ</i>نٞ", i_(w12[2])], 3.45, 4.22) + fo(w12, [i_(w12[0]), i_(w12[1]), "جَ<i>ارِيَةٞ</i>"], 4.22, 5.0), (3.45, 4.22))
-    V7 = L.verse(w7, 75, EX, 400, r7, .12, [(.15, 1.02), (1.03, 3.08), (3.09, 4.78)], fo(w7, [i_(w7[0]), i_(w7[1]), "<i>ٱ</i>ن<i>كَدَرَتۡ</i>"], 3.12, 3.82) + fo(w7, [i_(w7[0]), i_(w7[1]), "<i>ٱن</i>كَ<i>دَرَتۡ</i>"], 3.84, 4.6))
+    V7 = L.verse(w7, 110, EX, 400, r7, .32, [(.42, 2.48), (2.60, 5.12)], fo(w7, ["<i>كِرَا</i>مٗا", i_(w7[1])], 1.73, 2.46) + fo(w7, [i_(w7[0]), "كَٰ<i>تِبِينَ</i>"], 2.60, 3.4), (1.73, 2.46))
     for n_, v_, a_, b_ in (("v3", V3, at("s03b", "سُورَةِ") - .4, c["s04"] - .1), ("v12", V12, at("s12", "مِنْ") - .3, c["s07"] - .1), ("v7", V7, at("s07b", "سُورَةِ") - .4, c["s08"] - .1)): d_ = dot(n_, EX, 400); C += [(a_, 1.3, pl(v_), d_), (b_, .9, None, d_)]
     L.verses[0] = (V9, r9, V9.end + 1.2)
     B += [(c["s09"] + .1, 1.6, None, dot("q9", 694, 700))]; M += [(c["s09"] + .4, 2., pl(L.stars([(694, 700, 30)]))), (at("s09", "سُورَةِ") - .5, 1.5, pl(V9)), (V9_end, 1.5, pl(V10)), (c["s11"] + .5, 1.8, pl(tx("فِي أَيِّ كَلِمَةٍ تُفَخَّمُ الْغُنَّةُ<q>؟</q>", 104, 960, 112)))]
@@ -247,7 +247,7 @@ def setup(E):
         if c["s02"] < t <= c["s08"] + 2.5:
             fx, fy = fanxy(); A = (fx - 60, fy + 30)
             threads(out, t, A, (sx + 190, sy - 90), win(t, g2 - .2, at("s03", "فِي") - .6, .4, .4), ez((t - g2 + .2) / 1.4), thick=5); threads(out, t, A, (sx + 190, sy - 90), win(t, g3 - 1.2, c["s03b"] - .1, .4, .3), ez((t - g3 + 1.2) / 1.4), thick=5)
-            for ra, rb in ((r3 + 3.16, r3 + 3.94), (r12 + 3.0, r12 + 3.77), (r7 + 3.0, r7 + 3.7)): threads(out, t, A, (540, 330), win(t, ra, rb + .5, .3, .5), ez((t - ra) / .8), thick=5)   # the ghunna, just as long as he holds it
+            for ra, rb in ((r3 + 3.97, r3 + 4.78), (r12 + 3.0, r12 + 3.77), (r7 + 1.41, r7 + 2.14)): threads(out, t, A, (540, 330), win(t, ra, rb + .5, .3, .5), ez((t - ra) / .8), thick=5)   # the ghunna, just as long as he holds it
             threads(out, t, (1790, 178), (1500, 178), win(t, at("s03", "وَالْغُنَّةُ") - .5, at("s03", "فَيُعْدَمُ") - .5, .4, .4), ez((t - at("s03", "وَالْغُنَّةُ") + .5) / 1.))
             k6 = win(t, h6 + .9, c["s12"] - .1, .4, .4); threads(out, t, A, (620, 230), k6, ez((t - h6 - .9) / 1.)); threads(out, t, (A[0] + 10, A[1] + 90), (665, 470), k6, ez((t - h6 - .9) / 1.2), wide=26)
             tn, tm = at("s07", "غُنَّةٍ"), at("s07", "وَصُوَيْتٍ"); threads(out, t, A, (540, 330), win(t, tn - .3, c["s07b"] - .1, .4, .3), ez((t - tn + .3) / 1.4)); mx, my = opxy(); breath(out, t, (mx - 190, my + 40), (570, 510), win(t, tm - .2, at("s07", "إِلَّا") - .1, .4, .3), ez((t - tm + .2) / 1.1))
@@ -270,8 +270,8 @@ def setup(E):
             for j in range(3): xx = 850 - ext * u; yy = KY[1] + (j - 1) * 13 * (1 - .3 * u) + 7 * np.sin(u * 5 - t * 3.2 + j * .9); cv2.fillPoly(fg, [ribbon((xx, yy), 5.5 * np.sin(np.pi * np.clip(u, .03, .97)) ** .5 + .3)], tuple(float(v) for v in CORAL) + (1.,), cv2.LINE_AA, 3)
         # the mark of the sukoon falls off the noon; the shadda comes near the next letter and does not stay
         if c["s13"] + 2.2 < t < t3 - .4: a_, x_, y_ = mark("نۡ", 420, 1120, 300); u = cl((t - t1 + .1) / .8); y_ += (930 - y_) * u * u; k_ = win(t, c["s13"] + 2.2, t3 - .9, .4, .5); q_ = ez((t - t1) / .5); E.put(fg, np.dstack([a_[..., None] * (GOLD * (1 - q_) + CREAM * q_) * k_, a_ * k_]), x_ - 150 * u, y_)
-        # 92:3, 94:7, 81:2: the noon and the next letter are one body, the arc of the engine (centre to centre, 34 px) becomes a "V": here from the edge of one to the edge of the other, less deep
-        for V in (V10, V3, V7):
+        # 92:3, 17:33: the noon and the next letter are one body, the arc of the engine (centre to centre, 34 px) becomes a "V": here from the edge of one to the edge of the other, less deep
+        for V in (V10, V3):
             (ia, q0, q1), (ib, *_) = V.fc[:2]
             if not q0 < t < V.end + .5: continue
             m = V.parts()[1]; L0 = V.x - m["w"] / 2; x0, x1 = (L0 + np.where(E.tp(i)[0].max(0) > .4)[0][k] / 2 for i, k in ((ia, -1), (ib, 0))); o = 1 - ez((t - V.end) / .45); p = np.linspace(0, ez((t - q0) / (q1 - q0)), 60); xx = x0 + 6 + (x1 - x0 - 12) * p; yy = V.ink() + 54 + 34 * np.sin(p * np.pi) ** .8; col = tuple(float(v) * o for v in MINT) + (o,)
