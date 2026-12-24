@@ -1,0 +1,82 @@
+# What we have learned (all the chats together)
+
+One place for what the owner decided and what the sessions found out, whichever chat it was said in. **Read it before working on a lesson.**
+Who keeps it: the coordinator, on the branch `lessons`, in the same commit as the work. Every lesson session writes its findings in its own `NOTES.md` and sends the
+coordinator a message; what holds for more than one lesson comes here. Story rules: `STORY-RULES.md`. Signs: `SIGNS.md`. Decisions with date: `docs/flutter/DECISIONS.md`.
+
+## 1. What the owner wants (said by the owner)
+| Subject | Decision | From |
+|---|---|---|
+| Order | intro, then U0.L1, then the others as in the plan; what has been started is finished too | 23 Dec |
+| The book | it is our strong point: every lesson is checked against its chapter (`curriculum/sources/`) | 23 Dec |
+| What the owner receives | whole videos only, 25 frames a second, with all the sound; stills for the story before | 23 Dec |
+| Lessons | never the same as each other: the same colours, signs, moon and shaykh, a different action, object and way | 22 Dec |
+| Letters and writing | always flat, never 3D, in the colours of the place | 23 Dec |
+| Faces, organs | must be right, not only pretty (the head of U5.L1 was drawn again) | 23 Dec |
+| Map of islands | the units are islands; camera from above, about 60 degrees; 3-4 s of map at the start of **every** lesson, the light arrives on the island of its unit | 23 Dec |
+| Something alive | on every island a small movement, on the word that is said | 24 Dec, intro |
+| Logo | the real one of the app (`app_flutter/assets/ui/splash/emblem.webp`) | 24 Dec, intro |
+| Things that change | they really flow into the new thing (`U0.L0-intro/morph.py`); never vanish and come back | 24 Dec, intro |
+| Voice | Orus of `gemini-2.5-pro-preview-tts` for everything: "piu' autentica, con un po' di rumore"; one timbre in a lesson; what is heard and what is shown go together | 24 Dec |
+| **Recitation** | **starts from the beginning of the aya**, and is shown whole; never in the middle of a word or of a phrase | 24 Dec, intro |
+| Recitation, end | goes on to a real pause of the reciter; the words on screen do not change (exception decided for 18:2 in U5.L5) | 23 Dec |
+| Sounds | few bells and soft; birds are heard; nature first | 24 Dec, intro |
+| Examples | one right after each rule, recited by al-Husary | 24 Dec, U5.L2 |
+| Tanwin | always with its three signs | 24 Dec, U5.L2 |
+| Ikhfa in the introduction of the rules | «باقي الحروف», not "fifteen letters" | 24 Dec, U5.L2 |
+| Two flames under the letters of izhar | not the best sign: the owner is choosing another one | 24 Dec, U5.L3 |
+| History | concrete: who, where, when, on the real map (`U0.L1-al-quran/land.py`), with its source; what is disputed is not said | 24 Dec, U0.L1 |
+| Moon reflected in the water, cut by the ripples | liked, stays in the intro | 24 Dec, intro |
+| End of the intro | on «hayya nabda'» the traveller goes up the path, on «bismillah» the door opens and he goes in | 24 Dec, intro |
+| Holy persons | nobody is drawn or stood for: light, empty roads, camels without rider | standing |
+| Arabic | no «!»; Qur'an text only from quran.com; «الإِقْلَابُ», never «القلب» | standing |
+
+## 2. Recitation: how to cut it
+- Listen to where the aya begins and start there. If the aya is long, start at a real pause of the reciter (silence of about .4 s or more on the energy), never at the first word shown if he is in the middle of a breath.
+- Whisper alone is wrong by up to .8 s on recitation. Take the word limits from the energy of the sound (steps of .05 s), then **transcribe the cut alone**: in the intro the old cut gave «تل القرآن» instead of «ورتل القرآن», and nobody had checked.
+- A doubled letter has a silence inside the word (the ت of «رَتِّلِ»: .35 s): that silence is not the limit of a word.
+- An example in which he does not stop: look for another aya with the same words and a real pause (U5.L2: 5:43 in place of 2:27).
+- Check the **end** too: it goes on until the sound is about 30 dB under its loudest; whisper closes the last word too early (U5.L7: .3 s of the final ta of 81:2 were missing).
+- Choosing an example: look first for a **short aya** that holds the rule (it is recited and shown whole, and the rule of the beginning is kept by itself), and first of all in the book (U5.L3, U5.L7).
+- The limits of a ghunna are read on the spectrogram: in the doubled noon and meem the harmonics stay straight and even and the band of the vowel goes out; whisper does not give them (U5.L1).
+
+## 3. Voice (Google)
+- `tools/tts_whole.py script.json --model=gemini-2.5-pro-preview-tts --parts=2`: whole lesson in 2 requests. Limit: **50 requests a day for the whole key**, open again at 08:00 UTC; every session draws from the same 50, so the coordinator gives the turns.
+- There is also a monthly cap on the money, which only the owner can raise. The message 429 says which of the two it is.
+- 3.1 flash: sometimes refuses an ordinary lesson (SAFETY), and its د is heard as ض. Not used.
+- After every voice: each piece transcribed alone and compared with the text; light cleaning, the same for all (`afftdn=nr=8:nf=-45`).
+- `faster_whisper` wants the sound as an array (decoded with ffmpeg), not the path of the file.
+- `align.py` can skip words that are repeated: compare the number of words with the text; transcribing that piece alone finds them (U5.L1).
+
+## 4. Sounds
+- `engine/audio/birds.wav` (45 s, loops) and `bird.wav`: National Park Service, Yellowstone sound library, public domain ("credit the National Park Service where appropriate"), cleaned.
+- `kit.finish` puts night, birds and water, and thins the bells. Changing sounds does **not** need the pictures again: only `assemble`.
+- Beds that follow each other must overlap by about .1 s, or a hole is heard.
+- `silencedetect` wants `d=0.5`: with `.5` it stops with an error that, if the output is filtered, looks like "no silence". The same for `afade=d=`.
+
+## 5. Text on screen
+- Font `hafs.woff2` wants the spelling of `quran.py screen`; other spellings draw a small meem or a rosette. It has no Arabic comma and no plain digits: `<q>،</q>`, `<q>٣</q>`.
+- A sentence is drawn whole, on one baseline, and its words are lit one by one. To know which ink belongs to which word: draw every word in a colour of its own (`U0.L0-intro/film.py`, `WS`).
+- Nothing near a word may look like a sign: stars, petals, white lights are kept away. Rings of water too.
+- A white figure on a bright light is lost: make the light amber.
+- A letter that passes behind a thing slides whole and the thing is drawn again over it; a morph would say that it became another letter (U5.L7).
+- An arc between two joined letters goes from edge to edge, not from centre to centre: it would be a V (U5.L7).
+- A sign goes out when the voice says «إلا» (the exception), or it stays lit on the wrong letter (U5.L7).
+- `Track` with a source track: if the source is changing at that second the old text flashes back; an empty source stops the program, and inside a `Pool` it hangs without an error: check all the keys at the start (U5.L7).
+- A sign under the letters should not be an object (flames, drops): the owner finds them not suited (U5.L3).
+- What enters from outside must really start outside the screen: the Mushaf came up from a point already visible and jumped (U5.L3).
+- Letters that join: first bring one onto the other, then change them; changed from far away they stretch and cross (U5.L1).
+- Texts and drawings that do not belong to the place leave **before** the camera moves, or the trees pass in front of them; `check_gaps` does not see it (U5.L1).
+- `L.quiet` at .4-.5 is seen as a dark box: .2-.32 and wider (U5.L1).
+
+## 6. Checks before the owner sees a video
+Number of frames; no jump between two frames (compare each with the one before: things that appear in one frame are flashes); no silence; peak under -1.5 dB; one frame a second looked at; `check_gaps.py` every .5 s; every camera move in strips.
+
+## 7. Limits of the engine still open
+In `docs/flutter/BACKLOG.md`. New places drawn by the lessons and worth taking into the engine: threads along any line (U5.L4 `threads`, U5.L1 `fountain.threads`), a letter that is carried (U5.L1 `Mov`), an item fixed to a place (U5.L5 `On`), ink that flows (`morph.py`), the real map (`land.py`), scenery behind the shaykh (every lesson wraps `world.background`).
+
+## 8. Working with several sessions
+- One lesson, one session, one branch `lesson/<code>-<slug>`, one folder; only the coordinator touches the common folders. Because of that all branches merge without conflicts: **the coordinator merges them into `lessons` often**, not only at the end.
+- The owner talks in any of the chats: corrections given there reach the coordinator by message and are written here.
+- Videos are never in git; `lessons/U5.L6-al-iqlab/video/` is the only exception.
+- Long commands: in the background, in parts, never a waiting loop that looks for its own name. Push after every step: the machine is temporary.

@@ -47,3 +47,5 @@ The owner asked: the logo that is born must be **the logo of the app**; the firs
 `sheet.py [columns]` = one page of the stills. Length 97 s, about 35 min of work on 4 cores.
 
 **2026-12-24:** version 2 rendered whole (103.2 s, 25 fps, voice A) and sent to the owner; waiting for the owner's judgement. Checked: no jump, no silence, peak -2 dB, one frame per second seen. `film.py assemble` writes only `out/full.mp4`; `out/final.mp4` comes from the last line of `film.sh`.
+
+**2026-12-24, version 3 (sent to the owner):** the verse on one baseline, still for a second after the recitation, then it flows into the logo (`morph.py`); two soft bells instead of 23, real birds (National Park Service, public domain); on «hayya nabda'» the traveller walks up the path, on «bismillah» the door of the mosque opens and he goes in. The moon reflected in the water stays (owner likes it). Only some parts again: `part.sh 0 1 2`.
