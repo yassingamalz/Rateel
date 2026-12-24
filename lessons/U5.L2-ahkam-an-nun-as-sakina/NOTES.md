@@ -126,3 +126,26 @@ Story approved by the owner; open questions = the advised answers.
 
 State: movement done with **estimated** times for s10-s13 (`align.json`; the sound files of these four steps are still the old ones: do not render before the new voice). Then, when the coordinator says so: whole voice again with one model (`tools/tts_whole.py`), `align.py`, `align_fix.py`, look at the movement again, `render.sh`.
 - **2026-12-24, morning**: map of the islands at the beginning (3.7 s, island 5, its light becomes the moon); sounds of things (steps on the path, lanterns, leaves, drop, page), none over the recitation. New voice, whole lesson, one model (three files: s01-s10, s11-s14, s15-s17), every piece compared with the text; loudness -17.5…-20.3 LUFS and pitch 128-165 Hz alike in all. All times are real.
+
+## Paused by the owner, 2026-12-24 (new painted assets to be confirmed first)
+Voice, code and times are complete. The render was stopped at 12 parts of 32 (clips/c0-c11 whole, c12-c15 cut short); no whole video with the corrections exists. `out/final.mp4` is the OLD one, before the corrections. No new render or voice until the coordinator writes.
+
+### Things drawn by code in this lesson (not from the painted sheets)
+| Object | Step | What must move |
+|---|---|---|
+| Crossroads: round stone square with ring, octagonal tile and star | s08-s13, s15-s17 | ring, tile, star and edge fade when a phrase stands in the square; slides with the camera |
+| Four winding stone roads from the square to the crest | s08-s13, s15-s17 | each lights up from the square to its end (gold; coral in the mistake) and goes out: base and lit version, one per road |
+| Fifth road, by which the noon arrives | s08-s13, s15-s17 | only the camera |
+| Lantern posts with hook, four at the crossroads (the lantern is painted, from `hall`) | s08-s13, s15-s17 | the lantern swings a little, off / lit / coral; the post is still |
+| The same posts, larger, in the lane | s14 | the same; three light up on the word of the reciter and breathe |
+| Lane: ground and road seen from the side | s14 | only the camera; pools of light under the lit lanterns |
+| Large answer lanterns (dome, glass, base, post) | s06, s15 | rise; the right one turns mint, the others go dim; in s15 they grow out of the small lanterns; the text stands on the glass, which must stay plain and dark |
+| Wooden jetty under the shaykh | s07 | enters and leaves with the camera |
+| Far bank and crest: flat bands of ground (trees and pavilions on them are painted) | s01-s07, s17; s08-s13, s15-s17 | only the camera |
+| Water: colour, reflection, thin lines, rings round the lantern posts | s01-s07, s17 | reflection and lines tremble all the time: better left to code |
+| Leaves over the hidden noon (the bush is painted) | s13 | light up and tremble a little |
+| Empty place beside the noon (gold oval) | s09 | breathes, goes out when the letter comes |
+| Moon and star; stars of the shaykh's page; rosettes of the summary | s01, s17; s07, s14; s17 | they become letters, or are born from them: must stay shapes of code |
+| Signs: ghunna threads, thread of the voice, underline of the reciter, spark, timer of the quizzes | s12-s15; s02; s07, s10-s14; s14; s06, s15 | they follow the sound: must stay code |
+
+Clouds, hills, sky and foreground come from the engine, common to all the lessons.
