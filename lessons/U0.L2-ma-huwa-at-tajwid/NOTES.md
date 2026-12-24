@@ -1,0 +1,28 @@
+# U0.L2 «مَا هُوَ عِلْمُ التَّجْوِيدِ؟»: story (proposed 2026-12-24, waits for the owner)
+Source: the book, chapter 2, pp. 36-39 and 52 (`curriculum/sources/02-ilm-al-tajwid.md`); steps and words: `curriculum/content/U0.L2.json`. Ideas asked to ChatGPT (the stone already holds the perfect letter; the model first, then the learner; the risks), the string of beads and the case are ours.
+
+**In one sentence:** tajweed means making better: giving every letter its right sound, easily and without strain, at any speed.
+**As one physical action:** a stone is polished: the letter jeem is perfect inside from the beginning, the hand takes away only what covered it.
+**Picture to remember:** the clear emerald with the golden jeem on the bench, under the moon.
+**Place:** a jeweller's workshop in the city at night (U0 = the city). **Object of the lesson:** the stone. It is the same bench as the small island of this lesson.
+
+| Step | Book | Heard → seen |
+|---|---|---|
+| s01 | | from the moon in the window to the rough stone on the bench |
+| s02 | p. 36 | جوّد: the cloth passes; حسّن: behind it the stone is clear, the jeem is seen |
+| s03 | p. 36 | مخارجها: one point of gold lights up inside the stone; صفاتها: its facets light up; وما ينشأ عنها: a second stone comes near, a new light is born between the two |
+| s04 | p. 39 | the point / the facets that stay when it is alone / the light that is there only with a neighbour |
+| s05 | p. 39 | five pairs: two twins become one light (idgham); lam with sun and with moon; the drop (meem); noon with changing neighbours; the bar, long and short light (madd, qasr) |
+| s06 | | quiz: three plaques; the right one: cloudy → clear |
+| s07 | pp. 37-38 | المتلقى من فم المحسن: the model stone on its stand gives a pulse of light, the learner's stone answers, first uneven, then with every repetition nearer, at last the same |
+| s08 | pp. 37-38 | four wrong ways, coral, each put right at once: cloth squeezed (chewing), cloth hollowed, light that trembles, rings that never end (buzzing) |
+| s09 | pp. 37-38 | one easy stroke, one soft light |
+| s10 | | al-Husary, al-Fatiha 2; the hall |
+| s11 | p. 52 | the same string of beads three times: the light goes slowly, in the middle, fast; every bead always lights up by itself: slow is not stretched, fast merges nothing |
+| s12 | p. 52 | الترتيل: the three strings lie in one case; at the star (the stop) the light rests on all three |
+| s13, s14 | | quiz: plaques with the strings |
+| s15 | | four stars, the moon in the clear stone |
+
+False meanings to avoid: the Qur'an is not made better, only our reading: the letter never changes; no glitter or ornament added; the facets stay, the light between two stones comes and goes; the ghunna is not wrong, only its excess; fast is not careless; the model always comes first. Nobody is drawn: Ibn al-Jazari is only named; no hands.
+New signs proposed: clear stone = letter well said; string of beads = the letters of a reading, star = the stop.
+Painted objects: `engine/img/l2_*.png` (`tools/u0l2.list`).
