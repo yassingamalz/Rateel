@@ -148,7 +148,7 @@ def setup(E):
     bx, by = L.shaykh("shore", 330, 730, 520, flip=True, page=(x7 + 1.6, c["s08"])); I = lambda s: f"<i>{s}</i>"
     w7 = ["فَمَن", "يَعۡمَلۡ", "مِثۡقَالَ", "ذَرَّةٍ", "خَيۡرٗا", "يَرَهُۥ"]; hide = lambda ws, on: " ".join(f"<w>{on.get(i, I(w))}</w>" for i, w in enumerate(ws)); seg7 = [(.85, 1.75), (1.75, 3.55), (3.55, 5.38), (5.38, 7.2), (7.2, 8.95), (8.95, 10.15)]
     V7 = L.verse(w7, 130, 1235, 400, r7, .80, seg7, [(hide(w7, {0: I("فَمَ") + "ن"}), 1.35, 2.3), (hide(w7, {1: "يَ" + I("عْمَلْ")}), 1.35, 2.3), (hide(w7, {4: I("خَيْ") + "رٗا"}), 8.5, 9.5), (hide(w7, {5: "يَ" + I("رَهُۥ")}), 8.5, 9.5)], (1.35, 2.2))
-    M += [(x7 + .6, 1.8, pl(L.stars([(bx, by, 26)])), BB), (at("s07", "الزَّلْزَلَةِ") - .4, 1.6, pl(V7))]; B.append((x7 + .7, 1.8, None, MM)); keep(x7, c["s08"], 740, 300, 1860, 560)
+    M += [(x7 - .15, .95, None, BB), (x7 + .85, 1.6, pl(L.stars([(bx, by, 26)])), BB), (at("s07", "الزَّلْزَلَةِ") - .4, 1.6, pl(V7))]; B.append((x7 + .95, 1.6, None, MM)); keep(x7, c["s08"], 740, 300, 1860, 560)
     w8 = ["وَمَا", "لَكُم", "مِّن", "دُونِ", "ٱللَّهِ", "مِن", "وَلِيّٖ", "وَلَا", "نَصِيرٍ"]; seg8 = [(13.85, 14.88), (14.88, 16.), (16., 17.6), (17.6, 18.4), (18.4, 20.03), (20.03, 20.7), (20.7, 22.75), (22.75, 24.33), (24.33, 26.2)]; x8, x9 = c["s08"], c["s09"]; sg = 20.25   # from the spectrogram: the ghunna of noon + waw sounds from 20.25 to 21.1 of the file
     V8 = L.verse(w8, 134, 960, 420, r8, 13.80, seg8, [(hide(w8, {5: I("مِ") + "ن"}), sg, sg + 1.15), (hide(w8, {6: "وَ" + I("لِيّٖ")}), sg, sg + 1.15)], (sg, sg + .85)); M.append((at("s08", "وَهٰذِهِ") - .3, 1.6, pl(V8))); keep(x8, x9, 200, 300, 1720, 600)
     def s08(out, fg, t):
@@ -227,10 +227,10 @@ def setup(E):
     while t0 < L.t - 1: d = min(40., L.t - .2 - t0); L.AU.append((t0, "audio/water.wav", "0.4", (0, d + .12))); t0 += d
     L.sound(hit, "drop", "0.9"); L.sound(hit + .2, "flow", "0.6")
     for t0 in (one - .1, go): L.sound(t0, "flow", "0.9")                        # the body of the noon goes in
-    for t0 in (m_ - .8, at("s05", "الإِدْغَامِ") - .3, at("s12", "الْوَاوِ") - .5, *T4): L.sound(t0, "drop", "0.3")   # a letter comes up on the water
+    for t0 in (m_ - .8, at("s05", "الإِدْغَامِ") - .3, at("s12", "الْوَاوِ") - .5, T4[0]): L.sound(t0, "drop", "0.22")   # a letter comes up on the water
     L.sound(stay, "drop", "0.6"); L.sound(at("s06", "انْقَطَعَتِ"), "drop", "0.3"); L.sound(sk, "drop", "0.3"); L.sound(best, "flow", "0.5"); L.sound(fx + .3, "flow", "0.6")   # the gold opens; the ghunna stops; the sukoon leaves; the longest brook
     fin = L.finish
-    def finish(*a, **k):   # the pieces of the night (40 s each) lie .12 s one over the other: no dip where they meet
-        o = list(fin(*a, **k)); o[5] = [(t, f, v, (q[0], q[1] + .12)) if f == "audio/night.wav" and q else (t, f, v, q) for t, f, v, q in o[5]]; return tuple(o)
+    def finish(*a, **k):   # the pieces of the night and of the birds lie .12 s one over the other: no dip where they meet
+        o = list(fin(*a, **k)); o[5] = [(t, f, v, (q[0], q[1] + .12)) if f in ("audio/night.wav", "audio/birds.wav") and q else (t, f, v, q) for t, f, v, q in o[5]]; return tuple(o)
     L.finish = finish
     L.behind.append(V.strokes); return L

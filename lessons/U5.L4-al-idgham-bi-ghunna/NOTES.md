@@ -150,3 +150,9 @@ The owner approved the story on 2026-12-23. The owner's answers, passed on by th
 - Four requests used (the most allowed). Second half (s10 to s16, 9 pieces, 110.8 s): made, in `audio/flash31/` with its `align.json` (s01-s09 there are draft times). First half (s01 to s09): **refused three times out of three**, no audio, `finishReason: SAFETY`, "The audio stream could not be completed... modify your input text slightly". The text is an ordinary lesson; the cause is not known.
 - The pieces in `audio/` and the main `align.json` are still the old ones (8 pro, 3 flash). The two sets are not mixed: one timbre in a lesson.
 - **To hear before using 3.1:** in the same 6 texts whisper writes the word of the rule with ض («إضغام», «تضغم») every time for 3.1, and with د in 4 texts of 6 for pro. It may be only the spelling of whisper, or a د said too heavy. s16: whisper also writes «تظهر النوم» for «تُظْهَرُ النُّونُ» with 3.1, not with pro.
+
+## 2026-12-24: whole video
+- Voice: all 18 pieces with gemini 2.5 pro (Orus), 2 requests in all (`tts_whole.py`, 2 parts). The owner chose pro for all the lessons. Real times in `align.json`; one word that whisper invented at the end of s16 («شكرا», .08 s) taken out. The flash 3.1 pieces are deleted (they stay in the history).
+- Video 261.08 s (4:21), 1920x1080, 25 a second, 6527 frames. Peak -1.9 dB. Where nobody speaks the place is at about -34 to -37 dB, voice and recitation at about -17. Three bells in all (two right answers, one near the end); fewer and softer drops; birds and softer bell from the engine.
+- One frame a second of the final file looked at (`review/1-5.jpg`); fix after it: at 72.9 s «فَمَن يَعْمَلْ» vanished in one frame, now it flows into the gold word. No jump between frames left; `check_gaps.py` .5 s: 0.
+- Measured, not heard: the owner judges voice, «فَتُظْهَرُ» in s12 and the balance of the sounds. The opening map is not in it: the coordinator adds it later.
