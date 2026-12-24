@@ -145,3 +145,8 @@ The owner approved the story on 2026-12-23. The owner's answers, passed on by th
 - The night sounds overlap by .12 s.
 - **Voice: stopped.** `tts_whole.py` (gemini 3.1 flash, 2 parts), first request: 429, "project has exceeded its monthly spending cap" (not the daily limit). Only the owner of the key can raise the cap. No voice made, not tried again.
 - To go on: delete `align.json` and `audio/orus-*.wav`, then `tts_whole.py script.json --model=gemini-3.1-flash-tts-preview --parts=2`, `run.py text`, look, `check_gaps.py`, `render.sh`.
+
+## 2026-12-24: whole voice with gemini 3.1 flash, half made
+- Four requests used (the most allowed). Second half (s10 to s16, 9 pieces, 110.8 s): made, in `audio/flash31/` with its `align.json` (s01-s09 there are draft times). First half (s01 to s09): **refused three times out of three**, no audio, `finishReason: SAFETY`, "The audio stream could not be completed... modify your input text slightly". The text is an ordinary lesson; the cause is not known.
+- The pieces in `audio/` and the main `align.json` are still the old ones (8 pro, 3 flash). The two sets are not mixed: one timbre in a lesson.
+- **To hear before using 3.1:** in the same 6 texts whisper writes the word of the rule with ض («إضغام», «تضغم») every time for 3.1, and with د in 4 texts of 6 for pro. It may be only the spelling of whisper, or a د said too heavy. s16: whisper also writes «تظهر النوم» for «تُظْهَرُ النُّونُ» with 3.1, not with pro.
