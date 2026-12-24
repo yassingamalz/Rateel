@@ -670,3 +670,5 @@ Newest entries at the bottom. Status: ✅ decided by the owner · 🟡 proposed,
 | 2026-12-24 | Intro: the painted elements are "much better than the old ones"; the whole intro is made again with them (`lessons/engine/painted.py`), after correcting every wrong place or overlap (`lessons/tools/places.py`). Nothing goes on Drive until this version is confirmed | ✅ (owner) |
 | 2026-12-24 | All the lessons that use objects drawn by code are paused. The owner confirms the painted objects lesson by lesson, in the order of the course, before each video is made again | ✅ (owner) |
 | 2026-12-24 | U0.L1: all the painted objects confirmed (`lessons/engine/img/l1_*.png`); the video is made again with them, with special care for the movement | ✅ (owner) |
+| 2026-12-24 | Intro v7 (painted objects) confirmed, to go on Drive. The paths on its islands stay as they are | ✅ (owner) |
+| 2026-12-24 | From the next videos on, the paths on the islands and islets must be joined properly, as an engineer would do it: one continuous way from the stones on the sea to the door, no loose ends, nothing that flickers (`lessons/LEARNED.md`) | ✅ (owner) |

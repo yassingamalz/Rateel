@@ -116,3 +116,9 @@ In `docs/flutter/BACKLOG.md`. New places drawn by the lessons and worth taking i
 - `render.sh`: a failed part stops it before the assembling: look for Traceback in the log.
 - The picture changes more on every second frame because of the grain (12 a second): blur before measuring jumps.
 - Under 50 MB: two passes at 975k from `out/full.mp4`.
+
+## Paths on the islands: joined like a real road (owner, 2026-12-24, after the intro v7; for every later video)
+- One continuous way: last stone on the sea → landing on the shore → path → door, gate or next shore. The first and last point of each piece are the same point as the neighbour's, with the same direction and nearly the same width. No loose end on the lawn, no path that stops before a door, a side path starts from the main one with a real fork.
+- The path is painted once on the ground of the island, never drawn again at each frame; only the light runs on it, as a smooth mask along its length. Nothing on it may flicker or tremble when the camera moves (place at fractions of a pixel).
+- Measured, not judged by eye: distance between the joints under 3 px, change of direction under 15 degrees; then a strip of neighbouring frames while the camera moves.
+- Google Drive through the connector takes files up to about 7 MB: a whole video is put there by the owner.
