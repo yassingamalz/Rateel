@@ -120,7 +120,7 @@ Story approved by the owner; open questions = the advised answers.
 
 ## Corrections asked by the owner (2026-12-24, after the first whole video; they like it a lot)
 1. **An example right after each rule**: «نَحْوُ قَوْلِهِ تَعَالَى» in the voice, then al-Husary: وَيَرۡزُقۡهُ مِنۡ حَيۡثُ لَا يَحۡتَسِبُ (65:3), وَقَدۡ ءَاتَيۡنَٰكَ مِن لَّدُنَّا ذِكۡرٗا (20:99), يُحَرِّفُونَ ٱلۡكَلِمَ مِنۢ بَعۡدِ مَوَاضِعِهِۦ (5:41), وَسۡـَٔلُواْ ٱللَّهَ مِن فَضۡلِهِۦٓ (4:32). Text of `quran.py screen`. The phrase comes down from the letters of the rule to the square; the noon and the letter shine when they are heard, the letters over the path answer; then it goes back to being the noon that waits. The square loses its ornaments and the ends of the lit paths fade while a phrase is there.
-   **Rule of the owner (intro, 2026-12-24)**: from the beginning of the aya or from a real pause, to a real pause, all of it written. So 27:8 is now whole, in two lines of 114 (130 does not fit). Each cut was transcribed alone: right, and silence before each start.
+   **Rule of the owner (corrected 2026-12-24)**: only the words that are needed, from the very first letter of the first word shown, more than a second of quiet before, to a real pause. 27:8 stays as approved, from «أَنۢ بُورِكَ» on one line, cut at 6.92 s where the hamza closes; the four examples begin at a real pause and are written whole. Each cut was transcribed alone.
 2. **ikhfa**: «وَعِنْدَ بَاقِي الْحُرُوفِ» (the other letters) in place of «fifteen letters»; the fifteen are still seen in the sky.
 3. **The tanween with its three signs** (ـً ـٍ ـٌ) at the title, at «what is the tanween», and beside the noon at the crossroads.
 

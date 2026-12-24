@@ -26,8 +26,8 @@ def setup(E):
     def rest(x, y, w, h): return y <= 1.66
     def word(html, size, x, y, pick): i = L.job(html, size); return [E.Tx(i, x, y, CREAM), Part(i, size, pick, x, y, GOLD)]
     # ------------------------------------------------------------ the clock
-    O7, O14 = 25.86, .48   # where the recitation starts inside the two files; the times of the words below were read on their spectrum
-    L.nar("s01", 1.6, 3.4); L.nar("s02", .5, 1.6); L.nar("s03", .7, 1.3); L.nar("s04", .8, 1.8); L.nar("s05", .8, 1.5); a6, b6 = L.quiz("s06", 1.8); L.nar("s07", 1.6, .6); L.recite("s07", "002256", O7, 30.2, 1.2)
+    O7, O14 = 25.86, 6.95   # where the recitation starts inside the two files; the times of the words below were read on their spectrum (the hamza of 27:8 closes at 6.91). Before each one more than a second of quiet
+    L.nar("s01", 1.6, 3.4); L.nar("s02", .5, 1.6); L.nar("s03", .7, 1.3); L.nar("s04", .8, 1.8); L.nar("s05", .8, 1.5); a6, b6 = L.quiz("s06", 1.8); L.nar("s07", 1.6, 1.2); L.recite("s07", "002256", O7, 30.2, 1.2)
     L.nar("s08", 1.9, .9); L.nar("s09", .5, 1.3); 
     # after each rule its example, in the reciter's voice, from the beginning of the aya or from a real pause to a real pause; all that is recited is written.
     # file, from - to, words with their start (each ends where the next begins), end of the last, which two words hold the rule, their letters that shine, when
@@ -35,8 +35,8 @@ def setup(E):
           ("s11", "020099", 11.58, 18.90, [("وَقَدۡ", 11.62), ("ءَاتَيۡنَٰكَ", 12.56), ("مِن", 14.93), ("لَّدُنَّا", 15.20), ("ذِكۡرٗا", 17.39)], 18.62, 2, ("<i>مِ</i>ن", "لَّ<i>دُنَّا</i>"), (15.15, 15.90)),
           ("s12", "005041", 39.43, 45.25, [("يُحَرِّفُونَ", 39.45), ("ٱلۡكَلِمَ", 40.81), ("مِنۢ", 41.78), ("بَعۡدِ", 42.81), ("مَوَاضِعِهِۦ", 43.55)], 44.95, 2, ("<i>مِ</i>نۢ", "بَ<i>عۡدِ</i>"), (42.05, 43.10)),
           ("s13", "004032", 23.05, 26.85, [("وَسۡـَٔلُواْ", 23.10), ("ٱللَّهَ", 23.99), ("مِن", 24.84), ("فَضۡلِهِۦٓ", 25.83)], 26.55, 2, ("<i>مِ</i>ن", "فَ<i>ضۡلِهِۦٓ</i>"), (25.10, 26.05))]
-    for (s_, f, a, b, *_), lead in zip(EX, (.5, .6, .6, .6)): L.nar(s_, lead, .35); L.recite(s_, f, a, b, 1.5)
-    L.nar("s14", 1.7, .6); L.recite("s14", "027008", O14, 23.6, .9)
+    for (s_, f, a, b, *_), lead in zip(EX, (.5, .6, .6, .6)): L.nar(s_, lead, 1.1); L.recite(s_, f, a, b, 1.5)
+    L.nar("s14", 1.7, 1.3); L.recite("s14", "027008", O14, 23.6, .9)
     a15, b15 = L.quiz("s15", 2.6); L.nar("s16", 1.1, 2.2); L.nar("s17", .6, 5.)
     c7, c8, c14, c15 = S["s07"] - .1, S["s08"] - .1, S["s14"] - .1, S["s15"] - .1; mo = at("s17", "بَارَكَ") - .3
     # ------------------------------------------------------------ the way: lake, crossroads, lane, crossroads, lake
@@ -125,12 +125,9 @@ def setup(E):
     # what stays over the paths while the noon goes on: the same texts at the same points
     L.label("c0n", NUN, SP); L.label("c0l", "ح", SP); L.label("c1", "لّ", SP); L.label("c2n", "م", SP); L.label("c2l", "ب", SP); L.label("c3l", "ف", SP); L.label("c1l", "ل", SP)
     # ------------------------------------------------------------ s14: the lane of the lanterns, the verse with three noons
-    LX = (1770, 1430, 1090, 750); L.shaykh("garden2", 318, 704 + CY * .85, 500, flip=True, page=(c14 + 1.7, c15)); w0 = ["فَلَمَّا", "جَآءَهَا", "نُودِيَ"]; g0 = [(.50, 2.68), (2.69, 5.40), (5.41, 6.92)]; w9 = ["وَسُبۡحَٰنَ", "ٱللَّهِ", "رَبِّ", "ٱلۡعَٰلَمِينَ"]; g9 = [(15.09, 17.08), (17.09, 18.30), (18.31, 19.00), (19.01, 22.90)]   # the whole aya, in two lines
-    w = ["أَنۢ", "بُورِكَ", "مَن", "فِي", "ٱلنَّارِ", "وَمَنۡ", "حَوۡلَهَا"]; g14 = [(6.93, 8.09), (8.10, 9.41), (9.42, 10.41), (10.42, 10.74), (10.75, 12.41), (12.42, 13.35), (13.36, 15.08)]; i_ = lambda *q: " ".join(f"<w>{v}</w>" for v in q); h_ = lambda v: f"<i>{v}</i>"
-    f14 = [(i_(*map(h_, w0), "<i>أَ</i>نۢ", "بُ<i>ورِكَ</i>", *map(h_, w[2:5])), 7.20, 8.45), (i_(*map(h_, w0 + w[:2]), "<i>مَ</i>ن", "فِ<i>ي</i>", h_(w[4])), 9.75, 10.75), (i_("<i>وَمَ</i>نۡ", "حَ<i>وۡلَهَا</i>", *map(h_, w9)), 13.08, 13.90)]
-    V14 = [L.verse(w0 + w[:5], 114, 960, 122, r["s14"], O14, g0 + g14[:5], f14[:2], until=c15), L.verse(w[5:] + w9, 114, 960, 280, r["s14"], O14, g14[5:] + g9, f14[2:])]
-    for v in V14: v.under = lambda *a: None   # no room for a line between the two: the gold that fills the words is enough
-    v14 = at("s14", "سُورَةِ") - .3; M += [(c14 + .4, 1.8, pl(L.stars([(318 + 90, 662, 28)]))), (v14, 1.6, pl(*V14))]; B += [(c14 - .3, 1.2, None, L.MM)]; L.quiet(v14, c15, 960, 187, 900, 200, .35)
+    LX = (1770, 1430, 1090, 750); L.shaykh("garden2", 318, 704 + CY * .85, 500, flip=True, page=(c14 + 1.7, c15)); w = ["أَنۢ", "بُورِكَ", "مَن", "فِي", "ٱلنَّارِ", "وَمَنۡ", "حَوۡلَهَا"]; g14 = [(6.93, 8.09), (8.10, 9.41), (9.42, 10.41), (10.42, 10.74), (10.75, 12.41), (12.42, 13.35), (13.36, 15.08)]; i_ = lambda *q: " ".join(f"<w>{v}</w>" for v in q); h_ = lambda v: f"<i>{v}</i>"
+    f14 = [(i_("<i>أَ</i>نۢ", "بُ<i>ورِكَ</i>", *map(h_, w[2:])), 7.20, 8.45), (i_(h_(w[0]), h_(w[1]), "<i>مَ</i>ن", "فِ<i>ي</i>", *map(h_, w[4:])), 9.75, 10.75), (i_(*map(h_, w[:5]), "<i>وَمَ</i>نۡ", "حَ<i>وۡلَهَا</i>"), 13.08, 13.90)]
+    V14 = L.verse(w, 150, 990, 172, r["s14"], O14, g14, f14); v14 = at("s14", "سُورَةِ") - .3; M += [(c14 + .4, 1.8, pl(L.stars([(318 + 90, 662, 28)]))), (v14, 1.6, pl(V14))]; B += [(c14 - .3, 1.2, None, L.MM)]; L.quiet(v14, c15, 990, 172, 900, 150, .35)
     h14 = [(2, r["s14"] + f14[0][1] - O14 + .3), (3, r["s14"] + f14[1][1] - O14 + .3), (0, r["s14"] + f14[2][1] - O14 + .3)]   # which lantern, when
     # ------------------------------------------------------------ s15: the lanterns of the crossroads come near
     q15 = L.n0["s15"] - .4; X15 = XE("s15", "تُقْلَبُ") - .7; go = X15 + 1.7; tu = XE("s15", "مِيمًا") - .2; tu = max(tu, go + 1.5); QX15 = (1500, 960, 420)
@@ -257,7 +254,7 @@ def setup(E):
             for n, (i, t0) in enumerate(h14):   # a spark goes from the noon in the verse to its lantern
                 u = cl((t - t0) / .8)
                 if 0 < u < 1:   # along the free strip under the verse, then down on its own name: it never crosses another one
-                    v_ = V14[n // 2]; al = E.tp(v_.fc[n % 2][0])[0]; xs = np.where(al.max(0) > .4)[0]; x0 = v_.x - E.tp(v_.id)[1]["w"] / 2 + (xs.min() + xs.max()) / 4; x1 = LX[i] - 20; P_ = [(x0, 368), (x0, 394), (x1, 394), (x1, 460)]; D_ = [0] + list(np.cumsum([math.dist(a, b) for a, b in zip(P_, P_[1:])]))
+                    al = E.tp(V14.fc[n][0])[0]; xs = np.where(al.max(0) > .4)[0]; x0 = V14.x - E.tp(V14.id)[1]["w"] / 2 + (xs.min() + xs.max()) / 4; x1 = LX[i] - 20; P_ = [(x0, 300), (x0, 352), (x1, 352), (x1, 460)]; D_ = [0] + list(np.cumsum([math.dist(a, b) for a, b in zip(P_, P_[1:])]))
                     for j in range(9): d = D_[-1] * ez(max(0, u - .02 * j)); cv2.circle(fg, (int(np.interp(d, D_, [p[0] for p in P_])), int(np.interp(d, D_, [p[1] for p in P_]))), 12 - j, tuple(float(c) * (1 - .1 * j) for c in MINT) + (1 - .1 * j,), -1, cv2.LINE_AA)
     for i in range(4):   # the clouds give way to the names over the paths
         bx_ = lambda i=i: tuple(v for v in (XI[i] - L.label_size(f"n{i}")[0] / 2 + 40, YN - 55, XI[i] + L.label_size(f"n{i}")[0] / 2 - 40, YN + 50))
