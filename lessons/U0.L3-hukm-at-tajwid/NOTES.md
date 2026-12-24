@@ -1,0 +1,25 @@
+# U0.L3 «حُكْمُ التَّجْوِيدِ»: story (first proposal 2026-12-24, waits for the owner)
+Source: the book, chapter 2, pp. 40-50 (`curriculum/sources/02-ilm-al-tajwid.md`); steps and words: `curriculum/content/U0.L3.json`. The storyboard of 2026-12-21 (branch `lesson/U0.L3-hukm-at-tajwid`) is in the older style and is not used.
+
+**In one sentence:** lahn is leaning away from what is right: a big lean changes the letter or the meaning, a small one only takes away from its perfection; how serious the small one is depends on who reads and where.
+**As one physical action:** a balance. The true letter is in one pan, the letter as it is read in the other: right = level; clear mistake (jali) = the beam falls; hidden mistake (khafi) = a lean so small that only the needle shows it.
+**Picture to remember:** the beam almost level and the needle a little out of its mark.
+**Object of the lesson:** the balance (`engine/img/u0scale.png`, painted, already the object of this lesson on the island of unit 0). «الميل» (p. 40) and «الموازين» (p. 49) are the book's own words.
+
+| Place | Steps | Heard → seen |
+|---|---|---|
+| map of the islands | opening | |
+| quay at night, door of the house of weights | s01 | the title; the camera goes in through the door |
+| house of weights | s02 | الميل: the empty beam leans, then comes back level |
+| | s03 | jali: ث becomes س, «فكثّركم» becomes «فكسّركم»: the beam falls, coral |
+| | s04-s06 | khafi: the beam seems level; the camera goes near and the needle is a little out; al-Husary, 2:49 and 2:54, and the needle stands on its mark |
+| | s07 | quiz |
+| | s08-s09 | the makhraj and the sifat that change the letter: ح/خ, س/ص, ط/ت: each time the beam falls |
+| three thresholds | s10-s12 | the SAME small lean carried through: the teacher's circle (talaqqi) = coral, must be put right; the skilled reader = amber, a blemish; the ordinary reader = the more complete is left, and no mark against him |
+| stairway to the sea wall | s13-s14 | from letter to letter one may go up or down a step; inside one letter the light stays level; if it goes up and down inside, the letter breaks into pieces; the length is weighed by the measures of the imams |
+| sea wall at dawn, open country, birds | s15-s16 | لحون العرب: the voice by nature, easy; closing, emblem |
+
+False meanings to avoid: the balance weighs the LETTER, never the reader or his deeds (no two pans of good and evil, no fire); the ordinary reader gets no coral; the Qur'an is never on the pan as a thing to be judged; changing height between letters is allowed, so no coral there; no musical instrument is drawn; the wrong word is always marked as wrong and is put right at once, never recited.
+New signs proposed: level beam = the letter is right; beam that falls = jali; needle out of its mark = khafi; step = height of the voice.
+To correct in the script before the voice: every «!»; sukun at the stops; the wrong words («فكسّركم») are not Qur'an and are not shown in its lettering colour.
+Still to do: ideas and risks from ChatGPT, painted places (`tools/u0l3bg.list`), one real frame for each place, the questions page.
