@@ -37,3 +37,4 @@ Tests, answered in writing in the lesson's `NOTES.md`:
 - **Sounds: nature first, few bells.** Birds must be heard (`engine/audio/birds.wav`, `bird.wav`), soft, under the voice; the bell is rare and soft: the engine keeps those of the right answers and keeps the others at least 45 s apart (said on the intro: «quel bing bing si sente spessissimo»). Bird sounds: National Park Service (Yellowstone, dawn chorus and American robin), public domain, nps.gov/yell sound library, cleaned.
 - **Words that become something else really flow into it** (`U0.L0-intro/morph.py`), never vanish and reappear.
 - **Text written on one line has one baseline**: render the whole sentence, then light its words.
+- **The recitation starts at the very first letter of the words shown**, never inside a word, with 1-2 s of quiet before it; a short whole aya is best, but words are not added only to reach the beginning of the aya; how to cut it: `LEARNED.md` 2.
