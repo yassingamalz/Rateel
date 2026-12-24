@@ -116,7 +116,7 @@ def setup(E):
     L.behind.append(behind)
     def over(fg, t):
         L.say(fg, "sub", 960, 470, win(t, at("s01", "تَعْرِيفُهُ") - .3, q2 - .2), CREAM, wipe=cl((t - at("s01", "تَعْرِيفُهُ") + .3) / 1.4))
-        k = win(t, a2, c2 - .1, .5, .4); L.say(fg, "d1", 960, 300, k, CREAM, wipe=cl((t - a2) / 1.1)); L.say(fg, "d2", 960, 492, win(t, b2, c2 - .1, .6, .4), CREAM)
+        k = win(t, a2, c2 - .1, .5, .4); L.say(fg, "d1", 960, 305, k, CREAM, wipe=cl((t - a2) / 1.1)); L.say(fg, "d2", 960, 492, win(t, b2, c2 - .1, .6, .4), CREAM)
         for i, (x, y) in enumerate(((1480, 395), (1480, 770), (440, 395), (440, 770))): L.say(fg, f"i{i}", x, y, win(t, I3[i] + .4, g6 - .2, .5, .4), CREAM)
         L.say(fg, "t1", 960, 940, win(t, at("s04", "الْمُسْتَفِيضُ") - .3, e4 - .1), CREAM); k = win(t, w6 + .3, e6 - .1); L.say(fg, "w1", 1130, 420, k, GOLD); L.say(fg, "w2", 1130, 640, win(t, v6 + .3, e6 - .1), GOLD); L.say(fg, "w3", 960, 985, win(t, j6, e6 - .1), CREAM)
         L.say(fg, "z1", 960, 850, win(t, w8, s8 - .4), CREAM); L.say(fg, "z2", 960, 850, win(t, s8, o8 - .4), CREAM); L.say(fg, "z3", 960, 850, win(t, o8, e8 - .1), CREAM); L.say(fg, "z4", 960, 965, win(t, o8 + .3, e8 - .1), GOLD, .9)
@@ -135,4 +135,4 @@ def setup(E):
     [L.sound(q, "chime", "0.22") for q in I3 + T4 + I7 + [w6, v6, f8, b11 + 1, c11 + 1, c11 + 2.6, h12]]; [L.sound(q, "swish", "0.5") for q in (b2, B4, w8, a11, r11)]
     for a_, b_ in ((D, S["s07"]), (S["m02"], S["s13"]), (S["s15"], L.t - 1.)):   # in the open air the birds are as loud as in the introduction, which the owner heard and liked
         while a_ < b_ - 1: L.AU.append((a_, "audio/birds.wav", "0.32", (10, min(44, 10 + b_ - a_)))); a_ += 34
-    st = L.steps["s15"]; L.closing("s15", [(p.replace("،", "<q>،</q>"), at("s15", w)) for p, w in zip(st["points"], ("أَوَّلًا", "ثَانِيًا", "ثَالِثًا", "رَابِعًا"))], at("s15", "بَارَكَ") - .3, praise=at("s15", "أَحْسَنْتَ")); return L
+    L.YS = (98, 210, 322, 448); st = L.steps["s15"]; L.closing("s15", [(p.replace("،", "<q>،</q>"), at("s15", w)) for p, w in zip(st["points"], ("أَوَّلًا", "ثَانِيًا", "ثَالِثًا", "رَابِعًا"))], at("s15", "بَارَكَ") - .3, praise=at("s15", "أَحْسَنْتَ")); return L

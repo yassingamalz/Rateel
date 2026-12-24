@@ -75,7 +75,7 @@ class History:
                 p = trim(M.road(CITY["madina"], CITY[k], up), 236 if k == "yaman" else 74, 0 if k == "yaman" else 104 if k == "sham" else 78 if k != "makka" else 60); n_ = len(p) - 1; dots(o, p, u, t, (.55 if old else 1.) * five); q = p[int(n_ * u)]; h = p[min(n_, int(n_ * u) + 3)] - p[max(0, int(n_ * u) - 3)]; v = ez((t - g - .1) / .4)
                 if k == "makka": x, yy = M.at(k); a_, b_ = F((mx - 98, my - 6)), F((x + dx, yy + dy)); c_ = a_ + (b_ - a_) * u; opened(o, *c_, 74, min(1, u * 9) * five, .6, 3); lamp(o, c_[0] - 62, c_[1] - 14, 40, 1., min(1, u * 9) * five, t); continue   # near: the Mushaf and its reader's lamp go by themselves
                 camel(o, q[0], q[1] + 10, 96, t, five * min(1, u * 12) * (1 - v) * (.6 if old else 1.), flip=h[0] > 0)
-                if k == "yaman": s.say(o, "yaman", 1020, 1032, .8 * ez((t - g + .3) / .5) * five)
+                if k == "yaman": s.say(o, "yaman", 1056, 1012, .8 * ez((t - g + .3) / .5) * five)
                 elif not old: x, yy = M.at(k); opened(o, x + dx, yy + dy, 74, v * five, .6, 3); lamp(o, x + dx + (62 if dx > 0 else -62), yy + dy - 14, 40, v, v * five, t)
             g = ez((t - s.w5[0]) / .6) * five; opened(o, mx - 98, my - 6, 80, g, .6, 3); lamp(o, mx - 166, my - 20, 44, r0, g * r0, t); v = cl((t - s.g5["madina"] + .3) / 1.2); 0 < v < 1 and glow(o, mx - 98, my - 6, 90, .8 * math.sin(math.pi * v))
     def six(s, o, t):

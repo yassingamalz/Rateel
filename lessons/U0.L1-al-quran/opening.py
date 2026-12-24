@@ -35,6 +35,7 @@ def opening(L, E, island=0, t0=.35, fall=1.0, d=3.7, moon=(960, 330)):
         if 0 < u < 1: I.glow(o, px, Y(iy - 100 * k), 700 * c[2], WD.GOLD, .55 * math.sin(math.pi * u ** .6)); I.ring(o, X(ix), Y(iy + 20), 420 * k * c[2] * (.5 + 1.1 * u), 236 * k * c[2] * (.5 + 1.1 * u), WD.GOLD, .7 * (1 - u), 3)
     front = L.world.front
     def over(out, t):
-        front(out, t); k = 1 - ez((t - d + .6) / .6)
+        k = 1 - ez((t - d + .6) / .6); k < .997 and front(out, t)
         if k > .003: o = np.zeros((H, W, 3), F); draw(o, t); out[..., :3] = out[..., :3] * (1 - k) + o * k
+    back = L.world.background; L.world.background = lambda t: np.zeros((H, W, 3), F) if t < d - .7 else back(t)   # under the map nothing is drawn
     L.world.front = over; L.AU += [(0., "audio/water.wav", "1.0", (0, d + .5)), (hit + .1, "audio/bird.wav", "0.8", None)]; L.sound(hit, "chime", "0.30"); L.sound(hit + .3, "swish", "0.4"); return d
