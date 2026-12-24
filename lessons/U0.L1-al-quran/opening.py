@@ -9,9 +9,10 @@ import cv2, math, os, sys, numpy as np, world as WD
 sys.path.append(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../U0.L0-intro"))
 F = np.float32; W, H = WD.W, WD.H; ez = WD.ez; cl = lambda x: min(1., max(0., x))
 LETTERS = dict(i1="ض", i5="ن", i6="آ", i7a="بَ", i7b="بُ", i7c="بِ", i10="أ", s1="ع", s2="ق", q="<q>؟</q>")   # the letters that stand on the islands
+TOP = {2: 660, 12: 640}   # how high the light stops over the island (385 for the others): these two have mountains
 def opening(L, E, island=0, t0=.35, fall=1.0, d=3.7, moon=(960, 330)):
     """t0 = the light starts, fall = seconds until it is on the island, d = end of the map"""
-    ids = {k: L.job(h, 300) for k, h in LETTERS.items()}; C, box = {}, []; hit = t0 + fall
+    ids = {k: L.job(h, 300) for k, h in LETTERS.items()}; C, box = {}, []; top = TOP.get(island, 385); hit = t0 + fall
     def T(k, h=None):
         if (k, h) not in C:
             a = E.tp(ids[k])[0]; ys, xs = np.where(a > .2); a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; q = h / a.shape[0] if h else .5; a = cv2.resize(a, None, fx=q, fy=q, interpolation=cv2.INTER_AREA); C[k, h] = np.dstack([a[..., None] * E.CREAM, a]).astype(F)
@@ -20,12 +21,12 @@ def opening(L, E, island=0, t0=.35, fall=1.0, d=3.7, moon=(960, 330)):
         import islands as I
         box.append((I, I.Map(E, T))); return box[0]
     def cam(t, I):
-        x, y, _ = I.POS[island]; a = (2550 + (x - 2550) * .03, 1410 + (y - 1410) * .03, .352); b = (x, y - 235, 1.22); e = ez((t - hit + .25) / (d - hit + .35)); z = math.exp(math.log(a[2]) * (1 - e) + math.log(b[2]) * e); w = (1 / z - 1 / a[2]) / (1 / b[2] - 1 / a[2])
+        x, y, _ = I.POS[island]; a = (2550 + (x - 2550) * .03, 1410 + (y - 1410) * .03, .352); b = (x, y + 150 - top, 1.22); e = ez((t - hit + .25) / (d - hit + .35)); z = math.exp(math.log(a[2]) * (1 - e) + math.log(b[2]) * e); w = (1 / z - 1 / a[2]) / (1 / b[2] - 1 / a[2])
         return a[0] * (1 - w) + b[0] * w, a[1] * (1 - w) + b[1] * w, z * (1 + .012 * t)
     def draw(o, t):
         I, M = box[0] if box else start(); c = cam(t, I); X = lambda x: W / 2 + (x - c[0]) * c[2]; Y = lambda y: H / 2 + (y - c[1]) * c[2]; ix, iy, k = I.POS[island]
         p = -.3 + .30 * ez((t - hit + .1) / .6) if island == 0 else island - 1 + .14 + .72 * cl((t - t0) / fall) + .14 * ez((t - hit) / .5)
-        M.draw(o, c, t + 3, p); px, py = X(ix), Y(iy - 385 * k)   # just over the roofs of the island
+        M.draw(o, c, t + 3, p); px, py = X(ix), Y(iy - top * k)   # just over the roofs of the island
         up = ez((t - hit - .75) / (d - hit - .95)); r = 9 + 15 * ez((t - hit) / .5)
         if island == 0 and t < hit: u = cl((t - t0) / fall); u = u * u * (3 - 2 * u); q = [(px + 520 * (1 - v) ** 1.4, py - (py + 60) * (1 - v)) for v in np.linspace(max(0, u - .35), u, 24)]; x, y = q[-1]; u > 0 and [I.put_e(o, *w_, 1 + 7 * j / 24, 1 + 7 * j / 24, WD.GOLD, .5 * j / 24) for j, w_ in enumerate(q)]; a = ez((t - t0) / .15)
         else: x, y, a = px * (1 - up) + moon[0] * up, py * (1 - up) + moon[1] * up - 40 * math.sin(math.pi * up), ez((t - hit + .1) / .2)

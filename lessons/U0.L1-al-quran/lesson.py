@@ -8,7 +8,7 @@ def setup(E):
     L = Stage(E, drift=0.); at, tx, pl, S, M, B, lab = L.at, L.tx, L.pl, L.S, L.M, L.B, L.label; win = lambda t, a, b, d0=.6, d1=.5: ez((t - a) / d0) * (1 - ez((t - b) / d1)); Lp = ("s05", "s10", "s14")
     # ---- 1. the clock
     L.nar("s01", (D := opening(L, E, 0)) + .5, .9); L.nar("s02", .9, 1.); L.nar("s03", .9, 1.2); L.nar("s04", 1.1, 1.6); L.quiz("s05"); L.nar("s06", 1.2, 1.8); L.nar("m01", 1.6, 1.8); L.nar("s07", 1.4, 1.6); L.nar("s08", 1.4, 1.6); L.nar("m02", 1.8, 1.2); L.nar("m03", 1.6, 1.6); L.nar("m04", 1.6, 1.4); L.nar("m05", 1.8, 2.4)
-    L.quiz("s10"); L.nar("s11", 1.4, 1.6); L.nar("m06", 1.8, 1.8); L.nar("s12", 1.2, 1.6); L.nar("s13", 1.3, .5); VS = json.load(open("verse.json")); r = L.recite("s13", "035032", VS["from"], VS["to"], .5); L.quiz("s14"); L.nar("s15", 1.2, 4.2)
+    L.quiz("s10"); L.nar("s11", 1.4, 1.6); L.nar("m06", 1.8, 1.8); L.nar("s12", 1.2, 1.6); L.nar("s13", 1.3, 1.3); VS = json.load(open("verse.json")); r = L.recite("s13", "035032", VS["from"], VS["to"], .5); L.quiz("s14"); L.nar("s15", 1.2, 4.2)
     # ---- 2. the way: the city, the road over the hills, the hall of the writers, the towns, the garden, and home
     low = dict(front=[("trees", 4, -10, 330, 1190), ("trees", 4, 2050, 330, 1190)], gap=[]); g6 = S["s04"] - .3
     road = dict(far=[("city0", 1, 300, 170), ("trees0", 0, 1210, 120), ("city0", 2, 1640, 200)], mid=[("trees0", 0, 90, 200), ("trees0", 5, 1800, 210)], near=[("trees0", 4, 150, 90), ("trees0", 4, 1500, 80)], **low)
@@ -52,13 +52,13 @@ def setup(E):
             if i in (0, 2): yy = y if i == 0 else y - 62; w_ = 170 if i == 0 else 130; sheet(out, x + (40 if i == 2 else 0), yy, w_ * 1.3, w_, k, 4)
             if i in (1, 2): yy = y + 10 if i == 1 else y + 70; path(out, voice(curve((x + 170, yy), (x - 170, yy), 0), t, 34 if i == 1 else 24, 46), GOLD, 7, k)
     def panel(x, y, w, h): u = np.linspace(-1, 1, 60); d = np.abs(u); a = lambda e: y - h / 2 - e + h * .16 * (1 - np.sqrt(np.clip(1 - d ** 2.2, 0, 1))); return lambda e: np.vstack([np.stack([x + u * (w / 2 + e), a(e)], 1), np.stack([x - u * (w / 2 + e), 2 * y - a(e)], 1)])
-    for a, b in (("s07", "s08"), ("s08", "m02"), ("s14", "s15")): L.quiet(S[a] - .2, S[b] - .1, 960, 92, 760, 130, .60)
+    for a, b in (("s07", "s08"), ("s08", "m02"), ("s14", "s15")): L.quiet(S[a] - .2, S[b] - .1, 960, 92, 800, 140, .42)
         # ---- 4. the pictures
     a2, b2, c2 = at("s02", "كَلَامُ") - .3, at("s02", "الْمُنَزَّلُ") - .4, S["s03"] - .1; I3 = [at("s03", w) - .3 for w in ("الْمُتَعَبَّدُ", "الْمَكْتُوبُ", "الْمَنْقُولُ", "الْمُتَحَدَّى")]
     w4 = at("s04", "النَّقْلُ") - .4; T4 = [w4, at("s04", "الأَخْبَارِ") - .2, at("s04", "طَبَقَةً") - .2, at("s04", "طَبَقَةٍ") - .1, at("s04", "طَبَقَةٍ") + 1.]; B4 = at("s04", "يُحِيلُ") - .2; e4 = L.n0["s05"] - .7
     w6, v6, j6, e6 = at("s06", "مَكْتُوبًا") - .4, at("s06", "وَمَنْطُوقًا") - .3, at("s06", "وَصَلَنَا") - .3, S["m01"] - .1
     I7 = [at("s07", w) - .3 for w in ("كِتَابَةُ", "تَفْرِيغُهَا", "نَسْخُ", "نُسَخٌ", "عِلْمُ")]; e7 = S["s08"] - .1; w8, s8, f8, e8 = at("s08", "أَكْتُبُ") - .3, at("s08", "سَقْطٌ") - .4, at("s08", "أَقَامَهُ") - .3, S["m02"] - .1; o8 = at("s08", "أَخْرُجُ") - .5
-    HI = History(L, E); hide_front(L, HI); [L.quiet(ti - .3, g6, x, y, 300, 170, .5) for ti, (x, y) in zip(I3, ((1480, 395), (1480, 770), (440, 395), (440, 770)))]; [L.quiet(ti - .2, e6, 1130, y, 290, 105, .42) for ti, y in ((w6, 420), (v6, 640))]
+    HI = History(L, E); hide_front(L, HI); [L.quiet(ti - .3, g6, x, y, 330, 190, .32) for ti, (x, y) in zip(I3, ((1480, 395), (1480, 770), (440, 395), (440, 770)))]; [L.quiet(ti - .2, e6, 1130, y, 320, 120, .30) for ti, y in ((w6, 420), (v6, 640))]
     a11, b11, r11, c11, e11 = at("s11", "نَزَلَ") - .4, at("s11", "الصَّحَابَةُ") - .4, at("s11", "وَأَعَادُوهُ") - .2, at("s11", "نَقَلُوهُ") - .3, S["m06"] - .1; R11 = [at("s11", w) - .1 for w in ("بِأَلْفَاظِهِ", "وَمَعَانِيهِ")]; h12, i12, e12 = at("s12", "شَيْخًا") - .4, at("s12", "جِبْرِيلَ") - .4, S["s13"] - .1
     def behind(out, fg, t):
         k = win(t, q2 + .7, c2, 1.2, .5)
@@ -128,7 +128,7 @@ def setup(E):
     bx, by = L.shaykh("city2", 330, 700, 560, flip=True, t0=S["s06"] - .1, t1=e6 + 2.6, page=(j6, e6)); s6 = L.spot("city2", bx, by); L.B6 = s6; L.shaykhs[-1]["pos"] = lambda t, f=L.spot("city2", 330, 700): (f(t)[0] - 700 * (1 - ez((t - S["s06"] + .1) / 1.4)), f(t)[1])
     L.shaykh("garden", 330, 760, 500, flip=True, t0=S["s12"] - .1, t1=e12 + 2.6, page=(S["s12"] + 1, e12)); L.shaykhs[-1]["pos"] = lambda t, f=L.spot("garden", 330, 760): (f(t)[0] - 700 * (1 - ez((t - S["s12"] + .1) / 1.4)), f(t)[1])
     x, y = L.shaykh("hall", 380, 700, 620, flip=True, t0=S["s13"] - .4, t1=S["s14"] + .6, page=(r - .5, S["s14"])); L.shaykhs[-1]["pos"] = lambda t, f=L.spot("hall", 380, 700): (380 - 900 * ez((t - S["s14"] + .2) / 1.), f(t)[1])
-    w, g_ = VS["words"], VS["seg"]; V = [L.verse(w[i:j], 134, 1270, y, r, VS["from"], g_[i:j], [], until=S["s14"]) for i, j, y in ((0, 4, 285), (4, 7, 575))]; L.quiet(r - 1.6, S["s14"], 1290, 450, 720, 320, .5); M += [(S["s13"] - .1, 1.5, pl(L.stars([(x, y, 28)]))), (at("s13", "فَاطِرٍ") - .5, 1.4, pl(*V))]
+    w, g_ = VS["words"], VS["seg"]; V = [L.verse(w[i:j], 134, 1270, y, r, VS["from"], g_[i:j], [], until=S["s14"]) for i, j, y in ((0, 4, 285), (4, 7, 575))]; L.quiet(r - 1.6, S["s14"], 1290, 450, 800, 360, .32); M += [(S["s13"] - .1, 1.5, pl(L.stars([(x, y, 28)]))), (at("s13", "فَاطِرٍ") - .5, 1.4, pl(*V))]
     # ---- 6. sounds and closing
     L.boxes += [(a2, c2, 480, 60, 1440, 940), (c2, g6, 240, 60, 1680, 900), (w4 - .6, e4, 120, 60, 1800, 900), (S["s06"], e6, 100, 60, 1800, 920), (S["s11"] + .6, e11, 200, 60, 1800, 860), (S["s12"], e12, 100, 60, 1900, 860), (at("s15", "أَوَّلًا") - .8, at("s15", "بَارَكَ"), 300, 60, 1700, 540)] + [(L.n0[st] - .5, {"s05": S["s06"], "s10": S["s11"], "s14": S["s15"]}[st], 80, 60, 1840, 930) for st in Lp]
     [L.sound(q, "bird", v) for q, v in ((S["s03"] + .3, "0.6"), (S["s06"] + .3, "0.6"), (S["m02"] + .6, "0.6"), (S["s11"] + 1., "0.8"), (S["s12"] + .5, "0.6"), (S["s15"] + .8, "0.8"))]; L.AU += [(a_ + .3, "audio/wind.wav", "0.45", (0, min(44, b_ - a_))) for a_, b_ in HI.win]

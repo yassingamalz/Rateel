@@ -47,7 +47,7 @@ Place: 1 after s06; 2 to 5 take the place of s09 (after Zayd, s08); 6 opens s12.
 
 ## Before the voice (production session, 2026-12-24)
 Every step was looked at on frames every 1.5 s. Corrected:
-- **Opening** (`opening.py`, one file, `opening(L, E, island)`): 3.7 s. The sea with all the islands from high up, a light falls on island 0 (for the others it comes along the stones from the island before), the island wakes up, the light rises over its roofs and becomes the moon of the lesson. Pictures: `story/apertura.jpg`. Tried only with island 0. It needs `U0.L0-intro/islands.py`.
+- **Opening** (`opening.py`, one file, `opening(L, E, island)`): 3.7 s. The sea with all the islands from high up, a light falls on island 0 (for the others it comes along the stones from the island before), the island wakes up, the light rises over its roofs and becomes the moon of the lesson. Pictures: `story/apertura.jpg`. Tried with islands 0, 1, 2, 4, 6, 7, 9, 10, 12 (`TOP` = the two islands with mountains). It needs `U0.L0-intro/islands.py`.
 - **Recitation 35:32** measured on the spectrogram (`verse.json`): whisper was off by up to 0.25 s at the borders of the words. The voice ends at 7.76 s, then a true pause until 10.18; the file is cut at 9.0, in the silence.
 - The verse is now on two lines at size 134 (it was one line at 92, below the 130 of the engine's guide).
 - s04: the lamp that goes wrong has a coral ring (it was not seen). s08: the pen no longer passes over the title. s11: the waves no longer touch «نزل به جبريل»; two rings of light on «بألفاظه» and «ومعانيه» (there were 6 still seconds).
@@ -57,3 +57,4 @@ Every step was looked at on frames every 1.5 s. Corrected:
 - Sounds: birds as loud as in the introduction where we are in the open air, single birds at the changes of place, wind on the map; 10 soft bells in the whole lesson.
 
 Proposals for the engine (coordinator): `opening.py`; `calm` for pictures, not only for texts; hiding the front bushes (`hide_front` in `history.py`); `trim` for roads on the map; the reciter of a hall placed with `spot`.
+- After `LEARNED.md`: 1.3 s of quiet nature before the recitation; 35:32 begins at the first letter of «ثم», which is the beginning of the aya; the cut alone transcribed: the same seven words. The dark grounds are lighter and wider (.30-.42).
