@@ -82,6 +82,16 @@ What was learned:
 - The nib is computed by the same function that draws the line, and is lifted between lines.
 - `render.sh`: one failed part stops it before the assembling, and `tail` hides it: look for "Traceback" in the log.
 
+## Corrections of the owner after the first whole video (2026-12-24)
+Two, both valid **for every lesson**:
+1. **The voice must stop on the letter.** The owner heard «fatiru» instead of «fatir» (s13): the script had «فَاطِرٍ،», so the voice read the final vowel. Whoever speaks stops there, so the script of the voice takes a sukun before a comma, a full stop or the end: «سُورَةِ فَاطِرْ،». On the screen the full form stays («سُورَةُ فَاطِرٍ»). New request only for this sentence (two takes in one request, the first kept).
+   Check for all lessons (`stops.py <i> <n>`): for every word before a stop, whisper scores the text as it is against the same word with و / ي / ا / ين at its end; a positive difference means that the vowel is heard. Here only s13 was positive («العزيز» in the same sentence, also cured); whisper had written «فاطرة», and it had been put right by hand in `align.json` without listening: a word that whisper writes differently is a doubt about the voice, not only a wrong word.
+2. **The closing: every thing learned is an object that becomes its sentence** (`recap.py`). After «أَحْسَنْتَ»: the voice tells the point while its painted object is in the middle and moves; at the end of the point the object flows into the written line, from the right; then the next object. Here: open Mushaf; sheet being written and the wave of the voice; the five stages; four lamps lit one from the other. Then a moment to read all four lines, and the moon.
+   - The voice needs breath: .5 s before the first, .9 s between the points, 3 s after the last (silence taken from the same recording, `align.json` moved with it).
+   - The picture stays sharp where its drops have not left yet; the drops carry the colours of the picture; the light round an object is not made of drops.
+   - `recap.closing(L, step, lines, shows, moon_at, praise)`: ready to go into the engine in place of `L.closing`; `shows[i](out, t, k, u)` draws the object.
+Length now 5:57. Only the part from 273.2 s was rendered again: 33 frames of the part before were compared with the old video and are the same.
+
 What each object does:
 | Object | Function | Steps | What moves |
 |---|---|---|---|
