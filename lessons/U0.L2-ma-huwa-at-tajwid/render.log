@@ -1,6 +1,0 @@
-texts 78 | seconds 278.92
-ok
-[ WARN:0@0.136] global loadsave.cpp:279 findDecoder imread_('/home/user/Rateel/lessons/engine/img/l2b_sky.png'): can't open/read file: check file path/integrity
-[ WARN:0@0.185] global loadsave.cpp:279 findDecoder imread_('/home/user/Rateel/lessons/engine/img/l2b_sky.png'): can't open/read file: check file path/integrity
-[ WARN:0@0.189] global loadsave.cpp:279 findDecoder imread_('/home/user/Rateel/lessons/engine/img/l2b_sky.png'): can't open/read file: check file path/integrity
-[ WARN:0@0.788] global loadsave.cpp:279 findDecoder imread_('/home/user/Rateel/lessons/engine/img/l2b_gem.png'): can't open/read file: check file path/integrity
