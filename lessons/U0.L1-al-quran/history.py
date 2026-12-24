@@ -51,7 +51,7 @@ class History:
             for (q, i, k, col) in ((ARM, 0, "armin", GOLD), (ADH, 1, "adhar", CORAL)):
                 x, y = M.p(*q); g = f(s.w3[i], e4); lx, ly = M.p(*((39.4, 40.2) if i == 0 else (51.6, 38.4))); s.say(o, k, lx, ly, g); v = ez((t - s.w3[3 + i]) / .6) * a
                 if v > .01: opened(o, x, y, 120, v, .6, 3); path(o, voice(curve((x - 70, y + 66), (x + 70, y + 66), 0), t + i, 14 * (1 + i), 30), col, 5, v)
-            if b > .01: p = M.road((45.2, 38.4), CITY["madina"], -130); q = ez((t - s.w3[5]) / max(1.6, s.w3[6] - s.w3[5] + .4)); dots(o, p, max(.02, q), t, b, col=CREAM); X = p[int(139 * min(q, .93))]; camel(o, X[0], X[1] + 12, 118, t if q < .98 else 0, b * (1 - ez((t - s.w3[6] - 1.6) / .6)), load=False); s.say(o, "hudh", X[0] + 130, X[1] - 50, b * (1 - ez((q - .8) / .1)))
+            if b > .01: p = M.road((45.2, 38.4), CITY["madina"], 0) - F((150, 0)) * np.sin(np.linspace(0, np.pi, 140))[:, None]; q = ez((t - s.w3[5]) / max(1.6, s.w3[6] - s.w3[5] + .4)); dots(o, p, max(.02, q), t, b, col=CREAM); X = p[int(139 * min(q, .93))]; camel(o, X[0], X[1] + 12, 118, t if q < .98 else 0, b * (1 - ez((t - s.w3[6] - 1.6) / .6)), load=False); s.say(o, "hudh", X[0] - 130, X[1] - 50, b * (1 - ez((q - .8) / .1)))
             g = f(s.w3[6], e4); s.say(o, "h", 1480, 850, g); s.say(o, "b", 1480, 935, f(s.w3[6] + .5, e4), GOLD, .2)
         # the towns stand as long as they are needed
         five = ez((t - e5 - 1.4) / .8); s.town(o, "sham", 94, max(a, five)); s.town(o, "kufa", 94, max(a, five)); four = f(e4 + 1., e5, 1.); s.town(o, "madina", 74 + 24 * ez((t - e3) / 2) + 150 * ez((t - e4) / 2.4) * (1 - ez((t - e5) / 2.4)), 1.); s.town(o, "makka", 74 + 22 * five, ez((t - S["m02"] - .1) / .6) * (1 - ez((t - e3) / .6)) + five)
