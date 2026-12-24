@@ -14,6 +14,7 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 | Letters and writing | always flat, never 3D, in the colours of the place | 23 Dec |
 | Faces, organs | must be right, not only pretty (the head of U5.L1 was drawn again) | 23 Dec |
 | Map of islands | the units are islands; camera from above, about 60 degrees; 3-4 s of map at the start of **every** lesson, the light arrives on the island of its unit | 23 Dec |
+| Fish, clouds | in the view from above fish jump out of the water; the clouds of an island let go gently when it opens | 24 Dec, intro |
 | Something alive | on every island a small movement, on the word that is said | 24 Dec, intro |
 | Logo | the real one of the app (`app_flutter/assets/ui/splash/emblem.webp`) | 24 Dec, intro |
 | Things that change | they really flow into the new thing (`U0.L0-intro/morph.py`); never vanish and come back | 24 Dec, intro |
@@ -59,6 +60,7 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 - `kit.finish` puts night, birds and water, and thins the bells. Changing sounds does **not** need the pictures again: only `assemble`.
 - Beds that follow each other must overlap by about .1 s, or a hole is heard.
 - `silencedetect` wants `d=0.5`: with `.5` it stops with an error that, if the output is filtered, looks like "no silence". The same for `afade=d=`.
+- **Sounds of things** (owner, 24 Dec, intro): what happens is also heard, softly, under the voice: steps on the stones, clouds that go, pen, door, water, wind. Ready in `engine/audio/sfx/` (list in its README): `L.AU.append((t, "audio/sfx/quill.wav", "0.45", None))`. On the very moment of the movement; no bells.
 
 ## 5. Text on screen
 - Font `hafs.woff2` wants the spelling of `quran.py screen`; other spellings draw a small meem or a rosette. It has no Arabic comma and no plain digits: `<q>،</q>`, `<q>٣</q>`.
@@ -77,6 +79,7 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 - If the words on screen change, `run.py text` again before stills and `check_gaps` (U5.L5).
 - Tanwin with three signs also in the staggered form of idgham and ikhfa «ـٗ ـٖ ـٞ»; the kasra goes under the line: leave room for the writing below (U5.L5).
 - `Track`: a text that gives its place to one born from another track must first go out (key `None`), or it vanishes in one frame; `check_gaps` does not see it, comparing each frame with the one before does (U5.L4).
+- The reciter of a hall with a fixed position appears together with the one of the place before: use `L.spot("hall", ...)`; clouds pass behind pictures because `calm()` knows only texts; roads on a map stop outside the towns, or they cross the names (U0.L1).
 
 ## 6. Checks before the owner sees a video
 Number of frames; no jump between two frames (compare each with the one before: things that appear in one frame are flashes); no silence; peak under -1.5 dB; one frame a second looked at; `check_gaps.py` every .5 s; every camera move in strips.
