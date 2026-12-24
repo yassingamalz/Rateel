@@ -48,3 +48,5 @@ ChatGPT was asked again: the weak point was one bench for the whole lesson. The 
 - One way, no cut: street → arch → workshop → through the flat face of the emerald (the inside is seen through `scenes.table`) → back → out of the window, the city → in through the arch of the hall → the camera rises, the roof comes down from above while the night becomes dawn.
 - Taught by pictures alone: rough stone and cloth (the letter in it never changes); point, facets, neighbour with three threads; five small acts for the five subjects; model wave first, learner's answer nearer each time; four errors in coral, each put right by the model; the same string with a light slow, middle, fast; at the star all three rest.
 - Voice said again: s12 (the text had been changed by the voice), s06 question, s13 answer.
+- Checks (2026-12-24): 6973 frames, no jump, no text nearer than 14 px, no silence, peak -2.2 dB, 48.5 MB (`../tools/mark.sh 4 268`). To hear by the owner: «تمطيط» 2:53, «الحدر» 2:57. Questions: round `video` of the page (`questions/questions.json`).
+- To make it again: `voice.py` is not needed (final voice in `audio/`); `../tools/render.sh`, then `../tools/mark.sh 4 268`.
