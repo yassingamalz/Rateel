@@ -1,5 +1,5 @@
 # U0.L1: YouTube sheet
-Cover: `cover.jpg` (scene painted with `tools/cover.sh`, words with `tools/cover.py`). Times checked on the final video (5:57). Copy the blocks as they are.
+Cover: `cover.jpg`, chosen by the owner (2026-12-24) = `cover-scene-c.jpg` + words (`tools/cover.py`). Times checked on the final video (5:57). Copy the blocks as they are.
 
 ## Title
 ```

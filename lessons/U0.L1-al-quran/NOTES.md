@@ -107,3 +107,7 @@ What each object does:
 | caravan road of dots | `dots` | m01, m03, m05 | draws itself |
 | light, road of light, wave of the voice, rings | `light`, `voice`, `glow` | s02, s03, s05, s06, s07, s11, s12, s14, m03, m04, m06 | runs, waves, shines (effects: may stay in code) |
 | answer panels | `panel` | s05, s10, s14 | appear, the right one lights up (interface: may stay in code) |
+
+## Surroundings under the voice, cover (owner, 2026-12-24)
+- «Abbassare leggermente» the surroundings: water, night, birds, wind and small sounds at half (-6 dB, `_quieter` at the end of `lesson.py`); from 16 to 22 dB under the voice. Voice, recitation and bell of the right answer as before; pictures the same, only the sound was mixed again. Valid for every lesson (`LEARNED.md`, section 4).
+- Cover: the owner chose scene C, the chain of lamps on the islands (`cover.jpg`).

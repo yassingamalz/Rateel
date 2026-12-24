@@ -58,6 +58,7 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 
 ## 4. Sounds
 - `engine/audio/birds.wav` (45 s, loops) and `bird.wav`: National Park Service, Yellowstone sound library, public domain ("credit the National Park Service where appropriate"), cleaned.
+- **The surroundings stay well under the voice** (owner, 2026-12-24, after U0.L1; for every lesson): the narrator was hard to hear at times. Measured there: water, night, birds and wind about 16 dB under the voice, too near. Now **about 22 dB under, never less than 20**: everything that is not voice at half (-6 dB); kept, not removed. The bell of the right answer, which rings when nobody speaks, stays as it was. Until `kit.finish` does it for all, a lesson ends its `setup` with `return _quieter(L)` (copy it from the end of `U0.L1-al-quran/lesson.py`). Only the sound is made again (`assemble`), never the pictures.
 - `kit.finish` puts night, birds and water, and thins the bells. Changing sounds does **not** need the pictures again: only `assemble`.
 - Beds that follow each other must overlap by about .1 s, or a hole is heard.
 - `silencedetect` wants `d=0.5`: with `.5` it stops with an error that, if the output is filtered, looks like "no silence". The same for `afade=d=`.

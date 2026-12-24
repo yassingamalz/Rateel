@@ -173,4 +173,14 @@ def setup(E):
             q = cl((t - TL[i] - .15) / .6)
             if q > 0: path(out, voice(curve((XL[i] - 62, MY - 40), (XL[i + 1] + 62, MY - 40), 0, 80, q), t, 16, 40), GOLD, 7, k)
         for i, x in enumerate(XL): lamp(out, x, MY - 40 + 20 * (1 - k), 150, ez((t - TL[i]) / .5), k, t)
-    closing(L, "s15", [(p.replace("،", "<q>،</q>"), q) for p, q in zip(st["points"], O)], [told, ways, five, heard], at("s15", "بَارَكَ") - .3, at("s15", "أَحْسَنْتَ")); return L
+    closing(L, "s15", [(p.replace("،", "<q>،</q>"), q) for p, q in zip(st["points"], O)], [told, ways, five, heard], at("s15", "بَارَكَ") - .3, at("s15", "أَحْسَنْتَ")); return _quieter(L)
+
+# ---- 7. the surroundings under the voice (owner, 2026-12-24: they covered the narrator at times): water, night, birds,
+# wind and the small sounds at half (-6 dB); the voice, the recitation and the bell of the right answer stay as they are
+AMBIENT = .5
+def _quieter(L):
+    finish = L.finish
+    def go(*a, **k):
+        out = finish(*a, **k); AU = out[5]
+        AU[:] = [(t, f, v, tr) if v == "voice" or (f.endswith("chime.wav") and float(v) >= .6) else (t, f, f"{float(v) * AMBIENT:.3f}", tr) for t, f, v, tr in AU]; return out
+    L.finish = go; return L
