@@ -3,6 +3,7 @@ and holds it up, the highest of all. Story and table heard / seen: NOTES.md. Sha
 import math, cv2, numpy as np
 from kit import Stage, ez, cl, W, H
 import world as WD, fountain as FT, profile as PF
+from opening import opening
 FY = 815   # rim of the bowl of the fountain
 def setup(E):
     L = Stage(E, drift=0., rest=1e6); at, tx, pl, S, M, B, C, X = L.at, L.tx, L.pl, L.S, L.M, L.B, L.C, L.X; F = np.float32
@@ -30,7 +31,8 @@ def setup(E):
     G, CR, MI, CO = L.GOLD, L.CREAM, L.MINT, L.CORAL
 
     # ------------------------------------------------ 1. the clock
-    L.nar("s01", 1.4); L.nar("s02", .8); L.nar("s03", .9, 1.6); L.nar("s04", .4, 1.)
+    D = opening(L, E, 5)   # the sea of the islands: the light becomes the moon of the lesson
+    L.nar("s01", D + .5); L.nar("s02", .8); L.nar("s03", .9, 1.6); L.nar("s04", .4, 1.)
     L.nar("s05", .9, .4); r1 = L.recite("s05", "114006", .53, 7.5, .9); L.nar("s06", .3, .4); r2 = L.recite("s06", "108001", .18, 8.2, .9)
     qa, qb = L.quiz("s07"); L.nar("s08", .9, .4); r3 = L.recite("s08", "111004", 2.88, 7.1, .9); L.nar("s09", .3, .4); r4 = L.recite("s09", "101009", .33, 5.2, .9)
     L.nar("s10", .9, 1.); ra, rb = L.quiz("s11"); L.nar("s12", .9, .8); L.nar("s13", .5, 1.); L.nar("s14", .9, 2.4); L.nar("s15", .5, 4.6)
@@ -48,14 +50,14 @@ def setup(E):
 
     # ------------------------------------------------ 3. s01-s02: the moon that is two and one; the sound from the nose
     a1 = at("s01", "الأَوَّلِ"); mw = at("s01", "مَوْضُوعُنَا"); a2 = at("s01", "الْمُشَدَّدَتَانِ")
-    M += [(0, 0, pl(L.moon())), (a1 - .6, 1.5, pl(L.moon(1290, 330, 135), L.moon(630, 330, 135))), (mw - 1., 1.3, pl(L.moon(960, 330, 160))), (at("s01", "النُّونُ", nth=2) - .5, 1.1, pl(tx("نَّ", 430, 1240, 380, G))), (a2 - .1, 1.3, pl(tx("النُّونُ وَالْمِيمُ", 215, 960, 235, G), tx("الْمُشَدَّدَتَانِ", 215, 960, 500, G)))]
-    B += [(at("s01", "وَالْمِيمُ", nth=2) - .5, .9, pl(tx("مَّ", 430, 680, 380, G)), L.MM), (a2 - .1, 1.3, None, L.MM)]
+    M += [(0, 0, pl(L.moon())), (a1 - .6, 1.5, pl(L.moon(1290, 330, 135), L.moon(630, 330, 135))), (mw - 1., 1.3, pl(L.moon(960, 330, 160))), (at("s01", "النُّونُ", nth=2) - .5, 1.1, pl(tx("نَّ", 430, 1240, 380, G))), (a2 + .4, 1.3, pl(tx("النُّونُ وَالْمِيمُ", 215, 960, 235, G), tx("الْمُشَدَّدَتَانِ", 215, 960, 500, G)))]
+    B += [(at("s01", "وَالْمِيمُ", nth=2) - .5, .9, pl(tx("مَّ", 430, 680, 380, G)), L.MM), (a2 + .4, 1.3, None, L.MM)]
     g1 = at("s02", "الْغُنَّةُ") - .5; g2 = at("s02", "لِلنُّونِ") - .5; g3 = at("s02", "صَوْتٌ") - .7; g4 = at("s02", "طُولَهَا")
     M += [(g1, 1.2, pl(tx("الْغُنَّةُ", 330, 960, 380, G))), (g2, 1.2, pl(tx("ن", 420, 1240, 360))), (g3, 1.3, pl(tx("ن", 370, 800, 275, G)))]
     B += [(at("s02", "وَالْمِيمِ") - .5, 1.1, pl(tx("م", 420, 680, 360)), L.MM), (g3, 1.3, pl(tx("م", 370, 400, 275, G)))]
     L.label("khay", "صَوْتٌ يَخْرُجُ مِنَ الْخَيْشُومِ", 92)
     # ------------------------------------------------ 4. s03: two drops, one letter
-    d0 = at("s03", "حَرْفَانِ") - .6; ds, dm = at("s03", "سَاكِنٌ"), at("s03", "مُتَحَرِّكٌ"); f1 = at("s03", "فَالنُّونُ") - .1; e0 = at("s03", "وَالْمِيمُ") - .1; f2 = at("s03", "مِيمَانِ") + .2
+    d0 = at("s03", "حَرْفَانِ") - .6; ds, dm = at("s03", "سَاكِنٌ"), at("s03", "مُتَحَرِّكٌ"); f1 = at("s03", "فَالنُّونُ") + .3; e0 = at("s03", "وَالْمِيمُ") + .65; f2 = at("s03", "مِيمَانِ") + .2
     BRY, DR = 70, 205; DXR, DXL = 1330, 590; DY = BRY + 34 + DR * 1.2
     def hang(right):
         """middle of the drop: right one still, left one swinging; both fall together at f1"""
@@ -68,9 +70,10 @@ def setup(E):
     nR, nL = mov("نۡ", 330, *inside(hR)(0), CR, inside(hR)), mov("نَ", 330, *inside(hL)(0), G, inside(hL)); L.label("sak", "سَاكِنٌ", 108); L.label("mut", "مُتَحَرِّكٌ", 108)
     fm = f2 + .32   # the two meems do as the drops did: together into the water, out of it as one
     def two(x0): return lambda t: (lambda q: (x0 + (960 - x0) * q, 375 + 150 * q * q))(ez((t - f2 + .45) / .75))
+    M += [(m3 - .45, .75, None)]; B += [(m3 - .45, .75, None, L.MM)]   # the letters leave before the camera: no tree behind them
     M += [(d0, 1.2, pl(nR)), (f1 + .56, .85, pl(mov("نَّ", 400, 960, 440, CR, None, Part, (0, 2, 3)))), (e0, .9, pl(mov("مۡ", 400, 1190, 375, CR, two(1190)))), (fm, 1., pl(tx("مَّ", 400, 960, 375, G)))]
     B += [(d0, 1.2, pl(nL)), (f1 + .56, .5, None, L.MM), (e0, .9, pl(mov("مَ", 400, 730, 375, G, two(730))), L.MM), (fm, .5, None, L.MM)]
-    sh = mov("نَّ", 400, 960, 440, G, None, Part, (1,)); lf, ld = f1 + 1.05, f1 + 2.3     # the golden crown leaves the water, goes round the letter, lands on it: there it is the shadda
+    sh = mov("نَّ", 400, 960, 440, G, None, Part, (1,)); lf, ld = f1 + .9, f1 + 1.9     # the golden crown leaves the water, goes round the letter, lands on it: there it is the shadda
     def shadda():
         """middle of the foot of the shadda, half its width"""
         cv = np.zeros((H, W, 4), F); sh.draw(cv, 0); ys, xs = np.where(cv[..., 3] > .4); return (xs.min() + xs.max()) / 2, ys.max(), (xs.max() - xs.min()) / 2
@@ -97,7 +100,7 @@ def setup(E):
     # ------------------------------------------------ 7. s08-s09: the verses of the meem, in the hall
     hx_, hy = L.shaykh("hall", 1500, 690, page=(m8 + 1.6, m10)); w3 = ["حَمَّالَةَ", "ٱلۡحَطَبِ"]; w4 = ["فَأُمُّهُۥ", "هَاوِيَةٞ"]; sg3, sg4 = [(2.86, 5.49), (5.5, 6.8)], [(.31, 2.78), (2.8, 4.7)]   # 111:4 from the first letter of its second word
     fc3 = [("<w><i>حَ</i>مَّ<i>الَةَ</i></w> <w><i>ٱلۡحَطَبِ</i></w>", 3.23, 4.05)]; fc4 = [("<w><i>فَأُ</i>مُّ<i>هُۥ</i></w> <w><i>هَاوِيَةٞ</i></w>", .9, 1.69)]
-    V3 = L.verse(w3, 190, 487, 330, r3, 2.85, sg3, fc3, until=S["s09"] + .6); V4 = L.verse(w4, 185, 620, 330, r4, .3, sg4, fc4, until=m10 + .2)
+    V3 = L.verse(w3, 175, 509, 330, r3, 2.85, sg3, fc3, until=S["s09"] + .6); V4 = L.verse(w4, 185, 620, 330, r4, .3, sg4, fc4, until=m10 + .2)
     M += [(m8 + .5, 1.8, star(hx_, hy)), (at("s08", "سُورَةِ") - .5, 1.5, pl(V3)), (S["s09"] + .1, 1.2, star(hx_, hy)), (at("s09", "سُورَةِ") - .5, 1.5, pl(V4))]; L.quiet(at("s08", "سُورَةِ"), m10, 620, 330, 700, 330, .32)
     def under(V, i):
         """x of the shining letter and lowest place where water may come"""
@@ -203,9 +206,11 @@ def setup(E):
     for i, a, b in ((big, n4, m5), (nn, c0, q11), (mm, c1, q11), (n14, m14, m15), (last, lines[0][1], mb)):   # clouds give way to the letters where they are carried
         def carried(i=i, a=a, b=b): i.x, i.y = i.pos(b) if i.pos else (i.x, i.y); return (a, b, *L._inkbox(i))
         L.boxes.append(carried)
-    L.boxes += [(a1 - .6, mw - .5, 440, 190, 830, 470), (a1 - .6, mw - .5, 1100, 190, 1490, 470)]
-    for t_, v in ((f1 + .5, "0.55"), (f2 + .25, "0.6")): L.sound(t_, "drop", v)
-    L.sound(ld - .02, "chime", "0.35"); L.AU += [(j0 + .2, "audio/water.wav", "1.6", (3, 3 + m5 - j0)), (ck, "audio/water.wav", "1.2", (6, 6 + q11 - ck)), (lt[0] - .4, "audio/water.wav", "1.1", (9, 9 + m14 - lt[0])), (m14 + 1.8, "audio/water.wav", "1.1", (2, 2 + m15 - m14 - 1.8))]   # a drop in the water, the crown that lands, the jets
+    L.boxes += [(-1, a1, 780, 180, 1150, 480), (mw - 1., mw + 3., 760, 160, 1170, 500), (a1 - .6, mw - .5, 440, 190, 830, 470), (a1 - .6, mw - .5, 1100, 190, 1490, 470)]
+    sfx = lambda t_, n, v: L.AU.append((t_, f"audio/sfx/{n}.wav", v, None))   # the things are heard, softly, when they move
+    water = lambda a, b, v, o: L.AU.append((a, "audio/water.wav", v, (o, o + b - a)))
+    for t_, n, v in ((d0 - .3, "leaves", "0.22"), (f1 + .42, "drop", "0.6"), (f2 + .2, "drop", "0.5"), (j0, "bubbles", "0.35"), (wa - .1, "fall", "0.30"), (m5 + 1.7, "page", "0.35"), (m8 + 1.6, "page", "0.35"), (q7 + .3, "leaves", "0.2"), (q11 + .3, "leaves", "0.2"), (ck - .4, "bubbles", "0.35"), (lt[0] - .5, "bubbles", "0.3")): sfx(t_, n, v)
+    L.sound(ld - .02, "chime", "0.35"); water(j0 + .2, m5 + .2, "1.6", 3); water(ck, q11, "1.2", 6); water(lt[0] - .4, m14, "1.1", 9); water(m14 + 1.8, m15, "1.1", 2)
     # the stills of story/: moment of each one
     L.story = [a1 + 1.8, g4 - .3, dm + .9, f1 + 1.52, wq + .7, r1 + 4.6, t7x + 1.4, r3 + 1.1, ck + 2.2, hi + 2., w14 + 1.6, lines[3][1] + 2.2]
     return L
