@@ -178,3 +178,8 @@ The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked:
 - Shared now: `engine/recap.py` (closing with the lines that become from the things), `tools/mark.sh <from> <to>` (emblem, file under 50 MB named after the folder), `tools/stops.py <i> <n>` (did the voice stop on the letter).
 - The voice of Gemini can change a sentence without a warning: compare every piece with its text by score, not only by ear (`doubts.py`), then say again only those pieces in one request.
 - **Breath put into the closing goes in the middle of a real silence, measured in the wave** (`voice.py`, `pauses`), never at a time taken from `align.json`: in U0.L2 it opened a hole of a second and more inside «التحسين» and the owner heard it. After inserting, list the silences of the piece again and check that each stands between two words; the check of whisper alone does not see it.
+
+## ChatGPT's limit, and real recordings of the isti'adha (U0.L4, 2026-12-24)
+- The owner's ChatGPT account has a usage limit: on 2026-12-24 every image of U0.L4 was refused («try again at Dec 26th, 11:23 PM» UTC). Try **one** image before a whole batch, and leave some use for the covers.
+- While waiting, the story can already be judged: sketches made with pieces painted for other lessons (`U0.L4-at-taawwudh/story.py`), clearly called sketches on the page. The real frames are still shown before the video.
+- al-Husary saying «أعوذ بالله من الشيطان الرجيم»: everyayah.com, `Husary_128kbps/audhubillah.mp3`.

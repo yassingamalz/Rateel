@@ -8,8 +8,8 @@ Source: the book, chapter 3, pp. 54, 57-58, 62 (`curriculum/sources/03-al-taawwu
 
 | Step | Book | Heard → seen |
 |---|---|---|
-| s01 | | outside the fortress, wind; the flame of the lantern trembles; the doors are shut |
-| s02 | p. 54 | لا بد: the way to the Mushaf goes only through the gate. Al-Husary says the isti'adha, its words light up on the arch one by one, the doors open |
+| s01 | | outside the fortress, wind; the flame of the lamp trembles; the gate is OPEN, the Mushaf is seen through it |
+| s02 | p. 54 | لا بد: al-Husary says the isti'adha, its words light up one by one; on «بالله» the flame stands still, while the wind still blows outside; then the camera goes in |
 | s03 | p. 54 | inside: no wind, the flame stands still; pavilion, al-Husary, 16:98 whole |
 | s04 | p. 54 | a row of lamps = the ayat of a surah, from the right. من بداية: the light comes in by the first gate and goes on from the first lamp; من وسطها: by the second gate, from the middle. The two gates are the same |
 | s05 | | quiz: three stone lintels |
@@ -20,8 +20,18 @@ Source: the book, chapter 3, pp. 54, 57-58, 62 (`curriculum/sources/03-al-taawwu
 | s12 | | quiz |
 | s13 | | gate, two gates, three towers, meem → sentences; the emblem; dawn |
 
-False meanings to avoid: nothing stands for the shaytan (only wind outside); the wall does not protect by itself: the doors open at the words of refuge, the light comes from above; the isti'adha is not an aya: no aya sign, another colour of the line; a raised bridge is not a mistake: never coral, all four ways end with the same light; the alif is not cancelled, it is only not said.
+False meanings to avoid: nothing stands for the shaytan (only wind outside); the wall does not protect by itself: the flame grows still at «بالله», before one goes in; the isti'adha is not an aya: no aya sign, another colour of the line; a raised bridge is not a mistake: never coral, all four ways end with the same light; the alif is not cancelled, it is only not said.
 New signs proposed: bridge up / down = stop / join (qat', wasl); light that goes out softly and a new one born = a new breath.
 Recitation: everyayah.com, Husary 128 kbps (`audhubillah`, 1:1, 1:2, 16:98); each file holds one whole sentence with silence round it: nothing is cut inside a word. The isti'adha joined with the basmala is not in these files, so ways 2-4 are only shown.
 The book says «لا بد»: the lesson keeps its word (question on the page).
 Painted: `tools/u0l4bg.list`, `tools/u0l4.list`.
+
+## Asked to ChatGPT (2026-12-24), taken into the story
+- Gate always open: a shut one would say that a reading without isti'adha is not valid; the book does not say it (`l4door` is not needed). The flame grows still at «بالله», in the wind: the refuge is Allah, not the wall.
+- Lamps of s04 with ayah numbers or «أول / وسط السورة»; «قطع / وصل» written at each bridge; the four ways seen together at the end.
+- Voice: except al-Tawba (book p. 55), each meem depends on its own joint, the second point of the summary is a whole sentence.
+- Not taken: the wind inside too.
+
+## State
+- 2026-12-24: the images were not made: ChatGPT's usage limit was reached, open again on 2026-12-26 23:23 UTC. `story/` holds SKETCHES made by `story.py` with pieces painted for other lessons. After the limit: `tools/bg.sh` and `tools/el.sh` with the two lists, `tools/key.py`, real frames, then the owner sees them before the video.
+- Questions page: `questions/questions.json`, round `story`, https://claude.ai/artifact/3wQApDf6fP3opjFoaot5aq (slug 17cab82c-b525-4639-a39a-1bab8cd13f32).

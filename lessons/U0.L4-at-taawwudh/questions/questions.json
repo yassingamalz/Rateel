@@ -1,0 +1,142 @@
+{
+ "title": "Lezione 4: le tue scelte",
+ "rounds": [
+  {
+   "id": "story",
+   "name": "Storia",
+   "intro": "Queste foto sono BOZZE: ho usato pezzi già dipinti per altre lezioni, perché oggi ChatGPT ha raggiunto il limite di immagini. Giudica la storia, non i disegni. Tocca una risposta per ogni domanda: si salva da sola. Tocca una foto per vederla grande.",
+   "q": [
+    {
+     "id": "refuge",
+     "t": "Ti piace l'inizio: il vento, la fiamma e la fortezza?",
+     "p": [
+      [
+       "story/1-fuori.jpg",
+       "Fuori: il vento piega la fiamma"
+      ],
+      [
+       "story/2-rifugio.jpg",
+       "Alla parola «بِاللَّه» la fiamma sta ferma"
+      ]
+     ],
+     "c": "Siamo fuori, nel vento. Al-Husary dice l'isti'adha e le parole si accendono. Alla parola «بِاللَّه» la fiamma si calma, poi entriamo dalla porta e arriviamo al Mushaf.",
+     "w": "La fiamma si calma prima di entrare: il rifugio è Allah, non il muro. La porta è sempre aperta e nessuna figura rappresenta lo shaytan.",
+     "o": [
+      "Sì, va bene così",
+      "Sì, ma senza vento",
+      "No, cerchiamo un'altra idea"
+     ],
+     "r": 0
+    },
+    {
+     "id": "gates",
+     "t": "Si capisce che vale all'inizio e a metà della sura?",
+     "p": [
+      [
+       "story/4-due-porte.jpg",
+       "Due porte uguali, la fila di lampade è la sura"
+      ]
+     ],
+     "c": "Le lampade sono i versetti, da destra a sinistra. Se comincio dall'inizio entro dalla prima porta. Se comincio a metà entro dalla seconda, che è uguale alla prima.",
+     "w": "È la prima regola del libro (p. 54) e la prima domanda del quiz.",
+     "o": [
+      "Sì, si capisce",
+      "No, troppo complicato"
+     ],
+     "r": 0
+    },
+    {
+     "id": "ways",
+     "t": "I quattro modi con le torri e i ponti sono chiari?",
+     "p": [
+      [
+       "story/5-quattro-modi.jpg",
+       "I quattro modi"
+      ],
+      [
+       "story/5-modo-2.jpg",
+       "Un modo da vicino"
+      ]
+     ],
+     "c": "Tre torri: isti'adha, basmala, inizio della lettura. Ponte alzato: la voce si ferma e nasce una luce nuova. Ponte abbassato: la stessa luce passa senza fermarsi.",
+     "w": "È l'immagine da ricordare. Due ponti, su o giù, danno proprio i quattro modi del libro (pp. 57-58).",
+     "o": [
+      "Sì, mi piace",
+      "L'idea sì, ma più semplice",
+      "No, cerchiamo un'altra idea"
+     ],
+     "r": 0
+    },
+    {
+     "id": "meem",
+     "t": "La regola della مِيم va bene così?",
+     "p": [
+      [
+       "story/6-la-mim.jpg",
+       "Fermarsi, unire, unire con ٱقۡرَأۡ"
+      ]
+     ],
+     "c": "Se ci fermiamo, la م ha il sukun. Se uniamo, prende la kasra. Con «ٱقۡرَأۡ» la luce passa dalla م alla ق: la alif resta scritta ma non si pronuncia.",
+     "w": "L'esempio «ٱقۡرَأۡ» è del libro (p. 62). Nel testo di partenza mancava: l'ho aggiunto.",
+     "o": [
+      "Sì, con l'esempio ٱقۡرَأۡ",
+      "Solo la مِيم, senza ٱقۡرَأۡ"
+     ],
+     "r": 0
+    },
+    {
+     "id": "voice",
+     "t": "Che cosa recita al-Husary?",
+     "p": [
+      [
+       "story/3-recitazione.jpg",
+       "An-Nahl 98, versetto intero"
+      ]
+     ],
+     "c": "Recita l'isti'adha, il versetto 98 di an-Nahl intero, e il primo modo: isti'adha, basmala e «ٱلۡحَمۡدُ لِلَّهِ», fermandosi dopo ogni parte.",
+     "w": "Ho le sue registrazioni vere solo con le pause. Per gli altri tre modi non ne ho una in cui unisce: si vedono con la luce, senza recitazione finta.",
+     "o": [
+      "Va bene: il primo si sente, gli altri si vedono",
+      "Nessuno dei quattro recitato",
+      "Ti mando io una registrazione"
+     ],
+     "r": 0
+    },
+    {
+     "id": "budda",
+     "t": "Tengo «لَا بُدَّ» come dice il libro?",
+     "p": [],
+     "c": "Il libro dice che l'isti'adha è necessaria prima di leggere. Molti sapienti la considerano invece raccomandata.",
+     "w": "Noi seguiamo il libro, ma chi studia con altri maestri può chiedere.",
+     "o": [
+      "Sì, come il libro",
+      "Aggiungi una breve frase: molti sapienti dicono «raccomandata»"
+     ],
+     "r": 0
+    },
+    {
+     "id": "img",
+     "t": "Come facciamo con le immagini?",
+     "p": [],
+     "c": "Il tuo conto ChatGPT ha raggiunto il limite. Si riapre il 27 dicembre alle 00:23, ora italiana. Mancano sei sfondi e quattro oggetti.",
+     "w": "Prima del video ti mostro comunque le immagini vere.",
+     "o": [
+      "Aspettiamo il 27 dicembre",
+      "Aggiungo crediti a ChatGPT e ti avviso",
+      "Mandami i testi: le creo io a mano"
+     ],
+     "r": 0
+    },
+    {
+     "id": "ok",
+     "end": true,
+     "t": "La storia è confermata? Intanto posso registrare la voce?",
+     "o": [
+      "Sì, registra la voce",
+      "No, prima cambia quello che ho scritto"
+     ]
+    }
+   ]
+  }
+ ]
+}

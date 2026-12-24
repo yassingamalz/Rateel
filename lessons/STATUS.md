@@ -19,7 +19,7 @@ Stati: ⬜ da fare · 🖼️ immagini da approvare · 🎬 in lavorazione · �
 | 01 | U0.L1 | الْقُرْآنُ الْكَرِيمُ | ✅ fatto (5:57) | [video](https://drive.google.com/file/d/1buXXdS6sGArvFKFyGTal-kCpZqSKDBY5/view) |
 | 02 | U0.L2 | مَا هُوَ عِلْمُ التَّجْوِيدِ؟ | ✅ fatto (4:39) | [video](https://drive.google.com/file/d/13IcL5798xCPvH7xm1xH_zXL6FTYhJ8Gu/view) |
 | 03 | U0.L3 | حُكْمُ التَّجْوِيدِ | ⬜ da fare | |
-| 04 | U0.L4 | التَّعَوُّذُ | ⬜ da fare | |
+| 04 | U0.L4 | التَّعَوُّذُ | 🎬 storia da confermare; immagini dal 27 dicembre (limite ChatGPT) | |
 | 05 | U0.L5 | الْبَسْمَلَةُ وَأَحْكَامُهَا بَيْنَ السُّورَتَيْنِ | ⬜ da fare | |
 | | **U1** | **الْحُرُوفُ وَجِهَازُ النُّطْقِ** | ⬜ ingresso con le isolette | |
 | 06 | U1.L1 | الْحُرُوفُ الْعَرَبِيَّةُ | ⬜ da fare | |
