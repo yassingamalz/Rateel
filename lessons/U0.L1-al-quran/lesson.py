@@ -47,7 +47,7 @@ def setup(E):
         elif st == "s10":
             if i == 0: [sheet(out, x + 18 * (2 - j) - 20, y + 14 * (2 - j) - 14, 210, 190, k, 5, seed=j) for j in range(3)]
             elif i == 1: [opened(out, x + dx, y + dy, 190, k, 0, 3) for dx, dy in ((-85, -62), (85, -62), (0, 62))]
-            else: pq = sheet(out, x, y + 10, 230, 190, k, 5, .75); pen(out, *pq, 170, k)
+            else: pq = sheet(out, x, y + 10, 230, 190, k, 5, .75); pq is not None and pen(out, *pq, 170, k)
         else:
             if i in (0, 2): yy = y if i == 0 else y - 62; w_ = 170 if i == 0 else 130; sheet(out, x + (40 if i == 2 else 0), yy, w_ * 1.3, w_, k, 4)
             if i in (1, 2): yy = y + 10 if i == 1 else y + 70; path(out, voice(curve((x + 170, yy), (x - 170, yy), 0), t, 34 if i == 1 else 24, 46), GOLD, 7, k)

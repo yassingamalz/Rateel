@@ -67,3 +67,24 @@ Proposals for the engine (coordinator): `opening.py`; `calm` for pictures, not o
 - A word that comes twice in a step needs `nth=`: «طبقة» (s04) and «نسخ» / «نُسَخ» (s07) were taken at their first time, because the vowels are not compared.
 - Sounds of things (`engine/audio/sfx`): pen while it writes (s06, s07, s08, m04), pages, flames where a lamp lights up, four or five very soft steps for Hudhayfa's road, leaves on arriving in the open.
 - Length 5:49. The two-line verse and the opening are waiting for the owner's word: they are shown in the whole video.
+
+## PAUSED by the owner (2026-12-24, through the coordinator)
+New painted objects first. No render, no voice requests until the coordinator says so. Nothing was sent to the owner.
+- The render made 31 parts of 32; part 20 (218.55-229.5 s) stopped at 226.4 s: the pen of the third answer of quiz 2 got no point from `sheet` in the last moment of its fade. Corrected in `lesson.py`, not yet tried. `out/full.mp4` in the container is 3 s short: do not use it. The parts are not in git.
+- Not yet done: jumps, silences, peak and one frame a second on the finished video.
+
+Objects drawn by code (to be painted), and what must move:
+| Object | Function | Steps | What moves |
+|---|---|---|---|
+| oil lamp | `lamp` | s04, s05, s11, s12, m05, m06 | off / lit, the flame trembles, the glow; one goes wrong (coral) |
+| parchment sheet, single, scattered or in a pile | `sheet` | s05, s06, s07, s08, s10, s14, m04 | appears; in s08 the lines are written from the right, a gap stays and is filled in gold |
+| reed pen | `pen` | s08, s10 | s08: the tip follows the line; s10: still |
+| closed Mushaf | `closed` | s03 (large), s07 (six small) | the cover lights up |
+| open Mushaf | `opened` | s02 (large), s07, s10, m03, m04, m05, m06 | appears, the pages light up; in s07 red lines of the rasm |
+| camel with box and lantern, no rider | `camel` | m03 (no load), m05 | legs walk, goes along the road, turned left or right |
+| Ka'ba on its ground | `Land.kaaba` | m01, m02, m05 | light only |
+| round ground under the towns (the buildings are painted) | `Land.town` | m01-m06 | appears, light |
+| map: sea, land, rivers | `Land` | m01-m06 | camera moves and zooms, small waves; must stay geographically true |
+| caravan road of dots | `dots` | m01, m03, m05 | draws itself |
+| light, road of light, wave of the voice, rings | `light`, `voice`, `glow` | s02, s03, s05, s06, s07, s11, s12, s14, m03, m04, m06 | runs, waves, shines (effects: may stay in code) |
+| answer panels | `panel` | s05, s10, s14 | appear, the right one lights up (interface: may stay in code) |
