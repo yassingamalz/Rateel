@@ -172,7 +172,9 @@ def main():
         h = login()
         r = ok(requests.put(f"{API}/videos", params={"part": "status"}, headers=h, timeout=30, json={
             "id": st[lesson]["video"], "status": {"privacyStatus": "public", "selfDeclaredMadeForKids": False,
-                                                  "containsSyntheticMedia": False, "embeddable": True}}), "publish")
+                                                  "containsSyntheticMedia": False, "embeddable": True,
+                                                  # an update resets what it leaves out: without this the statistics get hidden
+                                                  "publicStatsViewable": True}}), "publish")
         print(r.json()["status"]["privacyStatus"], f"https://youtu.be/{st[lesson]['video']}")
     else:
         sys.exit(__doc__)
