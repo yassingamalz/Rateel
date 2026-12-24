@@ -1,5 +1,5 @@
 # U0.L2: YouTube sheet
-Cover: three proposals `cover-a.jpg`, `cover-b.jpg`, `cover-c.jpg` (scenes `cover-scene-*.jpg` + `tools/cover.py`); the owner chooses. Times checked on the final video (4:39). Copy the blocks as they are.
+Cover: `cover.jpg`, chosen by the owner (2026-12-24) = `cover-scene-a.jpg` + words (`tools/cover.py`). Times checked on the final video (4:39). Copy the blocks as they are.
 
 ## Title
 ```

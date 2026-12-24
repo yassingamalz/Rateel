@@ -15,6 +15,7 @@ Testo coranico solo da quran.com. Niente critic e niente pull request senza il m
 - Look B (flat) with **painted objects** (Codex, `docs/CODEX.md`: a new container needs the owner's ChatGPT login). In the order of the course the owner confirms the objects of a lesson, then its video is made. The owner gets whole videos only. Confirmed video: on Drive (method in `LEARNED.md`), link in `STATUS.md`, with cover and texts for YouTube.
 - **U0.L0** done: video, cover (the standard for all), texts on Drive.
 - **U0.L1** done (2026-12-24, confirmed by the owner): video 5:57, cover, texts on Drive. Its rules for every lesson are the last sections of `LEARNED.md` and section 4.
+- **U0.L2** done (2026-12-24, confirmed by the owner): video 4:39, cover, texts on Drive. First lesson with painted places and one camera without cuts: start from its `lesson.py` (class `Way`) and `scenes.py`; what was learned is in the last sections of `LEARNED.md`.
 - **U0.L2**: story and objects ready (`U0.L2-ma-huwa-at-tajwid/NOTES.md`, `story/all.jpg`, `engine/img/l2_all.jpg`); the owner has to confirm. Its session is not open yet: ask first (it would be the eighth). Not on the old branch `lesson/U0.L2-ma-huwa-at-tajwid`: another name.
 - **U5.L1 to U5.L5, U5.L7** paused (sessions in `AGENTS-PLAN.md`): they use objects drawn by code; list in the `NOTES.md` of each.
 

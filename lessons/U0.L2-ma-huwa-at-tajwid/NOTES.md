@@ -51,3 +51,4 @@ ChatGPT was asked again: the weak point was one bench for the whole lesson. The 
 - Checks (2026-12-24): 6973 frames, no jump, no text nearer than 14 px, no silence, peak -2.2 dB, 48.5 MB (`../tools/mark.sh 4 268`). To hear by the owner: «تمطيط» 2:53, «الحدر» 2:57. Questions: round `video` of the page (`questions/questions.json`).
 - To make it again: `voice.py` is not needed (final voice in `audio/`); `../tools/render.sh`, then `../tools/mark.sh 4 268`.
 - 2026-12-24: the owner says the video is fine, with one fault: a silence inside «التحسين» in the closing. Corrected (`voice.py`, `pauses`); parts 27-31 made again. Three covers and `youtube.md` ready, round `cover` of the questions page.
+- 2026-12-24: cover A chosen; video, cover and texts on Drive («Rateel 02 - Ilm at-Tajwid»). The other two covers are not kept in git.

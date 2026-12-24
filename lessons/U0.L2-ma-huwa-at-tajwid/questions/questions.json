@@ -28,15 +28,15 @@
      "t": "Quale copertina scegli?",
      "p": [
       [
-       "cover-a.jpg",
+       "cover.jpg",
        "A · la pietra a metà"
       ],
       [
-       "cover-b.jpg",
+       "out/covers/cover-b.jpg",
        "B · la custodia del tartil"
       ],
       [
-       "cover-c.jpg",
+       "out/covers/cover-c.jpg",
        "C · la bottega"
       ]
      ],
