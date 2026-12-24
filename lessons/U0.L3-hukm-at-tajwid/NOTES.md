@@ -28,3 +28,5 @@ To correct in the script before the voice: every «!»; sukun at the stops; the 
 
 **Voice (2026-12-24):** Orus, whole takes; `voice.py` cleans all pieces the same way, takes s04, s14, s16 from second takes and puts the breath in the closing. `doubts.py` scores doubtful words, `../tools/stops.py` the stops. **Recitation:** al-Husary (Muallim), `verse.json`: 2:49 «سُوٓءَ ٱلۡعَذَابِ», 2:54 «أَنفُسَكُمۡ» (the second one, before his pause); checked with `cutcheck.py`.
 **Video:** `lesson.py`, 5:14, one way without cuts. Render: `../tools/render.sh ~/lessons-venv/bin/python ../engine/run.py`, then `../tools/mark.sh`.
+
+**Sent to the owner 2026-12-24** (5:14, 48 MB, 7843 frames, no jump, no silence, peak -2.3 dB). Page: round `video` first. **STOP: waits for the ok**, then covers and `youtube.md`.

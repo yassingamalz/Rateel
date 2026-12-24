@@ -186,3 +186,4 @@ The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked:
 - During a camera move the title changes shape (one long morph) instead of standing still over walls that pass under it.
 - A quiz inside a painted place: choose the camera so that a plain piece of wall is free for the signs, and hide the objects that would stand behind them; the line of the time goes under the question.
 - Two letters inside tablets: `scenes.glyph` / `letter(to=, u=)` mixes the distances from the edge, so a letter flows into another at any size.
+- Look at one frame per second of the FINISHED video, not only at chosen stills: it showed a beam falling with two equal letters (two times too close to each other) and two moons in one sky. Only the parts that change are rendered again (`run.py render <i> 32`, then `assemble 32`).
