@@ -2,11 +2,13 @@
 
 Aggiornata il 24 dicembre 2026. Una riga per ogni video, nell'ordine del corso. **✅ fatto** = confermato e caricato su Drive, con il link.
 
-Ogni video ha anche copertina e testi per YouTube (`cover.jpg` e `youtube.md` nella sua cartella, copia su Drive). Pronti: U0.L0, U0.L1.
+Ogni video ha anche copertina e testi per YouTube (`cover.jpg` e `youtube.md` nella sua cartella, copia su Drive). Pronti: U0.L0, U0.L1, U0.L2, U0.L3.
 
 **Su YouTube:** U0.L0 **pubblico** dal 24 dicembre 2026: https://youtu.be/21TSRR0CUjQ, primo commento inserito, da fissare a mano (playlist pubblica «رَتِّلْ: تعلّم التجويد من الصفر»: https://www.youtube.com/playlist?list=PLG4WgSg4-qLo). Passi fatti: `youtube.json`.
 
 U0.L1 **pubblico** dal 24 dicembre 2026: https://youtu.be/yTarQ09wE0E. U0.L2 **pubblico** dal 24 dicembre 2026: https://youtu.be/3HEC2ATDF0k. Primi commenti inseriti, da fissare a mano.
+
+U0.L3 su YouTube ma **privato** dal 24 dicembre 2026: https://youtu.be/bAHujsZN0Us. Si pubblica quando lo dice il proprietario.
 
 Ordine di lavoro: lezioni 01-05, poi l'unità 5 (26-37), poi 06 e tutte le altre. Su YouTube la playlist segue sempre la colonna N. Canale: [سراج الأحاديث](https://www.youtube.com/@siraajalahadith).
 
@@ -18,7 +20,7 @@ Stati: ⬜ da fare · 🖼️ immagini da approvare · 🎬 in lavorazione · �
 | | **U0** | **الْمُقَدِّمَاتُ** | 🖼️ ingresso con le isolette: immagini da approvare | |
 | 01 | U0.L1 | الْقُرْآنُ الْكَرِيمُ | ✅ fatto (5:57) | [video](https://drive.google.com/file/d/1buXXdS6sGArvFKFyGTal-kCpZqSKDBY5/view) |
 | 02 | U0.L2 | مَا هُوَ عِلْمُ التَّجْوِيدِ؟ | ✅ fatto (4:39) | [video](https://drive.google.com/file/d/13IcL5798xCPvH7xm1xH_zXL6FTYhJ8Gu/view) |
-| 03 | U0.L3 | حُكْمُ التَّجْوِيدِ | 🎬 video intero mandato, aspetta l'ok | |
+| 03 | U0.L3 | حُكْمُ التَّجْوِيدِ | ✅ fatto (5:14) | [video](https://drive.google.com/file/d/1zb2GbGwRGtKDMU3awCE7Gg6YQdfqWtk5/view) |
 | 04 | U0.L4 | التَّعَوُّذُ | ⬜ da fare | |
 | 05 | U0.L5 | الْبَسْمَلَةُ وَأَحْكَامُهَا بَيْنَ السُّورَتَيْنِ | ⬜ da fare | |
 | | **U1** | **الْحُرُوفُ وَجِهَازُ النُّطْقِ** | ⬜ ingresso con le isolette | |

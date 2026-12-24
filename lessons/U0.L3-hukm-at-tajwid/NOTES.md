@@ -30,3 +30,5 @@ To correct in the script before the voice: every «!»; sukun at the stops; the 
 **Video:** `lesson.py`, 5:14, one way without cuts. Render: `../tools/render.sh ~/lessons-venv/bin/python ../engine/run.py`, then `../tools/mark.sh`.
 
 **Sent to the owner 2026-12-24** (5:14, 48 MB, 7843 frames, no jump, no silence, peak -2.3 dB). Page: round `video` first. **STOP: waits for the ok**, then covers and `youtube.md`.
+
+**Confirmed by the owner 2026-12-24.** Drive «Rateel 03 - Hukm at-Tajwid» (video 48,451,718 bytes, cover, texts); YouTube private, https://youtu.be/bAHujsZN0Us. Covers A, B, C in `story/cover-*.jpg`, page round `cover`. To change the cover on YouTube: new `cover.jpg`, set `cover` to false in `lessons/youtube.json`, `youtube.py upload` again (it does not upload the video twice); change it on Drive too.

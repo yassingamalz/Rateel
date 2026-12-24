@@ -2,6 +2,50 @@
  "title": "Lezione 3: le tue scelte",
  "rounds": [
   {
+   "id": "cover",
+   "name": "La copertina",
+   "intro": "Il video è già su YouTube, privato. Scegli la copertina e dimmi quando pubblicarlo. Alla fine scrivi «fatto» in chat.",
+   "q": [
+    {
+     "id": "cover",
+     "t": "Quale copertina vuoi?",
+     "p": [
+      [
+       "story/cover-a.jpg",
+       "A: la bilancia che pende"
+      ],
+      [
+       "story/cover-b.jpg",
+       "B: l'ago un po' fuori posto"
+      ],
+      [
+       "story/cover-c.jpg",
+       "C: la casa dei pesi"
+      ]
+     ],
+     "c": "Per ora sul video privato c'è la A. Se scegli un'altra, la cambio io.",
+     "w": "La A si capisce subito anche piccola sul telefono: due colori, una parte che cade. La B è molto semplice. La C è bella, ma piccola si legge meno.",
+     "o": [
+      "A: la bilancia",
+      "B: l'ago",
+      "C: la casa",
+      "Nessuna, rifalle (scrivo come)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "publish",
+     "end": true,
+     "t": "Quando lo rendo pubblico?",
+     "o": [
+      "Resta privato, te lo dico io",
+      "Pubblicalo quando scrivo «fatto»",
+      "In un giorno preciso (lo scrivo)"
+     ]
+    }
+   ]
+  },
+  {
    "id": "video",
    "name": "Il video",
    "intro": "Prima guarda il video che ti ho mandato in chat, poi tocca una risposta per ogni domanda: si salva da sola. Alla fine scrivi «fatto» in chat.",
