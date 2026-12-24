@@ -8,7 +8,7 @@ Stati: ⬜ da fare · 🖼️ immagini da approvare · 🎬 in lavorazione · �
 |---|---|---|---|---|
 | 00 | U0.L0 | Intro del corso | 🎬 si rimonta con gli elementi dipinti (la versione 6 era confermata) | [cartella](https://drive.google.com/drive/folders/16zhPBb3390K1T94_mzLg7W8uED9ZQnaT) (vuota) |
 | | **U0** | **الْمُقَدِّمَاتُ** | 🖼️ ingresso con le isolette: immagini da approvare | |
-| 01 | U0.L1 | الْقُرْآنُ الْكَرِيمُ | ⏸️ in pausa: prima gli elementi dipinti da confermare | |
+| 01 | U0.L1 | الْقُرْآنُ الْكَرِيمُ | 🎬 elementi dipinti confermati, si rifà il video | |
 | 02 | U0.L2 | مَا هُوَ عِلْمُ التَّجْوِيدِ؟ | ⬜ da fare | |
 | 03 | U0.L3 | حُكْمُ التَّجْوِيدِ | ⬜ da fare | |
 | 04 | U0.L4 | التَّعَوُّذُ | ⬜ da fare | |

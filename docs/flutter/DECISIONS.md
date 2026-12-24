@@ -669,3 +669,4 @@ Newest entries at the bottom. Status: ✅ decided by the owner · 🟡 proposed,
 | 2026-12-24 | Small islands: idea liked, but the objects drawn by code are "too banal": painted objects in the style of the rest (Codex, 3 samples first, `lessons/tools/unit0.list`) | ✅ (owner) |
 | 2026-12-24 | Intro: the painted elements are "much better than the old ones"; the whole intro is made again with them (`lessons/engine/painted.py`), after correcting every wrong place or overlap (`lessons/tools/places.py`). Nothing goes on Drive until this version is confirmed | ✅ (owner) |
 | 2026-12-24 | All the lessons that use objects drawn by code are paused. The owner confirms the painted objects lesson by lesson, in the order of the course, before each video is made again | ✅ (owner) |
+| 2026-12-24 | U0.L1: all the painted objects confirmed (`lessons/engine/img/l1_*.png`); the video is made again with them, with special care for the movement | ✅ (owner) |
