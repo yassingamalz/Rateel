@@ -456,3 +456,5 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] Lessons (look B confirmed 2026-12-23): owner to approve `lessons/PLACES.md` and to choose the next lesson; covers and trailer in the painted look A.
 - [ ] Lessons: decide with the owner where the 65 new videos are kept (about 3 GB, not in git): YouTube unlisted, Drive or other.
 - [ ] Lessons, wave 1 (U5.L1-L5, U5.L7): stories and stills to the owner on one page, then the videos of the approved ones (`lessons/AGENTS-PLAN.md`).
+- [ ] Lessons: the Google key reached its **monthly spending cap** (2026-12-23 23:32 UTC): no voice until the owner raises it. Then U0.L1, U5.L4, U5.L5, then U5.L1, L2, L3, L7 again with one voice.
+- [ ] Lessons: the map of islands in front of every lesson (3-4 s), as a piece of the engine.

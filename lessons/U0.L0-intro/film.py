@@ -7,11 +7,12 @@ AL = json.load(open("align.json")); bare = lambda w: re.sub("[\u064b-\u0652]", "
 # ---- the clock
 R0, RA, RB = 1.7, 2.0, 7.3; T0 = {}; AU = [(R0, "audio/husary-073004.mp3", "voice", (RA, RB))]
 def nar(s, t): T0[s] = t; AU.append((t, f"audio/orus-{s}-n.wav", "voice", None)); return t + AL[f"orus-{s}-n"]["dur"]
-def at(s, w): return T0[s] + next(a for v, a, b in AL[f"orus-{s}-n"]["words"] if bare(v) == w)
+GAP, CUT = 2.0, 4.12   # s05: a rest after «نبدأ», so that the names of the islands can be read
+def at(s, w): x = next(a for v, a, b in AL[f"orus-{s}-n"]["words"] if bare(v) == w); return T0[s] + x + (GAP if s == "s05" and x > CUT else 0)
 e2 = nar("s02", R0 + RB - RA + 2.0); LAND = at("s02", "صحيحة")
 nar("s03", e2 + .9); a1 = T0["s03"] + .3; a2 = a1 + 2.3; a3 = a2 + 2.3; a4 = a3 + 2.3
 nar("s04", a4 + 1.7); a5 = T0["s04"] + 1.0; a6 = at("s04", "نمد"); a7 = a6 + 2.9; a8 = a7 + 2.2
-nar("s05", a8 + 1.5); a9 = at("s05", "نقف") - .2; a10 = at("s05", "نبدأ") + .3; a11 = at("s05", "المصحف"); a12 = at("s05", "الحفظ") + .1
+nar("s05", a8 + 1.5); AU[-1:] = [(T0["s05"], "audio/orus-s05-n.wav", "voice", (0, CUT)), (T0["s05"] + CUT + GAP, "audio/orus-s05-n.wav", "voice", (CUT, AL["orus-s05-n"]["dur"]))]; a9 = at("s05", "نقف") - .2; a10 = at("s05", "نبدأ") + .3; a11 = at("s05", "المصحف"); a12 = at("s05", "الحفظ") + .1
 e6 = nar("s06", a12 + 3.2); B0, B1 = T0["s06"] - .5, e6 + .5
 e7 = nar("s07", e6 + 1.6); e8 = nar("s08", e7 + 1.3); GO = T0["s08"] - 1.2; TOTAL = e8 + 4.0
 ARR = {0: LAND, 1: a1, 2: a2, 3: a3, 4: a4, 5: a5, 6: a6, 7: a7, 8: a8, 9: a9, 10: a10, 11: a11, 12: a12}; HOP = 1.55
@@ -27,7 +28,7 @@ def cam(t):
         if e > 0: z = math.exp(math.log(c[2]) * (1 - e) + math.log(q[2]) * e); w = e if abs(z / c[2] - 1) < .2 and abs(q[2] / c[2] - 1) < .2 else (1 / z - 1 / c[2]) / (1 / q[2] - 1 / c[2]); c = (c[0] * (1 - w) + q[0] * w, c[1] * (1 - w) + q[1] * w, z)
     return c[0], c[1], c[2] * (1 + .008 * math.sin(t * .35))
 def light(t):
-    p = -.3 + .32 * ez((t - LAND + .5) / 1.); p += .12 * ez((t - ARR[1] + HOP + .5) / .7)
+    p = -.3 + .15 * ez((t - LAND + 1.4) / 1.) + .15 * cl((t - LAND + .35) / 1.1); p += .14 * ez((t - ARR[1] + HOP + .3) / .6)
     for i in range(1, 13): p += (1.0 if i < 12 else .98) * ez((t - ARR[i] + HOP) / (HOP + .1))
     return p
 SEG = [("وَرَتِّلِ", 2.04, 3.7), ("ٱلۡقُرۡءَانَ", 3.8, 5.3), ("تَرۡتِيلًا", 5.35, 7.2)]
@@ -63,8 +64,8 @@ def frame(t):
     if f > 0 and k > .01:
         f = f * f * (3 - 2 * f); u = np.linspace(0, f, max(2, int(140 * f))); l = np.stack([600 + 758 * u, 400 + 10 * u - 230 * np.sin(np.pi * u) + 26 * np.sin(u * 14 - t * 1.2) * (1 - u) * u * 4], 1); z = c[2] / .95; cx, cy = POS[0][0] - 420, POS[0][1] - 330; l = np.stack([X(cx + (l[:, 0] - 960) / .95), Yy(cy + (l[:, 1] - 540) / .95)], 1); line_(o, l, GOLD, 18, .2 * k); line_(o, l, CREAM * .4 + GOLD * .6, 5, .95 * k); glow(o, *l[-1], 90 + 160 * ez((t - LAND + .2) / .6), CREAM, .9 * k)
     for i in range(1, 13):   # the names of the islands
-        t1 = ARR[i + 1] - HOP + .1 if i < 12 else B0 - 1.4; a = ez((t - ARR[i] + .15) / .6) * (1 - ez((t - t1) / .45))
-        if a > .01: M.name(o, f"n{i}", X(POS[i][0]) - (350 if i in (4, 9) else 0), Yy(POS[i][1] + 40 + 425 / 1.08) + 34 * (1 - ez((t - ARR[i] + .15) / .8)) - (30 if i == 12 else 0), t, 130 if i != 10 else 124, a)
+        t1 = ARR[i + 1] - HOP + .4 if i < 12 else B0 - 1.4; a = ez((t - ARR[i] + .5) / .5) * (1 - ez((t - t1) / .45))
+        if a > .01: M.name(o, f"n{i}", X(POS[i][0]) - (350 if i in (4, 9) else 0), Yy(POS[i][1] + 40 + 425 / 1.08) + 34 * (1 - ez((t - ARR[i] + .5) / .7)) - (30 if i == 12 else 0), t, 130 if i != 10 else 124, a)
     k = ez((t - B0) / 1.) * (1 - ez((t - B1) / 1.))
     if k > .01:   # what there is in a lesson
         b = cv2.resize(cv2.GaussianBlur(cv2.resize(o, (W // 2, H // 2), interpolation=cv2.INTER_AREA), (0, 0), .3 + 2 * k), (W, H)); q = min(1, k * 4); o[:] = (b * q + o * (1 - q)) * (1 - .58 * k)
