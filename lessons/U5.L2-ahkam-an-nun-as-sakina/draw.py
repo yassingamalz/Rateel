@@ -102,10 +102,10 @@ class Crossroads:
         any_ = 0.
         for (m, g, inn), cut, (pr, br, col) in zip(s.c, s.cuts, paths):
             if pr <= .01 or br <= .01: continue
-            any_ = max(any_, br * min(1, pr * 5)); lm = M(m * np.clip((pr * 1.12 - g) / .08, 0, 1)) * br; gl = cv2.resize(cv2.GaussianBlur(lm[::4, ::4], (0, 0), 9), (W, H)); WD.lit_(out, gl * .5) if col is None else out.__setitem__(slice(None), out * (1 - .45 * gl[..., None]) + col * .45 * gl[..., None])
+            any_ = max(any_, br * min(1, pr * 5)); lm = M(m * np.clip((pr * 1.12 - g) / .08, 0, 1)) * br * (1 - (1 - star) * np.clip((WD.Y - oy - 838) / 34, 0, 1)); gl = cv2.resize(cv2.GaussianBlur(lm[::4, ::4], (0, 0), 9), (W, H)); WD.lit_(out, gl * .5) if col is None else out.__setitem__(slice(None), out * (1 - .45 * gl[..., None]) + col * .45 * gl[..., None])
             lay(out, lm, F((.33, .70, .96)) if col is None else col * .92); lay(out, M(inn) * lm, F((.50, .84, 1.)) if col is None else col); lay(out, M(cut) * lm, F((.26, .58, .84)) if col is None else col * .75, .75)
         lay(out, M(s.star), WD.hx("#C79A48") * (.75 + .25 * any_) + F((.05, .10, .12)) * any_, star)
-        for sp, i, x, yb, h, fl in (("garden", 3, 1822, 880, 120, 0), ("garden", 3, 118, 860, 110, 1), ("trees", 4, 1742, 1020, 150, 0), ("trees", 4, 205, 1020, 160, 1), ("garden", 2, 440, 1000, 120, 0), ("garden", 3, 1560, 930, 95, 1)): q = WD.tint(E, sp, i, h, WD.NEAR, .08, 0, bool(fl)); WD.put(out, q, x + ox - q.shape[1] / 2, yb + oy - q.shape[0])
+        for sp, i, x, yb, h, fl in (("garden", 3, 1822, 880, 120, 0), ("garden", 3, 118, 860, 110, 1), ("trees", 4, 1742, 1020, 150, 0), ("trees", 4, 205, 1020, 160, 1), ("garden", 2, 268, 1046, 104, 0), ("garden", 3, 1640, 896, 84, 1)): q = WD.tint(E, sp, i, h, WD.NEAR, .08, 0, bool(fl)); WD.put(out, q, x + ox - q.shape[1] / 2, yb + oy - q.shape[0])
         for x, (lit, col) in zip(POST, lamps): post(E, out, x + ox, 764 + oy, 172, t, lit, col, 114, -1)
 def lane(E, out, t, ox, oy, xs, lamps):
     """the lane of the four lanterns, seen from the side"""

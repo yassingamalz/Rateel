@@ -15,12 +15,12 @@ Talk to the owner in **Italian**; write docs in English. Read this file, then `S
 **One folder for each lesson, and common folders.** Before any work read `LEARNED.md`: everything decided or found out in all the chats.
 | Lesson | State |
 |---|---|
-| `U0.L0-intro/` | introduction, version 4 sent to the owner on 24 Dec |
+| `U0.L0-intro/` | introduction, version 5 sent to the owner on 24 Dec |
 | `U0.L1-al-quran/` | stills approved, own session; voice from 24 Dec 08:00 UTC |
 | `U5.L1` to `U5.L5`, `U5.L7` | whole videos seen or being made; final voice from 24 Dec 08:00 UTC |
 | `U5.L6-al-iqlab/` | complete, the sample |
 
-Common: `engine/` (motor, pictures, sounds), `tools/` (voice, checks), `fonts/`, `curriculum/` (scripts of the 66 lessons, the book, the Qur'an text); the rules are the `.md` files here.
+Common: `engine/` (motor, pictures, sounds; `opening.py` = the map of islands that opens every lesson, `islands.py` = the map), `tools/` (voice, checks), `fonts/`, `curriculum/` (scripts of the 66 lessons, the book, the Qur'an text); the rules are the `.md` files here.
 
 ## What is where
 | Path | What |

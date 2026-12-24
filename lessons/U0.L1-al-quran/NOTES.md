@@ -44,3 +44,16 @@ Owner: be concrete, tell the history too: Uthman sent the Mushaf to several land
 Place: 1 after s06; 2 to 5 take the place of s09 (after Zayd, s08); 6 opens s12. Length: about 1:15 more, near 6:15. The readers' names of the other towns: Zayd (Madina), Ibn al-Sa'ib (Makka), al-Mughira (Sham), Amir (Basra): not said, to keep it light.
 
 **State, 2026-12-24 night:** pictures and scenes approved by the owner. `history.py` = the six scenes inside the lesson, every thing on its word; `script.json` has the new steps `m01`-`m06` (s09 became m02-m05). Times still estimated (`align.json` is a draft): 6:12. To do: voice with gemini 2.5 pro in 2 requests (from 08:00 UTC: delete `align.json` first), denoise, true times of the recitation, `check_gaps.py`, map of islands, whole video.
+
+## Before the voice (production session, 2026-12-24)
+Every step was looked at on frames every 1.5 s. Corrected:
+- **Opening** (`opening.py`, one file, `opening(L, E, island)`): 3.7 s. The sea with all the islands from high up, a light falls on island 0 (for the others it comes along the stones from the island before), the island wakes up, the light rises over its roofs and becomes the moon of the lesson. Pictures: `story/apertura.jpg`. Tried only with island 0. It needs `U0.L0-intro/islands.py`.
+- **Recitation 35:32** measured on the spectrogram (`verse.json`): whisper was off by up to 0.25 s at the borders of the words. The voice ends at 7.76 s, then a true pause until 10.18; the file is cut at 9.0, in the silence.
+- The verse is now on two lines at size 134 (it was one line at 92, below the 130 of the engine's guide).
+- s04: the lamp that goes wrong has a coral ring (it was not seen). s08: the pen no longer passes over the title. s11: the waves no longer touch «نزل به جبريل»; two rings of light on «بألفاظه» and «ومعانيه» (there were 6 still seconds).
+- s12 to s13: the reciter of the hall now comes with the hall (for a moment two reciters were seen).
+- Map: roads begin and end outside the towns and no name is crossed by a road; no camel over the Ka'ba (the Mushaf and the lamp go to Makka by themselves); the bushes near the lens are hidden on the map; the chain of Kufa stands on land.
+- No clouds behind pictures and panels; the dark ground is there only while there are words on it.
+- Sounds: birds as loud as in the introduction where we are in the open air, single birds at the changes of place, wind on the map; 10 soft bells in the whole lesson.
+
+Proposals for the engine (coordinator): `opening.py`; `calm` for pictures, not only for texts; hiding the front bushes (`hide_front` in `history.py`); `trim` for roads on the map; the reciter of a hall placed with `spot`.

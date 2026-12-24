@@ -2,12 +2,13 @@
 import cv2, math, json, numpy as np, world as WD
 from kit import Stage, ez, cl, CORAL, MINT
 from things import *
-from history import History
+from history import History, hide_front
+from opening import opening
 def setup(E):
     L = Stage(E, drift=0.); at, tx, pl, S, M, B, lab = L.at, L.tx, L.pl, L.S, L.M, L.B, L.label; win = lambda t, a, b, d0=.6, d1=.5: ez((t - a) / d0) * (1 - ez((t - b) / d1)); Lp = ("s05", "s10", "s14")
     # ---- 1. the clock
-    L.nar("s01", 4.6, .9); L.nar("s02", .9, 1.); L.nar("s03", .9, 1.2); L.nar("s04", 1.1, 1.6); L.quiz("s05"); L.nar("s06", 1.2, 1.8); L.nar("m01", 1.6, 1.8); L.nar("s07", 1.4, 1.6); L.nar("s08", 1.4, 1.6); L.nar("m02", 1.8, 1.2); L.nar("m03", 1.6, 1.6); L.nar("m04", 1.6, 1.4); L.nar("m05", 1.8, 2.4)
-    L.quiz("s10"); L.nar("s11", 1.4, 1.6); L.nar("m06", 1.8, 1.8); L.nar("s12", 1.2, 1.6); L.nar("s13", 1.3, .5); VS = json.load(open("verse.json")); r = L.recite("s13", "035032", VS["from"], VS["to"], .8); L.quiz("s14"); L.nar("s15", 1.2, 4.2)
+    L.nar("s01", (D := opening(L, E, 0)) + .5, .9); L.nar("s02", .9, 1.); L.nar("s03", .9, 1.2); L.nar("s04", 1.1, 1.6); L.quiz("s05"); L.nar("s06", 1.2, 1.8); L.nar("m01", 1.6, 1.8); L.nar("s07", 1.4, 1.6); L.nar("s08", 1.4, 1.6); L.nar("m02", 1.8, 1.2); L.nar("m03", 1.6, 1.6); L.nar("m04", 1.6, 1.4); L.nar("m05", 1.8, 2.4)
+    L.quiz("s10"); L.nar("s11", 1.4, 1.6); L.nar("m06", 1.8, 1.8); L.nar("s12", 1.2, 1.6); L.nar("s13", 1.3, .5); VS = json.load(open("verse.json")); r = L.recite("s13", "035032", VS["from"], VS["to"], .5); L.quiz("s14"); L.nar("s15", 1.2, 4.2)
     # ---- 2. the way: the city, the road over the hills, the hall of the writers, the towns, the garden, and home
     low = dict(front=[("trees", 4, -10, 330, 1190), ("trees", 4, 2050, 330, 1190)], gap=[]); g6 = S["s04"] - .3
     road = dict(far=[("city0", 1, 300, 170), ("trees0", 0, 1210, 120), ("city0", 2, 1640, 200)], mid=[("trees0", 0, 90, 200), ("trees0", 5, 1800, 210)], near=[("trees0", 4, 150, 90), ("trees0", 4, 1500, 80)], **low)
@@ -35,6 +36,7 @@ def setup(E):
         for i, a, b in LK:
             q = cl((t - T[i] - .25) / max(.3, T[i + 1] - T[i] - .1)); e = (i, a) == BAD
             if q > 0: l = curve(f(P(i, a)), f(P(i + 1, b)), 0, 12, q); n = 1. if not e else 1 - ez((t - tb - .6) / .8); path(out, l, CORAL if e and bad > .3 else GOLD, max(2, 4 * z), .62 * k * n)
+        if z > .9 and bad > .01: X_, Y_ = f(P(*BAD)); path(out, circ(X_, Y_ + 22, 74 + 30 * (1 - bad)), CORAL, 6, bad * k)
         for i in range(5):
             for j in range(5): e = (i, j) == BAD; lamp(out, *f(P(i, j)), 62 * z, ez((t - T[i]) / .5) * (1 if not e else 1 - .5 * bad), k, t, bad if e else 0.)
     def icon(out, st, i, x, y, k, t, hot):
@@ -50,15 +52,14 @@ def setup(E):
             if i in (0, 2): yy = y if i == 0 else y - 62; w_ = 170 if i == 0 else 130; sheet(out, x + (40 if i == 2 else 0), yy, w_ * 1.3, w_, k, 4)
             if i in (1, 2): yy = y + 10 if i == 1 else y + 70; path(out, voice(curve((x + 170, yy), (x - 170, yy), 0), t, 34 if i == 1 else 24, 46), GOLD, 7, k)
     def panel(x, y, w, h): u = np.linspace(-1, 1, 60); d = np.abs(u); a = lambda e: y - h / 2 - e + h * .16 * (1 - np.sqrt(np.clip(1 - d ** 2.2, 0, 1))); return lambda e: np.vstack([np.stack([x + u * (w / 2 + e), a(e)], 1), np.stack([x - u * (w / 2 + e), 2 * y - a(e)], 1)])
-    for a, b in (("s07", "s08"), ("s08", "m02"), ("s13", "s14"), ("s14", "s15")): L.quiet(S[a] - .2, S[b] - .1, 960, 92, 700, 110, .74)
-    [L.quiet(S["s03"], g6, x, 660, 330, 330, .55) for x in (1480, 440)]; L.quiet(S["s06"], e6_ := S["m01"] - .1, 1130, 560, 330, 230, .5)
-    # ---- 4. the pictures
+    for a, b in (("s07", "s08"), ("s08", "m02"), ("s14", "s15")): L.quiet(S[a] - .2, S[b] - .1, 960, 92, 760, 130, .60)
+        # ---- 4. the pictures
     a2, b2, c2 = at("s02", "كَلَامُ") - .3, at("s02", "الْمُنَزَّلُ") - .4, S["s03"] - .1; I3 = [at("s03", w) - .3 for w in ("الْمُتَعَبَّدُ", "الْمَكْتُوبُ", "الْمَنْقُولُ", "الْمُتَحَدَّى")]
     w4 = at("s04", "النَّقْلُ") - .4; T4 = [w4, at("s04", "الأَخْبَارِ") - .2, at("s04", "طَبَقَةً") - .2, at("s04", "طَبَقَةٍ") - .1, at("s04", "طَبَقَةٍ") + 1.]; B4 = at("s04", "يُحِيلُ") - .2; e4 = L.n0["s05"] - .7
     w6, v6, j6, e6 = at("s06", "مَكْتُوبًا") - .4, at("s06", "وَمَنْطُوقًا") - .3, at("s06", "وَصَلَنَا") - .3, S["m01"] - .1
     I7 = [at("s07", w) - .3 for w in ("كِتَابَةُ", "تَفْرِيغُهَا", "نَسْخُ", "نُسَخٌ", "عِلْمُ")]; e7 = S["s08"] - .1; w8, s8, f8, e8 = at("s08", "أَكْتُبُ") - .3, at("s08", "سَقْطٌ") - .4, at("s08", "أَقَامَهُ") - .3, S["m02"] - .1; o8 = at("s08", "أَخْرُجُ") - .5
-    HI = History(L, E)
-    a11, b11, r11, c11, e11 = at("s11", "نَزَلَ") - .4, at("s11", "الصَّحَابَةُ") - .4, at("s11", "وَأَعَادُوهُ") - .2, at("s11", "نَقَلُوهُ") - .3, S["m06"] - .1; h12, i12, e12 = at("s12", "شَيْخًا") - .4, at("s12", "جِبْرِيلَ") - .4, S["s13"] - .1
+    HI = History(L, E); hide_front(L, HI); [L.quiet(ti - .3, g6, x, y, 300, 170, .5) for ti, (x, y) in zip(I3, ((1480, 395), (1480, 770), (440, 395), (440, 770)))]; [L.quiet(ti - .2, e6, 1130, y, 290, 105, .42) for ti, y in ((w6, 420), (v6, 640))]
+    a11, b11, r11, c11, e11 = at("s11", "نَزَلَ") - .4, at("s11", "الصَّحَابَةُ") - .4, at("s11", "وَأَعَادُوهُ") - .2, at("s11", "نَقَلُوهُ") - .3, S["m06"] - .1; R11 = [at("s11", w) - .1 for w in ("بِأَلْفَاظِهِ", "وَمَعَانِيهِ")]; h12, i12, e12 = at("s12", "شَيْخًا") - .4, at("s12", "جِبْرِيلَ") - .4, S["s13"] - .1
     def behind(out, fg, t):
         k = win(t, q2 + .7, c2, 1.2, .5)
         if k > .01:   # s02 the light comes down on the open Mushaf
@@ -96,16 +97,16 @@ def setup(E):
                 L.say(out, f"l{i}", x, 840, j, CREAM)
         k = win(t, S["s08"] + .7, e8)
         if k > .01:   # s08 what was missing is put right
-            glow(out, 960, 540, 420, .35 * k); u = cl((t - w8) / max(1., s8 - w8 - .6)); fx = ez((t - f8) / 1.2); p = sheet(out, 960, 520 + 50 * (1 - k), 900, 480, k, 5, u, gap=(2, .38, .60), fix=fx)
-            z = win(t, s8, f8 + .6, .4, .5); xx = 960 + 900 * .40 - 720 * .49; path(out, circ(xx, 520, 104, 46), CORAL, 6, z * k); pen(out, *(p if p is not None else (1320, 360)), 330, k)
+            glow(out, 960, 540, 420, .35 * k); u = cl((t - w8) / max(1., s8 - w8 - .6)); fx = ez((t - f8) / 1.2); p = sheet(out, 960, 540 + 50 * (1 - k), 900, 460, k, 5, u, gap=(2, .38, .60), fix=fx)
+            z = win(t, s8, f8 + .6, .4, .5); xx = 960 + 900 * .40 - 720 * .49; path(out, circ(xx, 540, 104, 44), CORAL, 6, z * k); pen(out, *(p if p is not None else (1320, 390)), 235, k)
         k = win(t, S["s11"] + .9, e11)
         if k > .01:   # s11 from mouth to ear: the light goes, comes back, and only then goes on
-            g = ez((t - a11) / 1.6); m = np.exp(-((WD.X[None] - 1610) / 70) ** 2) * np.clip((470 * g - WD.Y) / 50 + .5, 0, 1) * .5 * k; WD.lit_(out, m); glow(out, 1610, 470, 130, .95 * g * k); poly(out, circ(1610, 470, 30 * g + .1), CREAM, k * g); cols = ((1130, b11), (720, c11), (330, c11 + 1.7))
+            g = ez((t - a11) / 1.6); m = np.exp(-((WD.X[None] - 1610) / 70) ** 2) * np.clip((330 * g - WD.Y) / 50 + .5, 0, 1) * .5 * k; WD.lit_(out, m); glow(out, 1610, 330, 130, .95 * g * k); poly(out, circ(1610, 330, 30 * g + .1), CREAM, k * g); [path(out, circ(1610, 330, 40 + 150 * u_), GOLD, 5, .8 * k * (1 - u_)) for q_ in R11 for u_ in ((t - q_) / 1.5,) if 0 < u_ < 1]; cols = ((1130, b11), (720, c11), (330, c11 + 1.7))
             for ci, (x, ti) in enumerate(cols):
                 x0 = 1610 if ci == 0 else cols[ci - 1][0] - 40
-                for j, y in enumerate((350, 490, 630)):
-                    u = ez((t - ti) / 1.2); a = (x0, 470 if ci == 0 else y); b = (x + 50, y); u > 0 and path(out, voice(curve(a, b, 0, 80, u), t, 13, 44), GOLD, 5, .9 * k)
-                    if ci == 0: v = ez((t - r11) / 1.1) * (1 - ez((t - r11 - 2.2) / .6)); v > 0 and path(out, voice(curve((b[0], y + 40), (a[0], 520), 0, 80, v), -t, 11, 44), MINT, 5, .85 * k * (1 - ez((t - r11 - 1.8) / .6)))
+                for j, y in enumerate((320, 480, 640)):
+                    u = ez((t - ti) / 1.2); a = (x0, 330 if ci == 0 else y); b = (x + 50, y); u > 0 and path(out, voice(curve(a, b, 0, 80, u), t, 13, 44), GOLD, 5, .9 * k)
+                    if ci == 0: v = ez((t - r11) / 1.1) * (1 - ez((t - r11 - 2.2) / .6)); v > 0 and path(out, voice(curve((b[0], y + 40), (a[0], 372), 0, 80, v), -t, 11, 44), MINT, 5, .85 * k * (1 - ez((t - r11 - 1.8) / .6)))
                     lamp(out, x, y, 92, ez((t - ti - 1.) / .5), k * ez((t - ti + .8) / .6), t)
         k = win(t, S["s12"] + .8, e12)
         if k > .01:   # s12 an unbroken chain, up to the light
@@ -115,19 +116,23 @@ def setup(E):
     L.behind.append(behind)
     def over(fg, t):
         L.say(fg, "sub", 960, 470, win(t, at("s01", "تَعْرِيفُهُ") - .3, q2 - .2), CREAM, wipe=cl((t - at("s01", "تَعْرِيفُهُ") + .3) / 1.4))
-        k = win(t, a2, c2 - .1, .5, .4); L.say(fg, "d1", 960, 300, k, CREAM, wipe=cl((t - a2) / 1.1)); L.say(fg, "d2", 960, 492, win(t, b2, c2 - .1, .6, .4), CREAM)
+        k = win(t, a2, c2 - .1, .5, .4); L.say(fg, "d1", 960, 305, k, CREAM, wipe=cl((t - a2) / 1.1)); L.say(fg, "d2", 960, 492, win(t, b2, c2 - .1, .6, .4), CREAM)
         for i, (x, y) in enumerate(((1480, 395), (1480, 770), (440, 395), (440, 770))): L.say(fg, f"i{i}", x, y, win(t, I3[i] + .4, g6 - .2, .5, .4), CREAM)
         L.say(fg, "t1", 960, 940, win(t, at("s04", "الْمُسْتَفِيضُ") - .3, e4 - .1), CREAM); k = win(t, w6 + .3, e6 - .1); L.say(fg, "w1", 1130, 420, k, GOLD); L.say(fg, "w2", 1130, 640, win(t, v6 + .3, e6 - .1), GOLD); L.say(fg, "w3", 960, 985, win(t, j6, e6 - .1), CREAM)
         L.say(fg, "z1", 960, 850, win(t, w8, s8 - .4), CREAM); L.say(fg, "z2", 960, 850, win(t, s8, o8 - .4), CREAM); L.say(fg, "z3", 960, 850, win(t, o8, e8 - .1), CREAM); L.say(fg, "z4", 960, 965, win(t, o8 + .3, e8 - .1), GOLD, .9)
-        L.say(fg, "o0", 1610, 610, win(t, a11 + .3, e11 - .1), CREAM); [L.say(fg, f"o{i}", x, 810, win(t, ti, e11 - .1), CREAM) for i, x, ti in ((1, 1130, b11 + .3), (2, 720, c11 + .5), (3, 330, c11 + 2.2))]
-        L.say(fg, "n1", 760, 370, win(t, h12, e12 - .1), CREAM); L.say(fg, "n2", 1500, 760, win(t, i12, e12 - .1), CREAM); L.say(fg, "ref", 1290, 640, win(t, at("s13", "فَاطِرٍ") - .3, r + VS["to"] - VS["from"] + .5), CREAM)
+        L.say(fg, "o0", 1625, 590, win(t, a11 + .3, e11 - .1), CREAM); [L.say(fg, f"o{i}", x, 810, win(t, ti, e11 - .1), CREAM) for i, x, ti in ((1, 1130, b11 + .3), (2, 720, c11 + .5), (3, 330, c11 + 2.2))]
+        L.say(fg, "n1", 760, 370, win(t, h12, e12 - .1), CREAM); L.say(fg, "n2", 1500, 760, win(t, i12, e12 - .1), CREAM); L.say(fg, "ref", 1270, 800, win(t, at("s13", "فَاطِرٍ") - .3, r + VS["to"] - VS["from"] + .5), CREAM)
         for st in Lp: L.think(fg, st, 965, t)
     L.over.append(over)
     # ---- 5. the shaykh: where the two roads arrive, at the foot of the chain, and at the verse
     bx, by = L.shaykh("city2", 330, 700, 560, flip=True, t0=S["s06"] - .1, t1=e6 + 2.6, page=(j6, e6)); s6 = L.spot("city2", bx, by); L.B6 = s6; L.shaykhs[-1]["pos"] = lambda t, f=L.spot("city2", 330, 700): (f(t)[0] - 700 * (1 - ez((t - S["s06"] + .1) / 1.4)), f(t)[1])
     L.shaykh("garden", 330, 760, 500, flip=True, t0=S["s12"] - .1, t1=e12 + 2.6, page=(S["s12"] + 1, e12)); L.shaykhs[-1]["pos"] = lambda t, f=L.spot("garden", 330, 760): (f(t)[0] - 700 * (1 - ez((t - S["s12"] + .1) / 1.4)), f(t)[1])
-    x, y = L.shaykh("hall", 380, 700, 620, flip=True, t0=S["s13"] - .4, t1=S["s14"] + .6, page=(r - .5, S["s14"])); L.shaykhs[-1]["pos"] = lambda t: (380 - 900 * ez((t - S["s14"] + .2) / 1.), 700)
-    w = VS["words"]; V = L.verse(w, 92, 1235, 400, r, VS["from"], VS["seg"], [], until=S["s14"]); L.quiet(r - 1.6, S["s14"], 1290, 420, 720, 240, .5); M += [(S["s13"] - .1, 1.5, pl(L.stars([(x, y, 28)]))), (at("s13", "فَاطِرٍ") - .5, 1.4, pl(V))]
+    x, y = L.shaykh("hall", 380, 700, 620, flip=True, t0=S["s13"] - .4, t1=S["s14"] + .6, page=(r - .5, S["s14"])); L.shaykhs[-1]["pos"] = lambda t, f=L.spot("hall", 380, 700): (380 - 900 * ez((t - S["s14"] + .2) / 1.), f(t)[1])
+    w, g_ = VS["words"], VS["seg"]; V = [L.verse(w[i:j], 134, 1270, y, r, VS["from"], g_[i:j], [], until=S["s14"]) for i, j, y in ((0, 4, 285), (4, 7, 575))]; L.quiet(r - 1.6, S["s14"], 1290, 450, 720, 320, .5); M += [(S["s13"] - .1, 1.5, pl(L.stars([(x, y, 28)]))), (at("s13", "فَاطِرٍ") - .5, 1.4, pl(*V))]
     # ---- 6. sounds and closing
+    L.boxes += [(a2, c2, 480, 60, 1440, 940), (c2, g6, 240, 60, 1680, 900), (w4 - .6, e4, 120, 60, 1800, 900), (S["s06"], e6, 100, 60, 1800, 920), (S["s11"] + .6, e11, 200, 60, 1800, 860), (S["s12"], e12, 100, 60, 1900, 860), (at("s15", "أَوَّلًا") - .8, at("s15", "بَارَكَ"), 300, 60, 1700, 540)] + [(L.n0[st] - .5, {"s05": S["s06"], "s10": S["s11"], "s14": S["s15"]}[st], 80, 60, 1840, 930) for st in Lp]
+    [L.sound(q, "bird", v) for q, v in ((S["s03"] + .3, "0.6"), (S["s06"] + .3, "0.6"), (S["m02"] + .6, "0.6"), (S["s11"] + 1., "0.8"), (S["s12"] + .5, "0.6"), (S["s15"] + .8, "0.8"))]; L.AU += [(a_ + .3, "audio/wind.wav", "0.45", (0, min(44, b_ - a_))) for a_, b_ in HI.win]
     [L.sound(q, "chime", "0.22") for q in I3 + T4 + I7 + [w6, v6, f8, b11 + 1, c11 + 1, c11 + 2.6, h12]]; [L.sound(q, "swish", "0.5") for q in (b2, B4, w8, a11, r11)]
-    st = L.steps["s15"]; L.closing("s15", [(p.replace("،", "<q>،</q>"), at("s15", w)) for p, w in zip(st["points"], ("أَوَّلًا", "ثَانِيًا", "ثَالِثًا", "رَابِعًا"))], at("s15", "بَارَكَ") - .3, praise=at("s15", "أَحْسَنْتَ")); return L
+    for a_, b_ in ((D, S["s07"]), (S["m02"], S["s13"]), (S["s15"], L.t - 1.)):   # in the open air the birds are as loud as in the introduction, which the owner heard and liked
+        while a_ < b_ - 1: L.AU.append((a_, "audio/birds.wav", "0.32", (10, min(44, 10 + b_ - a_)))); a_ += 34
+    L.YS = (98, 210, 322, 448); st = L.steps["s15"]; L.closing("s15", [(p.replace("،", "<q>،</q>"), at("s15", w)) for p, w in zip(st["points"], ("أَوَّلًا", "ثَانِيًا", "ثَالِثًا", "رَابِعًا"))], at("s15", "بَارَكَ") - .3, praise=at("s15", "أَحْسَنْتَ")); return L

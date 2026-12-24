@@ -14,11 +14,12 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 | Letters and writing | always flat, never 3D, in the colours of the place | 23 Dec |
 | Faces, organs | must be right, not only pretty (the head of U5.L1 was drawn again) | 23 Dec |
 | Map of islands | the units are islands; camera from above, about 60 degrees; 3-4 s of map at the start of **every** lesson, the light arrives on the island of its unit | 23 Dec |
+| Fish, clouds | in the view from above fish jump out of the water; the clouds of an island let go gently when it opens | 24 Dec, intro |
 | Something alive | on every island a small movement, on the word that is said | 24 Dec, intro |
 | Logo | the real one of the app (`app_flutter/assets/ui/splash/emblem.webp`) | 24 Dec, intro |
 | Things that change | they really flow into the new thing (`U0.L0-intro/morph.py`); never vanish and come back | 24 Dec, intro |
 | Voice | Orus of `gemini-2.5-pro-preview-tts` for everything: "piu' autentica, con un po' di rumore"; one timbre in a lesson; what is heard and what is shown go together | 24 Dec |
-| **Recitation** | **starts from the beginning of the aya**, and is shown whole; never in the middle of a word or of a phrase | 24 Dec, intro |
+| **Recitation** | **only the words that are needed**, beginning at the very first letter of the first word shown, never inside a word; words that come before are not added only to reach the beginning of the aya (intro: only «وَرَتِّلِ ٱلۡقُرۡءَانَ تَرۡتِيلًا»); 1-2 s of quiet nature before it | 24 Dec, intro |
 | Recitation, end | goes on to a real pause of the reciter; the words on screen do not change (exception decided for 18:2 in U5.L5) | 23 Dec |
 | Sounds | few bells and soft; birds are heard; nature first | 24 Dec, intro |
 | Examples | one right after each rule, recited by al-Husary | 24 Dec, U5.L2 |
@@ -32,7 +33,7 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 | Arabic | no «!»; Qur'an text only from quran.com; «الإِقْلَابُ», never «القلب» | standing |
 
 ## 2. Recitation: how to cut it
-- Listen to where the aya begins and start there. If the aya is long, start at a real pause of the reciter (silence of about .4 s or more on the energy), never at the first word shown if he is in the middle of a breath.
+- Best: a short whole aya, or a phrase after a real pause of the reciter. If the phrase wanted is inside a breath, cut exactly at its first letter, read on the spectrogram (in the intro the و begins at 2.03 s, where the ه of «عليه» ends), fade in .04 s, and transcribe the cut alone. Do not add the words before it: the owner refused that (24 Dec, intro).
 - Whisper alone is wrong by up to .8 s on recitation. Take the word limits from the energy of the sound (steps of .05 s), then **transcribe the cut alone**: in the intro the old cut gave «تل القرآن» instead of «ورتل القرآن», and nobody had checked.
 - A doubled letter has a silence inside the word (the ت of «رَتِّلِ»: .35 s): that silence is not the limit of a word.
 - An example in which he does not stop: look for another aya with the same words and a real pause (U5.L2: 5:43 in place of 2:27).
@@ -44,6 +45,7 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 - A recited word rises 12 px when it is lit: a verse near the top needs that margin (U5.L2).
 - A short silence can be **inside** a word: in «بَأۡسٗا» hamza and sin are .37 s almost mute and look like a pause on the energy; the spectrogram shows the breath of the sin. Whisper may still write the whole word when its beginning is cut: energy, spectrogram and transcription together (U5.L5).
 - The same at the **end**: .2-.35 s of silence can be the closing of a letter (ط ق ت ب), not a pause. Transcribe the cut alone and compare it with the words written on the screen (U5.L4: 68:1 stopped inside «يَسۡطُرُونَ»).
+- Transcribe the cut as it will be heard, with its fade and a little silence before: a dry cut makes whisper add a letter («لأن»). It cannot write the meem of an iqlab («بُورِكَ» after «أَنۢ»): there the ear decides (U5.L2).
 
 ## 3. Voice (Google)
 - `tools/tts_whole.py script.json --model=gemini-2.5-pro-preview-tts --parts=2`: whole lesson in 2 requests. Limit: **50 requests a day for the whole key**, open again at 08:00 UTC; every session draws from the same 50, so the coordinator gives the turns.
@@ -58,6 +60,7 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 - `kit.finish` puts night, birds and water, and thins the bells. Changing sounds does **not** need the pictures again: only `assemble`.
 - Beds that follow each other must overlap by about .1 s, or a hole is heard.
 - `silencedetect` wants `d=0.5`: with `.5` it stops with an error that, if the output is filtered, looks like "no silence". The same for `afade=d=`.
+- **Sounds of things** (owner, 24 Dec, intro): what happens is also heard, softly, under the voice: steps on the stones, clouds that go, pen, door, water, wind. Ready in `engine/audio/sfx/` (list in its README): `L.AU.append((t, "audio/sfx/quill.wav", "0.45", None))`. On the very moment of the movement; no bells.
 
 ## 5. Text on screen
 - Font `hafs.woff2` wants the spelling of `quran.py screen`; other spellings draw a small meem or a rosette. It has no Arabic comma and no plain digits: `<q>،</q>`, `<q>٣</q>`.
@@ -76,6 +79,7 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 - If the words on screen change, `run.py text` again before stills and `check_gaps` (U5.L5).
 - Tanwin with three signs also in the staggered form of idgham and ikhfa «ـٗ ـٖ ـٞ»; the kasra goes under the line: leave room for the writing below (U5.L5).
 - `Track`: a text that gives its place to one born from another track must first go out (key `None`), or it vanishes in one frame; `check_gaps` does not see it, comparing each frame with the one before does (U5.L4).
+- The reciter of a hall with a fixed position appears together with the one of the place before: use `L.spot("hall", ...)`; clouds pass behind pictures because `calm()` knows only texts; roads on a map stop outside the towns, or they cross the names (U0.L1).
 
 ## 6. Checks before the owner sees a video
 Number of frames; no jump between two frames (compare each with the one before: things that appear in one frame are flashes); no silence; peak under -1.5 dB; one frame a second looked at; `check_gaps.py` every .5 s; every camera move in strips.

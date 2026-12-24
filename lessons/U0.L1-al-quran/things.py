@@ -11,7 +11,9 @@ def poly(out, p, col, k=1.):
     m = np.zeros((y1 - y0, x1 - x0), F); cv2.fillPoly(m, [((p - (x0, y0)) * 8).astype(np.int32)], 1., cv2.LINE_AA, 3); m = (m * k)[..., None]; o = out[y0:y1, x0:x1]; o[..., :3] = o[..., :3] * (1 - m) + F(col) * m
 def path(out, pts, col, w, k=1.):
     if k < .01 or len(pts) < 2: return
-    m = np.zeros((H, W), F); cv2.polylines(m, [(np.asarray(pts, F) * 8).astype(np.int32)], False, 1., int(w), cv2.LINE_AA, 3); m = (m * k)[..., None]; out[..., :3] = out[..., :3] * (1 - m) + F(col) * m
+    p = np.asarray(pts, F); e = int(w) + 3; x0, y0 = np.maximum(np.floor(p.min(0)) - e, 0).astype(int); x1, y1 = np.minimum(np.ceil(p.max(0)) + e, (W, H)).astype(int)   # only the part of the picture where the line is: many times faster
+    if x1 <= x0 or y1 <= y0: return
+    m = np.zeros((y1 - y0, x1 - x0), F); cv2.polylines(m, [(p * 8).astype(np.int32) - np.int32((x0 * 8, y0 * 8))], False, 1., int(w), cv2.LINE_AA, 3); m = (m * k)[..., None]; o = out[y0:y1, x0:x1]; o[..., :3] = o[..., :3] * (1 - m) + F(col) * m
 def glow(out, x, y, r, k):
     if k < .01: return
     x0, x1, y0, y1 = int(max(0, x - 2.6 * r)), int(min(W, x + 2.6 * r)), int(max(0, y - 2.6 * r)), int(min(H, y + 2.6 * r))

@@ -51,3 +51,5 @@ The owner asked: the logo that is born must be **the logo of the app**; the firs
 **2026-12-24, version 3 (sent to the owner):** the verse on one baseline, still for a second after the recitation, then it flows into the logo (`morph.py`); two soft bells instead of 23, real birds (National Park Service, public domain); on «hayya nabda'» the traveller walks up the path, on «bismillah» the door of the mosque opens and he goes in. The moon reflected in the water stays (owner likes it). Only some parts again: `part.sh 0 1 2`.
 
 **2026-12-24, version 4 (sent to the owner):** the aya 73:4 is recited and written whole from «أَوْ زِدْ»; the film starts `OFF` = 2.8 s before second 0 of the clock, so the parts after the opening did not change. 106 s, no jump, no silence, peak -2 dB.
+
+**2026-12-24, version 5 (sent to the owner):** the owner refused the whole aya: only «وَرَتِّلِ ٱلۡقُرۡءَانَ تَرۡتِيلًا», cut at the first letter (2.03 s of the recording), after 3.8 s of quiet nature (1.6 s more than before, asked by the owner). `OFF` = 2.4; 105.6 s; no jump, no silence, peak -1.9 dB.

@@ -28,7 +28,7 @@ def flat(a, c):   # texts and letters are always flat, one colour, like the less
     return np.dstack([a[..., 3:] * c, a[..., 3:]]).astype(F)
 class Map:
     def __init__(s, E, tx=None):
-        s.E, s.tx, s.fx, s.act = E, tx, {}, {}; s.shore = lambda i, j: s._shore(i, j); s.way = [s._way(i) for i in range(13)]; s.isl = [s.island(i) for i in range(13)]; s.stones = [s.road(i) for i in range(12)]; s.gl = np.random.default_rng(7).random((620, 4)); s.cl = [s.cloud(k) for k in range(3)]; s.ff = np.random.default_rng(3).random((13, 14, 4)); s.boat = WO.tint(E, "lake", 2, 190, TOP, .02)
+        s.E, s.tx, s.fx, s.act, s.open, s.leaps = E, tx, {}, {}, {}, []; s.shore = lambda i, j: s._shore(i, j); s.way = [s._way(i) for i in range(13)]; s.isl = [s.island(i) for i in range(13)]; s.stones = [s.road(i) for i in range(12)]; s.gl = np.random.default_rng(7).random((620, 4)); s.cl = [s.cloud(k) for k in range(3)]; s.ff = np.random.default_rng(3).random((13, 14, 4)); s.boat = WO.tint(E, "lake", 2, 190, TOP, .02)
     def _shore(s, i, j, k=1.):   # point of the edge of i that looks at j (canvas of the island, from its centre)
         d = F(POS[j][:2]) - F(POS[i][:2]); a = math.atan2(d[1] + (90 if abs(d[0]) > 600 else 0), d[0] * Q); return F((RX * k * math.cos(a), RY * k * math.sin(a)))
     def _way(s, i):   # the path on the ground, from where one arrives to where one leaves
@@ -221,10 +221,31 @@ class Map:
                 if e > 1: h_ = np.array([np.interp(e, d, l[:, 0]), np.interp(e, d, l[:, 1])]); line_(out, np.vstack([l[:n], h_]), CREAM * .4 + GOLD * .6, max(2, int(7 * z)), .95); glow(out, *h_, 90 * z * (1 + .8 * ez((s.A(12) - 2.5) / .6)), CREAM, .9)
             for a, b, c, d in s.ff[i]:   # fireflies
                 if on > .05: X1, Y1 = sx(X + (a - .5) * 760 * k + 26 * math.sin(t * .7 + d * 9)), sy(Y0 - 330 * k * b + 90 + 18 * math.sin(t * .9 + c * 9)); al = on * life * max(0, math.sin(t * 1.7 + d * 30)); glow(out, X1, Y1, 17 * z, GOLD, .7 * al); put_e(out, X1, Y1, 3.2 * z, 3.2 * z, CREAM, al)
-            if on < .99 and clouds: 
+            if i in s.open:   # seconds since the light came: the three clouds let go one after the other, slide away from the island and thin out (owner, 2026-12-24)
+                for c, dx, dy, sc in ((0, -210, 70, 1.1), (1, 220, -40, 1.0), (2, 60, 190, .9)):
+                    u = min(1., max(0., (s.open[i] - .22 * c) / 1.9)); e = u * u * (3 - 2 * u); a = clouds * .86 * (1 - ez((u - .30) / .70))
+                    if a > .01: g = s.cl[(c + i) % 3]; h = sc * q * (1 + .22 * e); g = cv2.resize(g, None, fx=h, fy=h, interpolation=cv2.INTER_AREA) * a; WO.put(out, g.astype(F), sx(X + (dx + (-430, 440, 250)[c] * e + 30 * math.sin(t * .25 + c * 2 + i)) * k) - g.shape[1] / 2, sy(Y0 + (dy + (30, -110, 170)[c] * e) * k) - g.shape[0] / 2)
+            elif on < .99 and clouds:
                 for c, dx, dy, sc in ((0, -210, 70, 1.1), (1, 220, -40, 1.0), (2, 60, 190, .9)):
                     g = s.cl[(c + i) % 3]; h = sc * q; a = (1 - on) * clouds * .86; g = cv2.resize(g, None, fx=h, fy=h, interpolation=cv2.INTER_AREA) * a; WO.put(out, g.astype(F), sx(X + (dx * (1 + 1.6 * on) + 30 * math.sin(t * .25 + c * 2 + i)) * k) - g.shape[1] / 2, sy(Y0 + dy * k) - g.shape[0] / 2)
-        s.birds(out, sx, sy, z, t)
+        s.fish(out, sx, sy, z, t); s.birds(out, sx, sy, z, t)
+    def fish(s, out, sx, sy, z, t):   # leaps = [(second, x, y, side, size)]: a fish comes out of the water, turns in the air and goes in again
+        for t0, x0, y0, d, k in s.leaps:
+            u = (t - t0) / 1.05; R = 150 * k; hi = 215 * k
+            for v0, x in ((0., x0 - d * R), (1., x0 + d * R)):   # the rings and the drops where it comes out and where it goes in
+                w = (u - v0) * 1.05
+                if 0 < w < 1.7:
+                    for j in range(3):
+                        q = (w - .16 * j) / 1.3
+                        if 0 < q < 1: ring(out, sx(x), sy(y0), (20 + 150 * q) * k * z, (20 + 150 * q) * k * z * Q, FOAM * .5 + CREAM * .5, .75 * (1 - q), max(1, int(7 * z)))
+                    for j in range(7):
+                        h = w / (.42 + .05 * (j % 3))
+                        if h < 1: put_e(out, sx(x + (j - 3) * 30 * k * h), sy(y0 - 4 * (60 + 26 * ((j * 5) % 4)) * k * h * (1 - h)), max(1.2, 9 * k * z), max(1.2, 11 * k * z), CREAM, .9 * (1 - h * h))
+            if not 0 < u < 1: continue
+            P = lambda v: np.array([x0 - d * R * math.cos(math.pi * v), y0 - hi * math.sin(math.pi * v) ** .9 if 0 < v < 1 else y0]); c = P(u); dv = P(min(.999, u + .02)) - P(max(.001, u - .02)); an = math.atan2(dv[1], dv[0]); L = 92 * k; bend = .28 * d * math.sin(math.pi * u) + .10 * math.sin(t * 22)
+            def B(a, b): X_ = a * L; Y_ = b * L + bend * L * (a * a) * .8; return (sx(c[0] + X_ * math.cos(an) - Y_ * math.sin(an)), sy(min(y0 + 4, c[1] + X_ * math.sin(an) + Y_ * math.cos(an))))
+            f = d; xx = np.linspace(-1, 1, 18); th = .30 * (1 - xx ** 2) ** .7 * (1 + .25 * xx); body = [B(a, -b * f) for a, b in zip(xx, th)] + [B(a, b * f) for a, b in zip(xx[::-1], th[::-1])]; belly = [B(a, .02 * f) for a in xx] + [B(a, b * f * .96) for a, b in zip(xx[::-1], th[::-1])]
+            fpoly(out, [B(-.86, 0), B(-1.5, -.36), B(-1.30, 0), B(-1.5, .36)], hx("#E08A3C")); fpoly(out, [B(.18, -.26 * f), B(-.18, -.52 * f), B(-.36, -.20 * f)], hx("#E08A3C")); fpoly(out, body, hx("#F0A64B")); fpoly(out, belly, hx("#FBE3B4")); e_ = B(.62, -.07 * f); e_[1] < sy(y0) - 7 * k * z and put_e(out, *e_, max(1., 6 * k * z), max(1., 6 * k * z), DARK)
     def sail(s, out, sx, sy, z, t):
         for x0, y0, v, f in ((2590, 2790, -1, 0), (1010, 1800, 1, 1), (1480, 850, 1, 1), (3760, 830, -1, 0)):   # between two islands, where no name comes
             x = sx(x0 + 60 * math.sin(t * .1) * v); y = sy(y0 + 6 * math.sin(t * 1.2 + x0))
@@ -261,6 +282,10 @@ def line_(out, p, c, w, a):
     x0, y0 = np.floor(p.min(0)).astype(int) - w - 2; x1, y1 = np.ceil(p.max(0)).astype(int) + w + 2; ox, oy = x0, y0; x0, y0, x1, y1 = max(0, x0), max(0, y0), min(W, x1), min(H, y1)
     if x1 <= x0 or y1 <= y0: return
     m = np.zeros((y1 - y0, x1 - x0), np.uint8); cv2.polylines(m, [np.int32(np.round((p - (x0, y0)) * 16))], False, 255, w, cv2.LINE_AA, 4); m = F(m)[..., None] / 255 * a; out[y0:y1, x0:x1] = out[y0:y1, x0:x1] * (1 - m) + c * m
+def fpoly(out, p, c, a=1.):
+    p = np.asarray(p, F); x0, y0 = np.floor(p.min(0)).astype(int) - 1; x1, y1 = np.ceil(p.max(0)).astype(int) + 2; ox, oy = max(0, x0), max(0, y0); x1, y1 = min(W, x1), min(H, y1)
+    if x1 <= ox or y1 <= oy: return
+    m = np.zeros((y1 - oy, x1 - ox), np.uint8); cv2.fillPoly(m, [np.int32(np.round((p - (ox, oy)) * 16))], 255, cv2.LINE_AA, 4); m = F(m)[..., None] / 255 * a; out[oy:y1, ox:x1] = out[oy:y1, ox:x1] * (1 - m) + c * m
 def put_e(out, x, y, rx, ry, c, a=1.):
     x0, y0, x1, y1 = max(0, int(x - rx - 2)), max(0, int(y - ry - 2)), min(W, int(x + rx + 3)), min(H, int(y + ry + 3))
     if x1 <= x0 or y1 <= y0: return

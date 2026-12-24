@@ -5,8 +5,8 @@ import subprocess, re
 ez = WO.ez; cl = lambda x: min(1., max(0., x)); win = lambda t, a, b, d0=.5, d1=.45: ez((t - a) / d0) * (1 - ez((t - b) / d1))
 AL = json.load(open("align.json")); bare = lambda w: re.sub("[\u064b-\u0652]", "", w)
 # ---- the clock. Every island has its own sentence: its name and its little event come when they are said
-# the verse is recited whole, from its first word (owner); the clock starts OFF seconds before 0
-R0, RA, RB = 2.3, 2.93, 7.35; T0 = {}; END = {}; OFF = 2.8; AU = [(R0 - RA, "audio/husary-073004.mp3", "voice", (0, RB))]; R1 = R0 + RB - RA
+# only «wa-rattili l-qur'ana tartila» (owner), from the very beginning of its first letter: 2.03 s, read on the spectrogram; the clock starts OFF seconds before 0
+R0, RA, RB = 1.4, 2.03, 7.35; T0 = {}; END = {}; OFF = 2.4; AU = [(R0, "audio/husary-073004.mp3", "voice", (RA, RB))]; R1 = R0 + RB - RA
 def nar(s, t): T0[s] = t; AU.append((t, f"audio/orus-{s}-n.wav", "voice", None)); END[s] = t + AL[f"orus-{s}-n"]["dur"]; return END[s]
 def at(s, w, d=0.): return T0[s] + d + next(a for v, a, b in AL[f"orus-{s}-n"]["words"] if bare(v) == w)
 e_ = nar("s02", R1 + 1.6); LOGO = at("s02", "رتل", .1); FLY = at("s02", "هنا", -.1); LAND = at("s02", "نتعلم", .35)
@@ -19,7 +19,10 @@ SHOW, HIDE, LONG, HOPS = at("k05", "تظهر"), at("k05", "تختفي"), at("k06
 M0, M1 = R1 + .95, LOGO - .1   # the verse stays a second after the recitation, then it becomes the logo
 bed = lambda f, v: [(k * 38., f"audio/{f}.wav", v, (0, min(40, TOTAL - k * 38.))) for k in range(int(TOTAL // 38) + 1)]; ch = lambda t, v=".30": (t, "audio/chime.wav", v, None); sw = lambda t, v=".55": (t, "audio/swish.wav", v, None)
 part = lambda f, v, a, b: [(t0, f"audio/{f}.wav", v, (0, min(45, b - t0) if b - t0 > .5 else .5)) for t0 in np.arange(a, b, 44.7)]
-AU += part("night", "1.6", -OFF, TOTAL) + part("water", ".8", -OFF, TOTAL) + part("birds", ".35", -OFF, FLY) + part("birds", ".75", FLY, TOTAL) + [(t0, "audio/bird.wav", v, None) for t0, v in ((LAND + .4, ".8"), (ARR[3] + .2, ".8"), (ARR[5] - .4, ".55"), (ARR[10] + .3, ".6"), (GO + 1., ".7"))] + [sw(ARR[i] - HOP + .1, ".28") for i in range(1, 13)] + [sw(M0, ".45"), ch(M1, ".6"), sw(FLY, ".5"), sw(B0, ".4"), sw(GO, ".45"), sw(UP, ".45"), ch(UP + 1.3, ".6")]   # the owner: only two soft bells (the logo), the birds are heard
+AU += part("night", "1.6", -OFF, TOTAL) + part("water", ".8", -OFF, TOTAL) + part("birds", ".35", -OFF, FLY) + part("birds", ".75", FLY, TOTAL) + [(t0, "audio/bird.wav", v, None) for t0, v in ((LAND + .4, ".8"), (ARR[3] + .2, ".8"), (ARR[5] - .4, ".55"), (ARR[10] + .3, ".6"), (GO + 1., ".7"))] + [sw(ARR[i] - HOP + .1, ".12") for i in range(1, 13)] + [sw(M0, ".45"), ch(M1, ".6"), sw(FLY, ".5"), sw(B0, ".4"), sw(GO, ".45"), sw(UP, ".45"), ch(UP + 1.3, ".6")]   # the owner: only two soft bells (the logo), the birds are heard
+# ---- the sounds of things (owner, 2026-12-24): the way of stones, the island that opens, what happens on it; always under the voice
+fx = lambda t, n, v, b=None: (t, f"audio/sfx/{n}.wav", f"{v}", (0, b) if b else None)
+LEAPS = [(75.75, 2600, 1990, 1, 1.), (76.75, 3700, 2000, -1, .9)] + [(B1 + d_, x, y, s_, k) for d_, x, y, s_, k in ((.3, 2650, 1065, -1, 1.), (1.5, 1420, 1990, 1, 1.05), (1.85, 1130, 2010, 1, .8), (3.3, 3700, 2000, -1, 1.1), (4.6, 2050, 1060, 1, .95), (5.6, 2560, 1995, -1, 1.), (5.95, 2860, 2015, -1, .75), (7.0, 1450, 2000, 1, 1.05))]
 # ---- the camera
 SEA = (3120, 1950, 1.5); ALL = (2550, 1410, .355); CAM = [(-1, .1, SEA), (FLY - .1, 2.2, on(0, 1.0, 0, 45))] + [(ARR[i] - HOP, HOP + .15, on(i, .88 if i == 2 else 1.0 if i in (3, 5) else 1.08, 0, 40 if i not in (2, 12) else -30)) for i in range(1, 13)] + [(B0 - 1.6, 3., ALL), (GO, 2.2, on(0, 1.0, 0, 45)), (at("s08", "نبدأ"), 2.4, on(0, 1.5, 0, 25))]
 def cam(t):
@@ -32,6 +35,19 @@ def light(t):
     p = -.3 + .15 * ez((t - LAND + 1.1) / 1.) + .15 * cl((t - LAND + .2) / .9); p += .14 * ez((t - ARR[1] + HOP + .3) / .6)
     for i in range(1, 13): p += (1.0 if i < 12 else .98) * ez((t - ARR[i] + HOP) / (HOP + .1))
     return p
+def when(p):   # the second at which the light has come to p
+    a, b = 0., ARR[12] + 1
+    for _ in range(40): m = (a + b) / 2; a, b = (m, b) if light(m) < p else (a, m)
+    return a
+for j in range(12):   # a soft step on the stones when they light up (the long ways: one stone in two)
+    n_ = len(M.stones[j]); q_ = 2 if n_ > 8 else 1
+    for k in range(0, n_, q_): AU.append(fx(when(j + .14 + .72 * (k + .3) / n_) - .02, f"step{(j + k // q_) % 4 + 1}", ".42")); k % 2 == 0 and AU.append(fx(when(j + .14 + .72 * (k + .3) / n_), "drop", ".10"))
+for i in range(13): AU += [fx(ARR[i] - .30, "air", ".50"), fx(ARR[i] - .1, "leaves", ".26")]
+AU += [fx(ACT[0] + .15, "wings", ".34"), fx(ACT[1] + .7, "quill", ".55", 1.55), fx(ARR[2] - .5, "fall", ".40"), fx(ACT[2], "bubbles", ".30"), fx(ACT[2] + .9, "bubbles", ".26"), fx(ACT[3], "leaves", ".45"), fx(ACT[4] + 1.66, "slide", ".30"), fx(ACT[4] + 2.26, "stone", ".75"),
+    fx(SHOW, "drop", ".40"), fx(HIDE + .1, "bubbles", ".45"), fx(ARR[6] - .3, "wind", ".50"), fx(LONG - .2, "wind", ".35"), fx(ACT[9] + .5, "latch", ".22")] + [fx(ACT[7] + d_ + .5 * k, "stone", v) for d_ in (.05, .4, .75) for k, v in ((1, ".50"), (2, ".25"))] + [fx(ACT[8] + .3 + .28 * k, "flame", ".50") for k in range(5)] + [fx(HOPS + .5 * k, "stone", v) for k, v in ((1, ".50"), (2, ".26"), (3, ".13"))]
+AU += [fx(ACT[9] + math.pi / 7 * k, f"step{k % 4 + 1}", ".50") for k in range(2, 6)] + [fx(ACT[9] + GO9 + math.pi / 7 * k, f"step{k % 4 + 1}", ".45") for k in range(1, 4)]
+AU += [fx(ARR[11] - .15, "page", ".55"), fx(ACT[11] + .3, "quill", ".45", 2.7), fx(ARR[12] - .4, "wind", ".40")] + [fx(ACT[13] + math.pi / 7 * k, f"step{k % 4 + 1}", ".50") for k in range(1, 5)] + [fx(ACT[13] + GO13 - .05, "latch", ".40"), fx(ACT[13] + GO13, "door", ".50")]
+AU += [fx(t0 + d_, f"fish{(j + (d_ > 0)) % 3 + 1}", round((.30 if d_ == 0 else .50) * k, 2)) for j, (t0, x, y, s_, k) in enumerate(LEAPS) for d_ in (0., 1.0)]
 # ---- the logo of the app: assets/ui/splash/emblem.webp, made larger and flat. Its gold is drawn by the light from the ball at the bottom up to the tip; its word is born from the word of the verse
 def logo_():
     from PIL import Image; a = np.asarray(Image.open("emblem.webp").convert("RGBA")).astype(F) / 255; K = 4; h, w = a.shape[:2]; big = lambda m: np.clip((cv2.GaussianBlur(cv2.resize(m, (w * K, h * K), interpolation=cv2.INTER_CUBIC), (0, 0), 2.6) - .5) * 5 + .5, 0, 1)
@@ -59,13 +75,13 @@ def emblem(o, x, y, s, a=1., up=1., word=1.):
         r = int(min(h - 1, max(0, front + 6))); on_ = g[r] > .5; e = np.flatnonzero(np.diff(np.r_[0, on_.astype(int), 0])); [glow(o, x0 + (b + c) / 2, y0 + r, 62, CREAM, .75 * a) for b, c in zip(e[::2], e[1::2])]
     if word > 0: al = (cv2.resize(LW, (w, h), interpolation=cv2.INTER_AREA) * a * word)[..., None]; WO.put(o, np.dstack([al * LWC, al]).astype(F), x0, y0)
 # ---- the opening: the moon in the water; the words of the verse come up when they are recited
-SAY = [(0, .42), (.42, .74), (.74, 1.98), (2.0, 3.74), (3.8, 5.34), (5.38, 7.15)]   # the six words in the recording (energy and whisper)
+SAY = [(2.03, 3.74), (3.8, 5.34), (5.38, 7.15)]   # the three words in the recording (energy and whisper)
 v_ = cv2.imread("txt/vv.png", -1).astype(F) / 255; ys_, xs_ = np.where(v_[..., 3] > .2); v_ = v_[ys_.min():ys_.max() + 1, xs_.min():xs_.max() + 1]
-KC = F([(1, 0, 0), (0, 1, 0), (0, 0, 1), (1, 1, 0), (0, 1, 1), (1, 0, 1)])[:, ::-1]; lab = ((v_[..., None, :3] - KC) ** 2).sum(-1).argmin(-1)   # every word was drawn in a colour of its own, only to know which ink is whose
-half = lambda m: cv2.resize(m, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA); WS = [half(v_[..., 3] * (lab == k)) for k in range(6)]; A3 = half(v_[..., 3]); VH, VW = A3.shape; VX, VY = 960 - VW / 2, 565 - VH / 2; SPAN = [(np.where((m > .3).any(0))[0].min(), np.where((m > .3).any(0))[0].max() + 1) for m in WS]
+KC = F([(1, 0, 0), (0, 1, 0), (0, 0, 1)])[:, ::-1]; lab = ((v_[..., None, :3] - KC) ** 2).sum(-1).argmin(-1)   # every word was drawn in a colour of its own, only to know which ink is whose
+half = lambda m: cv2.resize(m, None, fx=.5, fy=.5, interpolation=cv2.INTER_AREA); WS = [half(v_[..., 3] * (lab == k)) for k in range(3)]; A3 = half(v_[..., 3]); VH, VW = A3.shape; VX, VY = 960 - VW / 2, 565 - VH / 2; SPAN = [(np.where((m > .3).any(0))[0].min(), np.where((m > .3).any(0))[0].max() + 1) for m in WS]
 from morph import Morph
 def full(m, x, y): o_ = np.zeros((H, W), F); WO_ = np.dstack([m] * 4).astype(F); q = np.zeros((H, W, 3), F); WO.put(q, WO_, x, y); return q[..., 0]
-waw, word = split(WS[3]); FR = full(np.clip(A3 - word, 0, 1), VX, VY); WD0 = full(word, VX, VY)
+waw, word = split(WS[0]); FR = full(np.clip(A3 - word, 0, 1), VX, VY); WD0 = full(word, VX, VY)
 def shot(up, w):
     q = np.zeros((H, W, 3), F); k = LS; g_ = cv2.resize(LG if not w else LW, None, fx=k, fy=k, interpolation=cv2.INTER_AREA); return full(g_, LX - g_.shape[1] / 2, LY - (YB + YT) / 2 * k)
 MF, MW = Morph(FR, shot(1, 0), 4200, "frame"), Morph(WD0, shot(1, 1), 1500, "word")
@@ -77,12 +93,12 @@ def moon(o, t, a):
 def opening(o, t):
     k = 1 - ez((t - FLY) / 1.4)
     if k < .01: return
-    o *= 1 - .50 * k * np.exp(-((WO.X[None] - 960) / 900) ** 4 - ((WO.Y - 560) / 420) ** 4)[..., None]; moon(o, t + OFF, ez((t + OFF) / 1.2) * (1 - ez((t - M0) / 1.)))
-    v = t + OFF
+    o *= 1 - .50 * k * np.exp(-((WO.X[None] - 960) / 900) ** 4 - ((WO.Y - 560) / 420) ** 4)[..., None]; moon(o, t + .8, ez((t + OFF) / 1.2) * (1 - ez((t - M0) / 1.)))
+    v = t + .8   # before the drop: a quiet second and a half, only nature (owner)
     if .55 < v < 1.3: u = (v - .55) / .72; y = 330 + 250 * u * u; glow(o, 960, y, 60, CREAM, .9); put_e(o, 960, y, 7, 11, CREAM)   # a drop of light: the sea wakes up
     for j in range(4):
         u = (v - 1.27 - .28 * j) / 2.6
-        if 0 < u < 1: I.ring(o, 960, 585, 50 + 330 * u, 20 + 120 * u, GOLD, .55 * (1 - u) ** 1.5, 3)
+        if 0 < u < 1: I.ring(o, 960, 585, 50 + 230 * u, 20 + 80 * u, GOLD, .55 * (1 - u) ** 1.5, 3)
     f = t - R0 + RA
     if t < M0:
         for (b, e), (xa, xb), m_ in zip(SAY, SPAN, WS):
@@ -104,6 +120,7 @@ def opening(o, t):
         if 0 < u < 1: glow(o, LX, LY, 760, GOLD, .45 * ez(u / .22) * (1 - u) ** 2)
 def frame(t):
     c, p = cam(t), light(t); X = lambda x: 960 + (x - c[0]) * c[2]; Yy = lambda y: 540 + (y - c[1]) * c[2]
+    M.open = {i: t - ARR[i] + .30 for i in range(13)}; M.leaps = [(a + 3, *b) for a, *b in LEAPS];   # the map has its own clock, t + 3
     M.act = {i: t - a for i, a in ACT.items()}; M.go9 = GO9; M.go13 = GO13; u = t - HOPS; M.fx = {5: (1 - .92 * ez((t - HIDE) / .8) * (1 - ez((t - ARR[6] + .2) / .5)), 1 + .10 * math.sin(math.pi * cl((t - SHOW) / .8))), 6: (1., 1 + .40 * ez((t - LONG) / 1.5)), 10: (1., 1., 62 * abs(math.sin(math.pi * u / .5)) * math.exp(-1.3 * u) if 0 < u < 1.5 else 0.)}
     M.draw(o, c, t + 3, p); opening(o, t); mx, my = X(POS[0][0]), Yy(POS[0][1] - 215)
     if FLY <= t < LAND + .5: e = ez((t - FLY) / (LAND - FLY)); emblem(o, LX * (1 - e) + mx * e, LY * (1 - e) + my * e - 60 * math.sin(math.pi * e), 1 - .30 * e, 1 - ez((t - LAND + .15) / .6))   # the logo comes down on the first island and becomes its mosque
