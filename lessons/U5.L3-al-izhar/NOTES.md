@@ -1,5 +1,5 @@
 # U5.L3 «الإِظْهَارُ الْحَلْقِيُّ»: story and video (2026-12-23)
-State: story approved by the owner; whole lesson built on real word times; whole video with sound made. Still to do, in one single render: the whole voice again with pro in one go (`tts_whole.py`, when the coordinator says so), the map of the islands at the start (from the engine), the new sign, 92:5 and the new sounds (already in the code).
+State: second whole video made on 2026-12-24 (new voice, map of the islands, new sign, sounds of things) and sent to the owner; waiting for the owner's answer.
 
 ## The rule in one sentence
 Before one of the six letters of the throat (ء هـ ع ح غ خ) the noon with sukoon, or the tanween, is said clear and whole from its own place; then the next letter
@@ -90,8 +90,8 @@ The arc that joins the two letters in U5.L6 is not used here: joining would say 
 3. «فِي غَيْرِ قِرَاءَةِ أَبِي جَعْفَرٍ» (book p. 306) kept in s10: is it wanted for beginners?
 
 ## Voice
-17 pieces, none missing. By the pro model (11): s01, s02, s03, s04, s05, s06, s07-n, s08, s11, s13, s15. By the flash model (6, made when pro refused for its limit): s07-x, s09, s10, s12-n, s12-x, s14.
-The timbre may differ between the two: if the owner hears it, delete the 6 flash files, run `tts.py`, then `align.py`; the lesson follows by itself (every moment is `at(step, word)` or the start of a step).
+17 pieces, one timbre: `tts_whole.py script.json --model=gemini-2.5-pro-preview-tts --parts=2`, 2 requests, 2026-12-24. Light cleaning `afftdn=nr=8:nf=-45` on all. Every piece transcribed alone: the same words as the text.
+Four word starts in `align.json` fell in the silence before the word and were set by hand on the energy: s14 «تَطْوِيلِ» 1.86; s15 «أَحْرُفُهُ» 9.87, «رَابِعًا» 18.86, «بَارَكَ» 22.30.
 `align.json`: times by whisper; the end of s15 (from «بَارَكَ») was misplaced and is corrected by hand after a separate transcription: check it again if s15 or the file is redone.
 
 ## Recitation (al-Husary, cuts in seconds of the file; word and letter times read on the spectrogram)
@@ -121,11 +121,10 @@ The stroke is at least 62 px long and 84-88 px (64 in the lower row of s04) belo
 - After the coordinator's look: verse 17:51 smaller (130) and further left, clear of the book of the shaykh.
 - Silent preview, 2690 frames = 269 s, seen at one frame a second: `review/sheet-1..4.jpg` (the number is the second).
 - Not listened to by the session: pronunciation, timbre and the cuts of the recitation are for the owner's ear.
-- **Whole video with sound** (`out/final.mp4`, not in git): 6727 frames at 25/s = 269.1 s, 1920x1080, 38 MB. Every frame compared with the one before: no isolated jump. `review/sheet-1..4.jpg` now come from it.
-- Sound: true peak -1.7 dB, -17.3 LUFS; every piece of voice and recitation between -19.5 and -22 dB, the night at -50 to -48 dB, no gap (the joints of the night every 40 s now overlap).
-- Sounds in that video: a soft bell for every light. **Changed on 2026-12-24 (owner: few bells, birds heard)**: no bell for the lamps, only the engine's; night and birds from the engine, a light breath of air for the cloud, the Mushaf and the threads; none over the recitation. To be heard in the next render.
+- **Second whole video** (`out/final.mp4`, not in git): 6770 frames at 25/s = 270.8 s, 1920x1080, 39.7 MB. Every frame compared with the one before: no isolated jump. Seen at one frame a second; `review/sheet-1..4.jpg` come from it. `check_gaps.py` every .5 s: only the wanted ones.
+- Sound: peak -2.4 dB, -17.1 LUFS; every piece of voice and recitation between -18.9 and -21.1 dB. The session cannot hear: listening is the owner's.
+- Sounds: night and birds; a small flame for every lamp lit, air for the clouds, a page for the Mushaf (`engine/audio/sfx/`); one chime on the island, two in the quizzes, one at the end; nothing starts over a recitation.
 - Rules of 2026-12-24 (`STORY-RULES.md` 3): the recited examples come right after the rule (s05, s06); the tanwin is shown with its three signs in s08 and recited with kasr (s06) and damm (s11): nothing to change.
-- When the 6 flash pieces are redone: the lengths change, so everything after 98 s moves; the clips before s07-x (about c0-c12) stay good.
 
 ## Limits found in the engine (solved here, engine not touched)
 - `L.ghunna` closes the three threads in a point: a short ghunna looks like a leaf. Here `short()` draws the first half of longer threads.
