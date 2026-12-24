@@ -160,3 +160,9 @@ The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked:
 - **Ask for the empty wall**: a window or arches in the middle stand behind the words. Say in the prompt which part is "one large plain calm wall (words will stand there)" and put windows and columns at the side, with percentages.
 - Older bright objects are toned down in code (less colour, darker, slightly warm); a cream object keeps its colour, or it turns grey.
 - **Paths of the islands** are one line now (`engine/painted.py`, `_land`, `_full`): door, lawn, slope to the shore, first stone on the water. The light runs on all of it.
+
+## Questions for the owner: always on a page, never in the chat (owner, 2026-12-24, for every lesson)
+«Le domande devono essermi in un artefatto… saranno delle selezioni con consigli.» At every STOP (story, video, cover) the session makes or updates **one page for the lesson**: pictures, «Cosa succede», «Perché conta», answers to tap with the advised one marked, a note, final ok; it saves by itself.
+- `tools/questions-page/build.py` from the lesson's folder, with `questions/questions.json` (sample: `U0.L2-ma-huwa-at-tajwid/`). A new round goes first in the same page; old rounds stay closed below, their ids never change.
+- Publish `out/questions` with `publish_files`, then `declare_capabilities` `{"db": {...}}` (once); read with `db_get answers/<round>`: the number is the answer's index, `note_<question>` the note. The chat only gives the link; the owner writes «fatto».
+- Pages: U0.L2 https://claude.ai/artifact/Rh8Lrv62KLf6Hq5xLt5KZZ (slug c7f59a83-8765-4598-9867-3feb066e5758).

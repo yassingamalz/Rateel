@@ -1,0 +1,20 @@
+{"title": "Lezione 2: le tue scelte",
+ "rounds": [{"id": "story", "name": "Storia e sfondi", "intro": "Tocca una risposta per ogni domanda: si salva da sola. Tocca una foto per vederla grande. Alla fine scegli se posso fare il video.",
+ "q": [
+  {"id": "journey", "t": "Ti piace il viaggio della pietra?", "p": [["story/02-via.jpg", "Via dei gioiellieri"], ["story/03-bottega.jpg", "Bottega"], ["story/05-dentro-vicino.jpg", "Dentro la pietra"], ["story/08-terrazza.jpg", "Terrazza all'alba"]],
+   "c": "La pietra parte grezza nella via, viene pulita in bottega, la vediamo da dentro, torna in bottega con la pietra maestra, poi c'è la recitazione nella sala e infine la terrazza con i tre fili.",
+   "w": "Tutto il video segue questo percorso: cambiarlo dopo vuol dire rifare il video.", "o": ["Sì, va bene così", "Sì, ma con meno luoghi", "No, cerchiamo un'altra storia"], "r": 0},
+  {"id": "look", "t": "Gli sfondi dipinti sono vicini all'intro come volevi?", "p": [["../U0.L0-intro/story2/06.jpg", "Intro, già confermata"], ["story/07-sala.jpg", "Lezione 2"]],
+   "c": "ChatGPT ha dipinto cielo, città, via, bottega, sala, colline e terrazza. Con il codice restano scritte, luna, stelle, luci e l'acqua della mappa.",
+   "w": "Se dici sì, faccio così anche tutte le prossime lezioni.", "o": ["Sì, tienili per tutte le lezioni", "Falli un po' più chiari", "Falli un po' più scuri"], "r": 0},
+  {"id": "neighbour", "t": "Quale esempio mostro per la qualità che nasce solo vicino a un'altra lettera?", "p": [["story/05-dentro-vicino.jpg", "La ن prima della ج"]],
+   "c": "Arriva la ن, si nasconde davanti alla ج e resta la ghunna: i tre fili di luce. Quando la ن va via, i fili si spengono.",
+   "w": "La regola è vera, ma il libro in questo capitolo non fa un esempio: l'ho scelto io.", "o": ["La ن prima della ج", "Due lettere uguali che diventano una sola", "Nessuna lettera, solo la luce tra due pietre"], "r": 0},
+  {"id": "mistakes", "t": "Quanti errori mostro dopo la pietra maestra?", "p": [["story/06-maestro.jpg", "Maestro e allievo"]],
+   "c": "Il libro ne nomina otto. Il testo della lezione ne tiene quattro: masticare le parole, gonfiare la bocca, far tremare la voce, esagerare la ghunna. Ognuno appare in rosso corallo e viene subito corretto.",
+   "w": "Con otto la lezione si allunga e per chi comincia è troppo.", "o": ["Quattro, come nel testo", "Tutti e otto"], "r": 0},
+  {"id": "verse", "t": "Quanto recita al-Husary?", "p": [["story/07-sala.jpg", "Al-Fatiha, versetto 2"]],
+   "c": "È l'esempio della lettura facile e dolce. Il versetto 2 è corto, intero e si legge bene sullo schermo.",
+   "w": "Con due versetti si ascolta di più, ma le parole sullo schermo devono cambiare.", "o": ["Solo il versetto 2", "I versetti 2 e 3"], "r": 0},
+  {"id": "ok", "end": true, "t": "Posso fare la voce e il video intero?", "o": ["Sì, vai", "No, prima cambia quello che ho scritto"]}
+ ]}]}

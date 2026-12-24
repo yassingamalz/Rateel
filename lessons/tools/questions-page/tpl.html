@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><title>/*TITLE*/</title>
+<meta name="claude:search" content="Decision page, in Italian, for one Tajweed video lesson. Each question has pictures of the lesson that open large, two or three answers to tap with the suggested one marked, and room for a note; answers save by themselves. At the end the reviewer approves or asks for changes. Dark teal with gold.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri&family=Readex+Pro:wght@300;400;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0b2e2a;--deep:#07211e;--up:#124840;--ink:#f6ecd2;--soft:#b9cfc4;--gold:#f7c65b;--mint:#9ff0bd;--line:#2b625a}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:80px}body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.5 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+header,main,#bar div{max-width:880px;margin:auto;padding-inline:16px}header{padding-top:32px}h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,6vw,44px);line-height:1.1;font-weight:600;margin-bottom:12px}h2{font-size:26px;font-weight:600;line-height:1.2}h3{font-size:21px;font-weight:600;line-height:1.3;margin-bottom:8px}
+.s{color:var(--soft);font-size:15.5px}.s b{color:var(--ink);font-weight:400}.s+.s{margin-top:6px}
+#bar{position:sticky;top:0;background:var(--deep);z-index:2;margin:20px 0 28px;border-block:1px solid var(--line)}#bar div{padding-block:12px;display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between}#n{font-weight:600}#st{font-size:14px;color:var(--soft)}
+article{padding:26px 0 30px;border-top:1px solid var(--line)}
+.p{display:grid;gap:10px;margin-bottom:16px}.p.two{grid-template-columns:repeat(2,minmax(0,1fr))}.p button{padding:0;border:0;min-height:0;background:none}.p img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;background:var(--deep)}.p span{display:block;font-size:14px;color:var(--soft);margin-top:5px}
+video,audio{display:block;width:100%;border-radius:10px;margin-bottom:14px}
+.o{display:grid;gap:10px;margin-top:16px}button{font:inherit;color:inherit;cursor:pointer;background:none;border:1.5px solid var(--line);border-radius:10px;padding:12px 16px;min-height:50px;text-align:start;font-weight:400}
+.o button{display:flex;justify-content:space-between;align-items:center;gap:12px}.o small{font-size:13px;color:var(--gold);flex:none}
+.o button:hover{border-color:var(--gold)}button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#17251c}button[aria-pressed=true] small{color:inherit}
+:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+label{display:block;font-size:14px;color:var(--soft);margin-top:14px}textarea{display:block;width:100%;min-height:52px;margin-top:6px;font:inherit;font-size:16px;color:inherit;background:var(--deep);border:1.5px solid var(--line);border-radius:10px;padding:11px 12px}
+.end{background:var(--up);border:0;border-radius:14px;padding:22px;margin:8px 0 40px}#all{width:100%;text-align:center;border-color:var(--gold);margin:4px 0 22px}
+details{margin-bottom:48px;border-top:1px solid var(--line)}summary{min-height:50px;display:flex;align-items:center;cursor:pointer}
+bdi{font-family:Amiri,serif;font-size:1.2em;line-height:1.4}
+dialog{width:min(1280px,100vw);max-width:none;border:0;padding:12px;background:var(--deep);color:var(--ink);border-radius:12px}dialog::backdrop{background:#04100ee6}dialog img{display:block;width:100%;border-radius:8px}dialog button{margin-top:12px}
+@media(max-width:520px){.p.two{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+<header><h1>/*TITLE*/</h1><p class="s" id="in"></p></header>
+<div id="bar"><div><span id="n"></span><span id="st" role="status">Carico le risposte…</span></div></div>
+<main id="m"></main>
+<dialog id="d" aria-label="Immagine grande"><img id="di" alt=""><button id="dc">Chiudi</button></dialog>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>{
+/* rounds: the first is the open one, the others are shown closed. Answers: db answers/<round> = {<question>: index, note_<question>: text} */
+const R=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i),O=R[0],
+e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),t=s=>e(s).replace(/[\u0600-\u06ff][\u0600-\u06ff\s]*[\u0600-\u06ff]|[\u0600-\u06ff]/g,a=>`<bdi lang="ar">${a}</bdi>`);
+const A={};for(const r of R)A[r.id]={};let db=null,busy=0,again=0,dirty=0,tm;
+$('in').innerHTML=t(O.intro);
+const card=(r,q)=>`<article class="${q.end?'end':''}">${q.p?`<div class="p ${q.p.length>1?'two':''}">${q.p.map(p=>`<button data-z="${e(p[0])}"><img src="${e(p[0])}" alt="${e(p[1])}"><span>${t(p[1])}</span></button>`).join('')}</div>`:''}<h3>${t(q.t)}</h3>${q.c?`<p class="s"><b>Cosa succede.</b> ${t(q.c)}</p>`:''}${q.w?`<p class="s"><b>Perché conta.</b> ${t(q.w)}</p>`:''}<div class="o">${q.o.map((o,j)=>`<button aria-pressed="false" data-a="${r.id}|${q.id}|${j}"><span>${t(o)}</span>${j===q.r?'<small>consiglio</small>':''}</button>`).join('')}</div><label for="${r.id}-${q.id}">${q.end?'Altro da cambiare (se vuoi)':'Nota (se vuoi)'}</label><textarea id="${r.id}-${q.id}" rows="1" data-n="${r.id}|note_${q.id}"></textarea></article>`;
+$('m').innerHTML=O.q.filter(q=>!q.end).map(q=>card(O,q)).join('')+'<button id="all">Scegli il consiglio dove non ho risposto</button>'+O.q.filter(q=>q.end).map(q=>card(O,q)).join('')+R.slice(1).map(r=>`<details><summary>${e(r.name)}</summary>${r.q.map(q=>card(r,q)).join('')}</details>`).join('');
+for(const x of document.querySelectorAll('details button[data-a],details textarea'))x.disabled=true;
+const say=x=>$('st').textContent=x,show=()=>{for(const b of document.querySelectorAll('[data-a]')){const[r,k,j]=b.dataset.a.split('|');b.setAttribute('aria-pressed',A[r][k]===+j)}
+for(const x of document.querySelectorAll('[data-n]')){const[r,k]=x.dataset.n.split('|');if(document.activeElement!==x&&!(r===O.id&&dirty))x.value=A[r][k]||''}
+$('n').textContent=`${O.q.filter(q=>A[O.id][q.id]!=null).length} di ${O.q.length} risposte`},
+save=async()=>{if(busy){again=1;return}busy=1;do{again=0;dirty=0;say('Salvo…');try{await db.doc('answers/'+O.id).set({...A[O.id],at:new Date().toISOString()});say(O.q.every(q=>A[O.id][q.id]!=null)?'Tutto salvato. Scrivi «fatto» in chat.':'Salvato')}catch(x){dirty=1;say('Non salvato. Riprova o scrivimi in chat.')}}while(again);busy=0},
+can=()=>{if(db)return 1;say('Il salvataggio non è pronto. Riprova tra poco o scrivimi in chat.')};
+document.addEventListener('click',v=>{const z=v.target.closest('[data-z]');if(z){$('di').src=z.dataset.z;$('di').alt=z.querySelector('img').alt;$('d').showModal();return}
+const a=v.target.closest('[data-a]');if(!a||!can())return;const[r,k,j]=a.dataset.a.split('|');A[r]={...A[r],[k]:A[r][k]===+j?null:+j};show();save()});
+$('all').onclick=()=>{if(!can())return;for(const q of O.q)if(!q.end&&A[O.id][q.id]==null)A[O.id]={...A[O.id],[q.id]:q.r};show();save()};
+document.addEventListener('input',v=>{const d=v.target.dataset.n;if(!d)return;const[r,k]=d.split('|');A[r]={...A[r],[k]:v.target.value};dirty=1;clearTimeout(tm);tm=setTimeout(()=>can()&&save(),700)});
+$('dc').onclick=()=>$('d').close();$('d').onclick=v=>{if(v.target===$('d'))$('d').close()};
+show();(async()=>{const T=setTimeout(()=>say('Il salvataggio non risponde. Scrivimi in chat.'),10000);
+const h=window.claude?.use?await window.claude.use('db'):null;if(!h){clearTimeout(T);return say('Qui non si salva: scrivimi in chat.')}
+h.collection('answers').onSnapshot(s=>{clearTimeout(T);for(const x of s.docs)if(A[x.id]&&!(x.id===O.id&&(busy||dirty)))A[x.id]={...x.data()};if(!s.metadata?.fromCache){if(!db)say('Si salva da solo');db=h}show()},()=>{clearTimeout(T);say('Non riesco a leggere le risposte. Scrivimi in chat.')})})();
+}</script></body></html>
