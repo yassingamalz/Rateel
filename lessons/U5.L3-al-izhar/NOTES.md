@@ -1,5 +1,5 @@
 # U5.L3 «الإِظْهَارُ الْحَلْقِيُّ»: story and video (2026-12-23)
-State: story approved by the owner; whole lesson built on real word times; whole video with sound made. Still to do, in one single render: the whole voice again with pro in one go (`tts_whole.py`, when the coordinator says so), the sign that replaces the flames (owner's choice awaited), the new sounds.
+State: story approved by the owner; whole lesson built on real word times; whole video with sound made. Still to do, in one single render: the whole voice again with pro in one go (`tts_whole.py`, when the coordinator says so), the map of the islands at the start (from the engine), the new sign, 92:5 and the new sounds (already in the code).
 
 ## The rule in one sentence
 Before one of the six letters of the throat (ء هـ ع ح غ خ) the noon with sukoon, or the tanween, is said clear and whole from its own place; then the next letter
@@ -39,13 +39,13 @@ It is the same way the six letters take: from the deepest to the nearest. One pl
 | | والعين والحاء | the two middle ones |
 | | والغين والخاء | the two nearest ones: the six are lit |
 | s04 | النون الساكنة / والتنوين | the word أَنۡعَمۡتَ, then عَلِيمٌ حَكِيمٞ (not سَمِيعٌ عَلِيمٞ: its first word ends in ع, a throat letter that would confuse the eye) |
-| | حكمهما واحد | under both the same sign: two flames, apart |
-| | فتخرج النون واضحة، ثم حرف الحلق | first the flame under the noon, then the flame under the letter of the throat |
+| | حكمهما واحد | under both the same sign: the two letters light up, a short stroke under each, apart |
+| | فتخرج النون واضحة، ثم حرف الحلق | first the light and the stroke of the noon, then those of the letter of the throat |
 | s05 | نون ساكنة بعدها همزة | the last words become a light on the open Mushaf; at the deepest arch, the noon in its pool, then the lamp of the ء |
-| | recitation 2:62 | the letters turn mint in the verse, a flame rises under each |
+| | recitation 92:5 | the letters turn mint in the verse, a short stroke under each |
 | s06 | تنوين بعده هاء، recitation 13:7 | same place, one step sideways: the lamp of the هـ |
 | s07 | question | back to the middle arch: three lamps come down, one word in each |
-| | نون ساكنة بعدها عين | the right lamp lights up, the others go out; two flames under نۡ and عَ |
+| | نون ساكنة بعدها عين | the right lamp lights up, the others go out |
 | s08 | رأس خاء بلا نقطة | a Mushaf opens: on its page a خ loses dot and tail, its head goes up over the noon |
 | | تراكب الحركتين | on the other page the second stroke lands exactly on top of the first |
 | s09 | نون بعدها غين، recitation 17:51 | the camera comes out to the nearest arch: the lamp of the غ |
@@ -80,7 +80,7 @@ Only lesson with one place seen in depth, camera going in and out.
 ## Signs proposed for `SIGNS.md`
 | Idea | Sign |
 |---|---|
-| izhar: two letters, each from its own place | two flames (or two pools of light), lit one after the other, with a strip of night between |
+| izhar: two letters, each from its own place | the letter lights up with its own short stroke under it, one after the other, the two strokes never joined (or two pools of light with a strip of night between) |
 | sound covered by mistake | a coral-edged cloud over the letter |
 The arc that joins the two letters in U5.L6 is not used here: joining would say the opposite of the rule.
 
@@ -97,21 +97,21 @@ The timbre may differ between the two: if the owner hears it, delete the 6 flash
 ## Recitation (al-Husary, cuts in seconds of the file; word and letter times read on the spectrogram)
 | Verse | File | Cut |
 |---|---|---|
-| 2:62 | 002062 | 14.60-24.62 |
+| 92:5 | 092005 | .55-6.88 (whole aya; in place of 2:62, owner's yes 2026-12-24) |
 | 13:7 | 013007 | 25.60-31.20 |
 | 17:51 | 017051 | 27.30-38.35 |
 | 79:12 | 079012 | .55-8.30 (whole aya, since 2026-12-24) |
 
 Starts checked on the energy and by transcribing each cut alone (owner's rule of 2026-12-24: from the beginning of the aya or from a real pause):
-13:7 good (pause 24.63-25.71 before it); 17:51 good (pause 25.51-27.32); 79:12 corrected: it started inside the breath, now the whole aya is heard and shown, five words.
-**2:62 does not follow the rule**: his first breath goes from 2.01 to 24.60 without a pause and we start at 14.60. From the beginning it would be 22.6 s and 13 words. Proposal to the owner:
-92:5 «فَأَمَّا مَنۡ أَعۡطَىٰ وَٱتَّقَىٰ» (file 092005: .52-6.75, whole aya, noon with sukoon before a hamza); then in s05 «سُورَةِ الْبَقَرَةِ» becomes «سُورَةِ اللَّيْلِ». To be decided before the voice is made.
-The book (p. 276) gives only the two words «مَنۡ ءَامَنَ», with no aya. They open 18:88 «وَأَمَّا مَنۡ ءَامَنَ وَعَمِلَ صَٰلِحٗا فَلَهُۥ جَزَآءً ٱلۡحُسۡنَىٰ» (file 018088: 0-9.89, then a real pause): second choice, because eight words do not fit whole on the screen.
-In 2:62 and 17:51 he does not stop after the words on screen: the cut goes on to the end of his phrase, so that it is not broken in the middle.
+13:7 good (pause 24.63-25.71 before it); 17:51 good (pause 25.51-27.32), and it goes on to his next pause, beyond the words shown; 79:12 corrected: it started inside the breath, now the whole aya is heard and shown, five words.
+2:62 did not follow the rule (one breath from 2.01 to 24.60, we started at 14.60): replaced by 92:5 «فَأَمَّا مَنۡ أَعۡطَىٰ وَٱتَّقَىٰ», and in s05 «سُورَةِ الْبَقَرَةِ» became «سُورَةِ اللَّيْلِ» (`script.json`, and the word in `align.json` until the new voice is made: **the present s05 file still says al-Baqara**).
+The book (p. 276) gives only the two words «مَنۡ ءَامَنَ», with no aya; they open 18:88, but eight words do not fit whole on the screen.
+Words of 92:5 read on the energy, each piece transcribed alone: فَأَمَّا .55-2.50, مَنۡ 2.50-3.20 (noon from 2.85), أَعۡطَىٰ 3.20-4.82, وَٱتَّقَىٰ 4.82-6.75.
 
 ## Owner's look at the whole video (2026-12-24)
 He likes the lesson. One thing to change: **the two flames under the examples** (s04, s05, s06, s09, s11) are not the best sign; find another way.
-Three alternatives shown to him on the real frames: 1 two short separate strokes, 2 only the light of the letters with nothing below, 3 two small lamps. Small arches behind the letters were tried and dropped: they cut the letters. Waiting for his choice; then change it together with the 6 pieces of voice, one render only.
+**His answer (through the coordinator, 2026-12-24)**: the two letters light up and under each one there is its own short stroke, the two strokes clearly apart, never joined; light and stroke at the same moment, on the letter that is heard. No flames any more. Done in s04, s05, s06, s09, s11 (`pair()` in `lesson.py`).
+The stroke is at least 62 px long and 84-88 px (64 in the lower row of s04) below the lowest ink: shorter and nearer it was read as a kasra under the noon. Between the two always at least 32 px.
 
 ## Checks
 - `check_gaps.py`, whole lesson, real times, every .5 s: only wanted warnings: a letter on the glass of its own lamp; the same word in two colours (s04, 55-57 s); lamps leaving the screen in a camera move (132, 155, 225 s).
