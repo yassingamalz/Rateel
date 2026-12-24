@@ -15,7 +15,7 @@ One idea, one sign. Look here before inventing; add a row (proposed) in the less
 | ghunna that holds a doubled letter | a jet of three straight golden threads; higher = more complete | U5.L1 |
 | written / heard | the line of the water: above what is written, below what is heard | U5.L2 |
 | the next letter decides | it comes down beside the noon, then its lantern lights and its path opens | U5.L2 |
-| two letters that stay apart (izhar) | two separate flames under them, never an arc | U5.L3 |
+| two letters that stay apart (izhar) | the two letters light up and each has its own short stroke under it, the two strokes clearly apart, never an arc (owner, 2026-12-24, in place of the two flames) | U5.L3 |
 | merged, ghunna stays | the body goes into the letter, the gold stays outside | U5.L4 |
 | merged, no ghunna | the gate shuts, every light goes out, one letter with shadda | U5.L5 |
 | hidden noon | behind the carved window: body not seen, light comes through in the shape of the next letter; wide = heavy, thin = light | U5.L7 |
