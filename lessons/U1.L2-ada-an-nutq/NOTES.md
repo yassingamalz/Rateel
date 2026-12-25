@@ -40,6 +40,7 @@ Real films of the mouth, **only looked at**: phonetik.uni-muenchen.de/~hoole/kur
 
 ## Mouth (`engine/organs.py`, `moto.py`)
 `moto.py tavola` = still sheet, `film` = movement test, `check` = numbers. Measured 2026-12-25: soft palate to back wall 0.0 mm in ا و ي; lips 0.0 mm apart in م; tip to gum 0.1 mm in ن; slice of the tongue 2645-2845 mm²; tongue inside the palate/tooth at most 3.3 mm² (contact at 8.2 s, not visible); vertebrae, bone of the palate, upper tooth still in all 275 frames (only the noise of the compression).
+The first film sent had the sound 3 s early (put right the same day, `moto.py sync`). Owner on it: movement not good with the voice, style not liked, wants pictures by ChatGPT.
 Touches on the sound: م at 5.76-5.79 s, ن at 8.13-8.16 s of `audio/prova.wav`.
 
 ## False meanings to avoid

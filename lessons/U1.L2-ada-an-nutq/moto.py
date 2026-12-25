@@ -27,10 +27,15 @@ def part(a):
     i, n = a; cv2.setNumThreads(1); N = int(D * FPS); p = subprocess.Popen(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-crf", "15", "-preset", "fast", "-pix_fmt", "yuv420p", f"clips/p{i}.mp4"], stdin=subprocess.PIPE)
     for f in range(N * i // n, N * (i + 1) // n): p.stdin.write(frame(f / FPS).tobytes())
     p.stdin.close(); assert p.wait() == 0
+def sound(f):
+    """the sounds of a finished file, [(from, to)]: read again from the FILE that the owner will hear"""
+    x = np.frombuffer(subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", f, "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-"], stdout=subprocess.PIPE, check=True).stdout, np.int16) / 32768.; e = np.array([np.sqrt((x[i:i + 320] ** 2).mean()) for i in range(0, len(x) - 320, 320)]) > .01; d = np.diff(np.r_[0, e.astype(int), 0]); return [(a * .02, b * .02) for a, b in zip(np.where(d == 1)[0], np.where(d == -1)[0]) if b - a > 2]
+def sync(f="out/prova-movimento.mp4"):
+    R = sound(f); print("sound in the film", [(round(a, 2), round(b, 2)) for a, b in R], "movement", VOICE); assert len(R) == len(VOICE) and all(abs(a - c) < .08 and abs(b - d) < .12 for (a, b), (c, d) in zip(R, VOICE)), "voice and mouth are NOT together"
 def film():
     os.makedirs("clips", exist_ok=True); os.makedirs("out", exist_ok=True)
     with Pool(4) as P: P.map(part, [(i, 8) for i in range(8)], 1)
-    open("clips/l.txt", "w").write("".join(f"file p{i}.mp4\n" for i in range(8))); subprocess.run("ffmpeg -nostdin -y -loglevel error -f concat -i clips/l.txt -i audio/prova.wav -c:v copy -c:a aac -b:a 160k out/prova-movimento.mp4", shell=True, check=True)
+    open("clips/l.txt", "w").write("".join(f"file p{i}.mp4\n" for i in range(8))); subprocess.run("ffmpeg -nostdin -y -loglevel error -f concat -i clips/l.txt -i audio/prova.wav -c:v copy -c:a aac -b:a 160k out/prova-movimento.mp4", shell=True, check=True); sync()
 def check():
     """in numbers, frame by frame: the still parts stay still, nothing passes through, nothing jumps"""
     S = 8; m = lambda q: cv2.fillPoly(np.zeros((900, 900), np.uint8), [np.round(O.px(q, 200, 400, S) * 16).astype(np.int32)], 1, cv2.LINE_8, 4); C = O.curve
