@@ -49,11 +49,20 @@ Backgrounds painted by Codex. Handles without a channel on 2026-12-25: @rateel_t
 - TikTok: «Abbiamo già tiktok» → which account, asked again.
 - Teacher: «Tanto il Husary fa bene»: no teacher for the recitation; the drawing of the mouth is not covered by that.
 
-## Samples
-Three videos sent in chat on 2026-12-25; sources and how to make them again: `docs/design-assets/channel-shorts/video/README.md`.
+## Samples: refused (2026-12-25)
+- «Questi sono short che non renderanno mai»: they advertised a lesson to somebody who had not asked for one. Refused, all three.
+- «Rumore, fruscio»: it was the bed (`water.wav`, `night.wav`) under the voice. In the pauses -17 dB with it, -71 dB without
+  (`video/noise.py`, `clean.py`). **No water, wind or night bed in Shorts.** The published lessons use beds too: to be listened to again.
+
+## Storyboards (round 3 of the page, `answers/r3`), frames in `docs/design-assets/channel-shorts/storyboard/`
+Principle: test the viewer on something they recite every day, close with a question answered by the next Short or a lesson.
+- A, first: 17 times a day → 1:5 → the shadda of إِيَّاكَ → two letters in one → how many shaddas in al-Fatiha?
+- B: أَعُوذُ, where is your tongue? → 113:1 → say it now → tongue and teeth → ذ and ظ, same place, what differs?
+- C: at-Tawba, basmala or not? → 3 seconds → no → 9:1 → and from the middle of a sura? (lesson 5)
+- Never the wrong recitation, never «90% get it wrong». A teacher must confirm: meaning and count of the shaddas (A), tongue (B).
+- Most viewed Shorts looked at: known verse and a doubt on the first frame, 6-40 s. ChatGPT: `chatgpt-storyboard.md`.
 
 ## Next
-- [x] ChatGPT's criticism, questions page, 3 sample Shorts.
-- [ ] Round 2 on the same page (`answers/r2`): the three videos, name, TikTok, dates, upload and channel.
-- [ ] After the yes: upload private and scheduled, related video by hand in Studio, description and banner; the picture by hand.
+- [ ] Owner's answers of round 3; then one video of story A, clean sound; then the others.
+- [ ] After the yes: upload private and scheduled, related video by hand in Studio, description, banner; the picture by hand.
 - [ ] Rights on the recordings of al-Husary: not checked, for the lessons too.

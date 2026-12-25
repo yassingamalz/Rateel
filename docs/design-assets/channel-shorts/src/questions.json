@@ -2,38 +2,87 @@
  "title": "Shorts e canale: le tue scelte",
  "rounds": [
   {
-   "id": "r2",
-   "name": "I tre video",
-   "intro": "I tre campioni sono in chat, come video. Ho seguito le tue risposte del primo giro, che trovi in fondo. Restano da decidere questi, il nome e TikTok.",
+   "id": "r3",
+   "name": "Storyboard nuovi",
+   "intro": "I tre campioni sono scartati. Prima di fare altri video scegliamo qui la storia. Lo Short non annuncia più una lezione: mette alla prova chi guarda su qualcosa che recita ogni giorno, e lascia aperta una domanda.",
    "q": [
     {
-     "id": "v1",
-     "t": "Short 1, la basmala: va bene?",
-     "c": "Rifatto da capo, perché il primo fotogramma non ti piaceva: ora una barca naviga al tramonto. Domanda, basmala di al-Husary con le parole che si accendono, risposta: in ogni sura, tranne at-Tawba. Porta alla lezione 5. Dura 15 secondi.",
+     "id": "a",
+     "t": "Storia A. La reciti 17 volte al giorno",
+     "p": [
+      [
+       "sb-a.jpg",
+       "Da sinistra a destra: i cinque momenti"
+      ]
+     ],
+     "c": "0-2 s: «La reciti 17 volte al giorno». 2-7 s: al-Husary recita il versetto 5 della Fatiha. 7-12 s: si accende la shadda di إِيَّاكَ, «questo piccolo segno custodisce il significato». 12-17 s: due ya diventano una. 17-21 s: «Quante shadda ci sono nella Fatiha? Scrivi il numero». La risposta apre lo Short dopo.",
+     "w": "È quella che farei per prima: riguarda chiunque preghi, e il numero da scrivere porta commenti. Non mostriamo mai il versetto sbagliato. Da far confermare a un insegnante: la frase sul significato e il conteggio.",
      "o": [
-      "Sì, così",
-      "Da cambiare: scrivo che cosa nella nota"
+      "Sì, facciamola",
+      "Da cambiare: scrivo nella nota",
+      "No"
      ],
      "r": 0
     },
     {
-     "id": "v2",
-     "t": "Short 2, il madd: va bene?",
-     "c": "Prima si ascolta e basta, poi si accendono la piccola alif e la ya. Il fiume si illumina nell'istante in cui al-Husary allunga il suono. Porta alla lezione 2. Dura 18 secondi.",
+     "id": "b",
+     "t": "Storia B. Dov'è la tua lingua?",
+     "p": [
+      [
+       "sb-b.jpg",
+       "Da sinistra a destra: i cinque momenti"
+      ]
+     ],
+     "c": "0-2 s: أَعُوذُ, «Dov'è la tua lingua?». 2-6 s: al-Husary recita Al-Falaq 1. 6-9 s: «Dilla adesso», e resta il silenzio per provare. 9-15 s: si entra nella bocca, la lingua tocca il bordo dei denti. 15-19 s: «ذ e ظ: stesso posto, che differenza c'è?». Continua nello Short dopo e nelle lezioni sulle lettere.",
+     "w": "È il genere con più visualizzazioni tra quelli guardati: 6-7 milioni con una bocca animata. La posizione della lingua va vista da un insegnante.",
      "o": [
-      "Sì, così",
-      "Da cambiare: scrivo che cosa nella nota"
+      "Sì, facciamola",
+      "Da cambiare: scrivo nella nota",
+      "No"
      ],
      "r": 0
     },
     {
-     "id": "v3",
-     "t": "Short 3, dal respiro alla mim: va bene?",
-     "c": "Il respiro, le corde vocali da vicino, poi le labbra che si chiudono: أَمْ. La testa è quella che hai approvato nella lezione 7. Dura 16 secondi.",
-     "w": "Al-Husary garantisce la recitazione, ma non il disegno della bocca: qui resta utile l'occhio di un insegnante.",
+     "id": "c",
+     "t": "Storia C. Tu cosa fai?",
+     "p": [
+      [
+       "sb-c.jpg",
+       "Da sinistra a destra: i cinque momenti"
+      ]
+     ],
+     "c": "0-2 s: «Sura at-Tawba: dici la basmala o no?». 2-6 s: due strade e tre secondi per scegliere. 6-10 s: la barca prende la strada giusta, «niente basmala all'inizio». 10-14 s: al-Husary recita l'inizio della sura. 14-18 s: «E se cominci da metà di una sura?». La risposta è nella lezione 5.",
+     "w": "È quella che porta più direttamente a una lezione già pubblica.",
      "o": [
-      "Sì, così",
-      "Da cambiare: scrivo che cosa nella nota"
+      "Sì, facciamola",
+      "Da cambiare: scrivo nella nota",
+      "No"
+     ],
+     "r": 0
+    },
+    {
+     "id": "ordine",
+     "t": "Come proviamo?",
+     "p": [
+      [
+       "sheet.jpg",
+       "Shorts molto visti, tre fotogrammi ciascuno, con visualizzazioni e durata"
+      ]
+     ],
+     "c": "Quelli che vanno forte mostrano subito un versetto conosciuto e un dubbio. Molti però dicono «il 90% sbaglia» o mostrano l'errore sul Corano: questo non lo facciamo.",
+     "o": [
+      "Un video della storia A, lo giudichi, poi gli altri",
+      "Tutti e tre insieme"
+     ],
+     "r": 0
+    },
+    {
+     "id": "suono",
+     "t": "Il suono sotto la voce?",
+     "c": "Il fruscio erano i rumori di acqua e di notte che avevo messo sotto. In chat trovi la prova senza.",
+     "o": [
+      "Solo voce e recitazione, silenzio pulito",
+      "Un tocco breve quando si accende qualcosa, mai sul Corano"
      ],
      "r": 0
     },
@@ -66,6 +115,44 @@
      "o": [
       "Sì, gli stessi video anche lì",
       "No, per ora solo YouTube"
+     ],
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "r2",
+   "name": "Secondo giro: superato, i tre video sono scartati",
+   "intro": "I tre campioni sono in chat, come video. Ho seguito le tue risposte del primo giro, che trovi in fondo. Restano da decidere questi, il nome e TikTok.",
+   "q": [
+    {
+     "id": "v1",
+     "t": "Short 1, la basmala: va bene?",
+     "c": "Rifatto da capo, perché il primo fotogramma non ti piaceva: ora una barca naviga al tramonto. Domanda, basmala di al-Husary con le parole che si accendono, risposta: in ogni sura, tranne at-Tawba. Porta alla lezione 5. Dura 15 secondi.",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo che cosa nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "v2",
+     "t": "Short 2, il madd: va bene?",
+     "c": "Prima si ascolta e basta, poi si accendono la piccola alif e la ya. Il fiume si illumina nell'istante in cui al-Husary allunga il suono. Porta alla lezione 2. Dura 18 secondi.",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo che cosa nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "v3",
+     "t": "Short 3, dal respiro alla mim: va bene?",
+     "c": "Il respiro, le corde vocali da vicino, poi le labbra che si chiudono: أَمْ. La testa è quella che hai approvato nella lezione 7. Dura 16 secondi.",
+     "w": "Al-Husary garantisce la recitazione, ma non il disegno della bocca: qui resta utile l'occhio di un insegnante.",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo che cosa nella nota"
      ],
      "r": 0
     },
