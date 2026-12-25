@@ -155,7 +155,7 @@ The owner uploads the videos to YouTube. **With every video, the intro included,
   - The scene looks like another frame of the film: matte, flat, the same teal sea. Refused by the owner: shiny pictures, rays, almost black backgrounds («troppo luminosi, devono matchare l'ambiente») and any dark outline or shadow round the words.
   - An inviting sentence, not a dry title, when the lesson allows it (intro: «أَبْحِرْ مَعَنَا إِلَى جُزُرِ التَّجْوِيدِ»); correct Arabic with all its signs; ask ChatGPT for ideas too.
   - Look: marks from near (none may touch another or a dot), words not over the island, everything at 246 px wide, no letters or signs copied badly from the model.
-- **`youtube.md`**, ready to copy, in Arabic: title (under 100 letters, first the words people search, few vowel signs), description (first two lines say what one learns; then chapters, next lesson, credits), tags (under 500 letters), first comment to pin (a question on the lesson), settings.
+- **`youtube.md`**, ready to copy, in Arabic: title (**starts with the number of the lesson**, column N. of `STATUS.md`: «الدرس 3: … | رَتِّلْ», owner, 2026-12-25; then the words people search; under 100 letters, few vowel signs), description (first two lines say what one learns; then chapters, next lesson, credits), tags (under 500 letters), first comment to pin (a question on the lesson), settings.
 - **Chapters**: first 0:00, at least three, each at least 10 s (YouTube Help); times taken from the final video, one frame looked at for each.
 - Say truly what is what: the recitation is a recording of al-Husary, the explaining voice is made by AI. Verses copied from quran.com.
 - On Drive, in the lesson's folder: video, cover, texts.

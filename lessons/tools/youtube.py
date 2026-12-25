@@ -6,6 +6,7 @@
   python -I lessons/tools/youtube.py upload U0.L0-intro VIDEO.mp4   # private video + cover + playlist
   python -I lessons/tools/youtube.py renew  U0.L3-... VIDEO.mp4     # a new version of a PRIVATE video: new link, takes its place in the playlist; the old one is kept, private
   python -I lessons/tools/youtube.py publish U0.L0-intro            # makes the uploaded video public
+  python -I lessons/tools/youtube.py title   U0.L3-...              # puts the title of the sheet on the video already uploaded, nothing else
   python -I lessons/tools/youtube.py comment U0.L0-intro            # first comment of the sheet, once the video is public
 
 Texts from <lesson>/youtube.md, cover from <lesson>/cover.jpg. Every write first checks that the key is for CHANNEL.
@@ -209,6 +210,18 @@ def main():
         e["comment"] = r.json()["id"]
         save(st)
         print("comment written:", m.group(1).strip())
+    elif len(a) == 2 and a[0] == "title":
+        st, lesson = load(), a[1].strip("/")
+        if "video" not in st.get(lesson, {}):
+            sys.exit(f"{lesson}: not uploaded")
+        s, h, v = sheet(lesson), login(), st[lesson]["video"]
+        old = ok(requests.get(f"{API}/videos", params={"part": "snippet", "id": v}, headers=h, timeout=30), "video").json()["items"][0]["snippet"]
+        # an update resets what it leaves out: everything else goes back as it was
+        keep = {k: old[k] for k in ("description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage") if k in old}
+        now = ok(requests.put(f"{API}/videos", params={"part": "snippet"}, headers=h, timeout=30,
+                              json={"id": v, "snippet": {**keep, "title": s["title"]}}), "title").json()["snippet"]
+        lost = [k for k in keep if (sorted(now.get(k, [])) != sorted(keep[k]) if k == "tags" else now.get(k) != keep[k])]
+        print(old["title"], "->", now["title"], "| CHANGED TOO: " + ", ".join(lost) if lost else "| the rest as before")
     else:
         sys.exit(__doc__)
 
