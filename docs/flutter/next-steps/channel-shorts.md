@@ -79,6 +79,11 @@ Words of al-Husary 1:5 timed from quran.com (recitation 6) and seen on the spect
 soft on Orus (it cut the last ه of «مَرَّة» once).
 A teacher must confirm before publishing: «this sign keeps the meaning», and the count of the shaddas for the next Short.
 
+**The noise the owner heard (twice, 2026-12-25): a burst of .15 s at the end of EVERY voice piece**, louder than the voice, made by
+gemini-3.8-flash-tts; `tts_whole.py` takes it away, `tts.py` does not. It was in the three samples too (the bed was only part of it).
+Rule for every Short: `debur.py` right after `tts.py`; `burst.py` on the pieces AND on the finished film (`fatiha.py film` now stops on it).
+Transcription does not notice it. Also taken out: the `drop` touches (water sound); the old recording of al-Husary is lightly cleaned above 9 kHz.
+
 ## Next
 - [ ] Owner's yes on A; then B (tongue) and C (at-Tawba) with the same engine; then the answer to «how many shaddas».
 - [ ] After the yes: upload private and scheduled, related video by hand in Studio, description, banner; the picture by hand. TikTok: the owner uploads.

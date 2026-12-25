@@ -9,7 +9,7 @@ def back(x): u = min(1., max(0., x)) - 1; return 1 + 2.2 * u ** 3 + 1.2 * u ** 2
 R0 = 5.75; WORD = [(.35, 1.31), (1.32, 2.21), (2.22, 3.51), (3.52, 5.97)]
 VO = [(.05, "orus-f1-n.wav", 0, 5.65), (R0, "husary-001005.mp3", .2, 6.35), (12.35, "orus-f2-n.wav", 0, 4.25), (16.75, "orus-f3-n.wav", 0, 4.35), (21.2, "orus-f4-n.wav", 0, 4.75)]
 SGN = 12.75; MEAN = 15.2; SH = 17.15; TWO = 18.65; ONE = 19.75; ASK = 21.25; NUM = 24.64
-TOUCH = [(3.68, "drop", .5), (SGN + .1, "chime", .55), (TWO, "drop", .5), (ONE + .26, "chime", .55), (NUM, "drop", .5)]   # small sounds, never on the Qur'an
+TOUCH = [(SGN + .1, "chime", .55), (ONE + .26, "chime", .55)]   # small sounds, never on the Qur'an
 def isl(n, s, cx, cy=.68):
     i = cv2.resize(cv2.imread(f"{B}/img/{n}.png"), (W, H), interpolation=cv2.INTER_CUBIC).astype(F); i = cv2.warpAffine(i, F([[s, 0, 540 - s * cx], [0, s, cy * H * (1 - s) + (30 if n == 'rug' else 0)]]), (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE); bg = np.median(i[:300].reshape(-1, 3), 0); d = np.abs(i[:785] - bg).max(2)
     m = cv2.dilate(np.uint8(d > 14) * 255, np.ones((9, 9))); q = i.clip(0, 255).astype(np.uint8); q[:785] = cv2.inpaint(q[:785], m, 5, cv2.INPAINT_TELEA); return (q.astype(F) / 255 - bg / 255 + BG).clip(0, 1)   # the painted waves behind the words go away
@@ -87,7 +87,7 @@ def part(a):
     i, N = a; cv2.setNumThreads(1); T = int(DUR * FPS); p = subprocess.Popen(f"ffmpeg -nostdin -y -loglevel error -f rawvideo -pix_fmt bgr24 -s {W}x{H} -r {FPS} -i - -c:v libx264 -crf 16 -preset fast -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -vf scale=out_color_matrix=bt709 out/{i:02d}.mp4".split(), stdin=subprocess.PIPE)
     for f in range(T * i // N, T * (i + 1) // N): p.stdin.write(frame(f / FPS).tobytes())
     p.stdin.close(); assert p.wait() == 0
-def rd(f, a=0, b=None): return np.frombuffer(subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", f, "-ac", "1", "-ar", "48000", "-f", "f32le", "-"], stdout=subprocess.PIPE, check=True).stdout, F)[int(a * 48000):b and int(b * 48000)].copy()
+def rd(f, a=0, b=None): return np.frombuffer(subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", f, *(["-af", "afftdn=nr=10:nf=-50,lowpass=f=9000:p=2"] if "husary" in f else []), "-ac", "1", "-ar", "48000", "-f", "f32le", "-"], stdout=subprocess.PIPE, check=True).stdout, F)[int(a * 48000):b and int(b * 48000)].copy()
 def audio():
     """voice and recitation only: no bed. Between the words, true silence"""
     N = int(DUR * 48000); v = np.zeros(N, F); ac = lambda x: np.sqrt(np.mean(x[np.abs(x) > .02] ** 2))
@@ -107,3 +107,4 @@ if __name__ == "__main__":
         audio(); K = 16
         with Pool(4) as p: p.map(part, [(i, K) for i in range(K)], 1)
         open("out/l.txt", "w").write("".join(f"file {i:02d}.mp4\n" for i in range(K))); subprocess.run("ffmpeg -nostdin -y -loglevel error -f concat -i out/l.txt -i out/a.wav -c:v copy -c:a aac -aac_coder twoloop -b:a 256k -shortest -movflags +faststart out/fatiha.mp4".split(), check=True)
+        sys.exit(subprocess.run([sys.executable, LES + "/tools/burst.py", "out/fatiha.mp4"]).returncode)   # no burst of noise in the finished film

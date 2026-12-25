@@ -420,3 +420,4 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] Courses «لام التعريف» (data 12) has no book topic: stays «قريبًا».
 - [ ] **Channel and Shorts** (owner, 2026-12-25): owner's answers on the page, 3 sample Shorts, then the channel; list in `next-steps/channel-shorts.md`. The «channel stop» of the branch `lessons` is this work.
 - [ ] Listen again to the beds (water, night) under the published lessons: in the sample Shorts the owner heard them as a hiss (2026-12-25).
+- [ ] `lessons/tools/tts.py` (branch `lessons`) must take the closing burst out like `tts_whole.py`: every piece it makes ends with .15 s of loud noise (found 2026-12-25 on the Shorts). Fix: `burst.clean` after the call.
