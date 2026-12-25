@@ -26,7 +26,7 @@ Stati: ⬜ da fare · 🖼️ immagini da approvare · 🎬 in lavorazione · �
 | 04 | U0.L4 | التَّعَوُّذُ | ✅ fatto (4:47) | [video](https://drive.google.com/file/d/1JSUsTJGuvTQeGWLzhwicpRsFEeWHViRk/view) |
 | 05 | U0.L5 | الْبَسْمَلَةُ وَأَحْكَامُهَا بَيْنَ السُّورَتَيْنِ | ✅ fatto (5:40) | [video](https://drive.google.com/file/d/1TpRFd_6oIquR7dc7QB_kECRCO7w3Qc55/view) |
 | | **U1** | **الْحُرُوفُ وَجِهَازُ النُّطْقِ** | ⬜ ingresso con le isolette | |
-| 06 | U1.L1 | الْحُرُوفُ الْعَرَبِيَّةُ | 👀 ingresso, segno e copertina confermati; video finale (5:04) da vedere, poi Drive e YouTube privato | |
+| 06 | U1.L1 | الْحُرُوفُ الْعَرَبِيَّةُ | 👀 ingresso, segno e copertina confermati; aggiunta la spiegazione di أبجد, المشارقة e المغاربة; video (5:30) da vedere, poi Drive e YouTube privato | |
 | 07 | U1.L2 | أَعْضَاءُ النُّطْقِ | ⬜ da fare | |
 | 08 | U1.L3 | كَيْفِيَّةُ حُدُوثِ الصَّوْتِ وَالْحَرْفِ | ⬜ da fare | |
 | | **U2** | **مَخَارِجُ الْحُرُوفِ** | ⬜ ingresso con le isolette | |

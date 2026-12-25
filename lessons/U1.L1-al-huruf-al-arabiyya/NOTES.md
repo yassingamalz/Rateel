@@ -51,3 +51,6 @@ He likes the video. Asked: (1) names and concepts need content (المشارقة
 
 ## Final film (2026-12-25, 5:04)
 Entrance `map` (all the islands, the island of unit 1 with its small islands, the first one), sign ض as a constellation. Checks: 7596 frames, 0 jumps, -17.1 LUFS, peak -2.7, no silence, 0 bursts, `under.py` ok, `quizfit.py` 0. `../engine/check_gaps.py` (not the one in `tools/`, which is for the old lessons) prints 4 moments, all meant: two titles that leave with the camera (41.5, 61.0), بْ and بِ that become بّ (110.0, 289.5). `mark.sh 9.5 249.7`. Sent to the owner; Drive and YouTube wait for the yes.
+
+## What the abjad is, who the peoples are (owner, 2026-12-25, after the film of 5:04)
+«المشارقة, المغاربة, quel tertib, أبجد هوز… devono essere spiegati in questo video». The recorded sentences of `names/` come into the lesson: `s11` (letters gathered in words so that they are easily learned; the first is أبجد, from it the name), `s12` + `s12f` (the old `s12`, cut in two), `s12m` (two orders; who the people of the East and of the West are, on the real map). Al-Shatibi and Ibn al-Jazari stay in one short sentence: their part is in the video of the names (`BACKLOG.md`). 5:30. Only the clips from frame 3798 (c20..c39) were rendered again. `mark.sh 9.5 275.5`.

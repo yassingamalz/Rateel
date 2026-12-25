@@ -1,5 +1,5 @@
 # U1.L1: YouTube sheet
-Cover: `cover.jpg` (`tools/cover.py`), `cover-scene-b.jpg` with `.80 big`, chosen by the owner; `cover-alt.jpg` = the alternative (Drive only). Times from the clock of the final video (5:04). Copy the blocks as they are.
+Cover: `cover.jpg` (`tools/cover.py`), `cover-scene-b.jpg` with `.80 big`, chosen by the owner; `cover-alt.jpg` = the alternative (Drive only). Times from the clock of the final video (5:30). Copy the blocks as they are.
 
 ## Title
 ```
@@ -25,10 +25,12 @@ Cover: `cover.jpg` (`tools/cover.py`), `cover-scene-b.jpg` with `.80 big`, chose
 1:41 الحرف المشدد
 1:52 نستمع: أول سورة الناس
 2:15 سؤال: كم عدد الحروف الهجائية؟
-2:34 الحروف الأبجدية وترتيبها
-3:16 سؤال: أين الألف المدية؟
-3:41 سؤال: أي حرف مشدد؟
-4:11 ماذا تعلّمنا اليوم؟
+2:34 الحروف الأبجدية: ما معنى أبجد هوز؟
+3:00 من هم المشارقة والمغاربة؟
+3:15 ترتيب المشارقة وترتيب المغاربة
+3:42 سؤال: أين الألف المدية؟
+4:07 سؤال: أي حرف مشدد؟
+4:37 ماذا تعلّمنا اليوم؟
 
 الدرس التالي: أعضاء النطق
 اشترك في القناة لتصلك الدروس بالترتيب.

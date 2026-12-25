@@ -736,4 +736,5 @@ Newest entries at the bottom. Status: ✅ decided by the owner · 🟡 proposed,
 | 2026-12-25 | **The lessons of a unit turn around the same surroundings, but each one still feels a little different from the one before** | ✅ (owner) |
 | 2026-12-25 | **Concepts are always explained in the lesson**, in few words; **names of people and places** get a part in the intro. When they come back, sometimes (not always, not to be repetitive) the voice says «as we said in the introduction» | ✅ (owner) |
 | 2026-12-25 | U1.L1 (N. 06): the video is ready as it was (voice of the first version), with the confirmed entrance | ✅ (owner) |
+| 2026-12-25 | **U1.L1: what the abjad is (أبجد هوز), its two orders, and who المشارقة and المغاربة are, are explained inside this video**, even if a later video speaks of them: a lesson that uses them explains them | ✅ (owner) |
 | 2026-12-25 | An intro entry on the difference between the riwayat: later (`BACKLOG.md`) | ✅ (owner) |

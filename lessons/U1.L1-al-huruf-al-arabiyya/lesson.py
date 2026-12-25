@@ -4,7 +4,7 @@ import json, math, os, types, cv2, numpy as np, world as WD
 from kit import Stage, ez
 from scenes import *
 from scenes import F, _q
-import scenes as SC
+import scenes as SC, maps
 from entry import entry
 from recap import closing, CX as MX, CY as MY
 cl = lambda x, a=0., b=1.: max(a, min(b, x))
@@ -53,12 +53,12 @@ def setup(E):
     NAS, IKH = ("114001", .39, 7.30), ("112001", .74, 5.30)
     UNIT = [("u1pen", (128, 13, 855, 595), 330), ("u1mirror", (198, 9, 695, 600), 300), ("u1anvil", (169, 19, 749, 582), 300)]
     D = entry(L, E, 1, 0, UNIT, lambda o, t, u: bank(o, t, 0, -.55 * (1 - ez(u / .98)) ** 2), moon=(1075, 96) if SIGN == "dad" else (960, 250), near=lambda o, t, v: passing(o, t, v), style=os.environ.get("ENTRY", "map"), heart=19 if SIGN == "dad" else 56); L.nar("s01", D + .5, .9); L.nar("s02", .5, 1.9); L.nar("s03", 3.7, 1.0); L.nar("s04", 2.0, 1.1); L.nar("s05", 3.5, 1.2); L.nar("s06", 1.4, 2.6)
-    L.nar("s08", 3.2, 1.6); L.nar("s09", 1.3, 3.2); L.nar("s10", 3.0, 2.2); r1 = L.recite("s10", *NAS, 1.6); L.quiz("q1", 1.7); L.nar("s12", 4.0, 1.0); L.nar("s13", .4, 2.0); L.quiz("q2", 4.0)
+    L.nar("s08", 3.2, 1.6); L.nar("s09", 1.3, 3.2); L.nar("s10", 3.0, 2.2); r1 = L.recite("s10", *NAS, 1.6); L.quiz("q1", 1.7); L.nar("s11", 4.0, .3); L.nar("s12", 0., .7); L.nar("s12m", 2.7, 1.0); L.nar("s12f", 2.7, 1.0); L.nar("s13", .4, 2.0); L.quiz("q2", 4.0)
     L.nar("q3", 1.7, 1.3); r2 = L.recite("q3", *IKH, .4); a = L.t; L.t += L.THINK; b = L.t; L.t += 1.5; n0["q3x"] = L.t; L.AU += [(L.t, "audio/orus-q3-shadda-x.wav", "voice", None), (b + .05, "audio/chime.wav", "0.7", None)]; L.t += L.dur("q3", "x") + .9; L.quizzes["q3"] = (a, b)
     L.nar("s15", 3.6, 4.2); end = lambda st, k="n": n0[st if k == "n" else st + "x"] + L.dur(st, k)
-    T1, T3, T4, T5, T8, T10, T12, TF, TQ, T15 = S["s03"] - .1, n0["s03"] + .1, end("s03") + .2, S["s05"] - .1, S["s08"] - .1, S["s10"] - .1, S["s12"] - .1, n0["s12"] + 11.6, S["q2"] - .1, S["s15"] - .1; D1, D5, D8, D10, D12, DQ, D15 = 3.3, 2.7, 3.0, 2.8, 4.0, 4.0, 3.3
-    for q in ((T1, D1, "window"), (T3, 2.2, "near"), (T4, 2.2, "back"), (T5, D5, "sheet"), (T8, D8, "basin"), (T10, D10, "porch"), (T12, D12, "road"), (TF, 2.5, "fork"), (TQ, DQ, "porch2"), (T15, D15, "dawn")): V.move(*q)
-    L.PLACES = [("river", D), ("workshop", T1 + 1.5), ("sheet", T5 + 1.5), ("basin", T8 + 1.5), ("porch", T10 + 1.5), ("road", T12 + 2.), ("porch dawn", TQ + 2.), ("river dawn", T15 + 1.6)]
+    T1, T3, T4, T5, T8, T10, T12, TF, TQ, T15 = S["s03"] - .1, n0["s03"] + .1, end("s03") + .2, S["s05"] - .1, S["s08"] - .1, S["s10"] - .1, S["s11"] - .1, n0["s12"] + 8.75, S["q2"] - .1, S["s15"] - .1; D1, D5, D8, D10, D12, DQ, D15 = 3.3, 2.7, 3.0, 2.8, 4.0, 4.0, 3.3; TM, DM, TB, DB = S["s12m"] - .1, 2.7, S["s12f"] - .1, 2.7   # into the map of the peoples, back to the road
+    for q in ((T1, D1, "window"), (T3, 2.2, "near"), (T4, 2.2, "back"), (T5, D5, "sheet"), (T8, D8, "basin"), (T10, D10, "porch"), (T12, D12, "road"), (TF, 2.2, "fork"), (TM, DM, "map"), (TB, DB, "fork2"), (TQ, DQ, "porch2"), (T15, D15, "dawn")): V.move(*q)
+    L.PLACES = [("river", D), ("workshop", T1 + 1.5), ("sheet", T5 + 1.5), ("basin", T8 + 1.5), ("porch", T10 + 1.5), ("road", T12 + 2.), ("map", TM + 1.4), ("road again", TB + 1.4), ("porch dawn", TQ + 2.), ("river dawn", T15 + 1.6)]
     # ---- 2. the words
     HD = lambda t, html, size, x, y, col=None, d=1.3: M.append((t, d, pl(tx(html, size, x, y, GOLD if col is None else col)))); Q1, Q2, Q3 = L.steps["q1"], L.steps["q2"], L.steps["q3"]
     def GO(t, T, d, html, size, x, y, col=None, gone=0.):
@@ -70,7 +70,7 @@ def setup(E):
     M.append((0, 0, pl(L.sh(L.E.constellation(DAD, WAYS, D - .62)) if SIGN == "dad" else L.poly(lambda t: [np.stack([960 + STAR * np.sin(ANG), 250 - STAR * np.cos(ANG)], 1)])))); HD(at_("s01", "الْحُرُوف", nth=2) - .4, "الْحُرُوفُ الْعَرَبِيَّةُ", 180, 930, 270); GO(S["s02"] + .1, T1, 1., "الْحُرُوفُ الْعَرَبِيَّةُ", 96, 930, 100, CREAM)
     BORN(T1 + D1 - 1.0, "نَصْرُ بْنُ عَاصِمٍ اللَّيْثِيُّ", 72, 1198, 80, 1.1, T3); BORN(T3 + 1.2, "نَصْرُ بْنُ عَاصِمٍ اللَّيْثِيُّ", 120, 960, 840, 1.2, T4); BORN(T4 + 1.5, "الْحُرُوفُ الْهِجَائِيَّةُ", 72, 1198, 80, 1.2, 1e9, lambda t: -1080 * ez((t - T5) / D5)); spk = pl(L.stars([(x, 168, 8) for x in (1080, 960, 840)])); M.append((T5 + D5 - .3, 1.2, pl(tx("أَلِفَانِ مُخْتَلِفَتَانِ", 92, 960, 168, CREAM)), types.SimpleNamespace(snap=lambda t: spk.draw(t), rel=lambda t: spk.rel))); HD(S["s06"] + .1, "الأَلِفُ الْمَدِّيَّةُ", 100, 960, 168, GOLD, 1.)
     HD(T8 + .7, "حَالَاتُ الْحَرْفِ", 104, 960, 112, GOLD, 2.6); GO(S["s09"] + .1, T10, 1.1, "الْحَرْفُ الْمُشَدَّدُ", 104, 960, 112); BORN(T10 + D10 - .7, "سُورَةُ النَّاسِ", 92, 600, 118); GO(S["q1"] + .3, T12, 1.3, SAW(Q1["question"]), 72, 600, 128)
-    BORN(T12 + D12 - .9, "الْحُرُوفُ الأَبْجَدِيَّةُ", 110, 960, 140); GO(TF + .1, TQ, 2.3, "الْحُرُوفُ الأَبْجَدِيَّةُ", 92, 1480, 150); BORN(TQ + DQ - .9, SAW(Q2["question"]), 72, 600, 128); HD(S["q3"] + .2, SAW(Q3["question"]), 72, 600, 128, GOLD, 1.4); HD(n0["q3x"] - .9, "قُلۡ هُوَ ٱللَّهُ أَحَدٌ", 96, 600, 122, CREAM, 1.1)
+    BORN(T12 + D12 - .9, "الْحُرُوفُ الأَبْجَدِيَّةُ", 110, 960, 140); GO(TF + .1, TM, 2.0, "الْحُرُوفُ الأَبْجَدِيَّةُ", 92, 1480, 150); BORN(TB + DB - .9, "الْحُرُوفُ الأَبْجَدِيَّةُ", 92, 1480, 150, 1.2, TQ); BORN(TQ + DQ - .9, SAW(Q2["question"]), 72, 600, 128); HD(S["q3"] + .2, SAW(Q3["question"]), 72, 600, 128, GOLD, 1.4); HD(n0["q3x"] - .9, "قُلۡ هُوَ ٱللَّهُ أَحَدٌ", 96, 600, 122, CREAM, 1.1)
     HD(T15 + .4, "مُرَاجَعَةُ الدَّرْسِ", 130, 960, 250, GOLD, 2.7)
     w1, w2 = "قُلۡ أَعُوذُ".split(), "بِرَبِّ ٱلنَّاسِ".split(); va = L.verse(w1, 165, 600, 332, r1, NAS[1], [(.44, .96), (.97, 2.49)], [("<w><i>قُلۡ</i></w> <w>أَ<i>عُوذُ</i></w>", .97, 1.40)], until=S["q1"] + .1)
     vb = L.verse(w2, 165, 600, 578, r1, NAS[1], [(2.5, 3.99), (4.0, 6.80)], [("<w><i>بِرَ</i>بِّ</w> <w><i>ٱلنَّاسِ</i></w>", 3.2, 3.98), ("<w><i>بِرَبِّ</i></w> <w><i>ٱل</i>نَّ<i>اسِ</i></w>", 4.0, 4.95), ("<w><i>بِرَبِّ</i></w> <w><i>ٱلنَّ</i>ا<i>سِ</i></w>", 4.95, 6.55)], until=S["q1"] + .1)
@@ -82,7 +82,7 @@ def setup(E):
     COM, EAST, WEST = "أَبْجَدْ هَوَّزْ حُطِّي كَلَمُنْ".split(), "سَعْفَصْ قَرَشَتْ ثَخَذْ ضَظَغْ".split(), "صَعْفَضْ قَرَسَتْ ثَخَذْ ظَغَشْ".split()
     for k, h, s in ([("how", SAW("كَمْ عَدَدُهَا؟"), 130), ("n29", "<q>٢٩</q>", 300), ("n28", "<q>٢٨</q>", 300), ("hij", "الْهِجَائِيَّةُ", 100), ("man", "الْمَنْطُوقَةُ", 100), ("abj", "الأَبْجَدِيَّةُ", 100), ("mak", "الْمَكْتُوبَةُ", 100), ("hz", "أ", 200), ("al", "ا", 200), ("hmz", "الْهَمْزَةُ", 110), ("fst", "أَوَّلُ الْحُرُوفِ", 88), ("mad", "الأَلِفُ الْمَدِّيَّةُ", 110), ("lst", "قَبْلَ الْحَرْفِ الأَخِيرِ", 88),
         ("ba", "بَ", 330), ("bf", "<i>ب</i>َ", 330), ("baa", "بَا", 330), ("bal", "مَا قَبْلَهَا مَفْتُوحٌ", 96), ("sk", "سَاكِنَةٌ دَائِمًا", 96), ("m0", "مۡ", 200), ("m1", "مَ", 200), ("m2", "مُ", 200), ("m3", "مِ", 200), ("l0", "سَاكِنٌ", 92), ("l1", "مَفْتُوحٌ", 92), ("l2", "مَضْمُومٌ", 92), ("l3", "مَكْسُورٌ", 92), ("mut", "مُتَحَرِّكٌ", 92),
-        ("b0", "بۡ", 240), ("b1", "بِ", 240), ("bb", "بِّ", 240), ("f0", "الْهَمْزَةُ", 92), ("f1", "بَاءٌ مُشَدَّدَةٌ", 92), ("f2", "نُونٌ مُشَدَّدَةٌ", 92), ("f3", "الأَلِفُ الْمَدِّيَّةُ", 92), ("ma", "الْمَشَارِقَةُ", 96), ("mg", "الْمَغَارِبَةُ", 96), ("sh", "الشَّاطِبِيُّ", 104), ("jz", "ابْنُ الْجَزَرِيِّ", 104), ("qa", "<i>قَ</i>ا<i>لَ</i>", 116), ("ah", "أَ<i>حَدٌ</i>", 116)]
+        ("b0", "بۡ", 240), ("b1", "بِ", 240), ("bb", "بِّ", 240), ("f0", "الْهَمْزَةُ", 92), ("f1", "بَاءٌ مُشَدَّدَةٌ", 92), ("f2", "نُونٌ مُشَدَّدَةٌ", 92), ("f3", "الأَلِفُ الْمَدِّيَّةُ", 92), ("a0", "أ", 130), ("a1", "ب", 130), ("a2", "ج", 130), ("a3", "د", 130), ("jam", "حُرُوفٌ جُمِعَتْ فِي كَلِمَاتٍ", 92), ("mas", "أَهْلُ الْمَشْرِقِ", 88), ("mgs", "أَهْلُ الْمَغْرِبِ وَالأَنْدَلُسِ", 88), ("sham", "الشَّامُ", 80), ("iraq", "الْعِرَاقُ", 80), ("magh", "الْمَغْرِبُ", 80), ("anda", "الأَنْدَلُسُ", 80), ("ma", "الْمَشَارِقَةُ", 96), ("mg", "الْمَغَارِبَةُ", 96), ("sh", "الشَّاطِبِيُّ", 104), ("jz", "ابْنُ الْجَزَرِيِّ", 104), ("qa", "<i>قَ</i>ا<i>لَ</i>", 116), ("ah", "أَ<i>حَدٌ</i>", 116)]
         + [(f"{p}{i}", h, 130) for p, w in (("co", COM), ("ea", EAST), ("we", WEST)) for i, h in enumerate(w)]): lab(k, h, s)
     for st, q, z in (("q1", Q1, 82), ("q2", Q2, 116), ("q3", Q3, 108)): [lab(st + o["id"], SAW(o["text"]), z) for o in q["options"]]
     say, J = L.say, L.LAB
@@ -190,7 +190,14 @@ def setup(E):
     zo = lambda z1, u: math.exp(math.log(z1) * u)
     def aim(o, n, z1, cx, cy, u): z = zo(z1, u); w = (1 / z - 1) / (1 / z1 - 1); return z, 960 + (cx - 960) * min(w, 1.), 540 + (cy - 540) * min(w, 1.)
     # ---- 8. the road that divides
-    A12 = lambda x: n0["s12"] + x; TC = [A12(x) for x in (6.02, 7.28, 8.67, 10.17)]; TE = [A12(x) for x in (16.31, 17.78, 19.15, 20.40)]; TW_ = [A12(x) for x in (23.52, 24.86, 26.15, 27.25)]; tma, tmg = A12(14.75), A12(22.3)
+    A12, AF = lambda x: n0["s12"] + x, lambda x: n0["s12f"] + x; TC = [A12(x) for x in (3.40, 4.66, 6.05, 7.55)]; TE = [AF(x) for x in (2.09, 3.56, 4.93, 6.18)]; TW_ = [AF(x) for x in (9.30, 10.64, 11.93, 13.03)]; tma, tmg = AF(.53), AF(8.08)
+    LANDS = maps.Wide(E); tea, twe = at_("s12m", "الْمَشَارِقَة") - .4, at_("s12m", "الْمَغَارِبَة") - .4; GREEN = WD.hx("#06302B")
+    def lands(o, t, z=1.):
+        """the map: a lamp for the East, a lamp for the West, the same light (two orders, neither is wrong); z = nearer, into the plain land of the south"""
+        b = o if z == 1. else new(); LANDS.draw(b, maps.CAM["all"], t)
+        for q, lon, lat, gx in ((tea, 40.6, 36.2, 41), (twe, 4.2, 33.0, -1)): on = ez((t - q) / .7); X, Y = LANDS.p(gx, 34.5); I.glow(b, X, Y, 420, GOLD, .34 * on); X, Y = LANDS.p(lon, lat); post(b, X, Y, 150, on)
+        v = np.clip((455 - np.arange(H, dtype=F)) / 140, 0, 1); v = (v * v * (3 - 2 * v) * .97)[:, None, None]; b[:] = b * (1 - v) + GREEN * v
+        if z != 1.: o[:] = cv2.warpAffine(b, F([[z, 0, 1010 * (1 - z)], [0, z, 960 * (1 - z)]]), (W, H), flags=cv2.INTER_LINEAR)
     XC = [1920 - (1920 - (1690 - 390 * i)) / 1.75 for i in range(4)]; XL = [(890 - 232 * i) / 1.5 for i in range(4)]; tsh, tjz = at_("s13", "الشَّاطِبِي") - .3, at_("s13", "ابْن") - .2
     def mid():
         """the middle of the western road, measured on the picture"""
@@ -206,7 +213,7 @@ def setup(E):
             d = np.r_[0, np.cumsum(np.hypot(*np.diff(LOW, axis=0).T))]; s = np.linspace(0, d[-1] * cl((t - tsh + .3) / 4.6), 160); from_ = np.stack([np.interp(s, d, LOW[:, i]) for i in (0, 1)], 1); P = np.array([f(*q) for q in from_]); I.line_(o, F(P), GOLD, 9, .75 * g); I.glow(o, *P[-1], 90, GOLD, .8 * g)
         for X0, T0, y, h in ((XC, TC, 520., 143.), (XL, TE, 308., 93.), (XL, TW_, 738.7, 93.)):
             for x, q in zip(X0, T0): X, Y = f(x, y); -100 < X < W + 100 and post(o, X, Y, h * z, ez((t - q + .1) / .4))
-    KR = [(0, 1, 4.2, 1500, 800), (T12, D12, 1.75, 1371.4, 540), (TF, 2.5, 1.5, 640, 540)]
+    KR = [(0, 1, 4.2, 1500, 800), (T12, D12, 1.75, 1371.4, 540), (TF, 2.2, 1.5, 640, 540)]
     def rcam(t): return path(t, KR[1:] and [(0, 1, 1.75, 1371.4, 540), KR[2]])
     # ---- 9. everything, along the way
     def scene(o, t):
@@ -226,6 +233,11 @@ def setup(E):
         def out_(c, u): fly(c, t, 0, min(1., u), 640)
         def in_(c, u): fly(c, t, 1, min(1., u), 640)
         if t < T12 + D12: return dive(o, t, T12, D12, out_, road_)
+        def map_(c, u): lands(c, t, zo(7., u))
+        if t < TM: return way(o, t, *rcam(t))
+        if t < TM + DM: return dive(o, t, TM, DM, road2, map_)
+        if t < TB: return lands(o, t)
+        if t < TB + DB: return dive(o, t, TB, DB, map_, road2)
         if t < TQ: return way(o, t, *rcam(t))
         if t < TQ + DQ: return dive(o, t, TQ, DQ, road2, in_)
         if t < T15: port(o, t, 1); return answers(o, t)
@@ -267,22 +279,29 @@ def setup(E):
         F_ = [r1 - NAS[1] + x for x in (.97, 3.2, 4.0, 4.95)] + [S["q1"] - .1]; F_[1:1] = []
         for i in range(4): W_(f"f{i}", 600, 822, F_[i], (F_[i + 1] - .25) if i < 3 else F_[4], MINT, .35, 1., .2)
         if T12 + D12 - .6 < t < TQ + .6:
-            z, cx, cy = rcam(t); f = at(*cam(z, cx, cy)); fin = 1 - ez((t - TQ + .1) / .5)
+            z, cx, cy = rcam(t); f = at(*cam(z, cx, cy)); fin = 1 - ez((t - TQ + .1) / .5); fin *= 1 - ez((t - TM + .15) / .4) * (1 - ez((t - TB - DB + .5) / .5))
+            # what «abjad» is: four letters come together in a word, the word goes under its lamp
+            ta0, tj0, tg0 = at_("s11", "حُرُوف") - .1, at_("s11", "جُمِعَت") - .1, TC[0] - .55; j_ = ez((t - tj0) / 1.3); wd = ez((t - tj0 - .95) / .4); gone = t > TC[0] + .15
+            for i in range(4): j_ < 1 and say(fg, f"a{i}", 960 + (390 - 260 * i) * (1 - j_) + (105 - 70 * i) * j_, 800, ez((t - ta0 - .14 * i) / .4) * (1 - wd), GOLD, 1.7)
+            if wd > 0 and not gone: e = ez((t - tg0) / .7); X1, Y1 = f(XC[0], 648.6); say(fg, "co0", 960 + (X1 - 960) * e, 800 + (Y1 - 800) * e - 40 * math.sin(math.pi * e), wd, GOLD, 1.9 + (1.18 - 1.9) * e)
+            W_("jam", 960, 975, tj0 + .2, S["s12"] - .1)
             for i in range(4):
                 hot = lambda q: ez((t - q + .1) / .35)
-                X, Y = f(XC[i], 648.6); k = hot(TC[i]) * (1 if i < 3 else 1 - ez((t - S["s13"]) / .5)) * fin * ez((1800 - X) / 60); X < W and say(fg, f"co{i}", X, Y, k, GOLD, z / 1.75 * 1.18, cl((t - TC[i] + .1) / .5))
+                X, Y = f(XC[i], 648.6); k = (hot(TC[i]) if i else float(gone)) * (1 if i < 3 else 1 - ez((t - S["s13"]) / .5)) * fin * ez((1800 - X) / 60); X < W and say(fg, f"co{i}", X, Y, k, GOLD, z / 1.75 * 1.18, cl((t - TC[i] + .1) / .5) if i else 1.)
                 for p, T_, y in (("ea", TE, 418.), ("we", TW_, 844.)): X, Y = f(XL[i], y); say(fg, f"{p}{i}", X, Y, hot(T_[i]) * fin, GOLD, .66, cl((t - T_[i] + .1) / .5))
+        z = TB - .1; W_("ma", 1560, 120, tea, z, GOLD, .7, 1.3); W_("mas", 1560, 268, at_("s12m", "أَهْل") - .1, z); W_("mg", 420, 120, twe, z, GOLD, .7, 1.3); W_("mgs", 420, 268, at_("s12m", "أَهْل", nth=2) - .1, z)
+        if TM + 1 < t < TB + 1: [W_(k, *LANDS.p(lo, la), at_("s12m", w) - .1, z, CREAM, .5, .9) for k, lo, la, w in (("sham", 39.0, 33.1, "كَالشَّام"), ("iraq", 44.4, 29.6, "وَالْعِرَاق"), ("magh", -3.6, 31.6, "الْمَغْرِب"), ("anda", -4.1, 40.0, "وَالأَنْدَلُس"))]
         z = TQ - .1; W_("ma", 545, 487, tma, z); W_("mg", 545, 622, tmg, z); W_("sh", 1530, 800, tsh, z, GOLD); W_("jz", 1530, 940, tjz, z, GOLD)
         [L.think(fg, st, 221, t, 600) for st in QQ]
     L.over.append(over); [L.answers(st, AN[st]) for st in AN]
     # ---- 11. the sounds of things, softly; every place its own surroundings
     sf = lambda q, n, v, tr=None: L.AU.append((q, f"audio/sfx/{n}.wav", str(v), tr))
-    [sf(q + .2, "air", v) for q, v in ((T1, .5), (T5, .4), (T8, .4), (T10, .35), (T12, .5), (TF, .18), (TQ, .45), (T15, .45))]; sf(tp + .3, "leaves", .30); [sf(q + .5, "drop", .28) for q in (td, at_("s01", "فَكَم") - .3)]; [(sf(q + .3, "drop", .30), sf(q, "quill", .16, (0, .5))) for q in DOT]
-    [sf(T4 + 1.9 + .5 * i, "stone", .07) for i in range(5)]; sf(T5 + 1.6, "page", .34); sf(t6("سَاكِنَة") - .3, "quill", .30, (0, .9)); [sf(q, "drop", .24) for q in (*mt[1:], tb)]; sf(tj + .45, "drop", .34); [sf(q - .05, "flame", .20) for q in (*TC, *TE, *TW_)]; [sf(TF + .3 + .5 * i, f"step{i % 4 + 1}", .10) for i in range(4)]
+    [sf(q + .2, "air", v) for q, v in ((T1, .5), (T5, .4), (T8, .4), (T10, .35), (T12, .5), (TF, .18), (TM, .4), (TB, .4), (TQ, .45), (T15, .45))]; sf(tp + .3, "leaves", .30); [sf(q + .5, "drop", .28) for q in (td, at_("s01", "فَكَم") - .3)]; [(sf(q + .3, "drop", .30), sf(q, "quill", .16, (0, .5))) for q in DOT]
+    [sf(T4 + 1.9 + .5 * i, "stone", .07) for i in range(5)]; sf(T5 + 1.6, "page", .34); sf(t6("سَاكِنَة") - .3, "quill", .30, (0, .9)); [sf(q, "drop", .24) for q in (*mt[1:], tb)]; sf(tj + .45, "drop", .34); [sf(q - .05, "flame", .20) for q in (*TC, *TE, *TW_, tea, twe)]; [sf(TF + .3 + .5 * i, f"step{i % 4 + 1}", .10) for i in range(4)]
     def bed(f, v, a, b, fr=0., ln=45.):
         while a < b - .5: d = min(ln - fr - 1., b - a); L.AU.append((a, f"audio/{f}.wav", str(v), (fr, min(fr + d + .12, ln)))); a += d
     bed("water", .65, D - .3, T1 + 1.7); bed("night", .75, T1 + 1.5, T5 + 1.6, 5.); bed("wind", .16, T5 + 1.4, T8 + 1.7, 6.); bed("water", .34, T8 + 1.5, T10 + 1.5, 9.); bed("night", .35, T8 + 1.5, T10 + 1.5, 20.); bed("wind", .13, T10 + 1.4, T12 + 2.2, 3.)
-    bed("night", 1.0, T12 + 2., TQ + 2.2, 11.); bed("birds", .20, TQ + 2., T15 + 1.8, 14.); bed("water", .42, T15 + 1.6, L.t - .3, 12.); bed("birds", .30, T15 + 1.6, L.t - .3, 4.); L.sound(T15 + 2.4, "bird", "0.5"); sf(T15 + 1.6, "wings", .28); L.sound(fa, "chime", "0.22"); L.sound(tj + .6, "chime", "0.22")
+    bed("night", 1.0, T12 + 2., TM + 1.6, 11.); bed("water", .30, TM + 1.4, TB + 1.6, 5.); bed("night", 1.0, TB + 1.4, TQ + 2.2, 14.); bed("birds", .20, TQ + 2., T15 + 1.8, 14.); bed("water", .42, T15 + 1.6, L.t - .3, 12.); bed("birds", .30, T15 + 1.6, L.t - .3, 4.); L.sound(T15 + 2.4, "bird", "0.5"); sf(T15 + 1.6, "wings", .28); L.sound(fa, "chime", "0.22"); L.sound(tj + .6, "chime", "0.22")
     # ---- 12. the closing
     O = [at_("s15", w) for w in ("أَوَّلًا", "ثَانِيًا", "ثَالِثًا", "رَابِعًا")]
     def nums(out, t, k, u):
