@@ -198,7 +198,9 @@ def setup(E):
         day = ez((t - TB - .2) / 5.); sea(o, t, day, moon=None if day > .98 else moon_at_(t))
         k > .01 and spr(o, mip("l5isle", ISLE[2], .82, .88), ISLE[2][2] / 2, ISLE[2][3], 1590, 742, 400 / ISLE[2][2], 0., k)
         t < T13 + D13 and two(o, t); sails(o, t)
-    AN = dict(s04=[(960, y, 350, 78) for y in (395, 585, 775)], s08=[(960, y, 350, 78) for y in (430, 615, 800)], s12=[(1680, 296, 205, 66), (1240, 296, 205, 66), (525, 296, 480, 66)]); EN = dict(s04=T5 + .1, s08=TB + .1, s12=T13 + .1)
+    AN = dict(s04=[(960, y, 350, 88) for y in (398, 588, 778)], s08=[(960, y, 350, 88) for y in (434, 622, 810)], s12=[(1680, 305, 205, 76), (1240, 305, 205, 76), (525, 305, 480, 76)])
+    L.QUIZ_IN = (.06, .19, .06, .08); FIT = dict(s04=(.78, 8), s08=(.80, 12), s12=(.76, 5))   # the words stay inside the cloth, free on every side (tools/quizfit.py; owner, 2026-12-25): size, height
+    EN = dict(s04=T5 + .1, s08=TB + .1, s12=T13 + .1)
     def banner(o, x, y, w, h, kind, k):
         q = ("ban", kind, w, h)
         if q not in _c: _c[q] = cv2.resize(ob("l5sail", ANS[kind], w, (.85, .7, .7)[kind], (.95, .95, .75)[kind]), (w, h), interpolation=cv2.INTER_AREA)
@@ -211,7 +213,7 @@ def setup(E):
                 k = win(t, n0[st] - .3 + .22 * i, EN[st], .6, .45)
                 if k < .01: continue
                 hot = ez((t - b) / .5); dy = 30 * (1 - k); w, h = 2 * rx, 2 * ry; hot < 1 and banner(o, x, y + dy, w, h, 0, k); hot > .004 and banner(o, x, y + dy, w, h, 1 if i == ri else 2, k * hot); hot > 0 and i == ri and I.glow(o, x, y, 420, GOLD, .14 * hot * k)
-                L.probe(f"{st} answer {i}", ring=None, box=(x - rx, y - ry, x + rx, y - ry + 6)); say(o, st + "abc"[i], x, y + 12 + dy, k * (1 - .5 * hot * (i != ri)), CREAM)
+                L.probe(f"{st} answer {i}", ring=None, box=(x - rx, y - ry, x + rx, y - ry + 6)); say(o, st + "abc"[i], x, y + FIT[st][1] + dy, k * (1 - .5 * hot * (i != ri)), CREAM, FIT[st][0])
     V.scene = scene
     # ---- 9. the words that open from the right, and the difficult words with their meaning
     cat = [at_("s06", w) - .2 for w in ("بِالْكُفَّار", "الْمُنَافِقِين", "النَّار", "الشَّيْطَان")]
