@@ -32,7 +32,7 @@ dialog{width:min(1280px,100vw);max-width:none;border:0;padding:12px;background:v
 <script>{
 /* rounds: the first is the open one, the others are shown closed. Answers: db answers/<round> = {<question>: index, note_<question>: text} */
 const R=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i),O=R[0],
-e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),t=s=>e(s).replace(/[\u0600-\u06ff][\u0600-\u06ff\s]*[\u0600-\u06ff]|[\u0600-\u06ff]/g,a=>`<bdi lang="ar">${a}</bdi>`);
+e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),t=s=>e(s).replace(/[\u0600-\u06ff][\u0600-\u06ff\s:.]*[\u0600-\u06ff]|[\u0600-\u06ff]/g,a=>`<bdi lang="ar">${a}</bdi>`);
 const A={};for(const r of R)A[r.id]={};let db=null,busy=0,again=0,dirty=0,tm;
 $('in').innerHTML=t(O.intro);
 const card=(r,q)=>`<article class="${q.end?'end':''}">${q.p?`<div class="p ${q.p.length>1?'two':''}">${q.p.map(p=>`<button data-z="${e(p[0])}"><img src="${e(p[0])}" alt="${e(p[1])}"><span>${t(p[1])}</span></button>`).join('')}</div>`:''}<h3>${t(q.t)}</h3>${q.s?`<audio controls preload="none" src="${e(q.s)}"></audio>`:''}${q.c?`<p class="s"><b>Cosa succede.</b> ${t(q.c)}</p>`:''}${q.w?`<p class="s"><b>Perché conta.</b> ${t(q.w)}</p>`:''}<div class="o">${q.o.map((o,j)=>`<button aria-pressed="false" data-a="${r.id}|${q.id}|${j}"><span>${t(o)}</span>${j===q.r?'<small>consiglio</small>':''}</button>`).join('')}</div><label for="${r.id}-${q.id}">${q.end?'Altro da cambiare (se vuoi)':'Nota (se vuoi)'}</label><textarea id="${r.id}-${q.id}" rows="1" data-n="${r.id}|note_${q.id}"></textarea></article>`;

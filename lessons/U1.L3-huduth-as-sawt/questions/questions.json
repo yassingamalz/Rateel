@@ -1,0 +1,195 @@
+{
+ "title": "Lezione 8: le tue scelte",
+ "rounds": [
+  {
+   "id": "storia",
+   "name": "Storia e movimento",
+   "intro": "Le immagini sono fotogrammi veri, fatti con gli sfondi e gli oggetti appena dipinti. Tocca una risposta: si salva da sola.",
+   "q": [
+    {
+     "id": "moto",
+     "t": "La prova del movimento: va bene?",
+     "p": [],
+     "c": "Il filmato è nella chat: 13 secondi, أَمْ, مَ, آ, أُو, إِي con la voce del canale. Nel مْ le labbra si toccano, nel مَ si staccano, in ا و ي le corde vibrano e la bocca cambia forma.",
+     "w": "Misurato sul filmato finito: labbra e suono cambiano insieme, al massimo con un fotogramma di differenza. La lingua non entra mai nel palato. Prima del tuo sì non faccio il video intero.",
+     "o": [
+      "Sì, è naturale",
+      "Quasi: scrivo il secondo e che cosa non va",
+      "No, da rifare"
+     ],
+     "r": 0
+    },
+    {
+     "id": "storia",
+     "t": "La storia: la bottega del ramaio e la bocca",
+     "p": [
+      [
+       "story/1-ingresso.jpg",
+       "Il cortile del ramaio al tramonto"
+      ],
+      [
+       "story/3-quattro-modi.jpg",
+       "I quattro modi del libro, sul banco"
+      ]
+     ],
+     "c": "Un martello batte su una ciotola di rame. Che cosa è arrivato al tuo orecchio? Guardiamo i modi in cui nasce un suono nella bottega, poi li ritroviamo nella bocca.",
+     "w": "Un filo solo: due cose si toccano, si staccano, oppure una trema. Il martello e la ciotola sono già il disegno della terza isoletta. Niente specchio.",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "aria",
+     "t": "L'aria che trema, fatta vedere con la polvere",
+     "p": [
+      [
+       "story/2-aria.jpg",
+       "I granelli si stringono e si allargano"
+      ]
+     ],
+     "c": "I granelli nella luce della lampada vanno e tornano, uno spinge l'altro, fino all'orecchio. Voce: «فَالصَّوْتُ هُوَ تَخَلْخُلُ طَبَقَاتِ الْهَوَاءْ، أَيِ: اهْتِزَازُهَا».",
+     "w": "Così si capisce che dalla ciotola all'orecchio viaggia solo il tremito, non l'aria. Da fermo si vede poco: è il movimento a mostrarlo.",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "nicchie",
+     "t": "L'attrezzo accanto alla bocca",
+     "p": [
+      [
+       "story/4-labbra-mim.jpg",
+       "مْ: le labbra si toccano, la voce passa dal naso"
+      ],
+      [
+       "story/5-labbra-ma.jpg",
+       "مَ: le labbra si staccano"
+      ],
+      [
+       "story/6-corde.jpg",
+       "ا: vibrano le corde, niente si tocca"
+      ]
+     ],
+     "c": "A sinistra l'attrezzo, a destra la testa, sempre negli stessi due posti. Martello e labbra che si toccano: مْ. Foglio che si strappa e labbra che si staccano: مَ. Corda tesa e corde vocali: ا و ي.",
+     "w": "Si capisce anche senza audio, e a ogni lettera cambia solo quello che conta.",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "husary",
+     "t": "Le recitazioni di al-Husary",
+     "p": [
+      [
+       "story/7-husary.jpg",
+       "Il porticato di notte"
+      ]
+     ],
+     "c": "Al-Fatiha 1:2 per la مْ di «ٱلْحَمْدُ», 1:3 per la مَ di «ٱلرَّحْمَـٰنِ», al-Kahf 18:96 fino alla sua pausa, dove la prima parola ha ا, و e ي di madd.",
+     "w": "La 18:96 parla proprio di ferro da lavorare. Lo sheikh recita di notte in un porticato nuovo.",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "quiz",
+     "t": "Le tre domande",
+     "p": [
+      [
+       "story/8-quiz.jpg",
+       "La prima domanda"
+      ]
+     ],
+     "c": "1. Hai battuto le mani: come è nato il suono? 2. Una bocca muta dice una م: quale? 3. Quale di queste lettere ha un punto solo stimato (مقدّر)?",
+     "w": "Sono casi nuovi, non detti nella lezione: chi risponde ha capito. I contenitori sono vassoi di rame.",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "dal",
+     "t": "La د: faccio vedere il posto, senza dire «أَدْ»",
+     "p": [],
+     "c": "Per il punto reale (محقّق) la lingua va alla radice dei denti e lì si accende una luce, in silenzio. La voce dice solo il nome «الدال».",
+     "w": "La د senza vocale ha la qalqala, e il libro (p. 185-187) dice che esce per distacco. Dire «أَدْ» accanto a «toccarsi» confonderebbe.",
+     "o": [
+      "Sì, in silenzio",
+      "Meglio un'altra lettera: scrivo quale"
+     ],
+     "r": 0
+    },
+    {
+     "id": "lima",
+     "t": "La lima: resta solo un modo della natura",
+     "p": [],
+     "c": "Il libro mette lo sfregamento (احتكاك) tra i modi in cui nasce un suono, ma non dice quali lettere ci corrispondono. Nel video si vede sul banco e poi non torna nella bocca.",
+     "w": "Non aggiungo cose che il libro non dice.",
+     "o": [
+      "Sì, così",
+      "Togli la lima dal video"
+     ],
+     "r": 0
+    },
+    {
+     "id": "muqaddar",
+     "t": "Come spiego «مقدّر»",
+     "p": [],
+     "c": "«وَإِنْ لَمْ يَكُنْ لَهُ مَوْضِعٌ مُعَيَّنٌ فَهُوَ مُقَدَّرْ، أَيْ: نُقَدِّرُهُ تَقْدِيرًا». Cioè: non ha un posto preciso, lo stimiamo.",
+     "w": "Il libro dà solo l'esempio della ا: queste parole sono mie. Se puoi, falle sentire a un insegnante.",
+     "o": [
+      "Va bene",
+      "Da cambiare: scrivo la frase nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "fine",
+     "t": "La fine dell'unità 1: come farla sentire?",
+     "p": [],
+     "c": "A: dopo il saluto la camera sale, si vedono le tre isolette accese e la luce parte verso l'isola della prossima unità. B: si accende tutta la costellazione della ض, e basta. C: solo la frase della voce.",
+     "w": "In tutte la voce dice: «وَبِهٰذَا أَتْمَمْتَ الْوَحْدَةَ الأُولَى. وَفِي الْوَحْدَةِ الْقَادِمَةِ نَعْرِفُ مَخْرَجَ كُلِّ حَرْفٍ». Consiglio A: riprende l'ingresso delle tre lezioni, si vede che il giro è completo e viene voglia di continuare. Aggiunge circa 6 secondi.",
+     "o": [
+      "A: le tre isolette e la luce che va avanti",
+      "B: la costellazione della ض intera",
+      "C: solo la frase"
+     ],
+     "r": 0
+    },
+    {
+     "id": "durata",
+     "t": "Durata: circa 5 minuti e 40",
+     "p": [],
+     "c": "È sotto i 6 minuti, quindi per ora non taglio niente. Se dopo la registrazione li supera, accorcio la parte dei numeri «da venti a ventimila» e te lo dico.",
+     "w": "È una stima fatta contando le lettere della voce.",
+     "o": [
+      "Va bene",
+      "Più corto: scrivo che cosa togliere"
+     ],
+     "r": 0
+    },
+    {
+     "id": "ok",
+     "t": "Posso registrare la voce e fare il video intero?",
+     "p": [],
+     "c": "Con il tuo sì unisco questo lavoro in lessons, registro la voce e monto tutto. Poi mi fermo di nuovo.",
+     "o": [
+      "Sì, vai",
+      "Prima le correzioni"
+     ],
+     "r": 0,
+     "end": true
+    }
+   ]
+  }
+ ]
+}

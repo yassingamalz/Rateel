@@ -45,3 +45,7 @@ Measured on the finished file (`moto.py sync`), frames of .04 s: مْ sound over
 
 ## Recitation (everyayah.com, Husary_128kbps)
 1:2 .65-5.7 · 1:3 0-3.8 · 18:96 .30-4.30, then he is silent until 5.8 (energy; heard alone: «آتوني زبر الحديد»).
+
+## Painted (2026-12-25, `tools/u1l3bg.list`, `u1l3.list`; one try each), waits for the owner
+Places l8b_court, l8b_dusk, l8b_bench, l8b_niche, l8b_riwaq; pieces l8bowl, l8cord, l8file, l8paper, l8tray: sizes in `scenes.py`. `art.py text` makes the real frames of `story/`. Head in the large niche: tooth at 1128, 440, size 5.0. Lamp of the bench at x 1705-1865 down to y 465: words end before x 1660.
+Questions for the owner: `questions/questions.json`, page «Lezione 8: le tue scelte» (artifact 1b6f80a4-2760-42d8-a5bd-e8a781ce421a, answers in `answers/storia`).
