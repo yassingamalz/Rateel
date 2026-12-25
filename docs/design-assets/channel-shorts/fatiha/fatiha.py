@@ -106,4 +106,4 @@ if __name__ == "__main__":
     else:
         audio(); K = 16
         with Pool(4) as p: p.map(part, [(i, K) for i in range(K)], 1)
-        open("out/l.txt", "w").write("".join(f"file {i:02d}.mp4\n" for i in range(K))); subprocess.run("ffmpeg -nostdin -y -loglevel error -f concat -i out/l.txt -i out/a.wav -c:v copy -c:a aac -b:a 192k -shortest -movflags +faststart out/fatiha.mp4".split(), check=True)
+        open("out/l.txt", "w").write("".join(f"file {i:02d}.mp4\n" for i in range(K))); subprocess.run("ffmpeg -nostdin -y -loglevel error -f concat -i out/l.txt -i out/a.wav -c:v copy -c:a aac -aac_coder twoloop -b:a 256k -shortest -movflags +faststart out/fatiha.mp4".split(), check=True)
