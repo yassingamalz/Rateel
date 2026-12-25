@@ -1,0 +1,7 @@
+"""checks of the finished video, each alone so that they run side by side: qc.py sheet <i> | frames | peak | silence   (from the lesson's folder, on out/full.mp4)"""
+import subprocess as sp, sys, os
+F = "out/full.mp4"; run = lambda c: sp.run(c, shell=True, capture_output=True, text=True); c = sys.argv[1]
+if c == "sheet": i = int(sys.argv[2]); print(run(f"ffmpeg -nostdin -y -loglevel error -ss {i * 72} -t 72 -i {F} -vf fps=1,scale=320:-2,tile=8x9 -frames:v 1 -q:v 3 stills/qc-{i}.jpg").stderr)
+if c == "frames": print("frames", run(f"ffprobe -v error -count_packets -select_streams v -show_entries stream=nb_read_packets,r_frame_rate,width,height -of csv=p=0 {F}").stdout.strip(), run(f"ffprobe -v error -show_entries stream=codec_type,duration -of csv=p=0 {F}").stdout.split())
+if c == "peak": print("\n".join(l.strip() for l in run(f"ffmpeg -nostdin -i {F} -vn -af ebur128=peak=true:framelog=quiet -f null -").stderr.splitlines() if "I:" in l or "Peak:" in l))
+if c == "silence": print("\n".join(l.split("] ")[-1] for l in run(f"ffmpeg -nostdin -i {F} -vn -af silencedetect=n=-60dB:d=.8 -f null -").stderr.splitlines() if "silence_" in l) or "no silence"); print("black/still:", [l.split("] ")[-1] for l in run(f"ffmpeg -nostdin -i {F} -an -vf scale=320:-2,blackdetect=d=.2,freezedetect=n=0.0003:d=1.5 -f null -").stderr.splitlines() if "black_start" in l or "freeze_start" in l or "freeze_dur" in l])

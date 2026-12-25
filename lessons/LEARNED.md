@@ -22,6 +22,7 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 | **Recitation** | **only the words that are needed**, beginning at the very first letter of the first word shown, never inside a word; words that come before are not added only to reach the beginning of the aya (intro: only «وَرَتِّلِ ٱلۡقُرۡءَانَ تَرۡتِيلًا»); 1-2 s of quiet nature before it | 24 Dec, intro |
 | Recitation, end | goes on to a real pause of the reciter; the words on screen do not change (exception decided for 18:2 in U5.L5) | 23 Dec |
 | Sounds | few bells and soft; birds are heard; nature first; **the voice is never lost under them, and they change from place to place** (section 4) | 24 Dec, intro; 25 Dec |
+| **Difficult words** | **every word that is a little hard is explained by the voice, in simple Arabic, right where it is first heard** («وَمُخَيَّرْ، أَيْ: لَكَ أَنْ تَقُولَهَا، وَلَكَ أَنْ تَتْرُكَهَا»); how: section 5b | 25 Dec, U0.L5 |
 | Examples | one right after each rule, recited by al-Husary | 24 Dec, U5.L2 |
 | Tanwin | always with its three signs | 24 Dec, U5.L2 |
 | Ikhfa in the introduction of the rules | «باقي الحروف», not "fifteen letters" | 24 Dec, U5.L2 |
@@ -53,6 +54,7 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 - The old note "3.8 reads the instruction aloud" came from the style written inside the text: never put it there.
 - Its daily limit is not known: at an error 429 stop and tell the owner which limit the message names. (2.5 pro had 50 requests a day for the whole key, open again at 08:00 UTC.)
 - **A recording can end with a burst of noise, like a television switched off** (heard by the owner at the end of U0.L4: .15 s after the last word, already in the file from Google). `tts_whole.py` now takes it away by itself; `tools/burst.py` looks for it in every piece: run it on every voice, and on the last seconds of the finished video.
+  **RULE (owner, 2026-12-25: «per regola generale… un controllo alla fine del video, sembra una cosa che fa Gemini»):** it came again in U0.L5, whose voice was recorded before the tool existed; whisper, `stops.py` and the level did not show it. `mark.sh` now runs the check on `out/full.mp4` and makes no final file if it finds one. Without a new render: `burst.py fix audio/<last piece>.wav` (same length), `run.py assemble`, `mark.sh`.
 - The three public videos (U0.L0, U0.L1, U0.L2) keep their voice. Lessons recorded but not published are recorded again **after the owner's yes to the first whole lesson** (U0.L4; **yes given on 2026-12-25**: «la voce mi piace un sacco»): new voice = new times, so `align.json`, the movements tied to the words and all the checks again.
 - `voicecheck.py` of U0.L4: pitch, level, brightness and speed of every piece, to see that the voice stays the same; `voicecheck.py hear s05` hears one piece alone (whisper on the whole take skipped «سؤال» and «وهي», which are there).
 - There is also a monthly cap on the money, which only the owner can raise. The message 429 says which of the two it is.
@@ -94,6 +96,14 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 - Tanwin with three signs also in the staggered form of idgham and ikhfa «ـٗ ـٖ ـٞ»; the kasra goes under the line: leave room for the writing below (U5.L5).
 - `Track`: a text that gives its place to one born from another track must first go out (key `None`), or it vanishes in one frame; `check_gaps` does not see it, comparing each frame with the one before does (U5.L4).
 - The reciter of a hall with a fixed position appears together with the one of the place before: use `L.spot("hall", ...)`; clouds pass behind pictures because `calm()` knows only texts; roads on a map stop outside the towns, or they cross the names (U0.L1).
+
+## 5b. Difficult words (rule of the owner, 2026-12-25, for the whole channel)
+«Quando si utilizza una parola difficile un po' da capire, si deve spiegare anche il significato di quella parola […] a voce magari».
+- Before the voice is recorded, read the text as a child or a beginner would and list the hard words: terms of the tajwid (قطع، وصل، وجه), words of the book (مخيّر، تتعيّن، يوهم، المنقضية), grammar (ضمير).
+- The voice says the meaning in few simple words **right after the sentence** where the word is first heard: «وَ…، أَيْ: …». Not a list at the beginning. One meaning for each word, once in the lesson; a word already explained in an earlier lesson is recalled in two or three words.
+- While it is said, the word and its meaning are also written together, small («مُخَيَّرٌ» in gold, the meaning in cream): who watches without sound understands too.
+- The meaning is the one the word has **there**; it adds no rule that is not in the book. A meaning of a word of the Qur'an is tafsir: only from a named source, and the owner is asked.
+- The list of the words explained stays in the lesson's `NOTES.md`.
 
 ## 6. Checks before the owner sees a video
 Number of frames; no jump between two frames (compare each with the one before: things that appear in one frame are flashes); no silence; peak under -1.5 dB; one frame a second looked at; `check_gaps.py` every .5 s; every camera move in strips.
@@ -159,6 +169,9 @@ Asked by the owner against copies («piuttosto di avere la luna alla fine, avere
 - **The lesson ends with the emblem of Rateel, not with the moon**: the stars of the things learned become the emblem, above «بَارَكَ اللَّهُ فِيكَ». Made by `emblem(...)` in `U0.L1-al-quran/recap.py` (`closing` uses it by itself). Its ball must not come near the signs of the words under it.
 - **A small emblem at half strength at the top left** (84 px, from the end of the opening to the closing), burned in when the final file is made: `U0.L1-al-quran/mark.sh <from s> <to s>`, after `assemble`. No word and no object may stand in that corner (x < 140, y < 130): check a frame every 2 s.
 - A copy cannot be prevented, only made of little use: publish first, keep the sources; YouTube finds copies by itself after the first removal request that it accepts.
+- **`youtube.py upload` counts only the lessons in `youtube.json`**: two lessons made in two sessions end in the wrong order in the playlist (U0.L5 went before U0.L4). Before the upload take `youtube.json` from `lessons`; after it look at the order.
+- **A small fault in a finished video** does not need a whole render: find the clips with `E.cuts(32)`, `run.py render <i> 32` for those only, `assemble`, `mark.sh`; then compare the old and the new file, 5 frames a second (U0.L5: 10 clips of 32). YouTube cannot change the file of a video: take the lesson out of `youtube.json`, upload, then delete the old one, only with the owner's yes, and its empty place in the playlist.
+- **`quizfit.py` belongs to the stills, before the first render** (U0.L5 found it after the upload).
 - Last steps of a lesson: `assemble` → `mark.sh` → checks → the owner confirms → Drive (video, cover, texts; same size in bytes) → `STATUS.md`, `START.md` → merge into `lessons`.
 
 ## Backgrounds: painted, from lesson 2 on (owner's remark 2026-12-24; way of doing it proposed by Claude, to confirm on the lesson 2 sheet)
@@ -175,6 +188,7 @@ The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked:
 ## Quizzes inside the video (owner, 2026-12-25, after U0.L4; from the next lesson on)
 - **RULE: the words of an answer never touch or cover their container** («le scelte non devono essere mai sovrapposti con i loro contenitori»): letters and vowel signs stay inside the free panel, with room on every side. Check before the render: `tools/quizfit.py` (give `L.QUIZ_IN`, how much of the painted container is border). U0.L4 stays as it is by the owner's word; U0.L3 has the same fault: put right when it is recorded again.
 - **RULE: a question never comes directly after the explanation of the same thing** («sembra troppo banale»). **No fixed place: in every lesson the place of each question is thought out and chosen in the video** (owner, 2026-12-25: «deve essere ben pensato e selezionato nel video»). So the story shown at the first STOP says, for each question, where it stands and why there (what has come between it and its explanation), and the owner sees it before the voice is recorded. Ideas to choose from: an open question at the start that the lesson answers; a question after the next subject; «now you» before the summary.
+- A question can be moved in a finished lesson without a new voice (U0.L5): its two pieces are cut by id; change the order of the steps and of `L.nar` / `L.quiz`, and every movement that was tied to the start of the old question. Two questions one after the other before the summary are fine: each stands between the other and its explanation. Run `under.py` first: it finds a move that starts while al-Husary still recites.
 - **Which questions: both kinds** (owner: «tutti e due»): some on the rule, some on a new case (listen or look, and recognise the rule).
 
 ## Questions for the owner: always on a page, never in the chat (owner, 2026-12-24, for every lesson)
