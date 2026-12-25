@@ -12,25 +12,25 @@
      "p": [
       [
        "questions/pic/cover-a.jpg",
-       "A: il calamo e la goccia d'oro"
+       "A: tre tavolette, una lettera su ognuna"
       ],
       [
        "questions/pic/cover-b.jpg",
-       "B: le tavolette sull'isola"
+       "B: una grande tavoletta con le tre lettere"
       ],
       [
        "questions/pic/cover-c.jpg",
-       "C: il calamaio e la pergamena"
+       "C: la pergamena aperta"
       ]
      ],
      "c": "Le parole sono le stesse in tutte: «مِنْ هُنَا نَبْدَأُ» e «الْحُرُوفُ الْعَرَبِيَّةُ».",
-     "w": "La A si legge meglio anche piccola sul telefono, ed è l'immagine del video: la goccia che diventa i punti delle lettere.",
+     "w": "Stesso stile, ma con oggetti color crema, grandi e chiari. La B si legge meglio anche piccola sul telefono: la tavoletta è alta quasi quanto l'immagine.",
      "o": [
-      "A: il calamo e la goccia",
-      "B: le tavolette",
-      "C: il calamaio"
+      "A: le tre tavolette",
+      "B: la grande tavoletta",
+      "C: la pergamena"
      ],
-     "r": 0
+     "r": 1
     },
     {
      "id": "ingresso",
