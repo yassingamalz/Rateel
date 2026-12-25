@@ -4,35 +4,8 @@
   {
    "id": "r1",
    "name": "Storia, isolette, segno e movimento",
-   "intro": "Tocca una risposta per ogni domanda. Il mio consiglio è già indicato.",
+   "intro": "Il segno è deciso: le cinque colombe. Tocca una risposta per ogni domanda. Il mio consiglio è già indicato.",
    "q": [
-    {
-     "id": "segno",
-     "t": "Quale segno apre l'unità al posto della ع?",
-     "p": [
-      [
-       "story/segno-acqua.jpg",
-       "1. La luce cade nel pozzo e sveglia le cinque sorgenti"
-      ],
-      [
-       "story/segno-fontana.jpg",
-       "2. Una fontana d'oro con cinque getti"
-      ],
-      [
-       "story/segno-uccelli.jpg",
-       "3. Cinque colombe bianche si alzano dalla valle"
-      ]
-     ],
-     "c": "Niente stelle né lettere: il segno nasce dalla valle. Apre tutte e sei le lezioni dell'unità.",
-     "w": "Con la 1 il segno è già la mappa: la luce corre nel canale e si accendono i cinque luoghi. Nelle lezioni 10-14 può svegliare solo la sorgente del giorno.",
-     "o": [
-      "1: la luce nel pozzo",
-      "2: la fontana",
-      "3: le colombe",
-      "Nessuno dei tre (scrivi una nota)"
-     ],
-     "r": 0
-    },
     {
      "id": "isole",
      "t": "Vanno bene le sei isolette?",
