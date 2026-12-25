@@ -1,5 +1,5 @@
 # U0.L1: YouTube sheet
-Cover: `cover.jpg`, chosen by the owner (2026-12-24) = `cover-scene-c.jpg` + words (`tools/cover.py`). Times checked on the final video (5:57). Copy the blocks as they are.
+Cover: `cover.jpg`, chosen by the owner (2026-12-24) = `cover-scene-c.jpg` + words (`tools/cover.py`). Times checked on the final video (new voice of 2026-12-25, 6:12). Copy the blocks as they are.
 
 ## Title
 ```
@@ -16,15 +16,15 @@ Cover: `cover.jpg`, chosen by the owner (2026-12-24) = `cover-scene-c.jpg` + wor
 
 محتوى الفيديو:
 0:00 مقدّمة الدرس
-0:16 ما هو القرآن الكريم؟
-0:39 معنى التواتر
-1:19 طريقان: مكتوبًا ومنطوقًا
-1:40 مراحل تدوين القرآن الكريم
-2:02 زيد بن ثابت وكتابة الوحي
-2:22 المصاحف في زمن عثمان بن عفّان
-3:46 النقل الصوتي والإسناد إلى حفص
-4:40 تلاوة من سورة فاطر
-5:20 ماذا تعلّمنا اليوم؟
+0:17 ما هو القرآن الكريم؟
+0:43 معنى التواتر
+1:23 طريقان: مكتوبًا ومنطوقًا
+1:45 مراحل تدوين القرآن الكريم
+2:10 زيد بن ثابت وكتابة الوحي
+2:31 المصاحف في زمن عثمان بن عفّان
+3:54 النقل الصوتي والإسناد إلى حفص
+4:51 تلاوة من سورة فاطر
+5:31 ماذا تعلّمنا اليوم؟
 
 الدرس التالي: ما هو علم التجويد؟
 اشترك في القناة لتصلك الدروس بالترتيب.

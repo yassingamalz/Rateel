@@ -240,3 +240,5 @@ The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked:
 - Words on a map: never over coasts and rivers; the map goes into a calm dark part where the words stand (`calm` in `U1.L1.../story2.py`), town names on the side of plain land.
 - What is said about the whole Qur'an text can be counted on the text of quran.com (one request, 6236 ayat) before it is said.
 - A short sample of one movement, with its sound: `run.py part <name> <from> <to>`, then `tools/clip.py` (it also lists the jumps).
+- **YouTube sheet, «position» = N. + 1**, because the intro is the first of the playlist (lesson 6 → `position 7`). With the bare number the video went before the lesson before it (U1.L1, put right on 2026-12-25). After an upload read the playlist again.
+- Google Drive connector: for `cover.jpg` pass `disableConversionToGoogleType: true`, otherwise the picture becomes a Google document.

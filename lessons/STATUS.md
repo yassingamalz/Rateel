@@ -2,15 +2,17 @@
 
 Aggiornata il 25 dicembre 2026. Una riga per ogni video, nell'ordine del corso. **✅ fatto** = confermato e caricato su Drive, con il link.
 
-Ogni video ha anche copertina e testi per YouTube (`cover.jpg` e `youtube.md` nella sua cartella, copia su Drive). Pronti: da U0.L0 a U0.L5.
+Ogni video ha anche copertina e testi per YouTube (`cover.jpg` e `youtube.md` nella sua cartella, copia su Drive). Pronti: da U0.L0 a U0.L5 e U1.L1.
 
 **Su YouTube:** U0.L0 **pubblico** con la voce nuova dal 25 dicembre 2026: https://youtu.be/7ppYjIcO1HI (quello del 24 dicembre è stato cancellato su richiesta del proprietario), primo commento inserito, da fissare a mano (playlist pubblica «رَتِّلْ: تعلّم التجويد من الصفر»: https://www.youtube.com/playlist?list=PLG4WgSg4-qLo). Passi fatti: `youtube.json`.
 
-U0.L1 **pubblico** dal 24 dicembre 2026: https://youtu.be/yTarQ09wE0E. U0.L2 **pubblico** con la voce nuova dal 25 dicembre 2026: https://youtu.be/cM8k_A0juBA (il vecchio è stato cancellato su richiesta del proprietario). Primi commenti inseriti, da fissare a mano.
+U0.L1 **pubblico** con la voce nuova dal 25 dicembre 2026: https://youtu.be/xiuM0MPxu5g (il vecchio è stato cancellato su richiesta del proprietario). U0.L2 **pubblico** con la voce nuova dal 25 dicembre 2026: https://youtu.be/cM8k_A0juBA (il vecchio è stato cancellato su richiesta del proprietario). Primi commenti inseriti, da fissare a mano.
 
 U0.L3 **pubblico** con la voce nuova dal 25 dicembre 2026: https://youtu.be/7ECdAH3BjUI (il vecchio è stato cancellato su richiesta del proprietario). Primo commento inserito, da fissare a mano.
 
 U0.L4 https://youtu.be/Y3ofxomPsKg e U0.L5 https://youtu.be/ELstSqLvV7w **pubblici** dal 25 dicembre 2026. Primi commenti inseriti, da fissare a mano.
+
+U1.L1 (N. 06) **privato** dal 25 dicembre 2026: https://youtu.be/uzBqdXebl_o. Diventa pubblico quando lo dice il proprietario.
 
 Ordine di lavoro: lezioni 01-05, poi l'unità 5 (26-37), poi 06 e tutte le altre. Su YouTube la playlist segue sempre la colonna N. Canale: [سراج الأحاديث](https://www.youtube.com/@siraajalahadith).
 
@@ -22,13 +24,13 @@ Stati: ⬜ da fare · 🖼️ immagini da approvare · 🎬 in lavorazione · �
 |---|---|---|---|---|---|
 | 00 | U0.L0 | Intro del corso | ✅ fatto (voce nuova, 1:37) | ✅ | [video](https://drive.google.com/file/d/1UK47G2vnEgH5VSuWDE5tI1K-pNxsYH36/view) |
 | | **U0** | **الْمُقَدِّمَاتُ** | 🖼️ ingresso con le isolette: immagini da approvare |  | |
-| 01 | U0.L1 | الْقُرْآنُ الْكَرِيمُ | ✅ fatto (5:57) | ✅ | [video](https://drive.google.com/file/d/1buXXdS6sGArvFKFyGTal-kCpZqSKDBY5/view) |
+| 01 | U0.L1 | الْقُرْآنُ الْكَرِيمُ | ✅ fatto (voce nuova, 6:12) | ✅ | [video](https://drive.google.com/file/d/1aTGIUSH8FTO8dePP1dCz96DYdwpWdTzc/view) |
 | 02 | U0.L2 | مَا هُوَ عِلْمُ التَّجْوِيدِ؟ | ✅ fatto (voce nuova, 4:32) | ✅ | [video](https://drive.google.com/file/d/122ssxkOv6iT63oskjCPBXc8UnAmBUxnj/view) |
 | 03 | U0.L3 | حُكْمُ التَّجْوِيدِ | ✅ fatto (voce nuova, 5:15) | ✅ | [video](https://drive.google.com/file/d/1CzgOcHVNbN4N6_q77Ghkm3oP6VLvELS-/view) |
 | 04 | U0.L4 | التَّعَوُّذُ | ✅ fatto (4:47) | ✅ | [video](https://drive.google.com/file/d/1JSUsTJGuvTQeGWLzhwicpRsFEeWHViRk/view) |
 | 05 | U0.L5 | الْبَسْمَلَةُ وَأَحْكَامُهَا بَيْنَ السُّورَتَيْنِ | ✅ fatto (5:40) | ✅ | [video](https://drive.google.com/file/d/1TpRFd_6oIquR7dc7QB_kECRCO7w3Qc55/view) |
 | | **U1** | **الْحُرُوفُ وَجِهَازُ النُّطْقِ** | ⬜ ingresso con le isolette |  | |
-| 06 | U1.L1 | الْحُرُوفُ الْعَرَبِيَّةُ | 👍 confermato (5:30), da caricare | ✅ 25 dicembre 2026 · modello | |
+| 06 | U1.L1 | الْحُرُوفُ الْعَرَبِيَّةُ | ✅ fatto (5:30) | ✅ 25 dicembre 2026 · modello | [video](https://drive.google.com/file/d/1c4a8NBFEJU1nc5YH3P5m3nfjlRnIImKi/view) |
 | 07 | U1.L2 | أَعْضَاءُ النُّطْقِ | ⬜ da fare |  | |
 | 08 | U1.L3 | كَيْفِيَّةُ حُدُوثِ الصَّوْتِ وَالْحَرْفِ | ⬜ da fare |  | |
 | | **U2** | **مَخَارِجُ الْحُرُوفِ** | ⬜ ingresso con le isolette |  | |

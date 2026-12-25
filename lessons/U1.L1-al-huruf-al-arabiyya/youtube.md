@@ -53,4 +53,4 @@ Cover: `cover.jpg` (`tools/cover.py`), `cover-scene-b.jpg` with `.80 big`, chose
 ```
 
 ## Settings
-Playlist «رَتِّلْ: تعلّم التجويد من الصفر», position 6 · category Education · language Arabic · altered content: No (animation) · audience: the owner decides; proposed «not made for kids».
+Playlist «رَتِّلْ: تعلّم التجويد من الصفر», position 7 · category Education · language Arabic · altered content: No (animation) · audience: the owner decides; proposed «not made for kids».

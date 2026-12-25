@@ -488,8 +488,8 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] Lesson videos, engine: paths of the painted islands (`lessons/engine/painted.py`: `_way`, `road`, `pave`) redrawn as one continuous way, before the entrance of unit 0 and before the next lesson opening is rendered; a check in `lessons/tools/places.py` for the joints (owner, 2026-12-24).  **Drawn as one line on 2026-12-24 (U0.L2, `_land`, `_full`); still to do: the check of the joints in `places.py` and in movement.**
 - [x] **YouTube, U0.L0 on سراج الأحاديث**: public; since 2026-12-25 with the new voice (https://youtu.be/7ppYjIcO1HI, the first one deleted, `lessons/youtube.json`), first comment written by the session.
 - [ ] YouTube, U0.L0: the owner pins the first comment by hand on the **new** video (no API for it).
-- [x] YouTube, U0.L1 and U0.L2: public since 2026-12-24 (`lessons/youtube.json`), first comments written. U0.L2 with the new voice since 2026-12-25 (https://youtu.be/cM8k_A0juBA), the old one deleted.
-- [ ] YouTube, U0.L1 and U0.L2: the owner pins the first comments by hand. U0.L2: on the **new** video.
+- [x] YouTube, U0.L1 and U0.L2: public since 2026-12-24 (`lessons/youtube.json`), first comments written. U0.L2 with the new voice since 2026-12-25 (https://youtu.be/cM8k_A0juBA), the old one deleted. U0.L1 too (https://youtu.be/xiuM0MPxu5g).
+- [ ] YouTube, U0.L1 and U0.L2: the owner pins the first comments by hand. Both on the **new** videos.
 - [x] **YouTube, U0.L3**: public with the new voice since 2026-12-25 (https://youtu.be/7ECdAH3BjUI), first comment written; the old video deleted.
 - [ ] YouTube, U0.L3: the owner pins the first comment by hand.
 - [x] YouTube, U0.L4: public since 2026-12-25 (https://youtu.be/Y3ofxomPsKg), first comment written.
