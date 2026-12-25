@@ -181,7 +181,7 @@ def setup(E):
         one = lambda t: 1.; pair(fg, t, p1, p2 - .1, ("r0", "r1", "rk"), [("b", one)], s1, kas1, ("km", 1400, kas1 + .2, MINT)); pair(fg, t, p2 + .3, dr - .1, ("h1", "h1", "hk"), [("hm", one)], s2, kas2, ("km", 1400, kas2 + .2, MINT))
         pair(fg, t, dr + .35, S["s12"], ("h1", "h1", "hk"), [("iq0", one), ("iq", lambda t: 1 - .72 * ez((t - dr - 1.2) / .7))], dr + .5, dr - 9, ("hz", 540, 1e9, GOLD)); W_("hz", 540, 592, dr + .9, alq, GOLD, 1.); W_("al", 540, 592, alq + .4, S["s12"] - .1, CREAM, .9)
         L.think(fg, "s05", 303, t, 960); L.think(fg, "s10", 222, t, 960); L.think(fg, "s12", 222, t, 960)
-    L.over.append(over); [L.answers(st, AN[st]) for st in AN]
+    L.QUIZ_IN = (.04, .28, .04, .15); L.over.append(over); [L.answers(st, AN[st]) for st in AN]
     # ---- 9. the sounds of things, softly
     sf = lambda q, n, v, tr=None: L.AU.append((q, f"audio/sfx/{n}.wav", str(v), tr))
     [sf(q, "air", v) for q, v in ((T1 + .3, .5), (T3 + .3, .4), (T4 + .3, .5), (T6 + .3, .5), (TU + .2, .3), (T13 + .3, .4))]; [sf(T1 + .5 + .5 * i, f"step{i % 4 + 1}", .22) for i in range(5)]; [sf(T6 + .4 + .5 * i, f"step{i % 4 + 1}", .20) for i in range(4)]

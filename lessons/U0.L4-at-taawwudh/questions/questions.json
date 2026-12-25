@@ -2,6 +2,73 @@
  "title": "Lezione 4: le tue scelte",
  "rounds": [
   {
+   "id": "cover",
+   "name": "Copertina e quiz del futuro",
+   "intro": "Il video è confermato e il rumore finale è tolto. Restano due scelte: la copertina di questa lezione e come fare le domande dalle prossime lezioni in poi. Le risposte si salvano da sole. Tocca una foto per vederla grande.",
+   "q": [
+    {
+     "id": "cover",
+     "t": "Quale copertina usiamo?",
+     "p": [
+      [
+       "story/cover-a.jpg",
+       "A: la porta aperta con la lanterna"
+      ],
+      [
+       "story/cover-b.jpg",
+       "B: le tre torri con i ponti"
+      ],
+      [
+       "story/cover-c.jpg",
+       "C: il Mushaf davanti alla porta"
+      ]
+     ],
+     "c": "La scritta è «ابْدَأْ تِلَاوَتَكَ بِالتَّعَوُّذِ»: «Inizia la tua lettura con il ta'awwudh».",
+     "w": "La A mostra l'inizio della lezione: si passa dalla porta e si entra a leggere. Si riconosce bene anche in piccolo.",
+     "o": [
+      "A: la porta con la lanterna",
+      "B: le tre torri",
+      "C: il Mushaf"
+     ],
+     "r": 0
+    },
+    {
+     "id": "quizplace",
+     "t": "Dalle prossime lezioni, dove mettiamo le domande?",
+     "c": "Esempio con questa lezione. Oggi: spiego che il ta'awwudh serve anche a metà sura e subito chiedo la stessa cosa. Con il mio consiglio: all'inizio una domanda aperta, «Una lettura comincia a metà sura: serve il ta'awwudh?», senza risposta. Alla fine, prima del riassunto, «Ora tocca a te» con due casi nuovi.",
+     "w": "Se la domanda arriva subito, si ripete l'ultima frase sentita e basta. Se arriva più tardi e su un caso nuovo, bisogna ricordare e ragionare. La domanda all'inizio dà anche un motivo per guardare fino in fondo.",
+     "o": [
+      "Una domanda aperta all'inizio, poi due casi nuovi insieme alla fine",
+      "Ogni domanda dopo l'argomento seguente, mai subito",
+      "Nessuna domanda nel video: solo nell'app"
+     ],
+     "r": 0
+    },
+    {
+     "id": "quizkind",
+     "t": "Che tipo di domande facciamo?",
+     "c": "Caso nuovo: si ascolta al-Husary, o si vede una situazione, e si dice quale regola è. Per esempio: tre torri con un ponte giù e uno su, «che modo è questo?».",
+     "w": "Non si può rispondere ripetendo una frase: si deve usare la regola.",
+     "o": [
+      "Casi nuovi: ascolta o guarda, e riconosci",
+      "Domande sulla regola, come adesso",
+      "Un po' e un po'"
+     ],
+     "r": 0
+    },
+    {
+     "id": "go",
+     "end": true,
+     "t": "Posso chiudere la lezione 4 con queste scelte?",
+     "o": [
+      "Sì, metti la copertina su Drive e chiudi",
+      "No, prima cambia quello che ho scritto"
+     ],
+     "r": 0
+    }
+   ]
+  },
+  {
    "id": "video",
    "name": "Il video intero",
    "intro": "Il video è nella chat (4 minuti e 47 secondi). Guardalo una volta tutto, con l'audio, poi rispondi qui. Le risposte si salvano da sole. Tocca una foto per vederla grande.",

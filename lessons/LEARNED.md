@@ -52,6 +52,7 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 - `tools/tts_whole.py script.json`: the whole lesson in 1 request (U0.L4: 18 pieces, 176 s, 27 seconds of waiting; every piece cut right, the pauses are 0.8-1.2 s). Cleaning of the whole take before the cut: `afftdn=nr=8:nf=-45`, then `loudnorm=I=-17:TP=-1.5`.
 - The old note "3.8 reads the instruction aloud" came from the style written inside the text: never put it there.
 - Its daily limit is not known: at an error 429 stop and tell the owner which limit the message names. (2.5 pro had 50 requests a day for the whole key, open again at 08:00 UTC.)
+- **A recording can end with a burst of noise, like a television switched off** (heard by the owner at the end of U0.L4: .15 s after the last word, already in the file from Google). `tts_whole.py` now takes it away by itself; `tools/burst.py` looks for it in every piece: run it on every voice, and on the last seconds of the finished video.
 - The three public videos (U0.L0, U0.L1, U0.L2) keep their voice. Lessons recorded but not published are recorded again **after the owner's yes to the first whole lesson** (U0.L4; **yes given on 2026-12-25**: «la voce mi piace un sacco»): new voice = new times, so `align.json`, the movements tied to the words and all the checks again.
 - `voicecheck.py` of U0.L4: pitch, level, brightness and speed of every piece, to see that the voice stays the same; `voicecheck.py hear s05` hears one piece alone (whisper on the whole take skipped «سؤال» and «وهي», which are there).
 - There is also a monthly cap on the money, which only the owner can raise. The message 429 says which of the two it is.
@@ -168,6 +169,10 @@ The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked:
 - **Ask for the empty wall**: a window or arches in the middle stand behind the words. Say in the prompt which part is "one large plain calm wall (words will stand there)" and put windows and columns at the side, with percentages.
 - Older bright objects are toned down in code (less colour, darker, slightly warm); a cream object keeps its colour, or it turns grey.
 - **Paths of the islands** are one line now (`engine/painted.py`, `_land`, `_full`): door, lawn, slope to the shore, first stone on the water. The light runs on all of it.
+
+## Quizzes inside the video (owner, 2026-12-25, after U0.L4; from the next lesson on)
+- **RULE: the words of an answer never touch or cover their container** («le scelte non devono essere mai sovrapposti con i loro contenitori»): letters and vowel signs stay inside the free panel, with room on every side. Check before the render: `tools/quizfit.py` (give `L.QUIZ_IN`, how much of the painted container is border). U0.L4 stays as it is by the owner's word; U0.L3 has the same fault: put right when it is recorded again.
+- **RULE: a question never comes directly after the explanation of the same thing** («sembra troppo banale»). Where to put them is still open: the owner is undecided and asked for ideas. Proposed by Claude, **to confirm** (page of U0.L4, round `cover`, questions `quizplace` and `quizkind`): an open question at the start, answered by the lesson itself, then «now you» before the summary with two NEW cases (listen or look, and recognise the rule), never the sentence just heard.
 
 ## Questions for the owner: always on a page, never in the chat (owner, 2026-12-24, for every lesson)
 «Le domande devono essermi in un artefatto… saranno delle selezioni con consigli.» At every STOP (story, video, cover) the session makes or updates **one page for the lesson**: pictures, «Cosa succede», «Perché conta», answers to tap with the advised one marked, a note, final ok; it saves by itself.

@@ -1,5 +1,6 @@
 """the finished voice: words that come after a pause begin where the sound begins; breath in the closing. Once after tts_whole.py (raw/ keeps the pieces as they were cut)"""
-import json, os, shutil, subprocess, numpy as np
+import json, os, shutil, subprocess, sys, numpy as np
+sys.path.insert(0, "../tools"); import burst
 SR = 24000; os.makedirs("raw", exist_ok=True); os.path.exists("raw/align0.json") or shutil.copy("align.json", "raw/align0.json"); A = json.load(open("raw/align0.json"))
 rd = lambda f: np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", f, "-ac", "1", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)
 wr = lambda f, x: subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", f], input=x.astype(np.float32).tobytes(), check=True)
@@ -23,5 +24,6 @@ for k in A:
     for c, d, i in cuts:
         out += [x[p:c], np.resize(room, int(d * SR))]; p = c
         for w in W[i:]: w[1] = round(w[1] + d, 2); w[2] = round(w[2] + d, 2)
-    x = np.concatenate(out + [x[p:]]); wr(f"audio/{k}.wav", x); A[k]["dur"] = round(len(x) / SR, 3); print(k, A[k]["dur"])
+    x = np.concatenate(out + [x[p:]]); y, b = burst.clean(x, SR); b and print(k, "burst taken out", b); x = np.concatenate([y, np.zeros(len(x) - len(y), np.float32)]);   # the same length: the pictures stay as they are
+    wr(f"audio/{k}.wav", x); A[k]["dur"] = round(len(x) / SR, 3); print(k, A[k]["dur"])
 json.dump(A, open("align.json", "w"), ensure_ascii=False, indent=0)
