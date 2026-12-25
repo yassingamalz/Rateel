@@ -418,3 +418,14 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] The video lessons (07) of each book topic, when the videos are hosted: add `book-video-<topic>` first in each unit.
 - [ ] Course 0 «أساسيات التجويد» keeps its 4 Angular units (mock content) before the 5 book units: the owner decides whether they go.
 - [ ] Courses «لام التعريف» (data 12) has no book topic: stays «قريبًا».
+
+## Voice of the lesson videos (2026-12-25)
+- [ ] **Google may shut down `gemini-2.5-pro-preview-tts` (the voice in use) from 2027-01-30** (also 2.5 flash and 3.1 flash): the
+      owner chooses the next voice before then. No shutdown date announced for `gemini-3.8-flash-tts`.
+- [ ] `gemini-3.8-flash-tts` no longer reads the style note aloud when the note is not in the text: `POST v1beta/interactions`, text item
+      with `annotations: [{type: speech_metadata, style: "…"}]`, `speech_config: [{voice: "Orus"}]`, `<long pause>` between pieces. One
+      take plain and one with style on 7 pieces (U0.L2, U5.L5): the transcription matched all 104 words in both, note not spoken. 53 s
+      plain, 68 s with style (2.5 Pro: 77 s with its added pauses). Samples sent to the owner, who has not judged them yet. If chosen: change
+      `lessons/tools/tts_whole.py` (it still says not to use 3.8).
+- [ ] ElevenLabs v4 on the same text: waits for the owner's plan (Starter is enough for the test) and key. Whole course, one take: about
+      190,000 characters = credits.
