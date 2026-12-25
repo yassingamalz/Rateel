@@ -8,6 +8,7 @@ for t, f, g, tr in E.AU:
     k = (f, tr, g == "voice")
     if k not in C: C[k] = np.frombuffer(subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", E.path(f), "-af", (f"atrim={tr[0]:.3f}:{tr[1]:.3f},asetpts=PTS-STARTPTS," if tr else "") + ("loudnorm=I=-17:TP=-2:LRA=9," if g == "voice" else "") + "aresample=16000", "-ac", "1", "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32).astype(float)
     x = C[k] * (1. if g == "voice" else float(g)); i = int(t * SR); x = x[:max(0, N - i)]; mix[g != "voice"][i:i + len(x)] += x
+mix[1] *= E.under_voice(N, SR)   # as in the video
 n = SR // 2; M = N // n; db = lambda x: 10 * np.log10((x[:M * n].reshape(M, n) ** 2).mean(1) + 1e-12); v, b = db(mix[0]), db(mix[1]); on = v > -32; w3 = 10 ** (v / 10) * on; v = np.where(on, 10 * np.log10(np.convolve(w3, [1, 1, 1], 'same') / np.maximum(np.convolve(on, [1., 1, 1], 'same'), 1) + 1e-12), v)   # the voice as one hears it, over a second and a half
 d = v - b; T = np.arange(M) / 2; bad = 0
 def near(q): z = [(os.path.basename(f)[:-4], t) for t, f, g, tr in E.AU if g != 'voice' and not tr and q - 1.5 < t < q + .5]; return '+'.join(a for a, _ in z) or 'bed'

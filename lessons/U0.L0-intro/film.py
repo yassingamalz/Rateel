@@ -3,7 +3,7 @@ import sys; A_ = sys.argv[1:]; sys.argv = ["story.py"]
 from story import *
 import subprocess, re
 ez = WO.ez; cl = lambda x: min(1., max(0., x)); win = lambda t, a, b, d0=.5, d1=.45: ez((t - a) / d0) * (1 - ez((t - b) / d1))
-AL = json.load(open("align.json")); bare = lambda w: re.sub("[\u064b-\u0652]", "", w)
+AL = json.load(open("align.json")); bare = lambda w: re.sub("[\u064b-\u0652«».،:؟]", "", w)
 # ---- the clock. Every island has its own sentence: its name and its little event come when they are said
 # only «wa-rattili l-qur'ana tartila» (owner), from the very beginning of its first letter: 2.03 s, read on the spectrogram; the clock starts OFF seconds before 0
 R0, RA, RB = 1.4, 2.03, 7.35; T0 = {}; END = {}; OFF = 2.4; AU = [(R0, "audio/husary-073004.mp3", "voice", (RA, RB))]; R1 = R0 + RB - RA
@@ -48,6 +48,8 @@ AU += [fx(ACT[0] + .15, "wings", ".34"), fx(ACT[1] + .7, "quill", ".55", 1.55), 
 AU += [fx(ACT[9] + math.pi / 7 * k, f"step{k % 4 + 1}", ".50") for k in range(2, 6)] + [fx(ACT[9] + GO9 + math.pi / 7 * k, f"step{k % 4 + 1}", ".45") for k in range(1, 4)]
 AU += [fx(ARR[11] - .15, "page", ".55"), fx(ACT[11] + .3, "quill", ".45", 2.7), fx(ARR[12] - .4, "wind", ".40")] + [fx(ACT[13] + math.pi / 7 * k, f"step{k % 4 + 1}", ".50") for k in range(1, 5)] + [fx(ACT[13] + GO13 - .05, "latch", ".40"), fx(ACT[13] + GO13, "door", ".50")]
 AU += [fx(t0 + d_, f"fish{(j + (d_ > 0)) % 3 + 1}", round((.30 if d_ == 0 else .50) * k, 2)) for j, (t0, x, y, s_, k) in enumerate(LEAPS) for d_ in (0., 1.0)]
+# ---- the narrator is never lost (owner, 2026-12-25): the surroundings at half, as in the lessons, and lower still while somebody speaks. Only the sound: the pictures do not change
+AU = [q if q[2] == "voice" or (q[1].endswith("chime.wav") and float(q[2]) >= .6) else (q[0], q[1], f"{float(q[2]) * .5:.3f}", q[3]) for q in AU]; DUCK = 12.
 # ---- the logo of the app: assets/ui/splash/emblem.webp, made larger and flat. Its gold is drawn by the light from the ball at the bottom up to the tip; its word is born from the word of the verse
 def logo_():
     from PIL import Image; a = np.asarray(Image.open("emblem.webp").convert("RGBA")).astype(F) / 255; K = 4; h, w = a.shape[:2]; big = lambda m: np.clip((cv2.GaussianBlur(cv2.resize(m, (w * K, h * K), interpolation=cv2.INTER_CUBIC), (0, 0), 2.6) - .5) * 5 + .5, 0, 1)
@@ -161,4 +163,4 @@ if __name__ == "__main__":
             p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s", "1920x1080", "-r", "25", "-i", "-", "-c:v", "libx264", "-preset", "fast", "-crf", "15", "-threads", "1", "-pix_fmt", "yuv420p", "clips/tmp%d.mp4" % j], stdin=subprocess.PIPE)
             for q in range(N * j // P if j else -round(OFF * 25), N * (j + 1) // P): p.stdin.write(frame(q / 25).tobytes())
             p.stdin.close(); assert p.wait() == 0; os.replace("clips/tmp%d.mp4" % j, f); print("done", j, flush=True)
-    if c == "assemble": E.AU, E.TOTAL = [(a + OFF, *b) for a, *b in AU], TOTAL + OFF; E.assemble(int(A_[1]) if len(A_) > 1 else 24)
+    if c == "assemble": E.DUCK = DUCK; E.AU, E.TOTAL = [(a + OFF, *b) for a, *b in AU], TOTAL + OFF; E.assemble(int(A_[1]) if len(A_) > 1 else 24)
