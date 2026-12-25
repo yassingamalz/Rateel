@@ -1,11 +1,272 @@
-{"title": "Lezione 5: le tue scelte", "rounds": [{"id": "story", "name": "Storia e luoghi", "intro": "Questi sono fotogrammi veri, dipinti da ChatGPT. Tocca una foto per vederla grande, poi una risposta per ogni domanda: si salva da sola. Alla fine scrivi «fatto» in chat.", "q": [
-{"id": "boat", "t": "Ti piace la storia della barca con la lanterna?", "p": [["story/01-riva.jpg", "La riva: arriva la barca"], ["story/02-isole.jpg", "Ogni isola è una sura"], ["story/tutto.jpg", "Tutta la storia in un foglio"]], "c": "La barca è la basmala. Va da un'isola all'altra e si ferma all'inizio di ogni sura. È la piccola barca verde che si vede già nel mare dell'intro.", "w": "La lezione 4 usa fortezza e torri. Qui cambiano oggetto e luogo: barca, isole e acqua.", "o": ["Sì, mi piace", "L'idea sì, ma cambia qualcosa (lo scrivo)", "No, cerchiamo un'altra idea"], "r": 0},
-{"id": "tawba", "t": "at-Tawba raggiunta a piedi va bene?", "p": [["story/03-tawba.jpg", "Una strada di pietra, senza barca"], ["story/04-husary.jpg", "al-Husary recita il primo versetto"]], "c": "A quest'isola si arriva camminando su una strada di pietra. Poi si entra nel padiglione e al-Husary recita tutto il versetto 1.", "w": "L'isola è bella e luminosa come le altre: non deve sembrare che le manchi qualcosa.", "o": ["Sì, va bene", "Cambia qualcosa (lo scrivo)"], "r": 0},
-{"id": "middle", "t": "Si capisce la scelta a metà della sura?", "p": [["story/05-meta.jpg", "Barca o ponticello"]], "c": "L'isola lunga è una sola sura. All'inizio, a destra, arriva la barca. A metà si può scendere dalla barca o passare dal ponticello: tutti e due vanno bene.", "w": "È la regola del libro (p. 55): a metà della sura sei libero di dire la basmala o no. La voce ricorda anche che l'isti'adha serve sempre.", "o": ["Sì, si capisce", "Troppo complicato"], "r": 0},
-{"id": "notice", "t": "I due casi particolari sono chiari?", "p": [["story/06-meglio-senza.jpg", "Meglio senza: la barca resta lontana"], ["story/07-pronome.jpg", "Qui può servire: la barca arriva"]], "c": "Se il versetto parla dello shaytan, del Fuoco o dei miscredenti, è meglio non dire la basmala: la barca aspetta lontano. Se comincia con «a Lui» e parla di Allah, la barca arriva.", "w": "I due esempi sono del libro (p. 56). «Meglio senza» non vuol dire vietato, quindi qui non uso il rosso.", "o": ["Sì, sono chiari", "Cambia qualcosa (lo scrivo)"], "r": 0},
-{"id": "reason", "t": "Aggiungo il perché del pronome?", "p": [], "c": "Il libro dà la regola ma non spiega il motivo. Potrei aggiungere una frase: dopo l'isti'adha, che finisce nominando lo shaytan, «a Lui» potrebbe sembrare riferito a chi è nominato prima.", "w": "Aiuta a capire, ma non è in questo capitolo del libro. È una spiegazione diffusa che conosco, senza una fonte controllata qui: meglio farla vedere a un maestro.", "o": ["No, resta solo quello che dice il libro", "Sì, aggiungi la frase"], "r": 0},
-{"id": "ways", "t": "I modi tra due sure sono chiari?", "p": [["story/08-quattro-modi.jpg", "I quattro modi"], ["story/08-modo-2.jpg", "Il secondo modo da vicino"]], "c": "A destra c'è la fine di al-Ikhlas, a sinistra l'inizio di al-Falaq, in mezzo la barca. Passerella su: la voce si ferma. Passerella giù: la luce continua.", "w": "È lo stesso segno dei ponti della lezione 4, più piccolo: chi l'ha vista lo riconosce subito.", "o": ["Sì, sono chiari", "L'idea sì, ma più semplice", "No, cerchiamo un altro segno"], "r": 0},
-{"id": "forbidden", "t": "Il modo vietato si capisce anche senza audio?", "p": [["story/09-vietato.jpg", "La basmala sembra parte della sura finita"]], "c": "La barca è unita solo al molo della sura finita. Una linea rossa le mette insieme, come se la basmala fosse sua. Poi tutto torna giusto.", "w": "È l'immagine da ricordare, e il motivo è quello del libro (p. 61). È l'unico rosso della lezione.", "o": ["Sì, si capisce", "Non abbastanza (scrivo che cosa manca)"], "r": 0},
-{"id": "recit", "t": "Che cosa recita al-Husary?", "p": [], "c": "at-Tawba 1 intera, «إِلَيۡهِ يُرَدُّ عِلۡمُ ٱلسَّاعَةِ» e il primo modo tra due sure: fine di al-Ikhlas, basmala, inizio di al-Falaq, con una pausa dopo ogni parte.", "w": "Ho le sue registrazioni solo con le pause. Il secondo e il terzo modo si vedono con la luce, senza recitazione finta.", "o": ["Va bene così", "Ti mando io una registrazione", "Meno recitazione (scrivo quale togliere)"], "r": 0},
-{"id": "ok", "end": true, "t": "Posso registrare la voce e fare il video intero?", "c": "Uso la voce nuova del canale: Orus con gemini-3.8-flash-tts.", "o": ["Sì, vai", "No, prima cambia quello che ho scritto"], "r": 0}
-]}]}
+{
+ "title": "Lezione 5: le tue scelte",
+ "rounds": [
+  {
+   "id": "video",
+   "name": "Il video intero",
+   "intro": "Il video è nella chat (5 minuti e 39 secondi). Guardalo una volta tutto, con l'audio, poi rispondi qui. Le risposte si salvano da sole. Tocca una foto per vederla grande.",
+   "q": [
+    {
+     "id": "words",
+     "t": "Le parole difficili sono spiegate bene?",
+     "p": [
+      [
+       "story/v-parola.jpg",
+       "A 1:37: مُخَيَّرٌ"
+      ],
+      [
+       "story/v-passerella.jpg",
+       "A 4:05: الْوَصْلُ"
+      ]
+     ],
+     "c": "È la tua regola nuova. La voce dice il significato subito dopo la parola, in arabo semplice. Il significato appare anche scritto in piccolo.",
+     "w": "Le 12 spiegazioni le ho scritte io, non vengono dal libro. Sono semplici, ma è meglio farle vedere a un maestro.",
+     "o": [
+      "Sì, vanno bene",
+      "Sono troppe, togline alcune (scrivo quali)",
+      "Manca una parola (la scrivo in arabo)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "voice",
+     "t": "La voce e i suoni vanno bene?",
+     "p": [],
+     "c": "È la voce nuova del canale. Ascolta in particolare da 1:47 a 2:30: lì il tono è un po' più basso, poi risale.",
+     "w": "Ho misurato voce e sottofondo in tutto il video: la voce sta sempre almeno 20 dB sopra. L'orecchio che decide è il tuo.",
+     "o": [
+      "Sì, va tutto bene",
+      "I sottofondi sono troppo forti",
+      "Qualcosa nella voce non va (scrivo il minuto)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "husary",
+     "t": "La recitazione di al-Husary è tagliata bene?",
+     "p": [],
+     "c": "Ascolta l'inizio e la fine di ognuna: 0:20, 0:45, 2:33, poi tre di fila da 3:33 a 3:49.",
+     "w": "Prima e dopo ogni pezzo c'è silenzio, e tutte le parole si riconoscono.",
+     "o": [
+      "Sì, inizio e fine sono giusti",
+      "Qualcosa è tagliato male (scrivo il minuto)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "moves",
+     "t": "I passaggi da un luogo all'altro ti piacciono?",
+     "p": [
+      [
+       "story/v-porta.jpg",
+       "A 0:39: si entra dalla porta di at-Tawba"
+      ]
+     ],
+     "c": "Non ci sono tagli: riva, isole, at-Tawba, mare, isola lunga, i due moli all'alba.",
+     "o": [
+      "Sì, mi piacciono",
+      "Qualcosa da cambiare (scrivo il minuto)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "planks",
+     "t": "I quattro modi si capiscono?",
+     "p": [
+      [
+       "story/v-passerella.jpg",
+       "Il secondo modo: قطع a destra, وصل a sinistra"
+      ],
+      [
+       "story/v-vietato2.jpg",
+       "Il modo vietato"
+      ]
+     ],
+     "c": "Da 3:06 a 4:30. Passerella su = ci si ferma, passerella giù = si continua. Il rosso c'è solo nel modo vietato.",
+     "o": [
+      "Sì, si capiscono",
+      "Qualcosa non è chiaro (scrivo il minuto)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "go",
+     "end": true,
+     "t": "Il video è confermato? Poi preparo tre idee di copertina e il testo per YouTube.",
+     "o": [
+      "Sì, vai con le copertine",
+      "No, prima cambia quello che ho scritto"
+     ],
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "story",
+   "name": "Storia e luoghi",
+   "intro": "Questi sono fotogrammi veri, dipinti da ChatGPT. Tocca una foto per vederla grande, poi una risposta per ogni domanda: si salva da sola. Alla fine scrivi «fatto» in chat.",
+   "q": [
+    {
+     "id": "boat",
+     "t": "Ti piace la storia della barca con la lanterna?",
+     "p": [
+      [
+       "story/01-riva.jpg",
+       "La riva: arriva la barca"
+      ],
+      [
+       "story/02-isole.jpg",
+       "Ogni isola è una sura"
+      ],
+      [
+       "story/tutto.jpg",
+       "Tutta la storia in un foglio"
+      ]
+     ],
+     "c": "La barca è la basmala. Va da un'isola all'altra e si ferma all'inizio di ogni sura. È la piccola barca verde che si vede già nel mare dell'intro.",
+     "w": "La lezione 4 usa fortezza e torri. Qui cambiano oggetto e luogo: barca, isole e acqua.",
+     "o": [
+      "Sì, mi piace",
+      "L'idea sì, ma cambia qualcosa (lo scrivo)",
+      "No, cerchiamo un'altra idea"
+     ],
+     "r": 0
+    },
+    {
+     "id": "tawba",
+     "t": "at-Tawba raggiunta a piedi va bene?",
+     "p": [
+      [
+       "story/03-tawba.jpg",
+       "Una strada di pietra, senza barca"
+      ],
+      [
+       "story/04-husary.jpg",
+       "al-Husary recita il primo versetto"
+      ]
+     ],
+     "c": "A quest'isola si arriva camminando su una strada di pietra. Poi si entra nel padiglione e al-Husary recita tutto il versetto 1.",
+     "w": "L'isola è bella e luminosa come le altre: non deve sembrare che le manchi qualcosa.",
+     "o": [
+      "Sì, va bene",
+      "Cambia qualcosa (lo scrivo)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "middle",
+     "t": "Si capisce la scelta a metà della sura?",
+     "p": [
+      [
+       "story/05-meta.jpg",
+       "Barca o ponticello"
+      ]
+     ],
+     "c": "L'isola lunga è una sola sura. All'inizio, a destra, arriva la barca. A metà si può scendere dalla barca o passare dal ponticello: tutti e due vanno bene.",
+     "w": "È la regola del libro (p. 55): a metà della sura sei libero di dire la basmala o no. La voce ricorda anche che l'isti'adha serve sempre.",
+     "o": [
+      "Sì, si capisce",
+      "Troppo complicato"
+     ],
+     "r": 0
+    },
+    {
+     "id": "notice",
+     "t": "I due casi particolari sono chiari?",
+     "p": [
+      [
+       "story/06-meglio-senza.jpg",
+       "Meglio senza: la barca resta lontana"
+      ],
+      [
+       "story/07-pronome.jpg",
+       "Qui può servire: la barca arriva"
+      ]
+     ],
+     "c": "Se il versetto parla dello shaytan, del Fuoco o dei miscredenti, è meglio non dire la basmala: la barca aspetta lontano. Se comincia con «a Lui» e parla di Allah, la barca arriva.",
+     "w": "I due esempi sono del libro (p. 56). «Meglio senza» non vuol dire vietato, quindi qui non uso il rosso.",
+     "o": [
+      "Sì, sono chiari",
+      "Cambia qualcosa (lo scrivo)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "reason",
+     "t": "Aggiungo il perché del pronome?",
+     "p": [],
+     "c": "Il libro dà la regola ma non spiega il motivo. Potrei aggiungere una frase: dopo l'isti'adha, che finisce nominando lo shaytan, «a Lui» potrebbe sembrare riferito a chi è nominato prima.",
+     "w": "Aiuta a capire, ma non è in questo capitolo del libro. È una spiegazione diffusa che conosco, senza una fonte controllata qui: meglio farla vedere a un maestro.",
+     "o": [
+      "No, resta solo quello che dice il libro",
+      "Sì, aggiungi la frase"
+     ],
+     "r": 0
+    },
+    {
+     "id": "ways",
+     "t": "I modi tra due sure sono chiari?",
+     "p": [
+      [
+       "story/08-quattro-modi.jpg",
+       "I quattro modi"
+      ],
+      [
+       "story/08-modo-2.jpg",
+       "Il secondo modo da vicino"
+      ]
+     ],
+     "c": "A destra c'è la fine di al-Ikhlas, a sinistra l'inizio di al-Falaq, in mezzo la barca. Passerella su: la voce si ferma. Passerella giù: la luce continua.",
+     "w": "È lo stesso segno dei ponti della lezione 4, più piccolo: chi l'ha vista lo riconosce subito.",
+     "o": [
+      "Sì, sono chiari",
+      "L'idea sì, ma più semplice",
+      "No, cerchiamo un altro segno"
+     ],
+     "r": 0
+    },
+    {
+     "id": "forbidden",
+     "t": "Il modo vietato si capisce anche senza audio?",
+     "p": [
+      [
+       "story/09-vietato.jpg",
+       "La basmala sembra parte della sura finita"
+      ]
+     ],
+     "c": "La barca è unita solo al molo della sura finita. Una linea rossa le mette insieme, come se la basmala fosse sua. Poi tutto torna giusto.",
+     "w": "È l'immagine da ricordare, e il motivo è quello del libro (p. 61). È l'unico rosso della lezione.",
+     "o": [
+      "Sì, si capisce",
+      "Non abbastanza (scrivo che cosa manca)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "recit",
+     "t": "Che cosa recita al-Husary?",
+     "p": [],
+     "c": "at-Tawba 1 intera, «إِلَيۡهِ يُرَدُّ عِلۡمُ ٱلسَّاعَةِ» e il primo modo tra due sure: fine di al-Ikhlas, basmala, inizio di al-Falaq, con una pausa dopo ogni parte.",
+     "w": "Ho le sue registrazioni solo con le pause. Il secondo e il terzo modo si vedono con la luce, senza recitazione finta.",
+     "o": [
+      "Va bene così",
+      "Ti mando io una registrazione",
+      "Meno recitazione (scrivo quale togliere)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "ok",
+     "end": true,
+     "t": "Posso registrare la voce e fare il video intero?",
+     "c": "Uso la voce nuova del canale: Orus con gemini-3.8-flash-tts.",
+     "o": [
+      "Sì, vai",
+      "No, prima cambia quello che ho scritto"
+     ],
+     "r": 0
+    }
+   ]
+  }
+ ]
+}

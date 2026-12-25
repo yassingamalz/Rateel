@@ -41,6 +41,8 @@ Painted: `tools/u0l5bg.list`, `tools/u0l5.list`. Voice: the rule of 2026-12-25 (
 - **2026-12-25, voice:** Orus, `gemini-3.8-flash-tts`, 1 request, 228 s, 18 pieces cut right, 91-100% the same as the text; those under 95% heard again alone: right (whisper writes «المقضية» for «المنقضية» and does not write «سؤال», «أما» on the whole take). `voicecheck.py`: level -19 to -23 dB, pitch 116-163 Hz (s06 to b0 lower, the summary higher). `stops.py`: one LOOK, «خَطَأً», said as in waqf («khata'aa»): right.
 - **2026-12-25, video:** `lesson.py`, 5:39. One way without cuts: shore, islands, at-Tawba on foot, through its door into the pavilion, open sea, the long island (seen far away, it comes near), open sea, dawn with the quays, the boat goes towards the light. `tr.py`: no jump in the 8 camera moves. `under.py`: ok, worst 20.5 dB. `check_gaps.py`: only titles 10-12 px from its margin of 16 px and the box of the quay that also holds the cypress.
 
+- **Checks on the finished file:** 8479 frames at 25 fps, 339.2 s; -17.4 LUFS, peak -1.8 dBFS, no hole in the sound; `hear.py` (the six recitations cut out of the video): every word right, silence before and after; one frame a second looked at. `out/U0.L5-al-basmala.mp4` with the emblem, 48.5 MB. Questions page, round `video`. **STOP: waits for the owner.** Then covers and `youtube.md`.
+
 ## Difficult words explained (rule of the owner, 2026-12-25, first lesson with it)
 Heard right after the sentence, and written small (word in gold, meaning in cream). The meanings are plain language, not from the chapter: **to be seen by a teacher.**
 | Word | Meaning said | Step |
