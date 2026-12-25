@@ -488,4 +488,6 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] **Study: name and look of the YouTube channel closer to the app** (owner, 2026-12-24: to keep in mind, not now): new name, handle, picture, banner and style near «رَتِّلْ»; weigh what the channel already has (about 3,290 subscribers, 145 videos, mostly recitations). Until then everything stays as it is.
 - [ ] **Lessons recorded with the old voice and not published** (U0.L3 private on YouTube, U5.L1 to U5.L7): record again with the voice of 2026-12-25 (the owner's yes came on 2026-12-25); then `align.json`, movements and checks again (U0.L3 also on Drive and YouTube; there the words of the answers also touch their containers: `lessons/tools/quizfit.py`).
 - [x] **U0.L5, quizzes** (2026-12-25, done the same day): the words of quiz 3 touch the lower border of their container (`quizfit.py`), the other two are near it; put right and upload again if the owner says so.
-- [ ] **U0.L5, meanings of the 12 difficult words** (list in its `NOTES.md`): to be seen by a teacher before the video is made public.
+- [ ] **U0.L5, meanings of the 12 difficult words** (list in its `NOTES.md`): to be seen by a teacher. The video is public since 2026-12-25 (owner's yes); no teacher's check is recorded.
+- [x] YouTube, U0.L5: public since 2026-12-25 (https://youtu.be/ELstSqLvV7w, `lessons/youtube.json`), first comment written.
+- [ ] YouTube, U0.L5: the owner pins the first comment by hand.

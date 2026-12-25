@@ -62,3 +62,4 @@ Heard right after the sentence, and written small (word in gold, meaning in crea
 | المنقضية | التي انتهت | b2 |
 | الوصل | أن تتابع القراءة بلا وقف | b2 |
 | يوهم | يجعل السامع يظن ذلك خطأ | b4 |
+- **2026-12-25: confirmed by the owner and public on YouTube** (https://youtu.be/ELstSqLvV7w), first comment written.

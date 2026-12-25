@@ -10,7 +10,9 @@ U0.L1 **pubblico** dal 24 dicembre 2026: https://youtu.be/yTarQ09wE0E. U0.L2 **p
 
 U0.L3 su YouTube ma **privato** dal 24 dicembre 2026: https://youtu.be/bAHujsZN0Us. Si pubblica quando lo dice il proprietario.
 
-Anche **privati**, dal 25 dicembre 2026: U0.L4 https://youtu.be/Y3ofxomPsKg e U0.L5 https://youtu.be/ELstSqLvV7w.
+Anche **privato**, dal 25 dicembre 2026: U0.L4 https://youtu.be/Y3ofxomPsKg.
+
+U0.L5 **pubblico** dal 25 dicembre 2026: https://youtu.be/ELstSqLvV7w. Primo commento inserito, da fissare a mano.
 
 Ordine di lavoro: lezioni 01-05, poi l'unità 5 (26-37), poi 06 e tutte le altre. Su YouTube la playlist segue sempre la colonna N. Canale: [سراج الأحاديث](https://www.youtube.com/@siraajalahadith).
 

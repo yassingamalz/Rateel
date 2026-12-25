@@ -714,3 +714,4 @@ Newest entries at the bottom. Status: ✅ decided by the owner · 🟡 proposed,
 | 2026-12-25 | U0.L5: after the rustle is taken out, cover, private on YouTube (https://youtu.be/ELstSqLvV7w) and on Drive (owner). Cover C (boat towards the island) chosen by Claude among three | ✅ (owner); cover 🟡 (Claude) |
 | 2026-12-25 | U0.L5: the words of the quizzes put inside their containers, private video on YouTube replaced (https://youtu.be/ELstSqLvV7w) | ✅ (owner) |
 | 2026-12-25 | U0.L5: cover C confirmed; the three questions moved far from their explanation also in this lesson (answers on its page); then its branch goes into `lessons` | ✅ (owner) |
+| 2026-12-25 | **U0.L5 confirmed and published on YouTube** (owner's yes): public, https://youtu.be/ELstSqLvV7w; first comment written by the session, to be pinned by hand. U0.L3 and U0.L4 stay private | ✅ (owner) |
