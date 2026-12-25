@@ -18,7 +18,7 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 | Something alive | on every island a small movement, on the word that is said | 24 Dec, intro |
 | Logo | the real one of the app (`app_flutter/assets/ui/splash/emblem.webp`) | 24 Dec, intro |
 | Things that change | they really flow into the new thing (`U0.L0-intro/morph.py`); never vanish and come back | 24 Dec, intro |
-| Voice | Orus of `gemini-2.5-pro-preview-tts` for everything: "piu' autentica, con un po' di rumore"; one timbre in a lesson; what is heard and what is shown go together | 24 Dec |
+| Voice | **Orus of `gemini-3.8-flash-tts`, the style in its own field, for the whole channel** (chosen by the owner among three samples; it takes the place of `gemini-2.5-pro-preview-tts` of 24 Dec); one timbre in a lesson; what is heard and what is shown go together | 25 Dec |
 | **Recitation** | **only the words that are needed**, beginning at the very first letter of the first word shown, never inside a word; words that come before are not added only to reach the beginning of the aya (intro: only «وَرَتِّلِ ٱلۡقُرۡءَانَ تَرۡتِيلًا»); 1-2 s of quiet nature before it | 24 Dec, intro |
 | Recitation, end | goes on to a real pause of the reciter; the words on screen do not change (exception decided for 18:2 in U5.L5) | 23 Dec |
 | Sounds | few bells and soft; birds are heard; nature first | 24 Dec, intro |
@@ -48,10 +48,15 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 - Transcribe the cut as it will be heard, with its fade and a little silence before: a dry cut makes whisper add a letter («لأن»). It cannot write the meem of an iqlab («بُورِكَ» after «أَنۢ»): there the ear decides (U5.L2).
 
 ## 3. Voice (Google)
-- `tools/tts_whole.py script.json --model=gemini-2.5-pro-preview-tts --parts=2`: whole lesson in 2 requests. Limit: **50 requests a day for the whole key**, open again at 08:00 UTC; every session draws from the same 50, so the coordinator gives the turns.
+- **Rule of the owner, 2026-12-25, for the whole channel:** Orus, `gemini-3.8-flash-tts`, called at `v1beta/interactions` with the style in `annotations` (`speech_metadata`): «calm, warm teacher of the Quran; clear, reverent, medium-slow pace», word for word the same in every lesson. In `text` only the words to say, `<long pause>` alone on a line between the pieces. All of it is in `tools/tts_whole.py` (the default) and `tts.py`.
+- `tools/tts_whole.py script.json`: the whole lesson in 1 request (U0.L4: 18 pieces, 176 s, 27 seconds of waiting; every piece cut right, the pauses are 0.8-1.2 s). Cleaning of the whole take before the cut: `afftdn=nr=8:nf=-45`, then `loudnorm=I=-17:TP=-1.5`.
+- The old note "3.8 reads the instruction aloud" came from the style written inside the text: never put it there.
+- Its daily limit is not known: at an error 429 stop and tell the owner which limit the message names. (2.5 pro had 50 requests a day for the whole key, open again at 08:00 UTC.)
+- The three public videos (U0.L0, U0.L1, U0.L2) keep their voice. Lessons recorded but not published are recorded again **after the owner's yes to the first whole lesson** (U0.L4): new voice = new times, so `align.json`, the movements tied to the words and all the checks again.
+- `voicecheck.py` of U0.L4: pitch, level, brightness and speed of every piece, to see that the voice stays the same; `voicecheck.py hear s05` hears one piece alone (whisper on the whole take skipped «سؤال» and «وهي», which are there).
 - There is also a monthly cap on the money, which only the owner can raise. The message 429 says which of the two it is.
 - 3.1 flash: sometimes refuses an ordinary lesson (SAFETY), and its د is heard as ض. Not used.
-- After every voice: each piece transcribed alone and compared with the text; light cleaning, the same for all (`afftdn=nr=8:nf=-45`).
+- After every voice: each piece transcribed alone and compared with the text; light cleaning, the same for all (see above).
 - Whisper writes sometimes «ض» in «إدغام» also with the pro voice, and changes its answer with the length of the audio: a weak sign, not enough to refuse a voice; the ear of the owner decides (U5.L5).
 - `faster_whisper` wants the sound as an array (decoded with ffmpeg), not the path of the file.
 - `align.py` can skip words that are repeated: compare the number of words with the text; transcribing that piece alone finds them (U5.L1).
