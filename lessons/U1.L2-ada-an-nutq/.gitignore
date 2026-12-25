@@ -7,3 +7,4 @@ whole/
 w/
 sheet.jpg
 __pycache__/
+raw/*.wav
