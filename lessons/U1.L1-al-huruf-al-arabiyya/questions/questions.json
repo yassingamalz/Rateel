@@ -1,0 +1,212 @@
+{
+ "title": "Lezione 6: le tue scelte",
+ "rounds": [
+  {
+   "id": "story",
+   "name": "Storia e luoghi",
+   "intro": "Tutti i luoghi e gli oggetti qui sotto sono dipinti da ChatGPT per questa lezione. Il codice ha messo solo scritte, luci, linee, luna e stelle; lo shaykh è quello di sempre. Tocca una risposta per ogni domanda: si salva da sola. Tocca una foto per vederla grande.",
+   "q": [
+    {
+     "id": "storia",
+     "t": "Ti piace la storia della penna e della goccia d'oro?",
+     "p": [
+      [
+       "story/tutto.jpg",
+       "La storia intera, gli elementi e un fotogramma dell'intro (primo riquadro)"
+      ]
+     ],
+     "c": "Una canna del fiume diventa penna. La sua goccia d'oro dà i punti alle lettere. Poi si va nella bottega, sul foglio, alla vasca, da al-Husary, sulla strada che si divide, e si torna al fiume all'alba.",
+     "w": "Chi guarda senza audio deve capire la regola. L'immagine da ricordare è lo scaffale con le 29 lettere: la hamza è la prima, «لا» è la penultima.",
+     "o": [
+      "Sì, va bene così",
+      "Sì, ma con le modifiche che scrivo nella nota",
+      "No, cerchiamo un'altra storia"
+     ],
+     "r": 0
+    },
+    {
+     "id": "punti",
+     "t": "I punti delle lettere si capiscono così?",
+     "p": [
+      [
+       "story/3-goccia.jpg",
+       "La goccia cade sulla lettera ancora senza punti"
+      ],
+      [
+       "story/4-scaffale.jpg",
+       "Le 29 lettere al loro posto"
+      ]
+     ],
+     "c": "All'inizio tre forme sono uguali. La goccia mette un punto sotto (ب), due sopra (ت), tre sopra (ث). Poi tutte le lettere vanno sullo scaffale, con le famiglie simili vicine.",
+     "w": "Il libro dice che l'imam Nasr ibn Asim le ha ordinate per somiglianza e ha messo i punti per distinguerle. Lui non viene disegnato: si vedono solo la penna e il suo nome.",
+     "o": [
+      "Sì, chiaro",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "numeri",
+     "t": "Il libro dice 29 lettere pronunciate e 28 scritte. Spieghiamo il perché?",
+     "p": [
+      [
+       "story/2-due-numeri.jpg",
+       "I due conteggi"
+      ],
+      [
+       "story/5-due-alif.jpg",
+       "La hamza e l'alif"
+      ]
+     ],
+     "c": "Il libro dà i due numeri ma non dice il motivo. Di solito si spiega così: nella scrittura la hamza e l'alif contano come una lettera sola.",
+     "w": "Se lo diciamo, aggiungiamo una cosa che nel capitolo non c'è. Il video fa comunque vedere subito dopo che hamza e alif sono due lettere diverse.",
+     "o": [
+      "No, restiamo al libro",
+      "Sì, aggiungiamo una frase breve"
+     ],
+     "r": 0
+    },
+    {
+     "id": "alif",
+     "t": "L'alif si capisce così?",
+     "p": [
+      [
+       "story/5-due-alif.jpg",
+       "Prima: due lettere diverse"
+      ],
+      [
+       "story/6-alif-ferma.jpg",
+       "Poi: la ب con la fatha, e solo dopo nasce l'alif"
+      ]
+     ],
+     "c": "«لا» è il nome con cui il libro indica l'alif. Per non far credere che l'alif sia «لا» intera, subito dopo la mostro accanto a un'altra lettera: بَ, poi بَا, con solo l'alif in oro.",
+     "w": "È il punto dove è più facile capire male. Me lo ha segnalato anche ChatGPT.",
+     "o": [
+      "Sì, con tutti e due i passaggi",
+      "Solo «لا», come nel libro"
+     ],
+     "r": 0
+    },
+    {
+     "id": "stati",
+     "t": "La vasca per lettera ferma, con vocale e con shadda va bene?",
+     "p": [
+      [
+       "story/7-stati.jpg",
+       "Acqua ferma = lettera ferma; acqua che si muove = vocale"
+      ],
+      [
+       "story/8-shadda.jpg",
+       "Due ب, la prima ferma e la seconda con vocale, diventano una"
+      ]
+     ],
+     "c": "Sotto la lettera ferma l'acqua è immobile. Sotto le lettere con vocale si muove. Per la shadda le due lettere si uniscono davvero in una.",
+     "w": "Le lettere non affondano e non saltano: così nessuna vocale sembra un errore.",
+     "o": [
+      "Sì, va bene",
+      "Preferisco un'altra immagine: la scrivo nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "abjad",
+     "t": "Quanto spazio diamo all'ordine abjad?",
+     "p": [
+      [
+       "story/10-strada-comune.jpg",
+       "Le quattro parole comuni"
+      ],
+      [
+       "story/11-bivio.jpg",
+       "Poi l'ordine d'Oriente e quello d'Occidente"
+      ]
+     ],
+     "c": "Dodici parole: quattro comuni, poi quattro per l'Oriente e quattro per l'Occidente. Le due strade hanno la stessa luce, perché nessuna è sbagliata. I nomi di al-Shatibi e Ibn al-Jazari arrivano sulla strada d'Occidente.",
+     "w": "È nel libro, ma è la parte più lunga da ascoltare per chi comincia.",
+     "o": [
+      "Tutto, come nel libro",
+      "Più breve: le quattro parole comuni e solo i nomi dei due ordini"
+     ],
+     "r": 0
+    },
+    {
+     "id": "quiz",
+     "t": "I quiz vanno bene, in questi posti?",
+     "p": [
+      [
+       "story/12-quiz-1.jpg",
+       "Quiz 1, dopo hamza, vocali, shadda e recitazione"
+      ],
+      [
+       "story/13-quiz-2.jpg",
+       "Quiz 2, dopo tutta la strada dell'abjad"
+      ],
+      [
+       "story/14-quiz-3.jpg",
+       "Quiz 3, subito dopo il quiz 2"
+      ]
+     ],
+     "c": "All'inizio c'è una domanda aperta, senza risposta: «Quante sono?». Quiz 1, sulla regola: quante sono le lettere pronunciate? Quiz 2, da guardare: in quale di tre parole nuove c'è l'alif? Quiz 3, da ascoltare: al-Husary recita il primo versetto di al-Ikhlas, quale lettera hai sentito doppia?",
+     "w": "Nessuna domanda arriva subito dopo la sua spiegazione. Una è sulla regola, due su casi nuovi. La risposta giusta sta ogni volta in un posto diverso.",
+     "o": [
+      "Sì, tutti e tre così",
+      "Solo due: tolgo il quiz 1",
+      "Da cambiare: scrivo nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "husary",
+     "t": "Va bene an-Nas 1 come esempio recitato?",
+     "p": [
+      [
+       "story/9-husary.jpg",
+       "قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ"
+      ]
+     ],
+     "c": "Al-Husary recita il versetto intero. Mentre recita si accendono la hamza, le due lettere con shadda (ب e ن) e l'alif.",
+     "w": "È un versetto breve e contiene tutta la lezione: lettera ferma, le tre vocali, la hamza, la shadda e l'alif.",
+     "o": [
+      "Sì",
+      "Ne preferisco un altro: lo scrivo nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "luoghi",
+     "t": "I luoghi dipinti sono giusti accanto all'intro?",
+     "p": [
+      [
+       "story/1-fiume.jpg",
+       "Fiume di notte"
+      ],
+      [
+       "story/4-scaffale.jpg",
+       "Bottega del calligrafo"
+      ],
+      [
+       "story/15-alba.jpg",
+       "Fiume all'alba"
+      ]
+     ],
+     "c": "Otto sfondi nuovi: fiume, canne, bottega, foglio, vasca, veranda, strada, alba.",
+     "w": "Se un luogo non ti convince, lo rifaccio adesso, prima del video.",
+     "o": [
+      "Sì, tutti",
+      "Da rifare quello che scrivo nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "ok",
+     "end": true,
+     "t": "La storia è confermata? Posso registrare la voce e fare il video intero?",
+     "o": [
+      "Sì, procedi",
+      "No, prima cambia quello che ho scritto"
+     ]
+    }
+   ]
+  }
+ ]
+}

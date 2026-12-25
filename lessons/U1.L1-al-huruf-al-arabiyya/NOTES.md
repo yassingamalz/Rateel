@@ -13,12 +13,12 @@ Source: the book, chapter 4, pp. 63-68 (`curriculum/sources/04-al-huruf-al-arabi
 | s02 | p. 64 | spoken 29, written 28: the two numbers |
 | s03-s04 | p. 65 | bare shapes that are alike stand side by side; the drop falls, dots, each becomes itself; the 29 tablets go to their shelves (7 + 8 + 7 + 7), families never divided |
 | s05 | p. 66 | the first tablet and the last but one come out of the case onto the sheet: hamza, madd alif |
-| s06 | p. 66 | the pen writes لَ, the fatha lights, only then the alif rises from it and stays still |
-| s08 | p. 67 | basin: meem on the water. Still = still water; fatha = the rings open; damma = the rings gather; kasra = the letter goes down |
+| s06 | p. 66 | the pen writes لَ, shown again on another letter: بَ, then بَا, only the alif in gold |
+| s08 | p. 67 | basin: meem on the water. Still = still water; fatha, damma, kasra too: the water moves, the letters stay equal and still in their place |
 | s09 | p. 67 | two ba on the water, the first still, the second moving; they become one, the splash leaves the crown of the shadda (sign of U5.L1) |
-| s10 | | al-Husary, 114:1 whole: قُ damma, لۡ still, أَ hamza, بِ kasra, بِّ doubled, ا madd alif: the whole lesson in one aya |
+| s10 | | al-Husary, 114:1 whole: قُ damma, لۡ still, أَ hamza, بِ kasra, بِّ and نّ doubled, ا madd alif: the whole lesson in one aya |
 | Q1 | | rule: how many are the spoken letters? |
-| s12-s13 | p. 68 | road: four lamps in common (أبجد هوز حطي كلمن), then it divides: East, West; the light of al-Shatibi and Ibn al-Jazari goes on the western one |
+| s12-s13 | p. 68 | road: four lamps in common (أبجد هوز حطي كلمن), then it divides: East, West; both with the same light; the names of al-Shatibi and Ibn al-Jazari on the western one |
 | Q2 | | new case, to look at: in which word is the madd alif? أَحَدٌ / قَالَ / يَلِدۡ |
 | Q3 | | new case, to listen to: al-Husary, 112:1: which doubled letter did you hear? ق / ل / د |
 | s15 | | drop, first and last-but-one tablet, meem on the water, crown → sentences; emblem; dawn |
@@ -26,3 +26,14 @@ Source: the book, chapter 4, pp. 63-68 (`curriculum/sources/04-al-huruf-al-arabi
 Where the questions stand: Q1 after hamza, states, shadda and the recitation; Q2 and Q3 after the whole part of the road, each on words never seen in the lesson.
 
 False meanings to avoid: 28 is not "a letter is missing": the book gives the two numbers without a reason, so no reason is said; the alif never takes a vowel and never moves; East and West are two orders, neither is wrong (no coral); the kasra is not "sinking" as a fault; nobody is drawn for Nasr ibn Asim: only the pen.
+
+## Asked to ChatGPT (2026-12-25), taken into the story
+- Two separate counts, not «the number was completed» after the dots (it would say that a dot makes a letter); one, two, three dots.
+- «لا» is only the name of the madd alif: the alif is shown again on ب, and never coloured inside «لا».
+- Vowels are not kinds of movement: no letter sinks or jumps, the water alone moves. The doubled noon of ٱلنَّاسِ is named too.
+- Both roads lit alike. The right answers stand in different places (third, second, first). End on بَا.
+- Not taken: the ear with 29 pulses (long, and a sound without a letter).
+
+## State
+- **2026-12-25:** 8 places and 4 sheets of objects painted at the first try (`tools/u1l1bg.list`, `tools/u1l1.list`, `engine/img/l6*`); parts and places in `scenes.py`; `story.py` = real frames, `sheet.py` = `story/tutto.jpg`. Voice text in `mkscript.py`, not recorded. Recitation downloaded (114:1, 112:1), not checked yet.
+- Waits for the owner: questions page, round `story`.
