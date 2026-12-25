@@ -2,7 +2,7 @@
 
 Aggiornata il 25 dicembre 2026. Una riga per ogni video, nell'ordine del corso. **✅ fatto** = confermato e caricato su Drive, con il link.
 
-Ogni video ha anche copertina e testi per YouTube (`cover.jpg` e `youtube.md` nella sua cartella, copia su Drive). Pronti: da U0.L0 a U0.L5, da U1.L1 a U1.L3.
+Ogni video ha anche copertina e testi per YouTube (`cover.jpg` e `youtube.md` nella sua cartella, copia su Drive). Pronti: da U0.L0 a U0.L5, da U1.L1 a U1.L3, U2.L1.
 
 **Su YouTube:** U0.L0 **pubblico** con la voce nuova dal 25 dicembre 2026: https://youtu.be/7ppYjIcO1HI (quello del 24 dicembre è stato cancellato su richiesta del proprietario), primo commento inserito, da fissare a mano (playlist pubblica «رَتِّلْ: تعلّم التجويد من الصفر»: https://www.youtube.com/playlist?list=PLG4WgSg4-qLo). Passi fatti: `youtube.json`.
 
@@ -17,6 +17,8 @@ U1.L1 (N. 06) **pubblico** dal 25 dicembre 2026: https://youtu.be/uzBqdXebl_o. P
 U1.L2 (N. 07) **programmato**: privato su YouTube, diventa pubblico da solo lunedì 28 dicembre 2026 alle 17:00 (ora italiana): https://youtu.be/bBF-wg-2SmY. Dopo l'uscita: primo commento con `youtube.py comment U1.L2-ada-an-nutq`, da fissare a mano.
 
 U1.L3 (N. 08) **programmato**: privato su YouTube, diventa pubblico da solo giovedì 31 dicembre 2026 alle 17:00 (ora italiana): https://youtu.be/FCGZ_EKQ8aA. Copertina B e giorno confermati dal proprietario il 25 dicembre 2026. Dopo l'uscita: primo commento con `youtube.py comment U1.L3-huduth-as-sawt`, da fissare a mano.
+
+U2.L1 (N. 09): su Drive, **non ancora su YouTube**. Copertina A confermata dal proprietario il 25 dicembre 2026; manca il suo ok su giorno e ora (proposta: lunedì 4 gennaio 2027, 17:00 ora italiana = 16:00 UTC).
 
 Ordine di lavoro: lezioni 01-05, poi l'unità 5 (26-37), poi 06 e tutte le altre. Su YouTube la playlist segue sempre la colonna N. Canale: [سراج الأحاديث](https://www.youtube.com/@siraajalahadith).
 
@@ -38,7 +40,7 @@ Stati: ⬜ da fare · 🖼️ immagini da approvare · 🎬 in lavorazione · �
 | 07 | U1.L2 | أَعْضَاءُ النُّطْقِ | ✅ fatto (5:42) | ✅ 25 dicembre 2026 | [Drive](https://drive.google.com/drive/folders/1IijWiPiOVFjB6HhlcFGPtFPvXLm8RY5Y) |
 | 08 | U1.L3 | كَيْفِيَّةُ حُدُوثِ الصَّوْتِ وَالْحَرْفِ | ✅ fatto (5:35) | ✅ 25 dicembre 2026 | [Drive](https://drive.google.com/drive/folders/1uKYh52YhGfSI43wXnja97YYHlGggy3K4) |
 | | **U2** | **مَخَارِجُ الْحُرُوفِ** | ⬜ ingresso con le isolette |  | |
-| 09 | U2.L1 | الْمَخَارِجُ الْعَامَّةُ الْخَمْسَةُ | 👍 confermato, da caricare (5:37) | ✅ 25 dicembre 2026 | |
+| 09 | U2.L1 | الْمَخَارِجُ الْعَامَّةُ الْخَمْسَةُ | ✅ fatto (5:37) | ✅ 25 dicembre 2026 | [Drive](https://drive.google.com/drive/folders/1xVD5BQfYGs0n1Af-mslxUADWsdcgOlZB) |
 | 10 | U2.L2 | مَخْرَجُ الْجَوْفِ | ⬜ da fare |  | |
 | 11 | U2.L3 | مَخَارِجُ الْحَلْقِ | ⬜ da fare |  | |
 | 12 | U2.L4 | مَخَارِجُ اللِّسَانِ | ⬜ da fare |  | |
