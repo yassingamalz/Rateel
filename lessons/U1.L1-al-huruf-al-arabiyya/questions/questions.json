@@ -3,30 +3,9 @@
  "rounds": [
   {
    "id": "copertina",
-   "name": "Video finito e copertina",
-   "intro": "Il video intero e le tre copertine sono nella chat. Dopo il tuo ok carico tutto su Drive e su YouTube come PRIVATO.",
+   "name": "Video finito",
+   "intro": "Copertina scelta: la grande tavoletta con le parole grandi (G1). La versione su due righe (G2) va su Drive come alternativa. Il video intero è nella chat.",
    "q": [
-    {
-     "id": "cover",
-     "t": "La grande tavoletta: quale delle due?",
-     "p": [
-      [
-       "questions/pic/cover-b1.jpg",
-       "B1: la stessa frase, circa un quarto più grande"
-      ],
-      [
-       "questions/pic/cover-b2.jpg",
-       "B2: solo il titolo, su due righe"
-      ]
-     ],
-     "c": "Hai scelto la grande tavoletta. Emblema e parole sono più grandi in tutte e due.",
-     "w": "La B1 si può usare per ogni lezione, anche con titoli lunghi. La B2 è più forte, ma va bene solo quando il titolo ha due parole corte.",
-     "o": [
-      "B1: frase e titolo",
-      "B2: solo il titolo, enorme"
-     ],
-     "r": 0
-    },
     {
      "id": "ingresso",
      "t": "L'ingresso con la luna nell'acqua va bene?",
