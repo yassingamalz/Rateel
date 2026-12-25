@@ -84,7 +84,16 @@ gemini-3.8-flash-tts; `tts_whole.py` takes it away, `tts.py` does not. It was in
 Rule for every Short: `debur.py` right after `tts.py`; `burst.py` on the pieces AND on the finished film (`fatiha.py film` now stops on it).
 Transcription does not notice it. Also taken out: the `drop` touches (water sound); the old recording of al-Husary is lightly cleaned above 9 kHz.
 
+## A, B, C as videos (2026-12-25), sound of A judged clean by the owner
+The owner's message was partly garbled («chi dovrebbe ricordarsi… fai delle cose un po' reale»); read as: nobody will sit and count shaddas.
+**Rule: every Short ends with something real the viewer can do at once**, not with homework.
+- A (25.6 s): new ending «in your next prayer, pay attention to it», the word in the niche. The question on the count is gone.
+- B (24.6 s, `lingua.py`): the mirror; behind the teeth = ز (shown as a letter only, never the wrong word), between the teeth = ذ; «try in front of the mirror».
+- C (23.4 s, `tawba.py`): «you got to at-Tawba in your khatma»; three seconds; no; every other sura with the basmala (al-Husary 1:1).
+  9:1 is not recited: it lasts 18 s without a pause and may not be cut.
+Same engine (`fatiha.py`), texts `text.js` + `text2.js`; run `debur.py` after a new voice. Teacher: the ز / ذ drawing and sentence, the meaning of the shadda.
+
 ## Next
-- [ ] Owner's yes on A; then B (tongue) and C (at-Tawba) with the same engine; then the answer to «how many shaddas».
+- [ ] Owner's yes on A (new ending), B, C.
 - [ ] After the yes: upload private and scheduled, related video by hand in Studio, description, banner; the picture by hand. TikTok: the owner uploads.
 - [ ] Rights on the recordings of al-Husary: not checked, for the lessons too.
