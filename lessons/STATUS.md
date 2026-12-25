@@ -10,7 +10,7 @@ U0.L1 **pubblico** dal 24 dicembre 2026: https://youtu.be/yTarQ09wE0E. U0.L2 **p
 
 U0.L3 su YouTube ma **privato** dal 24 dicembre 2026: https://youtu.be/bAHujsZN0Us. Si pubblica quando lo dice il proprietario.
 
-Anche **privati**, dal 25 dicembre 2026: U0.L4 https://youtu.be/Y3ofxomPsKg e U0.L5 https://youtu.be/oM1s18JYsqI.
+Anche **privati**, dal 25 dicembre 2026: U0.L4 https://youtu.be/Y3ofxomPsKg e U0.L5 https://youtu.be/ELstSqLvV7w.
 
 Ordine di lavoro: lezioni 01-05, poi l'unità 5 (26-37), poi 06 e tutte le altre. Su YouTube la playlist segue sempre la colonna N. Canale: [سراج الأحاديث](https://www.youtube.com/@siraajalahadith).
 
@@ -24,7 +24,7 @@ Stati: ⬜ da fare · 🖼️ immagini da approvare · 🎬 in lavorazione · �
 | 02 | U0.L2 | مَا هُوَ عِلْمُ التَّجْوِيدِ؟ | ✅ fatto (4:39) | [video](https://drive.google.com/file/d/13IcL5798xCPvH7xm1xH_zXL6FTYhJ8Gu/view) |
 | 03 | U0.L3 | حُكْمُ التَّجْوِيدِ | ✅ fatto (5:14) | [video](https://drive.google.com/file/d/1zb2GbGwRGtKDMU3awCE7Gg6YQdfqWtk5/view) |
 | 04 | U0.L4 | التَّعَوُّذُ | ✅ fatto (4:47) | [video](https://drive.google.com/file/d/1JSUsTJGuvTQeGWLzhwicpRsFEeWHViRk/view) |
-| 05 | U0.L5 | الْبَسْمَلَةُ وَأَحْكَامُهَا بَيْنَ السُّورَتَيْنِ | ✅ fatto (5:39) | [video](https://drive.google.com/file/d/1B2-Ci59qQeSe9aaw9J7H3L9Eq51Us9Yl/view) |
+| 05 | U0.L5 | الْبَسْمَلَةُ وَأَحْكَامُهَا بَيْنَ السُّورَتَيْنِ | ✅ fatto (5:40) | [video](https://drive.google.com/file/d/1TpRFd_6oIquR7dc7QB_kECRCO7w3Qc55/view) |
 | | **U1** | **الْحُرُوفُ وَجِهَازُ النُّطْقِ** | ⬜ ingresso con le isolette | |
 | 06 | U1.L1 | الْحُرُوفُ الْعَرَبِيَّةُ | ⬜ da fare | |
 | 07 | U1.L2 | أَعْضَاءُ النُّطْقِ | ⬜ da fare | |
