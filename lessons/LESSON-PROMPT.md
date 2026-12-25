@@ -21,6 +21,6 @@ REGOLE: ogni lezione è diversa dalle altre, ma con gli stessi colori, segni e s
 Lavora sul branch video/<numero>-<nome> e fai push spesso; dopo ogni mio ok unisci il lavoro in lessons (ti autorizzo a fare push su questi due branch). Scrivi in LEARNED.md tutto quello che impariamo, così vale per le lezioni dopo.
 ```
 
-Lesson 7 has its own prompt: `U1.L2-ada-an-nutq/PROMPT.md`.
+Lessons 7 and 8 have their own prompt: `U1.L2-ada-an-nutq/PROMPT.md`, `U1.L3-huduth-as-sawt/PROMPT.md`. From lesson 7 on every video is scheduled on YouTube (`youtube.py schedule`, `LEARNED.md`), and each session ends by writing the prompt of the next lesson.
 
 Notes for the session: `video/…` because old branches named `lesson/U0.L2…`, `lesson/U0.L3…`, `10-1`, `10-2` exist and must not be touched. If the point "paths" of `START.md` is still open, do it first in the engine. The plainsight repository (for the Drive script) is added with `add_repo`, read only; without it or its variables, send the files in the chat and say so.

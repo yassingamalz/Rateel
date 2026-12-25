@@ -506,5 +506,7 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] **U0.L5, meanings of the 12 difficult words** (list in its `NOTES.md`): to be seen by a teacher. The video is public since 2026-12-25 (owner's yes); no teacher's check is recorded.
 - [x] YouTube, U0.L5: public since 2026-12-25 (https://youtu.be/ELstSqLvV7w, `lessons/youtube.json`), first comment written.
 - [ ] YouTube, U0.L5: the owner pins the first comment by hand.
-- [ ] **Scheduling on YouTube** (owner, 2026-12-25): from N. 07 on; `lessons/tools/youtube.py` must learn to set the publishing time, once the owner has chosen day and time.
+- [x] **Scheduling on YouTube** (owner, 2026-12-25): from N. 07 on; `youtube.py schedule` made and used the same day.
+- [ ] YouTube: the owner chooses the rhythm (days and hour); N. 07 is on Monday 2026-12-28 17:00 Italian time, chosen by the session.
+- [ ] YouTube, U1.L2: after 2026-12-28 17:00 write the first comment (`youtube.py comment U1.L2-ada-an-nutq`); the owner pins it by hand.
 - [ ] **U1.L2, doubts for a teacher of tajwid** (`lessons/U1.L2-ada-an-nutq/NOTES.md`): the still sheet of the mouth, the three parts of الحافة.

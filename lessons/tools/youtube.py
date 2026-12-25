@@ -6,6 +6,7 @@
   python -I lessons/tools/youtube.py upload U0.L0-intro VIDEO.mp4   # private video + cover + playlist
   python -I lessons/tools/youtube.py renew  U0.L3-... VIDEO.mp4     # a new version of a PRIVATE video: new link, takes its place in the playlist; the old one is kept, private
   python -I lessons/tools/youtube.py publish U0.L0-intro            # makes the uploaded video public
+  python -I lessons/tools/youtube.py schedule U1.L2-... 2026-12-28T16:00:00Z   # YouTube itself makes the uploaded private video public at that time (UTC); run again to move it
   python -I lessons/tools/youtube.py title   U0.L3-...              # puts the title of the sheet on the video already uploaded, nothing else
   python -I lessons/tools/youtube.py comment U0.L0-intro            # first comment of the sheet, once the video is public
 
@@ -193,6 +194,25 @@ def main():
                                                   # an update resets what it leaves out: without this the statistics get hidden
                                                   "publicStatsViewable": True}}), "publish")
         print(r.json()["status"]["privacyStatus"], f"https://youtu.be/{st[lesson]['video']}")
+    elif len(a) == 3 and a[0] == "schedule":
+        from datetime import datetime, timezone
+        st, lesson, when = load(), a[1].strip("/"), a[2]
+        if "video" not in st.get(lesson, {}):
+            sys.exit(f"{lesson}: not uploaded")
+        if not when.endswith("Z") or datetime.fromisoformat(when.replace("Z", "+00:00")) <= datetime.now(timezone.utc):
+            sys.exit("the time must be in the future and in UTC, like 2026-12-28T16:00:00Z")
+        h, v = login(), st[lesson]["video"]
+        now = ok(requests.get(f"{API}/videos", params={"part": "status", "id": v}, headers=h, timeout=30), "video").json()["items"][0]["status"]
+        if now["privacyStatus"] != "private":
+            sys.exit("the video is not private: it cannot be scheduled")
+        r = ok(requests.put(f"{API}/videos", params={"part": "status"}, headers=h, timeout=30, json={
+            "id": v, "status": {"privacyStatus": "private", "publishAt": when, "selfDeclaredMadeForKids": False,
+                                "containsSyntheticMedia": False, "embeddable": True, "publicStatsViewable": True}}), "schedule").json()["status"]
+        if not r.get("publishAt"):
+            sys.exit("YouTube did not keep the time: look in Studio")
+        st[lesson]["scheduled"] = r["publishAt"]
+        save(st)
+        print(r["privacyStatus"], "until", r["publishAt"], f"https://youtu.be/{v}")
     elif len(a) == 2 and a[0] == "comment":
         st, lesson = load(), a[1].strip("/")
         e = st.get(lesson, {})

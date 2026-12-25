@@ -74,3 +74,6 @@ Checks: `check.py` (jumps, tongue against palate and wall), `poses.py` (what tou
 341.8 s, 8545 frames, 48.4 MB (`../tools/mark.sh 10 297`). Checks on the finished file: `sync.py` (mouth and voice), `check.py`, `poses.py`, `check_gaps.py` every .5 s: 0; quizfit 0; camera moves: no jump; bursts 0; stops of the voice, both recitation cuts transcribed whole.
 Sounds: every place its own (night, wind, water, night, wind, water, birds, wind, birds + water), about 30 dB under the voice, `E.DUCK = 4`; one half second at 299.5 is 18.6 dB under.
 To hear: «فيخرج» at 97.9 s (before «من الخيشوم») is «فيهرج» for one of two models; the narrator's pitch rises from about 133 to 156 Hz between the first and the last third.
+
+## Done (2026-12-25)
+Approved by the owner («Fantastico. Approvato»). Cover A (mirror with the head), B and C kept as alternatives (`cover-src/`, `cover-head.py`). Drive: https://drive.google.com/drive/folders/1IijWiPiOVFjB6HhlcFGPtFPvXLm8RY5Y (video 48443159 bytes, same as here). YouTube: https://youtu.be/bBF-wg-2SmY, private until 2026-12-28 16:00 UTC, position 8, order of the playlist read again. Still to do: first comment after that time.

@@ -265,3 +265,9 @@ The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked:
 - A text that is born from another title (`L.MM`) breaks the render if that title has already gone: «empty plate». Let it be born from its own stars (`SEED`). `render.sh` ends with success even when parts have failed: look that `out/full.mp4` is new. Never repeat a check that broke with fewer moments: find why it broke.
 - A bed at the volumes of another lesson can be far too low (45 dB under the voice): the thinking time becomes silence. Aim at about 30 dB with `under.py`, and look for holes in the pauses.
 - **Entrance, second lesson of a unit** (owner, 2026-12-25): the light entered the small island and went back to the road, because between two roads it was drawn at its goal. A light that travels is one path with one parameter; follow its position frame by frame, not only in stills. What has been learned stays lit; one starts from there.
+
+## Scheduling and the last steps (U1.L2, 2026-12-25)
+- From lesson 7 on every video is scheduled (owner): `youtube.py upload`, then `youtube.py schedule <lesson> <UTC time>`. The video stays private and YouTube makes it public by itself; the same command moves the date. Italian time = UTC + 1 in winter, + 2 in summer.
+- The first comment can be written only when the video is public: the next session does it (`comment`). After `schedule` read back `publishAt` and the order of the playlist.
+- The cover, the texts and the video all go to Drive with `drive.py put`, then `copy_file` into the owner's folder: nothing passes through the chat.
+- Cover with a painted organ: the scene is painted with an EMPTY cream glass, and the head of the film is put into it by code (`U1.L2-ada-an-nutq/cover-head.py`): so the anatomy is the checked one, not one invented by the picture generator. Whole head, from nose to throat: too near, it is not understood.
