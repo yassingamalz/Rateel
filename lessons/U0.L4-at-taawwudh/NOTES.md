@@ -39,7 +39,7 @@ Painted: `tools/u0l4bg.list`, `tools/u0l4.list`.
 - A verse line in the water is born from five sparks (`SPARK`): coming from the title it flew over the middle tower.
 - **2026-12-25, video confirmed by the owner in chat** («tutto a posto»), but for a sound «like a television switched off» at the end of the voice: a burst of noise .15 s after the last word, already in Google's file. Taken out by `voice.py` (same length: pictures and `align.json` unchanged), video assembled again, `burst.py` on the final file: 0.
 - Quizzes: words on the border of their plates (`quizfit.py`: 9 LOOK). The owner leaves this lesson as it is; rules for the next ones in `LEARNED.md`, «Quizzes inside the video».
-- Drive «Rateel 04 - At-Taawwudh»: video (48,555,195 bytes, same as here) and texts. Not yet: the cover.
-- **Waiting for the owner:** round `cover` (cover A, B or C; where and which questions from now on). Then: `cover.jpg`, on Drive too, STATUS ✅. Not uploaded to YouTube (not asked).
+- Drive «Rateel 04 - At-Taawwudh»: video (48,555,195 bytes, same as here), cover and texts.
+- **Finished 2026-12-25.** Round `cover`: cover B (`cover.jpg`; A and C in `story/`), YouTube private https://youtu.be/Y3ofxomPsKg, in the playlist. To make it public, only when the owner asks: `youtube.py publish`, then `comment`; pinning is by hand.
 - (history) 2026-12-24: the images were not made: ChatGPT's usage limit was reached, open again on 2026-12-26 23:23 UTC. `story/` holds SKETCHES made by `story.py` with pieces painted for other lessons. After the limit: `tools/bg.sh` and `tools/el.sh` with the two lists, `tools/key.py`, real frames, then the owner sees them before the video.
 - Questions page: `questions/questions.json`, round `story`, https://claude.ai/artifact/3wQApDf6fP3opjFoaot5aq (slug 17cab82c-b525-4639-a39a-1bab8cd13f32).

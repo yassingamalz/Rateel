@@ -1,5 +1,5 @@
 # U0.L4: YouTube sheet
-Cover: `cover.jpg` (`tools/cover.py`), the one the owner chooses. Times checked on the final video (4:47). Copy the blocks as they are.
+Cover: `cover.jpg` (`tools/cover.py`), B: the three towers, chosen by the owner. Times checked on the final video (4:47). Copy the blocks as they are.
 
 ## Title
 ```

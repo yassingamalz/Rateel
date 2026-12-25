@@ -704,4 +704,5 @@ Newest entries at the bottom. Status: ✅ decided by the owner · 🟡 proposed,
 | 2026-12-25 | **Lesson videos, sound: the narrator is never lost under the background** (measured with `lessons/tools/under.py`, at least 20 dB), and **the backgrounds change a little from place to place**, never the same bed everywhere (`lessons/LEARNED.md` 4) | ✅ (owner) |
 | 2026-12-25 | **U0.L4 video confirmed by the owner**, after taking out a burst of noise at the end of the voice (`lessons/tools/burst.py`, now also inside `tts_whole.py`) | ✅ (owner) |
 | 2026-12-25 | **Quizzes in the lesson videos:** the words of an answer never touch their container (`lessons/tools/quizfit.py`); a question never comes directly after the explanation of the same thing. U0.L4 stays as it is | ✅ (owner) |
-| 2026-12-25 | Quizzes, where and which: an open question at the start and two new cases before the summary (proposal of Claude, on the page of U0.L4) | 🟡 proposed |
+| 2026-12-25 | Quizzes, where and which (page of U0.L4): no fixed place, the place of each question is thought out lesson by lesson and shown in the story; both kinds, on the rule and on a new case | ✅ (owner) |
+| 2026-12-25 | U0.L4: cover B (three towers); uploaded to YouTube as private, https://youtu.be/Y3ofxomPsKg | ✅ (owner) |
