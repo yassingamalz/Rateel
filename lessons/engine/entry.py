@@ -8,8 +8,8 @@ The rest is as in opening.py (light, moon, sounds)."""
 import cv2, math, numpy as np, world as WD
 F = np.float32; W, H = WD.W, WD.H; ez = WD.ez; cl = lambda x: min(1., max(0., x))
 from opening import LETTERS
-def entry(L, E, island, lesson, objects, arrive, moon=(960, 330), t0=.35, fall=1.0, near=None, style="stones"):
-    """near(o, t, v) = things that pass very near while we go down, v 0..1"""
+def entry(L, E, island, lesson, objects, arrive, moon=(960, 330), t0=.35, fall=1.0, near=None, style="stones", heart=56):
+    """near(o, t, v) = things that pass very near while we go down, v 0..1; heart = radius of the light at the end: as large as the heart of the shape it becomes, or two shapes are seen one over the other (owner, 2026-12-25)"""
     if style == "map": t0, fall = .95, 1.1   # all the big islands are seen first (owner, 2026-12-25): the light goes from the island before to the island of the unit
     ids = {k: L.job(h, 300) for k, h in LETTERS.items()}; C, box = {}, []; step = .95; dn = 2.6
     hit = dict(stones=t0 + fall, map=t0 + fall, boat=1.5, clouds=2.0, moon=2.3, ink=1.9)[style]; tm = hit + dict(stones=1.5, map=1.35, boat=.3, clouds=1.0, moon=1.0, ink=.8)[style]; ts = tm + (1.5 if style in ("ink", "map") else .9); tg = ts + step * (lesson + 1) + .5; tb = 4.3 + .8 * lesson   # hit = the island wakes, tm = the mist opens, ts = the light goes on, tg = down, tb = the boat arrives
@@ -90,7 +90,7 @@ def entry(L, E, island, lesson, objects, arrive, moon=(960, 330), t0=.35, fall=1
             if s < 1: e = ez(v / .9); x, y = x * (1 - e) + moon[0] * e, y * (1 - e) + moon[1] * e
             near and near(o, t, v)
         style == "clouds" and sky(o, t, M)
-        al = {"boat": .85, "clouds": ez((t - .7) / .3), "moon": ez((t - hit + .85) / .35), "ink": ez((t - hit + .95) / .35)}.get(style, ez((t - hit + .1) / .2) if island else 1.); r = 9 + 13 * ez((t - hit) / .5) + 34 * ez(v / .9); e = ez((t - hit) / .8)
+        al = {"boat": .85, "clouds": ez((t - .7) / .3), "moon": ez((t - hit + .85) / .35), "ink": ez((t - hit + .95) / .35)}.get(style, ez((t - hit + .1) / .2) if island else 1.); r = 9 + 13 * ez((t - hit) / .5) + 34 * ez(v / .9); r += (heart - 56) * ez((t - d + 1.15) / .65); e = ez((t - hit) / .8)
         if al > .01: I.glow(o, x, y, 90 + 9 * r, WD.GOLD, .55 * al); I.put_e(o, x, y, r, r, WD.CREAM * (1 - e) + WD.GOLD * e, al)
     def sail(o, t, c, I, M, U):
         """the boat with its lantern, its wake, the light it leaves on the water"""
