@@ -41,7 +41,7 @@ def setup(E):
         (n("s05", 5.95), "alif", 1.1), (n("s05", 13.75), "rest", 1.3), (m5, "fatha", .5), (m5 + .16, "meem", .26), (m5b + 1.0, "rest", .7),
         (n("s06", 2.0), "alif", 1.1), (n("s06", 11.7), "jeem", 1.2), (n("s06", 13.6), "alif", 1.1), (n("s06", 16.6), "nas", .8), (n("s06", 17.7), "alif", .8), (n("s06", 19.2), "nas", 1.0), (n("s07", .6), "rest", 1.1),
         (i7 - .08, "ya", 1.5), (n("s07", 16.5), "rest", .8), (u7 - .05, "waw", 1.4), (n("s07", 19.9), "rest", .9),
-        (TQ1 + 2., "rest", .5), (x1 - .3, "meem", .5), (ag0 - .02, "fatha", .5), (ag0 + .24, "meem", .26), (ag0 + 2.0, "rest", .8),
+        (TQ1 + 2., "rest", .5), (x1 - .3, "meem", .5), (ag0 + .10, "fatha", .5), (ag0 + .26, "meem", .26), (ag0 + 2.0, "rest", .8),
         (n("s09", 23.9), "tha", 1.0), (th9 - .1, "fatha", .7), (th9 + .22, "tha", .28), (n("s09", 28.3), "rest", .8),
         (n("s10", 1.6), "alif", .9), (n("s10", 3.3), "meem", .8), (n("s10", 7.0), "waw", 1.2), (n("s10", 9.2), "rest", .9), (last + .12, "waw", 1.3), (last + 1.9, "rest", 1.0)]
     HEARD = [(a5, n("s05", 11.84)), (m5, m5b), (i7, n("s07", 15.88)), (u7, n("s07", 19.08)), (ag0 + .10, ag0 + 1.02), (th9, th9 + .19), (last + .10, last + .61)]   # the sounds of the voice
@@ -167,12 +167,12 @@ def setup(E):
             e = ez((t - T14) / D14); roof(o, t, (1., 960, 540 - 1130 * e), e); g = max(win(t, r1 - .4, r1 + 6.8, .8, .8), win(t, r2 - .4, r2 + 6.4, .8, .8)); g > .01 and I.glow(o, 1600, 745, 230, GOLD, .30 * g * (1 + .1 * math.sin(t * 2))); t < T14 and L.probe("reciter", box=(1300, 400, 1790, 1012))
             g = win(t, b2 + .3, T14 - .3, .6, .4); g > .01 and P.folds_top(o, 1530, 178, 138, dict(O.pose("rest"), voice=ez((t - tw("q2", "يَهْتَزّ", 1, "x") + .3) / .4) * g, folds=ez((t - tw("q2", "يَهْتَزّ", 1, "x") + .6) / .5)), t, k=g); return answers(o, t)
         town(o)
-    V.scene = scene; b2 = L.quizzes["q2"][1]
+    L.pose_ = pose; V.scene = scene; b2 = L.quizzes["q2"][1]
     # ---- 7. the titles and the questions
     Q = {k: L.steps[k] for k in ("q1", "q2", "q3")}; UP = lambda t, z, d=.5: 1 - ez((t - z + .15) / d)
     def BORN(t, html, size, x, y, d=1.2, gone=1e9, col=None): p = pl(L.stars([(x + i * 110, y, 8) for i in (1, 0, -1)])); M.append((t, d, pl(Ride(tx(html, size, x, y, GOLD if col is None else col), lambda t: UP(t, gone))), types.SimpleNamespace(snap=lambda t: p.draw(t), rel=lambda t: p.rel)))
     M.append((0, 0, pl(L.sh(L.E.constellation(DAD, WAYS, D - .62))))); M.append((tw("s01", "أَعْضَاءُ") - .75, 1.3, pl(Ride(tx("أَعْضَاءُ النُّطْقِ", 132, 960, 330, GOLD), lambda t: UP(t, T1 + .2)))))
-    BORN(TQ1 + 1.0, SAW(Q["q1"]["question"]), 84, 960, 170, 1.2, x1 - .3); BORN(T3 + D3 - .6, SAW(Q["q3"]["question"]), 72, 375, 190, 1.2, T11 + .1); BORN(T11 + D11 - .7, "سُورَةُ الْبَلَدِ", 96, 580, 150, 1.2, S["q2"] + .2); BORN(S["q2"] + .7, SAW(Q["q2"]["question"]), 84, 580, 150, 1.2, T14 + .2); M.append((T14 + D14 - 1.0, 1.4, pl(tx("مُرَاجَعَةُ الدَّرْسِ", 130, 960, 250, GOLD))))
+    BORN(TQ1 + 1.0, SAW(Q["q1"]["question"]), 84, 960, 170, 1.2, x1 - .3); BORN(T3 + D3 - .6, SAW(Q["q3"]["question"]), 72, 375, 190, 1.2, T11 + .1); BORN(T11 + D11 - .7, "سُورَةُ الْبَلَدِ", 96, 580, 150, 1.2, S["q2"] + .2); BORN(S["q2"] + .7, SAW(Q["q2"]["question"]), 84, 580, 150, 1.2, T14 + .2); BORN(T14 + D14 - 1.0, "مُرَاجَعَةُ الدَّرْسِ", 130, 960, 250, 1.4)
     va = L.verse("أَلَمۡ نَجۡعَل لَّهُۥ عَيۡنَيۡنِ".split(), 128, 580, 390, r1, .22, [(.28, 1.25), (1.25, 2.25), (2.25, 3.75), (3.75, 6.65)], (), until=S["q2"] + .1); vb = L.verse("وَلِسَانٗا وَشَفَتَيۡنِ".split(), 150, 580, 660, r2, .60, [(.68, 2.55), (2.55, 6.6)], [("<w>وَلِسَانٗا</w> <w><i>وَشَفَتَيۡنِ</i></w>", .72, 2.5), ("<w><i>وَلِسَانٗا</i></w> <w>وَشَفَتَيۡنِ</w>", 2.6, 6.5)], until=S["q2"] + .1); L.B += [(T11 + D11 - .2, 1.3, pl(va, vb), L.MM), (S["q2"] + .1, .9, None, L.MM)]
     PW, PH = 620, 173; PY = {"q3": (400, 620, 840), "q2": (355, 555, 755)}; PX = {"q3": 375, "q2": 580}; AN = {"q1": [(x, YQ, WQ / 2, WQ / 2) for x in XQ]}; AN.update({st: [(PX[st], y, PW / 2, PH / 2) for y in PY[st]] for st in PY}); EN = dict(q3=T11 - .1, q2=T14 - .1); L.QUIZ_IN = dict(q1=(.13,) * 4, q2=(.05, .11, .05, .11), q3=(.05, .11, .05, .11))
     for st, z in (("q1", 190), ("q2", 100), ("q3", 100)): [lab(st + o["id"], SAW(o["text"]), z) for o in Q[st]["options"]]
@@ -191,7 +191,7 @@ def setup(E):
     def name(key, html, x, y, organ, a, b, mean=None, size=NM, side=None): lab(key, html, size); mean and lab(key + "_", mean, 80); NAMES.append((key, x, y, organ, a, b, bool(mean), side))
     s2, s3, s4, s5, s6, s7, s9 = [(lambda st: lambda x: n(st, x))(k) for k in ("s02", "s03", "s04", "s05", "s06", "s07", "s09")]
     name("fam", "الْفَمُ", 330, 560, "lips", s2(5.2), s2(9.9)); name("khay", "الْخَيْشُومُ", 330, 190, "khayshum", s2(6.7), s2(10.0), "أَقْصَى الأَنْفِ مِنَ الدَّاخِلِ"); name("jawf", "الْجَوْفُ", 330, 700, "jawf", s2(12.7), s2(17.5), "خَلَاءُ الْحَلْقِ وَالْفَمِ")
-    name("aqsa", "أَقْصَى الْحَلْقِ", 330, 900, "folds", s3(1.25), s3(5.0), "أَبْعَدُهُ عَنِ الْفَمِ"); name("watar", "الْوَتَرَانِ الصَّوْتِيَّانِ", 320, 900, "folds", s3(5.5), S["s04"] - .1)
+    name("aqsa", "أَقْصَى الْحَلْقِ", 330, 860, "folds", s3(1.25), s3(5.0), "أَبْعَدُهُ عَنِ الْفَمِ"); name("watar", "الْوَتَرَانِ الصَّوْتِيَّانِ", 320, 900, "folds", s3(5.5), S["s04"] - .1)
     name("mizmar", "لِسَانُ الْمِزْمَارِ", 320, 960, "epiglottis", s4(1.35), s4(9.0), None); name("adna", "أَدْنَى الْحَلْقِ", 300, 860, "root", s4(10.25), S["s05"] - .2, "أَقْرَبُهُ إِلَى الْفَمِ")
     name("rikhw", "الْحَنَكُ الرِّخْوُ", 300, 560, "soft", s5(3.1), s5(8.2)); name("mfam", "مِنَ الْفَمِ", 300, 700, None, s5(9.5), s5(12.4)); name("mkhay", "مِنَ الْخَيْشُومِ", 300, 700, None, s5(16.4), s5(20.6))
     z = S["s07"] - .15; name("lith", "اللِّثَةُ", 250, 690, "gum", s6(4.15), s6(12.9), None, 88); name("muq", "مُقَدَّمُ الْحَنَكِ", 290, 530, "fore", s6(5.6), s6(12.9), None, 88); name("azm", "الْحَنَكُ الْعَظْمِيُّ", 290, 260, "hard", s6(7.4), s6(12.9), "الصُّلْبُ<q>،</q> ثَابِتٌ", 80); name("lah", "الْحَنَكُ اللَّحْمِيُّ", 290, 260, "soft", s6(13.6), z, "الرِّخْوُ<q>،</q> يَتَحَرَّكُ", 80); name("lahat", "اللَّهَاةُ", 290, 620, "uvula", s6(17.9), z, "لَحْمَةٌ مُتَدَلِّيَةٌ", 88)
@@ -213,7 +213,7 @@ def setup(E):
             k = win(t, a, b, .35, .35); wx = x
             if organ:
                 s, hx, hy = hcam(t); to = P.at(organ, pose(t), hx, hy, s); w = half(key) + 22; e = ez((t - a - .1) / .55); thread(fg, (wx + w, y), to, e, k)
-            say(fg, key, wx, y, k, GOLD if not organ else CREAM, 1., wipe=cl((t - a) / .7)); mean and say(fg, key + "_", wx, y + 112, win(t, a + .75, b, .4, .35), GOLD, 1., wipe=cl((t - a - .75) / .9))
+            say(fg, key, wx, y, k, GOLD if not organ else CREAM, 1., wipe=cl((t - a) / .7)); mean and say(fg, key + "_", wx, y + 122, win(t, a + .75, b, .4, .35), GOLD, 1., wipe=cl((t - a - .75) / .9))
     def big(fg, k, x, y, a, b, col=GOLD, sc=1., d=.15, o=.4): a - .1 < t_[0] < b + .6 and say(fg, k, x, y, win(t_[0], a, b, d, o), col, sc)
     t_ = [0.]
     def over(fg, t):

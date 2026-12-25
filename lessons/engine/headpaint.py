@@ -103,10 +103,11 @@ def place(p):
     """where every part stands now, on the painting"""
     f = Fit(p); j = closing(p["jaw"]); T = f(O.tongue(p)); lab = p["lab"]; q0, q1 = soft(p["vel"])
     vb = O.curve(q1[len(VTOP):], n=8); need = (p["gap"] + .3) * S0 * np.clip((p["vel"] - .6) / .4, 0, 1)   # in the letters of madd the way under the soft palate stays open too
+    vo = np.vstack([O.curve(q1[:len(VTOP)], n=8), vb[::-1]]).astype(np.float32)
     for _ in range(5):
         for i in range(4, 12):
-            d = T[i] - vb; h = np.hypot(*d.T); m = int(h.argmin()); e = need - h[m] if T[i, 1] > vb[m, 1] else need + h[m]
-            if e > 0 and h[m] < 60 and (m or T[i, 1] > vb[0, 1]): T[i] += A(-.25, 1) * e * .7
+            d = T[i] - vb; h = np.hypot(*d.T); m = int(h.argmin()); e = need + h[m] if cv2.pointPolygonTest(vo, (float(T[i, 0]), float(T[i, 1])), False) > 0 else need - h[m]   # really inside, or only in front of the uvula
+            if e > 0 and (m or T[i, 1] > vb[0, 1]): T[i] += A(-.25, 1) * e * .7
     s0 = np.array([a for a, _ in FLOORP] + [a for a, _ in LLIP], float); wj = A(*[w for _, w in FLOORP], *[1.] * len(LLIP)); s1 = np.vstack([spin(a, j * w) for a, w in zip(s0, wj)]); s1[len(FLOORP):] += lab[2:] * A(*[w for _, w in LLIP])[:, None]
     dx = float(np.clip(T[12, 0] - TONGUE[12, 0], -70, 30)); e1 = EPI + A(1, 0) * (dx * .62 * np.clip((800 - EPI[:, 1]) / 200, 0, 1) ** 1.2)[:, None] + A(0, 1) * (dx * -.10 * np.clip((800 - EPI[:, 1]) / 200, 0, 1))[:, None]
     if p.get("cover", 0.) > .01: c = p["cover"]; e1 = _bend(EMID, EMID * (1 - c) + EDOWN * c, EPI) + (e1 - EPI) * (1 - c)   # swallowing: the leaf bends back and down over the windpipe

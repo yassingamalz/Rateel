@@ -87,7 +87,8 @@ def _tidy(T, jaw, v, A0, gap=.7):
         for i in range(3, 13):
             j = np.argmin(np.hypot(*(fr - T[i]).T)); k = min(max(j, 1), len(fr) - 2); d = fr[k + 1] - fr[k - 1]; n = A(d[1], -d[0]) / (np.hypot(*d) + 1e-6); h = (T[i] - fr[j]) @ n   # n points into the mouth
             lim = 0. if i in (3, 4) and gap < 1 else gap
-            if h < lim and np.hypot(*(fr[j] - T[i])) < 14: T[i] += n * (lim - h)
+            z = np.hypot(*(fr[j] - T[i])); z = cl((14 - z) / 6)   # far from it (behind the uvula) it does not count: little by little, or the tongue jumps
+            if h < lim and z > 0: T[i] += n * (lim - h) * z * z * (3 - 2 * z)
             T[i, 0] = min(T[i, 0], np.interp(-T[i, 1], -WALL[:, 1], WALL[:, 0]) - 3.)
     return T
 _P = {}
