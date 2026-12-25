@@ -36,4 +36,4 @@ False meanings to avoid: 28 is not "a letter is missing": the book gives the two
 
 ## State
 - **2026-12-25:** 8 places and 4 sheets of objects painted at the first try (`tools/u1l1bg.list`, `tools/u1l1.list`, `engine/img/l6*`); parts and places in `scenes.py`; `story.py` = real frames, `sheet.py` = `story/tutto.jpg`. Voice text in `mkscript.py`, not recorded. Recitation downloaded (114:1, 112:1), not checked yet.
-- Waits for the owner: questions page, round `story`.
+- Waits for the owner: questions page, round `story`, https://claude.ai/artifact/XoC9kxiSg9hAroVUCPjTnc (slug f9653ec9-d0cf-4e46-9329-da1a94c8328d).
