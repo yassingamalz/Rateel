@@ -483,7 +483,8 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] YouTube, U0.L0: the owner pins the first comment by hand on the **new** video (no API for it).
 - [x] YouTube, U0.L1 and U0.L2: public since 2026-12-24 (`lessons/youtube.json`), first comments written.
 - [ ] YouTube, U0.L1 and U0.L2: the owner pins the first comments by hand.
-- [ ] **YouTube, U0.L3**: private, new voice since 2026-12-25 (https://youtu.be/7ECdAH3BjUI; the old bAHujsZN0Us still private, out of the playlist: delete it when the owner says). Cover A chosen by the owner. The owner asked to publish it (2026-12-25): it goes public after the owner has heard this new version; then `youtube.py publish` and `comment`, and the owner pins the comment.
+- [x] **YouTube, U0.L3**: public with the new voice since 2026-12-25 (https://youtu.be/7ECdAH3BjUI), first comment written; the old video deleted.
+- [ ] YouTube, U0.L3: the owner pins the first comment by hand.
 - [x] YouTube, U0.L4: public since 2026-12-25 (https://youtu.be/Y3ofxomPsKg), first comment written.
 - [ ] YouTube, U0.L4: the owner pins the first comment by hand.
 - [ ] **CHANNEL STOP (owner, 2026-12-25): for the next session, to be proposed at its start even if the owner asks for videos; at the latest after lesson N. 10 it comes before any other video.** In this order: (1) customise the channel (the study of name and look below: picture, banner, description, name and handle, sections, playlist first); (2) start the Shorts (item below), to make the channel known; (3) an Instagram and / or a TikTok account for the channel (the owner thinks it is needed; which one, or both, to be decided; the owner opens the accounts, the same vertical videos serve all three). Questions on an artifact page with samples.
