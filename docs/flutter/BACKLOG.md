@@ -490,7 +490,7 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] YouTube, U0.L0: the owner pins the first comment by hand on the **new** video (no API for it).
 - [x] YouTube, U0.L1 and U0.L2: public since 2026-12-24 (`lessons/youtube.json`), first comments written. U0.L2 with the new voice since 2026-12-25 (https://youtu.be/cM8k_A0juBA), the old one deleted. U0.L1 too (https://youtu.be/xiuM0MPxu5g).
 - [ ] YouTube, U1.L1 (https://youtu.be/uzBqdXebl_o): the owner pins the first comment by hand.
-- [ ] «Why is the alif always sakin»: reason to be checked with a source, then told in U2.L2 (`lessons/STORY-RULES.md`, «Say why»).
+- [x] «Why is the alif always sakin»: reason to be checked with a source, then told in U2.L2 (`lessons/STORY-RULES.md`, «Say why»). Source found on 2026-12-25 (Ibn al-Jazari, التمهيد ch. 7): `lessons/U2.L2-makhraj-al-jawf/NOTES.md`.
 - [ ] YouTube, U0.L1 and U0.L2: the owner pins the first comments by hand. Both on the **new** videos.
 - [x] **YouTube, U0.L3**: public with the new voice since 2026-12-25 (https://youtu.be/7ECdAH3BjUI), first comment written; the old video deleted.
 - [ ] YouTube, U0.L3: the owner pins the first comment by hand.
