@@ -26,3 +26,4 @@ One idea, one sign. Look here before inventing; add a row (proposed) in the less
 | hidden mistake (khafi) | letter and beam stay, only the needle is a little out, the gap amber | U0.L3 |
 | height of the voice | a step of the stairs = one letter, the light over it = the voice: free to go up and down between steps, level inside one | U0.L3 |
 | length by the measures | the light stops at its mark; what goes past it is coral | U0.L3 |
+| opening of unit 2 (مخارج الحروف) | five white doves come out of the light and rise over the valley with the springs; the same in its six lessons. The opening of a unit need not be stars: anything that suits its place (owner, 2026-12-25) | U2.L1 |
