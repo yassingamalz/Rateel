@@ -2,6 +2,73 @@
  "title": "Lezione 5: le tue scelte",
  "rounds": [
   {
+   "id": "finale",
+   "name": "Copertina e quiz",
+   "intro": "Il video è già su YouTube, privato, e su Drive. Restano queste tre scelte. Le risposte si salvano da sole.",
+   "q": [
+    {
+     "id": "cover",
+     "t": "Quale copertina?",
+     "p": [
+      [
+       "story/c-a.jpg",
+       "A: la barca grande"
+      ],
+      [
+       "story/c-b.jpg",
+       "B: la barca tra due rive"
+      ],
+      [
+       "story/c-c.jpg",
+       "C: la barca va verso l'isola"
+      ]
+     ],
+     "c": "Sul video privato c'è la C.",
+     "w": "La C racconta la lezione: la basmala arriva alla sura. In piccolo la A si legge un po' meglio.",
+     "o": [
+      "Va bene la C",
+      "Metti la A",
+      "Metti la B"
+     ],
+     "r": 0
+    },
+    {
+     "id": "quizfit",
+     "t": "Correggo le scritte nei quiz?",
+     "p": [
+      [
+       "story/c-quiz3.jpg",
+       "Terzo quiz, 4:36: le code delle lettere toccano il bordo in basso"
+      ],
+      [
+       "story/c-quiz1.jpg",
+       "Primo quiz, 1:12: dentro, ma vicine al bordo"
+      ]
+     ],
+     "c": "La tua regola nuova dice che le parole non toccano mai il contenitore. È arrivata dalla lezione 4 mentre questa era in lavorazione.",
+     "w": "Va rigenerata solo la parte dei quiz. Poi carico il video nuovo al posto di quello privato, che va cancellato da YouTube.",
+     "o": [
+      "Sì, correggi e sostituisci il video privato",
+      "No, per questa lezione lascia così"
+     ],
+     "r": 0
+    },
+    {
+     "id": "quizplace",
+     "t": "I tre quiz arrivano subito dopo la loro spiegazione. Li sposto?",
+     "p": [],
+     "c": "Anche questa è una tua regola nuova. Per spostarli devo rifare una parte della storia e della voce.",
+     "w": "La storia era già confermata: io applicherei la regola dalla prossima lezione.",
+     "o": [
+      "No, vale dalla prossima lezione",
+      "Sì, spostali anche qui"
+     ],
+     "r": 0,
+     "end": true
+    }
+   ]
+  },
+  {
    "id": "video",
    "name": "Il video intero",
    "intro": "Il video è nella chat (5 minuti e 39 secondi). Guardalo una volta tutto, con l'audio, poi rispondi qui. Le risposte si salvano da sole. Tocca una foto per vederla grande.",

@@ -106,6 +106,7 @@ Run from the folder of the video:
 - `$P ../../tools/trans.py <start> <length>` on each camera move: no flashes. The moves are in `CAM` in the lesson.
 - One frame per second of the whole video, viewed; number of frames; loudest point below −1 dB.
 - `$P ../tools/under.py`: the voice is never lost under the background, and neighbouring places have different sounds (owner, 2026-12-25; `LEARNED.md` 4).
+- `$P ../tools/burst.py`: no burst of noise in the voice **nor at the end of the finished video** (owner: heard in U0.L4 and again in U0.L5; always checked, `mark.sh` stops if it finds one). `$P ../tools/quizfit.py`: no word of an answer on the border of its container (owner, U0.L4).
 - Listening (pronunciation, pauses) is for the owner: say so.
 
 ## Lessons

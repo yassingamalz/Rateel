@@ -1,0 +1,364 @@
+{
+ "title": "Lezione 4: le tue scelte",
+ "rounds": [
+  {
+   "id": "cover",
+   "name": "Copertina e quiz del futuro",
+   "intro": "Il video è confermato e il rumore finale è tolto. Restano due scelte: la copertina di questa lezione e come fare le domande dalle prossime lezioni in poi. Le risposte si salvano da sole. Tocca una foto per vederla grande.",
+   "q": [
+    {
+     "id": "cover",
+     "t": "Quale copertina usiamo?",
+     "p": [
+      [
+       "story/cover-a.jpg",
+       "A: la porta aperta con la lanterna"
+      ],
+      [
+       "story/cover-b.jpg",
+       "B: le tre torri con i ponti"
+      ],
+      [
+       "story/cover-c.jpg",
+       "C: il Mushaf davanti alla porta"
+      ]
+     ],
+     "c": "La scritta è «ابْدَأْ تِلَاوَتَكَ بِالتَّعَوُّذِ»: «Inizia la tua lettura con il ta'awwudh».",
+     "w": "La A mostra l'inizio della lezione: si passa dalla porta e si entra a leggere. Si riconosce bene anche in piccolo.",
+     "o": [
+      "A: la porta con la lanterna",
+      "B: le tre torri",
+      "C: il Mushaf"
+     ],
+     "r": 0
+    },
+    {
+     "id": "quizplace",
+     "t": "Dalle prossime lezioni, dove mettiamo le domande?",
+     "c": "Esempio con questa lezione. Oggi: spiego che il ta'awwudh serve anche a metà sura e subito chiedo la stessa cosa. Con il mio consiglio: all'inizio una domanda aperta, «Una lettura comincia a metà sura: serve il ta'awwudh?», senza risposta. Alla fine, prima del riassunto, «Ora tocca a te» con due casi nuovi.",
+     "w": "Se la domanda arriva subito, si ripete l'ultima frase sentita e basta. Se arriva più tardi e su un caso nuovo, bisogna ricordare e ragionare. La domanda all'inizio dà anche un motivo per guardare fino in fondo.",
+     "o": [
+      "Una domanda aperta all'inizio, poi due casi nuovi insieme alla fine",
+      "Ogni domanda dopo l'argomento seguente, mai subito",
+      "Nessuna domanda nel video: solo nell'app"
+     ],
+     "r": 0
+    },
+    {
+     "id": "quizkind",
+     "t": "Che tipo di domande facciamo?",
+     "c": "Caso nuovo: si ascolta al-Husary, o si vede una situazione, e si dice quale regola è. Per esempio: tre torri con un ponte giù e uno su, «che modo è questo?».",
+     "w": "Non si può rispondere ripetendo una frase: si deve usare la regola.",
+     "o": [
+      "Casi nuovi: ascolta o guarda, e riconosci",
+      "Domande sulla regola, come adesso",
+      "Un po' e un po'"
+     ],
+     "r": 0
+    },
+    {
+     "id": "go",
+     "end": true,
+     "t": "Posso chiudere la lezione 4 con queste scelte?",
+     "o": [
+      "Sì, metti la copertina su Drive e chiudi",
+      "No, prima cambia quello che ho scritto"
+     ],
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "video",
+   "name": "Il video intero",
+   "intro": "Il video è nella chat (4 minuti e 47 secondi). Guardalo una volta tutto, con l'audio, poi rispondi qui. Le risposte si salvano da sole. Tocca una foto per vederla grande.",
+   "q": [
+    {
+     "id": "sound",
+     "t": "La voce si sente sempre bene sopra i sottofondi?",
+     "c": "Ogni luogo ha il suo suono: fuori vento ed erba, nel cortile i grilli, nel padiglione solo un po' d'aria, nel giardino uccelli lontani, poi il mare, e all'alba mare e uccelli.",
+     "w": "Ho misurato la distanza fra voce e sottofondo in tutta la lezione, ma l'orecchio che decide è il tuo.",
+     "o": [
+      "Sì, voce chiara e suoni giusti",
+      "I sottofondi sono ancora troppo forti",
+      "I sottofondi sono troppo deboli"
+     ],
+     "r": 0
+    },
+    {
+     "id": "husary",
+     "t": "La recitazione di al-Husary è tagliata bene?",
+     "p": [
+      [
+       "questions/pic/v-istiadha.jpg",
+       "Al secondo 0:22: l'isti'adha"
+      ],
+      [
+       "questions/pic/v-tre.jpg",
+       "Da 2:02: isti'adha, basmala e Al-Fatiha, una dopo l'altra"
+      ]
+     ],
+     "c": "Ci sono cinque ascolti: 0:22, 0:39 e tre di fila da 2:02. Ascolta l'inizio e la fine di ognuno.",
+     "o": [
+      "Sì, inizio e fine sono giusti",
+      "Qualcosa è tagliato male (scrivi il minuto nella nota)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "bridges",
+     "t": "I quattro modi si capiscono con i ponti?",
+     "p": [
+      [
+       "questions/pic/v-mim.jpg",
+       "La mim prende la kasra quando si unisce"
+      ],
+      [
+       "questions/pic/v-iqra.jpg",
+       "L'alif di ٱقۡرَأۡ che cade"
+      ]
+     ],
+     "c": "Ponte alzato = قطع, ponte abbassato = وصل. La parte va da 1:28 a 3:40.",
+     "o": [
+      "Sì, si capiscono",
+      "Qualcosa non è chiaro (scrivi il minuto nella nota)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "go",
+     "end": true,
+     "t": "Il video è confermato? Poi preparo tre idee di copertina e il testo per YouTube.",
+     "o": [
+      "Sì, vai con le copertine",
+      "No, prima cambia quello che ho scritto"
+     ],
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "newvoice",
+   "name": "Voce nuova e disegni veri",
+   "intro": "La storia è confermata, grazie. Qui ci sono due cose: la lezione 4 intera con la voce nuova (circa 3 minuti, senza la recitazione) e i disegni veri, arrivati oggi. Le risposte si salvano da sole. Tocca una foto per vederla grande.",
+   "q": [
+    {
+     "id": "whole",
+     "t": "La voce nuova va bene per tutta la lezione?",
+     "s": "out/voce-lezione-4.mp3",
+     "c": "Con il tuo sì uso questa voce per le lezioni nuove. Rifaccio poi quelle registrate ma non pubblicate: la 3 e quelle dell'unità 5. I 3 video pubblici restano come sono.",
+     "w": "Nelle misure volume, timbro e velocità restano simili dall'inizio alla fine. Solo il riassunto finale è un po' più basso e più lento. Le parole sono giuste in tutti i 18 pezzi, secondo la trascrizione automatica.",
+     "o": [
+      "Sì, usala per tutte le lezioni",
+      "Va bene, ma rifai solo il riassunto finale",
+      "No, qualcosa non va (scrivilo nella nota)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "places",
+     "t": "Ti piacciono i luoghi dipinti?",
+     "p": [
+      [
+       "story/1-fuori.jpg",
+       "Fuori: il vento piega la fiamma"
+      ],
+      [
+       "story/2-rifugio.jpg",
+       "«بِاللَّه»: la fiamma sta ferma"
+      ],
+      [
+       "story/2-mushaf.jpg",
+       "Dentro: il Mushaf"
+      ],
+      [
+       "story/3-recitazione.jpg",
+       "L'ayah con al-Husary"
+      ]
+     ],
+     "c": "La camera passa dalla porta ed entra nel cortile, poi va nel padiglione della recitazione, senza tagli.",
+     "o": [
+      "Sì, vanno bene",
+      "Qualcosa da cambiare (scrivilo nella nota)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "objects",
+     "t": "Le due porte, le torri con i ponti e il quiz sono chiari?",
+     "p": [
+      [
+       "story/4-due-porte.jpg",
+       "Inizio o metà della sura"
+      ],
+      [
+       "story/5-quattro-modi.jpg",
+       "I quattro modi"
+      ],
+      [
+       "story/6-la-mim.jpg",
+       "La mim quando si unisce"
+      ],
+      [
+       "story/7-quiz.jpg",
+       "Una domanda"
+      ]
+     ],
+     "c": "Ponte alzato = قطع, ci si ferma. Ponte abbassato = وصل, la luce passa. Nel video tutto si muove insieme alle parole.",
+     "o": [
+      "Sì, sono chiari",
+      "Qualcosa da cambiare (scrivilo nella nota)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "go",
+     "end": true,
+     "t": "Posso fare il video intero?",
+     "o": [
+      "Sì, fai il video",
+      "No, prima cambia quello che ho scritto"
+     ],
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "story",
+   "name": "Storia",
+   "intro": "Queste foto sono BOZZE: ho usato pezzi già dipinti per altre lezioni, perché oggi ChatGPT ha raggiunto il limite di immagini. Giudica la storia, non i disegni. Tocca una risposta per ogni domanda: si salva da sola. Tocca una foto per vederla grande.",
+   "q": [
+    {
+     "id": "refuge",
+     "t": "Ti piace l'inizio: il vento, la fiamma e la fortezza?",
+     "p": [
+      [
+       "story/1-fuori.jpg",
+       "Fuori: il vento piega la fiamma"
+      ],
+      [
+       "story/2-rifugio.jpg",
+       "Alla parola «بِاللَّه» la fiamma sta ferma"
+      ]
+     ],
+     "c": "Siamo fuori, nel vento. Al-Husary dice l'isti'adha e le parole si accendono. Alla parola «بِاللَّه» la fiamma si calma, poi entriamo dalla porta e arriviamo al Mushaf.",
+     "w": "La fiamma si calma prima di entrare: il rifugio è Allah, non il muro. La porta è sempre aperta e nessuna figura rappresenta lo shaytan.",
+     "o": [
+      "Sì, va bene così",
+      "Sì, ma senza vento",
+      "No, cerchiamo un'altra idea"
+     ],
+     "r": 0
+    },
+    {
+     "id": "gates",
+     "t": "Si capisce che vale all'inizio e a metà della sura?",
+     "p": [
+      [
+       "story/4-due-porte.jpg",
+       "Due porte uguali, la fila di lampade è la sura"
+      ]
+     ],
+     "c": "Le lampade sono i versetti, da destra a sinistra. Se comincio dall'inizio entro dalla prima porta. Se comincio a metà entro dalla seconda, che è uguale alla prima.",
+     "w": "È la prima regola del libro (p. 54) e la prima domanda del quiz.",
+     "o": [
+      "Sì, si capisce",
+      "No, troppo complicato"
+     ],
+     "r": 0
+    },
+    {
+     "id": "ways",
+     "t": "I quattro modi con le torri e i ponti sono chiari?",
+     "p": [
+      [
+       "story/5-quattro-modi.jpg",
+       "I quattro modi"
+      ],
+      [
+       "story/5-modo-2.jpg",
+       "Un modo da vicino"
+      ]
+     ],
+     "c": "Tre torri: isti'adha, basmala, inizio della lettura. Ponte alzato: la voce si ferma e nasce una luce nuova. Ponte abbassato: la stessa luce passa senza fermarsi.",
+     "w": "È l'immagine da ricordare. Due ponti, su o giù, danno proprio i quattro modi del libro (pp. 57-58).",
+     "o": [
+      "Sì, mi piace",
+      "L'idea sì, ma più semplice",
+      "No, cerchiamo un'altra idea"
+     ],
+     "r": 0
+    },
+    {
+     "id": "meem",
+     "t": "La regola della مِيم va bene così?",
+     "p": [
+      [
+       "story/6-la-mim.jpg",
+       "Fermarsi, unire, unire con ٱقۡرَأۡ"
+      ]
+     ],
+     "c": "Se ci fermiamo, la م ha il sukun. Se uniamo, prende la kasra. Con «ٱقۡرَأۡ» la luce passa dalla م alla ق: la alif resta scritta ma non si pronuncia.",
+     "w": "L'esempio «ٱقۡرَأۡ» è del libro (p. 62). Nel testo di partenza mancava: l'ho aggiunto.",
+     "o": [
+      "Sì, con l'esempio ٱقۡرَأۡ",
+      "Solo la مِيم, senza ٱقۡرَأۡ"
+     ],
+     "r": 0
+    },
+    {
+     "id": "voice",
+     "t": "Che cosa recita al-Husary?",
+     "p": [
+      [
+       "story/3-recitazione.jpg",
+       "An-Nahl 98, versetto intero"
+      ]
+     ],
+     "c": "Recita l'isti'adha, il versetto 98 di an-Nahl intero, e il primo modo: isti'adha, basmala e «ٱلۡحَمۡدُ لِلَّهِ», fermandosi dopo ogni parte.",
+     "w": "Ho le sue registrazioni vere solo con le pause. Per gli altri tre modi non ne ho una in cui unisce: si vedono con la luce, senza recitazione finta.",
+     "o": [
+      "Va bene: il primo si sente, gli altri si vedono",
+      "Nessuno dei quattro recitato",
+      "Ti mando io una registrazione"
+     ],
+     "r": 0
+    },
+    {
+     "id": "budda",
+     "t": "Tengo «لَا بُدَّ» come dice il libro?",
+     "p": [],
+     "c": "Il libro dice che l'isti'adha è necessaria prima di leggere. Molti sapienti la considerano invece raccomandata.",
+     "w": "Noi seguiamo il libro, ma chi studia con altri maestri può chiedere.",
+     "o": [
+      "Sì, come il libro",
+      "Aggiungi una breve frase: molti sapienti dicono «raccomandata»"
+     ],
+     "r": 0
+    },
+    {
+     "id": "img",
+     "t": "Come facciamo con le immagini?",
+     "p": [],
+     "c": "Il tuo conto ChatGPT ha raggiunto il limite. Si riapre il 27 dicembre alle 00:23, ora italiana. Mancano sei sfondi e quattro oggetti.",
+     "w": "Prima del video ti mostro comunque le immagini vere.",
+     "o": [
+      "Aspettiamo il 27 dicembre",
+      "Aggiungo crediti a ChatGPT e ti avviso",
+      "Mandami i testi: le creo io a mano"
+     ],
+     "r": 0
+    },
+    {
+     "id": "ok",
+     "end": true,
+     "t": "La storia è confermata? Intanto posso registrare la voce?",
+     "o": [
+      "Sì, registra la voce",
+      "No, prima cambia quello che ho scritto"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,27 +1,31 @@
-"""The rustle that Gemini leaves in the voice («a TV that switches off», twice at the end of a lesson: owner, 2026-12-25). RULE: checked on every voice piece and on the finished video, always.
-A burst = 60 ms or more of noise flat over the whole band and as loud as the voice, over -21.5 dB (a س or ش is shorter or lower). It stands after the last word of the take, so the last piece (the summary) is the first suspect.
-    burst.py [files]     from the folder of the lesson; without files: every audio/orus-*.wav and out/full.mp4. Exit 1 if one is found (tools/mark.sh then makes no final file)
-    burst.py fix f.wav   silence from the burst to the end of the piece, same length (so align.json and the pictures stay right); only when the burst comes after the last word"""
-import glob, subprocess, sys, numpy as np
-R, N = 24000, 480
-def bursts(p):
-    x = np.frombuffer(subprocess.run(["ffmpeg", "-nostdin", "-loglevel", "error", "-i", p, "-vn", "-ac", "1", "-ar", str(R), "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)
-    m = len(x) // N; y = x[:m * N].reshape(m, N); f = np.abs(np.fft.rfft(y * np.hanning(N), axis=1)) ** 2 + 1e-12; hz = np.fft.rfftfreq(N, 1 / R); f = f[:, (hz > 100) & (hz < 10500)]
-    k = (np.exp(np.log(f).mean(1)) / f.mean(1) > .25) & (10 * np.log10((y ** 2).mean(1) + 1e-12) > -21.5); out, i = [], 0
-    while i < m:
-        j = i
-        while j < m and (k[j] or (j + 1 < m and j > i and k[j + 1])): j += 1
-        if j - i >= 3: out.append((i * N / R, j * N / R))
-        i = max(j, i + 1)
-    return out, len(x) / R
-def main():
-    a = sys.argv[1:]
-    if a and a[0] == "fix":
-        b, d = bursts(a[1]); assert b and d - b[-1][1] < .3, "no burst at the end of the piece"; t = b[-1][0] - .03
-        subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", a[1], "-af", f"afade=out:st={t - .05:.3f}:d=0.05,volume=0:enable='gte(t,{t:.3f})'", "-c:a", "pcm_s16le", a[1] + ".new.wav"], check=True)
-        import os; os.replace(a[1] + ".new.wav", a[1]); a = a[1:]
-    bad = 0
-    for p in a or sorted(glob.glob("audio/orus-*.wav")) + ["out/full.mp4"]:
-        b, d = bursts(p); bad += len(b); print(p, "BURST " + ", ".join("%.2f-%.2f" % q for q in b) + " of %.2f s" % d if b else "ok")
-    sys.exit(1 if bad else 0)
-main()
+"""noise that is not voice: the model (gemini-3.8-flash-tts) can end a recording with a short burst, like a television switched off (owner, U0.L4, 2026-12-25).
+    python ../tools/burst.py [files]      from the folder of the lesson; without files = every audio/orus-*.wav and out/full.mp4. It says where a burst is; `clean(x, sr)` takes away one at the end (used by tts_whole.py)
+    python ../tools/burst.py fix f.wav    silence in place of a burst after the last word, same length: align.json and the pictures stay right; then only `run.py assemble` and mark.sh, no new render
+RULE (owner, 2026-12-25, it came twice): on every voice piece and on the END OF EVERY FINISHED VIDEO. Exit 1 if one is found; mark.sh runs it and then makes no final file.
+A burst = loud, and flat like a hiss from 200 Hz up to the top: also «س» and «ش» are a hiss, but with nothing low under it."""
+import glob, os, subprocess, sys, numpy as np
+def rows(x, sr, h=.01, n=.03):
+    """for every 10 ms: level dB, flatness 200-9000 Hz, low part (200-1500) against high part (4000-9000) in dB"""
+    w = int(n * sr); s = int(h * sr); x = np.pad(np.asarray(x, np.float64), (w // 2, w)); W = np.hanning(w); f = np.fft.rfftfreq(w, 1 / sr); a = (f > 200) & (f < 9000); lo = (f > 200) & (f < 1500); hi = (f > 4000) & (f < 9000); R = []
+    for i in range(0, len(x) - w, s): p = np.abs(np.fft.rfft(x[i:i + w] * W)) ** 2 + 1e-12; R.append((10 * np.log10(np.mean(x[i:i + w] ** 2) + 1e-12), np.exp(np.log(p[a]).mean()) / p[a].mean(), 10 * np.log10(p[lo].mean() / p[hi].mean())))
+    return np.array(R)
+def find(x, sr, least=.04):
+    """[(from s, to s, dB)]"""
+    r = rows(x, sr); on = (r[:, 0] > -24) & (r[:, 1] > .4) & (np.abs(r[:, 2]) < 9); out = []; a = None
+    for i, q in enumerate(list(on) + [False]):
+        if q and a is None: a = i
+        elif not q and a is not None: (i - a) * .01 >= least and out.append((round(a * .01, 2), round(i * .01, 2), round(float(r[a:i, 0].max()), 1))); a = None
+    return out
+def clean(x, sr, tail=.45):
+    """takes a burst out of the last `tail` seconds: the sound ends before it, softly"""
+    b = [q for q in find(x, sr) if q[0] > len(x) / sr - tail]
+    if not b: return x, None
+    c = max(1, int((b[0][0] - .02) * sr)); x = np.array(x[:c], np.float32); k = min(len(x), int(.03 * sr)); x[-k:] *= np.linspace(1, 0, k); return x, b[0]
+if __name__ == "__main__":
+    n = 0; read = lambda f: np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", f, "-vn", "-ac", "1", "-ar", "24000", "-f", "f32le", "-"], capture_output=True, check=True).stdout, np.float32)
+    if sys.argv[1:2] == ["fix"]:
+        f = sys.argv.pop(2) if len(sys.argv) > 2 else sys.exit("fix which file?"); sys.argv[1] = f; x = read(f); y, b = clean(x, 24000); b or sys.exit("no burst at the end of " + f)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", "24000", "-ac", "1", "-i", "-", f], input=np.pad(y, (0, len(x) - len(y))).astype(np.float32).tobytes(), check=True); print("taken out", b)
+    for f in sys.argv[1:] or sorted(glob.glob("audio/orus-*.wav")) + [f for f in ["out/full.mp4"] if os.path.exists(f)]:
+        x = read(f); b = find(x, 24000); n += len(b); b and print("LOOK", os.path.basename(f), f"({len(x) / 24000:.2f} s)", b)
+    print(n, "bursts"); sys.exit(1 if n else 0)

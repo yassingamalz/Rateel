@@ -19,6 +19,7 @@ def speak(texts, model=MODEL):
     d = [c["data"] for s in r.get("steps", []) for c in s.get("content") or [] if c.get("data")]
     if not d: sys.exit(f"no sound: {json.dumps(r)[:800]}")
     return b"".join(pcm_of(base64.b64decode(x)) for x in d)
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import burst
 bare = lambda w: re.sub("[أإآٱ]", "ا", re.sub("[^\u0621-\u064a\u0671]", "", re.sub("[\u0640\u064b-\u0670]", "", w))).replace("ى", "ي").replace("ة", "ه")
 P = [(f"orus-{s['id']}-{k}", s[f]) for s in D["steps"] for k, f in (("n", "narration"), ("x", "explanation")) if s.get(f)]
 def ask(ps, out):
@@ -54,6 +55,8 @@ def cut(ps, f, R, m):
         c, d = int(B[i] * 100), int(B[i + 1] * 100); on = np.where(q[c:d])[0]
         if not len(on): sys.exit("empty piece " + k)
         s0, s1 = max(B[i], (c + on[0]) / 100 - .05), min(B[i + 1], (c + on[-1]) / 100 + .12); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{s0:.3f}", "-to", f"{s1:.3f}", "-i", f, f"audio/{k}.wav"], check=True); W = []
+        y, b = burst.clean(np.frombuffer(subprocess.run(["ffmpeg", "-loglevel", "error", "-i", f"audio/{k}.wav", "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"], capture_output=True, check=True).stdout, np.float32), SR)
+        if b: print("burst taken out", k, b); s1 = s0 + len(y) / SR; subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", f"audio/{k}.wav"], input=y.tobytes(), check=True)
         own_ok = lambda j, i: own[j] is None or own[j] == i   # a word of the piece before or after is not of this one
         for j, (w, x, y) in enumerate(H):
             if own_ok(j, i) and s0 - .3 < (x + y) / 2 < s1 + .3:
