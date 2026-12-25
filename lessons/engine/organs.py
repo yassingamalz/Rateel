@@ -70,6 +70,16 @@ POSES = {k: dict(zip(("jaw", "tongue", "vel", "ul", "ll", "corner", "folds", "vo
  rest=(0., "rest", 0., "shut", "shut", 4., .35, 0.), breath=(0., "rest", 0., "shut", "shut", 4., 0., 0.), alif=(9., "alif", 1., "open", "open", 10., 1., 1.), waw=(3.2, "waw", 1., "round", "round", -4., 1., 1.),
  ya=(2.6, "ya", 1., "spread", "spread", 12., 1., 1.), meem=(0., "rest", 0., "press", "press", 4., 1., 1.), noon=(2.4, "noon", 0., "open", "open", 9., 1., 1.),
  fatha=(5., "alif", 1., "open", "open", 10., 1., 1.), dal=(2.4, "dal", 1., "open", "open", 9., 0., 0.), both=(9., "alif", .5, "open", "open", 10., 0., 0.), nas=(9., "alif", 0., "open", "open", 10., 0., 0.), tha=(3.6, "tha", 1., "open", "open", 10., 0., 0.), jeem=(2.4, "jeem", 1., "open", "open", 11., 0., 0.), hold=(2.4, "alif", 1., "firm", "firm", 5., .3, 0.), swallow=(0., "rest", 1., "press", "press", 4., 1., 0.)).items()}
+# ---- added in U2.L1
+# ع: the root of the tongue goes back with the epiglottis, a narrow way is left (book p. 99: the region of the epiglottis); higher up the way stays wide
+T_["ayn"] = [(17, -29), (28, -17), (21, -9), (12.4, -7.6), (17, -2.6), (24, .6), (32, 2.8), (41, 3.4), (50, 1.6), (57.4, -3.4), (64.2, -11), (70.4, -20), (74.6, -29.6), (74, -39.4), (65, -48.2), (52, -51.5), (35.6, -48), (19.5, -40)]
+# ق: the farthest back of the tongue on the soft palate (book p. 101), behind the place of ك; its tip stays low
+T_["qaf"] = [(16.6, -28), (28, -15.5), (22, -10), (13.6, -9.4), (18, -6), (24.6, -4.4), (33, -2), (42, 3), (51, 10), (60.4, 17.8), (69.6, 19.4), (75, 8), (74.4, -7), (69, -24), (60.6, -44), (50.4, -49.6), (34.5, -46), (18, -38.6)]
+T_["wawl"] = [(x, y + d) for (x, y), d in zip(T_["waw"], (0, 0, 0, 0, 0, 0, .4, .8, 1.2, 1.2, .6, 0, 0, 0, 0, 0, 0, 0))]   # و without madd (book p. 96, 120): the same position, narrower at the lips
+GAP.update(ayn=2., qaf=0., wawl=1.9); MASS.update(ayn=.95, qaf=.95, wawl=.93)
+_n = ("jaw", "tongue", "vel", "ul", "ll", "corner", "folds", "voice")
+UL["tight"], LL["tight"] = UL["round"], [(x, y + (.9 if i in (2, 3) else .4)) for i, (x, y) in enumerate(LL["round"])]; LAB["tight"] = (-41, 12, -45, -14)
+POSES.update({k: dict(zip(_n, v)) for k, v in dict(ayn=(5., "ayn", 1., "open", "open", 10., 1., 1.), qaf=(4., "qaf", 1., "open", "open", 10., .6, 0.), ba=(0., "rest", 1., "press", "press", 4., 1., 0.), wawl=(2.8, "wawl", 1., "tight", "tight", -4., 1., 1.)).items()})
 # ---------------------------------------------------------------- positions as numbers
 def velum(v):
     """the soft palate: v 0 down .. 1 up: a flap that turns on the edge of the bone, thicker in the middle, and the uvula at its end"""
