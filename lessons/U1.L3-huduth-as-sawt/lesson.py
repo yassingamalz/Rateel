@@ -44,7 +44,8 @@ def setup(E):
     KEYS = [(0, "rest", 1), (n("s05", 11.35), "dal", .85), (n("s05", 14.9), "rest", 1.0), (a5 - .04, "alif", .95), (n("s05", 24.2), "rest", .9),
         (n("s06", 10.7), "fatha", .8), (n("s06", 11.95), "meem", .75), (am - .03, "fatha", .42), (am + .125, "meem", .24), (n("s06", 14.2), "rest", .7), (g6 - .03, "fatha", .5), (g6 + .125, "meem", .24), (g6 + 1.5, "rest", .7),
         (n("s08", 4.7), "meem", .8), (n("s08", 6.5), "fatha", 1.0), (n("s08", 8.6), "rest", .9), (ma - .30, "meem", .6), (ma + .17, "fatha", .25, QUICK), (n("s08", 12.7), "rest", .7), (mu - .30, "meem", .6), (mu + .17, "waw", .25, QUICK), (n("s08", 16.3), "rest", .7), (mi - .30, "meem", .6), (mi + .17, "ya", .25, QUICK), (n("s08", 19.6), "rest", .8),
-        (a10 - .04, "alif", 1.2), (n("s10", 17.6), "rest", .7), (u10 - .04, "waw", 1.3), (n("s10", 22.7), "rest", .7), (i10 - .04, "ya", 1.4), (n("s10", 28.2), "rest", .8)]
+        (n("s10", 6.45), "fatha", .8), (n("s10", 10.6), "rest", .9), (a10 - .04, "alif", 1.2),   # the letters of madd go out of the mouth: the nose is shut while it is told
+         (n("s10", 17.6), "rest", .7), (u10 - .04, "waw", 1.3), (n("s10", 22.7), "rest", .7), (i10 - .04, "ya", 1.4), (n("s10", 28.2), "rest", .8)]
     for z in SIL: KEYS += [(z, "meem", .6), (z + .95, "waw", .6, QUICK), (z + 1.75, "rest", .5)]
     KEYS += [(x2 + 1.6, "meem", .6), (x2 + 2.7, "fatha", .6, QUICK), (x2 + 4.1, "waw", .6), (g2 - .30, "meem", .35), (g2 + .17, "waw", .25, QUICK), (g2 + 1.3, "rest", .7)]; KEYS.sort(key=lambda k: k[0])
     HEARD = [(a5, n("s05", 23.06)), (am, n("s06", 13.32)), (g6, g6 + .36), (ma - .11, n("s08", 11.62)), (mu - .15, n("s08", 15.03)), (mi - .03, n("s08", 18.31)), (a10, n("s10", 16.60)), (u10, n("s10", 21.78)), (i10, n("s10", 27.05)), (g2 - .15, g2 + .13)]   # the sounds of the voice

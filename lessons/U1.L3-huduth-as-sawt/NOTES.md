@@ -50,3 +50,9 @@ Measured on the finished file (`moto.py sync`), frames of .04 s: مْ sound over
 Places l8b_court, l8b_dusk, l8b_bench, l8b_niche, l8b_riwaq; pieces l8bowl, l8cord, l8file, l8paper, l8tray: sizes in `scenes.py`. `art.py text` makes the real frames of `story/`. Head in the large niche: tooth at 1128, 440, size 5.0. Lamp of the bench at x 1705-1865 down to y 465: words end before x 1660.
 Questions for the owner: `questions/questions.json`, page «Lezione 8: le tue scelte» (artifact 1b6f80a4-2760-42d8-a5bd-e8a781ce421a, answers in `answers/storia`).
 **Owner, 2026-12-25: yes to all 12 questions (always the advised answer).** Movement test approved; story, dust, niches, recitations, three questions; د silent; the file only as a way of nature; «مقدّر» as written; end of the unit = A (after the blessing the camera rises on the three lit small islands and the light goes on towards the next unit); length about 5:40.
+
+## Whole video (2026-12-25), waits for the owner
+335.05 s, 8376 frames, `../tools/mark.sh 10 284`. New: `engine/unitend.py` (end of a unit), `l8ear` (stone ear: where the trembling arrives), `l8b_niche1` (the wall with only the large niche, for Q2), sounds made by `suoni.py` (copper, tear, cord, rasp), `pausa.py` (1.5 s of silence put in s01 so that the mallet is heard alone; once, after voice_finish).
+Corrected on the way: in the dust the gold marked the empty zones, now it marks the crowded ones; while «باهتزازهما تخرج حروف المد» is said the nose was lit: now the soft palate shuts it and the voice goes to the mouth.
+Checks: `check.py` (tongue never inside palate or wall), `poses.py`, `sync.py` on the finished file (10 sounds), check_gaps every second 0, quizfit 9/9, under.py about 30 dB and never nearer than 20, bursts 0, no jump in 13 camera moves, one frame a second looked at.
+To hear by a person: «تَفْتَرِقُ» (s08): the automatic transcription writes «تفتريق».

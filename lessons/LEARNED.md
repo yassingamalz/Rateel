@@ -271,3 +271,12 @@ The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked:
 - The first comment can be written only when the video is public: the next session does it (`comment`). After `schedule` read back `publishAt` and the order of the playlist.
 - The cover, the texts and the video all go to Drive with `drive.py put`, then `copy_file` into the owner's folder: nothing passes through the chat.
 - Cover with a painted organ: the scene is painted with an EMPTY cream glass, and the head of the film is put into it by code (`U1.L2-ada-an-nutq/cover-head.py`): so the anatomy is the checked one, not one invented by the picture generator. Whole head, from nose to throat: too near, it is not understood.
+
+## Ways of a sound, end of a unit (U1.L3, 2026-12-25)
+- **A wave in dust**: grains move by A sin(k(D - front)); they are crowded where the cosine is -1, not +1. Colour the crowded zones: then one sees layers that travel, while every grain only goes and comes back.
+- What travels must arrive somewhere that is seen: a stone ear at the end of the bench says it without words.
+- **End of a unit**: `engine/unitend.py`, `leave(L, E, island, OBJECTS, t0, over=words)`: from the place up to the map, the small islands lit, the light goes on and wakes the island of the next unit. Its sentence is its own last step, after the blessing.
+- A sound of the story that must be heard alone needs a real pause: put it into the recording with the room's own silence (`pausa.py`) and move the word times.
+- Look at the whole film once only for the MEANING of what is lit: the check scripts were all green while the nose glowed during the letters of madd.
+- The font of the Quran draws a final ي without dots: a letter shown alone to a beginner goes in `<q>ي</q>`.
+- The questions page kept Arabic phrases with «:» in the wrong order: `tools/questions-page/tpl.html` now holds «:» and «.» inside the Arabic run.

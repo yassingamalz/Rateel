@@ -47,3 +47,5 @@ Vowels and madd (book, ch. 05 p. 87-91): sakin = the two parts meet; with a vowe
 - Not painted yet: arch of the teeth, side edge of the tongue from above, swallowing.
 - Positions added in U1.L2: `tha` (tip under the edges of the upper front teeth, breath without voice), `jeem` (middle on the hard palate), `hold` and `swallow` (soft palate up, folds together, epiglottis bent: `cover`), `both`, `nas` (mouth open, soft palate down). `P.head(..., under=f)` draws food behind the tongue. Measures: `U1.L2-ada-an-nutq/poses.py`, `check.py`.
 - `jeem` was made to show the tongue leaning on the bone; for the lesson of the letter ج it must be checked again with the book.
+- Added in U1.L3: pose `dal` (tip at the root of the upper front teeth, soft palate shut); a key of `act` may have a fourth item with the times of single parts. For م with a vowel (`QUICK`): the soft palate shuts the nose only when the lips have parted.
+- **While the letters of madd are spoken of, never the rest position with voice**: at rest the soft palate is down, the voice goes into the nose and the nose lights up. Use `fatha` or the letter itself.
