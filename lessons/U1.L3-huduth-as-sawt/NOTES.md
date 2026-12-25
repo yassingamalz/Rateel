@@ -1,5 +1,5 @@
-# U1.L3 «كَيْفِيَّةُ حُدُوثِ الصَّوْتِ وَالْحَرْفِ» (N. 08): story and mouth (proposal 2026-12-25, waits for the owner)
-Source: the book, chapter 5 (`curriculum/sources/05*`), pp. 80-91; also ch. 6 p. 96, 116; ch. 7 pp. 185-187; ch. 12 pp. 378-382. Text of the voice: `mkscript.py` -> `script.json` (**draft, not recorded**).
+# U1.L3 «كَيْفِيَّةُ حُدُوثِ الصَّوْتِ وَالْحَرْفِ» (N. 08): story and mouth (approved by the owner 2026-12-25)
+Source: the book, chapter 5 (`curriculum/sources/05*`), pp. 80-91; also ch. 6 p. 96, 116; ch. 7 pp. 185-187; ch. 12 pp. 378-382. Text of the voice: `mkscript.py` -> `script.json` (approved).
 
 **In one sentence:** the ways a sound is born in the coppersmith's workshop are found again in the mouth.
 **As one physical action:** two things meet (مْ), part (مَ), or one trembles (ا و ي).
@@ -46,6 +46,7 @@ Measured on the finished file (`moto.py sync`), frames of .04 s: مْ sound over
 ## Recitation (everyayah.com, Husary_128kbps)
 1:2 .65-5.7 · 1:3 0-3.8 · 18:96 .30-4.30, then he is silent until 5.8 (energy; heard alone: «آتوني زبر الحديد»).
 
-## Painted (2026-12-25, `tools/u1l3bg.list`, `u1l3.list`; one try each), waits for the owner
+## Painted (2026-12-25, `tools/u1l3bg.list`, `u1l3.list`; one try each), approved
 Places l8b_court, l8b_dusk, l8b_bench, l8b_niche, l8b_riwaq; pieces l8bowl, l8cord, l8file, l8paper, l8tray: sizes in `scenes.py`. `art.py text` makes the real frames of `story/`. Head in the large niche: tooth at 1128, 440, size 5.0. Lamp of the bench at x 1705-1865 down to y 465: words end before x 1660.
 Questions for the owner: `questions/questions.json`, page «Lezione 8: le tue scelte» (artifact 1b6f80a4-2760-42d8-a5bd-e8a781ce421a, answers in `answers/storia`).
+**Owner, 2026-12-25: yes to all 12 questions (always the advised answer).** Movement test approved; story, dust, niches, recitations, three questions; د silent; the file only as a way of nature; «مقدّر» as written; end of the unit = A (after the blessing the camera rises on the three lit small islands and the light goes on towards the next unit); length about 5:40.
