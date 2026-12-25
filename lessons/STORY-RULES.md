@@ -31,6 +31,7 @@ Tests, answered in writing in the lesson's `NOTES.md`:
 
 ## 3. The owner's corrections that hold for every lesson (2026-12-24)
 - **An example right after each rule**, recited by al-Husary, not only at the end (said on U5.L2, reported by its session).
+- **A difficult word is explained** by the voice right where it is first heard, and written small with its meaning (2026-12-25; `LEARNED.md` 5b).
 - **The tanwin is shown with its three signs** (fath, kasr, damm), not only the damma (same).
 - **History is told concretely**: where, when, which town, on the real map (`U0.L1-al-quran/land.py`); what is not in the book carries its source.
 - **Voice and picture together**: a thing appears when its word is heard.

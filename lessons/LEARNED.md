@@ -21,7 +21,8 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 | Voice | **Orus of `gemini-3.8-flash-tts`, the style in its own field, for the whole channel** (chosen by the owner among three samples; it takes the place of `gemini-2.5-pro-preview-tts` of 24 Dec); one timbre in a lesson; what is heard and what is shown go together | 25 Dec |
 | **Recitation** | **only the words that are needed**, beginning at the very first letter of the first word shown, never inside a word; words that come before are not added only to reach the beginning of the aya (intro: only «وَرَتِّلِ ٱلۡقُرۡءَانَ تَرۡتِيلًا»); 1-2 s of quiet nature before it | 24 Dec, intro |
 | Recitation, end | goes on to a real pause of the reciter; the words on screen do not change (exception decided for 18:2 in U5.L5) | 23 Dec |
-| Sounds | few bells and soft; birds are heard; nature first | 24 Dec, intro |
+| Sounds | few bells and soft; birds are heard; nature first; **the voice is never lost under them, and they change from place to place** (section 4) | 24 Dec, intro; 25 Dec |
+| **Difficult words** | **every word that is a little hard is explained by the voice, in simple Arabic, right where it is first heard** («وَمُخَيَّرْ، أَيْ: لَكَ أَنْ تَقُولَهَا، وَلَكَ أَنْ تَتْرُكَهَا»); how: section 5b | 25 Dec, U0.L5 |
 | Examples | one right after each rule, recited by al-Husary | 24 Dec, U5.L2 |
 | Tanwin | always with its three signs | 24 Dec, U5.L2 |
 | Ikhfa in the introduction of the rules | «باقي الحروف», not "fifteen letters" | 24 Dec, U5.L2 |
@@ -52,7 +53,7 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 - `tools/tts_whole.py script.json`: the whole lesson in 1 request (U0.L4: 18 pieces, 176 s, 27 seconds of waiting; every piece cut right, the pauses are 0.8-1.2 s). Cleaning of the whole take before the cut: `afftdn=nr=8:nf=-45`, then `loudnorm=I=-17:TP=-1.5`.
 - The old note "3.8 reads the instruction aloud" came from the style written inside the text: never put it there.
 - Its daily limit is not known: at an error 429 stop and tell the owner which limit the message names. (2.5 pro had 50 requests a day for the whole key, open again at 08:00 UTC.)
-- The three public videos (U0.L0, U0.L1, U0.L2) keep their voice. Lessons recorded but not published are recorded again **after the owner's yes to the first whole lesson** (U0.L4): new voice = new times, so `align.json`, the movements tied to the words and all the checks again.
+- The three public videos (U0.L0, U0.L1, U0.L2) keep their voice. Lessons recorded but not published are recorded again **after the owner's yes to the first whole lesson** (U0.L4; **yes given on 2026-12-25**: «la voce mi piace un sacco»): new voice = new times, so `align.json`, the movements tied to the words and all the checks again.
 - `voicecheck.py` of U0.L4: pitch, level, brightness and speed of every piece, to see that the voice stays the same; `voicecheck.py hear s05` hears one piece alone (whisper on the whole take skipped «سؤال» and «وهي», which are there).
 - There is also a monthly cap on the money, which only the owner can raise. The message 429 says which of the two it is.
 - 3.1 flash: sometimes refuses an ordinary lesson (SAFETY), and its د is heard as ض. Not used.
@@ -64,6 +65,8 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 ## 4. Sounds
 - `engine/audio/birds.wav` (45 s, loops) and `bird.wav`: National Park Service, Yellowstone sound library, public domain ("credit the National Park Service where appropriate"), cleaned.
 - **The surroundings stay well under the voice** (owner, 2026-12-24, after U0.L1; for every lesson): the narrator was hard to hear at times. Measured there: water, night, birds and wind about 16 dB under the voice, too near. Now **about 22 dB under, never less than 20**: everything that is not voice at half (-6 dB); kept, not removed. The bell of the right answer, which rings when nobody speaks, stays as it was. Until `kit.finish` does it for all, a lesson ends its `setup` with `return _quieter(L)` (copy it from the end of `U0.L1-al-quran/lesson.py`). Only the sound is made again (`assemble`), never the pictures.
+- **RULE of the owner, 2026-12-25: the narrator is never lost under the background** («la voce narrativa non viene persa con il sottofondo, occhio su quello»). Measured in every lesson before the video is sent: `tools/under.py` from the lesson's folder; the background stays at least 20 dB under the voice wherever somebody speaks, about 28 is good; under al-Husary almost silence.
+- **RULE of the owner, 2026-12-25: the backgrounds change a little from place to place** («non sempre con la stessa cosa, visto che abbiamo ambienti diversi»). Every place has the sounds that belong to it (outside: wind and dry grass; court: crickets; pavilion: almost only air; garden: far birds; sea: water; dawn: water and birds), two neighbouring places never the same ones, and a lesson does not copy the beds of the one before. They cross for about half a second. Sample: `bed(...)` and `L.PLACES` in `U0.L4-at-taawwudh/lesson.py` (`Way.stops = []` switches off the common beds of the engine); `under.py` lists the beds of each place and says when two are the same.
 - `kit.finish` puts night, birds and water, and thins the bells. Changing sounds does **not** need the pictures again: only `assemble`.
 - Beds that follow each other must overlap by about .1 s, or a hole is heard.
 - `silencedetect` wants `d=0.5`: with `.5` it stops with an error that, if the output is filtered, looks like "no silence". The same for `afade=d=`.
@@ -89,6 +92,14 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 - Tanwin with three signs also in the staggered form of idgham and ikhfa «ـٗ ـٖ ـٞ»; the kasra goes under the line: leave room for the writing below (U5.L5).
 - `Track`: a text that gives its place to one born from another track must first go out (key `None`), or it vanishes in one frame; `check_gaps` does not see it, comparing each frame with the one before does (U5.L4).
 - The reciter of a hall with a fixed position appears together with the one of the place before: use `L.spot("hall", ...)`; clouds pass behind pictures because `calm()` knows only texts; roads on a map stop outside the towns, or they cross the names (U0.L1).
+
+## 5b. Difficult words (rule of the owner, 2026-12-25, for the whole channel)
+«Quando si utilizza una parola difficile un po' da capire, si deve spiegare anche il significato di quella parola […] a voce magari».
+- Before the voice is recorded, read the text as a child or a beginner would and list the hard words: terms of the tajwid (قطع، وصل، وجه), words of the book (مخيّر، تتعيّن، يوهم، المنقضية), grammar (ضمير).
+- The voice says the meaning in few simple words **right after the sentence** where the word is first heard: «وَ…، أَيْ: …». Not a list at the beginning. One meaning for each word, once in the lesson; a word already explained in an earlier lesson is recalled in two or three words.
+- While it is said, the word and its meaning are also written together, small («مُخَيَّرٌ» in gold, the meaning in cream): who watches without sound understands too.
+- The meaning is the one the word has **there**; it adds no rule that is not in the book. A meaning of a word of the Qur'an is tafsir: only from a named source, and the owner is asked.
+- The list of the words explained stays in the lesson's `NOTES.md`.
 
 ## 6. Checks before the owner sees a video
 Number of frames; no jump between two frames (compare each with the one before: things that appear in one frame are flashes); no silence; peak under -1.5 dB; one frame a second looked at; `check_gaps.py` every .5 s; every camera move in strips.
@@ -193,3 +204,8 @@ The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked:
 - A quiz inside a painted place: choose the camera so that a plain piece of wall is free for the signs, and hide the objects that would stand behind them; the line of the time goes under the question.
 - Two letters inside tablets: `scenes.glyph` / `letter(to=, u=)` mixes the distances from the edge, so a letter flows into another at any size.
 - Look at one frame per second of the FINISHED video, not only at chosen stills: it showed a beam falling with two equal letters (two times too close to each other) and two moons in one sky. Only the parts that change are rendered again (`run.py render <i> 32`, then `assemble 32`).
+
+## ChatGPT's limit, and real recordings of the isti'adha (U0.L4, 2026-12-24)
+- The owner's ChatGPT account has a usage limit: on 2026-12-24 every image of U0.L4 was refused («try again at Dec 26th, 11:23 PM» UTC); an hour later it answered again. Try **one** image before a whole batch, and leave some use for the covers.
+- While waiting, the story can already be judged: sketches made with pieces painted for other lessons (`U0.L4-at-taawwudh/story.py`), clearly called sketches on the page. The real frames are still shown before the video.
+- al-Husary saying «أعوذ بالله من الشيطان الرجيم»: everyayah.com, `Husary_128kbps/audhubillah.mp3`.
