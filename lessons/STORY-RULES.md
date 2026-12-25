@@ -64,6 +64,6 @@ Tests, answered in writing in the lesson's `NOTES.md`:
     | Idgham with ghunna | The tongue's half moves to the place of the next letter, the nose's half stays and is heard | ch. 10 p. 283-284 | U5.L4 |
     | Fatha, damma, kasra | They are a short alif, waw and ya: the mouth opens, the lips round, the jaw goes down with the middle of the tongue up. Done halfway, one is mixed with another or with the sukun | ch. 05 p. 89-91; ch. 12 p. 378-387 | U1.L2, U1.L3, U7.L1 |
     | Letter with a vowel | It comes out by the two parts of the organ moving apart, the still letter by their meeting | ch. 05 p. 88 | U1.L3 |
-    | Alif always sakin | Tongue at rest, mouth open, nothing that meets: there is nothing to move apart. **Put together by Claude from p. 88-91, not said so by the book: to be checked with a book of tajwid or a teacher** | ch. 05 | U2.L2 |
+    | Alif always sakin | Tongue at rest, mouth open, nothing that meets: there is nothing to move apart. The two facts stand side by side in Ibn al-Jazari, التمهيد ch. 7 («ولا يتحرك أبدا… ولا يعتمد اللسان عند النطق بها على عضو»); he does not write «because», so the voice does not say it | ch. 05; `U2.L2.../NOTES.md` | U2.L2 |
     | Names of the letters of madd | They can be stretched | ch. 11 l. 14 | U6.L1 |
 - **Model of a finished lesson: U1.L1 (N. 06)**, approved by the owner on 2026-12-25 («conferma tutto quello che io vorrei vedere»): look at it before making a new one.
