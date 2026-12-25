@@ -2,6 +2,92 @@
  "title": "Lezione 4: le tue scelte",
  "rounds": [
   {
+   "id": "newvoice",
+   "name": "Voce nuova e disegni veri",
+   "intro": "La storia è confermata, grazie. Qui ci sono due cose: la lezione 4 intera con la voce nuova (circa 3 minuti, senza la recitazione) e i disegni veri, arrivati oggi. Le risposte si salvano da sole. Tocca una foto per vederla grande.",
+   "q": [
+    {
+     "id": "whole",
+     "t": "La voce nuova va bene per tutta la lezione?",
+     "s": "out/voce-lezione-4.mp3",
+     "c": "Con il tuo sì uso questa voce per le lezioni nuove. Rifaccio poi quelle registrate ma non pubblicate: la 3 e quelle dell'unità 5. I 3 video pubblici restano come sono.",
+     "w": "Nelle misure volume, timbro e velocità restano simili dall'inizio alla fine. Solo il riassunto finale è un po' più basso e più lento. Le parole sono giuste in tutti i 18 pezzi, secondo la trascrizione automatica.",
+     "o": [
+      "Sì, usala per tutte le lezioni",
+      "Va bene, ma rifai solo il riassunto finale",
+      "No, qualcosa non va (scrivilo nella nota)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "places",
+     "t": "Ti piacciono i luoghi dipinti?",
+     "p": [
+      [
+       "story/1-fuori.jpg",
+       "Fuori: il vento piega la fiamma"
+      ],
+      [
+       "story/2-rifugio.jpg",
+       "«بِاللَّه»: la fiamma sta ferma"
+      ],
+      [
+       "story/2-mushaf.jpg",
+       "Dentro: il Mushaf"
+      ],
+      [
+       "story/3-recitazione.jpg",
+       "L'ayah con al-Husary"
+      ]
+     ],
+     "c": "La camera passa dalla porta ed entra nel cortile, poi va nel padiglione della recitazione, senza tagli.",
+     "o": [
+      "Sì, vanno bene",
+      "Qualcosa da cambiare (scrivilo nella nota)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "objects",
+     "t": "Le due porte, le torri con i ponti e il quiz sono chiari?",
+     "p": [
+      [
+       "story/4-due-porte.jpg",
+       "Inizio o metà della sura"
+      ],
+      [
+       "story/5-quattro-modi.jpg",
+       "I quattro modi"
+      ],
+      [
+       "story/6-la-mim.jpg",
+       "La mim quando si unisce"
+      ],
+      [
+       "story/7-quiz.jpg",
+       "Una domanda"
+      ]
+     ],
+     "c": "Ponte alzato = قطع, ci si ferma. Ponte abbassato = وصل, la luce passa. Nel video tutto si muove insieme alle parole.",
+     "o": [
+      "Sì, sono chiari",
+      "Qualcosa da cambiare (scrivilo nella nota)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "go",
+     "end": true,
+     "t": "Posso fare il video intero?",
+     "o": [
+      "Sì, fai il video",
+      "No, prima cambia quello che ho scritto"
+     ],
+     "r": 0
+    }
+   ]
+  },
+  {
    "id": "story",
    "name": "Storia",
    "intro": "Queste foto sono BOZZE: ho usato pezzi già dipinti per altre lezioni, perché oggi ChatGPT ha raggiunto il limite di immagini. Giudica la storia, non i disegni. Tocca una risposta per ogni domanda: si salva da sola. Tocca una foto per vederla grande.",
