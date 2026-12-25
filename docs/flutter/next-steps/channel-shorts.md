@@ -28,7 +28,22 @@ through with ChatGPT from what is already published, and customise the channel i
 
 Rules kept: no wrong recitation of the Qur'an, not even as an example; pronunciation content seen by a teacher.
 
+## ChatGPT's criticism (2026-12-25, whole text: `docs/design-assets/channel-shorts/chatgpt-review.md`)
+- The subscribers came to listen, not to learn: start from correct recitation with one thing to notice, not from anatomy.
+- Al-Fatiha word by word runs ahead of the course; the search shows only winners; rights on al-Husary to be checked.
+- Three series, one Short each per week for four weeks, then compare. Its thresholds are its own guesses.
+- Name: رَتِّلْ | تعلّم التجويد. Old videos stay.
+
+Claude accepts the order (🟡): 1 «Listen and notice», 2 «Before you read», 3 «How is it pronounced».
+
+## Page for the owner
+https://claude.ai/artifact/S7tPri1Hz9YQ3DpnNwe6c9, 12 questions, answers in db `answers/r1`. Samples (first frames, picture,
+banner) in `docs/design-assets/channel-shorts/`, sources in `src/` (`comp.js` composes them, paths of the session).
+Backgrounds painted by Codex. Handles without a channel on 2026-12-25: @rateel_tajweed, @rattil_tajweed, @siraajalquran.
+
 ## Next
-- [ ] ChatGPT (Codex, owner's login) criticises the proposal and adds ideas.
-- [ ] Questions page for the owner: series, name, picture, banner, with samples.
-- [ ] 3 sample Shorts, then the owner's yes before any batch. No change to the channel before their yes.
+- [x] ChatGPT's criticism.
+- [x] Questions page with samples.
+- [ ] The owner's answers (all 🟡 until then).
+- [ ] 3 sample Shorts as video, sent in chat; then the owner's yes before any batch.
+- [ ] Channel changes only after a separate yes.
