@@ -52,7 +52,8 @@ def setup(E):
     HD(T13 + .3, "مُرَاجَعَةُ الدَّرْسِ", 130, 960, 250, GOLD, 2.4)
     BA, BB_, BC = "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ".split(), "ٱلۡحَمۡدُ لِلَّهِ رَبِّ ٱلۡعَٰلَمِينَ".split(), None
     w1 = [L.verse(ws, 102, 960, 966, r, f[1], sg, until=u) for ws, r, f, sg, u in ((IST, ra, AUD, SI, rb - .85), (BA, rb, BSM, [(.08, .52), (.52, 1.16), (1.16, 2.42), (2.42, 4.55)], rc - .85), (BB_, rc, HMD, [(.67, 1.36), (1.36, 2.2), (2.2, 2.75), (2.75, 5.3)], S["w2"] - .1))]
-    L.B += [(ra - 1.05, .95, pl(w1[0]), L.MM), (rb - .82, .75, pl(w1[1])), (rc - .82, .75, pl(w1[2])), (S["w2"] - .1, .9, None, L.MM)]
+    sp = pl(L.stars([(x, 966, 9) for x in (1240, 1100, 960, 820, 680)])); SPARK = types.SimpleNamespace(snap=lambda t: sp.draw(t), rel=lambda t: sp.rel)   # the line is born from five sparks on the water: it never flies over the towers
+    L.B += [(ra - 1.05, .95, pl(w1[0]), SPARK), (rb - .82, .75, pl(w1[1])), (rc - .82, .75, pl(w1[2])), (S["w2"] - .1, .9, None, SPARK)]
     for k, h, s in (("aw", "أَوَّلُ السُّورَةِ", 80), ("wa", "وَسَطُ السُّورَةِ", 80), ("t0", "التَّعَوُّذُ", 84), ("t1", "الْبَسْمَلَةُ", 84), ("t2", "أَوَّلُ التِّلَاوَةِ", 74), ("w", "وَصْلٌ", 92), ("k", "قَطْعٌ", 92),
         ("r0", "الرَّجِيمْ", 230), ("r1", "الرَّجِيمِ", 230), ("rk", "<i>الرَّجِي</i>مِ", 230), ("b", "بِسۡمِ", 230), ("h1", "ٱلرَّحِيمِ", 230), ("hk", "<i>ٱلرَّحِي</i>مِ", 230), ("hm", "ٱلۡحَمۡدُ", 230), ("iq", "ٱقۡرَأۡ", 230), ("iq0", "<i>ٱ</i>قۡرَأۡ", 230), ("al", "سُورَةُ الْعَلَقِ", 92), ("km", "كَسْرُ الْمِيمِ", 96), ("hz", "تَسْقُطُ هَمْزَةُ الْوَصْلِ", 92)): lab(k, h, s)
     for st, q, z in (("s05", Q5, 70), ("s10", Q10, 84), ("s12", Q12, 84)): [lab(st + o["id"], SAW(o["text"]), z) for o in q["options"]]
@@ -185,7 +186,7 @@ def setup(E):
     sf = lambda q, n, v, tr=None: L.AU.append((q, f"audio/sfx/{n}.wav", str(v), tr))
     [sf(q, "air", v) for q, v in ((T1 + .3, .5), (T3 + .3, .4), (T4 + .3, .5), (T6 + .3, .5), (TU + .2, .3), (T13 + .3, .4))]; [sf(T1 + .5 + .5 * i, f"step{i % 4 + 1}", .22) for i in range(5)]; [sf(T6 + .4 + .5 * i, f"step{i % 4 + 1}", .20) for i in range(4)]
     sf(calm, "flame", .30); [sf(q, "flame", .24) for q in (lamp, nm[0], nm[1], nm[2], ra - .1, R["w2"], R["w2"] + 1.1, R["w3"], R["w3"] + 2.2, R["w4"], kas1, kas2)]
-    for K in (KA, KB): [(sf(q + .05, "slide", .11), sf(q + d * .8, "stone", .11)) for q, v, d in K[1:] if not X10[0] <= q <= X10[-1] + .1]
+    for K in (KA, [k for k in KB if k[0] not in [q[0] for q in KA]]): [(sf(q + .05, "slide", .11), sf(q + d * .8, "stone", .11)) for q, v, d in K[1:] if not X10[0] <= q <= X10[-1] + .1]
     # the surroundings: every place its own, and neighbouring places never the same (owner, 2026-12-25)
     def bed(f, v, a, b, fr=0., ln=45.):
         while a < b - .5: d = min(ln - fr - 1., b - a); L.AU.append((a, f"audio/{f}.wav", str(v), (fr, min(fr + d + .12, ln)))); a += d
@@ -224,5 +225,5 @@ def setup(E):
 def _quieter(L, q=.4):
     finish = L.finish
     def go(*a, **k):
-        out = finish(*a, **k); AU = out[5]; AU[:] = [(t, f, v, tr) if v == "voice" or (f.endswith("chime.wav") and float(v) >= .6) else (t, f, f"{float(v) * q:.3f}", tr) for t, f, v, tr in AU]; return out
+        out = finish(*a, **k); AU = out[5]; AU[:] = [(t, f, v, tr) if v == "voice" or (f.endswith("chime.wav") and float(v) >= .6) else (t, f, f"{float(v) * q * (.6 if 'swish' in f else 1):.3f}", tr) for t, f, v, tr in AU]; return out
     L.finish = go; return L
