@@ -74,7 +74,7 @@ function nump(K,j,z){const p=vtx(K),a=p[j],b=p[(j+1)%4],m=[(a[0]+b[0])/2,(a[1]+b
 const side=(K,j,col,a,f=1)=>A_(a,()=>{const p=vtx(K);g.lineCap='round';g.strokeStyle='#3a1857';g.lineWidth=(K.i?15:17)*f;line(p[j],p[(j+1)%4]);g.strokeStyle=col;g.lineWidth=(K.i?10:12)*f;line(p[j],p[(j+1)%4])});
 function fly(s,a,b,t,d,z0,z1,c0,c1,al=1,lift=60){const u=E(t,d);txt(s,mix(a[0],b[0],u),mix(a[1],b[1],u)-lift*sin(PI*u),mix(z0,z1,u),cmix(c0,c1,u),'center',al)}
 // ---- the sentence ABCD ~ EFGH
-const RX={A:1200,B:1252,C:1304,D:1358,'~':1122,p1:1502,p2:968,E:690,F:738,G:789,H:844,pr:1700};
+const RX={A:1200,B:1252,C:1304,D:1358,'~':1122,p1:1502,p2:968,E:662,F:710,G:761,H:816,pr:1700};
 const rowS=(n)=>[960+(RX[n]-1125)*1.3,930],rowH=(n)=>[960+(RX[n]-1212),92];
 function badge(n,x,y,a,ok){A_(a,()=>{g.beginPath();g.arc(x,y,33,0,7);g.fillStyle=GO;g.fill();txtp(n,x,y+2,42,'#3a1857');if(ok>0){g.strokeStyle=CR;g.lineWidth=8;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(x-82,y);if(ok<.4)g.lineTo(x-82+14*ok/.4,y+14*ok/.4);else{g.lineTo(x-68,y+14);g.lineTo(x-68+28*(ok-.4)/.6,y+14-34*(ok-.4)/.6)}g.stroke()}})}
 const txtp=(s,x,y,z,col)=>{g.font=`700 ${z}px C`;g.textAlign='center';g.textBaseline='middle';g.direction='ltr';g.fillStyle=col;g.fillText(s,x,y)};
@@ -131,7 +131,7 @@ function draw(W){w=W;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalComposi
   txt('المضلع',...rowS('p1'),76,CR,'center',E(65.7,.5)*oa);txt('المضلع',...rowS('p2'),76,CR,'center',E(72.6,.5)*oa);
   for(const n in T)if(w>=T[n]-.3){const i=NM[1].includes(n)?1:0,K=Ks[i],j=NM[i].indexOf(n),z=lz(K);const u=E(T[n]-.3,.75)-bk;const a=labp(K,j,z),b=rowS(n);txt(n,mix(a[0],b[0],u),mix(a[1],b[1],u)-70*sin(PI*u),mix(z,84,u),cmix(CR,i?'#FFC861':'#FF9A7E',u),'center',w<80.2?1:1-E(80.7,.4))}
   if(w>=69.2){const s=rowS('~'),tail=()=>{const t=69.2,W0=w;w=t;const K=kst(0),q=vtx(K)[3];w=W0;const L=[],R=[];for(let i=0;i<=30;i++){const f=i/30,x=q[0]-f*75-12*sin(f*7),y=q[1]+f*185,h=7+7*Math.abs(sin(f*8));L.push([x-h,y]);R.unshift([x+h,y])}return poly([...L,...R])};
-   const pu=1+.35*(bump(70,.9)+bump(72.3,.7)+bump(78.9,1.1));if(w<70.4)morph('tl',tail,()=>place('~',s[0],s[1],150),(w-69.2)/1.2,CR,GO);else{glow(s[0],s[1],170,'rgba(255,190,90,.5)',(pu-1)*2*oa);shape('~',s[0],s[1],150*pu,GO,oa)}
+   const pu=1+.35*(bump(70.4,.9)+bump(72.3,.7)+bump(78.9,1.1));if(w<70.4)morph('tl',tail,()=>place('~',s[0],s[1],150),(w-69.2)/1.2,CR,GO);else{glow(s[0],s[1],170,'rgba(255,190,90,.5)',(pu-1)*2*oa);shape('~',s[0],s[1],150*pu,GO,oa)}
    txt('رمز التشابه',s[0],s[1]-92,46,GO,'center',Math.max(win(70.0,72.2,.4),win(78.8,80.3,.4)))}}
  // 3 example --------------------------------------------------
  const hd=E(88.2,.5)*(1-E(237,.5));
@@ -153,17 +153,17 @@ function draw(W){w=W;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalComposi
  const R4=w>=119&&w<194.2;
  if(R4){const yc=mix(770,655,E(145.6,1)),sp=62,z=70,off=1-E(183.4,.6)*1,go=1-E(190.8,.6);
   const S=[[122.6,125.6],[131.1,132.2],[137.5,138.9],[141.6,144.0]],nm=[['AB','EF'],['BC','FG'],['CD','GH'],['AD','EH']],V=[[155.0,159.4],[165.1,169.1],[171.3,176.6],[178.8,182.3]],hv=[[153.4,157.9],[162.9,167.6],[169.8,175.4],[178.2,181.3]];
-  for(let j=0;j<4;j++){for(let i=0;i<2;i++){const t=S[j][i],Y=yc+(i?sp+6:-sp);for(let m=0;m<2;m++){const n=nm[j][i][m];if(w<t-.1)continue;const u=E(t-.1+m*.18,.85),a=rowH(n);const X=FX[j]+(m-.5)*50+(i?95*sin(PI*u):0),h=bump(hv[j][i],1.1);txt(n,mix(a[0],X,u),mix(a[1],Y,u)+(u<1?40*sin(PI*u):0),mix(60,z*(1+.18*h),u),cmix(CR,PC[j],u),'center',go)}
+  for(let j=0;j<4;j++){for(let i=0;i<2;i++){const t=S[j][i],Y=yc+(i?sp+6:-sp);for(let m=0;m<2;m++){const n=nm[j][i][m];if(w<t-.1)continue;const u=E(t-.1+m*.18,.85),a=rowH(n);const X=FX[j]+(m-.5)*50+(i?135*sin(PI*u):0),h=bump(hv[j][i],1.1);txt(n,mix(a[0],X,u),mix(a[1],Y,u)+(u<1?40*sin(PI*u):0),mix(60,z*(1+.18*h),u),cmix(CR,PC[j],u),'center',go)}
     side(Ks[i],j,PC[j],Math.max(win(t-.2,t+1.5,.3),win(hv[j][i],V[j][i]+.7,.3)));
     // the measure leaves the drawing and takes its place
-    const tv=V[j][i];if(w>=tv-.25&&w<186.2){const q=nump(Ks[i],j,38),u=E(tv-.25,.8),Yn=900+(i?66:-62);A_(1-E(185.3,.2),()=>fly(LEN[i][j],q,[FX[j],Yn],tv-.25,.8,38,74,'#9FEBFF',CR))}}
+    const tv=V[j][i];if(w>=tv-.25&&w<186.2){const q=nump(Ks[i],j,38),u=E(tv-.25,.8),Yn=900+(i?53:-51);A_(1-E(185.3,.2),()=>fly(LEN[i][j],q,[FX[j],Yn],tv-.25,.8,38,74,'#9FEBFF',CR))}}
    fl(FX[j],yc,130,E(S[j][0]+.7,.5)*go);if(j<3)txt('=',(FX[j]+FX[j+1])/2,yc-3,70,GO,'center',E(S[j+1][0]-.4,.4)*go);
    fl(FX[j],900,130,E(V[j][0]+.5,.5)*(1-E(185.3,.2)));if(j<3)txt('=',(FX[j]+FX[j+1])/2,897,70,GO,'center',E(V[j+1][0]-.3,.4)*(1-E(185,.3)));
    // four fractions, one number
-   if(w>=185.3&&w<187.1){const N=['F:4.5/3','F:6/4','F:3.6/2.4','F:3/2'][j];morph('fr'+j,()=>place(N,FX[j],900-1,96),()=>place('F:3/2',960,900,112),(w-185.3)/1.7,CR,GO,1)}}}
+   if(w>=185.3&&w<187.1){const N=['F:4.5/3','F:6/4','F:3.6/2.4','F:3/2'][j];morph('fr'+j,()=>place(N,FX[j],900,74),()=>place('F:3/2',960,900,112),(w-185.3)/1.7,CR,GO,1)}}}
  // 3/2 lives on: centre -> chip -> centre -> ratio of the perimeters
- const RT=[[0,0,960,900,112],[190.6,1.5,960,430,104],[227.6,.8,960,300,60],[240.8,1.0,960,500,150],[248.7,1.3,1500,850,118]],ra=w>=187.1?(1-E(195.2,.6))+E(240.9,.5)*(1-E(272.2,.7)):0;
- if(ra>0){const[x,y,z]=track(RT),pu=1+.18*(bump(187.0,.9)+bump(241.7,1)+bump(264.8,.9));glow(x,y,z*1.9,'rgba(255,180,80,.32)',ra);
+ const RT=[[0,0,960,900,112],[190.6,1.5,960,430,104],[227.6,.8,960,500,110],[240.8,1.0,960,500,150],[248.7,1.3,1500,850,118]],ra=w>=187.1?(1-E(195.2,.6))+E(240.9,.5)*(1-E(272.2,.7)):0;
+ if(ra>0){const[x,y,z]=track(RT),pu=1+.18*(bump(187.1,.9)+bump(241.7,1)+bump(264.8,.9));glow(x,y,z*1.9,'rgba(255,180,80,.32)',ra*E(187.1,.7));
   const inv=(w-268.9)/1.5;if(inv<=0)shape('F:3/2',x,y,z*pu,GO,ra);else if(inv<1)morph('inv',()=>place('F:3/2',1500,850,118),()=>place('F:2/3',1500,850,118),inv,GO,'#FF9FB8',ra);else shape('F:2/3',x,y,z,'#FF9FB8',ra);
   if(w<196){const u=E(192.0,.6);txt('التناسب',960,610,56,CR,'center',u*(1-E(195.2,.5)));if(u>0)A_(1-E(195.2,.5),()=>{g.strokeStyle=GO;g.lineWidth=11;g.lineCap=g.lineJoin='round';const v=E(192.4,.5);g.beginPath();g.moveTo(812,612);g.lineTo(812+16*cl(v*2.5),612+16*cl(v*2.5));if(v>.4)g.lineTo(828+30*(v-.4)/.6,628-38*(v-.4)/.6);g.stroke()})}}
  spark(960,900,187.0);
@@ -179,8 +179,8 @@ function draw(W){w=W;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalComposi
  words([['نسبة',245.4],['تشابه',246.4],['المضلعين',247.6]],1255,760,76,1-E(248.6,.5));
  if(w>=250){const X=700,un=50,sw=E(266.7,1.3),rot=.07*(bump(255.7,1.1)-bump(256.7,1.1)*.8),end=E(272.2,1.4),yT=790,yB=910;g.save();g.translate(X,850);g.rotate(rot);g.translate(-X,-850);
   const o=1-E(272.1,.5),yy=[mix(yT,yB,sw),mix(yB,yT,sw)],dx=70*sin(PI*sw),qs=1-Math.min(1,1.6*bump(266.6,1.5));
-  if(w>251.2)unroll(K0,X+dx,yy[0],(w-251.3)/1.8*(1)-end*1.2,un,AM,1-E(273.4,.4));
-  if(w>259.4)unroll(K1,X-dx,yy[1],(w-259.6)/1.8-end*1.2,un,CO,1-E(273.4,.4));
+  if(w>251.2)unroll(K0,X+dx,yy[0],(w-251.3)/1.8*(1)-end*1.2,un,AM,E(251.2,.35)*(1-E(273.4,.4)));
+  if(w>259.4)unroll(K1,X-dx,yy[1],(w-259.6)/1.8-end*1.2,un,CO,E(259.4,.35)*(1-.7*bump(260.1,1.1))*(1-E(273.4,.4)));
   const lp=i=>{const top=i?sw:1-sw;return mix(1000,700,top)};
   txt('محيط ABCD',X+dx,lp(0),54,AM,'center',E(252.4,.5)*o*qs);txt('محيط EFGH',X-dx,lp(1),54,'#FF9A7E','center',E(260.9,.5)*o*qs);
   fl(X,850,930,E(258.9,.5)*o);g.restore();
