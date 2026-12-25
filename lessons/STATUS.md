@@ -1,14 +1,16 @@
 # Tabella dei video
 
-Aggiornata il 24 dicembre 2026. Una riga per ogni video, nell'ordine del corso. **✅ fatto** = confermato e caricato su Drive, con il link.
+Aggiornata il 25 dicembre 2026. Una riga per ogni video, nell'ordine del corso. **✅ fatto** = confermato e caricato su Drive, con il link.
 
-Ogni video ha anche copertina e testi per YouTube (`cover.jpg` e `youtube.md` nella sua cartella, copia su Drive). Pronti: U0.L0, U0.L1, U0.L2, U0.L3.
+Ogni video ha anche copertina e testi per YouTube (`cover.jpg` e `youtube.md` nella sua cartella, copia su Drive). Pronti: da U0.L0 a U0.L5.
 
 **Su YouTube:** U0.L0 **pubblico** dal 24 dicembre 2026: https://youtu.be/21TSRR0CUjQ, primo commento inserito, da fissare a mano (playlist pubblica «رَتِّلْ: تعلّم التجويد من الصفر»: https://www.youtube.com/playlist?list=PLG4WgSg4-qLo). Passi fatti: `youtube.json`.
 
 U0.L1 **pubblico** dal 24 dicembre 2026: https://youtu.be/yTarQ09wE0E. U0.L2 **pubblico** dal 24 dicembre 2026: https://youtu.be/3HEC2ATDF0k. Primi commenti inseriti, da fissare a mano.
 
-U0.L3 su YouTube ma **privato** dal 24 dicembre 2026: https://youtu.be/bAHujsZN0Us. Si pubblica quando lo dice il proprietario.
+U0.L3 su YouTube ma **privato** dal 24 dicembre 2026: https://youtu.be/bAHujsZN0Us. Il proprietario ha chiesto di pubblicarla (25 dicembre 2026): si pubblica la versione con la voce nuova, in preparazione sul ramo `claude/nice-ride-04acdz`, quando l'ha ascoltata; poi il primo commento.
+
+U0.L4 https://youtu.be/Y3ofxomPsKg e U0.L5 https://youtu.be/ELstSqLvV7w **pubblici** dal 25 dicembre 2026. Primi commenti inseriti, da fissare a mano.
 
 Ordine di lavoro: lezioni 01-05, poi l'unità 5 (26-37), poi 06 e tutte le altre. Su YouTube la playlist segue sempre la colonna N. Canale: [سراج الأحاديث](https://www.youtube.com/@siraajalahadith).
 
@@ -22,9 +24,9 @@ Stati: ⬜ da fare · 🖼️ immagini da approvare · 🎬 in lavorazione · �
 | 02 | U0.L2 | مَا هُوَ عِلْمُ التَّجْوِيدِ؟ | ✅ fatto (4:39) | [video](https://drive.google.com/file/d/13IcL5798xCPvH7xm1xH_zXL6FTYhJ8Gu/view) |
 | 03 | U0.L3 | حُكْمُ التَّجْوِيدِ | ✅ fatto (5:14) | [video](https://drive.google.com/file/d/1zb2GbGwRGtKDMU3awCE7Gg6YQdfqWtk5/view) |
 | 04 | U0.L4 | التَّعَوُّذُ | ✅ fatto (4:47) | [video](https://drive.google.com/file/d/1JSUsTJGuvTQeGWLzhwicpRsFEeWHViRk/view) |
-| 05 | U0.L5 | الْبَسْمَلَةُ وَأَحْكَامُهَا بَيْنَ السُّورَتَيْنِ | ⬜ da fare | |
+| 05 | U0.L5 | الْبَسْمَلَةُ وَأَحْكَامُهَا بَيْنَ السُّورَتَيْنِ | ✅ fatto (5:40) | [video](https://drive.google.com/file/d/1TpRFd_6oIquR7dc7QB_kECRCO7w3Qc55/view) |
 | | **U1** | **الْحُرُوفُ وَجِهَازُ النُّطْقِ** | ⬜ ingresso con le isolette | |
-| 06 | U1.L1 | الْحُرُوفُ الْعَرَبِيَّةُ | 🎬 video piaciuto, ingresso confermato; i nomi vanno in un video a parte (`U0.N-asma-wa-amakin/`, storia da approvare) | |
+| 06 | U1.L1 | الْحُرُوفُ الْعَرَبِيَّةُ | 👀 ingresso, segno e copertina confermati; video finale (5:04) da vedere, poi Drive e YouTube privato | |
 | 07 | U1.L2 | أَعْضَاءُ النُّطْقِ | ⬜ da fare | |
 | 08 | U1.L3 | كَيْفِيَّةُ حُدُوثِ الصَّوْتِ وَالْحَرْفِ | ⬜ da fare | |
 | | **U2** | **مَخَارِجُ الْحُرُوفِ** | ⬜ ingresso con le isolette | |
