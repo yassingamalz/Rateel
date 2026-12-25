@@ -714,6 +714,10 @@ Newest entries at the bottom. Status: ✅ decided by the owner · 🟡 proposed,
 | 2026-12-25 | U1.L1, how: objects of the small islands of unit 1 (pen, mirror, hammer and copper bowl), real map from al-Andalus to Iraq, new sentences on the names; questions on its page, round `nomi` | 🟡 (Claude) |
 | 2026-12-25 | U1.L1: objects of the small islands, sentences and pictures on the names confirmed on the page (round `nomi`, all as advised) | ✅ (owner) |
 | 2026-12-25 | **Names and places get a short video of their own**, in the intro; the lessons say who a name is in a few words and refer to it (lesson 6 was getting too long) | ✅ (owner) |
-| 2026-12-25 | «أَسْمَاءٌ وَأَمَاكِنُ», how: one journey on the real map (Basra, Kufa, Shatiba, Damascus, Tanta), about 2:20, no quiz, `lessons/U0.N-asma-wa-amakin/`; questions on the page of lesson 6, round `asma` | 🟡 (Claude) |
-| 2026-12-25 | Entrances: 2 or 3 more styles that take turns between the lessons (owner's wish). Proposed: boat with the lantern, down through the clouds, moon in the water, with the confirmed one (`entry(style=)`) | 🟡 (Claude) |
+| 2026-12-25 | «أَسْمَاءٌ وَأَمَاكِنُ»: later, when the owner wants (`BACKLOG.md`); story and frames are kept in `lessons/U0.N-asma-wa-amakin/` | ✅ (owner) |
+| 2026-12-25 | Entrances: for now every lesson uses the confirmed one; later small differences in the movement towards the small island, all the small islands always in sight (`BACKLOG.md`) | ✅ (owner) |
+| 2026-12-25 | **The entrance changes from unit to unit**, not from lesson to lesson: the new ones are liked and will be used; it changes already in U1.L1. Takes the place of the row above | ✅ (owner) |
+| 2026-12-25 | Unit 1 = the moon in the water (all three small islands are seen) | 🟡 (Claude) |
+| 2026-12-25 | **Concepts are always explained in the lesson**, in few words; **names of people and places** get a part in the intro. When they come back, sometimes (not always, not to be repetitive) the voice says «as we said in the introduction» | ✅ (owner) |
+| 2026-12-25 | U1.L1 (N. 06): the video is ready as it was (voice of the first version), with the confirmed entrance | ✅ (owner) |
 | 2026-12-25 | An intro entry on the difference between the riwayat: later (`BACKLOG.md`) | ✅ (owner) |

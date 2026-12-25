@@ -217,6 +217,7 @@ The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked:
 
 ## Entrance of a lesson and names (owner, 2026-12-25, on U1.L1; rules in `STORY-RULES.md` 4)
 - `engine/entry.py` takes the place of `opening.py` in all the new lessons (**confirmed by the owner on 2026-12-25**, about 8 s): sea, island, its small islands, down to the water, into the first place. The lesson gives `arrive(o, t, u)` (its first place, the near things a little closer when u < 1) and `near(o, t, v)` (plants, arches, that pass at the sides).
+- `style=` stones, moon, clouds, boat: one for each unit (owner, 2026-12-25). The length changes a little: choose it before the render, everything after it moves.
 - From the view from above to the horizon: what is under us goes out below faster than the new place comes from above, and the soft edge between them closes to nothing at the end; a soft edge that stays 330 px wide until the last frame makes the water change tone in one frame. The island must be out of the frame before the head rises, else its edge is stretched.
 - A painted plant that is cut at the edge of its sheet keeps that edge outside the screen all the time.
 - Words on a map: never over coasts and rivers; the map goes into a calm dark part where the words stand (`calm` in `U1.L1.../story2.py`), town names on the side of plain land.
