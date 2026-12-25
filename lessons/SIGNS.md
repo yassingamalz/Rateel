@@ -21,3 +21,8 @@ One idea, one sign. Look here before inventing; add a row (proposed) in the less
 | hidden noon | behind the carved window: body not seen, light comes through in the shape of the next letter; wide = heavy, thin = light | U5.L7 |
 | mistake | coral red: the thread, the path, the edge that is wrong; then it is put right | U5.L6 and wave 1 |
 | how it is read, not the Mushaf's spelling | small «تُقْرَأُ» or «لِلتَّقْرِيبِ» beside it | U5.L4, U5.L5 |
+| the letter is right | balance with the beam level, needle on its mark | U0.L3 |
+| clear mistake (jali) | the letter on the pan becomes another one, its tablet coral, and the beam falls; then it is put right | U0.L3 |
+| hidden mistake (khafi) | letter and beam stay, only the needle is a little out, the gap amber | U0.L3 |
+| height of the voice | a step of the stairs = one letter, the light over it = the voice: free to go up and down between steps, level inside one | U0.L3 |
+| length by the measures | the light stops at its mark; what goes past it is coral | U0.L3 |

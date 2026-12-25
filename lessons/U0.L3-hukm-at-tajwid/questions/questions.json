@@ -1,0 +1,318 @@
+{
+ "title": "Lezione 3: le tue scelte",
+ "rounds": [
+  {
+   "id": "cover",
+   "name": "La copertina",
+   "intro": "Il video è già su YouTube, privato. Scegli la copertina e dimmi quando pubblicarlo. Alla fine scrivi «fatto» in chat.",
+   "q": [
+    {
+     "id": "cover",
+     "t": "Quale copertina vuoi?",
+     "p": [
+      [
+       "story/cover-a.jpg",
+       "A: la bilancia che pende"
+      ],
+      [
+       "story/cover-b.jpg",
+       "B: l'ago un po' fuori posto"
+      ],
+      [
+       "story/cover-c.jpg",
+       "C: la casa dei pesi"
+      ]
+     ],
+     "c": "Per ora sul video privato c'è la A. Se scegli un'altra, la cambio io.",
+     "w": "La A si capisce subito anche piccola sul telefono: due colori, una parte che cade. La B è molto semplice. La C è bella, ma piccola si legge meno.",
+     "o": [
+      "A: la bilancia",
+      "B: l'ago",
+      "C: la casa",
+      "Nessuna, rifalle (scrivo come)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "publish",
+     "end": true,
+     "t": "Quando lo rendo pubblico?",
+     "o": [
+      "Resta privato, te lo dico io",
+      "Pubblicalo quando scrivo «fatto»",
+      "In un giorno preciso (lo scrivo)"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "video",
+   "name": "Il video",
+   "intro": "Prima guarda il video che ti ho mandato in chat, poi tocca una risposta per ogni domanda: si salva da sola. Alla fine scrivi «fatto» in chat.",
+   "q": [
+    {
+     "id": "voice",
+     "t": "La voce ti sembra giusta e chiara?",
+     "p": [],
+     "c": "Ascolta tutto il video con le cuffie. Ho già rifatto tre frasi che non erano perfette.",
+     "w": "Se una parola non ti convince, scrivi il minuto e la parola: rifaccio solo quella.",
+     "o": [
+      "Sì, va bene",
+      "C'è una parola da rifare (scrivo il minuto)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "recit",
+     "t": "Le due recitazioni di al-Husary sono tagliate bene?",
+     "p": [
+      [
+       "story/v-madd.jpg",
+       "سُوٓءَ ٱلۡعَذَابِ, 1:15"
+      ],
+      [
+       "story/v-nun.jpg",
+       "أَنفُسَكُمۡ, 1:29"
+      ]
+     ],
+     "c": "Sono due pezzi brevi della sura al-Baqara (2:49 e 2:54). Per la seconda ho scelto il punto in cui lui si ferma, così la parola non è spezzata.",
+     "w": "Controlla l'inizio e la fine: non devono sembrare tagliati.",
+     "o": [
+      "Sì, vanno bene",
+      "Taglia in un altro modo (lo scrivo)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "wrongword",
+     "t": "La parola sbagliata in rosso va bene così?",
+     "p": [
+      [
+       "story/v-jali.jpg",
+       "ث diventa س e la bilancia cade, 0:42"
+      ]
+     ],
+     "c": "Resta scritta circa 3 secondi, in rosso, poi la lettera torna giusta. Nessuno la legge.",
+     "w": "Così si capisce subito che è un errore.",
+     "o": [
+      "Sì, va bene",
+      "Meno tempo",
+      "Togli la parola, lascia solo le lettere"
+     ],
+     "r": 0
+    },
+    {
+     "id": "arches2",
+     "t": "I tre archi si leggono bene?",
+     "p": [
+      [
+       "story/v-archi.jpg",
+       "Lo stesso ago, tre regole, 3:07"
+      ]
+     ],
+     "c": "Ho aggiunto sotto i titoli anche le ragioni: «كَذِبٌ فِي الرِّوَايَةِ» davanti al maestro, «تَرَكَ الأَكْمَلَ» per il musulmano comune.",
+     "w": "Tutto è del libro. Guardalo anche sul telefono: le scritte piccole devono leggersi.",
+     "o": [
+      "Sì, si legge bene",
+      "Scritte più grandi",
+      "Meno scritte"
+     ],
+     "r": 0
+    },
+    {
+     "id": "stairs2",
+     "t": "La scala della voce è chiara?",
+     "p": [
+      [
+       "story/v-scala.jpg",
+       "La luce sale e scende da una lettera all'altra, 3:41"
+      ],
+      [
+       "story/v-rompe.jpg",
+       "Dentro una lettera sola non si cambia, 3:57"
+      ]
+     ],
+     "c": "Ogni gradino è una lettera. La luce può salire e scendere tra i gradini. Dentro un gradino resta ferma, se no il suono si rompe.",
+     "w": "È il passaggio più difficile della lezione: dimmi se lo capisci senza spiegazioni.",
+     "o": [
+      "Sì, è chiara",
+      "Più lenta",
+      "Non si capisce (lo scrivo)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "moves",
+     "t": "I passaggi da un luogo all'altro ti piacciono?",
+     "p": [
+      [
+       "story/v-porta.jpg",
+       "Si entra dalla porta, 0:16"
+      ],
+      [
+       "story/v-muro.jpg",
+       "Dalla scala al muro sul mare, 4:14"
+      ]
+     ],
+     "c": "Non ci sono tagli: porta, finestra, arco, scala, muro all'alba.",
+     "w": "Mentre la camera passa, il titolo si scioglie e diventa quello nuovo.",
+     "o": [
+      "Sì",
+      "Più lenti",
+      "Cambiane uno (scrivo quale)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "ok",
+     "t": "Posso passare alla copertina?",
+     "p": [],
+     "c": "Se va bene, faccio tre copertine diverse e i testi per YouTube. Se c'è qualcosa da cambiare, prima lo sistemo.",
+     "w": "Scrivi qui anche ogni altra cosa che hai notato, con il minuto.",
+     "o": [
+      "Sì, vai con le copertine",
+      "Prima correggi quello che ho scritto"
+     ],
+     "end": true
+    }
+   ]
+  },
+  {
+   "id": "story",
+   "name": "Storia e luoghi",
+   "intro": "Tocca una foto per vederla grande, poi una risposta per ogni domanda: si salva da sola. Alla fine scrivi «fatto» in chat.",
+   "q": [
+    {
+     "id": "story",
+     "t": "Ti piace la storia della bilancia?",
+     "p": [
+      [
+       "story/02-molo.jpg",
+       "Il molo: si entra nella casa dei pesi"
+      ],
+      [
+       "story/03-pende.jpg",
+       "Lahn = pendere via dal giusto"
+      ],
+      [
+       "story/04-chiaro.jpg",
+       "Errore chiaro: la lettera cambia, la bilancia cade"
+      ],
+      [
+       "story/05-nascosto.jpg",
+       "Errore nascosto: solo l'ago si sposta"
+      ]
+     ],
+     "c": "La lettera giusta sta su un piatto, quella letta sull'altro. Se la lettera cambia, la bilancia cade. Se la lettera resta la stessa ma le manca qualcosa, si sposta solo l'ago.",
+     "w": "Il libro spiega «lahn» con «pendere» (p. 40) e parla delle «bilance degli imam» (p. 49). La bilancia pesa la lettera, mai la persona.",
+     "o": [
+      "Sì, va bene",
+      "Sì, ma cambia qualcosa (lo scrivo)",
+      "No, voglio un'altra idea"
+     ],
+     "r": 0
+    },
+    {
+     "id": "arches",
+     "t": "I tre casi dell'errore nascosto sono chiari e giusti?",
+     "p": [
+      [
+       "story/07-tre-archi.jpg",
+       "Lo stesso errore in tre situazioni"
+      ]
+     ],
+     "c": "L'ago è spostato allo stesso modo in tutti e tre gli archi. Cambia solo la regola: davanti al maestro «حَرَامٌ», dal lettore esperto «مَعِيبٌ», dal musulmano comune «لَا شَيْءَ عَلَيْهِ».",
+     "w": "Sono le parole del libro (p. 46). La voce dirà anche il motivo del primo caso (è una falsità nella trasmissione) e che il musulmano comune ha lasciato la forma più completa.",
+     "o": [
+      "Sì, tienili così",
+      "Scrivi le frasi intere del libro, anche se più piccole",
+      "Cambia (lo scrivo)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "wrong",
+     "t": "Mostro scritta la parola sbagliata «فَكَسَّرَكُمْ»?",
+     "p": [
+      [
+       "story/04-chiaro.jpg",
+       "ث diventa س"
+      ]
+     ],
+     "c": "La parola giusta è «فَكَثَّرَكُمۡ». Il libro scrive accanto anche quella sbagliata, per far capire che il significato cambia.",
+     "w": "Se la mostro, è in rosso, per poco, e torna subito giusta. Nessuno la recita. Senza, si vedono solo le due lettere.",
+     "o": [
+      "Sì, in rosso e per poco, come nel libro",
+      "No, solo le lettere ث e س"
+     ],
+     "r": 0
+    },
+    {
+     "id": "husary",
+     "t": "Quali esempi di al-Husary metto?",
+     "p": [
+      [
+       "story/06-husary.jpg",
+       "al-Baqara 49, con l'ago al centro"
+      ]
+     ],
+     "c": "Il libro dà due esempi: «سُوٓءَ ٱلۡعَذَابِ» per il madd e «أَنفُسَكُم» per la nun. L'ago resta fermo al centro mentre lui recita.",
+     "w": "Prima di tagliare controllo dove lo shaykh fa davvero una pausa. Se in uno dei due non si ferma, cerco le stesse parole in un altro versetto.",
+     "o": [
+      "Tutti e due",
+      "Solo il madd",
+      "Solo la nun"
+     ],
+     "r": 0
+    },
+    {
+     "id": "stairs",
+     "t": "La scala spiega bene la melodia della voce?",
+     "p": [
+      [
+       "story/08-scala.jpg",
+       "In oro: giusto. In rosso: la voce sale e scende dentro una sola lettera"
+      ]
+     ],
+     "c": "Ogni gradino è una lettera. Tra un gradino e l'altro la voce può salire, scendere o restare uguale. Dentro un gradino la luce resta dritta; se ondeggia, si spezza.",
+     "w": "Nel video la luce farà tutte e tre le strade, così nessuno pensa che salire sia meglio.",
+     "o": [
+      "Sì, va bene",
+      "Non si capisce: cambia idea"
+     ],
+     "r": 0
+    },
+    {
+     "id": "places",
+     "t": "I luoghi dipinti sono belli e vicini all'intro?",
+     "p": [
+      [
+       "story/tutto.jpg",
+       "Tutto insieme, con un fotogramma dell'intro"
+      ],
+      [
+       "story/09-mura.jpg",
+       "Le mura sul mare all'alba"
+      ]
+     ],
+     "c": "Il viaggio: mappa delle isole, molo, casa dei pesi, tre archi, scala, mura sul mare all'alba. Tutto dipinto da ChatGPT.",
+     "w": "Dopo il tuo sì li uso per il video intero, senza stacchi, come nella lezione 2.",
+     "o": [
+      "Sì, tutti",
+      "Uno non va (scrivo quale)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "ok",
+     "end": true,
+     "t": "Posso fare la voce e il video intero?",
+     "o": [
+      "Sì, vai",
+      "No, prima cambia quello che ho scritto"
+     ]
+    }
+   ]
+  }
+ ]
+}

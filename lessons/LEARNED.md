@@ -18,7 +18,7 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 | Something alive | on every island a small movement, on the word that is said | 24 Dec, intro |
 | Logo | the real one of the app (`app_flutter/assets/ui/splash/emblem.webp`) | 24 Dec, intro |
 | Things that change | they really flow into the new thing (`U0.L0-intro/morph.py`); never vanish and come back | 24 Dec, intro |
-| Voice | Orus of `gemini-2.5-pro-preview-tts` for everything: "piu' autentica, con un po' di rumore"; one timbre in a lesson; what is heard and what is shown go together | 24 Dec |
+| Voice | **Orus of `gemini-3.8-flash-tts`, the style in its own field, for the whole channel** (chosen by the owner among three samples; it takes the place of `gemini-2.5-pro-preview-tts` of 24 Dec); one timbre in a lesson; what is heard and what is shown go together | 25 Dec |
 | **Recitation** | **only the words that are needed**, beginning at the very first letter of the first word shown, never inside a word; words that come before are not added only to reach the beginning of the aya (intro: only «وَرَتِّلِ ٱلۡقُرۡءَانَ تَرۡتِيلًا»); 1-2 s of quiet nature before it | 24 Dec, intro |
 | Recitation, end | goes on to a real pause of the reciter; the words on screen do not change (exception decided for 18:2 in U5.L5) | 23 Dec |
 | Sounds | few bells and soft; birds are heard; nature first | 24 Dec, intro |
@@ -48,10 +48,15 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 - Transcribe the cut as it will be heard, with its fade and a little silence before: a dry cut makes whisper add a letter («لأن»). It cannot write the meem of an iqlab («بُورِكَ» after «أَنۢ»): there the ear decides (U5.L2).
 
 ## 3. Voice (Google)
-- `tools/tts_whole.py script.json --model=gemini-2.5-pro-preview-tts --parts=2`: whole lesson in 2 requests. Limit: **50 requests a day for the whole key**, open again at 08:00 UTC; every session draws from the same 50, so the coordinator gives the turns.
+- **Rule of the owner, 2026-12-25, for the whole channel:** Orus, `gemini-3.8-flash-tts`, called at `v1beta/interactions` with the style in `annotations` (`speech_metadata`): «calm, warm teacher of the Quran; clear, reverent, medium-slow pace», word for word the same in every lesson. In `text` only the words to say, `<long pause>` alone on a line between the pieces. All of it is in `tools/tts_whole.py` (the default) and `tts.py`.
+- `tools/tts_whole.py script.json`: the whole lesson in 1 request (U0.L4: 18 pieces, 176 s, 27 seconds of waiting; every piece cut right, the pauses are 0.8-1.2 s). Cleaning of the whole take before the cut: `afftdn=nr=8:nf=-45`, then `loudnorm=I=-17:TP=-1.5`.
+- The old note "3.8 reads the instruction aloud" came from the style written inside the text: never put it there.
+- Its daily limit is not known: at an error 429 stop and tell the owner which limit the message names. (2.5 pro had 50 requests a day for the whole key, open again at 08:00 UTC.)
+- The three public videos (U0.L0, U0.L1, U0.L2) keep their voice. Lessons recorded but not published are recorded again **after the owner's yes to the first whole lesson** (U0.L4): new voice = new times, so `align.json`, the movements tied to the words and all the checks again.
+- `voicecheck.py` of U0.L4: pitch, level, brightness and speed of every piece, to see that the voice stays the same; `voicecheck.py hear s05` hears one piece alone (whisper on the whole take skipped «سؤال» and «وهي», which are there).
 - There is also a monthly cap on the money, which only the owner can raise. The message 429 says which of the two it is.
 - 3.1 flash: sometimes refuses an ordinary lesson (SAFETY), and its د is heard as ض. Not used.
-- After every voice: each piece transcribed alone and compared with the text; light cleaning, the same for all (`afftdn=nr=8:nf=-45`).
+- After every voice: each piece transcribed alone and compared with the text; light cleaning, the same for all (see above).
 - Whisper writes sometimes «ض» in «إدغام» also with the pro voice, and changes its answer with the length of the audio: a weak sign, not enough to refuse a voice; the ear of the owner decides (U5.L5).
 - `faster_whisper` wants the sound as an array (decoded with ffmpeg), not the path of the file.
 - `align.py` can skip words that are repeated: compare the number of words with the text; transcribing that piece alone finds them (U5.L1).
@@ -179,7 +184,17 @@ The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked:
 - The voice of Gemini can change a sentence without a warning: compare every piece with its text by score, not only by ear (`doubts.py`), then say again only those pieces in one request.
 - **Breath put into the closing goes in the middle of a real silence, measured in the wave** (`voice.py`, `pauses`), never at a time taken from `align.json`: in U0.L2 it opened a hole of a second and more inside «التحسين» and the owner heard it. After inserting, list the silences of the piece again and check that each stands between two words; the check of whisper alone does not see it.
 
+**From U0.L3 (2026-12-24):**
+- Ask ChatGPT for the FALSE meanings a picture could give, before painting: it found that the beam must be put right by a deliberate act, that both words of ط/ت are valid Qur'an, that the needle must stand still before the shaykh begins.
+- When a word is needed alone from a recitation, look for the occurrence before a pause (2:54: the second «أنفسكم», not the first), read the limits on the spectrogram, then transcribe the cut alone.
+- A rare word may be said right and heard wrong («الغنن» / «الغنى»): if two takes stay doubtful, use the word of the same meaning that the voice says clearly.
+- **Going through a door or a window:** the layer behind (sea, sky) grows together with the opening, so its edge is never seen; the opening must be enlarged until no pixel of the frame is left (measure the alpha), otherwise the last frame jumps. An object that appears «when the camera stops» needs its fade to start after the stop.
+- During a camera move the title changes shape (one long morph) instead of standing still over walls that pass under it.
+- A quiz inside a painted place: choose the camera so that a plain piece of wall is free for the signs, and hide the objects that would stand behind them; the line of the time goes under the question.
+- Two letters inside tablets: `scenes.glyph` / `letter(to=, u=)` mixes the distances from the edge, so a letter flows into another at any size.
+- Look at one frame per second of the FINISHED video, not only at chosen stills: it showed a beam falling with two equal letters (two times too close to each other) and two moons in one sky. Only the parts that change are rendered again (`run.py render <i> 32`, then `assemble 32`).
+
 ## ChatGPT's limit, and real recordings of the isti'adha (U0.L4, 2026-12-24)
-- The owner's ChatGPT account has a usage limit: on 2026-12-24 every image of U0.L4 was refused («try again at Dec 26th, 11:23 PM» UTC). Try **one** image before a whole batch, and leave some use for the covers.
+- The owner's ChatGPT account has a usage limit: on 2026-12-24 every image of U0.L4 was refused («try again at Dec 26th, 11:23 PM» UTC); an hour later it answered again. Try **one** image before a whole batch, and leave some use for the covers.
 - While waiting, the story can already be judged: sketches made with pieces painted for other lessons (`U0.L4-at-taawwudh/story.py`), clearly called sketches on the page. The real frames are still shown before the video.
 - al-Husary saying «أعوذ بالله من الشيطان الرجيم»: everyayah.com, `Husary_128kbps/audhubillah.mp3`.
