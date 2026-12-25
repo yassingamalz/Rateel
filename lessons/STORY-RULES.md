@@ -31,6 +31,7 @@ Tests, answered in writing in the lesson's `NOTES.md`:
 
 ## 3. The owner's corrections that hold for every lesson (2026-12-24)
 - **An example right after each rule**, recited by al-Husary, not only at the end (said on U5.L2, reported by its session).
+- **From the next video on (U0.L6; owner, 2026-12-25): when a concept can be helped by an image, the lesson uses it.** The image must be clever or creative enough to be really tied to the concept, not a decoration beside it (the owner's examples: the ta'awwudh = a fortress that closes round the reader; the basmala = the boat that brings you to each surah). For every concept, before the story: "is there one thing one can SEE that works the way this rule works?". If yes, it carries the explanation; if not, the concept stays plain. **It does not mean more things on the screen**: one image for each concept, calm; the videos made so far are the measure («finora i video mi piacciono un sacco»).
 - **A difficult word is explained** by the voice right where it is first heard, and written small with its meaning (2026-12-25; `LEARNED.md` 5b).
 - **The tanwin is shown with its three signs** (fath, kasr, damm), not only the damma (same).
 - **History is told concretely**: where, when, which town, on the real map (`U0.L1-al-quran/land.py`); what is not in the book carries its source.
