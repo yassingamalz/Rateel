@@ -14,6 +14,8 @@ def entry(L, E, island, lesson, objects, arrive, moon=(960, 330), t0=.35, fall=1
     ids = {k: L.job(h, 300) for k, h in LETTERS.items()}; C, box = {}, []; step = .95; dn = 2.6
     hit = dict(stones=t0 + fall, map=t0 + fall, boat=1.5, clouds=2.0, moon=2.3, ink=1.9)[style]; tm = hit + dict(stones=1.5, map=1.35, boat=.3, clouds=1.0, moon=1.0, ink=.8)[style]; ts = tm + (1.5 if style in ("ink", "map") else .9); tg = ts + step * (lesson + 1) + .5; tb = 4.3 + .8 * lesson   # hit = the island wakes, tm = the mist opens, ts = the light goes on, tg = down, tb = the boat arrives
     if style == "boat": tg = tb + .35
+    cont = style == "map" and lesson > 0; tc = ts   # a unit already begun (owner, 2026-12-25): its island and the small islands already seen are lit from the first second; the light waits on the last of them and goes on the stones to the next. Same length for every lesson
+    if cont: ts, step = tm + 1.5 + .6, 1.3; tg = ts + step + .5
     d = tg + dn
     n = len(objects); K = .62 if n <= 3 else .5
     def T(k, h=None):
@@ -39,27 +41,29 @@ def entry(L, E, island, lesson, objects, arrive, moon=(960, 330), t0=.35, fall=1
         elif style == "map": c = go((2550 + (x - 2550) * .03 * t / 2, 1410, .352 + .006 * min(t, 3.)), (x, y + 262, .655 + .008 * max(0., t - hit - 1.6)), ez((t - hit + .1) / 2.2))
         elif style == "ink": c = go((x + SPOT[0], y + SPOT[1], 3.1 + .05 * t), (x, y + 262, .655 + .008 * max(0., t - 2.4)), ez((t - .95) / 2.05))   # from the water up: the whole island of the unit with all its small islands
         else: c = go(a, (x, my, .78), ez((t - hit + .25) / 2.5))
-        c = go(c, last, ez((t - ts - .25) / (tg + .7 - ts))); return c   # it never stands still: the second way begins before the first is felt to stop
+        c = go(c, last, ez((t - tc - .25) / (tg + .7 - tc))); return c   # it never stands still: the second way begins before the first is felt to stop
     def islets(o, c, t, I, UN, M, U):
         X = lambda x: W / 2 + (x - c[0]) * c[2]; Y = lambda y: H / 2 + (y - c[1]) * c[2]; z = c[2]; g = (t - ts) / step if style != "boat" else lesson + .7 + (t - tb + .25) / .5 if t > tb - .25 else 0.   # how far the light has gone: 0 = leaves the island, j+1 = has reached the small island j
-        show = ez((t - tm + .5) / .7); st = [cv2.resize(a, None, fx=52 * z / 64, fy=52 * z / 64, interpolation=cv2.INTER_AREA) for a in M.st]
+        if cont: g = lesson + max(0., t - ts) / step
+        show = 1. if cont else ez((t - tm + .5) / .7); st = [cv2.resize(a, None, fx=52 * z / 64, fy=52 * z / 64, interpolation=cv2.INTER_AREA) for a in M.st]
         if show < .01: return
         lay = np.zeros((H, W, 4), F); light = None
         for j, r in enumerate(U.roads):
-            k_ = cl((g - j) / .86) * len(r) * (j <= lesson and style != "boat")
+            k_ = len(r) + 1. if cont and j < lesson else cl((g - j) / .86) * len(r) * (j <= lesson and style != "boat")
             for i, (x, y) in enumerate(r):
                 x_, y_ = X(x), Y(y + 3 * math.sin(t * 1.3 + i)); 
                 if not (-80 < x_ < W + 80 and -80 < y_ < H + 80): continue
                 on = ez((k_ - i) / .5); u = (t * .3 + i * .37) % 1; rr = 25 * z; I.ring(o, x_, y_ + 8 * z, rr * (1.1 + .6 * u), rr * (1.1 + .6 * u) * I.Q, I.FOAM, .3 * (1 - u) * show, max(1, int(3 * z))); a = (st[0] * (1 - on) + cv2.resize(st[1], st[0].shape[1::-1]) * on).astype(F) * show; WD.put(o, a, x_ - a.shape[1] / 2, y_ - a.shape[0] * .38); on > .02 and I.glow(o, x_, y_, 70 * z, WD.GOLD, .32 * on)
             if 0 < k_ < len(r): q = np.array([[X(x), Y(y)] for x, y in r]); v = max(0., k_ - .5); i = min(int(v), len(r) - 1); b = min(i + 1, len(r) - 1); f = v - i; light = q[i] * (1 - f) + q[b] * f - (0, 34 * z * math.sin(math.pi * (f % 1)) + 10 * z)
         for j in np.argsort([p[1] for p in U.pos]):
-            x, y = U.pos[j]; y += 4 * math.sin(t * .8 + j); q = K * z; on = ez((g - j - .86) / .3) if j <= lesson else 0.; X_, Y_ = X(x), Y(y); N = UN.N
+            x, y = U.pos[j]; y += 4 * math.sin(t * .8 + j); q = K * z; on = 1. if cont and j < lesson else ez((g - j - .86) / .3) if j <= lesson else 0.; X_, Y_ = X(x), Y(y); N = UN.N
             if not (-N * q < X_ < W + N * q and -N * q < Y_ < H + N * q): continue
             for r_ in range(2): v_ = (t * .18 + r_ / 2 + j * .2) % 1; I.ring(o, X_, Y_ + UN.dp * q, (UN.rx + 8 + 46 * v_) * q, (UN.ry + 6 + 30 * v_) * q, I.FOAM, .3 * (1 - v_) * show, max(1, int(3 * z)))
             on > .01 and I.glow(o, X_, Y_ - 70 * q, 430 * q, WD.GOLD, .34 * on); key = (j, on > .99)
             if key not in C or 0 < on < 1:   # the picture of the small island: grey-green in the mist, full of colour with the light
                 nm, bx, w = objects[j]; ob = np.zeros((N, N, 4), F); UN.shade(ob, 0, 40, 190, 34); a = UN.pic(E, nm, bx, w); UN.at(ob, a, UN.CX - w / 2, UN.CY + 72 - a.shape[0]); g_ = ob[..., :3] @ F((.2, .6, .2)); f = np.stack([g_ * .50, g_ * .60, g_ * .42], 2) + F((.13, .16, .05)) * ob[..., 3:]; ob = np.dstack([ob[..., :3] * on + f * (1 - on), ob[..., 3]]); im = U.base[j][0] * (1 - on) + U.base[j][1] * on; C[key] = (im * (1 - ob[..., 3:]) + ob).astype(F)
-            im = C[key]; hop = 1 + .045 * math.sin(math.pi * cl((g - j - .86) / .5)) * (j <= lesson); im = cv2.resize(im, None, fx=q, fy=q * hop, interpolation=cv2.INTER_AREA if q < 1 else cv2.INTER_CUBIC) * show; WD.put(o, im.astype(F), X_ - UN.CX * q, Y_ - UN.CY * q * hop)
+            im = C[key]; hop = 1 + .045 * math.sin(math.pi * cl((g - j - .86) / .5)) * ((lesson if cont else 0) <= j <= lesson); im = cv2.resize(im, None, fx=q, fy=q * hop, interpolation=cv2.INTER_AREA if q < 1 else cv2.INTER_CUBIC) * show; WD.put(o, im.astype(F), X_ - UN.CX * q, Y_ - UN.CY * q * hop)
+            if cont and j < lesson: continue   # no mist on what has been learned
             m = t - tm - .22 * j
             for c_, dx, dy, sc in ((0, -110, 26, .72), (1, 120, -50, .66)):
                 e = cl((m - .2 * c_) / 1.6); e = e * e * (3 - 2 * e); a = .84 * show * (1 - ez((e - .3) / .7))
@@ -68,12 +72,14 @@ def entry(L, E, island, lesson, objects, arrive, moon=(960, 330), t0=.35, fall=1
     def draw(o, t):
         I, UN, M, U = box[0] if box else start(); c = cam(min(t, tg + 1.6), I, U); X = lambda x: W / 2 + (x - c[0]) * c[2]; Y = lambda y: H / 2 + (y - c[1]) * c[2]; ix, iy, k = I.POS[island]; v = cl((t - tg) / dn); s = ez((v - .10) / .72)   # s = the head rises from the water to the horizon
         if s < 1:
-            a = o if s <= 0 else np.zeros_like(o); p = -.3 + .30 * ez((t - hit + .1) / .6) if island == 0 else island - 1 + .14 + .72 * (cl((t - t0) / fall) if style in ("stones", "map") else ez((t - hit + .7) / .8)) + .14 * ez((t - hit) / .5); M.open = {island: t - hit}; M.draw(a, c, t + 3, p); q = islets(a, c, t, I, UN, M, U)
+            a = o if s <= 0 else np.zeros_like(o); p = -.3 + .30 * ez((t - hit + .1) / .6) if island == 0 else island - 1 + .14 + .72 * (cl((t - t0) / fall) if style in ("stones", "map") else ez((t - hit + .7) / .8)) + .14 * ez((t - hit) / .5); M.open = {} if cont else {island: t - hit}; M.draw(a, c, t + 3, island + .0 if cont else p); q = islets(a, c, t, I, UN, M, U)
             style == "boat" and sail(a, t, c, I, M, U)
             g = (t - ts) / step; h0 = (X(ix), Y(iy - 300 * k)); h1 = (X(U.roads[0][0][0]), Y(U.roads[0][0][1])); px, py = U.pos[lesson]; end = (X(px), Y(py) - 250 * K * c[2])
             x, y = q if q is not None else h1 if g <= 0 else end
-            if g < .25: e = ez((g + .75) / 1.); x, y = h0[0] * (1 - e) + x * e, h0[1] * (1 - e) + y * e - 60 * c[2] * math.sin(math.pi * e)
-            if g > lesson + .7: e = ez((g - lesson - .7) / .5); w_ = U.roads[lesson][-1]; x, y = X(w_[0]) * (1 - e) + end[0] * e, Y(w_[1]) * (1 - e) + end[1] * e
+            if cont:
+                g = lesson + (t - ts) / step; a_, b_ = U.pos[lesson - 1]; rd = U.roads[lesson]; x, y = q if q is not None else (X(rd[0][0]), Y(rd[0][1])) if t <= ts + .1 else (X(rd[-1][0]), Y(rd[-1][1])); e = ez((t - ts + .45) / .75); x, y = X(a_) * (1 - e) + x * e, (Y(b_) - 250 * K * c[2]) * (1 - e) + y * e - 30 * c[2] * math.sin(math.pi * e)
+            elif g < .25: e = ez((g + .75) / 1.); x, y = h0[0] * (1 - e) + x * e, h0[1] * (1 - e) + y * e - 60 * c[2] * math.sin(math.pi * e)
+            if g > lesson + .7: e = ez((g - lesson - .7) / .5); w_ = U.roads[lesson][-1]; x, y = q if q is not None else (X(w_[0]), Y(w_[1])); x, y = x * (1 - e) + end[0] * e, y * (1 - e) + end[1] * e
             if style == "boat": bx, by = boat(t, I, U); e = ez((t - tb + .1) / .7); x, y = X(bx + 122 * .82) * (1 - e) + end[0] * e, Y(by - 122 * .82) * (1 - e) + end[1] * e - 50 * math.sin(math.pi * e)
             if style == "clouds" and t < ts - .7: e = cl((t - .7) / (hit - .7)); e = 1 - (1 - e) ** 2; x, y = h0[0] + 420 * (1 - e) ** 1.5, h0[1] - (h0[1] + 120) * (1 - e)
             if style in ("moon", "ink"):
@@ -129,8 +135,8 @@ def entry(L, E, island, lesson, objects, arrive, moon=(960, 330), t0=.35, fall=1
         if k > .003: o = np.zeros((H, W, 3), F); draw(o, t); out[..., :3] = out[..., :3] * (1 - k) + o * k
     back = L.world.background; L.world.background = lambda t: np.zeros((H, W, 3), F) if t < d - .6 else back(t); L.world.front = over
     L.AU += [(0., "audio/water.wav", "1.0" if style != "clouds" else "0.6", (0, d + .5)), (hit + .1, "audio/bird.wav", "0.8", None)]; L.sound(hit, "chime", "0.30"); S_ = lambda t, n, g: L.AU.append((max(0., t), f"audio/sfx/{n}.wav", g, None))
-    if style in ("stones", "map"): [S_(t0 + fall * k / 4, f"step{k + 1}", "0.35") for k in range(4) if island]
-    if style != "boat": [S_(ts + step * k / 4, f"step{k % 4 + 1}", "0.30") for k in range(4 * (lesson + 1))]
+    if style in ("stones", "map"): [S_(t0 + fall * k / 4, f"step{k + 1}", "0.35") for k in range(4) if island and not cont]
+    if style != "boat": [S_(ts + step * k / 4, f"step{k % 4 + 1}", "0.30") for k in range(4 if cont else 4 * (lesson + 1))]
     if style == "clouds": S_(0., "wind", "0.35"); S_(.5, "air", "0.40"); S_(1.2, "wings", "0.30")
     if style in ("moon", "ink"): S_(.70 if style == "moon" else .52, "drop", "0.60")
     if style == "boat": S_(tb - .1, "stone", "0.25")
