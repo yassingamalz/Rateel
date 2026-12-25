@@ -13,7 +13,7 @@ Testo coranico solo da quran.com. Niente critic e niente pull request senza il m
 ## Where we are
 - **Order (owner, 2026-12-24): U0.L1 to U0.L5, then unit 5 (N. 26 to 37), then U1 and the rest.** YouTube channel: سراج الأحاديث, @siraajalahadith (`LEARNED.md`, last sections).
 - Look B (flat) with **painted objects** (Codex, `docs/CODEX.md`: a new container needs the owner's ChatGPT login). In the order of the course the owner confirms the objects of a lesson, then its video is made. The owner gets whole videos only. Confirmed video: on Drive (method in `LEARNED.md`), link in `STATUS.md`, with cover and texts for YouTube.
-- **U0.L0** done: video, cover (the standard for all), texts on Drive.
+- **U0.L0** done (new voice 2026-12-25, public: https://youtu.be/7ppYjIcO1HI): video, cover (the standard for all), texts on Drive.
 - **U0.L1** done (2026-12-24, confirmed by the owner): video 5:57, cover, texts on Drive. Its rules for every lesson are the last sections of `LEARNED.md` and section 4.
 - **U0.L2** done (2026-12-24, confirmed by the owner): video 4:39, cover, texts on Drive. First lesson with painted places and one camera without cuts: start from its `lesson.py` (class `Way`) and `scenes.py`; what was learned is in the last sections of `LEARNED.md`.
 - **U0.L3** done (2026-12-24, video confirmed by the owner): video 5:14, cover, texts on Drive; on YouTube, private. Technical model: `lesson.py`, `scenes.py` (balance, dial, letters that flow into another, doors and windows to go through). Next: U0.L4.

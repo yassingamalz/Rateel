@@ -477,10 +477,10 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] Lessons: check in every lesson, U5.L6 included, that each recitation starts at the first letter of its first word and ends at a real pause (owner, 2026-12-24; done in U5.L1-L5 and L7; to do in U5.L6)
 - [ ] Lessons engine: take in the new pieces of the lessons listed in `lessons/LEARNED.md` 7 (threads along a line, carried letter, fixed item, flowing ink, real map, scenery behind the shaykh)
 - [ ] Lessons: entrance of every unit (13 short films, 20-30 s, islets of its lessons): sketch b chosen by the owner on 2026-12-24 (`lessons/U0.L0-intro/unit/`); then the map at the start of a lesson ends on its small island.
-- [ ] Lessons: the intro into the Drive folder `Rateel 00 - Intro` (made 2026-12-24). The connector takes a file only as text inside the call: videos (67 MB) are too big, the owner puts them in by hand; then link in `lessons/STATUS.md`.
+- [x] Lessons: the intro into the Drive folder `Rateel 00 - Intro`: new voice there since 2026-12-25 (way in two steps: `lessons/LEARNED.md`, «Google Drive»), link in `lessons/STATUS.md`.
 - [ ] Lesson videos, engine: paths of the painted islands (`lessons/engine/painted.py`: `_way`, `road`, `pave`) redrawn as one continuous way, before the entrance of unit 0 and before the next lesson opening is rendered; a check in `lessons/tools/places.py` for the joints (owner, 2026-12-24).  **Drawn as one line on 2026-12-24 (U0.L2, `_land`, `_full`); still to do: the check of the joints in `places.py` and in movement.**
-- [x] **YouTube, U0.L0 on سراج الأحاديث**: public since 2026-12-24 (https://youtu.be/21TSRR0CUjQ, `lessons/youtube.json`), first comment written by the session.
-- [ ] YouTube, U0.L0: the owner pins the first comment by hand (no API for it).
+- [x] **YouTube, U0.L0 on سراج الأحاديث**: public; since 2026-12-25 with the new voice (https://youtu.be/7ppYjIcO1HI, the first one deleted, `lessons/youtube.json`), first comment written by the session.
+- [ ] YouTube, U0.L0: the owner pins the first comment by hand on the **new** video (no API for it).
 - [x] YouTube, U0.L1 and U0.L2: public since 2026-12-24 (`lessons/youtube.json`), first comments written.
 - [ ] YouTube, U0.L1 and U0.L2: the owner pins the first comments by hand.
 - [ ] **YouTube, U0.L3**: private since 2026-12-24 (https://youtu.be/bAHujsZN0Us). Cover A chosen by the owner. Waits for the owner's yes to publish; then `youtube.py publish` and `comment`, and the owner pins the comment.

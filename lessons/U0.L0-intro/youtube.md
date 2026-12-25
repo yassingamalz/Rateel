@@ -1,5 +1,5 @@
 # U0.L0: YouTube sheet
-Cover: `cover.jpg`, confirmed by the owner = `cover-scene-b.jpg` + words (`tools/cover.py`). Times checked on the final video (v7, 1:46). Copy the blocks as they are.
+Cover: `cover.jpg`, confirmed by the owner = `cover-scene-b.jpg` + words (`tools/cover.py`). Times checked on the final video (new voice of 2026-12-25, 1:37). Copy the blocks as they are.
 
 ## Title
 ```
@@ -21,10 +21,10 @@ Cover: `cover.jpg`, confirmed by the owner = `cover-scene-b.jpg` + words (`tools
 0:00 وَرَتِّلِ ٱلۡقُرۡءَانَ تَرۡتِيلًا
 0:10 أهلًا بك في «رَتِّلْ»
 0:20 الحروف والمخارج والصفات وأخطاء النطق
-0:38 النون والميم والمدود والحركات
-0:58 الوقف والابتداء والهمزات ورسم المصحف والحفظ
-1:19 ماذا ستجد في كل درس؟
-1:30 برواية حفص عن عاصم، هيّا نبدأ
+0:34 النون والميم والمدود والحركات
+0:52 الوقف والابتداء والهمزات ورسم المصحف والحفظ
+1:13 ماذا ستجد في كل درس؟
+1:22 برواية حفص عن عاصم، هيّا نبدأ
 
 الدرس التالي: القرآن الكريم
 اشترك في القناة لتصلك الدروس بالترتيب.

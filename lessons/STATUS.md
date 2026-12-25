@@ -1,10 +1,10 @@
 # Tabella dei video
 
-Aggiornata il 24 dicembre 2026. Una riga per ogni video, nell'ordine del corso. **✅ fatto** = confermato e caricato su Drive, con il link.
+Aggiornata il 25 dicembre 2026. Una riga per ogni video, nell'ordine del corso. **✅ fatto** = confermato e caricato su Drive, con il link.
 
 Ogni video ha anche copertina e testi per YouTube (`cover.jpg` e `youtube.md` nella sua cartella, copia su Drive). Pronti: U0.L0, U0.L1, U0.L2, U0.L3.
 
-**Su YouTube:** U0.L0 **pubblico** dal 24 dicembre 2026: https://youtu.be/21TSRR0CUjQ, primo commento inserito, da fissare a mano (playlist pubblica «رَتِّلْ: تعلّم التجويد من الصفر»: https://www.youtube.com/playlist?list=PLG4WgSg4-qLo). Passi fatti: `youtube.json`.
+**Su YouTube:** U0.L0 **pubblico** con la voce nuova dal 25 dicembre 2026: https://youtu.be/7ppYjIcO1HI (quello del 24 dicembre è stato cancellato su richiesta del proprietario), primo commento inserito, da fissare a mano (playlist pubblica «رَتِّلْ: تعلّم التجويد من الصفر»: https://www.youtube.com/playlist?list=PLG4WgSg4-qLo). Passi fatti: `youtube.json`.
 
 U0.L1 **pubblico** dal 24 dicembre 2026: https://youtu.be/yTarQ09wE0E. U0.L2 **pubblico** dal 24 dicembre 2026: https://youtu.be/3HEC2ATDF0k. Primi commenti inseriti, da fissare a mano.
 
@@ -16,7 +16,7 @@ Stati: ⬜ da fare · 🖼️ immagini da approvare · 🎬 in lavorazione · �
 
 | N. | Codice | Titolo | Stato | Drive |
 |---|---|---|---|---|
-| 00 | U0.L0 | Intro del corso | ✅ fatto (versione 7, 1:46) | [video](https://drive.google.com/file/d/1f4fl_NpShw5bL6tCox8aPLf3u-sXhKB2/view) |
+| 00 | U0.L0 | Intro del corso | ✅ fatto (voce nuova, 1:37) | [video](https://drive.google.com/file/d/1UK47G2vnEgH5VSuWDE5tI1K-pNxsYH36/view) |
 | | **U0** | **الْمُقَدِّمَاتُ** | 🖼️ ingresso con le isolette: immagini da approvare | |
 | 01 | U0.L1 | الْقُرْآنُ الْكَرِيمُ | ✅ fatto (5:57) | [video](https://drive.google.com/file/d/1buXXdS6sGArvFKFyGTal-kCpZqSKDBY5/view) |
 | 02 | U0.L2 | مَا هُوَ عِلْمُ التَّجْوِيدِ؟ | ✅ fatto (4:39) | [video](https://drive.google.com/file/d/13IcL5798xCPvH7xm1xH_zXL6FTYhJ8Gu/view) |
