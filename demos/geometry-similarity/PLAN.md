@@ -28,3 +28,11 @@ Place: roofs of Cairo and the Nile at sunset. Colours: plum and indigo sky, cora
 | 4:00 | ratio of similarity, perimeters, "do not turn it round" | the two outlines unroll into two straight threads, 17.1 and 11.4, ratio 3/2; if turned round, 2/3 |
 
 Checked: 4.5/3 = 6/4 = 3.6/2.4 = 3/2; 17.1/11.4 = 3/2.
+
+## How it is made (2026-12-25)
+Owner: samples approved, story stills then straight to the video («procedi direttamente con il video»).
+The scripts ran in one scratch folder (paths inside them point there): `cut.py` (voice) → `shapes.py` (texts to outlines, for the morphs) →
+`film.html` (`draw(t)`: the whole film, t = second of the voice) → `stills.js` (contact sheets) → `render.js k n` (parts, in parallel) → `mix.py` (sounds,
+at least 20 dB under the voice) → `qc.py` (jumps between frames, a sheet of frames). Pictures: `gen.sh` (Codex), then `lessons/tools/key.py` (branch `lessons`).
+Font: Cairo (@fontsource/cairo). The kites are drawn from the teacher's lengths; the diagonal (5.4) is ours, his drawing does not give the angles.
+Not in git: his recording, the edited voice, the finished video.
