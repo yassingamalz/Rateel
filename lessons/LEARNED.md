@@ -13,7 +13,7 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 | Lessons | never the same as each other: the same colours, signs, moon and shaykh, a different action, object and way | 22 Dec |
 | Letters and writing | always flat, never 3D, in the colours of the place | 23 Dec |
 | Faces, organs | must be right, not only pretty (the head of U5.L1 was drawn again) | 23 Dec |
-| Map of islands | the units are islands; camera from above, about 60 degrees; 3-4 s of map at the start of **every** lesson, the light arrives on the island of its unit | 23 Dec |
+| Map of islands | the units are islands; camera from above, about 60 degrees; at the start of **every** lesson the light arrives on the island of its unit, then its small islands, and one goes in: about 8 s, `engine/entry.py` (25 Dec; before: 3-4 s of map) | 23 and 25 Dec |
 | Fish, clouds | in the view from above fish jump out of the water; the clouds of an island let go gently when it opens | 24 Dec, intro |
 | Something alive | on every island a small movement, on the word that is said | 24 Dec, intro |
 | Logo | the real one of the app (`app_flutter/assets/ui/splash/emblem.webp`) | 24 Dec, intro |
@@ -216,7 +216,7 @@ The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked:
 - A thread along a painted road: measure the middle of the road on the picture (`mid()`), never by eye.
 
 ## Entrance of a lesson and names (owner, 2026-12-25, on U1.L1; rules in `STORY-RULES.md` 4)
-- `engine/entry.py` takes the place of `opening.py` in the new lessons (waits for the owner's yes on length and look): sea, island, its small islands, down to the water, into the first place. The lesson gives `arrive(o, t, u)` (its first place, the near things a little closer when u < 1) and `near(o, t, v)` (plants, arches, that pass at the sides).
+- `engine/entry.py` takes the place of `opening.py` in all the new lessons (**confirmed by the owner on 2026-12-25**, about 8 s): sea, island, its small islands, down to the water, into the first place. The lesson gives `arrive(o, t, u)` (its first place, the near things a little closer when u < 1) and `near(o, t, v)` (plants, arches, that pass at the sides).
 - From the view from above to the horizon: what is under us goes out below faster than the new place comes from above, and the soft edge between them closes to nothing at the end; a soft edge that stays 330 px wide until the last frame makes the water change tone in one frame. The island must be out of the frame before the head rises, else its edge is stretched.
 - A painted plant that is cut at the edge of its sheet keeps that edge outside the screen all the time.
 - Words on a map: never over coasts and rivers; the map goes into a calm dark part where the words stand (`calm` in `U1.L1.../story2.py`), town names on the side of plain land.
