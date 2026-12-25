@@ -2,6 +2,193 @@
  "title": "Lezione 6: le tue scelte",
  "rounds": [
   {
+   "id": "asma",
+   "name": "Il video dei nomi e dei luoghi",
+   "intro": "Un video a parte di circa 2 minuti: un viaggio sulla carta, da Bassora fino al ragazzo che impara. Tre immagini le hai già confermate. Di nuovo ci sono soprattutto Kufa e Tanta, e gli stili d'ingresso.",
+   "q": [
+    {
+     "id": "stili",
+     "t": "Ingressi: usiamo quattro stili a rotazione?",
+     "p": [
+      [
+       "questions/pic/s-boat.jpg",
+       "La barca con la lanterna"
+      ],
+      [
+       "questions/pic/s-clouds.jpg",
+       "La discesa tra le nuvole"
+      ],
+      [
+       "questions/pic/s-moon.jpg",
+       "La luna riflessa, una goccia la muove"
+      ]
+     ],
+     "c": "I filmati di prova sono nella chat. Il quarto stile è quello che hai già confermato (la luce sulle pietre). Lo scheletro non cambia: mare, isola, isolette, si entra. Vanno in ordine fisso, così due lezioni di fila non iniziano mai allo stesso modo.",
+     "o": [
+      "Sì, tutti e quattro a rotazione",
+      "Tolgo uno stile: scrivo quale nella nota",
+      "Solo quello già confermato"
+     ],
+     "r": 0
+    },
+    {
+     "id": "titolo",
+     "t": "Il video dei nomi: titolo e inizio",
+     "p": [
+      [
+       "../U0.N-asma-wa-amakin/story/1-apertura.jpg",
+       "Una strada di luce unisce le città"
+      ]
+     ],
+     "c": "Titolo: «أَسْمَاءٌ وَأَمَاكِنُ», nomi e luoghi. Voce: «أَهْلًا بِكْ. فِي دُرُوسِ التَّجْوِيدِ سَتَسْمَعُ أَسْمَاءَ رِجَالٍ وَأَمَاكِنْ. مَنْ هُمْ؟ وَأَيْنَ عَاشُوا؟ تَعَالَ نُسَافِرْ إِلَيْهِمْ.»",
+     "w": "Tutto il video è un solo viaggio sulla carta vera: la luce va di città in città. Durata circa 2 minuti e 20, senza quiz.",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "terre",
+     "t": "La carta dei luoghi",
+     "p": [
+      [
+       "../U0.N-asma-wa-amakin/story/2-oriente-occidente.jpg",
+       "L'immagine che hai già confermato, più l'Egitto"
+      ]
+     ],
+     "c": "Voce: «هُنَا الْمَشْرِقْ، كَالشَّامِ وَالْعِرَاقْ، وَأَهْلُهُ الْمَشَارِقَةْ. وَهُنَا الْمَغْرِبُ وَالأَنْدَلُسْ، وَأَهْلُهُمَا الْمَغَارِبَةْ.»",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "basra",
+     "t": "Bassora: Nasr ibn Asim",
+     "p": [
+      [
+       "../U0.N-asma-wa-amakin/story/3-basra.jpg",
+       "I punti cadono sulle tre lettere uguali"
+      ]
+     ],
+     "c": "Voce: «فِي الْبَصْرَةِ بِالْعِرَاقْ، نَصْرُ بْنُ عَاصِمٍ اللَّيْثِيّْ: نَقَطَ الْحُرُوفَ الْمُتَشَابِهَةْ، فَصِرْنَا نُفَرِّقُ بَيْنَ الْبَاءِ وَالتَّاءِ وَالثَّاءْ.»",
+     "w": "È nel libro (capitoli 4 e 20); la città viene da un'altra fonte.",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "kufa",
+     "t": "NUOVO. Kufa: Asim, Hafs e che cosa sono le القراءات",
+     "p": [
+      [
+       "../U0.N-asma-wa-amakin/story/4-kufa.jpg",
+       "Una lampada accende l'altra: il maestro e l'allievo. Nessuna persona disegnata"
+      ]
+     ],
+     "c": "Voce: «وَفِي الْكُوفَةِ الإِمَامُ عَاصِمٌ وَتِلْمِيذُهُ حَفْصْ. أَخَذَ حَفْصٌ الْقُرْآنَ عَنْ عَاصِمْ، وَبِرِوَايَتِهِ نَقْرَأُ الْيَوْمْ. وَالْقِرَاءَاتْ: وُجُوهٌ صَحِيحَةٌ لِقِرَاءَةِ الْقُرْآنْ، نَقَلَهَا الأَئِمَّةُ شَيْخًا عَنْ شَيْخْ.»",
+     "w": "«حفص عن عاصم» torna in moltissime lezioni.",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "shatiba",
+     "t": "Shatiba: l'imam al-Shatibi",
+     "p": [
+      [
+       "../U0.N-asma-wa-amakin/story/5-shatiba.jpg",
+       "L'immagine che hai già confermato; ora il libro porta il nome che si usa nelle lezioni"
+      ]
+     ],
+     "c": "Voce: «وَفِي شَاطِبَةَ بِالأَنْدَلُسْ وُلِدَ الإِمَامُ الشَّاطِبِيّْ. نَظَمَ حِرْزَ الأَمَانِي، قَصِيدَةً فِي الْقِرَاءَاتِ السَّبْعْ، نُسَمِّيهَا الشَّاطِبِيَّةْ. وَمِنْ طَرِيقِهَا نَتَعَلَّمُ رِوَايَةَ حَفْصْ.»",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "dimashq",
+     "t": "Damasco: l'imam Ibn al-Jazari",
+     "p": [
+      [
+       "../U0.N-asma-wa-amakin/story/6-dimashq.jpg",
+       "L'immagine che hai già confermato"
+      ]
+     ],
+     "c": "Voce: «وَمِنْ دِمَشْقَ الإِمَامُ ابْنُ الْجَزَرِيّْ، شَيْخُ الإِقْرَاءِ فِي زَمَانِهْ. نَظَمَ طَيِّبَةَ النَّشْرِ فِي الْقِرَاءَاتِ الْعَشْرْ، وَالْمُقَدِّمَةَ فِي التَّجْوِيدْ.» Di nuovo c'è solo la المقدمة.",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "tanta",
+     "t": "NUOVO. Tanta: al-Jamzuri",
+     "p": [
+      [
+       "../U0.N-asma-wa-amakin/story/7-tanta.jpg",
+       "Il libretto rosso, in versi, per i piccoli"
+      ]
+     ],
+     "c": "Voce: «وَفِي طَنْطَا بِمِصْرْ، سُلَيْمَانُ الْجَمْزُورِيّْ: نَظَمَ تُحْفَةَ الأَطْفَالْ، أَبْيَاتًا لِلصِّغَارِ فِي أَحْكَامِ التَّجْوِيدْ.»",
+     "w": "Il libro lo cita nelle lezioni sulla لام التعريف e sull'إخفاء. Nascita a Tanta e titolo del poema vengono da altre fonti.",
+     "o": [
+      "Sì, mettiamolo",
+      "No, togliamolo",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "fine",
+     "t": "La fine del viaggio",
+     "p": [
+      [
+       "../U0.N-asma-wa-amakin/story/8-fine.jpg",
+       "Tutte le città unite; la strada arriva al Mushaf"
+      ]
+     ],
+     "c": "Voce: «مِنْ مَدِينَةٍ إِلَى مَدِينَةْ، وَمِنْ شَيْخٍ إِلَى تِلْمِيذْ، حَتَّى وَصَلَ الْعِلْمُ إِلَيْكْ. فَإِذَا سَمِعْتَ اسْمًا فِي الدُّرُوسْ، فَارْجِعْ إِلَى هٰذِهِ الْخَرِيطَةْ.»",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "lezione6",
+     "t": "Nella lezione 6 basta dire questo?",
+     "c": "«فَعِنْدَ الْمَشَارِقَةْ، أَهْلِ الْمَشْرِقْ: ...» «وَعِنْدَ الْمَغَارِبَةْ، أَهْلِ الْمَغْرِبِ وَالأَنْدَلُسْ: ...» «وَعَلَى تَرْتِيبِ الْمَغَارِبَةِ مَشَى الشَّاطِبِيُّ وَابْنُ الْجَزَرِيّْ، وَهُمَا مِنْ أَئِمَّةِ الْقِرَاءَاتْ. مَنْ هُمَا؟ شَاهِدْ: أَسْمَاءٌ وَأَمَاكِنْ.» Mentre la voce rimanda al video, appare per un attimo la carta con il titolo.",
+     "w": "Circa 10 secondi in più: la lezione resta poco sopra i 5 minuti. Le frasi su Nasr di Bassora e sull'alif che allunga la voce, già confermate, restano.",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "posto",
+     "t": "Dove va il video dei nomi?",
+     "c": "Accanto all'introduzione, prima della lezione 1, senza numero: così le 66 lezioni non cambiano numero. Su Drive la cartella sarebbe «Rateel 00b - أسماء وأماكن».",
+     "o": [
+      "Sì, accanto all'introduzione, senza numero",
+      "Subito prima della lezione 6",
+      "Alla fine del corso, come approfondimento"
+     ],
+     "r": 0
+    }
+   ]
+  },
+  {
    "id": "nomi",
    "name": "Ingresso e nomi spiegati",
    "intro": "Ho raccolto le tue correzioni. Il filmato di prova dell'ingresso (12 secondi) è nella chat: guardalo prima di rispondere. Le frasi nuove NON sono nel capitolo del libro: per questo te le mostro prima di registrarle.",

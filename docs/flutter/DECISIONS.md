@@ -712,3 +712,8 @@ Newest entries at the bottom. Status: ✅ decided by the owner · 🟡 proposed,
 | 2026-12-25 | **Lesson videos, general rule: one really enters the island**, never a picture that is zoomed and stops; inside it there are the small islands, one for each lesson (`lessons/STORY-RULES.md` 4) | ✅ (owner) |
 | 2026-12-25 | **Entrance of the lessons confirmed** (owner: «l'ingresso ora è fantastico»): the one of the sample of U1.L1, about 8 s in one flight, sea, island, small islands, down to the water, into the first place (`lessons/engine/entry.py`); **standard for all the next lessons**, in place of the 3-4 s map | ✅ (owner) |
 | 2026-12-25 | U1.L1, how: objects of the small islands of unit 1 (pen, mirror, hammer and copper bowl), real map from al-Andalus to Iraq, new sentences on the names; questions on its page, round `nomi` | 🟡 (Claude) |
+| 2026-12-25 | U1.L1: objects of the small islands, sentences and pictures on the names confirmed on the page (round `nomi`, all as advised) | ✅ (owner) |
+| 2026-12-25 | **Names and places get a short video of their own**, in the intro; the lessons say who a name is in a few words and refer to it (lesson 6 was getting too long) | ✅ (owner) |
+| 2026-12-25 | «أَسْمَاءٌ وَأَمَاكِنُ», how: one journey on the real map (Basra, Kufa, Shatiba, Damascus, Tanta), about 2:20, no quiz, `lessons/U0.N-asma-wa-amakin/`; questions on the page of lesson 6, round `asma` | 🟡 (Claude) |
+| 2026-12-25 | Entrances: 2 or 3 more styles that take turns between the lessons (owner's wish). Proposed: boat with the lantern, down through the clouds, moon in the water, with the confirmed one (`entry(style=)`) | 🟡 (Claude) |
+| 2026-12-25 | An intro entry on the difference between the riwayat: later (`BACKLOG.md`) | ✅ (owner) |
