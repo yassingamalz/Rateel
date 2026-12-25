@@ -6,6 +6,7 @@ The words need free room inside the panel: 4% of the width at the sides, 10% of 
 import os, sys; sys.path[:0] = [os.getcwd(), os.path.join(os.path.dirname(os.path.abspath(__file__)), "../engine")]
 import core as E, numpy as np; L = E.load(); I = getattr(L, "QUIZ_IN", (.06, .12, .06, .12)); bad = 0
 for st, R in L.rects.items():
+    I = getattr(L, "QUIZ_IN", (.06, .12, .06, .12)); I = I[st] if isinstance(I, dict) else I
     t = L.quizzes[st][0] - .1; L.PROBE = []; E.frame(t); P, L.PROBE = L.PROBE, None; got = {}
     for kind, key, v in P:
         if kind == "text" and key in [st + r["id"] for r in R]: al, x, y = v; ys, xs = np.where(al > .3); got[key[-1]] = (x + xs.min(), y + ys.min(), x + xs.max(), y + ys.max())

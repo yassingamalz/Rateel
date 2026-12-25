@@ -53,19 +53,22 @@ T_ = dict(
  noon =[(15.4, -26.6), (25.4, -12), (18.6, .6), (9., 9.), (13.8, 11.9), (19.6, 10.8), (27, 9.8), (36, 10.2), (46, 10.2), (55, 6.8), (62, 0), (66, -9.6), (67.2, -20), (65.4, -33), (60.2, -45.4), (50.4, -49.6), (34.4, -44.6), (17.6, -37)],
 )
 MASS = dict(ya=.95, waw=.93, alif=.93)   # what we see is only the middle slice: when the tongue lies low it is wider, when it stands high its middle makes a groove; the whole muscle stays the same
-GAP = dict(waw=2.6, ya=2.4, alif=2.)   # the least distance from the palate, in mm: in the letters of madd the way of the voice is NEVER closed
+GAP = dict(waw=2.6, ya=2.4, alif=2., jeem=.1, tha=1.2, hold=5.)   # the least distance from the palate, in mm: in the letters of madd the way of the voice is NEVER closed
+T_["tha"] = [(15.4, -27), (24, -14.6), (12, -7), (-1.6, -3.4), (5, -.6), (12, 5), (21, 9.6), (32, 11.6), (45, 11), (55, 7), (62, 0), (66, -9.6), (67.2, -20), (65.4, -33), (60.2, -45.4), (50.4, -49.6), (34.4, -44.6), (17.6, -37)]   # ث: the tip under the edges of the upper front teeth, the breath goes over it
+T_["jeem"] = [(x, y + d) for (x, y), d in zip(T_["rest"], (0, 0, -1, -3, -2, 0, 1.2, 1.8, 1.8, 1, 0, 0, 0, 0, 0, 0, 0, 0))]   # the middle of the tongue leans on the hard palate (as in ج): it shows what the bone is for
 T_["meem"] = [(a + b) * .5 for a, b in zip(map(np.array, T_["rest"]), map(np.array, T_["rest"]))]
 # ---------------------------------------------------------------- the lips: upper (stands on the head), lower (moves with the jaw). 7 points: skin, red front, most forward, edge, inside, inside, behind the teeth
 UL = dict(shut=[(-3.6, 16), (-5.6, 10.6), (-7.2, 6), (-6, 2.6), (-3, 2.2), (-1.8, 6), (-.6, 12)], press=[(-3.6, 16), (-5.4, 10.6), (-6.4, 6.2), (-5, 2.4), (-2.6, 2.2), (-1.6, 6), (-.6, 12)],
           open=[(-3.4, 16), (-5.6, 11.4), (-7.2, 7.4), (-6.2, 4.2), (-3.4, 3.8), (-2, 7), (-.6, 12)], round=[(-5, 16), (-9.6, 11.6), (-14, 7.8), (-14.2, 4), (-10.6, 2.2), (-4.6, 5), (-.6, 12)], spread=[(-2.8, 16), (-4.4, 11.4), (-5.6, 7.6), (-4.8, 4.8), (-2.4, 4.4), (-1.6, 7), (-.6, 12)])
 LL = dict(shut=[(-1.2, -9), (-1.6, -3), (-3, 1.4), (-6, 2.6), (-7, -1), (-6, -6.6), (-4.2, -12)], press=[(-1.2, -9), (-1.4, -3), (-2.6, 1.6), (-5, 2.4), (-6.2, -1), (-5.6, -6.6), (-4.2, -12)],
           open=[(-1.2, -9), (-1.4, -4), (-2.6, -1), (-5.4, -.6), (-6.8, -3.4), (-6, -7.6), (-4.2, -12)], round=[(-1.2, -9), (-4, -2), (-9.4, .8), (-13, .6), (-13.8, -3), (-9.8, -8), (-5, -12.6)], spread=[(-1.2, -9), (-1, -4), (-1.8, -1.6), (-4, -1.2), (-5.2, -3.8), (-5, -7.8), (-4.2, -12)])
-LAB = dict(shut=(0, 8, 0, -4), press=(5, 10, 6, -8), open=(0, 0, 0, 0), round=(-40, 10, -44, -11), spread=(9, -5, 9, 3))   # the same lips in the painting (painted.py), pixels: upper (dx, dy), lower on the jaw (dx, dy)
+UL["firm"], LL["firm"] = UL["press"], LL["press"]
+LAB = dict(firm=(5, 16, 6, -27), shut=(0, 8, 0, -4), press=(5, 10, 6, -8), open=(0, 0, 0, 0), round=(-40, 10, -44, -11), spread=(9, -5, 9, 3))   # the same lips in the painting (headpaint.py), pixels: upper (dx, dy), lower on the jaw (dx, dy)
 # name: jaw degrees, tongue, soft palate up, upper lip, lower lip, corner of the mouth (x), folds closed, voice
 POSES = {k: dict(zip(("jaw", "tongue", "vel", "ul", "ll", "corner", "folds", "voice"), v)) for k, v in dict(
  rest=(0., "rest", 0., "shut", "shut", 4., .35, 0.), breath=(0., "rest", 0., "shut", "shut", 4., 0., 0.), alif=(9., "alif", 1., "open", "open", 10., 1., 1.), waw=(3.2, "waw", 1., "round", "round", -4., 1., 1.),
  ya=(2.6, "ya", 1., "spread", "spread", 12., 1., 1.), meem=(0., "rest", 0., "press", "press", 4., 1., 1.), noon=(2.4, "noon", 0., "open", "open", 9., 1., 1.),
- fatha=(5., "alif", 1., "open", "open", 10., 1., 1.)).items()}
+ fatha=(5., "alif", 1., "open", "open", 10., 1., 1.), both=(9., "alif", .5, "open", "open", 10., 0., 0.), nas=(9., "alif", 0., "open", "open", 10., 0., 0.), tha=(3.6, "tha", 1., "open", "open", 10., 0., 0.), jeem=(2.4, "jeem", 1., "open", "open", 11., 0., 0.), hold=(2.4, "alif", 1., "firm", "firm", 5., .3, 0.), swallow=(0., "rest", 1., "press", "press", 4., 1., 0.)).items()}
 # ---------------------------------------------------------------- positions as numbers
 def velum(v):
     """the soft palate: v 0 down .. 1 up: a flap that turns on the edge of the bone, thicker in the middle, and the uvula at its end"""
@@ -92,7 +95,7 @@ def pose(name):
     """a position as numbers: they can be mixed"""
     if name not in _P:
         d = POSES[name]; A0 = area(curve(np.array(T_["rest"]), True, 6)); T = np.array(T_[d["tongue"]], float); low = turn(np.array(T_["rest"], float), d["jaw"], TW); T[[0, 15, 16, 17]] = low[[0, 15, 16, 17]]; T[14] = (T[14] + low[14]) / 2; T = _tidy(T, d["jaw"], d["vel"], A0 * MASS.get(name, 1.), GAP.get(name, .7))   # below, it is fastened to jaw and hyoid: always the same points
-        _P[name] = dict(d, lab=np.array(LAB[d["ul"]], float), tongue=turn(T, -d["jaw"], TW), ul=np.array(UL[d["ul"]], float), ll=np.array(LL[d["ll"]], float), cover=0., gap=GAP.get(name, .7), mass=MASS.get(name, 1.))   # the tongue is kept as it is with the jaw closed: so it is always carried by it
+        _P[name] = dict(d, lab=np.array(LAB[d["ul"]], float), tongue=turn(T, -d["jaw"], TW), ul=np.array(UL[d["ul"]], float), ll=np.array(LL[d["ll"]], float), cover=float(name == "swallow"), gap=GAP.get(name, .7), mass=MASS.get(name, 1.))   # the tongue is kept as it is with the jaw closed: so it is always carried by it
     return _P[name]
 def mix(p, q, u):
     """u = one number, or one for each part: dict(jaw=, tongue=, lips=, vel=, folds=)"""

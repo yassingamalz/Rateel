@@ -1,6 +1,6 @@
 """Frames of the story with the real mouth of the engine (the places are still to be painted: here a plain ground). story.py [text] [s1 ...] -> story/"""
 import json, os, subprocess, sys; sys.path[:0] = ["../engine", "."]
-import cv2, numpy as np, organs as O, painted as P; from moto import bg, glyph, W, H, F, GOLD, CREAM, ez; from multiprocessing import Pool
+import cv2, numpy as np, organs as O, headpaint as P; from moto import bg, glyph, W, H, F, GOLD, CREAM, ez; from multiprocessing import Pool
 N = dict(aqsa="أَقْصَى الْحَلْقِ", wasat="وَسَطُ الْحَلْقِ", adna="أَدْنَى الْحَلْقِ", khay="الْخَيْشُومُ", jawf="الْجَوْفُ", lith="اللِّثَةُ", muq="مُقَدَّمُ الْحَنَكِ", azm="الْحَنَكُ الْعَظْمِيُّ", lah="الْحَنَكُ اللَّحْمِيُّ", lahat="اللَّهَاةُ",
  jidh="جِذْرُهُ", aq="أَقْصَاهُ", wa="وَسَطُهُ", tar="طَرَفُهُ", ras="رَأْسُهُ", thanaya="الثَّنَايَا", rabaiyat="الرَّبَاعِيَاتُ", anyab="الأَنْيَابُ", dawahik="الضَّوَاحِكُ", tawahin="الطَّوَاحِنُ", nawajidh="النَّوَاجِذُ", nafas="نَفَسٌ", sawt="صَوْتٌ", fam="مِنَ الْفَمِ", anf="مِنَ الْخَيْشُومِ", mzm="لِسَانُ الْمِزْمَارِ", hanak="الْحَنَكُ الأَعْلَى", lisan="اللِّسَانُ", asnan="الأَسْنَانُ",
  a="ا", m="مۡ")

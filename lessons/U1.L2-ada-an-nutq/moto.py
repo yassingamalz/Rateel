@@ -2,7 +2,7 @@
   moto.py text | film | tavola | check       -> out/prova-movimento.mp4, story/tavola-bocca.jpg
 The sounds are of the voice of the channel (Orus): ا «آ», م inside «أَمْ», ن inside «أَنْ»; the times are read on the spectrum: when the energy over 550 Hz falls, the mouth has closed."""
 import json, os, subprocess, sys; sys.path[:0] = ["../engine", "."]
-import cv2, numpy as np, organs as O, painted as P
+import cv2, numpy as np, organs as O, headpaint as P
 from multiprocessing import Pool
 F = np.float32; W, H, FPS, D = 1920, 1080, 25, 11.; GOLD, CREAM = O.hx("#F0C060"), O.CREAM
 KEYS = [(0, "rest", 1), (3.0, "alif", .55), (4.75, "rest", .7), (5.52, "fatha", .5), (5.79, "meem", .30), (7.35, "rest", .5), (7.92, "fatha", .5), (8.16, "noon", .32), (9.6, "rest", .7)]
