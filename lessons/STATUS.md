@@ -8,11 +8,9 @@ Ogni video ha anche copertina e testi per YouTube (`cover.jpg` e `youtube.md` ne
 
 U0.L1 **pubblico** dal 24 dicembre 2026: https://youtu.be/yTarQ09wE0E. U0.L2 **pubblico** dal 24 dicembre 2026: https://youtu.be/3HEC2ATDF0k. Primi commenti inseriti, da fissare a mano.
 
-U0.L3 su YouTube ma **privato** dal 24 dicembre 2026: https://youtu.be/bAHujsZN0Us. Si pubblica quando lo dice il proprietario.
+U0.L3 su YouTube ma **privato** dal 24 dicembre 2026: https://youtu.be/bAHujsZN0Us. Il proprietario ha chiesto di pubblicarla (25 dicembre 2026): si pubblica la versione con la voce nuova, in preparazione sul ramo `claude/nice-ride-04acdz`, quando l'ha ascoltata; poi il primo commento.
 
-Anche **privato**, dal 25 dicembre 2026: U0.L4 https://youtu.be/Y3ofxomPsKg.
-
-U0.L5 **pubblico** dal 25 dicembre 2026: https://youtu.be/ELstSqLvV7w. Primo commento inserito, da fissare a mano.
+U0.L4 https://youtu.be/Y3ofxomPsKg e U0.L5 https://youtu.be/ELstSqLvV7w **pubblici** dal 25 dicembre 2026. Primi commenti inseriti, da fissare a mano.
 
 Ordine di lavoro: lezioni 01-05, poi l'unità 5 (26-37), poi 06 e tutte le altre. Su YouTube la playlist segue sempre la colonna N. Canale: [سراج الأحاديث](https://www.youtube.com/@siraajalahadith).
 
