@@ -2,6 +2,54 @@
  "title": "Lezione 8: le tue scelte",
  "rounds": [
   {
+   "id": "copertina",
+   "name": "Copertina",
+   "intro": "Il video è già su YouTube, privato e programmato. Per ora ha la copertina A: se ne scegli un'altra la cambio prima che esca.",
+   "q": [
+    {
+     "id": "quale",
+     "t": "Quale copertina?",
+     "p": [
+      [
+       "cover-a.jpg",
+       "A: un grande orecchio di pietra, il suono parte dalla ciotola"
+      ],
+      [
+       "cover-b.jpg",
+       "B: il martello e la ciotola di rame"
+      ],
+      [
+       "cover-c.jpg",
+       "C: la lettera مَ sulla tavola, con ciotola e martello ai piedi"
+      ]
+     ],
+     "c": "Stesso stile delle lezioni 6 e 7: stemma, titolo in oro, isola a destra. Nessuna di queste scene è già stata usata.",
+     "w": "Consiglio la A: l'oggetto è chiaro e molto grande, e si capisce subito che si parla di suono, anche in piccolo sul telefono. La C somiglia un po' alla copertina della lezione 6.",
+     "o": [
+      "A, l'orecchio",
+      "B, martello e ciotola",
+      "C, la lettera مَ",
+      "Nessuna: scrivo che cosa cambiare"
+     ],
+     "r": 0
+    },
+    {
+     "id": "giorno",
+     "t": "Quando deve uscire?",
+     "p": [],
+     "c": "L'ho programmata per giovedì 31 dicembre 2026 alle 17:00, ora italiana.",
+     "w": "La lezione 7 esce lunedì 28 alla stessa ora: tre giorni bastano per vederla prima di questa. Posso spostare il giorno in qualsiasi momento prima dell'uscita.",
+     "o": [
+      "Giovedì 31 dicembre alle 17:00",
+      "Venerdì 1 gennaio alle 17:00",
+      "Sabato 2 gennaio alle 17:00",
+      "Un altro giorno: lo scrivo nella nota"
+     ],
+     "r": 0
+    }
+   ]
+  },
+  {
    "id": "storia",
    "name": "Storia e movimento",
    "intro": "Le immagini sono fotogrammi veri, fatti con gli sfondi e gli oggetti appena dipinti. Tocca una risposta: si salva da sola.",
