@@ -55,6 +55,12 @@ Backgrounds painted by Codex. Handles without a channel on 2026-12-25: @rateel_t
   (`video/noise.py`, `clean.py`). **No water, wind or night bed in Shorts.** The published lessons use beds too: to be listened to again.
 
 ## Storyboards (round 3 of the page, `answers/r3`), frames in `docs/design-assets/channel-shorts/storyboard/`
+**Look (owner, 2026-12-25): the same as the channel's covers and lessons**: «stroke nero no, elementi messi per bene, non troppo oro».
+Flat matte teal sea, one round island centred, one large cream object, emblem above, ivory line + gold line in `cover.woff2`; gold
+only on what matters, no dark outline or shadow round words, no light rays; signs on cream in ink green, the taught one in amber.
+Text is centred by its measured ink; nothing important under y 1650. `storyboard/prep.py` (scenes), `storyboard/sb.js` (frames).
+The first drawings (light beam on a rug, golden fork) were refused for this.
+
 Principle: test the viewer on something they recite every day, close with a question answered by the next Short or a lesson.
 - A, first: 17 times a day → 1:5 → the shadda of إِيَّاكَ → two letters in one → how many shaddas in al-Fatiha?
 - B: أَعُوذُ, where is your tongue? → 113:1 → say it now → tongue and teeth → ذ and ظ, same place, what differs?

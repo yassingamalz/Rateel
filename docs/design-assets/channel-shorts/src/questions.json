@@ -4,14 +4,30 @@
   {
    "id": "r3",
    "name": "Storyboard nuovi",
-   "intro": "I tre campioni sono scartati. Prima di fare altri video scegliamo qui la storia. Lo Short non annuncia più una lezione: mette alla prova chi guarda su qualcosa che recita ogni giorno, e lascia aperta una domanda.",
+   "intro": "Le storie sono le stesse, i disegni sono rifatti nello stile delle copertine e delle lezioni: mare verde piatto, un'isoletta con un solo oggetto grande color crema, oro solo sulla parola importante, nessun contorno scuro. Prima di fare un video scegli qui.",
    "q": [
+    {
+     "id": "look",
+     "t": "Lo stile adesso è quello giusto?",
+     "p": [
+      [
+       "sb2-c.jpg",
+       "La barca con la vela è quella della lezione 5; padiglione e isola sono nuovi, rifatti su quel modello"
+      ]
+     ],
+     "c": "Barca, testa, simbolo e caratteri sono quelli delle lezioni. Isole, arco, tavola crema e padiglione sono nuovi, disegnati partendo dalle copertine.",
+     "o": [
+      "Sì, questo stile per tutti gli Shorts",
+      "Da cambiare: scrivo che cosa nella nota"
+     ],
+     "r": 0
+    },
     {
      "id": "a",
      "t": "Storia A. La reciti 17 volte al giorno",
      "p": [
       [
-       "sb-a.jpg",
+       "sb2-a.jpg",
        "Da sinistra a destra: i cinque momenti"
       ]
      ],
@@ -29,7 +45,7 @@
      "t": "Storia B. Dov'è la tua lingua?",
      "p": [
       [
-       "sb-b.jpg",
+       "sb2-b.jpg",
        "Da sinistra a destra: i cinque momenti"
       ]
      ],
@@ -47,7 +63,7 @@
      "t": "Storia C. Tu cosa fai?",
      "p": [
       [
-       "sb-c.jpg",
+       "sb2-c.jpg",
        "Da sinistra a destra: i cinque momenti"
       ]
      ],
