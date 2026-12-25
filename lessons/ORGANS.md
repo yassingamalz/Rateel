@@ -45,3 +45,5 @@ Vowels and madd (book, ch. 05 p. 87-91): sakin = the two parts meet; with a vowe
 - The model in millimetres is carried onto the painting by landmarks (teeth, palate, wall, jaw, soft palate): a contact in the model is a contact in the painting. `moto.py paint` measures it.
 - The painted jaw turns round a point lower than the joint, because in a real mouth the condyle also glides forward while it opens (g): with the joint itself the lower teeth would end in front of the upper ones.
 - Not painted yet: arch of the teeth, side edge of the tongue from above, swallowing.
+- Positions added in U1.L2: `tha` (tip under the edges of the upper front teeth, breath without voice), `jeem` (middle on the hard palate), `hold` and `swallow` (soft palate up, folds together, epiglottis bent: `cover`), `both`, `nas` (mouth open, soft palate down). `P.head(..., under=f)` draws food behind the tongue. Measures: `U1.L2-ada-an-nutq/poses.py`, `check.py`.
+- `jeem` was made to show the tongue leaning on the bone; for the lesson of the letter ج it must be checked again with the book.

@@ -257,3 +257,8 @@ The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked:
 - **One painting is enough for a head that moves** (U1.L2): ChatGPT paints it once, then paints it again «without tongue, soft palate, epiglottis»: the two match to a pixel, the second is what stands behind. Pieces cut along traced outlines, bent with a thin-plate map (`engine/headpaint.py`, about 0.3 s a frame).
 - ChatGPT's image tool refused the folds closed; not insisted: they are the open ones moved by code.
 - A measure that does not change after a change to the drawing is a wrong measure: the outline of the soft palate was closed the wrong way round.
+- **Before writing a new file in `engine/`, look whether the name exists** (U1.L2): the painted head was saved as `painted.py`, over the map of islands of all the lessons, and pushed; older lessons could not be drawn any more until it was restored (the head is `headpaint.py`). After a change in `engine/`, load the `scenes.py` of an older lesson.
+- Hard limits in a rule («if nearer than 14») make a moving part jump when it crosses them: let the weight go to zero little by little. «Is it inside?» is asked to the outline, not to «is it higher than the nearest point».
+- A short sound at the end of a long take can be lost (the ث of «أَثْ»): look at the spectrum of every example letter, and record its sentence alone if it is weak.
+- A small sound demonstrated on the mouth can be heard again later from the same recording (`AU` with a cut): then mouth and voice are together also where the narrator only explains.
+- Two different pictures of the same thing (tongue from the side, from above) join if one goes INTO the red of the first and out of the red of the second.

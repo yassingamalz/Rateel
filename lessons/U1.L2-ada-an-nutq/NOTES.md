@@ -53,9 +53,19 @@ Breath is not a letter · the epiglottis never closes while one speaks · folds 
 4. النواجذ = the last molars, as in the book; the lexicons differ.
 5. The still sheet has not been seen by a teacher of tajwid.
 
-## Not done yet
-Painted places and elements (ChatGPT not logged in on 2026-12-25), swallowing and ث poses, voice, video.
-
 ## Painted head (2026-12-25)
-Style 2 chosen by the owner. Measured on the painting (`moto.py paint`): م lips pressed; ن tip to gum 0.1 mm; soft palate to wall 0.4 mm in ا و ي (its painted edge); way over the tongue at least 1.8 mm in ا و ي; still parts still. The painted jaw turns round a point lower than the joint, since the condyle also glides forward in opening: general anatomy (g), **source still to be written here** before the video.
-Still to paint: places, mirror, arch of the teeth, side edge of the tongue from above; poses for swallowing and ث.
+Style 2 chosen by the owner. Measured on the painting (`moto.py paint`): م lips pressed; ن tip to gum 0.1 mm; soft palate to wall 0.4 mm in ا و ي (its painted edge); way over the tongue at least 1.8 mm in ا و ي; still parts still. The painted jaw turns round a point 40 mm below the joint and 3.5 mm in front of it: in living people the centre of rotation for the full opening lies on average 32.4 ± 7.4 mm below the condyle and 0.2 mm behind it, because the condyle also glides forward (PMC12553608). Ours is within that range.
+
+## The film (`lesson.py`, `scenes.py`), 2026-12-25
+Order of the steps: … s10, **Q3**, s11, **Q2**, closing (Q3 was moved: the lit uvula is seen while we come out of the mirror).
+| Place | What happens |
+|---|---|
+| room at night | the sky of the entrance stands in the round mirror; fog blooms at «تنفس»; the question is written in the fog |
+| inside the mirror | one head, the camera follows the breath: folds, epiglottis (a bite of a date is swallowed), soft palate, roof, tongue |
+| tongue from above, three small mirrors, two rows of teeth | we go INTO the tongue and into a tooth and come out of them |
+| room at dawn, roof at dawn, town | out of the mirror; al-Husary; closing |
+Words explained the first time: الخيشوم, الجوف, أقصى/أدنى الحلق, لسان المزمار, اللهاة. Named only, with «you will see its letters later»: أقصى/أدنى/منتهى الحافة (doubt 1: the picture does not say which end is which).
+**Sounds:** the mouth moves on the recorded sound: آ 11.14 of s05, أَمْ 18.20 (lips closed 18.34), إي 15.34 and أو 18.57 of s07, أَثْ (vowel 26.63, hiss 26.82-27.35 of s09, `take2.py`, `put.py`: in the whole take the ث could not be heard). «أَمْ» after Q1 and «أُو» at the end of s10 are the same recordings heard again. Where no sound is heard no golden voice goes out of the mouth; only in s03 the folds tremble while they are told (slow motion).
+**Swallowing:** soft palate up, lips shut, folds together, epiglottis bent back over the windpipe, the food goes behind it into the gullet (StatPearls NBK538307). The bend of the epiglottis is drawn by us from that description, not from a film.
+**Lower row of teeth:** the upper row turned over, with the floor of the mouth and the tongue in place of the palate. Real lower front teeth are narrower than the upper ones: simplified.
+Checks: `check.py` (jumps, tongue against palate and wall), `poses.py` (what touches in every position).

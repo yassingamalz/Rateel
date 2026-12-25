@@ -20,7 +20,7 @@ STRIP = A((752, 436), (782, 438), (798, 465), (809, 500), (806, 530), (799, 552)
 STILL = [((0, 0), TOOTH), ((7.2, 8.2), (836, 411)), ((13, 11.6), (866, 396)), ((17.5, 15), (890, 366)), ((24, 18.4), (922, 345)), ((33, 20.4), (978, 337)), ((43, 20.2), (1040, 337)), ((52, 18.4), (1098, 344)), ((82, 10), (1310, 425)), ((82, -5), (1303, 507)), ((82.2, -25), (1288, 617)), ((82, -45), (1280, 727)), ((81.4, -62), (1279, 800)),
          ((57.8, -78), (1112, 849)), ((76.4, -78), (1236, 849)), ((58.2, -110), (1118, 1000)), ((75.8, -110), (1211, 1000)), ((51, -51), (1112, 728)), ((-8, 54), (722, 200)), ((80, 28), (1296, 290)), ((40, 39), (985, 235)), ((58, 56), (1130, 130))]
 JAW = [((3.4, -1), (823, 541)), ((9.4, -11), (860, 583)), ((13.4, -23), (886, 607)), ((3, -40.5), (846, 738)), ((-1.6, -27), (818, 650))]   # (mm with the jaw closed) -> painting
-HINGE = A(1290, 430); OPEN0, JAW0 = 11.4, 9.   # the point round which the painted jaw turns: near the opening for the nerve in the branch of the jaw, not the condyle, because the condyle also glides forward when the mouth opens (NOTES.md); degrees in the painting = 9 of the model
+HINGE = A(1290, 430); OPEN0, JAW0 = 11.4, 9.   # the point round which the painted jaw turns: about 40 mm below the condyle, not the condyle itself, because it also glides forward when the mouth opens (PMC12553608, NOTES.md of U1.L2); degrees in the painting = 9 of the model
 VDOWN = A((1106, 331), (1150, 340), (1192, 362), (1222, 398), (1240, 446), (1247, 505))   # middle of the soft palate when it hangs
 # ---------------------------------------------------------------- bending
 def tps(a, b, lam=0.):
