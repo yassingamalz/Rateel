@@ -420,12 +420,9 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] Courses «لام التعريف» (data 12) has no book topic: stays «قريبًا».
 
 ## Voice of the lesson videos (2026-12-25)
-- [ ] **Google may shut down `gemini-2.5-pro-preview-tts` (the voice in use) from 2027-01-30** (also 2.5 flash and 3.1 flash): the
-      owner chooses the next voice before then. No shutdown date announced for `gemini-3.8-flash-tts`.
-- [ ] `gemini-3.8-flash-tts` no longer reads the style note aloud when the note is not in the text: `POST v1beta/interactions`, text item
-      with `annotations: [{type: speech_metadata, style: "…"}]`, `speech_config: [{voice: "Orus"}]`, `<long pause>` between pieces. One
-      take plain and one with style on 7 pieces (U0.L2, U5.L5): the transcription matched all 104 words in both, note not spoken. 53 s
-      plain, 68 s with style (2.5 Pro: 77 s with its added pauses). Samples sent to the owner, who has not judged them yet. If chosen: change
-      `lessons/tools/tts_whole.py` (it still says not to use 3.8).
-- [ ] ElevenLabs v4 on the same text: waits for the owner's plan (Starter is enough for the test) and key. Whole course, one take: about
+- [x] Next voice chosen (Google may shut down 2.5 Pro, 2.5 flash and 3.1 flash from 2027-01-30): Orus on `gemini-3.8-flash-tts`
+      with the style field, see `DECISIONS.md` 2026-12-25. Tested on 7 pieces (68 s, all 104 words right in the transcription).
+- [ ] Bring it into `lessons/tools/tts_whole.py`, `tts.py`, `lessons/README.md`, `LEARNED.md` on the lessons branches (another chat);
+      still to test: a whole lesson in one request, and the daily limit of 3.8.
+- [ ] Optional, ElevenLabs v4 on the same text: would need the owner's plan (Starter is enough for the test) and key. Whole course, one take: about
       190,000 characters = credits.
