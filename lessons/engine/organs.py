@@ -60,6 +60,7 @@ UL = dict(shut=[(-3.6, 16), (-5.6, 10.6), (-7.2, 6), (-6, 2.6), (-3, 2.2), (-1.8
           open=[(-3.4, 16), (-5.6, 11.4), (-7.2, 7.4), (-6.2, 4.2), (-3.4, 3.8), (-2, 7), (-.6, 12)], round=[(-5, 16), (-9.6, 11.6), (-14, 7.8), (-14.2, 4), (-10.6, 2.2), (-4.6, 5), (-.6, 12)], spread=[(-2.8, 16), (-4.4, 11.4), (-5.6, 7.6), (-4.8, 4.8), (-2.4, 4.4), (-1.6, 7), (-.6, 12)])
 LL = dict(shut=[(-1.2, -9), (-1.6, -3), (-3, 1.4), (-6, 2.6), (-7, -1), (-6, -6.6), (-4.2, -12)], press=[(-1.2, -9), (-1.4, -3), (-2.6, 1.6), (-5, 2.4), (-6.2, -1), (-5.6, -6.6), (-4.2, -12)],
           open=[(-1.2, -9), (-1.4, -4), (-2.6, -1), (-5.4, -.6), (-6.8, -3.4), (-6, -7.6), (-4.2, -12)], round=[(-1.2, -9), (-4, -2), (-9.4, .8), (-13, .6), (-13.8, -3), (-9.8, -8), (-5, -12.6)], spread=[(-1.2, -9), (-1, -4), (-1.8, -1.6), (-4, -1.2), (-5.2, -3.8), (-5, -7.8), (-4.2, -12)])
+LAB = dict(shut=(0, 8, 0, -4), press=(5, 10, 6, -8), open=(0, 0, 0, 0), round=(-40, 10, -44, -11), spread=(9, -5, 9, 3))   # the same lips in the painting (painted.py), pixels: upper (dx, dy), lower on the jaw (dx, dy)
 # name: jaw degrees, tongue, soft palate up, upper lip, lower lip, corner of the mouth (x), folds closed, voice
 POSES = {k: dict(zip(("jaw", "tongue", "vel", "ul", "ll", "corner", "folds", "voice"), v)) for k, v in dict(
  rest=(0., "rest", 0., "shut", "shut", 4., .35, 0.), breath=(0., "rest", 0., "shut", "shut", 4., 0., 0.), alif=(9., "alif", 1., "open", "open", 10., 1., 1.), waw=(3.2, "waw", 1., "round", "round", -4., 1., 1.),
@@ -91,11 +92,11 @@ def pose(name):
     """a position as numbers: they can be mixed"""
     if name not in _P:
         d = POSES[name]; A0 = area(curve(np.array(T_["rest"]), True, 6)); T = np.array(T_[d["tongue"]], float); low = turn(np.array(T_["rest"], float), d["jaw"], TW); T[[0, 15, 16, 17]] = low[[0, 15, 16, 17]]; T[14] = (T[14] + low[14]) / 2; T = _tidy(T, d["jaw"], d["vel"], A0 * MASS.get(name, 1.), GAP.get(name, .7))   # below, it is fastened to jaw and hyoid: always the same points
-        _P[name] = dict(d, tongue=turn(T, -d["jaw"], TW), ul=np.array(UL[d["ul"]], float), ll=np.array(LL[d["ll"]], float), cover=0., gap=GAP.get(name, .7), mass=MASS.get(name, 1.))   # the tongue is kept as it is with the jaw closed: so it is always carried by it
+        _P[name] = dict(d, lab=np.array(LAB[d["ul"]], float), tongue=turn(T, -d["jaw"], TW), ul=np.array(UL[d["ul"]], float), ll=np.array(LL[d["ll"]], float), cover=0., gap=GAP.get(name, .7), mass=MASS.get(name, 1.))   # the tongue is kept as it is with the jaw closed: so it is always carried by it
     return _P[name]
 def mix(p, q, u):
     """u = one number, or one for each part: dict(jaw=, tongue=, lips=, vel=, folds=)"""
-    g = (lambda k: u.get(k, u.get("all", 0.))) if isinstance(u, dict) else (lambda k: u); k = dict(jaw="jaw", tongue="tongue", ul="lips", ll="lips", corner="lips", vel="vel", folds="folds", voice="voice", gap="tongue", mass="tongue", cover="vel"); return {a: p[a] * (1 - g(b)) + q[a] * g(b) for a, b in k.items()}
+    g = (lambda k: u.get(k, u.get("all", 0.))) if isinstance(u, dict) else (lambda k: u); k = dict(jaw="jaw", tongue="tongue", ul="lips", ll="lips", corner="lips", vel="vel", folds="folds", voice="voice", gap="tongue", mass="tongue", cover="vel", lab="lips"); return {a: p[a] * (1 - g(b)) + q[a] * g(b) for a, b in k.items()}
 LAG = dict(jaw=(0., 1.), vel=(-.08, .82), tongue=(.10, 1.06), lips=(.06, 1.02), folds=(.30, .95), voice=(.62, 1.))   # when each part starts and ends, in parts of the movement: the jaw first, tongue and lips follow
 def act(keys, t, voice=(), breath=()):
     """keys = [(second, position, how long the movement lasts)], the movement ENDS (the parts touch) at that second. A living rest: a very slow breath in the jaw and tongue"""
@@ -205,26 +206,26 @@ def head(out, x, y, S, p, t=0., k=1., lit={}, dim=1., names=None, neck=True):
     a = cv2.resize(s.a, (s.w, s.h), interpolation=cv2.INTER_AREA) * k; o = out[y0:y1, x0:x1]; o[..., :3] = o[..., :3] * (1 - a[..., 3:]) + a[..., :3] * dim; return q
 def smooth(d0, d1, x): x = np.clip((x - d0) / (d1 - d0), 0, 1); return x * x * (3 - 2 * x)
 MIST, VOICE = hx("#CFE6DA"), hx("#FFD56B")
-def stream(out, line, x, y, S, t, grow=1., back=False, voice=0., k=1., tail=None, wide=1.):
+def stream(out, line, x, y, S, t, grow=1., back=False, voice=0., k=1., tail=None, wide=1., fold=-78., amp=.75):
     """the breath that goes along `line` (from way()): pale and even while it is only breath, golden and trembling after the folds when there is voice.
     grow 0..1 = how far it has come (it starts from below; back=True: it comes in, from outside down); tail = its length (None = all the way behind it)"""
     if k <= .01 or grow <= 0: return
     q = px(line, x, y, S); d = np.r_[0, np.cumsum(np.hypot(*np.diff(q, axis=0).T))]; q = np.stack([np.interp(np.linspace(0, d[-1], 420), d, q[:, i]) for i in (0, 1)], 1); m = np.stack([np.interp(np.linspace(0, d[-1], 420), d, line[:, i]) for i in (0, 1)], 1); u = np.linspace(0, 1, 420); L = d[-1]
     if back: q, m = q[::-1], m[::-1]
-    f = int(np.argmin(abs(m[:, 1] + 78) + 9 * (abs(m[:, 0] - 66.5) > 6))); g = np.gradient(q, axis=0); nn = np.stack([-g[:, 1], g[:, 0]], 1) / (np.hypot(*g.T)[:, None] + 1e-6); H, W = out.shape[:2]
+    f = int(np.argmin(abs(m[:, 1] - fold) + 9 * (abs(m[:, 0] - 66.5) > 6))); g = np.gradient(q, axis=0); nn = np.stack([-g[:, 1], g[:, 0]], 1) / (np.hypot(*g.T)[:, None] + 1e-6); H, W = out.shape[:2]
     a = np.clip((grow - u) * 14, 0, 1) * np.clip(u * 12, 0, 1) * (1 if tail is None else np.clip((u - grow + tail) * 8, 0, 1)) * np.clip((1.0 - u) * 9, 0, 1); v = voice * smooth(f - 2, f + 12, np.arange(420.)) if not back else np.zeros(420)
     x0, y0 = np.maximum(q.min(0) - 60, 0).astype(int); x1, y1 = np.minimum(q.max(0) + 60, (W, H)).astype(int)
     if x1 <= x0 or y1 <= y0: return
     for j in (-1, 0, 1):
-        s_ = u * L / S; w = j * 1.15 * wide * (.75 + .25 * np.sin(s_ / 9 - t * 2 + j)) + v * .75 * np.sin(s_ / 1.55 - t * 11 + j * .7); p = q + nn * (w * S)[:, None]; flow = .62 + .38 * np.sin(s_ / 5.2 - t * (7. if not back else 6.) + j * 1.9)   # the light runs along the thread: one sees which way it goes
+        s_ = u * L / S; w = j * 1.15 * wide * (.75 + .25 * np.sin(s_ / 9 - t * 2 + j)) + v * amp * np.sin(s_ / 1.55 - t * 11 + j * .7); p = q + nn * (w * S)[:, None]; flow = .62 + .38 * np.sin(s_ / 5.2 - t * (7. if not back else 6.) + j * 1.9)   # the light runs along the thread: one sees which way it goes
         M = np.zeros((y1 - y0, x1 - x0), np.uint8); G = np.zeros_like(M)
         for n in range(0, 418, 2):
             al = a[n] * flow[n]
             if al > .03: b = np.round((p[[n, n + 1, n + 2]] - (x0, y0)) * 16).astype(np.int32); cv2.polylines(M, [b], False, int(255 * al), max(1, round((.62 if j else .85) * S)), cv2.LINE_AA, 4); cv2.polylines(G, [b], False, int(255 * v[n]), max(3, round(3.2 * S)), cv2.LINE_8, 4)
         G = cv2.blur(G, (9, 9)).astype(F)[..., None] / 255; c = MIST * (1 - G) + VOICE * G; h = cv2.GaussianBlur(M, (0, 0), max(1., 1.6 * S)) .astype(F)[..., None] / 255; M = M.astype(F)[..., None] / 255; o = out[y0:y1, x0:x1]; o[..., :3] += (c - o[..., :3]) * np.clip(M + h * .45, 0, 1) * k
-def at_folds(line):
+def at_folds(line, fold=-78.):
     """how far along the way the folds are, 0..1: before the voice the breath waits here, under the closed folds"""
-    d = np.r_[0, np.cumsum(np.hypot(*np.diff(line, axis=0).T))]; return d[np.argmin(abs(line[:, 1] + 81))] / d[-1]
+    d = np.r_[0, np.cumsum(np.hypot(*np.diff(line, axis=0).T))]; return d[np.argmin(abs(line[:, 1] - fold + 3))] / d[-1]
 def folds_top(out, cx, cy, r, p, t, k=1., lit=0.):
     """the vocal folds seen from above (front of the neck at the top): open like a V when one breathes, side by side and trembling when there is voice. The trembling is in slow motion"""
     if k <= .01: return

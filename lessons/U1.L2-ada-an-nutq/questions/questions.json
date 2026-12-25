@@ -4,7 +4,7 @@
   {
    "id": "storia",
    "name": "Storia e bocca",
-   "intro": "Gli organi della parola. Guarda la bocca, il movimento e la storia. Le immagini sono provvisorie: la bocca è vera, i luoghi dipinti mancano ancora.",
+   "intro": "Gli organi della parola, ora con lo stile 2 dipinto da ChatGPT. I luoghi, lo specchio e l'arcata dei denti sono ancora da dipingere.",
    "q": [
     {
      "id": "bocca",
@@ -25,8 +25,8 @@
     },
     {
      "id": "moto",
-     "t": "Il filmato di prova: il movimento è naturale?",
-     "c": "Il filmato è nella chat: 11 secondi, riposo, ا, أَمْ, أَنْ, riposo. La mandibola gira, la lingua la segue, il palato molle apre e chiude il naso. La bocca tocca quando si sente la lettera.",
+     "t": "La nuova prova con le immagini dipinte: va bene?",
+     "c": "Il filmato nuovo è nella chat: 11 secondi, riposo, ا, أَمْ, أَنْ, riposo. Gli organi sono quelli dello stile 2; i movimenti sono quelli che ti andavano bene, e la voce parte insieme alla bocca.",
      "w": "Nei controlli denti di sopra e palato duro restano fermi e niente si attraversa in modo visibile. Prima del tuo sì non faccio il video intero.",
      "o": [
       "Sì, è naturale",
@@ -37,17 +37,17 @@
     },
     {
      "id": "stile",
-     "t": "Come disegniamo gli organi?",
+     "t": "Vuoi cambiare qualcosa nello stile 2?",
      "p": [
       [
        "story/5-lingua.jpg",
-       "Come sono adesso: piatti e puliti"
+       "Lo stile che hai scelto, con i nomi"
       ]
      ],
-     "c": "Ora sono disegnati dal programma. Posso far dipingere a ChatGPT solo i materiali (lingua, denti, palato) e metterli sulle stesse forme. Il movimento non cambia.",
+     "c": "È il dipinto di ChatGPT, tagliato in pezzi che si muovono. Posso schiarirlo o renderlo meno rosso.",
      "o": [
-      "Provo i materiali dipinti e te li mostro",
-      "Restano così"
+      "Va bene così",
+      "Un po' meno rosso"
      ],
      "r": 0
     },
@@ -115,7 +115,7 @@
        "I denti: si accende un gruppo alla volta"
       ]
      ],
-     "c": "Ogni linea finisce sulla sua parte. Nel video i nomi arrivano uno alla volta, quando la voce li dice.",
+     "c": "Ogni linea finisce sulla sua parte. Nel video i nomi arrivano uno alla volta, quando la voce li dice. L'arcata dei denti sarà dipinta nello stesso stile.",
      "o": [
       "Sì, così",
       "Da cambiare: scrivo come nella nota"
@@ -171,7 +171,7 @@
      "id": "ok",
      "end": true,
      "t": "Posso fare il video intero?",
-     "c": "Prima ti mostro ancora i luoghi dipinti: mancano perché ChatGPT non è collegato.",
+     "c": "Prima ti mostro ancora i luoghi dipinti e lo specchio.",
      "o": [
       "Sì, vai avanti",
       "No, prima le correzioni"
