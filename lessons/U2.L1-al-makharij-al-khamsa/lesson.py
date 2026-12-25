@@ -168,7 +168,7 @@ def setup(E):
     VW = ["قُلۡ", "أَعُوذُ", "بِرَبِّ", "ٱلنَّاسِ"]; SEG = [(.40, 1.0), (1.02, 2.46), (2.48, 3.98), (4.0, 6.95)]; w_ = lambda i, h: " ".join(f"<w>{h}</w>" if j == i else f"<w><i>{v}</i></w>" for j, v in enumerate(VW))
     FO_ = [(w_(0, "قُ<i>لۡ</i>"), .40, .63), (w_(0, "<i>قُ</i>لۡ"), .64, .98), (w_(1, "أَ<i>عُوذُ</i>"), 1.0, 1.36), (w_(1, "<i>أَ</i>عُ<i>وذُ</i>"), 1.36, 1.55), (w_(1, "<i>أَعُ</i>و<i>ذُ</i>"), 1.55, 1.90), (w_(1, "<i>أَعُو</i>ذُ"), 1.90, 2.44), (w_(2, "بِ<i>رَبِّ</i>"), 2.46, 2.73), (w_(2, "<i>بِ</i>رَ<i>بِّ</i>"), 2.74, 3.18), (w_(2, "<i>بِرَ</i>بِّ"), 3.20, 3.98), (w_(3, "<i>ٱل</i>نَّ<i>اسِ</i>"), 4.0, 4.93), (w_(3, "<i>ٱلنَّ</i>ا<i>سِ</i>"), 4.94, 6.55), (w_(3, "<i>ٱلنَّا</i>سِ"), 6.57, 6.95)]
     va = L.verse(VW, 140, 620, 310, r1, NAS[1] - .03, SEG, (), until=r2 - .75); vb = L.verse(VW, 140, 620, 310, r2, NAS[1] - .03, SEG, FO_, until=TQ2 + .1); L.B += [(T9 + DV - .2, 1.2, pl(va), SEED(620, 310)), (r2 - .75, .4, pl(vb), None), (TQ2 + .1, .8, None, SEED(620, 310))]
-    AN = {st: [(960 + (1 - i) * 540, 740, 235, 58) for i in range(3)] for st in ("q1", "q2")}; EN = dict(q1=T8 + .1, q2=T10 + .1); L.QUIZ_IN = (.04, .12, .04, .12)
+    AN = {st: [(960 + (1 - i) * 540, 815, 235, 58) for i in range(3)] for st in ("q1", "q2")}; EN = dict(q1=T8 + .1, q2=T10 + .1); L.QUIZ_IN = (.04, .12, .04, .12)
     for st in AN: [lab(st + o["id"], SAW(o["text"]), 150) for o in Q[st]["options"]]
     def inkoff(key): A = E.tp(L.LAB[key])[0]; ys, xs = np.where(A > .3); return (xs.min() + xs.max() - A.shape[1]) / 4, (ys.min() + ys.max() - A.shape[0]) / 4, (ys.max() - ys.min()) / 2, (xs.max() - xs.min()) / 2
     def answers(o, t):
@@ -179,7 +179,7 @@ def setup(E):
                 k = win(t, n0[st] - .1 + .2 * i, EN[st], .6, .45)
                 if k < .01: continue
                 hot = ez((t - b) / .5); dy = 30 * (1 - k); slab(o, x, y + dy, 510, 0, k); hot > .004 and slab(o, x, y + dy, 510, 1 if i == ri else 2, k * hot); hot > 0 and i == ri and I.glow(o, x, y, 330, GOLD, .12 * hot * k)
-                m = st + "abc"[i]; s = min([1.] + [1.55 * ry / inkoff(st + c)[2] for c in "abc"] + [1.45 * rx / inkoff(st + c)[3] for c in "abc"]); ox, oy, _, _ = inkoff(m); say(o, m, x - ox * s, y - oy * s + dy, k * (1 - .5 * hot * (i != ri)), CREAM, s)
+                m = st + "abc"[i]; s = min([1.] + [1.06 * ry / inkoff(st + c)[2] for c in "abc"] + [1.45 * rx / inkoff(st + c)[3] for c in "abc"]); ox, oy, _, _ = inkoff(m); say(o, m, x - ox * s, y - oy * s + dy, k * (1 - .5 * hot * (i != ri)), CREAM, s)
     # ---- 7. the words beside
     for k, h, s in [(q, NAMES[q], 104) for q in FIVE_] + [("v" + q, NAMES[q], 78) for q in FIVE_] + [("l" + q, NAMES[q], 66) for q in FIVE_] + [("ask0", "مِنْ أَيْنَ يَخْرُجُ الْحَرْفُ<q>؟</q>", 104), ("khala", "خَلَاءُ الْحَلْقِ وَالْفَمِ", 76), ("mA", "ا", 170), ("mU", "و", 170), ("mI", "<q>ي</q>", 160), ("AA", "آ", 260), ("aqall", "أَقَلُّ انْضِغَاطًا", 84), ("yadiq", "يَضِيقُ", 110), ("yughlaq", "يُغْلَقُ", 110), ("hh", "ء هـ", 118), ("eh", "ع ح", 118), ("gk", "غ خ", 118), ("E", "عَ", 250), ("E0", "ع", 230),
         ("n18", "<q>١٨</q> حَرْفًا", 120), ("Q0", "ق", 230), ("Q", "قَ", 240), ("fF", "ف", 130), ("fW", "و", 130), ("fB", "ب", 130), ("fM", "م", 130), ("B0", "ب", 230), ("B", "بَ", 240), ("W", "و", 230), ("Y", "<q>ي</q>", 210), ("Oo", "أُو", 230), ("Wa", "وَ", 240), ("madd", "الْمَدِّيَّةُ", 92), ("nomadd", "غَيْرُ الْمَدِّيَّةِ", 84), ("wasat", "وَسَطُ اللِّسَانِ", 84), ("anf", "التَّجْوِيفُ الأَنْفِيُّ", 76), ("ghun", "الْغُنَّةُ", 124), ("N", "ن", 200), ("Mm", "م", 200), ("Nn", "إِنّْ", 220), ("cut", "تَنْقَطِعُ الْغُنَّةُ", 88), ("Hq", "ح", 230), ("wst", "وَسَطُ الْحَلْقِ<q>،</q> مَعَ الْعَيْنِ", 84), ("yawm", "يَوْم", 200), ("fth", "قَبْلَهَا فَتْحَةٌ", 84), ("where", "أَيْنَ هُوَ<q>؟</q>", 80)]: lab(k, h, s)
@@ -188,7 +188,7 @@ def setup(E):
         def mid(k, x, y, a, b, c=GOLD, d=.15): a - .1 < t < b + .6 and say(fg, k, x - inkoff(k)[0], y - inkoff(k)[1], win(t, a, b, d, .4), c)
         W_("ask0", 960, 150, tw("s01", "فَمِنْ") - .1, S["s02"] + .7, GOLD, 1.4); [W_("v" + q, *BY[q], a - .05, T3 + .1, CREAM, .5, 1., .5) for q, a in zip(FIVE_, WORDS)]
         W_("jawf", SX, 540, s3(.9), T4 - .05); W_("khala", SX, 680, s3(2.2), s3(6.3), GOLD, 1.); [mid(k, x, 235, s3(a), s3(9.8)) for k, x, a in (("mA", 520, 6.7), ("mU", 360, 7.75), ("mI", 180, 8.75))]; mid("AA", SX, 235, AA - .04, s3(14.2)); W_("aqall", SX, 250, s3(17.3), s3(21.8), GOLD); W_("yadiq", SX, 250, s3(23.5), s3(25.0)); W_("yughlaq", SX, 250, s3(25.2), T4 - .05)
-        W_("halq", SX, 555, s4(.85), T5 - .05); [mid(k, SX, y, s4(a), s4(10.2), GOLD, .3) for k, y, a in (("hh", 380, 5.25), ("eh", 250, 6.8), ("gk", 120, 8.22))]; mid("E0", SX, 235, s4(10.5), AYN - .22, GOLD, .3); mid("E", SX, 235, AYN - .18, T5 - .05)
+        W_("halq", SX, 555, s4(.85), T5 - .05); [mid(k, SX, y, s4(a), s4(10.2), GOLD, .3) for k, y, a in (("hh", 395, 5.25), ("eh", 252, 6.8), ("gk", 104, 8.22))]; mid("E0", SX, 235, s4(10.5), AYN - .22, GOLD, .3); mid("E", SX, 235, AYN - .18, T5 - .05)
         W_("lisan", SX, 555, s5(.9), T6 - .05); W_("n18", SX, 250, s5(4.8), s5(9.4), GOLD); mid("Q0", SX, 235, s5(9.85), QAF - .04, GOLD, .3); mid("Q", SX, 235, QAF, T6 - .05)
         W_("shafatan", SX, 555, s6(1.0), T7 + .3); [mid(k, x, 235, s6(a), s6(10.2)) for k, x, a in (("fF", 560, 5.45), ("fW", 415, 6.6), ("fB", 280, 7.85), ("fM", 140, 9.0))]; mid("B0", SX, 235, s6(10.65), BA - .04, GOLD, .3); mid("B", SX, 235, BA, T7 + .3)
         mid("W", SX, 235, s7(.4), UU - .06, GOLD, .3); W_("madd", SX, 540, s7(5.0), s7(13.4)); mid("Oo", SX, 235, UU - .02, s7(13.4)); mid("W", SX, 235, s7(13.8), s7(18.84), GOLD, .3); W_("nomadd", SX, 540, s7(14.0), s7(21.2)); mid("Wa", SX, 235, s7(18.88), s7(21.2)); mid("Y", SX, 235, s7(21.7), TQ1 - .05, GOLD, .3); W_("madd", SX, 540, s7(22.7), s7(24.3)); W_("nomadd", SX, 540, s7(24.7), s7(25.85)); W_("wasat", SX, 540, s7(25.95), TQ1 - .05)
@@ -198,7 +198,7 @@ def setup(E):
         W_("lisan", SX, 460, s8(15.6), s8(17.6), CREAM, .5); W_("shafatan", SX, 460, s8(18.5), s8(20.6), CREAM, .5); W_("khayshum", SX, 610, s8(16.1), s8(17.6), CREAM, .5); W_("khayshum", SX, 610, s8(19.2), s8(20.6), CREAM, .5); W_("ghun", SX, 555, s8(23.2), s8(25.0), GOLD); mid("Nn", SX, 640, NU2 - .14, s8(28.4)); W_("cut", SX, 640, s8(28.6), T9 - .05, GOLD)
         k = win(t, r2 - .9, TQ2, .5, .4)
         if k > .01: [say(fg, "l" + q, 800, 505 + 82 * i, k * (.38 + .62 * works(q, t)), CREAM * (1 - works(q, t)) + GOLD * works(q, t)) for i, q in enumerate(FIVE_)]
-        mid("Hq", 960, 435, n0["q1"] + 2.7, T8 - .05, GOLD, .3); W_("wst", 960, 580, n0["q1x"] + 1.2, T8 - .05); mid("yawm", 960, 435, n0["q2"] + 1.6, T10 - .05, GOLD, .3); W_("fth", 960, 580, n0["q2x"] + 1.7, T10 - .05)
+        mid("Hq", 960, 435, n0["q1"] + 2.7, T8 - .05, GOLD, .3); W_("wst", 960, 608, n0["q1x"] + 1.2, T8 - .05); mid("yawm", 960, 435, n0["q2"] + 1.6, T10 - .05, GOLD, .3); W_("fth", 960, 608, n0["q2x"] + 1.7, T10 - .05)
         for q, w0, a, z in ASKED:
             W_(q, SX, 420, w0, z, GOLD if t > a else CREAM, .6)
             k = ez((t - w0 - .5) / .3) * (1 - ez((t - a) / .25)); w = 200 * (1 - cl((t - w0 - .6) / (a - w0 - .6))); k > .01 and w > 2 and thread(fg, SX, 560, w, k)
@@ -211,7 +211,7 @@ def setup(E):
     def bed(f, v, a, b, fr=0., ln=45.):
         while a < b - .5: d = min(ln - fr - 1., b - a); AU.append((a, f"audio/{f}.wav", str(v), (fr, min(fr + d + .12, ln)))); a += d
     E.DUCK = 4.   # the surroundings go down while somebody speaks and come back in the pauses (thinking time too)
-    PL = [(T3, "water", 1.1, 4.), (T4, "night", 2.3, 6.), (T5, "water", 1.0, 16.), (T6, "wind", .85, 4.), (TQ1, "night", 2.0, 14.), (T8, "wind", .95, 16.), (T9, "birds", .8, 8.), (TQ2, "night", 1.8, 22.), (T10, "water", 1.0, 26.), (T14, "birds", .7, 2.), (L.t - .3, "", 0, 0)]   # two neighbours never the same
+    PL = [(T3, "water", 1.1, 4.), (T4, "night", 2.3, 6.), (T5, "water", 1.0, 16.), (T6, "wind", .85, 4.), (TQ1, "night", 2.0, 14.), (T8, "wind", .95, 16.), (T9, "birds", .6, 8.), (TQ2, "night", 1.8, 22.), (T10, "water", 1.0, 26.), (T14, "birds", .55, 2.), (L.t - .3, "", 0, 0)]   # two neighbours never the same
     bed("night", 1.6, D - .3, T3 + 1.5, 3.); bed("wind", .40, D - .3, T3 + 1.5, 10.); [bed(f, v, a + 1.2, b[0] + 1.6 if b[1] else b[0], fr) for (a, f, v, fr), b in zip(PL, PL[1:])]; bed("water", .5, T14 + 1.2, L.t - .3, 9.); L.sound(T14 + 2.4, "bird", "0.5")
     # ---- 9. the closing
     OQ = [tw("s14", w) for w in ("أَوَّلًا", "ثَانِيًا", "ثَالِثًا", "رَابِعًا", "خَامِسًا")]
@@ -224,5 +224,5 @@ def setup(E):
 def _quieter(L, q=.4):
     finish = L.finish
     def go(*a, **k):
-        out = finish(*a, **k); AU = out[5]; AU[:] = [(t, f, v, tr) if v == "voice" or (f.endswith("chime.wav") and float(v) >= .6) else (t, f, f"{float(v) * q * ((.42 if abs(t - L.S['s14']) < 5 else .6) if 'swish' in f else 1):.3f}", tr) for t, f, v, tr in AU]; return out
+        out = finish(*a, **k); AU = out[5]; AU[:] = [(t, f, v, tr) if v == "voice" or (f.endswith("chime.wav") and float(v) >= .6) else (t, f, f"{float(v) * q * ((.42 if abs(t - L.S["s14"]) < 5 else .45 if t > L.S["s14"] else .6) if 'swish' in f else 1):.3f}", tr) for t, f, v, tr in AU]; return out
     L.finish = go; return L

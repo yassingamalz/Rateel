@@ -37,3 +37,14 @@ To be seen by a teacher: ع and ق on the still sheet `story/tavola-bocca.jpg`.
 
 ## The owner's yes (2026-12-25)
 «Procedi» in the chat; nothing was saved on the page, so every advised answer holds: six islands, valley, letters آ عَ قَ بَ نّ, movement test, «eighteen letters», the held nose, recitation, two quizzes, final exercise, whole video. Sign: five doves.
+
+## The whole video (2026-12-25), 5:37
+- **Order**: valley, five lights and their names -> the five lights leave the valley and stand on the head -> spring to spring, each into its place (الجوف، الحلق، اللسان، الشفتان) -> و and ي twice: channel when madd, gate or rock when not -> quiz (ح) -> cave and nose, the held nose -> tree, al-Husary -> quiz (يَوْم) -> «point before it lights»: five questions, about 2.3 s each -> valley by day, five springs become the five sentences.
+- **Voice**: `voce.py` puts the five letters of the approved test in place of the shorter ones of this recording, and the pauses to look and to point. Heard again piece by piece: every word is there.
+- **Recitation 114:1** heard twice: first alone, then with the head in a round window. Letters read on the spectrum (seconds of the file): ق .43, ل .64, ء 1.02, ع 1.38, و 1.55, ذ 1.90, ب 2.48-2.55, ر 2.74, بّ 3.21-3.72, نّ 4.00-4.94, ا 4.94-6.58, س 6.58.
+- **New positions** (`engine/organs.py`): `lam`, `ra`, `thal`, `seen`, `fa`, `yal` (ي without madd), `fathas` (the vowel of the heavy ر). Book pp. 96, 103, 109, 113-114, 117-119. Not shown: ل goes out at the sides of the tongue, the side section cannot show it.
+- **ثلاثة مخارج of the throat**: three lights at the vocal folds, the epiglottis, the root of the tongue with the soft palate (book pp. 98-100).
+- **Held nose**: the second «إِنّْ» of the voice is short; the light does not reach the nose and the thread stops at the fingers.
+- Measures (`check.py`): contacts on the frame of the letter; tongue inside the palate 0.7 mm at most (contact); the voice passes in the nose only during إِنّْ (twice) and the نّ of the verse.
+- Every place its own surroundings, 29-34 dB under the voice (`tools/under.py`).
+- **For a teacher**: ع, ق and the quick letters of the recitation.

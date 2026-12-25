@@ -281,3 +281,13 @@ The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked:
 - The font of the Quran draws a final ي without dots: a letter shown alone to a beginner goes in `<q>ي</q>`.
 - The questions page kept Arabic phrases with «:» in the wrong order: `tools/questions-page/tpl.html` now holds «:» and «.» inside the Arabic run.
 - Cover of a video already uploaded: put the new `cover.jpg`, set `"cover": false` for the lesson in `youtube.json`, run `youtube.py upload` again: only the cover is sent. Of three covers the owner chose the object of the lesson in action (mallet striking the bowl), not the stone ear that was advised.
+
+## A map lesson (U2.L1, 2026-12-25)
+- Two maps with the same positions (valley and head): the lights **fly** from one to the other; then each place is found again from its spring. The camera goes back to the map between one place and the next, so it never becomes a list.
+- A light on the painted head needs a gold halo **and** a cream heart (`scenes.lamp`): gold alone disappears on red and orange tissue.
+- A hand that comes from outside must reach the border of the picture: a cut sleeve in the middle of the scene looks wrong.
+- «Point before it lights»: silence of 2-3 s in the recording, a thread that grows shorter, then the light. The old name goes out before the new one comes.
+- Letters recorded in the approved test can be put into the lesson's recording (`voce.py`): then the approved movement keeps its times.
+- Objects of the closing over a painted place: a soft dark patch behind them, or the same objects of the place are seen twice.
+- Times of a recitation: draw the spectrum; the double ب and نّ, and the س at the stop, are seen at once.
+- While a render runs, never edit `lesson.py` or the engine: every piece loads them again when it starts.

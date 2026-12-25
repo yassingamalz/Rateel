@@ -2,6 +2,99 @@
  "title": "Lezione 9: le tue scelte",
  "rounds": [
   {
+   "id": "r2",
+   "name": "Il video intero",
+   "intro": "Guarda prima il video che ti ho mandato in chat (5 minuti e 37). Poi tocca una risposta per ogni domanda. Il mio consiglio è già indicato.",
+   "q": [
+    {
+     "id": "luci",
+     "t": "Le cinque luci volano dalla valle alla testa: si capisce?",
+     "p": [
+      [
+       "story/v-volo.jpg",
+       "Le luci lasciano le sorgenti"
+      ],
+      [
+       "story/v-lingua.jpg",
+       "Poi ogni sorgente ha il suo posto nella testa"
+      ]
+     ],
+     "c": "Dopo ogni luogo si torna un momento nella valle e si va alla sorgente seguente.",
+     "w": "È quello che rende il video una mappa e non un elenco.",
+     "o": [
+      "Sì, si capisce",
+      "Da cambiare (scrivi cosa)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "naso",
+     "t": "Va bene la mano che chiude il naso?",
+     "p": [
+      [
+       "story/v-mano.jpg",
+       "«Tieni il naso e di' إِنّْ»: la ghunna si ferma"
+      ]
+     ],
+     "c": "La luce non entra nel naso e il filo della voce si ferma alle dita.",
+     "w": "Chi guarda può provare da solo e sentire che la ghunna viene dal naso.",
+     "o": [
+      "Sì",
+      "Meglio senza mano",
+      "Da cambiare (scrivi cosa)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "nas",
+     "t": "Il versetto si sente due volte: va bene?",
+     "p": [
+      [
+       "story/v-nas.jpg",
+       "La seconda volta: la lettera, il luogo e il nome si accendono insieme"
+      ]
+     ],
+     "c": "La prima volta si ascolta soltanto. La seconda volta si guarda la bocca.",
+     "w": "Le lettere sono veloci: una volta sola non basta per vedere tutti i luoghi.",
+     "o": [
+      "Sì, due volte",
+      "Solo la seconda",
+      "Solo la prima"
+     ],
+     "r": 0
+    },
+    {
+     "id": "maestro",
+     "t": "Facciamo vedere ع e ق a un insegnante prima di pubblicare?",
+     "p": [
+      [
+       "story/tavola-bocca.jpg",
+       "Le posizioni della bocca"
+      ]
+     ],
+     "c": "Le ho disegnate seguendo il libro e le ho misurate, ma nessun insegnante le ha viste.",
+     "w": "Se c'è un errore si corregge prima, non dopo l'uscita. Intanto preparo copertine e testi.",
+     "o": [
+      "Sì, chiedo io a un insegnante",
+      "No, vanno bene così"
+     ],
+     "r": 0
+    },
+    {
+     "id": "ok2",
+     "t": "Approvi il video?",
+     "c": "Con il tuo sì unisco il lavoro nel branch lessons e preparo tre copertine e i testi. Niente va su YouTube prima del tuo ok su copertina, giorno e ora.",
+     "w": "È l'ultimo controllo sul video.",
+     "o": [
+      "Sì, passa alle copertine",
+      "No, prima correggi (scrivi cosa)"
+     ],
+     "r": 0,
+     "end": true
+    }
+   ]
+  },
+  {
    "id": "r1",
    "name": "Storia, isolette, segno e movimento",
    "intro": "Il segno è deciso: le cinque colombe. Tocca una risposta per ogni domanda. Il mio consiglio è già indicato.",
