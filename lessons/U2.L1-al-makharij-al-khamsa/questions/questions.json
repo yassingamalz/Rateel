@@ -1,0 +1,207 @@
+{
+ "title": "Lezione 9: le tue scelte",
+ "rounds": [
+  {
+   "id": "r1",
+   "name": "Storia, isolette, segno e movimento",
+   "intro": "Tocca una risposta per ogni domanda. Il mio consiglio è già indicato.",
+   "q": [
+    {
+     "id": "segno",
+     "t": "Quale segno apre l'unità al posto della ع?",
+     "p": [
+      [
+       "story/segno-acqua.jpg",
+       "1. La luce cade nel pozzo e sveglia le cinque sorgenti"
+      ],
+      [
+       "story/segno-fontana.jpg",
+       "2. Una fontana d'oro con cinque getti"
+      ],
+      [
+       "story/segno-uccelli.jpg",
+       "3. Cinque colombe bianche si alzano dalla valle"
+      ]
+     ],
+     "c": "Niente stelle né lettere: il segno nasce dalla valle. Apre tutte e sei le lezioni dell'unità.",
+     "w": "Con la 1 il segno è già la mappa: la luce corre nel canale e si accendono i cinque luoghi. Nelle lezioni 10-14 può svegliare solo la sorgente del giorno.",
+     "o": [
+      "1: la luce nel pozzo",
+      "2: la fontana",
+      "3: le colombe",
+      "Nessuno dei tre (scrivi una nota)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "isole",
+     "t": "Vanno bene le sei isolette?",
+     "p": [
+      [
+       "story/0-isolette.jpg",
+       "Nel video: la luce scende verso la prima isoletta"
+      ],
+      [
+       "story/0-oggetti.jpg",
+       "Da vicino, da destra: in alto collina con cinque vasche, canale, pozzo; in basso roccia, due pietre, grotta"
+      ]
+     ],
+     "c": "Si accende solo la prima. Le altre si accenderanno una per lezione, dalla 10 alla 14.",
+     "w": "Ogni isoletta porta l'oggetto del suo luogo: chi guarda lo ritrova nella sua lezione.",
+     "o": [
+      "Sì, vanno bene",
+      "Da cambiare (scrivi quale)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "valle",
+     "t": "Ti piace la valle con le cinque sorgenti?",
+     "p": [
+      [
+       "story/1-valle.jpg",
+       "Le cinque sorgenti accese"
+      ]
+     ],
+     "c": "Le sorgenti stanno come i luoghi nella testa: grotta in alto (naso), pietre a sinistra (labbra), roccia al centro (lingua), pozzo a destra in basso (gola). Il canale parte dal pozzo e passa sopra la roccia (il vuoto di gola e bocca).",
+     "w": "È il filo del video: prima vedi il posto nella valle, poi lo ritrovi nella testa.",
+     "o": [
+      "Sì",
+      "Da cambiare (scrivi cosa)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "testa",
+     "t": "Vanno bene i cinque luoghi, ognuno con la sua lettera?",
+     "p": [
+      [
+       "story/2-jawf.jpg",
+       "الْجَوْف con آ"
+      ],
+      [
+       "story/3-halq.jpg",
+       "الْحَلْق con عَ"
+      ],
+      [
+       "story/4-lisan.jpg",
+       "اللِّسَان con قَ"
+      ],
+      [
+       "story/5-shafatan.jpg",
+       "الشَّفَتَان con بَ"
+      ],
+      [
+       "story/6-khayshum.jpg",
+       "الْخَيْشُوم con نّ"
+      ]
+     ],
+     "c": "A sinistra lettera, nome e sorgente; a destra la testa con il luogo acceso. Con la ن si accendono lingua e naso insieme.",
+     "w": "Il punto esatto di ogni lettera resta per le lezioni 10-14.",
+     "o": [
+      "Sì, lettere e disposizione",
+      "Cambia una lettera (scrivi quale)",
+      "Cambia la disposizione (scrivi come)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "moto",
+     "t": "Il movimento della prova (il video di 13 secondi in chat) va bene?",
+     "p": [
+      [
+       "story/tavola-bocca.jpg",
+       "Le posizioni ferme"
+      ]
+     ],
+     "c": "In ق, ب e ن suono e immagine partono insieme, con al massimo un fotogramma di differenza.",
+     "w": "ع e ق sono posizioni nuove. Le ho controllate sul libro e misurate, ma nessun insegnante le ha ancora viste.",
+     "o": [
+      "Sì, va bene",
+      "Va bene, ma prima lo mostro a un insegnante",
+      "Da correggere (scrivi il secondo)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "diciotto",
+     "t": "Diciamo che dalla lingua escono diciotto lettere?",
+     "c": "La voce dice: «أكثر الحروف: ثمانية عشر حرفًا».",
+     "w": "Il libro non scrive il numero: le ho contate io, una per una, nelle pagine 101-118.",
+     "o": [
+      "Sì, diciotto",
+      "Solo «la maggior parte delle lettere»"
+     ],
+     "r": 0
+    },
+    {
+     "id": "naso",
+     "t": "Teniamo la prova del naso chiuso?",
+     "c": "La voce dice: «Tieni il naso e di' إِنّْ: la ghunna si interrompe».",
+     "w": "Fa sentire subito che cos'è la ghunna. Non è nel nostro libro: viene da Sibawayh, che ho trovato solo citato in una nota.",
+     "o": [
+      "Sì, teniamola",
+      "No, solo quello che dice il libro"
+     ],
+     "r": 0
+    },
+    {
+     "id": "ayah",
+     "t": "Va bene il posto della recitazione?",
+     "p": [
+      [
+       "story/7-husary.jpg",
+       "النَّاس 114:1, al-Husary"
+      ]
+     ],
+     "c": "Mentre recita, a ogni lettera si accende il suo luogo.",
+     "w": "In un solo versetto lavorano tutti e cinque i luoghi. Il testo viene da quran.com.",
+     "o": [
+      "Sì",
+      "Da cambiare (scrivi cosa)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "quiz",
+     "t": "Vanno bene i due quiz?",
+     "p": [
+      [
+       "story/8-quiz.jpg",
+       "Primo quiz, su pietre nell'acqua"
+      ]
+     ],
+     "c": "Primo: da dove esce la ح? (gola), dopo le labbra e la و. Secondo: da dove esce la و di «يَوْم»? (labbra), dopo la recitazione.",
+     "w": "Sono casi nuovi, mai subito dopo la spiegazione.",
+     "o": [
+      "Sì, tutti e due",
+      "Cambia il primo",
+      "Cambia il secondo"
+     ],
+     "r": 0
+    },
+    {
+     "id": "fine",
+     "t": "Va bene l'esercizio finale «indica con il dito»?",
+     "c": "La voce chiede «dov'è il naso? dov'è la gola?…». Chi guarda indica, poi il luogo si accende.",
+     "w": "È la prova che la mappa è rimasta in testa. Con le pause il video dura circa cinque minuti e mezzo.",
+     "o": [
+      "Sì",
+      "Più corto: solo tre luoghi",
+      "No, toglilo"
+     ],
+     "r": 0
+    },
+    {
+     "id": "ok",
+     "t": "Posso fare il video intero?",
+     "end": true,
+     "o": [
+      "Sì, vai",
+      "Prima correggi e fammi rivedere"
+     ]
+    }
+   ]
+  }
+ ]
+}

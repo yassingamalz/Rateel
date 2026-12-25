@@ -26,3 +26,11 @@ New positions in `engine/organs.py`: `ayn`, `qaf`, `ba`, `wawl` (و without madd
 Measured on the finished file: قَ sound and movement both begin at 6.04-6.08; بَ at 8.08; the tip of the ن meets at 10.24; عَ narrow 1.4 mm (epiglottis to wall), opens from 4.04. Nose lit only for the ن. Tongue never inside palate or wall (0.7 mm at the gum = contact).
 (g) = general phonetics, not in the book: tongue root drawn back for ع (Esling 1996, JIPA: the tongue goes back into the pharynx, the folds above the larynx close towards the epiglottis; the side section can only show the first part); soft palate raised for ق and ب.
 To be seen by a teacher: ع and ق on the still sheet `story/tavola-bocca.jpg`.
+
+## First STOP (2026-12-25): what was shown to the owner
+- **Sign**: the ع made of stars was refused («non mi piace molto»; then: it need not be stars, anything that suits the place). Three others in `story/segno-*.jpg` (`segni.py`): the light falls into the well and wakes the five springs (advised), a golden fountain with five jets, five white doves. Waiting for the choice; until then `lesson.py` still draws the ع.
+- **Six small islands**: `story/0-isolette.jpg`, `0-oggetti.jpg`. Frames of the places, the recitation and the quiz: `art.py` -> `story/1..8`.
+- **Voice changed after ChatGPT read the story**: madd و explained as the silent one after a damma, before the quiz on يَوْم; «يَنْقَطِعُ الصَّوْت» became «تَنْقَطِعُ الْغُنَّة»; «half and half» (book p. 122) became «work together», because half can sound like one after the other. Estimate now 5:26.
+- **Engine**: the passage from the sea to the place showed the stretched border of the map (streaks, half a boat): `engine/entry.py` now fades it into plain sea. The published films are not touched.
+- قَ: fastest movement measured again after the slowdown: 8.2 mm a frame (was 9.4).
+- Questions: `questions/questions.json`, round `r1`.

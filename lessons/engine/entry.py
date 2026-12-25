@@ -89,7 +89,8 @@ def entry(L, E, island, lesson, objects, arrive, moon=(960, 330), t0=.35, fall=1
             u = (t - hit) / 1.1
             if 0 < u < 1: I.glow(a, X(ix), Y(iy - 100 * k), 700 * c[2], WD.GOLD, .55 * math.sin(math.pi * u ** .6)); I.ring(a, X(ix), Y(iy + 20), 420 * k * c[2] * (.5 + 1.1 * u), 236 * k * c[2] * (.5 + 1.1 * u), WD.GOLD, .7 * (1 - u), 3)
             if s > 0:   # what was under us goes out below and grows as it passes
-                z = 1 + .55 * s; a = cv2.warpAffine(a, F([[z, 0, 960 * (1 - z)], [0, z, 1000 * s + 560 * s ** 3 + 540 * (1 - z)]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); b = np.zeros_like(o); arrive(b, t, v); dy = -1080 * (1 - s); b = cv2.warpAffine(b, F([[1, 0, 0], [0, 1, dy]]), (W, H), borderMode=cv2.BORDER_REPLICATE)
+                z = 1 + .55 * s; a = cv2.warpAffine(a, F([[z, 0, 960 * (1 - z)], [0, z, 1000 * s + 560 * s ** 3 + 540 * (1 - z)]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); e_ = int(np.clip(1000 * s + 560 * s ** 3 + 540 * (1 - z), 0, H)); f_ = 170 * min(1., e_ / 170); q_ = np.clip((e_ + f_ - np.arange(H, dtype=F)) / max(1., .6 * f_), 0, 1)[:, None, None]; a = a * (1 - q_) + np.median(a[min(int(e_ + f_), H - 1)], 0).astype(F) * q_; b = np.zeros_like(o)   # above the edge of the map: plain sea, never its stretched border
+                arrive(b, t, v); dy = -1080 * (1 - s); b = cv2.warpAffine(b, F([[1, 0, 0], [0, 1, dy]]), (W, H), borderMode=cv2.BORDER_REPLICATE)
                 m = np.clip((H + dy - np.arange(H, dtype=F)) / max(1., 330 * min(1., (1 - s) * 3)), 0, 1); m = (m * m * (3 - 2 * m))[:, None, None]; o[:] = a * (1 - m) + b * m if s < .999 else b
         else: arrive(o, t, v); x, y = moon
         if s > 0:
