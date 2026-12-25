@@ -280,3 +280,4 @@ The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked:
 - Look at the whole film once only for the MEANING of what is lit: the check scripts were all green while the nose glowed during the letters of madd.
 - The font of the Quran draws a final ي without dots: a letter shown alone to a beginner goes in `<q>ي</q>`.
 - The questions page kept Arabic phrases with «:» in the wrong order: `tools/questions-page/tpl.html` now holds «:» and «.» inside the Arabic run.
+- Cover of a video already uploaded: put the new `cover.jpg`, set `"cover": false` for the lesson in `youtube.json`, run `youtube.py upload` again: only the cover is sent. Of three covers the owner chose the object of the lesson in action (mallet striking the bowl), not the stone ear that was advised.

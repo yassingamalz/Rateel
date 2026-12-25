@@ -16,7 +16,7 @@ U1.L1 (N. 06) **pubblico** dal 25 dicembre 2026: https://youtu.be/uzBqdXebl_o. P
 
 U1.L2 (N. 07) **programmato**: privato su YouTube, diventa pubblico da solo lunedì 28 dicembre 2026 alle 17:00 (ora italiana): https://youtu.be/bBF-wg-2SmY. Dopo l'uscita: primo commento con `youtube.py comment U1.L2-ada-an-nutq`, da fissare a mano.
 
-U1.L3 (N. 08) **programmato**: privato su YouTube, diventa pubblico da solo giovedì 31 dicembre 2026 alle 17:00 (ora italiana): https://youtu.be/FCGZ_EKQ8aA. Copertina provvisoria A, la scelta è sulla pagina delle domande. Dopo l'uscita: primo commento con `youtube.py comment U1.L3-huduth-as-sawt`, da fissare a mano.
+U1.L3 (N. 08) **programmato**: privato su YouTube, diventa pubblico da solo giovedì 31 dicembre 2026 alle 17:00 (ora italiana): https://youtu.be/FCGZ_EKQ8aA. Copertina B e giorno confermati dal proprietario il 25 dicembre 2026. Dopo l'uscita: primo commento con `youtube.py comment U1.L3-huduth-as-sawt`, da fissare a mano.
 
 Ordine di lavoro: lezioni 01-05, poi l'unità 5 (26-37), poi 06 e tutte le altre. Su YouTube la playlist segue sempre la colonna N. Canale: [سراج الأحاديث](https://www.youtube.com/@siraajalahadith).
 

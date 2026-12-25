@@ -1,5 +1,5 @@
 # U1.L3: YouTube sheet
-Cover: `cover.jpg` (three proposals `cover-scene-a|b|c.jpg`). Video confirmed by the owner on 2026-12-25. Times from the final video (5:35). Copy the blocks as they are.
+Cover: `cover.jpg` = B (`cover-scene-b.jpg`, mallet and copper bowl), chosen by the owner on 2026-12-25; A and C = the alternatives. Video confirmed by the owner on 2026-12-25. Times from the final video (5:35). Copy the blocks as they are.
 
 ## Title
 ```
