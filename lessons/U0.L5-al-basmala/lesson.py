@@ -42,12 +42,12 @@ def setup(E):
     L = Stage(E, drift=0.); at_, tx, pl, S, M, lab, n0, say = L.at, L.tx, L.pl, L.S, L.M, L.label, L.n0, L.say; V = L.world = Way(E, L); QM = "<q>؟</q>"; SAW = lambda s: s.replace("؟", QM).replace(":", "")
     # ---- 1. the clock (the cuts of al-Husary: cuts.py)
     BSM, TWB, FUS, IKH, FLQ = ("001001", .05, 4.25), ("009001", 1.20, 16.75), ("041047", .30, 3.45), ("112004", .10, 5.00), ("113001", .15, 4.45)
-    D = opening(L, E, 0, moon=(960, 190)); L.nar("s01", D + .5, 1.4); r0 = L.recite("s01", *BSM, 1.3); L.nar("s02", 2.7, 1.5); L.nar("s03", .9, 1.5); r1 = L.recite("s03", *TWB, 1.4); L.quiz("s04", 2.7)
-    L.nar("s05", 3., 1.2); L.nar("s06", .8, 1.6); L.nar("s07", 1., 1.4); r2 = L.recite("s07", *FUS, 1.6); L.quiz("s08", 2.6)
-    L.nar("b0", 3.3, 1.2); L.nar("b1", .7, 1.3); ra = L.recite("b1", *IKH, 1.); rb = L.recite("b1", *BSM, 1.); rc = L.recite("b1", *FLQ, 1.4); L.nar("b2", .7, 3.4); L.nar("b3", .8, 3.6); L.nar("b4", .9, 2.2); L.quiz("s12", 1.9); L.nar("s13", 3.4, 4.2)
-    T1, T2, T3, T4, T5, T8, TB, T13 = S["s02"] - .1, at_("s02", "إِلَّا") - .35, S["s03"] + .5, S["s04"] - .3, S["s05"] - .2, S["s08"] - .2, S["b0"] - .2, S["s13"] - .2; D1, D2, D3, D4, D5, D8, DB, D13 = 2.7, 2.5, 4.2, 2.5, 2.8, 2.4, 3.2, 3.2
+    D = opening(L, E, 0, moon=(960, 190)); L.nar("s01", D + .5, 1.4); r0 = L.recite("s01", *BSM, 1.3); L.nar("s02", 2.7, 1.5); L.nar("s03", .9, 1.5); r1 = L.recite("s03", *TWB, 1.4)
+    L.nar("s05", 4.2, 1.2); L.nar("s06", .8, 1.6); L.nar("s07", 1., 1.4); r2 = L.recite("s07", *FUS, 1.6); L.quiz("s04", 2.6)   # no question comes right after its explanation (owner, 2026-12-25): at-Tawba after the middle of the surah, the pronoun after the four ways, the forbidden way after another question
+    L.nar("b0", 3.3, 1.2); L.nar("b1", .7, 1.3); ra = L.recite("b1", *IKH, 1.); rb = L.recite("b1", *BSM, 1.); rc = L.recite("b1", *FLQ, 1.4); L.nar("b2", .7, 3.4); L.nar("b3", .8, 3.6); L.nar("b4", .9, 2.2); L.quiz("s08", 2.2); L.quiz("s12", 1.9); L.nar("s13", 3.4, 4.2)
+    T1, T2, T3, T4, T5, T8, TB, T13 = S["s02"] - .1, at_("s02", "إِلَّا") - .35, S["s03"] + .5, S["s05"] - .3, S["s05"] + 2., S["s04"] - .2, S["b0"] - .2, S["s13"] - .2; QZ = S["s08"]; D1, D2, D3, D4, D5, D8, DB, D13 = 2.7, 2.5, 4.2, 2.5, 2.8, 2.4, 3.2, 3.2
     for q in ((T1, D1, "isles"), (T2, D2, "tawba"), (T3, D3, "pavilion"), (T4, D4, "sea1"), (T5, D5, "long"), (T8, D8, "sea2"), (TB, DB, "quays"), (T13, D13, "dawn")): V.move(*q)
-    L.PLACES = [("shore", D), ("islands", T1 + 1.4), ("at-Tawba", T2 + 1.3), ("pavilion", T3 + 2.8), ("open sea", T4 + 1.4), ("long island", T5 + 1.6), ("open sea 2", T8 + 1.4), ("quays", TB + 1.8), ("dawn", T13 + 1.8)]
+    L.PLACES = [("shore", D), ("islands", T1 + 1.4), ("at-Tawba", T2 + 1.3), ("pavilion", T3 + 2.8), ("long island", T5 + 1.6), ("open sea", T8 + 1.4), ("quays", TB + 1.8), ("dawn", T13 + 1.8)]
     end = lambda st: n0[st] + L.dur(st); Q4, Q8, Q12 = L.steps["s04"], L.steps["s08"], L.steps["s12"]
     # ---- 2. the words above
     HD = lambda t, html, size, x, y, col=None, d=1.3: M.append((t, d, pl(tx(html, size, x, y, GOLD if col is None else col))))
@@ -57,7 +57,7 @@ def setup(E):
     HD(T1 + .5, "فِي ابْتِدَاءِ كُلِّ سُورَةٍ", 124, 960, 106, GOLD, 1.7); HD(at_("s02", "إِلَّا") - .2, "إِلَّا سُورَةَ التَّوْبَةِ", 140, 960, 190); HD(T3 + 1., "أَوَّلُ سُورَةِ التَّوْبَةِ", 104, 640, 150, GOLD, 2.)
     ST = [(1.25, 4.83), (4.84, 5.22), (5.23, 6.49), (6.50, 9.83), (9.84, 10.29), (10.30, 11.71), (11.72, 14.01), (14.02, 14.41), (14.42, 16.60)]; a1, a2 = "بَرَآءَةٞ مِّنَ ٱللَّهِ وَرَسُولِهِۦٓ إِلَى".split(), "ٱلَّذِينَ عَٰهَدتُّم مِّنَ ٱلۡمُشۡرِكِينَ".split()
     va = L.verse(a1, 128, 630, 390, r1, TWB[1], ST[:5], until=T4 + .3); vb = L.verse(a2, 128, 630, 635, r1, TWB[1], ST[5:], until=T4 + .3); L.B += [(r1 - 1.2, 1.1, pl(va, vb), L.MM), (T4 + .3, .9, None, L.MM)]
-    HD(S["s04"] + .4, SAW(Q4["question"]), 92, 900, 135, GOLD, 1.7); HD(T5 + .6, "أَوَّلُ السُّورَةِ وَوَسَطُهَا", 110, 960, 110, GOLD, 2.); HD(at_("s06", "الأَوْلَى") - .3, "الأَوْلَى أَلَّا تُبَسْمِلَ", 110, 960, 110); HD(at_("s07", "تَتَعَيَّن") - .1, "قَدْ تَتَعَيَّنُ الْبَسْمَلَةُ", 110, 960, 110)
+    HD(S["s04"] + .4, SAW(Q4["question"]), 92, 960, 135, GOLD, 1.7); HD(T4 + .9, "أَوَّلُ السُّورَةِ وَوَسَطُهَا", 110, 960, 110, GOLD, 2.); HD(at_("s06", "الأَوْلَى") - .3, "الأَوْلَى أَلَّا تُبَسْمِلَ", 110, 960, 110); HD(at_("s07", "تَتَعَيَّن") - .1, "قَدْ تَتَعَيَّنُ الْبَسْمَلَةُ", 110, 960, 110)
     k0 = at_("s06", "الشَّيْطَان") - .7; L.B += [(k0, 1.2, pl(tx("ٱلشَّيۡطَٰنُ يَعِدُكُمُ ٱلۡفَقۡرَ", 124, 960, 395)), L.MM), (S["s07"] - .3, .9, None, L.MM)]
     dm, ha = at_("s07", "وَالضَّمِير") - .2, at_("s07", "كَالْهَاء") - r2 + FUS[1]; FU = "إِلَيۡهِ يُرَدُّ عِلۡمُ ٱلسَّاعَةِ"
     v2 = L.verse(FU.split(), 150, 960, 320, r2, FUS[1], [(.35, .91), (.92, 1.69), (1.70, 2.25), (2.26, 3.35)], [("<w><i>إِلَيۡ</i>هِ</w> <i><w>يُرَدُّ</w> <w>عِلۡمُ</w> <w>ٱلسَّاعَةِ</w></i>", ha, 3.35)], until=T8 + .3); L.B += [(dm, 1.2, pl(v2), L.MM), (T8 + .3, .9, None, L.MM)]
@@ -75,14 +75,14 @@ def setup(E):
           ("الأَوْلَى", "الأَفْضَلُ", at_("s06", "وَمَعْنَى") + .2, at_("s06", "وَالْمُنَافِق") - .5, *BL), ("الْمُنَافِقُ", "يُظْهِرُ الإِيمَانَ<br>وَيُخْفِي الْكُفْرَ", at_("s06", "وَالْمُنَافِق") - .1, S["s07"] - .2, *BU),
           ("تَتَعَيَّنُ", "تَصِيرُ لَازِمَةً", at_("s07", "وَتَتَعَيَّن") - .1, dm - .3, *BL), ("الضَّمِيرُ", "يَنُوبُ عَنِ الِاسْمِ", dm + .1, r2 - .8, *BL),
           ("الأَوْجُهُ", "الطُّرُقُ", at_("b0", "أَي") - .3, S["b1"] - .1, *B1), ("الْقَطْعُ", "أَنْ تَقِفَ", at_("b1", "وَالْقَطْع") - .1, ra - .6, *B1), ("الْمُنْقَضِيَةُ", "الَّتِي انْتَهَتْ", at_("b2", "الْمُنْقَضِيَة") - .1, at_("b2", "وَالْوَصْل") - .5, *B1),
-          ("الْوَصْلُ", "أَنْ تُتَابِعَ بِلَا وَقْفٍ", at_("b2", "وَالْوَصْل") - .1, S["b3"] - .1, *B1), ("يُوهِمُ", "يَجْعَلُ السَّامِعَ يَظُنُّ ذٰلِكَ خَطَأً", at_("b4", "وَيُوهِم") - .1, S["s12"] - .3, *B1)]
+          ("الْوَصْلُ", "أَنْ تُتَابِعَ بِلَا وَقْفٍ", at_("b2", "وَالْوَصْل") - .1, S["b3"] - .1, *B1), ("يُوهِمُ", "يَجْعَلُ السَّامِعَ يَظُنُّ ذٰلِكَ خَطَأً", at_("b4", "وَيُوهِم") - .1, QZ - .3, *B1)]
     for i, g in enumerate(GL): lab(f"g{i}", g[0], 96); lab(f"m{i}", g[1], 80)
     OT = dict(s04=88, s08=88, s12=70); QQ = dict(s04=Q4, s08=Q8, s12=Q12)
     for st, q in QQ.items(): [lab(st + o["id"], SAW(o["text"]), OT[st]) for o in q["options"]]
     # ---- 3. the boat along the whole lesson: x, waterline, width
     ar = at_("s01", "الْبَسْمَلَة") - 2.6; go1 = at_("s02", "ابْتِدَاء") - .3; go2 = go1 + 1.3; mid_ = at_("s05", "وَإِن") - .1; far = at_("s06", "الأَوْلَى") - .1; near_ = at_("s07", "تَتَعَيَّن"); joinb = at_("b4", "تَصِل") - .2
     KB = [(0, (2500, 905, 780)), (ar, (960, 905, 780), 2.9), (T1, (1540, 965, 470), D1), (go1, (930, 965, 470), 1.35), (go2, (330, 965, 470), 1.45), (T2, (2250, 965, 470), D2), (T4 - .01, (1570, 900, 420), 0), (T5, (1560, 860, 400), D5), (mid_, (1450, 872, 430), 1.7), (far, (1700, 848, 370), 1.9), (near_, (1450, 880, 470), 2.),
-          (T8 + .5, (330, 900, 420), D8 + .3), (TB, (960, 912, 640), DB), (joinb, (984, 912, 640), 1.4), (S["s12"], (960, 912, 640), 1.2), (T13, (1130, 626, 60), D13)]
+          (T8 + .5, (330, 900, 420), D8 + .3), (TB, (960, 912, 640), DB), (joinb, (984, 912, 640), 1.4), (QZ, (960, 912, 640), 1.2), (T13, (1130, 626, 60), D13)]
     def ship(o, t, still=False, k=1.):
         x, y, w = smooth(t, KB); k *= 1 - ez((t - T13 - D13 * .62) / (D13 * .3))   # at the end it goes towards the light
         if -w < x < W + w: boat(o, x, y, w, t, L.LAB["bas"], k, still=still); g = win(t, r0, r0 + 4.4, .5, .8); g > .01 and I.glow(o, x, y - .30 * w, 330, GOLD, .35 * g * (1 + .12 * math.sin(t * 2.4)))
@@ -128,7 +128,7 @@ def setup(E):
         k = win(t, tw, S["s06"] - .1, .6, .5); k > .01 and [(I.glow(o, *p, 190, GOLD, .75 * k * (.94 + .06 * math.sin(t * 3))), I.put_e(o, p[0], p[1] - 18, 13, 18, CREAM, k)) for p in (STEP_R, STEP_M)]
     BY = [(0, 400.), (mid_ - .1, 0., 1.3), (T8, 400., .9)]
     # ---- 7. the two quays: plank up = stop, down = goes on
-    QX = 1160; plr = [(0, 1.), (at_("b3", "وَصْل") - .1, 0., .9), (S["b4"] - .1, 1., .8), (joinb + .5, 0., .9), (S["s12"] - .1, 1., .9), (n0["s12x"] - .1, 0., .9), (T13 - .3, 1., .8)]; pll = [(0, 1.), (at_("b2", "وَوَصْل") - .1, 0., .9), (at_("b4", "ثُمّ") - .1, 1., .9)]
+    QX = 1160; plr = [(0, 1.), (at_("b3", "وَصْل") - .1, 0., .9), (S["b4"] - .1, 1., .8), (joinb + .5, 0., .9), (QZ - .1, 1., .9), (n0["s12x"] - .1, 0., .9), (T13 - .3, 1., .8)]; pll = [(0, 1.), (at_("b2", "وَوَصْل") - .1, 0., .9), (at_("b4", "ثُمّ") - .1, 1., .9)]
     HR, HL, YP = W - 661 * .8 + 14, 662 * .8 - 14, 912 - 98; XL, XR = 960 + (75 - 512) * 640 / 955, 960 + (948 - 512) * 640 / 955; YB = YP - 22; ZR, ZL = HR + 170, HL - 170
     def quay_layer(side):
         k = f"quay{side}"
@@ -150,10 +150,10 @@ def setup(E):
                 t0, d, x0, x1, c = e; u = cl((t - t0) / d)
                 if u > 0: x = x0 + (x1 - x0) * u; I.glow(o, (x0 + x) / 2, YB, 200, c, .18 * k); line(o, [(x0, YB), (x, YB)], c, 11, .95 * k); u < 1 and spark(o, x, YB, c, k)
     b4a, b4z = joinb + 1.2, at_("b4", "أَوَّل") - .1; x12 = n0["s12x"] + .7
-    PS = [([(ZR, ra), (960, rb), (ZL, rc)], S["b2"]), ([(ZR, at_("b2", "آخِر")), (wb, 1.3, 960, ZL, GOLD)], R2 - .3), ([(ZR, R2), (R2 + 1., 1.4, 960, ZL, GOLD)], S["b3"] + .1), ([(at_("b3", "وَصْل") + .7, 1.5, ZR, ZL, GOLD)], R3 - .4), ([(R3, 2.1, ZR, ZL, GOLD)], S["b4"]), ([(b4a, 1.1, ZR, 850, CORAL), (ZL, b4z)], S["s12"] - .1), ([(x12, 1.1, ZR, 850, CORAL), (ZL, x12 + 2.2)], T13)]
+    PS = [([(ZR, ra), (960, rb), (ZL, rc)], S["b2"]), ([(ZR, at_("b2", "آخِر")), (wb, 1.3, 960, ZL, GOLD)], R2 - .3), ([(ZR, R2), (R2 + 1., 1.4, 960, ZL, GOLD)], S["b3"] + .1), ([(at_("b3", "وَصْل") + .7, 1.5, ZR, ZL, GOLD)], R3 - .4), ([(R3, 2.1, ZR, ZL, GOLD)], S["b4"]), ([(b4a, 1.1, ZR, 850, CORAL), (ZL, b4z)], QZ - .1), ([(x12, 1.1, ZR, 850, CORAL), (ZL, x12 + 2.2)], T13)]
     dots = [at_("b0", "ثَلَاثَة") - .1 + .3 * i for i in range(3)] + [at_("b0", "وَوَاحِد")]; told = [at_("b1", "قَطْع"), at_("b2", "الْوَقْف"), at_("b3", "وَصْل"), at_("b4", "الْمَمْنُوع")]
     def two(o, t):
-        dx = 760 * (1 - ez((t - TB) / DB)) + 960 * ez((t - T13) / D13); bad = max(win(t, b4a, S["s12"], .5, .5), win(t, x12, T13, .5, .5))
+        dx = 760 * (1 - ez((t - TB) / DB)) + 960 * ez((t - T13) / D13); bad = max(win(t, b4a, QZ, .5, .5), win(t, x12, T13, .5, .5))
         if dx < 955: quays(o, t, dx, float(smooth(t, plr)), float(smooth(t, pll)), bad)
         else: ship(o, t)
         [posts(o, t, *p) for p in PS]
@@ -161,11 +161,11 @@ def setup(E):
         k = win(t, dots[0], at_("b4", "لِأَنَّهُ") - .4, .3, .4)
         if k > .01:
             for i, q in enumerate(dots): c = CORAL if i == 3 else GOLD; g = ez((t - told[i]) / .5); x = 960 + (1.5 - i) * 56; v = ez((t - q) / .3) * k; I.put_e(o, x, 230, 11, 11, c * (.55 + .45 * g), v); g > .01 and I.glow(o, x, 230, 46, c, .6 * g * v)
-        hid = 1 - ez((t - S["s12"]) / .5)
+        hid = 1 - ez((t - QZ) / .5)
         for K, x in ((plr, (HR + XR) / 2 + 6), (pll, (HL + XL) / 2 - 6)):
             v = float(smooth(t, K)); k = max(win(t, at_("b1", "وَالْقَطْع") - .1, ra - 1.1, .5, .4), win(t, S["b2"] + .5, 1e9, .5, .5)) * hid; c = CREAM * (1 - bad) + CORAL * bad if K is plr else CREAM; g_ = c if bad > .01 and K is plr else GOLD
             u0, u1 = ez((v - .65) / .35), ez((.35 - v) / .35); u0 > .01 and say(o, "qat", x, 470, k * u0, CREAM); u1 > .01 and say(o, "wasl", x, 470, k * u1, g_)
-        k = win(t, at_("b4", "يُوهِم") - .1, S["s12"] - .1, .6, .5)
+        k = win(t, at_("b4", "يُوهِم") - .1, QZ - .1, .6, .5)
         if k > .01: u = cl((t - at_("b4", "يُوهِم") + .1) / 1.2); P = [(1850, 384), (1850, 346), (766, 346), (766, 384)]; line(o, way_(P, u), CORAL, 6, .95 * k); L.probe("bracket", box=(766, 343, 1850, 349))
     # ---- 8. everything, along the way
     def moon_at_(t):
@@ -198,9 +198,9 @@ def setup(E):
         day = ez((t - TB - .2) / 5.); sea(o, t, day, moon=None if day > .98 else moon_at_(t))
         k > .01 and spr(o, mip("l5isle", ISLE[2], .82, .88), ISLE[2][2] / 2, ISLE[2][3], 1590, 742, 400 / ISLE[2][2], 0., k)
         t < T13 + D13 and two(o, t); sails(o, t)
-    AN = dict(s04=[(960, y, 350, 88) for y in (398, 588, 778)], s08=[(960, y, 350, 88) for y in (434, 622, 810)], s12=[(1680, 305, 205, 76), (1240, 305, 205, 76), (525, 305, 480, 76)])
-    L.QUIZ_IN = (.06, .19, .06, .08); FIT = dict(s04=(.78, 8), s08=(.80, 12), s12=(.76, 5))   # the words stay inside the cloth, free on every side (tools/quizfit.py; owner, 2026-12-25): size, height
-    EN = dict(s04=T5 + .1, s08=TB + .1, s12=T13 + .1)
+    AN = dict(s04=[(960, y, 350, 88) for y in (398, 588, 778)], s08=[(x, 404, 225, 78) for x in (1500, 960, 420)], s12=[(1680, 305, 205, 76), (1240, 305, 205, 76), (525, 305, 480, 76)])
+    L.QUIZ_IN = (.06, .19, .06, .08); FIT = dict(s04=(.78, 8), s08=(.70, 9), s12=(.76, 5))   # the words stay inside the cloth, free on every side (tools/quizfit.py; owner, 2026-12-25): size, height
+    EN = dict(s04=TB + .1, s08=S["s12"] - .3, s12=T13 + .1)
     def banner(o, x, y, w, h, kind, k):
         q = ("ban", kind, w, h)
         if q not in _c: _c[q] = cv2.resize(ob("l5sail", ANS[kind], w, (.85, .7, .7)[kind], (.95, .95, .75)[kind]), (w, h), interpolation=cv2.INTER_AREA)
@@ -223,14 +223,14 @@ def setup(E):
         e5 = S["s06"] - .1; W_("aw", 1655, 270, at_("s05", "أَوَّل") - .2, e5, GOLD); W_("aw2", 1655, 385, at_("s05", "فَلَا") - .1, tw - .2, CREAM, 1.4); W_("wa", 960, 270, at_("s05", "وَسَطِهَا") - .2, e5, GOLD); W_("wa2", 960, 393, at_("s05", "فَأَنْت") - .1, tw - .2)
         for x in (1655, 960): W_("ta", x, 385, tw + .2, e5)
         for i, x in enumerate((1600, 1170, 740, 330)): W_(f"k{i}", x, 250, cat[i], S["s07"] - .2, CREAM, .8)
-        W_("why", 1000, 256, at_("b4", "لِأَنَّهُ") + .1, S["s12"] - .1, CREAM, 2.)
+        W_("why", 1000, 256, at_("b4", "لِأَنَّهُ") + .1, QZ - .1, CREAM, 2.)
         for i, (w, m, a, b, x, y, one) in enumerate(GL):
             if not a < t < b + .5: continue
             k = win(t, a, b, .4, .4); q = cl((t - a) / .7); p = cl((t - a - .7) / 1.1)
             if one:
                 g, n = L.label_size(f"g{i}")[0] / 2, L.label_size(f"m{i}")[0] / 2; s = g + n + 70; x0 = x + s; dark_(fg, x, y - 6, s + 90, 62, .22 * k); say(fg, f"g{i}", x0 - g, y, k, GOLD, 1., q); say(fg, f"m{i}", x0 - 2 * g - 70 * 2 + 0 - n + 0, y, k, CREAM, 1., p); u = ez((t - a - .5) / .4); u > .01 and dash(fg, x0 - 2 * g - 40, x0 - 2 * g - 40 - 60 * u, y - 2, k)
             else: dark_(fg, x, y + 40, 330, 130, .16 * k); say(fg, f"g{i}", x, y, k, GOLD, 1., q); u = ez((t - a - .4) / .5); dash(fg, x + 110 * u, x - 110 * u, y + 62, k * u); say(fg, f"m{i}", x, y + (144 if "<br>" in m else 130), k, CREAM, .88 if "<br>" in m else 1., p)
-        for st, y, x in (("s04", 268, 900), ("s08", 312, 960), ("s12", 206, 960)): L.think(fg, st, y, t, x)
+        for st, y, x in (("s04", 268, 960), ("s08", 298, 960), ("s12", 206, 960)): L.think(fg, st, y, t, x)
     def dark_(fg, x, y, rx, ry, k): m = (k * np.exp(-(((WO.X[None] - x) / rx) ** 4 + ((WO.Y - y) / ry) ** 4)))[..., None]; fg[..., 3:] = fg[..., 3:] + (1 - fg[..., 3:]) * m
     def dash(fg, x0, x1, y, k): cv2.line(fg, (int(x0 * 8), int(y * 8)), (int(x1 * 8), int(y * 8)), tuple(float(v) * k for v in GOLD) + (k,), 5, cv2.LINE_AA, 3)
     L.over.append(over); [L.answers(st, AN[st]) for st in AN]
@@ -277,7 +277,7 @@ def setup(E):
         small(out, k, a, b, g, lambda c: (line(c, [(ZR, YB), (850, YB)], CORAL, 12, g), spark(c, ZL, YB, GOLD, ez((u - 4.2) / .3))))
     closing(L, "s13", list(zip(L.steps["s13"]["points"], O)), [one_, two_, three_, four_], at_("s13", "بَارَكَ") - .3, at_("s13", "أَحْسَنْتَ"), size=66); return _quieter(L)
 # everything that is not voice well under it (owner, 2026-12-24 and 25: ../tools/under.py measures it); the bell of the right answer stays
-def _quieter(L, q=.4):
+def _quieter(L, q=.37):
     finish = L.finish
     def go(*a, **k):
         out = finish(*a, **k); AU = out[5]; AU[:] = [(t, f, v, tr) if v == "voice" or (f.endswith("chime.wav") and float(v) >= .6) else (t, f, f"{float(v) * q:.3f}", tr) for t, f, v, tr in AU]; return out

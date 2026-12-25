@@ -713,3 +713,4 @@ Newest entries at the bottom. Status: ✅ decided by the owner · 🟡 proposed,
 | 2026-12-25 | **Lesson videos, general rule: the end of every finished video is checked for the rustle that Gemini leaves after the last word** (heard in U0.L4 and U0.L5); `lessons/tools/burst.py`, run by `mark.sh`, stops the final file | ✅ (owner) |
 | 2026-12-25 | U0.L5: after the rustle is taken out, cover, private on YouTube (https://youtu.be/oM1s18JYsqI) and on Drive (owner). Cover C (boat towards the island) chosen by Claude among three | ✅ (owner); cover 🟡 (Claude) |
 | 2026-12-25 | U0.L5: the words of the quizzes put inside their containers, private video on YouTube replaced (https://youtu.be/oM1s18JYsqI) | ✅ (owner) |
+| 2026-12-25 | U0.L5: cover C confirmed; the three questions moved far from their explanation also in this lesson (answers on its page); then its branch goes into `lessons` | ✅ (owner) |
