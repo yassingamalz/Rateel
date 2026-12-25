@@ -52,8 +52,8 @@ T_ = dict(
  ya   =[(16, -27), (26, -13.6), (20.4, -7.6), (11.8, -7.6), (14.6, -1), (19.4, 7), (26.4, 13.8), (35.4, 17), (44, 15), (51, 9), (55.4, .4), (57.4, -10), (58, -21.6), (57.6, -33), (56.6, -43.6), (49.6, -49), (34.4, -45), (18, -37.6)],
  noon =[(15.4, -26.6), (25.4, -12), (18.6, .6), (9., 9.), (13.8, 11.9), (19.6, 10.8), (27, 9.8), (36, 10.2), (46, 10.2), (55, 6.8), (62, 0), (66, -9.6), (67.2, -20), (65.4, -33), (60.2, -45.4), (50.4, -49.6), (34.4, -44.6), (17.6, -37)],
 )
-MASS = dict(ya=.95, waw=.93, alif=.93)   # what we see is only the middle slice: when the tongue lies low it is wider, when it stands high its middle makes a groove; the whole muscle stays the same
-GAP = dict(waw=2.6, ya=2.4, alif=2., jeem=.1, tha=1.2, hold=5.)   # the least distance from the palate, in mm: in the letters of madd the way of the voice is NEVER closed
+MASS = dict(ya=.95, waw=.93, alif=.93, fatha=.93)   # what we see is only the middle slice: when the tongue lies low it is wider, when it stands high its middle makes a groove; the whole muscle stays the same
+GAP = dict(waw=2.6, ya=2.4, alif=2., jeem=.1, tha=1.2, hold=2.6, fatha=2.)   # the least distance from the palate, in mm: in the letters of madd the way of the voice is NEVER closed
 T_["tha"] = [(15.4, -27), (24, -14.6), (12, -7), (-1.6, -3.4), (5, -.6), (12, 5), (21, 9.6), (32, 11.6), (45, 11), (55, 7), (62, 0), (66, -9.6), (67.2, -20), (65.4, -33), (60.2, -45.4), (50.4, -49.6), (34.4, -44.6), (17.6, -37)]   # ث: the tip under the edges of the upper front teeth, the breath goes over it
 T_["jeem"] = [(x, y + d) for (x, y), d in zip(T_["rest"], (0, 0, -1, -3, -2, 0, 1.2, 1.8, 1.8, 1, 0, 0, 0, 0, 0, 0, 0, 0))]   # the middle of the tongue leans on the hard palate (as in ج): it shows what the bone is for
 T_["meem"] = [(a + b) * .5 for a, b in zip(map(np.array, T_["rest"]), map(np.array, T_["rest"]))]

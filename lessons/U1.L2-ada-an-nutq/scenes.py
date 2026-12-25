@@ -48,15 +48,24 @@ TQ, TY = .52, (302, 800)   # size, middle of the upper and of the lower row
 def tooth(i, side, low):
     """middle of a tooth on the screen: side 1 right, -1 left; low = in the lower row (the same row turned over)"""
     x, y = TC[i]; X = (x - TEETH[0] - TEETH[2] / 2) * TQ * side; Y = (y - TEETH[1] - TEETH[3] / 2) * TQ; return np.array([960 + X, TY[low] + Y * (-1 if low else 1)])
+def _lower(a):
+    """in the lower row there is no palate: inside it lie the floor of the mouth and the tongue (picture turned over, as the row is)"""
+    if "tl" not in _q:
+        h, w = a.shape[:2]; P_ = []
+        for i, (x, y) in enumerate(TC): p = np.array([(x - TEETH[0]) * TQ, (y - TEETH[1]) * TQ]); c = np.array([w / 2, h * .92]); d = c - p; P_.append(p + d / np.hypot(*d) * (52, 48, 46, 44, 44, 50, 50, 48)[i])
+        P_ = np.array(P_); P_[-1] = (P_[-1][0], h + 60); q = np.vstack([P_[::-1], np.stack([w - P_[:, 0], P_[:, 1]], 1)]); q = O.curve(q, True, 8); m = np.zeros((h, w), np.uint8); cv2.fillPoly(m, [np.round(q * 16).astype(np.int32)], 255, cv2.LINE_AA, 4); d = cv2.distanceTransform(np.uint8(np.pad(m, ((0, 80), (0, 0)), mode="edge") > 127), cv2.DIST_L2, 5)[:h]
+        _q["tl"] = cv2.GaussianBlur(m, (0, 0), 1.).astype(F)[..., None] / 255; T = img("l7tongue")[TONGUE[1]:TONGUE[1] + TONGUE[3], TONGUE[0]:TONGUE[0] + TONGUE[2]][::-1]; tw = 372; T = cv2.resize(T, None, fx=tw / TONGUE[2], fy=tw / TONGUE[2] * .86, interpolation=cv2.INTER_AREA); L = np.zeros((h, w, 4), F); y0 = int(P_[0][1] + 16); n = min(h - y0, T.shape[0]); x0 = w // 2 - T.shape[1] // 2; L[y0:y0 + n, x0:x0 + T.shape[1]] = T[:n]
+        floor = np.dstack([np.ones((h, w, 1), F) * F((.16, .13, .42)) * np.clip(1.15 - d / 60, .35, 1)[..., None], np.ones((h, w, 1), F)]); sh = cv2.GaussianBlur(L[..., 3], (0, 0), 7)[..., None]; floor[..., :3] *= 1 - .5 * sh; f = floor * (1 - L[..., 3:]) + L; f[..., 3:] = 1; _q["tlo"] = (f * a[..., 3:]).astype(F)
+    return _q["tlo"]
 def teeth(o, k, lit):
     """the two rows, 16 and 16; lit = {name: 0..1}"""
     a = piece("l7teeth", TEETH, TEETH[2] * TQ)
     if "tm" not in _q:
         h, w = a.shape[:2]; yy, xx = np.mgrid[0:h, 0:w]; C = [((x - TEETH[0]) * TQ, (y - TEETH[1]) * TQ, i) for i, (x, y) in enumerate(TC)]; C += [(w - x, y, i) for x, y, i in C]; D = np.stack([(np.hypot(xx - x, yy - y)) for x, y, _ in C]); n = D.argmin(0); iv = cv2.GaussianBlur(np.uint8((a[..., 1] > .47) & (a[..., 3] > .5)) * 255, (0, 0), 1.6).astype(F) / 255; iv = cv2.GaussianBlur(cv2.morphologyEx(np.uint8(iv * 255), cv2.MORPH_CLOSE, np.ones((9, 9), np.uint8)), (0, 0), 1.2).astype(F) / 255 * (D.min(0) < 62); _q["tm"] = {nm: iv * np.isin(n, [j for j, c in enumerate(C) if c[2] in ix]) for nm, ix in KIND.items()}
-    b = a.copy(); any_ = max(list(lit.values()) + [0.]); b[..., :3] *= 1 - .30 * any_
+    lo = _lower(a); b = a.copy(); any_ = max(list(lit.values()) + [0.]); b[..., :3] *= 1 - .30 * any_
     for nm, v in lit.items():
         if v > .01: m = (_q["tm"][nm] * v)[..., None]; g = np.minimum(a[..., :3] * F((.62, 1.0, 1.18)) + F((.0, .06, .10)), 1.); b[..., :3] = b[..., :3] * (1 - m) + g * m
-    stamp(o, b, 960, TY[0], k); stamp(o, np.ascontiguousarray(b[::-1]), 960, TY[1], k)
+    u = _q["tl"]; lo = lo.copy(); lo[..., :3] *= 1 - .30 * any_; b2 = b * (1 - u) + lo * u; stamp(o, b, 960, TY[0], k); stamp(o, np.ascontiguousarray(b2[::-1]).astype(F), 960, TY[1], k)
 TGQ, TGY = .93, -128   # tongue from above: size, top (its root stays outside the frame)
 def edge(y, side):
     """the side of the tongue at the height y of the screen"""
