@@ -1,0 +1,31 @@
+# U0.L5 «الْبَسْمَلَةُ وَأَحْكَامُهَا بَيْنَ السُّورَتَيْنِ»: story (first draft 2026-12-25, not yet seen by the owner)
+Source: the book, chapter 3, pp. 55-56, 59-61 (`curriculum/sources/03-al-taawwudh-wal-basmala.md`); steps: `curriculum/content/U0.L5.json`; words of the voice: `mkscript.py`.
+
+**In one sentence:** the basmala belongs to the surah that comes: it opens every surah but at-Tawba, and between two surahs it must never seem to be the end of the one before.
+**As one physical action:** a boat with a lantern brings the reader to the landing of each surah. Where the boat is tied, there it belongs.
+**Picture to remember:** the boat between two quays: tied only to the quay of the surah that is over, it looks as if it were part of it.
+**Object of the lesson:** the boat with the lantern and the plain sail (the small green boat of the intro comes back, now with a task). **Place:** the lagoon of the garden islands.
+
+| Step | Book | Heard → seen |
+|---|---|---|
+| s01 | | the shore at night; the boat comes from the right with its lantern lit; the title |
+| s02 | p. 55 | ابتداء أي سورة: the boat goes from island to island and each lights up at its landing; إلا سورة التوبة: this island is reached on foot by its stone causeway, as bright as the others |
+| s03 | p. 55 | along the causeway into the pavilion; al-Husary, 9:1 whole |
+| s04 | | quiz: three sails |
+| s05 | p. 55 | one long island = one surah. From its beginning (right end): the boat. From its middle: two ways equally lit, boat or footbridge. التعوذ in both |
+| s06 | p. 56 | middle of a surah, «ٱلشَّيۡطَٰنُ يَعِدُكُمُ ٱلۡفَقۡرَ» (2:268): the boat stays away, one goes in by the footbridge |
+| s07 | p. 56 | «إِلَيۡهِ يُرَدُّ عِلۡمُ ٱلسَّاعَةِ» (41:47): the boat comes; al-Husary |
+| s08 | | quiz |
+| b0 | p. 59 | two quays (right: the surah that is over, left: the one that comes), the boat between, a plank at each side: up / down = four ways |
+| b1 | p. 60 | both planks up: al-Husary 112:4, basmala, 113:1, a new light each time |
+| b2 | p. 60 | plank up at the right, down at the left: the light of the boat goes on to the coming surah |
+| b3 | p. 60 | both down: one light from quay to quay |
+| b4 | p. 61 | down at the right, up at the left: the boat is drawn to the finished quay, its light falls on the wrong sign, coral; then it is put right |
+| s12 | | quiz |
+| s13 | | boat, two ways, two quays, plank → sentences; emblem; dawn |
+
+False meanings to avoid: the basmala is not only a means; at-Tawba lacks nothing (same light, no broken landing); the boat's staying away in s06 is «الأولى», not forbidden: no coral; coral only in b4.
+Signs: plank up / down = stop / join, a new light = a new breath: the bridge of U0.L4, brought back smaller, with the light that goes on. **New sign proposed:** the thing to which the boat is tied = the surah to which the basmala belongs.
+Not in the book's chapter: WHY a pronoun wants the basmala (after the isti'adha it could be taken to go back to the shaytan). Asked to the owner before it is said (`mkscript.py`, `WITH_REASON`).
+Recitation: al-Husary Muallim (everyayah.com), files whole, silence round each: 9:1 (1.20-16.75), 41:47 words 1-4 (.30-3.45, then 3.6 s of silence: a true pause), 112:4 (.10-5.00), 1:1 (.05-4.25), 113:1 (.15-4.45); word times from quran.com (recitation 12), each heard alone by whisper: right (`cuts.py`). He is recorded with pauses only: b2 and b3 are shown, not recited.
+Painted: `tools/u0l5bg.list`, `tools/u0l5.list`. Voice: the rule of 2026-12-25 (`tools/tts_whole.py`), after the owner's yes to the story.
