@@ -1,5 +1,5 @@
 # U1.L1: YouTube sheet
-Cover: `cover.jpg` (`tools/cover.py`), scenes `cover-scene-a/b/c.jpg`: the owner chooses. Times from the clock of the final video (5:03). Copy the blocks as they are.
+Cover: `cover.jpg` (`tools/cover.py`), `cover-scene-b.jpg` with `.80 big`, chosen by the owner; `cover-alt.jpg` = the alternative (Drive only). Times from the clock of the final video (5:03). Copy the blocks as they are.
 
 ## Title
 ```

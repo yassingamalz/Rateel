@@ -717,6 +717,7 @@ Newest entries at the bottom. Status: ✅ decided by the owner · 🟡 proposed,
 | 2026-12-25 | «أَسْمَاءٌ وَأَمَاكِنُ»: later, when the owner wants (`BACKLOG.md`); story and frames are kept in `lessons/U0.N-asma-wa-amakin/` | ✅ (owner) |
 | 2026-12-25 | Entrances: for now every lesson uses the confirmed one; later small differences in the movement towards the small island, all the small islands always in sight (`BACKLOG.md`) | ✅ (owner) |
 | 2026-12-25 | **The entrance changes from unit to unit**, not from lesson to lesson: the new ones are liked and will be used; it changes already in U1.L1. Takes the place of the row above | ✅ (owner) |
+| 2026-12-25 | **Cover of U1.L1 = G1** (big cream tablet with أ ب ت, larger words and emblem), **new standard for the covers** (`big` in `tools/cover.py`); the two-line one (G2) goes on Drive as an alternative; old covers to be redone (`BACKLOG.md`) | ✅ (owner) |
 | 2026-12-25 | Unit 1 = the moon in the water (all three small islands are seen) | 🟡 (Claude) |
 | 2026-12-25 | **Concepts are always explained in the lesson**, in few words; **names of people and places** get a part in the intro. When they come back, sometimes (not always, not to be repetitive) the voice says «as we said in the introduction» | ✅ (owner) |
 | 2026-12-25 | U1.L1 (N. 06): the video is ready as it was (voice of the first version), with the confirmed entrance | ✅ (owner) |
