@@ -6,7 +6,7 @@ Ogni video ha anche copertina e testi per YouTube (`cover.jpg` e `youtube.md` ne
 
 **Su YouTube:** U0.L0 **pubblico** con la voce nuova dal 25 dicembre 2026: https://youtu.be/7ppYjIcO1HI (quello del 24 dicembre è stato cancellato su richiesta del proprietario), primo commento inserito, da fissare a mano (playlist pubblica «رَتِّلْ: تعلّم التجويد من الصفر»: https://www.youtube.com/playlist?list=PLG4WgSg4-qLo). Passi fatti: `youtube.json`.
 
-U0.L1 **pubblico** dal 24 dicembre 2026: https://youtu.be/yTarQ09wE0E. U0.L2 **pubblico** con la voce nuova dal 25 dicembre 2026: https://youtu.be/cM8k_A0juBA (il vecchio è stato cancellato su richiesta del proprietario). Primi commenti inseriti, da fissare a mano.
+U0.L1 **pubblico** con la voce nuova dal 25 dicembre 2026: https://youtu.be/xiuM0MPxu5g (il vecchio è stato cancellato su richiesta del proprietario). U0.L2 **pubblico** con la voce nuova dal 25 dicembre 2026: https://youtu.be/cM8k_A0juBA (il vecchio è stato cancellato su richiesta del proprietario). Primi commenti inseriti, da fissare a mano.
 
 U0.L3 **pubblico** con la voce nuova dal 25 dicembre 2026: https://youtu.be/7ECdAH3BjUI (il vecchio è stato cancellato su richiesta del proprietario). Primo commento inserito, da fissare a mano.
 
@@ -20,7 +20,7 @@ Stati: ⬜ da fare · 🖼️ immagini da approvare · 🎬 in lavorazione · �
 |---|---|---|---|---|
 | 00 | U0.L0 | Intro del corso | ✅ fatto (voce nuova, 1:37) | [video](https://drive.google.com/file/d/1UK47G2vnEgH5VSuWDE5tI1K-pNxsYH36/view) |
 | | **U0** | **الْمُقَدِّمَاتُ** | 🖼️ ingresso con le isolette: immagini da approvare | |
-| 01 | U0.L1 | الْقُرْآنُ الْكَرِيمُ | ✅ fatto (5:57) | [video](https://drive.google.com/file/d/1buXXdS6sGArvFKFyGTal-kCpZqSKDBY5/view) |
+| 01 | U0.L1 | الْقُرْآنُ الْكَرِيمُ | ✅ fatto (voce nuova, 6:12) | [video](https://drive.google.com/file/d/1aTGIUSH8FTO8dePP1dCz96DYdwpWdTzc/view) |
 | 02 | U0.L2 | مَا هُوَ عِلْمُ التَّجْوِيدِ؟ | ✅ fatto (voce nuova, 4:32) | [video](https://drive.google.com/file/d/122ssxkOv6iT63oskjCPBXc8UnAmBUxnj/view) |
 | 03 | U0.L3 | حُكْمُ التَّجْوِيدِ | ✅ fatto (voce nuova, 5:15) | [video](https://drive.google.com/file/d/1CzgOcHVNbN4N6_q77Ghkm3oP6VLvELS-/view) |
 | 04 | U0.L4 | التَّعَوُّذُ | ✅ fatto (4:47) | [video](https://drive.google.com/file/d/1JSUsTJGuvTQeGWLzhwicpRsFEeWHViRk/view) |
