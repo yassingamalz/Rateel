@@ -69,3 +69,8 @@ Words explained the first time: الخيشوم, الجوف, أقصى/أدنى ا
 **Swallowing:** soft palate up, lips shut, folds together, epiglottis bent back over the windpipe, the food goes behind it into the gullet (StatPearls NBK538307). The bend of the epiglottis is drawn by us from that description, not from a film.
 **Lower row of teeth:** the upper row turned over, with the floor of the mouth and the tongue in place of the palate. Real lower front teeth are narrower than the upper ones: simplified.
 Checks: `check.py` (jumps, tongue against palate and wall), `poses.py` (what touches in every position).
+
+## Whole video, first version for the owner (2026-12-25)
+341.8 s, 8545 frames, 48.4 MB (`../tools/mark.sh 10 297`). Checks on the finished file: `sync.py` (mouth and voice), `check.py`, `poses.py`, `check_gaps.py` every .5 s: 0; quizfit 0; camera moves: no jump; bursts 0; stops of the voice, both recitation cuts transcribed whole.
+Sounds: every place its own (night, wind, water, night, wind, water, birds, wind, birds + water), about 30 dB under the voice, `E.DUCK = 4`; one half second at 299.5 is 18.6 dB under.
+To hear: «فيخرج» at 97.9 s (before «من الخيشوم») is «فيهرج» for one of two models; the narrator's pitch rises from about 133 to 156 Hz between the first and the last third.

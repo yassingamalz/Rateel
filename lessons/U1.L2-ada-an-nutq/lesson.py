@@ -250,10 +250,12 @@ def setup(E):
     L.behind.append(lambda out, fg, t: circle(out, t))
     # ---- 9. the sounds of things, softly
     AU = L.AU; sf = lambda q, f, v, tr=None: AU.append((q, f"audio/sfx/{f}.wav", str(v), tr)); s05 = f"audio/{L.voice}-{L.steps['s05']['id']}-n.wav"; s07 = f"audio/{L.voice}-{L.steps['s07']['id']}-n.wav"; AU += [(ag0, s05, "voice", (18.10, 19.24)), (last, s07, "voice", (18.47, 19.16))]
-    [sf(q + .2, "air", v) for q, v in ((tf, .35), (T1, .5), (T8, .35), (T9, .35), (TB9, .3), (T3, .45), (T11, .45), (T14, .45))]; [sf(a + .1, "air", .22) for a, b, _ in BREATH[:-1]]; sf(n("s04", 6.7), "drop", .24); [sf(q, "drop", .16) for q in (s6(4.2), s6(5.6), s6(7.4), s6(13.6), s6(17.9), s7(6.7), s7(8.7), s7(9.95), s7(11.2), s7(12.4), *G0)]; [sf(n0["q1"] - .4 + .2 * i, "stone", .10) for i in range(3)]; [sf(n0[st] - .05 + .2 * i, "stone", .08) for st in ("q2", "q3") for i in range(3)]
+    [sf(q + .2, "air", v) for q, v in ((tf, .35), (T1, .5), (T8, .35), (T9, .35), (TB9, .3), (T3, .45), (T11, .45), (T14, .45))]; [sf(a + .1, "air", .16) for a, b, _ in BREATH[:-1]]; sf(n("s04", 6.7), "drop", .24); [sf(q, "drop", .16) for q in (s6(4.2), s6(5.6), s6(7.4), s6(13.6), s6(17.9), s7(6.7), s7(8.7), s7(9.95), s7(11.2), s7(12.4), *G0)]; [sf(n0["q1"] - .4 + .2 * i, "stone", .10) for i in range(3)]; [sf(n0[st] - .05 + .2 * i, "stone", .08) for st in ("q2", "q3") for i in range(3)]
     def bed(f, v, a, b, fr=0., ln=45.):
         while a < b - .5: d = min(ln - fr - 1., b - a); AU.append((a, f"audio/{f}.wav", str(v), (fr, min(fr + d + .12, ln)))); a += d
-    bed("night", .85, D - .3, T1 + 1.6); bed("wind", .10, T1 + 1.2, T3 + 1.8, 4.); bed("birds", .13, T3 + 1.4, T11 + 1.6, 6.); bed("birds", .30, T11 + 1.4, L.t - .3, 14.); bed("wind", .15, T11 + 1.4, L.t - .3, 9.); sf(T14 + 1.6, "wings", .28); L.sound(T14 + 2.6, "bird", "0.5")
+    E.DUCK = 4.   # the surroundings go down while somebody speaks and come back in the pauses (thinking time too)
+    PL = [(T1 + 1.2, "wind", .95, 4.), (T8 + 1.3, "water", 1.2, 6.), (TQ1 + .9, "night", 2.3, 8.), (T9 + 1.3, "wind", .85, 20.), (TB9 + 1.1, "water", 1.1, 14.), (T3 + 1.4, "birds", 1.0, 6.), (T11 + 1.4, "wind", .65, 12.), (T14 + 1.5, "birds", .65, 14.), (L.t - .3, "", 0, 0)]   # every place its own, two neighbours never the same
+    bed("night", 2.4, D - .3, T1 + 1.6); [bed(f, v, a, b[0] + .4, fr) for (a, f, v, fr), b in zip(PL, PL[1:])]; bed("wind", .55, T1 + 1.2, T8 + 1.7, 22.); bed("water", .45, T14 + 1.5, L.t - .3, 9.); sf(T14 + 1.6, "wings", .28); L.sound(T14 + 2.6, "bird", "0.5")
     # ---- 10. the closing
     OQ = [tw("s14", w) for w in ("أَوَّلًا", "ثَانِيًا", "ثَالِثًا", "رَابِعًا")]
     def show(fn):
@@ -262,18 +264,18 @@ def setup(E):
     def clip(c, d, x, y, s, p, t, rx, ry, cx=MX, cy=MY, lit_={}, extra=None):
         """a round window on the head"""
         a, b = new(), np.ones((H, W, 3), F); [(P.head(v, x, y + d, s, p, t, lit=lit_), extra and extra(v, x, y + d, s)) for v in (a, b)]; m = np.clip((1 - np.sqrt(((WO.X[None] - cx) / rx) ** 2 + ((WO.Y - cy - d) / ry) ** 2)) * min(rx, ry) / 3, 0, 1).astype(F)[..., None]; al = (1 - (b - a)).clip(0, 1); g = img("l7b_inside")[:, :, :3] * .8; pic_ = g * (1 - al) + a; c[:] = c * (1 - m) + pic_ * m; I.ring(c, cx, cy + d, rx + 4, ry + 4, GOLD, 1., 9)
-    def throat(c, d, t, u): p = dict(O.pose("rest"), voice=1., folds=1.); clip(c, d, 960 - 440 * 6.6 / 5.5, 655 - 325 * 6.6 / 5.5, 6.6, p, t, 236, 212, lit_=dict(folds=1., epiglottis=.5)); 
-    def door(c, d, t, u): v = .5 + .5 * math.cos(max(0., u - 1.2) * 1.5); p = O.mix(O.pose("nas"), O.pose("alif"), v); clip(c, d, 960 - 440 * 6.6 / 5.5, 655 + 40, 6.6, p, t, 236, 212, lit_=dict(soft=1.))
+    def throat(c, d, t, u): p = dict(O.pose("rest"), voice=1., folds=1.); clip(c, d, 960 - 440 * 6.6 / 5.5, 655 - 325 * 6.6 / 5.5, 6.6, p, t, 212, 212, lit_=dict(folds=1., epiglottis=.5)); 
+    def door(c, d, t, u): v = .5 + .5 * math.cos(max(0., u - 1.2) * 1.5); p = O.mix(O.pose("nas"), O.pose("alif"), v); clip(c, d, 960 - 440 * 6.6 / 5.5, 655 + 40, 6.6, p, t, 212, 212, lit_=dict(soft=1.))
     def oval(c, d, cx, rx, ry, q, fn):
         """a round window on a whole frame drawn by fn, q times smaller"""
         v = new(); v[:] = img("l7b_inside")[:, :, :3] * .8; fn(v); v = cv2.warpAffine(v, F([[q, 0, cx - 960 * q], [0, q, MY + d - 540 * q]]), (W, H), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE); m = np.clip((1 - np.sqrt(((WO.X[None] - cx) / rx) ** 2 + ((WO.Y - MY - d) / ry) ** 2)) * min(rx, ry) / 3, 0, 1).astype(F)[..., None]; c[:] = c * (1 - m) + v * m; I.ring(c, cx, MY + d, rx + 4, ry + 4, GOLD, 1., 9)
-    def tongue_(c, d, t, u): oval(c, d, MX, 236, 212, .41, lambda v: above(v, 1., ez((u - 2.6) / 1.6), t))
+    def tongue_(c, d, t, u): oval(c, d, MX, 212, 212, .41, lambda v: above(v, 1., ez((u - 2.6) / 1.6), t))
     def jaws(c, d, t, u):
-        q = .40; a, b = new(), np.ones((H, W, 3), F); [teeth(v, 1., {}) for v in (a, b)]; al = cv2.warpAffine(1 - (b - a).clip(0, 1), F([[q, 0, MX + 235 - 960 * q], [0, q, MY + d - 551 * q]]), (W, H), flags=cv2.INTER_AREA); a = cv2.warpAffine(a, F([[q, 0, MX + 235 - 960 * q], [0, q, MY + d - 551 * q]]), (W, H), flags=cv2.INTER_AREA); c[:] = c * (1 - al) + a; p = O.mix(O.pose("alif"), O.pose("meem"), .5 - .5 * math.cos(max(0., u - 3.) * 1.6)); clip(c, d, MX - 175, MY - 12, 6.6, p, t, 196, 190, MX - 215, MY)
+        q = .40; a, b = new(), np.ones((H, W, 3), F); [teeth(v, 1., {}) for v in (a, b)]; al = cv2.warpAffine(1 - (b - a).clip(0, 1), F([[q, 0, MX + 235 - 960 * q], [0, q, MY + d - 551 * q]]), (W, H), flags=cv2.INTER_AREA); a = cv2.warpAffine(a, F([[q, 0, MX + 235 - 960 * q], [0, q, MY + d - 551 * q]]), (W, H), flags=cv2.INTER_AREA); c[:] = c * (1 - al) + a; p = O.mix(O.pose("alif"), O.pose("meem"), .5 - .5 * math.cos(max(0., u - 3.) * 1.6)); clip(c, d, MX - 175, MY - 12, 6.6, p, t, 190, 190, MX - 215, MY)
     closing(L, "s14", [(SAW(q), x) for q, x in zip(L.steps["s14"]["points"], OQ)], [show(throat), show(door), show(tongue_), show(jaws)], tw("s14", "بَارَكَ") - .3, tw("s14", "أَحْسَنْتَ"), size=62); return _quieter(L)
 # everything that is not voice well under it (../tools/under.py measures it); the bell of the right answer stays
 def _quieter(L, q=.4):
     finish = L.finish
     def go(*a, **k):
-        out = finish(*a, **k); AU = out[5]; AU[:] = [(t, f, v, tr) if v == "voice" or (f.endswith("chime.wav") and float(v) >= .6) else (t, f, f"{float(v) * q * (.6 if 'swish' in f else 1):.3f}", tr) for t, f, v, tr in AU]; return out
+        out = finish(*a, **k); AU = out[5]; AU[:] = [(t, f, v, tr) if v == "voice" or (f.endswith("chime.wav") and float(v) >= .6) else (t, f, f"{float(v) * q * ((.42 if abs(t - L.S['s14']) < 5 else .6) if 'swish' in f else 1):.3f}", tr) for t, f, v, tr in AU]; return out
     L.finish = go; return L

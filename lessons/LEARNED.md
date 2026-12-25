@@ -262,3 +262,5 @@ The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked:
 - A short sound at the end of a long take can be lost (the ث of «أَثْ»): look at the spectrum of every example letter, and record its sentence alone if it is weak.
 - A small sound demonstrated on the mouth can be heard again later from the same recording (`AU` with a cut): then mouth and voice are together also where the narrator only explains.
 - Two different pictures of the same thing (tongue from the side, from above) join if one goes INTO the red of the first and out of the red of the second.
+- A text that is born from another title (`L.MM`) breaks the render if that title has already gone: «empty plate». Let it be born from its own stars (`SEED`). `render.sh` ends with success even when parts have failed: look that `out/full.mp4` is new. Never repeat a check that broke with fewer moments: find why it broke.
+- A bed at the volumes of another lesson can be far too low (45 dB under the voice): the thinking time becomes silence. Aim at about 30 dB with `under.py`, and look for holes in the pauses.
