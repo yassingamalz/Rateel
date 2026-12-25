@@ -34,3 +34,6 @@ To be seen by a teacher: ع and ق on the still sheet `story/tavola-bocca.jpg`.
 - **Engine**: the passage from the sea to the place showed the stretched border of the map (streaks, half a boat): `engine/entry.py` now fades it into plain sea. The published films are not touched.
 - قَ: fastest movement measured again after the slowdown: 8.2 mm a frame (was 9.4).
 - Questions: `questions/questions.json`, round `r1`.
+
+## The owner's yes (2026-12-25)
+«Procedi» in the chat; nothing was saved on the page, so every advised answer holds: six islands, valley, letters آ عَ قَ بَ نّ, movement test, «eighteen letters», the held nose, recitation, two quizzes, final exercise, whole video. Sign: five doves.
