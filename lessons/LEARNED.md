@@ -242,3 +242,12 @@ The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked:
 - A short sample of one movement, with its sound: `run.py part <name> <from> <to>`, then `tools/clip.py` (it also lists the jumps).
 - **YouTube sheet, «position» = N. + 1**, because the intro is the first of the playlist (lesson 6 → `position 7`). With the bare number the video went before the lesson before it (U1.L1, put right on 2026-12-25). After an upload read the playlist again.
 - Google Drive connector: for `cover.jpg` pass `disableConversionToGoogleType: true`, otherwise the picture becomes a Google document.
+
+## A mouth that moves (U1.L2, 2026-12-25)
+- Work in millimetres and measure: contacts (lips, tip on gum, soft palate on wall), overlaps, area of the tongue, fastest point. The eye alone missed a soft palate that did not reach the wall.
+- The soft palate comes down LATE before a م or ن, otherwise the vowel before goes out of the nose; the breath waits under closed folds until the voice begins.
+- The air follows the open ways computed from the pose, never a line drawn by hand: it went through the tongue.
+- The moment of contact is read on the wave of the recorded sound, not from the text.
+- Checking that still parts are still: choose the boxes on a full-size frame; boxes taken from a reduced strip fell on the tongue and gave a false alarm.
+- `ffmpeg -shortest` cuts the film at the sound: pad the sound first. `import cProfile` before `engine/` is on the path (`profile.py` has the same name as a module of Python).
+- Drawing only inside the box of each part: from 9 s to about 1 s a frame.

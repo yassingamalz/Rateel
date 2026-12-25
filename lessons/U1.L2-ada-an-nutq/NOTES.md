@@ -1,0 +1,56 @@
+# U1.L2 «أَعْضَاءُ النُّطْقِ» (N. 07): story and mouth (first proposal 2026-12-25, waits for the owner)
+Source: the book, chapter 5 (`curriculum/sources/05*`), pp. 74-78, 86-91; letters used as examples pp. 94-101, 112, 118. Steps: `curriculum/content/U1.L2.json`. Text of the voice: `mkscript.py` → `script.json` (**draft, not recorded**).
+
+**In one sentence:** the breath goes out without a sound; on its way every organ does something to it, and at the lips it is a letter.
+**As one physical action:** one breath is followed from the bottom of the throat to the lips.
+**Picture to remember:** the pale breath that becomes a golden trembling thread at the vocal folds.
+**Object of the lesson:** a brass mirror (it stands on the small island of the entrance): breath fogs it, the fog clears, and it shows what a mirror never shows, the inside of the mouth. **Place:** the workshop of the calligrapher and its surroundings (unit 1), as in N. 06; new = the mirror and going into it. Entrance `style="map"`, constellation of ض.
+
+| Step | Heard → seen |
+|---|---|
+| s01 | breath on the mirror, fog, no sound. Open question: how does it become a letter? |
+| s02 | the whole way: throat, then mouth or nose; الجوف = the empty space of throat and mouth, الخيشوم = innermost part of the nose |
+| s03 | أقصى الحلق (farthest from the mouth): folds seen from above, open = silent, close and trembling = voice |
+| s04 | وسط الحلق: epiglottis, a lid when one swallows; أدنى الحلق at the root of the tongue |
+| s05 | the fork: soft palate up = mouth (آ), down with closed lips = nose (أَمْ) |
+| s06 | palate from front to back: gum, front, bone (does not move: the tongue leans on it), soft (moves), uvula |
+| s07 | tongue, 5 parts; إي lifts the middle, أو lifts the back |
+| s08 | its side, الحافة, seen from above |
+| Q1 | new case, tried on oneself: nose pinched, which sound cannot be held? مْ |
+| s09 | 32 teeth in groups, arch seen from below; أَثْ |
+| s10 | lips: م shut, و rounded. «The breath has become a letter»: answer to s01 |
+| s11 | al-Husary, al-Balad 90:8-9 |
+| Q2, Q3 | where does breath become voice? · name of the lit part (اللهاة) |
+| closing | four points |
+
+Quizzes: Q1 after palate and tongue, because it needs the fork; Q2 and Q3 after the recitation, one on the whole way, one on looking.
+Length: 1616 letters → voice about 257 s → **video about 5:49** (estimated from U1.L1; not measured). If it must be shorter: الحافة in one sentence, or the use of the teeth left out.
+
+## What each organ is for, and without it
+| Organ | Reason said | Source |
+|---|---|---|
+| Vocal folds | near each other they tremble: voice; apart: only breath | StatPearls NBK538307 |
+| Epiglottis | bends over the airway in swallowing, food does not enter | StatPearls NBK538307 |
+| Soft palate | closes or opens the way of the nose; if it cannot close, sound escapes from the nose | cincinnatichildrens.org (VPI), PMC11581906, PMC6802881 |
+| Hard palate | bone, still: the tongue leans on it | general anatomy |
+| Tongue | changes the shape of the mouth, so sounds differ | general phonetics; book pp. 87-91 for ا و ي |
+| Teeth, lips | the tip of the tongue leans on the teeth (ث); lips shut (م) or round (و) | book pp. 94-118 |
+Names of the throat, الخيشوم, اللهاة: also alukah.net/sharia/1002/48295. Fogged mirror as a test of air from the nose: asha.org (resonance disorders), PMC9442602.
+Real films of the mouth, **only looked at**: phonetik.uni-muenchen.de/~hoole/kurse/movies, em.mpg.de `376_real_time.pdf`.
+
+## Mouth (`engine/organs.py`, `moto.py`)
+`moto.py tavola` = still sheet, `film` = movement test, `check` = numbers. Measured 2026-12-25: soft palate to back wall 0.0 mm in ا و ي; lips 0.0 mm apart in م; tip to gum 0.1 mm in ن; slice of the tongue 2645-2845 mm²; tongue inside the palate/tooth at most 3.3 mm² (contact at 8.2 s, not visible); vertebrae, bone of the palate, upper tooth still in all 275 frames (only the noise of the compression).
+Touches on the sound: م at 5.76-5.79 s, ن at 8.13-8.16 s of `audio/prova.wav`.
+
+## False meanings to avoid
+Breath is not a letter · the epiglottis never closes while one speaks · folds are not strings that are plucked · the lit nose means sound passes there, not smell · the mirror is a window, not magic.
+
+## Doubts, to be told to the owner and best seen by a teacher
+1. أقصى / أدنى / منتهى الحافة: which end is which. The book only names them; the sources found are indirect.
+2. In ن and م the lowered soft palate is from general phonetics, the book speaks only of ghunna from الخيشوم.
+3. «أكثر الحروف من اللسان»: 18 counted on book pp. 101-118, not a sentence of the book.
+4. النواجذ = the last molars, as in the book; the lexicons differ.
+5. The still sheet has not been seen by a teacher of tajwid.
+
+## Not done yet
+Painted places and elements (ChatGPT not logged in on 2026-12-25), swallowing and ث poses, voice, video.

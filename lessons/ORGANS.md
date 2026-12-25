@@ -33,3 +33,9 @@ Vowels and madd (book, ch. 05 p. 87-91): sakin = the two parts meet; with a vowe
 3. Names on the right organ: every line ends **on** the organ, not near it.
 4. Compare with real films of the mouth in motion (real-time MRI of speech, university sites): **only to look**, never copied into the repository or the video; write in `NOTES.md` which one.
 5. Whatever is not sure is told to the owner, not decided alone. Best of all: a teacher of tajwid sees the still sheet.
+
+## The head that moves: `engine/organs.py` (U1.L2, 2026-12-25; waits for the owner's yes)
+- Drawn by code in **millimetres**, (0,0) = edge of the upper front teeth, looking left. `act(keys, t, voice, breath)` gives the pose at a time, `head` draws it, `spot(name, p)` gives the point where a name's line ends, `way(p)` says which ways are open, `stream` draws the air, `folds_top` the folds from above, `teeth` the arch.
+- Still sheet, test and checks of a lesson: copy `U1.L2-ada-an-nutq/moto.py` (`tavola`, `film`, `check`).
+- Signs: breath = pale thread; voice = golden trembling thread, born only at the folds; lit nose = the voice passes there.
+- `organs.py` is the moving head; the older `profile.py` stays for the lessons that already use it.

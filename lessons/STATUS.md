@@ -31,7 +31,7 @@ Stati: ⬜ da fare · 🖼️ immagini da approvare · 🎬 in lavorazione · �
 | 05 | U0.L5 | الْبَسْمَلَةُ وَأَحْكَامُهَا بَيْنَ السُّورَتَيْنِ | ✅ fatto (5:40) | ✅ | [video](https://drive.google.com/file/d/1TpRFd_6oIquR7dc7QB_kECRCO7w3Qc55/view) |
 | | **U1** | **الْحُرُوفُ وَجِهَازُ النُّطْقِ** | ⬜ ingresso con le isolette |  | |
 | 06 | U1.L1 | الْحُرُوفُ الْعَرَبِيَّةُ | ✅ fatto (5:30) | ✅ 25 dicembre 2026 · modello | [video](https://drive.google.com/file/d/1c4a8NBFEJU1nc5YH3P5m3nfjlRnIImKi/view) |
-| 07 | U1.L2 | أَعْضَاءُ النُّطْقِ | ⬜ da fare |  | |
+| 07 | U1.L2 | أَعْضَاءُ النُّطْقِ | 🖼️ storia, tavola della bocca e prova di movimento da approvare |  | |
 | 08 | U1.L3 | كَيْفِيَّةُ حُدُوثِ الصَّوْتِ وَالْحَرْفِ | ⬜ da fare |  | |
 | | **U2** | **مَخَارِجُ الْحُرُوفِ** | ⬜ ingresso con le isolette |  | |
 | 09 | U2.L1 | الْمَخَارِجُ الْعَامَّةُ الْخَمْسَةُ | ⬜ da fare |  | |

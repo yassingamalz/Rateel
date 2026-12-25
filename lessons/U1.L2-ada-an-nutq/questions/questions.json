@@ -1,0 +1,184 @@
+{
+ "title": "Lezione 7: le tue scelte",
+ "rounds": [
+  {
+   "id": "storia",
+   "name": "Storia e bocca",
+   "intro": "Gli organi della parola. Guarda la bocca, il movimento e la storia. Le immagini sono provvisorie: la bocca è vera, i luoghi dipinti mancano ancora.",
+   "q": [
+    {
+     "id": "bocca",
+     "t": "La bocca ferma: le posizioni sono giuste?",
+     "p": [
+      [
+       "story/tavola-bocca.jpg",
+       "Riposo, respiro, ا و ي م ن. Tocca per ingrandire"
+      ]
+     ],
+     "c": "Sotto ogni bocca c'è scritto che cosa si tocca, dove sta il palato molle e da dove esce la voce, con la pagina del libro.",
+     "w": "Da questa bocca nascono tutte le lezioni sui suoni. Un errore qui si ripete ovunque. Il palato molle giù nella ن e nella م viene dalla fonetica: il libro parla solo della ghunna dal naso.",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "moto",
+     "t": "Il filmato di prova: il movimento è naturale?",
+     "c": "Il filmato è nella chat: 11 secondi, riposo, ا, أَمْ, أَنْ, riposo. La mandibola gira, la lingua la segue, il palato molle apre e chiude il naso. La bocca tocca quando si sente la lettera.",
+     "w": "Nei controlli denti di sopra e palato duro restano fermi e niente si attraversa in modo visibile. Prima del tuo sì non faccio il video intero.",
+     "o": [
+      "Sì, è naturale",
+      "Quasi: scrivo il secondo e che cosa non va",
+      "No, da rifare"
+     ],
+     "r": 0
+    },
+    {
+     "id": "stile",
+     "t": "Come disegniamo gli organi?",
+     "p": [
+      [
+       "story/5-lingua.jpg",
+       "Come sono adesso: piatti e puliti"
+      ]
+     ],
+     "c": "Ora sono disegnati dal programma. Posso far dipingere a ChatGPT solo i materiali (lingua, denti, palato) e metterli sulle stesse forme. Il movimento non cambia.",
+     "o": [
+      "Provo i materiali dipinti e te li mostro",
+      "Restano così"
+     ],
+     "r": 0
+    },
+    {
+     "id": "storia",
+     "t": "La storia: seguiamo un solo respiro",
+     "p": [
+      [
+       "story/1-viaggio.jpg",
+       "Il viaggio, dal basso verso la bocca"
+      ]
+     ],
+     "c": "All'inizio qualcuno soffia su uno specchio di ottone: si appanna, ma non si sente niente. Domanda: come diventa una lettera? Entriamo nello specchio e seguiamo il respiro: gola, corde, palato, lingua, denti, labbra. Alla fine il respiro è una lettera.",
+     "w": "Così non è un elenco di nomi: ogni parte fa qualcosa al respiro, nel punto dove passa. Lo specchio non è ancora dipinto.",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "corde",
+     "t": "Dal fiato alla voce",
+     "p": [
+      [
+       "story/2-corde.jpg",
+       "Corde lontane: fiato. Vicine: voce"
+      ]
+     ],
+     "c": "Voce: «يَتَبَاعَدَانِ فَيَمُرُّ النَّفَسُ صَامِتًا، وَيَتَقَارَبَانِ فَيَهْتَزَّانِ سَرِيعًا، فَيُولَدُ الصَّوْتُ.» Il filo chiaro diventa d'oro e trema.",
+     "w": "Il tremito vero è troppo veloce per vederlo: qui è rallentato.",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "porta",
+     "t": "Il palato molle è una porta",
+     "p": [
+      [
+       "story/3-bivio.jpg",
+       "آ esce dalla bocca, أَمْ dal naso"
+      ]
+     ],
+     "c": "Su: il naso è chiuso e la voce esce dalla bocca. Giù, con le labbra chiuse: esce dal naso. Poi un quiz da provare: chiudi il naso con le dita, quale suono non riesci a tenere? La م.",
+     "w": "Spiega a che cosa serve e che cosa succede senza. Prepara la ghunna.",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "nomi",
+     "t": "I nomi sugli organi",
+     "p": [
+      [
+       "story/4-palato.jpg",
+       "Le cinque parti del palato"
+      ],
+      [
+       "story/6-denti.jpg",
+       "I denti: si accende un gruppo alla volta"
+      ]
+     ],
+     "c": "Ogni linea finisce sulla sua parte. Nel video i nomi arrivano uno alla volta, quando la voce li dice.",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "durata",
+     "t": "Quanto deve durare?",
+     "c": "La stima è circa 5 minuti e 50. Per accorciare direi il lato della lingua (الحافة) in una frase sola.",
+     "o": [
+      "Va bene quasi 6 minuti",
+      "Accorciamo il lato della lingua"
+     ],
+     "r": 0
+    },
+    {
+     "id": "hafa",
+     "t": "Un dubbio: le tre parti del lato della lingua",
+     "c": "Il libro le nomina soltanto: أقصى، أدنى، منتهى الحافة. Io ho messo la prima verso la gola e l'ultima verso la punta, ma ho trovato solo conferme indirette.",
+     "w": "È l'unico punto dove potrei indicare il posto sbagliato.",
+     "o": [
+      "Dico i nomi senza indicare i tre punti",
+      "Lo chiedo a un insegnante e ti dico",
+      "Va bene come hai messo tu"
+     ],
+     "r": 0
+    },
+    {
+     "id": "orario",
+     "t": "Programmazione su YouTube: quando escono le lezioni?",
+     "c": "Da questa lezione i video si programmano. Dopo il tuo sì finale metto giorno e ora, e il video esce da solo.",
+     "w": "Un ritmo che riusciamo a tenere vale più di tante uscite insieme. Il giorno preciso è una mia proposta, non viene dai dati del canale.",
+     "o": [
+      "Una a settimana, venerdì alle 17 (ora italiana)",
+      "Due a settimana, martedì e venerdì alle 17",
+      "Altro: lo scrivo nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "canale",
+     "t": "Canale e Shorts: quando?",
+     "c": "Avevi chiesto di ricordartelo a inizio sessione: prima si sistema il canale nello stile Rateel, poi si comincia con gli Shorts. Al più tardi dopo la lezione 10.",
+     "o": [
+      "Subito dopo questa lezione",
+      "Dopo la lezione 10",
+      "Adesso, prima di finire la 7"
+     ],
+     "r": 0
+    },
+    {
+     "id": "ok",
+     "end": true,
+     "t": "Posso fare il video intero?",
+     "c": "Prima ti mostro ancora i luoghi dipinti: mancano perché ChatGPT non è collegato.",
+     "o": [
+      "Sì, vai avanti",
+      "No, prima le correzioni"
+     ],
+     "r": 0
+    }
+   ]
+  }
+ ]
+}
