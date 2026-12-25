@@ -10,8 +10,9 @@ F = np.float32; W, H = WD.W, WD.H; ez = WD.ez; cl = lambda x: min(1., max(0., x)
 from opening import LETTERS
 def entry(L, E, island, lesson, objects, arrive, moon=(960, 330), t0=.35, fall=1.0, near=None, style="stones"):
     """near(o, t, v) = things that pass very near while we go down, v 0..1"""
+    if style == "map": t0, fall = .95, 1.1   # all the big islands are seen first (owner, 2026-12-25): the light goes from the island before to the island of the unit
     ids = {k: L.job(h, 300) for k, h in LETTERS.items()}; C, box = {}, []; step = .95; dn = 2.6
-    hit = dict(stones=t0 + fall, boat=1.5, clouds=2.0, moon=2.3, ink=1.9)[style]; tm = hit + dict(stones=1.5, boat=.3, clouds=1.0, moon=1.0, ink=.8)[style]; ts = tm + (1.5 if style == "ink" else .9); tg = ts + step * (lesson + 1) + .5; tb = 4.3 + .8 * lesson   # hit = the island wakes, tm = the mist opens, ts = the light goes on, tg = down, tb = the boat arrives
+    hit = dict(stones=t0 + fall, map=t0 + fall, boat=1.5, clouds=2.0, moon=2.3, ink=1.9)[style]; tm = hit + dict(stones=1.5, map=1.35, boat=.3, clouds=1.0, moon=1.0, ink=.8)[style]; ts = tm + (1.5 if style in ("ink", "map") else .9); tg = ts + step * (lesson + 1) + .5; tb = 4.3 + .8 * lesson   # hit = the island wakes, tm = the mist opens, ts = the light goes on, tg = down, tb = the boat arrives
     if style == "boat": tg = tb + .35
     d = tg + dn
     n = len(objects); K = .62 if n <= 3 else .5
@@ -35,6 +36,7 @@ def entry(L, E, island, lesson, objects, arrive, moon=(960, 330), t0=.35, fall=1
         if style == "boat": bx, by = boat(t, I, U); return go((bx - 230, by - 215, .92 + .03 * t), last, ez((t - tb + 1.7) / 2.6))
         if style == "clouds": c = go((x + 90, my - 190, .46), (x, my, .78), 1 - (1 - cl(t / 3.3)) ** 2.2)
         elif style == "moon": c = go((x + SPOT[0], y + SPOT[1], 3.1 + .05 * t), (x, my, .78), ez((t - 1.0) / 2.5))
+        elif style == "map": c = go((2550 + (x - 2550) * .03 * t / 2, 1410, .352 + .006 * min(t, 3.)), (x, y + 262, .655 + .008 * max(0., t - hit - 1.6)), ez((t - hit + .1) / 2.2))
         elif style == "ink": c = go((x + SPOT[0], y + SPOT[1], 3.1 + .05 * t), (x, y + 262, .655 + .008 * max(0., t - 2.4)), ez((t - .95) / 2.05))   # from the water up: the whole island of the unit with all its small islands
         else: c = go(a, (x, my, .78), ez((t - hit + .25) / 2.5))
         c = go(c, last, ez((t - ts - .25) / (tg + .7 - ts))); return c   # it never stands still: the second way begins before the first is felt to stop
@@ -66,7 +68,7 @@ def entry(L, E, island, lesson, objects, arrive, moon=(960, 330), t0=.35, fall=1
     def draw(o, t):
         I, UN, M, U = box[0] if box else start(); c = cam(min(t, tg + 1.6), I, U); X = lambda x: W / 2 + (x - c[0]) * c[2]; Y = lambda y: H / 2 + (y - c[1]) * c[2]; ix, iy, k = I.POS[island]; v = cl((t - tg) / dn); s = ez((v - .10) / .72)   # s = the head rises from the water to the horizon
         if s < 1:
-            a = o if s <= 0 else np.zeros_like(o); p = -.3 + .30 * ez((t - hit + .1) / .6) if island == 0 else island - 1 + .14 + .72 * (cl((t - t0) / fall) if style == "stones" else ez((t - hit + .7) / .8)) + .14 * ez((t - hit) / .5); M.open = {island: t - hit}; M.draw(a, c, t + 3, p); q = islets(a, c, t, I, UN, M, U)
+            a = o if s <= 0 else np.zeros_like(o); p = -.3 + .30 * ez((t - hit + .1) / .6) if island == 0 else island - 1 + .14 + .72 * (cl((t - t0) / fall) if style in ("stones", "map") else ez((t - hit + .7) / .8)) + .14 * ez((t - hit) / .5); M.open = {island: t - hit}; M.draw(a, c, t + 3, p); q = islets(a, c, t, I, UN, M, U)
             style == "boat" and sail(a, t, c, I, M, U)
             g = (t - ts) / step; h0 = (X(ix), Y(iy - 300 * k)); h1 = (X(U.roads[0][0][0]), Y(U.roads[0][0][1])); px, py = U.pos[lesson]; end = (X(px), Y(py) - 250 * K * c[2])
             x, y = q if q is not None else h1 if g <= 0 else end
@@ -127,7 +129,7 @@ def entry(L, E, island, lesson, objects, arrive, moon=(960, 330), t0=.35, fall=1
         if k > .003: o = np.zeros((H, W, 3), F); draw(o, t); out[..., :3] = out[..., :3] * (1 - k) + o * k
     back = L.world.background; L.world.background = lambda t: np.zeros((H, W, 3), F) if t < d - .6 else back(t); L.world.front = over
     L.AU += [(0., "audio/water.wav", "1.0" if style != "clouds" else "0.6", (0, d + .5)), (hit + .1, "audio/bird.wav", "0.8", None)]; L.sound(hit, "chime", "0.30"); S_ = lambda t, n, g: L.AU.append((max(0., t), f"audio/sfx/{n}.wav", g, None))
-    if style == "stones": [S_(t0 + fall * k / 4, f"step{k + 1}", "0.35") for k in range(4) if island]
+    if style in ("stones", "map"): [S_(t0 + fall * k / 4, f"step{k + 1}", "0.35") for k in range(4) if island]
     if style != "boat": [S_(ts + step * k / 4, f"step{k % 4 + 1}", "0.30") for k in range(4 * (lesson + 1))]
     if style == "clouds": S_(0., "wind", "0.35"); S_(.5, "air", "0.40"); S_(1.2, "wings", "0.30")
     if style in ("moon", "ink"): S_(.70 if style == "moon" else .52, "drop", "0.60")

@@ -43,12 +43,16 @@ def dots(E, i):
     """a letter without its dots, and its dots"""
     if ("dots", i) not in _q: a = ink(E, i); n, m, s, _ = cv2.connectedComponentsWithStats((a > .15).astype(np.uint8)); j = 1 + s[1:, 4].argmax(); _q["dots", i] = (a * (m == j), a * (m != j))
     return _q["dots", i]
+ANG = np.arange(16) * math.pi / 8; STAR = np.where(np.arange(16) % 2, 95, 124)
+SIGN = os.environ.get("SIGN", "dad")   # what stands in the sky after the entrance: the sign of the unit
+DAD = [(1075, 96, 46)] + [(960 + x * 1.5, 305 + y * 1.5, r * 1.35) for x, y, r in ((178, -30, 17), (118, -72, 14), (48, -46, 13), (-14, 8, 17), (72, 24, 13), (150, 16, 14), (-20, -44, 15), (-30, 62, 13), (-82, 106, 16), (-150, 98, 13), (-196, 46, 15), (-190, -14, 18))]   # the letter of the island of unit 1; the first star is its dot
+WAYS = [[4, 3, 2, 1, 6, 5, 4], [7, 4, 8, 9, 10, 11, 12]]
 def setup(E):
     L = Stage(E, drift=0.); at_, tx, pl, S, M, lab, n0 = L.at, L.tx, L.pl, L.S, L.M, L.label, L.n0; V = L.world = Way(E, L); SAW = lambda s: s.replace("،", "<q>،</q>").replace("؟", "<q>؟</q>")
     # ---- 1. the clock (al-Husary read on the spectrogram: cuts.py; the numbers and the abjad on the pauses of the voice: put.py)
     NAS, IKH = ("114001", .39, 7.30), ("112001", .74, 5.30)
     UNIT = [("u1pen", (128, 13, 855, 595), 330), ("u1mirror", (198, 9, 695, 600), 300), ("u1anvil", (169, 19, 749, 582), 300)]
-    D = entry(L, E, 1, 0, UNIT, lambda o, t, u: bank(o, t, 0, -.55 * (1 - ez(u / .98)) ** 2), moon=(960, 250), near=lambda o, t, v: passing(o, t, v), style=os.environ.get("ENTRY", "ink")); L.nar("s01", D + .5, .9); L.nar("s02", .5, 1.9); L.nar("s03", 3.7, 1.0); L.nar("s04", 2.0, 1.1); L.nar("s05", 3.5, 1.2); L.nar("s06", 1.4, 2.6)
+    D = entry(L, E, 1, 0, UNIT, lambda o, t, u: bank(o, t, 0, -.55 * (1 - ez(u / .98)) ** 2), moon=(1075, 96) if SIGN == "dad" else (960, 250), near=lambda o, t, v: passing(o, t, v), style=os.environ.get("ENTRY", "map")); L.nar("s01", D + .5, .9); L.nar("s02", .5, 1.9); L.nar("s03", 3.7, 1.0); L.nar("s04", 2.0, 1.1); L.nar("s05", 3.5, 1.2); L.nar("s06", 1.4, 2.6)
     L.nar("s08", 3.2, 1.6); L.nar("s09", 1.3, 3.2); L.nar("s10", 3.0, 2.2); r1 = L.recite("s10", *NAS, 1.6); L.quiz("q1", 1.7); L.nar("s12", 4.0, 1.0); L.nar("s13", .4, 2.0); L.quiz("q2", 4.0)
     L.nar("q3", 1.7, 1.3); r2 = L.recite("q3", *IKH, .4); a = L.t; L.t += L.THINK; b = L.t; L.t += 1.5; n0["q3x"] = L.t; L.AU += [(L.t, "audio/orus-q3-shadda-x.wav", "voice", None), (b + .05, "audio/chime.wav", "0.7", None)]; L.t += L.dur("q3", "x") + .9; L.quizzes["q3"] = (a, b)
     L.nar("s15", 3.6, 4.2); end = lambda st, k="n": n0[st if k == "n" else st + "x"] + L.dur(st, k)
@@ -63,7 +67,7 @@ def setup(E):
     def BORN(t, html, size, x, y, d=1.2, gone=1e9, dy=lambda t: 0.):
         """a title born from three sparks where it will stand, when the camera has arrived"""
         p = pl(L.stars([(x + i * 120, y, 8) for i in (1, 0, -1)])); M.append((t, d, pl(Ride(tx(html, size, x, y, GOLD), dy, lambda t: 1 - ez((t - gone + .15) / .5))), types.SimpleNamespace(snap=lambda t: p.draw(t), rel=lambda t: p.rel)))
-    M.append((0, 0, pl(L.droplet(960, 250, 88)))); HD(at_("s01", "الْحُرُوف", nth=2) - .4, "الْحُرُوفُ الْعَرَبِيَّةُ", 180, 930, 270); GO(S["s02"] + .1, T1, 1., "الْحُرُوفُ الْعَرَبِيَّةُ", 96, 930, 100, CREAM)
+    M.append((0, 0, pl(L.sh(L.E.constellation(DAD, WAYS, D - .75)) if SIGN == "dad" else L.poly(lambda t: [np.stack([960 + STAR * np.sin(ANG), 250 - STAR * np.cos(ANG)], 1)])))); HD(at_("s01", "الْحُرُوف", nth=2) - .4, "الْحُرُوفُ الْعَرَبِيَّةُ", 180, 930, 270); GO(S["s02"] + .1, T1, 1., "الْحُرُوفُ الْعَرَبِيَّةُ", 96, 930, 100, CREAM)
     BORN(T1 + D1 - 1.0, "نَصْرُ بْنُ عَاصِمٍ اللَّيْثِيُّ", 72, 1198, 80, 1.1, T3); BORN(T3 + 1.2, "نَصْرُ بْنُ عَاصِمٍ اللَّيْثِيُّ", 120, 960, 840, 1.2, T4); BORN(T4 + 1.5, "الْحُرُوفُ الْهِجَائِيَّةُ", 72, 1198, 80, 1.2, 1e9, lambda t: -1080 * ez((t - T5) / D5)); spk = pl(L.stars([(x, 168, 8) for x in (1080, 960, 840)])); M.append((T5 + D5 - .3, 1.2, pl(tx("أَلِفَانِ مُخْتَلِفَتَانِ", 92, 960, 168, CREAM)), types.SimpleNamespace(snap=lambda t: spk.draw(t), rel=lambda t: spk.rel))); HD(S["s06"] + .1, "الأَلِفُ الْمَدِّيَّةُ", 100, 960, 168, GOLD, 1.)
     HD(T8 + .7, "حَالَاتُ الْحَرْفِ", 104, 960, 112, GOLD, 2.6); GO(S["s09"] + .1, T10, 1.1, "الْحَرْفُ الْمُشَدَّدُ", 104, 960, 112); BORN(T10 + D10 - .7, "سُورَةُ النَّاسِ", 92, 600, 118); GO(S["q1"] + .3, T12, 1.3, SAW(Q1["question"]), 72, 600, 128)
     BORN(T12 + D12 - .9, "الْحُرُوفُ الأَبْجَدِيَّةُ", 110, 960, 140); GO(TF + .1, TQ, 2.3, "الْحُرُوفُ الأَبْجَدِيَّةُ", 92, 1480, 150); BORN(TQ + DQ - .9, SAW(Q2["question"]), 72, 600, 128); HD(S["q3"] + .2, SAW(Q3["question"]), 72, 600, 128, GOLD, 1.4); HD(n0["q3x"] - .9, "قُلۡ هُوَ ٱللَّهُ أَحَدٌ", 96, 600, 122, CREAM, 1.1)
@@ -101,6 +105,7 @@ def setup(E):
         bank(o, t, 0, 0.)
         e = ez((t - tp) / 2.2); u = ez((t - S["s02"] + .1) / 1.4); x, y = 1560 + (660 - 1560) * e, 1010 + (800 - 1010) * e - 90 * math.sin(math.pi * e) + 520 * u; y += 7 * math.sin(t * 1.3)
         t > D - .6 and u < 1 and pen(o, x, y, 620, -1.35 * (1 - e) - .12 * e, ez((t - D + .4) / .8), 1 - ez((t - tp - 1.1) / .9))
+        k = win(t, D - .4, td + .5); x0, y0 = (1075, 96) if SIGN == "dad" else (960, 250); I.glow(o, x0, y0, (210 if SIGN == "dad" else 420) * (1 + .06 * math.sin(t * 2.2)), GOLD, .42 * k)
         for q in (td, at_("s01", "فَكَم") - .3):
             v = t - q
             if 0 < v < .55: drop(o, x - 10, y + 24 + 1000 * v * v * .62, 50, min(1., v / .12))
