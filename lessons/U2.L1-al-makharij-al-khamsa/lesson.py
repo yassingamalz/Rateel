@@ -37,7 +37,7 @@ def setup(E):
     # ---- 2. the mouth: every position ENDS at its second (the sounds are read on the recordings, wave.py)
     s3, s4, s5, s6, s7, s8 = [(lambda st: lambda x: n0[st] + x)(k) for k in ("s03", "s04", "s05", "s06", "s07", "s08")]
     AA, AYN, QAF, BA, NUN = s3(10.64), s4(13.74), s5(13.81), s6(15.43), s8(11.46); UU, WA = s7(11.84), s7(19.04); NU2 = s8(27.30); RC = lambda x: r2 + x - NAS[1] + .03   # RC: a second of al-Husary's file, second time
-    KEYS = [(0, "rest", 1), (s3(3.0), "fatha", .9), (s3(4.4), "rest", .8), (s3(6.85), "alif", .8), (s3(7.85), "waw", .7), (s3(8.86), "ya", .7), (s3(9.9), "rest", .7), (AA - .02, "alif", .65), (s3(12.1), "rest", .8), (s3(17.2), "alif", .8), (s3(21.6), "rest", .8), (s3(23.7), "tha", .7), (s3(25.35), "dal", .5), (s3(27.6), "rest", .7),
+    KEYS = [(0, "rest", 1), (s3(3.0), "fatha", .9), (s3(4.4), "rest", .8), (s3(6.85), "alif", .8), (s3(7.85), "waw", .7), (s3(8.86), "ya", .7), (s3(9.9), "rest", .7), (AA - .02, "alif", .65), (s3(12.7), "rest", .8), (s3(17.2), "alif", .8), (s3(22.6), "rest", .8), (s3(23.7), "tha", .7), (s3(25.35), "dal", .5), (s3(27.6), "rest", .7),
         (s4(12.4), "ayn", 1.2), (AYN + .16, "fatha", .26, QUICK), (s4(15.3), "rest", .7), (s5(12.5), "qaf", 1.1), (QAF + .25, "fatha", .30, QUICK), (s5(15.4), "rest", .7),
         (s6(5.6), "fa", .5), (s6(6.75), "wawl", .55), (s6(8.0), "ba", .55), (s6(9.1), "meem", .5), (s6(10.3), "rest", .6), (s6(12.3), "ba", .7), (s6(14.1), "fatha", .6), (s6(15.1), "ba", .5), (BA + .17, "fatha", .24, QUICK), (s6(17.0), "rest", .7),
         (s7(8.2), "waw", .8), (UU - .02, "waw", .3), (s7(13.6), "rest", .7), (s7(15.3), "wawl", .8), (s7(18.92), "wawl", .3), (WA + .14, "fatha", .24, QUICK), (s7(20.4), "rest", .7), (s7(22.9), "ya", .7), (s7(25.0), "yal", .6), (s7(28.0), "rest", .7),
@@ -102,7 +102,7 @@ def setup(E):
     def land(o, t, c=(1., 960, 540)):
         day = DAY(t); valley(o, t, c, day)
         ks = {q: light_of(q, t) for q in FIVE_}
-        if max(ks.values()) > .01 and not (T3 - .1 < t < T3 + DV + 1):
+        if max(ks.values()) > .01 and not (T3 <= t < T3 + DV + 1):
             if c[0] == 1.: [spring_light(o, q, k, t) for q, k in ks.items() if k > .01]
             else:
                 f = at(*cam(*c)); z = c[0]
@@ -124,7 +124,7 @@ def setup(E):
     def travel(o, t):
         """the five lights leave the valley and stand on the head, each one in its place"""
         u = (t - T3) / DV; start(o, t) if u < .75 else None; over_(o, lambda c: side(c, t), ez((u - .15) / .55)); e = ez((u - .10) / .75); p = pose(t); g = 1 - ez((t - T3 - DV - .5) / .7); m = 40
-        a, b = [O.curve(np.array(v, float), n=12) for v in (RUN, hollow_pts(O.pose("alif")))]; a, b = [v[np.linspace(0, len(v) - 1, m).astype(int)] for v in (a, b)]; ribbon(o, a + (b - a) * e, 26 + 36 * e, .55 - .1 * e, 9 + 8 * e)
+        a, b = [O.curve(np.array(v, float), n=12) for v in (RUN, hollow_pts(O.pose("alif")))]; a, b = [v[np.linspace(0, len(v) - 1, m).astype(int)] for v in (a, b)]; ribbon(o, a + (b - a) * e, 26 + 36 * e, .55 - .1 * e, 9 + 8 * e); ribbon(o, a + (b - a) * e, 8 + 10 * e, .5 * (1 - e), 3 + 6 * e, CREAM)
         for q in FIVE_[1:]: x, y = SPOTS[q]; X, Y = px_(PLACE[q]); I.glow(o, x + (X - x) * e, y + (Y - y) * e, 190, GOLD, .75 * g)
     # al-Husary: the head in a round window, the letters one after the other
     WX, WY, WR, WS = 330, 730, 285, 3.05; HX2, HY2 = WX - 118, WY - 52; PLN = [("lisan", .40, .98), ("halq", 1.0, 1.52), ("jawf", 1.56, 1.88), ("lisan", 1.90, 2.12), ("shafatan", 2.44, 2.60), ("lisan", 2.74, 2.96), ("shafatan", 3.18, 3.74), ("lisan", 4.0, 4.92), ("khayshum", 4.0, 4.92), ("jawf", 4.98, 6.54), ("lisan", 6.58, 7.3)]
@@ -182,23 +182,24 @@ def setup(E):
                 m = st + "abc"[i]; s = min([1.] + [1.06 * ry / inkoff(st + c)[2] for c in "abc"] + [1.45 * rx / inkoff(st + c)[3] for c in "abc"]); ox, oy, _, _ = inkoff(m); say(o, m, x - ox * s, y - oy * s + dy, k * (1 - .5 * hot * (i != ri)), CREAM, s)
     # ---- 7. the words beside
     for k, h, s in [(q, NAMES[q], 104) for q in FIVE_] + [("v" + q, NAMES[q], 78) for q in FIVE_] + [("l" + q, NAMES[q], 66) for q in FIVE_] + [("ask0", "مِنْ أَيْنَ يَخْرُجُ الْحَرْفُ<q>؟</q>", 104), ("khala", "خَلَاءُ الْحَلْقِ وَالْفَمِ", 76), ("mA", "ا", 170), ("mU", "و", 170), ("mI", "<q>ي</q>", 160), ("AA", "آ", 260), ("aqall", "أَقَلُّ انْضِغَاطًا", 84), ("yadiq", "يَضِيقُ", 110), ("yughlaq", "يُغْلَقُ", 110), ("hh", "ء هـ", 118), ("eh", "ع ح", 118), ("gk", "غ خ", 118), ("E", "عَ", 250), ("E0", "ع", 230),
-        ("n18", "<q>١٨</q> حَرْفًا", 120), ("Q0", "ق", 230), ("Q", "قَ", 240), ("fF", "ف", 130), ("fW", "و", 130), ("fB", "ب", 130), ("fM", "م", 130), ("B0", "ب", 230), ("B", "بَ", 240), ("W", "و", 230), ("Y", "<q>ي</q>", 210), ("Oo", "أُو", 230), ("Wa", "وَ", 240), ("madd", "الْمَدِّيَّةُ", 92), ("nomadd", "غَيْرُ الْمَدِّيَّةِ", 84), ("wasat", "وَسَطُ اللِّسَانِ", 84), ("anf", "التَّجْوِيفُ الأَنْفِيُّ", 76), ("ghun", "الْغُنَّةُ", 124), ("N", "ن", 200), ("Mm", "م", 200), ("Nn", "إِنّْ", 220), ("cut", "تَنْقَطِعُ الْغُنَّةُ", 88), ("Hq", "ح", 230), ("wst", "وَسَطُ الْحَلْقِ<q>،</q> مَعَ الْعَيْنِ", 84), ("yawm", "يَوْم", 200), ("fth", "قَبْلَهَا فَتْحَةٌ", 84), ("where", "أَيْنَ هُوَ<q>؟</q>", 80)]: lab(k, h, s)
+        ("n18", "<q>١٨</q> حَرْفًا", 120), ("Q0", "ق", 230), ("Q", "قَ", 240), ("fF", "ف", 130), ("fW", "و", 130), ("fB", "ب", 130), ("fM", "م", 130), ("B0", "ب", 230), ("B", "بَ", 240), ("W", "و", 230), ("Y", "<q>ي</q>", 210), ("Oo", "أُو", 230), ("Wa", "وَ", 240), ("madd", "الْمَدِّيَّةُ", 92), ("nomadd", "غَيْرُ الْمَدِّيَّةِ", 84), ("wasat", "وَسَطُ اللِّسَانِ", 84), ("anf", "التَّجْوِيفُ الأَنْفِيُّ", 76), ("ghun", "الْغُنَّةُ", 124), ("N", "ن", 200), ("Mm", "م", 200), ("Nn", "إِنّْ", 220), ("cut", "تَنْقَطِعُ الْغُنَّةُ", 88), ("Hq", "ح", 230), ("wst", "وَسَطُ الْحَلْقِ<q>،</q> مَعَ الْعَيْنِ", 84), ("yawm", "يَوْم", 200), ("fth", "قَبْلَهَا فَتْحَةٌ", 84), ("ashir", "أَشِرْ بِإِصْبَعِكَ", 100)]: lab(k, h, s)
     def over(fg, t):
         W_ = lambda k, x, y, a, b, c=CREAM, d=.8, sc=1., o=.4: a - .1 < t < b + .6 and say(fg, k, x, y, win(t, a, b, .35, o), c, sc, wipe=cl((t - a) / d))
         def mid(k, x, y, a, b, c=GOLD, d=.15): a - .1 < t < b + .6 and say(fg, k, x - inkoff(k)[0], y - inkoff(k)[1], win(t, a, b, d, .4), c)
         W_("ask0", 960, 150, tw("s01", "فَمِنْ") - .1, S["s02"] + .7, GOLD, 1.4); [W_("v" + q, *BY[q], a - .05, T3 + .1, CREAM, .5, 1., .5) for q, a in zip(FIVE_, WORDS)]
         W_("jawf", SX, 540, s3(.9), T4 - .05); W_("khala", SX, 680, s3(2.2), s3(6.3), GOLD, 1.); [mid(k, x, 235, s3(a), s3(9.8)) for k, x, a in (("mA", 520, 6.7), ("mU", 360, 7.75), ("mI", 180, 8.75))]; mid("AA", SX, 235, AA - .04, s3(14.2)); W_("aqall", SX, 250, s3(17.3), s3(21.8), GOLD); W_("yadiq", SX, 250, s3(23.5), s3(25.0)); W_("yughlaq", SX, 250, s3(25.2), T4 - .05)
-        W_("halq", SX, 555, s4(.85), T5 - .05); [mid(k, SX, y, s4(a), s4(10.2), GOLD, .3) for k, y, a in (("hh", 395, 5.25), ("eh", 252, 6.8), ("gk", 104, 8.22))]; mid("E0", SX, 235, s4(10.5), AYN - .22, GOLD, .3); mid("E", SX, 235, AYN - .18, T5 - .05)
-        W_("lisan", SX, 555, s5(.9), T6 - .05); W_("n18", SX, 250, s5(4.8), s5(9.4), GOLD); mid("Q0", SX, 235, s5(9.85), QAF - .04, GOLD, .3); mid("Q", SX, 235, QAF, T6 - .05)
-        W_("shafatan", SX, 555, s6(1.0), T7 + .3); [mid(k, x, 235, s6(a), s6(10.2)) for k, x, a in (("fF", 560, 5.45), ("fW", 415, 6.6), ("fB", 280, 7.85), ("fM", 140, 9.0))]; mid("B0", SX, 235, s6(10.65), BA - .04, GOLD, .3); mid("B", SX, 235, BA, T7 + .3)
-        mid("W", SX, 235, s7(.4), UU - .06, GOLD, .3); W_("madd", SX, 540, s7(5.0), s7(13.4)); mid("Oo", SX, 235, UU - .02, s7(13.4)); mid("W", SX, 235, s7(13.8), s7(18.84), GOLD, .3); W_("nomadd", SX, 540, s7(14.0), s7(21.2)); mid("Wa", SX, 235, s7(18.88), s7(21.2)); mid("Y", SX, 235, s7(21.7), TQ1 - .05, GOLD, .3); W_("madd", SX, 540, s7(22.7), s7(24.3)); W_("nomadd", SX, 540, s7(24.7), s7(25.85)); W_("wasat", SX, 540, s7(25.95), TQ1 - .05)
+        W_("halq", SX, 555, s4(.85), T5 - .05); [mid(k, SX, y, s4(a), s4(10.2), GOLD, .3) for k, y, a in (("hh", 395, 5.25), ("eh", 252, 6.8), ("gk", 104, 8.22))]; mid("E0", SX, 235, s4(10.5), AYN - .5, GOLD, .3); mid("E", SX, 235, AYN - .18, T5 - .05)
+        W_("lisan", SX, 555, s5(.9), T6 - .05); W_("n18", SX, 250, s5(4.8), s5(9.4), GOLD); mid("Q0", SX, 235, s5(9.85), QAF - .4, GOLD, .3); mid("Q", SX, 235, QAF, T6 - .05)
+        W_("shafatan", SX, 555, s6(1.0), T7 + .3); [mid(k, x, 235, s6(a), s6(10.2)) for k, x, a in (("fF", 560, 5.45), ("fW", 415, 6.6), ("fB", 280, 7.85), ("fM", 140, 9.0))]; mid("B0", SX, 235, s6(10.65), BA - .4, GOLD, .3); mid("B", SX, 235, BA, T7 + .3)
+        mid("W", SX, 235, s7(.4), UU - .42, GOLD, .3); W_("madd", SX, 540, s7(5.0), s7(13.4)); mid("Oo", SX, 235, UU - .02, s7(13.4)); mid("W", SX, 235, s7(13.8), s7(18.48), GOLD, .3); W_("nomadd", SX, 540, s7(14.0), s7(21.2)); mid("Wa", SX, 235, s7(18.88), s7(21.2)); mid("Y", SX, 235, s7(21.7), TQ1 - .05, GOLD, .3); W_("madd", SX, 540, s7(22.7), s7(24.3)); W_("nomadd", SX, 540, s7(24.7), s7(25.85)); W_("wasat", SX, 540, s7(25.95), TQ1 - .05)
         W_("khayshum", SX, 555, s8(1.35), s8(13.8)); W_("anf", SX, 690, s8(3.4), s8(6.2), GOLD, 1.); W_("ghun", SX, 235, s8(6.45), s8(9.45), GOLD); mid("N", 480, 235, s8(9.5), NUN - .3); mid("Mm", 230, 235, s8(9.95), NUN - .3); mid("Nn", SX, 235, s8(11.3), s8(13.9))
         k = win(t, s8(14.4), s8(24.2), .3, .4)
         if k > .01: a, b = win(t, s8(14.4), s8(17.7), .3, .4), win(t, s8(17.8), s8(20.6), .3, .4); c = win(t, s8(20.8), s8(24.2), .3, .4); say(fg, "N", 480 - inkoff("N")[0], 235 - inkoff("N")[1], k * (.35 + .65 * max(a, c)), GOLD); say(fg, "Mm", 230 - inkoff("Mm")[0], 235 - inkoff("Mm")[1], k * (.35 + .65 * max(b, c)), GOLD)
-        W_("lisan", SX, 460, s8(15.6), s8(17.6), CREAM, .5); W_("shafatan", SX, 460, s8(18.5), s8(20.6), CREAM, .5); W_("khayshum", SX, 610, s8(16.1), s8(17.6), CREAM, .5); W_("khayshum", SX, 610, s8(19.2), s8(20.6), CREAM, .5); W_("ghun", SX, 555, s8(23.2), s8(25.0), GOLD); mid("Nn", SX, 640, NU2 - .14, s8(28.4)); W_("cut", SX, 640, s8(28.6), T9 - .05, GOLD)
+        W_("lisan", SX, 460, s8(15.6), s8(17.6), CREAM, .5); W_("shafatan", SX, 460, s8(18.5), s8(20.6), CREAM, .5); W_("khayshum", SX, 610, s8(16.1), s8(17.6), CREAM, .5); W_("khayshum", SX, 610, s8(19.2), s8(20.6), CREAM, .5); W_("ghun", SX, 555, s8(23.2), s8(25.0), GOLD); mid("Nn", SX, 605, NU2 - .14, s8(28.4)); W_("cut", SX, 640, s8(28.6), T9 - .05, GOLD)
         k = win(t, r2 - .9, TQ2, .5, .4)
         if k > .01: [say(fg, "l" + q, 800, 505 + 82 * i, k * (.38 + .62 * works(q, t)), CREAM * (1 - works(q, t)) + GOLD * works(q, t)) for i, q in enumerate(FIVE_)]
         mid("Hq", 960, 435, n0["q1"] + 2.7, T8 - .05, GOLD, .3); W_("wst", 960, 608, n0["q1x"] + 1.2, T8 - .05); mid("yawm", 960, 435, n0["q2"] + 1.6, T10 - .05, GOLD, .3); W_("fth", 960, 608, n0["q2x"] + 1.7, T10 - .05)
+        W_("ashir", SX, 420, n("s10", 1.8), n("s10", 5.6), GOLD, 1.)
         for q, w0, a, z in ASKED:
             W_(q, SX, 420, w0, z, GOLD if t > a else CREAM, .6)
             k = ez((t - w0 - .5) / .3) * (1 - ez((t - a) / .25)); w = 200 * (1 - cl((t - w0 - .6) / (a - w0 - .6))); k > .01 and w > 2 and thread(fg, SX, 560, w, k)
