@@ -1,7 +1,8 @@
 #!/bin/bash
 # the finished video for the owner: out/full.mp4 + a small light emblem at the top left, from the first step to the closing (owner, 2026-12-24: against copies), two passes under 50 MB
 # from the folder of the lesson: ../tools/mark.sh <from s> <to s>; the file takes the name of the folder
-set -e; T=$(mktemp -d); ~/lessons-venv/bin/python - "$T/m.png" <<'P'
+set -e; ~/lessons-venv/bin/python "$(dirname "$0")/burst.py" out/full.mp4 || { echo "rustle in the sound: tools/burst.py"; exit 1; }  # rule of the owner, 2026-12-25
+T=$(mktemp -d); ~/lessons-venv/bin/python - "$T/m.png" <<'P'
 import sys; from PIL import Image
 i = Image.open("../U0.L0-intro/emblem.webp").convert("RGBA"); i = i.crop(i.getbbox()).resize((84, 86), Image.LANCZOS); i.putalpha(i.getchannel("A").point(lambda v: int(v * .5))); i.save(sys.argv[1])
 P
