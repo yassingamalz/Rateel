@@ -206,3 +206,11 @@ The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked:
 - The owner's ChatGPT account has a usage limit: on 2026-12-24 every image of U0.L4 was refused («try again at Dec 26th, 11:23 PM» UTC); an hour later it answered again. Try **one** image before a whole batch, and leave some use for the covers.
 - While waiting, the story can already be judged: sketches made with pieces painted for other lessons (`U0.L4-at-taawwudh/story.py`), clearly called sketches on the page. The real frames are still shown before the video.
 - al-Husary saying «أعوذ بالله من الشيطان الرجيم»: everyayah.com, `Husary_128kbps/audhubillah.mp3`.
+
+## Words that only one letter separates, titles and camera moves (U1.L1, 2026-12-25)
+- When one letter IS the lesson (سعفص East / صعفض West), a voice that matches the text at 84% is not enough: the first take said «صعفص». Check such words apart: `doubts.py` asks two recognisers which spelling is more likely, `vowel.py` measures the vowel after the hiss (second formant about 1600 Hz after seen, 1100 after sad). Then only that piece is asked again (`take2.py`, `put.py`): same voice, same cleaning, level and pitch within the spread of the others.
+- The recogniser writes numbers as digits and gives wrong seconds near them: for those words read the pauses of the sound.
+- A title must not form while the camera still moves: lamps and boards pass under it. In `lesson.py`: `GO` (it leaves with the place) and `BORN` (it is born from three sparks once the camera has arrived).
+- Everything drawn with the scene (glows, answers) must be gone a moment BEFORE the move begins, because the moving view does not draw it: `tr.py` shows it as a jump at the first frame.
+- `recap.closing` uses the label keys `p0`..`p3` and `bk`: a lesson that uses the same key draws the closing's sentence in the middle of the film. `check_gaps.py` found it.
+- A thread along a painted road: measure the middle of the road on the picture (`mid()`), never by eye.
