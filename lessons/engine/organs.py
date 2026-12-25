@@ -105,9 +105,9 @@ LAG = dict(jaw=(0., 1.), vel=(-.08, .82), tongue=(.10, 1.06), lips=(.06, 1.02), 
 def act(keys, t, voice=(), breath=()):
     """keys = [(second, position, how long the movement lasts)], the movement ENDS (the parts touch) at that second. A living rest: a very slow breath in the jaw and tongue"""
     p = pose(keys[0][1])
-    for (s, n, d) in keys[1:]:
+    for (s, n, d, *own) in keys[1:]:   # own = a fourth item, {part: (from, to)}: for this movement only, in place of LAG (U1.L3: مَ, the lips part while the soft palate is still going up)
         if t <= s - d * 1.1: break
-        x = (t - (s - d)) / d; p_ = pose(n); late = p_["vel"] < p["vel"] and p_["voice"] > 0; p = mix(p, p_, {k: ez((x - a) / (b - a)) for k, (a, b) in dict(LAG, **({"vel": (.55, 1.1)} if late else {})).items()})   # from a vowel to م ن: the soft palate comes down only when the mouth is closing
+        x = (t - (s - d)) / d; p_ = pose(n); late = p_["vel"] < p["vel"] and p_["voice"] > 0; p = mix(p, p_, {k: ez((x - a) / (b - a)) for k, (a, b) in dict(LAG, **({"vel": (.55, 1.1)} if late else {}), **(own[0] if own else {})).items()})   # from a vowel to م ن: the soft palate comes down only when the mouth is closing
     if voice:   # [(from, to)] of the recorded sound: the folds are together just before it and part after it; breath = [(from, to)] of the breaths: wide open
         v = max(ez((t - a + .05) / .08) * (1 - ez((t - b + .06) / .12)) for a, b in voice); f = max(ez((t - a + .32) / .28) * (1 - ez((t - b) / .45)) for a, b in voice); w = max([ez((t - a + .1) / .6) * (1 - ez((t - b + .2) / .6)) for a, b in breath] or [0.]); p = dict(p, voice=v, folds=(.35 * (1 - w)) * (1 - f) + f)
     return dict(p, jaw=p["jaw"] + .10 * math.sin(t * 1.5) * (1 - p["voice"]))

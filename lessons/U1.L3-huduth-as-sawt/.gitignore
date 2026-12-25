@@ -1,0 +1,10 @@
+txt/
+stills/
+clips/
+out/
+cache/
+whole/
+w/
+sheet.jpg
+__pycache__/
+raw/*.wav

@@ -1,0 +1,4 @@
+"""The sounds of the movement test, by the voice of the channel: prova_voce.py <n> -> whole/prova-<n>.clean.wav. mim sakina, mim with fatha, then the three letters of madd"""
+import subprocess, sys; n = sys.argv[1]; sys.argv = ["x", "/dev/stdin"]; import io; sys.stdin = io.StringIO('{"steps": []}'); sys.path.insert(0, "../tools"); import builtins; o_ = builtins.open; builtins.open = lambda f, *a, **k: sys.stdin if f == "/dev/stdin" else o_(f, *a, **k); import tts_whole as T; builtins.open = o_
+p = T.speak(["أَمْ.", "مَ.", "آ.", "أُو.", "إِي."]); f = f"whole/prova-{n}.wav"; subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", "pipe:0", f], input=p, check=True) if False else open(f[:-4] + ".raw", "wb").write(p)
+subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", f[:-4] + ".raw", f], check=True); print(T.clean(f), len(p) / 48000)
