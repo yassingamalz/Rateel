@@ -148,7 +148,7 @@ def way(p):
     return o
 def at(n, p, x, y, S):
     """pixel ON the organ, for the line of its name"""
-    k = S / S0; f = Fit(p); q1 = soft(p["vel"])[1]; n_ = len(VTOP); e = place(p)["e1"]; still = dict(khayshum=(1010, 210), hard=(960, 325), fore=(885, 345), gum=(843, 391), teeth=(815, 410), folds=(1174, 849), windpipe=(1168, 940), lips=(745, 418), jawf=(1270, 560)); jaw = dict(lteeth=(835, 565), jaw=(840, 720))
+    k = S / S0; f = Fit(p); q1 = soft(p["vel"])[1]; n_ = len(VTOP); e = place(p)["e1"]; still = dict(khayshum=(1010, 210), hard=(960, 325), fore=(885, 345), gum=(843, 391), teeth=(815, 410), folds=(1174, 849), windpipe=(1168, 940), lips=(745, 418), jawf=(1276, 555), adna=(1268, 575)); jaw = dict(lteeth=(835, 565), jaw=(840, 720))
     q = still[n] if n in still else spin(jaw[n], closing(p["jaw"]))[0] if n in jaw else (q1[4] + q1[n_ + 3]) / 2 if n == "soft" else (q1[n_ - 1] + q1[-3]) / 2 if n == "uvula" else (e[3] + e[-3]) / 2 if n == "epiglottis" else f(O.spot(n, p))[0]
     return np.array([x + (q[0] - TOOTH[0]) * k, y + (q[1] - TOOTH[1]) * k])
 def folds_top(out, cx, cy, r, p, t, k=1., lit=0.):
