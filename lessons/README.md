@@ -105,6 +105,7 @@ Run from the folder of the video:
 - `$P ../../tools/check_gaps.py k n [step]`: distances between texts and everything else (run k = 0..n-1 in parallel). It does not measure the scenery (trees, domes): look at the stills. Wrong answers leaving the screen are wanted.
 - `$P ../../tools/trans.py <start> <length>` on each camera move: no flashes. The moves are in `CAM` in the lesson.
 - One frame per second of the whole video, viewed; number of frames; loudest point below −1 dB.
+- `$P ../tools/under.py`: the voice is never lost under the background, and neighbouring places have different sounds (owner, 2026-12-25; `LEARNED.md` 4).
 - Listening (pronunciation, pauses) is for the owner: say so.
 
 ## Lessons
