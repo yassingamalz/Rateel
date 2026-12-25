@@ -706,3 +706,5 @@ Newest entries at the bottom. Status: ✅ decided by the owner · 🟡 proposed,
 | 2026-12-25 | **Quizzes in the lesson videos:** the words of an answer never touch their container (`lessons/tools/quizfit.py`); a question never comes directly after the explanation of the same thing. U0.L4 stays as it is | ✅ (owner) |
 | 2026-12-25 | Quizzes, where and which (page of U0.L4): no fixed place, the place of each question is thought out lesson by lesson and shown in the story; both kinds, on the rule and on a new case | ✅ (owner) |
 | 2026-12-25 | U0.L4: cover B (three towers); uploaded to YouTube as private, https://youtu.be/Y3ofxomPsKg | ✅ (owner) |
+| 2026-12-25 | **U0.L0-U0.L3 made again with the new voice** (owner): U0.L3, still private, is uploaded again; U0.L0, U0.L1, U0.L2 are public: the new versions are only made, the owner decides later whether they replace the public ones | ✅ (owner) |
+| 2026-12-25 | **The remade videos keep the rule of the sound too** (owner): surroundings under the narrator, at least 20 dB; done with `E.DUCK` (`lessons/LEARNED.md` 4) | ✅ (owner) |

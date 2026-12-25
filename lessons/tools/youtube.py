@@ -4,6 +4,7 @@
   python -I lessons/tools/youtube.py check                          # which channel the key opens (reads only)
   python -I lessons/tools/youtube.py plan   U0.L0-intro VIDEO.mp4   # texts, cover, playlist, limits (no network)
   python -I lessons/tools/youtube.py upload U0.L0-intro VIDEO.mp4   # private video + cover + playlist
+  python -I lessons/tools/youtube.py renew  U0.L3-... VIDEO.mp4     # a new version of a PRIVATE video: new link, takes its place in the playlist; the old one is kept, private
   python -I lessons/tools/youtube.py publish U0.L0-intro            # makes the uploaded video public
   python -I lessons/tools/youtube.py comment U0.L0-intro            # first comment of the sheet, once the video is public
 
@@ -137,7 +138,7 @@ def main():
     if a == ["check"]:
         login()
         return
-    if len(a) == 3 and a[0] in ("plan", "upload"):
+    if len(a) == 3 and a[0] in ("plan", "upload", "renew"):
         cmd, lesson, f = a[0], a[1].strip("/"), Path(a[2])
         s = sheet(lesson)
         if not f.is_file():
@@ -148,6 +149,12 @@ def main():
             return
         h, st = login(), load()
         e = st.setdefault(lesson, {})
+        if cmd == "renew" and "video" in e and not e.get("renewing"):
+            v = ok(requests.get(f"{API}/videos", params={"part": "status", "id": e["video"]}, headers=h, timeout=30), "old video").json()["items"]
+            if v and v[0]["status"]["privacyStatus"] != "private":
+                sys.exit("the video on YouTube is not private: the owner decides first")
+            st[lesson] = e = {"old": e.get("old", []) + [e["video"]], "renewing": True}  # upload goes on as for a new one
+            save(st)
         if "video" not in e:
             e["video"] = send(h, s, f)
             save(st)
@@ -164,6 +171,14 @@ def main():
                 "playlistId": pid, "position": before,
                 "resourceId": {"kind": "youtube#video", "videoId": e["video"]}}}), "playlist item")
             e["playlist"] = pid
+            save(st)
+        if e.get("renewing"):
+            for old in e["old"]:   # only its place in the playlist: the old video itself is not deleted
+                q = ok(requests.get(f"{API}/playlistItems", headers=h, timeout=30, params={
+                    "part": "id", "playlistId": e["playlist"], "videoId": old}), "old item").json().get("items", [])
+                for i in q:
+                    ok(requests.delete(f"{API}/playlistItems", params={"id": i["id"]}, headers=h, timeout=30), "old item out")
+            del e["renewing"]
             save(st)
         print(f"private: https://youtu.be/{e['video']}")
     elif len(a) == 2 and a[0] == "publish":
