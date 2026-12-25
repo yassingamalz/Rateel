@@ -55,4 +55,15 @@ Tests, answered in writing in the lesson's `NOTES.md`:
 - **Say why, not only what** (owner, 2026-12-25). When a rule can seem arbitrary, the lesson gives its reason in one or two simple sentences, with an image: people remember what they can reason about. Two kinds of reason, one is enough: **the mouth** (try to say it the other way: it is hard, or it becomes another sound) and **the science** (what the breath, the voice or the tongue really do). The owner's example: why the alif is always sakin. Not in every sentence: where it helps to understand.
   - The reason must be true and have a source (the book, or a known book of tajwid; write it in `NOTES.md`). If the scholars give it as transmitted and not explained, say that it is recited so because it was received so. Never invent a reason, and never say that ease is why the Qur'an is recited in a way: the reason helps to understand, the recitation is received.
   - Before the story, for every rule of the lesson: «why is it so?». No answer with a source: ask the owner.
+  - **It holds for every next lesson** (owner, 2026-12-25, said again: ghunna, opening of the mouth, fatha, kasra: «dar motivo un po' logico alle persone»): each sign, quality or movement of the mouth says **what it is for, or what happens if it is missing**. Test on the finished script: a beginner who asks «and why?» finds the answer in the lesson. Best picture: the thing done right beside the thing done wrong.
+  - Reasons already in the book (`curriculum/sources/`), to start from:
+
+    | What | Reason | Where | Lessons |
+    |---|---|---|---|
+    | Ghunna | Half of the nun is made by the tongue, half by the nose: the mouth is closed and the sound finds its way through the nose. Without it the nun is not whole | ch. 06 p. 112, 123; ch. 07 l. 67; ch. 10 p. 283 | U2.L6, U3.L10, U5 |
+    | Idgham with ghunna | The tongue's half moves to the place of the next letter, the nose's half stays and is heard | ch. 10 p. 283-284 | U5.L4 |
+    | Fatha, damma, kasra | They are a short alif, waw and ya: the mouth opens, the lips round, the jaw goes down with the middle of the tongue up. Done halfway, one is mixed with another or with the sukun | ch. 05 p. 89-91; ch. 12 p. 378-387 | U1.L2, U1.L3, U7.L1 |
+    | Letter with a vowel | It comes out by the two parts of the organ moving apart, the still letter by their meeting | ch. 05 p. 88 | U1.L3 |
+    | Alif always sakin | Tongue at rest, mouth open, nothing that meets: there is nothing to move apart. **Put together by Claude from p. 88-91, not said so by the book: to be checked with a book of tajwid or a teacher** | ch. 05 | U2.L2 |
+    | Names of the letters of madd | They can be stretched | ch. 11 l. 14 | U6.L1 |
 - **Model of a finished lesson: U1.L1 (N. 06)**, approved by the owner on 2026-12-25 («conferma tutto quello che io vorrei vedere»): look at it before making a new one.
