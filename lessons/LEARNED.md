@@ -253,3 +253,4 @@ The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked:
 - Drawing only inside the box of each part: from 9 s to about 1 s a frame.
 - **Measure the finished FILE, not the plan** (U1.L2, 2026-12-25): the first test was sent with the sound 3 s before the mouth (the empty start was lost when the sound was padded) and the owner heard it at once; the checks had only compared the movement with the times on paper. `moto.py film` now reads the sound again from the mp4 (`sync`) and stops if it is not together.
 - The owner does not like the flat mouth drawn only by code: materials and places are painted by ChatGPT before the next look.
+- An image model given a crude diagram «to keep exactly» returns the crude diagram with nicer colours. Give it as a **guide only** (which organs, where, what touches) and ask for the natural anatomy anew (`U1.L2.../stili.sh`); the moving shapes are then fitted to the painted ones, not the other way round.
