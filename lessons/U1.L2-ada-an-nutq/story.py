@@ -24,7 +24,7 @@ def s3(o):
     o[:, 957:963] = GOLD * .5
 def s4(o):
     p = O.pose("alif"); at = H_(o, p, 800, 480, 7.4, lit=dict(hard=.5, soft=.5))
-    for n, cx, cy, q in (("azm", 330, 170, "hard"), ("muq", 330, 380, "fore"), ("lith", 330, 590, "gum"), ("lah", 1722, 100, "soft"), ("lahat", 1790, 270, "uvula")): name(o, n, cx, cy, at(q), .36)
+    for n, cx, cy, q in (("azm", 330, 170, "hard"), ("muq", 330, 380, "fore"), ("lith", 330, 590, "gum"), ("lah", 1690, 100, "soft"), ("lahat", 1790, 270, "uvula")): name(o, n, cx, cy, at(q), .36)
 def s5(o):
     p = O.pose("rest"); at = H_(o, p, 780, 380, 7.6, lit=dict(tongue=.35))
     for n, cx, cy, q in (("wa", 360, 190, "middle"), ("tar", 360, 400, "front"), ("ras", 360, 610, "tip"), ("aq", 1770, 150, "back"), ("jidh", 1770, 480, "root")): name(o, n, cx, cy, at(q), .5)

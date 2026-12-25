@@ -55,3 +55,7 @@ Breath is not a letter · the epiglottis never closes while one speaks · folds 
 
 ## Not done yet
 Painted places and elements (ChatGPT not logged in on 2026-12-25), swallowing and ث poses, voice, video.
+
+## Painted head (2026-12-25)
+Style 2 chosen by the owner. Measured on the painting (`moto.py paint`): م lips pressed; ن tip to gum 0.1 mm; soft palate to wall 0.4 mm in ا و ي (its painted edge); way over the tongue at least 1.8 mm in ا و ي; still parts still. The painted jaw turns round a point lower than the joint, since the condyle also glides forward in opening: general anatomy (g), **source still to be written here** before the video.
+Still to paint: places, mirror, arch of the teeth, side edge of the tongue from above; poses for swallowing and ث.
