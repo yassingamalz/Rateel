@@ -80,6 +80,13 @@ GAP.update(ayn=2., qaf=0., wawl=1.9); MASS.update(ayn=.95, qaf=.95, wawl=.93)
 _n = ("jaw", "tongue", "vel", "ul", "ll", "corner", "folds", "voice")
 UL["tight"], LL["tight"] = UL["round"], [(x, y + (.9 if i in (2, 3) else .4)) for i, (x, y) in enumerate(LL["round"])]; LAB["tight"] = (-41, 12, -45, -14)
 POSES.update({k: dict(zip(_n, v)) for k, v in dict(ayn=(5., "ayn", 1., "open", "open", 10., 1., 1.), qaf=(4., "qaf", 1., "open", "open", 10., .6, 0.), ba=(0., "rest", 1., "press", "press", 4., 1., 0.), wawl=(2.8, "wawl", 1., "tight", "tight", -4., 1., 1.)).items()})
+# the other letters of the recitation (114:1) and ي without madd. ل ر: tip on the gum like the ن (book pp. 109, 113; ر leaves a gap, p. 114), the nose shut; ذ as ث with the voice (p. 118); س the tip behind the lower front teeth (p. 117)
+T_["yal"] = [(x, y + d) for (x, y), d in zip(T_["ya"], (0, 0, 0, 0, 0, .2, .5, .7, .6, .4, .1, 0, 0, 0, 0, 0, 0, 0))]   # narrower between the middle of the tongue and the palate (pp. 96, 103)
+T_["ra"] = [(x, y + d) for (x, y), d in zip(T_["noon"], (0, 0, 0, -1.2, -1., -.5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0))]
+T_["seen"] = [(15.4, -27), (24, -15.4), (15, -9), (6.6, -6.4), (8.4, -.6), (12.6, 6.2), (20, 11.6), (30, 13), (44, 11.6), *T_["tha"][9:]]
+GAP.update(yal=1.7, lam=.1, ra=1.5, thal=1.2, seen=1.); MASS.update(yal=.95)
+UL["fa"], LL["fa"] = UL["open"], [(-1.2, -9), (-1.2, -2), (-1.6, 2.4), (-3.6, 3.2), (-5.4, 0), (-5.4, -6.4), (-4.2, -12)]; LAB["fa"] = (0, 0, 16, -24)   # ف: the inside of the lower lip on the edges of the upper front teeth (p. 119)
+POSES.update({k: dict(zip(_n, v)) for k, v in dict(yal=(2.4, "yal", 1., "spread", "spread", 12., 1., 1.), lam=(3., "noon", 1., "open", "open", 9., 1., 1.), ra=(3., "ra", 1., "open", "open", 9., 1., 1.), thal=(3.6, "tha", 1., "open", "open", 10., 1., 1.), seen=(1.4, "seen", 1., "spread", "spread", 12., 0., 0.), fathas=(2.8, "wawl", 1., "open", "open", 9., 1., 1.), fa=(1., "rest", 1., "fa", "fa", 6., 0., 0.)).items()})
 # ---------------------------------------------------------------- positions as numbers
 def velum(v):
     """the soft palate: v 0 down .. 1 up: a flap that turns on the edge of the bone, thicker in the middle, and the uvula at its end"""

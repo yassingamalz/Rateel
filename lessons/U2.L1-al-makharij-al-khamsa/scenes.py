@@ -33,9 +33,12 @@ def slab(o, x, y, w, kind, k=1.): stamp(o, piece("l9slab", SLAB[kind], w), x, y,
 def px_(v, x=HX, y=HY, s=HS): return x + (v[0] - P.TOOTH[0]) * s / P.S0, y + (v[1] - P.TOOTH[1]) * s / P.S0
 def hollow(o, p, k, x=HX, y=HY, s=HS):
     """الجوف lit: the whole empty way of throat and mouth, from the folds to the lips"""
-    l = P.way(p)[1][0]; l = np.stack([x + l[:, 0] * s, y - l[:, 1] * s], 1); a = int(np.argmin(abs(l[:, 1] - px_((0, 800), x, y, s)[1]))); b = int(np.argmin(abs(l[:, 0] - px_((790, 0), x, y, s)[0]) + 9 * (np.arange(len(l)) < a + 20))); ribbon(o, l[a:b:6], 62 * s / 5.3, .42 * k, 17 * s / 5.3)
-PLACE = dict(halq=(1288, 640), lisan=(1010, 540), shafatan=(752, 432), khayshum=(1010, 205))   # where the light of each place stands on the head
-def at_place(o, name, p, k, x=HX, y=HY, s=HS, r=1.): name == "jawf" and hollow(o, p, k, x, y, s); name != "jawf" and I.glow(o, *px_(PLACE[name], x, y, s), dict(halq=170, lisan=230, shafatan=130, khayshum=240)[name] * r * s / 5.3, GOLD, .85 * k)
+    ribbon(o, hollow_pts(p, x, y, s), 62 * s / 5.3, .58 * k, 15 * s / 5.3); ribbon(o, hollow_pts(p, x, y, s), 20 * s / 5.3, .35 * k, 9 * s / 5.3, CREAM)
+def hollow_pts(p, x=HX, y=HY, s=HS):
+    l = P.way(p)[1][0]; l = np.stack([x + l[:, 0] * s, y - l[:, 1] * s], 1); a = int(np.argmin(abs(l[:, 1] - px_((0, 800), x, y, s)[1]))); b = int(np.argmin(abs(l[:, 0] - px_((790, 0), x, y, s)[0]) + 9 * (np.arange(len(l)) < a + 20))); return l[a:b:6]
+def lamp(o, x, y, r, k): I.glow(o, x, y, r, GOLD, .85 * k); I.glow(o, x, y, r * .62, F(CREAM), .55 * k)   # a light that is seen on the painted head too
+PLACE = dict(halq=(1288, 640), lisan=(1010, 540), shafatan=(784, 440), khayshum=(1010, 205))   # where the light of each place stands on the head
+def at_place(o, name, p, k, x=HX, y=HY, s=HS, r=1.): name == "jawf" and hollow(o, p, k, x, y, s); name != "jawf" and lamp(o, *px_(PLACE[name], x, y, s), dict(halq=170, lisan=230, shafatan=130, khayshum=240)[name] * r * s / 5.3, k)
 # ---- the sign of unit 2 (owner, 2026-12-25): five white doves come out of the light and rise over the valley
 DOVES = (((84, 41, 209, 253), (24, 129), 36.6, 169), ((392, 184, 234, 219), (24, 98), 31., 188), ((647, 354, 337, 175), (115, 46), 36.6, 174), ((977, 515, 306, 175), (111, 11), 28.4, 198), ((1297, 675, 311, 213), (100, 11), 27.5, 214))   # box, eye, slope and length of the body: the five positions are one beat of the wings
 BEAT = (0, 1, 2, 3, 4, 3, 2, 1); FLOCK = [(560, 118), (742, 176), (930, 238), (1112, 306), (1288, 382)]; HEART = (930, 176)   # where they stand in the sky, and where the light opens
@@ -50,3 +53,10 @@ def doves(o, t, t0, t1=1e6):
         if u <= 0: continue
         e = 1 - (1 - min(1, u / 1.7)) ** 3; v = max(0., t - t1 - .07 * i); X_, Y_ = FLOCK[i]; x = HEART[0] + (X_ - HEART[0]) * e - 210 * v ** 1.7 - 5 * u; y = HEART[1] + (Y_ - HEART[1]) * e + 46 * math.sin(math.pi * e) * (1 - e) - 34 * v ** 1.6; ph = u / .66 + i * .29
         if x > -300: dove(o, x, y - 5 * math.cos(2 * math.pi * ph), 26 + 84 * e, ph, ez(u / .22), 5 * (1 - e))
+HAND = (0, 185, 1577, 602)   # the hand that closes the nose; its fingertips are at the right end, 262 px under the top
+def hand(o, x, y, w, k=1.):
+    """the fingertips at x, y"""
+    a = piece("l9hand", HAND, w); stamp(o, a, x - w / 2 + 8, y + a.shape[0] / 2 - 262 * w / HAND[2], k)
+def nearer(z, x, y):
+    """a camera on the valley, never past the border of the painting"""
+    return z, min(1920 - 960 / z, max(960 / z, x)), min(1080 - 540 / z, max(540 / z, y))
