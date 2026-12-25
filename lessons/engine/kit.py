@@ -124,6 +124,7 @@ class Stage:
     # ---------------------------------------------------------------- shapes for the letters' tracks (Plate items)
     def sh(s, f, col=None): return s.E.Sh(f, s.GOLD if col is None else col)
     def moon(s, x=960, y=330, R=135): return s.sh(s.E.moon(x, y, R))
+    def droplet(s, x=960, y=330, R=95): return s.sh(s.E.droplet(x, y, R))
     def poly(s, fn, col=None):
         """a flat shape: fn(t) -> list of polygons (n, 2) in screen pixels"""
         def f(t):

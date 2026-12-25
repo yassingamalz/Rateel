@@ -17,7 +17,7 @@ POI procedi in quest'ordine e fermati dove c'è scritto STOP:
 6. Dopo il mio ok: copertina YouTube con lo standard confermato (modello lessons/U1.L1-al-huruf-al-arabiyya/cover.jpg, parole grandi con «big», istruzioni in fondo a lessons/LEARNED.md): tre scene diverse dipinte da ChatGPT, stesso carattere, stessa luce e stessa posizione delle scritte. Più i testi per YouTube (youtube.md). STOP: scelgo la copertina.
 7. Carica su Drive video, copertina e testi nella cartella «Rateel <numero> - <titolo>» (metodo in LEARNED.md) e segna ✅ con il link in lessons/STATUS.md.
 
-REGOLE: ogni lezione è diversa dalle altre, ma con gli stessi colori, segni, luna e shaykh. Testo coranico solo da quran.com. Nessuna persona santa disegnata. Nessuna scritta dentro le immagini generate. Niente video dentro git. Niente critic e niente pull request senza il mio ok.
+REGOLE: ogni lezione è diversa dalle altre, ma con gli stessi colori, segni e shaykh; ogni unità ha il suo segno al centro dopo l’ingresso (unità 1: goccia d’inchiostro dorata) e gira attorno agli stessi ambienti, con qualcosa di nuovo in ogni lezione (STORY-RULES.md «One unit, one world»). Testo coranico solo da quran.com. Nessuna persona santa disegnata. Nessuna scritta dentro le immagini generate. Niente video dentro git. Niente critic e niente pull request senza il mio ok.
 Lavora sul branch video/<numero>-<nome> e fai push spesso; dopo ogni mio ok unisci il lavoro in lessons (ti autorizzo a fare push su questi due branch). Scrivi in LEARNED.md tutto quello che impariamo, così vale per le lezioni dopo.
 ```
 

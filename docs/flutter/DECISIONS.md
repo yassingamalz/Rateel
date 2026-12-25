@@ -718,7 +718,10 @@ Newest entries at the bottom. Status: ✅ decided by the owner · 🟡 proposed,
 | 2026-12-25 | Entrances: for now every lesson uses the confirmed one; later small differences in the movement towards the small island, all the small islands always in sight (`BACKLOG.md`) | ✅ (owner) |
 | 2026-12-25 | **The entrance changes from unit to unit**, not from lesson to lesson: the new ones are liked and will be used; it changes already in U1.L1. Takes the place of the row above | ✅ (owner) |
 | 2026-12-25 | **Cover of U1.L1 = G1** (big cream tablet with أ ب ت, larger words and emblem), **new standard for the covers** (`big` in `tools/cover.py`); the two-line one (G2) goes on Drive as an alternative; old covers to be redone (`BACKLOG.md`) | ✅ (owner) |
-| 2026-12-25 | Unit 1 = the moon in the water (all three small islands are seen) | 🟡 (Claude) |
+| 2026-12-25 | **What the entrance must say: «we have come into this unit, and we go to this lesson».** The island of the unit whole, from above, with all its small islands; then the way to the right one, the zoom, one goes in | ✅ (owner) |
+| 2026-12-25 | **The big moon in the middle, after the entrance, becomes the sign of the unit**: it changes from unit to unit, the same in all the lessons of a unit | ✅ (owner) |
+| 2026-12-25 | Unit 1 = **a drop of golden ink** (also at second 0, in place of the moon in the water); it writes the title | ✅ (owner); trial to be seen |
+| 2026-12-25 | **The lessons of a unit turn around the same surroundings, but each one still feels a little different from the one before** | ✅ (owner) |
 | 2026-12-25 | **Concepts are always explained in the lesson**, in few words; **names of people and places** get a part in the intro. When they come back, sometimes (not always, not to be repetitive) the voice says «as we said in the introduction» | ✅ (owner) |
 | 2026-12-25 | U1.L1 (N. 06): the video is ready as it was (voice of the first version), with the confirmed entrance | ✅ (owner) |
 | 2026-12-25 | An intro entry on the difference between the riwayat: later (`BACKLOG.md`) | ✅ (owner) |

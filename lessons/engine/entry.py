@@ -11,7 +11,7 @@ from opening import LETTERS
 def entry(L, E, island, lesson, objects, arrive, moon=(960, 330), t0=.35, fall=1.0, near=None, style="stones"):
     """near(o, t, v) = things that pass very near while we go down, v 0..1"""
     ids = {k: L.job(h, 300) for k, h in LETTERS.items()}; C, box = {}, []; step = .95; dn = 2.6
-    hit = dict(stones=t0 + fall, boat=1.5, clouds=2.0, moon=2.3)[style]; tm = hit + dict(stones=1.5, boat=.3, clouds=1.0, moon=1.0)[style]; ts = tm + .9; tg = ts + step * (lesson + 1) + .5; tb = 4.3 + .8 * lesson   # hit = the island wakes, tm = the mist opens, ts = the light goes on, tg = down, tb = the boat arrives
+    hit = dict(stones=t0 + fall, boat=1.5, clouds=2.0, moon=2.3, ink=1.9)[style]; tm = hit + dict(stones=1.5, boat=.3, clouds=1.0, moon=1.0, ink=.8)[style]; ts = tm + (1.5 if style == "ink" else .9); tg = ts + step * (lesson + 1) + .5; tb = 4.3 + .8 * lesson   # hit = the island wakes, tm = the mist opens, ts = the light goes on, tg = down, tb = the boat arrives
     if style == "boat": tg = tb + .35
     d = tg + dn
     n = len(objects); K = .62 if n <= 3 else .5
@@ -35,6 +35,7 @@ def entry(L, E, island, lesson, objects, arrive, moon=(960, 330), t0=.35, fall=1
         if style == "boat": bx, by = boat(t, I, U); return go((bx - 230, by - 215, .92 + .03 * t), last, ez((t - tb + 1.7) / 2.6))
         if style == "clouds": c = go((x + 90, my - 190, .46), (x, my, .78), 1 - (1 - cl(t / 3.3)) ** 2.2)
         elif style == "moon": c = go((x + SPOT[0], y + SPOT[1], 3.1 + .05 * t), (x, my, .78), ez((t - 1.0) / 2.5))
+        elif style == "ink": c = go((x + SPOT[0], y + SPOT[1], 3.1 + .05 * t), (x, y + 262, .655 + .008 * max(0., t - 2.4)), ez((t - .95) / 2.05))   # from the water up: the whole island of the unit with all its small islands
         else: c = go(a, (x, my, .78), ez((t - hit + .25) / 2.5))
         c = go(c, last, ez((t - ts - .25) / (tg + .7 - ts))); return c   # it never stands still: the second way begins before the first is felt to stop
     def islets(o, c, t, I, UN, M, U):
@@ -73,7 +74,7 @@ def entry(L, E, island, lesson, objects, arrive, moon=(960, 330), t0=.35, fall=1
             if g > lesson + .7: e = ez((g - lesson - .7) / .5); w_ = U.roads[lesson][-1]; x, y = X(w_[0]) * (1 - e) + end[0] * e, Y(w_[1]) * (1 - e) + end[1] * e
             if style == "boat": bx, by = boat(t, I, U); e = ez((t - tb + .1) / .7); x, y = X(bx + 122 * .82) * (1 - e) + end[0] * e, Y(by - 122 * .82) * (1 - e) + end[1] * e - 50 * math.sin(math.pi * e)
             if style == "clouds" and t < ts - .7: e = cl((t - .7) / (hit - .7)); e = 1 - (1 - e) ** 2; x, y = h0[0] + 420 * (1 - e) ** 1.5, h0[1] - (h0[1] + 120) * (1 - e)
-            if style == "moon":
+            if style in ("moon", "ink"):
                 e = ez((t - hit + .75) / 1.); X0, Y0 = X(ix + SPOT[0]), Y(iy + SPOT[1])
                 if g < -.75: x, y = X0 * (1 - e) + h0[0] * e, Y0 * (1 - e) + h0[1] * e - 120 * math.sin(math.pi * e)
                 mirror(a, t, X0, Y0, c[2], I)
@@ -87,7 +88,7 @@ def entry(L, E, island, lesson, objects, arrive, moon=(960, 330), t0=.35, fall=1
             if s < 1: e = ez(v / .9); x, y = x * (1 - e) + moon[0] * e, y * (1 - e) + moon[1] * e
             near and near(o, t, v)
         style == "clouds" and sky(o, t, M)
-        al = {"boat": .85, "clouds": ez((t - .7) / .3), "moon": ez((t - hit + .85) / .35)}.get(style, ez((t - hit + .1) / .2) if island else 1.); r = 9 + 13 * ez((t - hit) / .5) + 34 * ez(v / .9); e = ez((t - hit) / .8)
+        al = {"boat": .85, "clouds": ez((t - .7) / .3), "moon": ez((t - hit + .85) / .35), "ink": ez((t - hit + .95) / .35)}.get(style, ez((t - hit + .1) / .2) if island else 1.); r = 9 + 13 * ez((t - hit) / .5) + 34 * ez(v / .9); e = ez((t - hit) / .8)
         if al > .01: I.glow(o, x, y, 90 + 9 * r, WD.GOLD, .55 * al); I.put_e(o, x, y, r, r, WD.CREAM * (1 - e) + WD.GOLD * e, al)
     def sail(o, t, c, I, M, U):
         """the boat with its lantern, its wake, the light it leaves on the water"""
@@ -97,8 +98,15 @@ def entry(L, E, island, lesson, objects, arrive, moon=(960, 330), t0=.35, fall=1
         b = M.boat; th = .035 * math.sin(t * 1.9); f = z; h, w = b.shape[:2]; n = int(max(h, w) * f * 1.3) + 4; m = cv2.warpAffine(b, F([[f * math.cos(th), -f * math.sin(th), n / 2 - f * math.cos(th) * w / 2 + f * math.sin(th) * h], [f * math.sin(th), f * math.cos(th), n - 4 - f * math.sin(th) * w / 2 - f * math.cos(th) * h]]), (n, n), flags=cv2.INTER_LINEAR if f > .8 else cv2.INTER_AREA); I.put_e(o, x, y - 4 * z, 108 * z, 21 * z, I.SEA1, .5); WD.put(o, m.astype(F), x - n / 2, y - n + 4)
     def mirror(o, t, X0, Y0, z, I):
         """the moon in the still water: a drop falls on it, the rings break it, it comes together again and becomes the light"""
-        k = 1 - ez((t - hit + .95) / .5); td = .75; R0 = 30 * z
-        if t < td: v = cl((t - .15) / (td - .15)); t > .15 and I.put_e(o, X0, Y0 - 560 * (1 - v * v), 7, 11, WD.GOLD, 1.)
+        k = 1 - ez((t - hit + .95) / .5); td = .75 if style == "moon" else .76; R0 = 30 * z
+        if style == "ink":   # no moon: a great drop of golden ink falls on the sea
+            k = 0.; v = cl((t + .12) / (td + .12))   # already in the air when the film begins
+            if t < td + .06: m, _ = L.E.droplet(0, 0, 62)(0); m = m[..., None] * (1 - cl((t - td) / .06)); Y_ = Y0 - 60 - 620 * (1 - v * v); I.glow(o, X0, Y_ + 30, 230, WD.GOLD, .4); WD.put(o, np.dstack([m * WD.GOLD, m]).astype(F), X0 - m.shape[1] / 2, Y_ - m.shape[0] / 2)
+            u = (t - td) / .7
+            if 0 < u < 1:
+                I.glow(o, X0, Y0, 420, WD.GOLD, .6 * (1 - u))
+                for a_, h_, r_ in ((-150, 230, 13), (-70, 330, 10), (60, 350, 14), (140, 250, 9), (215, 160, 8)): I.put_e(o, X0 + a_ * (.25 + u), Y0 - 4 * h_ * u * (1 - u), r_ * (1 - .5 * u), r_ * (1 - .5 * u), WD.GOLD, 1 - u ** 3)
+        elif t < td: v = cl((t - .15) / (td - .15)); t > .15 and I.put_e(o, X0, Y0 - 560 * (1 - v * v), 7, 11, WD.GOLD, 1.)
         if k > .01:
             n = int(R0 * 2.6); yy, xx = np.mgrid[-n:n + 1, -n:n + 1].astype(F); hitk = math.exp(-1.7 * max(0., t - td)) * (t > td); wob = (1.2 + 15 * hitk) * z / 3 * np.sin(yy / (5.2 * z / 3) + t * 5) + 4 * z / 3 * np.sin(yy / (15 * z / 3) - t * 1.8); u = xx + wob; v = yy / .82   # it lies on the water: a little flat, cut in stripes
             m = np.clip(R0 - np.hypot(u, v) + .5, 0, 1) * np.clip(np.hypot(u - R0 * .38, v + R0 * .12) - R0 * .80 + .5, 0, 1); m *= .80 + .20 * np.sin(yy / (4. * z / 3) + t * 2.4); I.glow(o, X0, Y0, R0 * 4.2, WD.GOLD, .34 * k); m = (m * k)[..., None]; WD.put(o, np.dstack([m * WD.GOLD, m]).astype(F), X0 - n, Y0 - n)
@@ -122,6 +130,6 @@ def entry(L, E, island, lesson, objects, arrive, moon=(960, 330), t0=.35, fall=1
     if style == "stones": [S_(t0 + fall * k / 4, f"step{k + 1}", "0.35") for k in range(4) if island]
     if style != "boat": [S_(ts + step * k / 4, f"step{k % 4 + 1}", "0.30") for k in range(4 * (lesson + 1))]
     if style == "clouds": S_(0., "wind", "0.35"); S_(.5, "air", "0.40"); S_(1.2, "wings", "0.30")
-    if style == "moon": S_(.70, "drop", "0.60")
+    if style in ("moon", "ink"): S_(.70 if style == "moon" else .52, "drop", "0.60")
     if style == "boat": S_(tb - .1, "stone", "0.25")
     L.AU += [(hit, "audio/sfx/air.wav", "0.40", None), (hit + .15, "audio/sfx/leaves.wav", "0.22", None), (tm, "audio/sfx/air.wav", "0.30", None), (tg + .2, "audio/sfx/air.wav", "0.45", None), (tg + .9, "audio/sfx/leaves.wav", "0.35", None)]; return d
