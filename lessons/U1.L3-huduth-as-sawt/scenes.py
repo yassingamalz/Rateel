@@ -4,7 +4,7 @@ _d = os.path.dirname(os.path.abspath(__file__)); _s = _u.spec_from_file_location
 globals().update({k: v for k, v in vars(L6).items() if not k.startswith("_")})
 import organs as O, headpaint as P
 _rec = L6._rec; _q = {}; new = lambda: np.zeros((H, W, 3), F)
-BOWL, PLAIN, MALLET = (168, 137, 571, 369), (940, 137, 571, 291), (211, 603, 1262, 246); POSTS = ((115, 120, 181, 729), (1379, 120, 181, 729)); FILE, BAR = (55, 207, 1570, 154), (388, 604, 903, 215); SHEETS = ((63, 114, 633, 717), (958, 114, 659, 717)); TRAY = ((413, 50, 855, 262), (413, 342, 855, 261), (413, 634, 855, 260))
+BOWL, PLAIN, MALLET = (168, 137, 571, 369), (940, 137, 571, 291), (211, 603, 1262, 246); POSTS = ((115, 120, 181, 729), (1379, 120, 181, 729)); FILE, BAR = (55, 207, 1570, 154), (388, 604, 903, 215); SHEETS = ((63, 114, 633, 717), (958, 114, 659, 717)); EAR = (559, 21, 552, 902); TRAY = ((413, 50, 855, 262), (413, 342, 855, 261), (413, 634, 855, 260))
 HX, HY, HS = 1128, 440, 5.0   # the head in the large niche: edge of the upper tooth, size
 SMALL = (342, 750, 355, 484)   # the small niche: middle, width, height
 FLOOR, TOP = 985, 786          # where things stand: floor of the court, top of the bench
@@ -18,11 +18,16 @@ def turn(o, n, b, w, px, py, x, y, deg, k=1.):
     a = img(n)[b[1]:b[1] + b[3], b[0]:b[0] + b[2]]; q = w / b[2]; c, s = math.cos(math.radians(deg)) * q, math.sin(math.radians(deg)) * q; u, v = px * b[2], py * b[3]; a = cv2.GaussianBlur(a, (0, 0), max(.3, .35 / q)) if q < .8 else a
     m = cv2.warpAffine(a, F([[c, -s, x - c * u + s * v], [s, c, y - s * u - c * v]]), (W, H), flags=cv2.INTER_LINEAR) * F(k); o *= 1 - m[..., 3:]; o += m[..., :3]
 # ---- places
-def court(o, t, c=(1., 960, 540)):
-    lay(o, "l8b_dusk", 1.03, 960, 540, 0, 26); lay(o, "l8b_court", *cam(*c))
+def court(o, t, c=(1., 960, 540), night=0.):
+    """the court at dusk; night 0..1 = darker, with stars"""
+    lay(o, "l8b_dusk", 1.03, 960, 540, 0, 26, tone=1. if night <= 0 else F((1 - .42 * night, 1 - .52 * night, 1 - .60 * night))); night > 0 and stars(o, t, night); lay(o, "l8b_court", *cam(*c), tone=1. if night <= 0 else F((1 - .22 * night, 1 - .30 * night, 1 - .38 * night)))
 def bench(o, c=(1., 960, 540)): lay(o, "l8b_bench", *cam(*c))
 def inside(o): lay(o, "l7b_inside")
-def niche(o, c=(1., 960, 540)): lay(o, "l8b_niche", *cam(*c))
+def niche(o, small=1.):
+    """the wall with the niches; small 0..1 = the small one is there"""
+    if small >= 1: return lay(o, "l8b_niche")
+    if small <= 0: return lay(o, "l8b_niche1")
+    b = o.copy(); lay(o, "l8b_niche1"); lay(b, "l8b_niche"); o += (b - o) * small
 def riwaq(o, t):
     lay(o, "l8b_dusk", 1.15, 960, 540, 500, 120, tone=F((.72, .66, .58))); crescent(o, 1640, 330, 30); lay(o, "l8b_riwaq"); a = [np.ascontiguousarray(b[:, ::-1]) for b in _rec()]; shadow(o, 1500, 1010, 270, 30, .5); spr(o, a, a[0].shape[1] / 2, a[0].shape[0], 1490, 1030, 500 / a[0].shape[1])
 # ---- things
@@ -31,6 +36,13 @@ def bowl(o, x, y, w, k=1., stand=True):
 def mallet(o, x, y, w, deg, k=1.):
     """x, y = the lower face of its head, where it strikes; deg > 0 = raised, handle down to the right"""
     turn(o, "l8bowl", MALLET, w, .057, 1., x, y, deg, k)
+def strike(o, t, hits, x, y, w, down=-20., up=16., gone=1.):
+    """the mallet turns round the hand at the end of its handle (it may be outside the picture) and strikes x, y exactly at the seconds `hits`; gone 0..1 = it is there"""
+    k = max([(cl_((t - h + .30) / .30) ** 2 if t <= h else 1 - ez((t - h) / .42)) for h in hits if t > h - .4] + [0.]); a = up + (down - up) * k; h = MALLET[3] / MALLET[2] * w; v = np.array([-.943 * w, .5 * h]); R = lambda d: (lambda c, s: np.array([[c, -s], [s, c]]))(math.cos(math.radians(d)), math.sin(math.radians(d))); hand = np.array([x, y]) - R(down) @ v; q = hand + R(a) @ v; mallet(o, q[0] + 700 * (1 - gone), q[1] - 260 * (1 - gone), w, a, 1.)
+cl_ = lambda x: min(1., max(0., x))
+def ear(o, x, y, h, lit=0., k=1.):
+    a = piece("l8ear", EAR, EAR[2] * h / EAR[3]); shadow(o, x, y - 3, h * .26, h * .035, .5 * k); lit > .01 and I.glow(o, x, y - h * .55, h * .8, GOLD, .42 * lit * k); stamp(o, a, x, y - a.shape[0] / 2, k)
+def tray(o, x, y, w, kind, k=1.): stamp(o, piece("l8tray", TRAY[kind], w), x, y, k)
 def paper(o, x, y, w, gap, k=1.):
     """a sheet w wide in two halves; gap 0 = whole"""
     for i, s in ((0, -1), (1, 1)): a = piece("l8paper", SHEETS[i], w / 2 * SHEETS[i][2] / 646); stamp(o, a, x + s * (a.shape[1] / 2 - 9 * w / 1290 + gap / 2) , y, k)
