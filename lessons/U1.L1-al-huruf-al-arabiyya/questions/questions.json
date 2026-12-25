@@ -2,6 +2,172 @@
  "title": "Lezione 6: le tue scelte",
  "rounds": [
   {
+   "id": "nomi",
+   "name": "Ingresso e nomi spiegati",
+   "intro": "Ho raccolto le tue correzioni. Il filmato di prova dell'ingresso (12 secondi) è nella chat: guardalo prima di rispondere. Le frasi nuove NON sono nel capitolo del libro: per questo te le mostro prima di registrarle.",
+   "q": [
+    {
+     "id": "entra",
+     "t": "Il nuovo ingresso va bene?",
+     "p": [
+      [
+       "questions/pic/w-in-3.8.jpg",
+       "Davanti all'isola delle lettere escono dalla nebbia tre isolette, una per lezione"
+      ],
+      [
+       "questions/pic/w-in-5.6.jpg",
+       "La luce arriva sull'isoletta di questa lezione"
+      ],
+      [
+       "questions/pic/w-in-6.7.jpg",
+       "Si alza lo sguardo e si entra tra le canne"
+      ]
+     ],
+     "c": "Un solo volo, senza stacchi: mare, isola, isolette, poi si scende sull'acqua e si entra nel fiume dove comincia la lezione. L'arrivo della luce sull'isola, che ti piace, è rimasto. Dura circa 8 secondi.",
+     "w": "Prima la mappa durava 3-4 secondi: per entrare davvero ne servono circa 8.",
+     "o": [
+      "Sì, così, circa 8 secondi in ogni lezione",
+      "Sì, ma più corto",
+      "Sì, ma più lungo e più lento",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "oggetti",
+     "t": "Gli oggetti delle tre isolette vanno bene?",
+     "p": [
+      [
+       "questions/pic/w-oggetti.jpg",
+       "Da destra: lezione 1, 2 e 3"
+      ]
+     ],
+     "c": "Lezione 1, le lettere arabe: calamaio, calamo e canne. Lezione 2, gli organi della pronuncia: lo specchio, perché ci si guarda la bocca mentre si pronuncia. Lezione 3, come nasce il suono: il martelletto e la ciotola di rame, perché il suono nasce da un urto.",
+     "o": [
+      "Sì, tutti e tre",
+      "Uno è da cambiare: scrivo quale nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "popoli",
+     "t": "Va bene spiegare così المشارقة e المغاربة?",
+     "p": [
+      [
+       "questions/pic/w-1-mashriq-maghrib.jpg",
+       "Carta vera: Oriente e Occidente hanno la stessa luce, nessuno dei due ordini è sbagliato"
+      ]
+     ],
+     "c": "Voce: «وَلِلأَبْجَدِيَّةِ تَرْتِيبَانْ: تَرْتِيبُ الْمَشَارِقَةْ، وَهُمْ أَهْلُ الْمَشْرِقِ كَالشَّامِ وَالْعِرَاقْ، وَتَرْتِيبُ الْمَغَارِبَةْ، وَهُمْ أَهْلُ الْمَغْرِبِ وَالأَنْدَلُسْ». Poi vengono le parole dei due ordini, come adesso.",
+     "o": [
+      "Sì, va bene",
+      "Da cambiare: scrivo nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "abjad",
+     "t": "Spieghiamo anche che cos'è l'abjad?",
+     "c": "Prima di «أبجد، هوز…» la voce dice: «وَهِيَ حُرُوفٌ جُمِعَتْ فِي كَلِمَاتٍ لِيَسْهُلَ حِفْظُهَا، أَوَّلُهَا أَبْجَدْ، وَمِنْهَا جَاءَ اسْمُهَا». Cioè: lettere raccolte in parole per ricordarle meglio; la prima è أبجد, e da lì viene il nome.",
+     "o": [
+      "Sì",
+      "No, basta com'è adesso"
+     ],
+     "r": 0
+    },
+    {
+     "id": "shatibi",
+     "t": "Va bene presentare così l'imam al-Shatibi?",
+     "p": [
+      [
+       "questions/pic/w-2-shatibi.jpg",
+       "La sua città, Shatiba, e il suo libro. Nessuna persona è disegnata"
+      ]
+     ],
+     "c": "Voce: «الإِمَامُ الشَّاطِبِيّْ: مِنْ أَئِمَّةِ الْقِرَاءَاتْ، وُلِدَ فِي مَدِينَةِ شَاطِبَةَ بِالأَنْدَلُسْ، وَنَظَمَ حِرْزَ الأَمَانِي، وَهِيَ قَصِيدَةٌ فِي الْقِرَاءَاتِ السَّبْعْ، وَجَعَلَ حُرُوفَ أَبْجَدَ فِيهَا رُمُوزًا لِلْقُرَّاءْ، بِتَرْتِيبِ الْمَغَارِبَةْ».",
+     "w": "Così i ragazzi capiscono anche a che cosa serve l'ordine dell'abjad: al-Shatibi usa quelle lettere come sigle dei lettori.",
+     "o": [
+      "Sì, va bene",
+      "Più corto",
+      "Da cambiare: scrivo nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "jazari",
+     "t": "Va bene presentare così l'imam Ibn al-Jazari?",
+     "p": [
+      [
+       "questions/pic/w-3-jazari.jpg",
+       "Damasco e il suo libro"
+      ]
+     ],
+     "c": "Voce: «وَتَبِعَهُ الإِمَامُ ابْنُ الْجَزَرِيّْ، مِنْ دِمَشْقْ، شَيْخُ الإِقْرَاءِ فِي زَمَانِهْ، فِي مَنْظُومَتِهِ طَيِّبَةِ النَّشْرْ، فِي الْقِرَاءَاتِ الْعَشْرْ».",
+     "o": [
+      "Sì, va bene",
+      "Più corto",
+      "Da cambiare: scrivo nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "hafs",
+     "t": "Aggiungiamo che cosa c'entra tutto questo con chi impara?",
+     "p": [
+      [
+       "questions/pic/w-4-hafs.jpg",
+       "Dal libro di al-Shatibi al Mushaf di chi legge"
+      ]
+     ],
+     "c": "Voce: «وَالْقِرَاءَاتْ: وُجُوهٌ صَحِيحَةٌ لِقِرَاءَةِ الْقُرْآنْ، نَقَلَهَا الأَئِمَّةْ. وَنَحْنُ نَتَعَلَّمُ رِوَايَةَ حَفْصٍ عَنْ عَاصِمْ، مِنْ طَرِيقِ الشَّاطِبِيَّةْ».",
+     "w": "Spiega la parola «القراءات», che altrimenti resta senza contenuto, e dà il motivo per cui quel nome li riguarda. La lezione si allunga in tutto di circa 45 secondi.",
+     "o": [
+      "Sì, aggiungiamola",
+      "No, troppo per la prima lezione di lettere"
+     ],
+     "r": 0
+    },
+    {
+     "id": "nasr",
+     "t": "Una parola in più anche su نصر بن عاصم e sull'alif «مدية»?",
+     "c": "Stessa regola: ogni nome ha il suo contenuto. Per Nasr: «وَهُوَ مِنْ عُلَمَاءِ الْبَصْرَةِ فِي الْعِرَاقْ». Per l'alif: «أَمَّا الأَلِفُ الْمَدِّيَّةْ، وَهِيَ الَّتِي نَمُدُّ بِهَا الصَّوْتْ، فَهِيَ الْحَرْفُ قَبْلَ الأَخِيرْ».",
+     "o": [
+      "Sì, tutte e due",
+      "Solo Nasr",
+      "Solo l'alif",
+      "Nessuna"
+     ],
+     "r": 0
+    },
+    {
+     "id": "alif",
+     "t": "L'alif sempre sakina e preceduta da fatha: confermi?",
+     "p": [
+      [
+       "questions/pic/v-alif.jpg",
+       "Come si vede nel video"
+      ]
+     ],
+     "c": "L'ho verificato in due modi. Il libro lo dice due volte (pagine 66 e 67). E ho contato tutte le alif del testo di quran.com: 21.449 si leggono e vengono tutte dopo una fatha (o un tanwin fath); nessuna ha una vocale propria. Restano fuori le 3.722 alif che si scrivono ma non si leggono, e 13 nelle lettere iniziali come «الٓمٓ», dove si legge il nome della lettera.",
+     "o": [
+      "Sì, resta com'è",
+      "Da spiegare meglio: scrivo nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "resto",
+     "t": "Il resto del video è confermato?",
+     "c": "Tutto quello che non è scritto qui sopra resta uguale: bottega, foglio, vasca, al-Husary, quiz, chiusura.",
+     "o": [
+      "Sì, procedi con le correzioni",
+      "C'è altro: lo scrivo nella nota"
+     ],
+     "r": 0
+    }
+   ]
+  },
+  {
    "id": "video",
    "name": "Il video intero",
    "intro": "Il video è nella chat (4 minuti e 59 secondi). Guardalo una volta tutto, con l'audio, poi rispondi qui. Le risposte si salvano da sole. Tocca una foto per vederla grande.",

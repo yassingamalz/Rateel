@@ -24,7 +24,7 @@ Stati: ⬜ da fare · 🖼️ immagini da approvare · 🎬 in lavorazione · �
 | 04 | U0.L4 | التَّعَوُّذُ | ✅ fatto (4:47) | [video](https://drive.google.com/file/d/1JSUsTJGuvTQeGWLzhwicpRsFEeWHViRk/view) |
 | 05 | U0.L5 | الْبَسْمَلَةُ وَأَحْكَامُهَا بَيْنَ السُّورَتَيْنِ | ⬜ da fare | |
 | | **U1** | **الْحُرُوفُ وَجِهَازُ النُّطْقِ** | ⬜ ingresso con le isolette | |
-| 06 | U1.L1 | الْحُرُوفُ الْعَرَبِيَّةُ | 🎬 video fatto, da approvare | |
+| 06 | U1.L1 | الْحُرُوفُ الْعَرَبِيَّةُ | 🎬 video piaciuto, correzioni da approvare (ingresso e nomi) | |
 | 07 | U1.L2 | أَعْضَاءُ النُّطْقِ | ⬜ da fare | |
 | 08 | U1.L3 | كَيْفِيَّةُ حُدُوثِ الصَّوْتِ وَالْحَرْفِ | ⬜ da fare | |
 | | **U2** | **مَخَارِجُ الْحُرُوفِ** | ⬜ ingresso con le isolette | |

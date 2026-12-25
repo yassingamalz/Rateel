@@ -13,6 +13,7 @@ def smooth(p, n=3):
     for _ in range(n): p = np.vstack([p[:1], np.stack([p[:-1] * .75 + p[1:] * .25, p[:-1] * .25 + p[1:] * .75], 1).reshape(-1, 2), p[-1:]])
     return p
 class Land:
+    area = ((22, 70), (11, 47), 420)   # where dunes and tufts are drawn, how many
     def __init__(s, E): s.E = E; s.L = [np.array(q) for q in J["land"]]; s.H = [np.array(q) for q in J["water"]]; s.R = [smooth(q) for q in RIVER]; s.cam = (42, 28, 50); s.gl = np.random.default_rng(5).random((260, 3)); s.c = {}
     def p(s, lon, lat): x, y, z = s.cam; return W / 2 + (lon - x) * z, H / 2 - (lat - y) * z * KY
     def at(s, k): return s.p(*CITY[k])
@@ -30,8 +31,8 @@ class Land:
         for q in s.R: path(out, s.P(q), RIV, max(3, z * .10), 1.)
         rg = np.random.default_rng(12); k = m.astype(F)[..., None] / 255
         def inland(x, y): X, Y = s.p(x, y); return 0 <= X < W and 0 <= Y < H and inn[int(Y), int(X), 0] > .93
-        for _ in range(420):   # dunes of the desert, tufts where it is green
-            x, y = rg.uniform(22, 70), rg.uniform(11, 47); X, Y = s.p(x, y); dry = y < 31.5; w = z * rg.uniform(.22, .5); u = np.linspace(-1, 1, 15)
+        for _ in range(s.area[2]):   # dunes of the desert, tufts where it is green
+            x, y = rg.uniform(*s.area[0]), rg.uniform(*s.area[1]); X, Y = s.p(x, y); dry = y < 31.5; w = z * rg.uniform(.22, .5); u = np.linspace(-1, 1, 15)
             if not inland(x, y): continue
             if dry: path(out, np.stack([X + w * u, Y - w * .34 * np.cos(u * 1.57) * (1 - .3 * u)], 1), hx("#2F8159"), max(2, z * .035), .55)
             else: [path(out, [[X + q * z * .10, Y], [X + q * z * .16, Y - z * .16]], hx("#2F8A5C"), max(2, z * .03), .7) for q in (-1, 0, 1)]

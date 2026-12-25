@@ -18,7 +18,7 @@ Testo coranico solo da quran.com. Niente critic e niente pull request senza il m
 - **U0.L2** done (2026-12-24, confirmed by the owner): video 4:39, cover, texts on Drive. First lesson with painted places and one camera without cuts: start from its `lesson.py` (class `Way`) and `scenes.py`; what was learned is in the last sections of `LEARNED.md`.
 - **U0.L3** done (2026-12-24, video confirmed by the owner): video 5:14, cover, texts on Drive; on YouTube, private. Technical model: `lesson.py`, `scenes.py` (balance, dial, letters that flow into another, doors and windows to go through). Next: U0.L4.
 - **U0.L4** done (2026-12-25, video confirmed by the owner): 4:47, first lesson with the new voice; cover B and texts on Drive; on YouTube, private. Newest technical model: `lesson.py`, `scenes.py`, a different background for every place (`bed`, `L.PLACES`), checks `under.py`, `burst.py`, `quizfit.py`.
-- **U1.L1** (N. 06): video made on 2026-12-25 (4:59), waits for the ok of the owner on its page (`NOTES.md`); then covers, texts, Drive, YouTube private.
+- **U1.L1** (N. 06): video made on 2026-12-25 (4:59), liked; corrections (entrance, names explained) wait for the owner on its page, round `nomi` (`NOTES.md`); then covers, texts, Drive, YouTube private.
 - **U5.L1 to U5.L5, U5.L7** paused (sessions in `AGENTS-PLAN.md`): they use objects drawn by code; list in the `NOTES.md` of each.
 
 ## To do before the next video is rendered

@@ -38,3 +38,8 @@ Tests, answered in writing in the lesson's `NOTES.md`:
 - **Words that become something else really flow into it** (`U0.L0-intro/morph.py`), never vanish and reappear.
 - **Text written on one line has one baseline**: render the whole sentence, then light its words.
 - **The recitation starts at the very first letter of the words shown**, never inside a word, with 1-2 s of quiet before it; a short whole aya is best, but words are not added only to reach the beginning of the aya; how to cut it: `LEARNED.md` 2.
+
+## 4. Rules said by the owner on 2026-12-25 (U1.L1), for every lesson
+- **No name and no concept without its content.** A person, a book, a group or a technical word named in a lesson is explained to the learner in one or two short sentences and with a picture, the moment it is named: who (what he did), where (on the real map), when, and **why it matters to the one who learns**. Said on «المشارقة والمغاربة», al-Shatibi, Ibn al-Jazari. If there is no room to explain it, it is not named. What the book does not say carries its source, and the owner confirms it with the story. In the table «heard → seen» of `NOTES.md` every name has its explanation.
+- **Inside the island there are the small islands**: one for each lesson of the unit, with the object of the lesson (sketch b, 2026-12-24, `U0.L0-intro/unit/`, `engine/unit.py`). The opening of a lesson goes sea → island of the unit → small island of the lesson.
+- **One really enters the island**: never a picture that is zoomed and stops. The camera travels: near things pass faster than far ones, something is alive on the way, and one goes *into* the first place of the lesson without a cut. The arrival as it was (light on the island, going down to it) was liked: it stays as the beginning of the way.

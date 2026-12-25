@@ -5,7 +5,7 @@ from kit import Stage, ez
 from scenes import *
 from scenes import F, _q
 import scenes as SC
-from opening import opening
+from entry import entry
 from recap import closing, CX as MX, CY as MY
 cl = lambda x, a=0., b=1.: max(a, min(b, x))
 win = lambda t, a, b, d0=.6, d1=.5: ez((t - a) / d0) * (1 - ez((t - b) / d1))
@@ -47,7 +47,8 @@ def setup(E):
     L = Stage(E, drift=0.); at_, tx, pl, S, M, lab, n0 = L.at, L.tx, L.pl, L.S, L.M, L.label, L.n0; V = L.world = Way(E, L); SAW = lambda s: s.replace("،", "<q>،</q>").replace("؟", "<q>؟</q>")
     # ---- 1. the clock (al-Husary read on the spectrogram: cuts.py; the numbers and the abjad on the pauses of the voice: put.py)
     NAS, IKH = ("114001", .39, 7.30), ("112001", .74, 5.30)
-    D = opening(L, E, 1, moon=(960, 250)); L.nar("s01", D + .5, .9); L.nar("s02", .5, 1.9); L.nar("s03", 3.7, 1.0); L.nar("s04", 2.0, 1.1); L.nar("s05", 3.5, 1.2); L.nar("s06", 1.4, 2.6)
+    UNIT = [("u1pen", (128, 13, 855, 595), 330), ("u1mirror", (198, 9, 695, 600), 300), ("u1anvil", (169, 19, 749, 582), 300)]
+    D = entry(L, E, 1, 0, UNIT, lambda o, t, u: bank(o, t, 0, -.55 * (1 - ez(u / .98)) ** 2), moon=(960, 250), near=lambda o, t, v: passing(o, t, v)); L.nar("s01", D + .5, .9); L.nar("s02", .5, 1.9); L.nar("s03", 3.7, 1.0); L.nar("s04", 2.0, 1.1); L.nar("s05", 3.5, 1.2); L.nar("s06", 1.4, 2.6)
     L.nar("s08", 3.2, 1.6); L.nar("s09", 1.3, 3.2); L.nar("s10", 3.0, 2.2); r1 = L.recite("s10", *NAS, 1.6); L.quiz("q1", 1.7); L.nar("s12", 4.0, 1.0); L.nar("s13", .4, 2.0); L.quiz("q2", 4.0)
     L.nar("q3", 1.7, 1.3); r2 = L.recite("q3", *IKH, .4); a = L.t; L.t += L.THINK; b = L.t; L.t += 1.5; n0["q3x"] = L.t; L.AU += [(L.t, "audio/orus-q3-shadda-x.wav", "voice", None), (b + .05, "audio/chime.wav", "0.7", None)]; L.t += L.dur("q3", "x") + .9; L.quizzes["q3"] = (a, b)
     L.nar("s15", 3.6, 4.2); end = lambda st, k="n": n0[st if k == "n" else st + "x"] + L.dur(st, k)
@@ -87,6 +88,14 @@ def setup(E):
         """op = the reeds move aside; rise = they come up from below"""
         river(o, t, day, 0, moon); a = img("l6b_reeds"); s = 6 * math.sin(t * .7)
         for x0, x1, d in ((0, 900, -1), (900, 1920, 1)): b = np.zeros_like(a); b[:, x0:x1] = a[:, x0:x1]; b = cv2.warpAffine(b, F([[1, 0, d * op * (230 if d < 0 else 430) + s * d], [0, 1, 700 * (1 - rise)]]), (W, H), flags=cv2.INTER_LINEAR); o *= 1 - b[..., 3:]; o += b[..., :3]
+    def passing(o, t, v):
+        """reeds very near: they grow and go out at the two sides while we go in"""
+        a = img("l6b_reeds")
+        for d, q0, z0, len_ in ((1, .12, 1.25, .46), (-1, .20, 1.4, .46), (1, .36, 1.5, .46), (-1, .46, 1.45, .46)):   # they stand cut at the edge of the sheet: that edge always stays outside the screen
+            u = cl((v - q0) / len_)
+            if not 0 < u < 1: continue
+            z = z0 * 2.5 ** (u ** 1.3); k = ez(u / .3); go = 60 + 900 * u ** 2; rise = 620 * (1 - ez(u / .45)); b = a.copy(); b[:, 480:1430] = 0; b[:, 960:] *= d > 0; b[:, :960] *= d < 0; X = go if d > 0 else -go
+            b = cv2.warpAffine(b, F([[z, 0, X + (1920 * (1 - z) if d > 0 else 0)], [0, z, 1090 + 200 * u + rise - 1062 * z]]), (W, H), flags=cv2.INTER_LINEAR); b[..., :3] *= .66 - .2 * u; b = cv2.GaussianBlur(b, (0, 0), .6 + 5 * u) * k; o *= 1 - b[..., 3:]; o += b[..., :3]
     tp = at_("s01", "الْحُرُوف") - .6; td = at_("s01", "الْحُرُوف", nth=2) - .7
     def night(o, t):
         bank(o, t, 0, 0.)

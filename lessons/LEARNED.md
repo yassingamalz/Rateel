@@ -214,3 +214,11 @@ The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked:
 - Everything drawn with the scene (glows, answers) must be gone a moment BEFORE the move begins, because the moving view does not draw it: `tr.py` shows it as a jump at the first frame.
 - `recap.closing` uses the label keys `p0`..`p3` and `bk`: a lesson that uses the same key draws the closing's sentence in the middle of the film. `check_gaps.py` found it.
 - A thread along a painted road: measure the middle of the road on the picture (`mid()`), never by eye.
+
+## Entrance of a lesson and names (owner, 2026-12-25, on U1.L1; rules in `STORY-RULES.md` 4)
+- `engine/entry.py` takes the place of `opening.py` in the new lessons (waits for the owner's yes on length and look): sea, island, its small islands, down to the water, into the first place. The lesson gives `arrive(o, t, u)` (its first place, the near things a little closer when u < 1) and `near(o, t, v)` (plants, arches, that pass at the sides).
+- From the view from above to the horizon: what is under us goes out below faster than the new place comes from above, and the soft edge between them closes to nothing at the end; a soft edge that stays 330 px wide until the last frame makes the water change tone in one frame. The island must be out of the frame before the head rises, else its edge is stretched.
+- A painted plant that is cut at the edge of its sheet keeps that edge outside the screen all the time.
+- Words on a map: never over coasts and rivers; the map goes into a calm dark part where the words stand (`calm` in `U1.L1.../story2.py`), town names on the side of plain land.
+- What is said about the whole Qur'an text can be counted on the text of quran.com (one request, 6236 ayat) before it is said.
+- A short sample of one movement, with its sound: `run.py part <name> <from> <to>`, then `tools/clip.py` (it also lists the jumps).
