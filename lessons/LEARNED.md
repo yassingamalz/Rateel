@@ -295,3 +295,4 @@ The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked:
 - A written letter that takes its vowel begins to change about 0.4 s before the sound; if it starts with the sound it is seen late.
 - While the voice only explains an exercise, one short line of text keeps the picture from being empty.
 - **Passage between two places: slower** (owner, 2026-12-25, on U2.L1, for the next videos): the travel of the camera from spring to spring was a little too fast. Give it clearly more time than in U2.L1 (`travel`, `hop` in its `lesson.py`) and leave the room for it in the pauses of the voice.
+- **Cover with the name of the unit** (owner's idea, 2026-12-25): `tools/cover.py scene out "l1" "l2" .80 big "name of the unit"` puts a small ivory line under the title. Ask the painter for a group that «fills 85% of the height»: with a wide low object the island comes out small.

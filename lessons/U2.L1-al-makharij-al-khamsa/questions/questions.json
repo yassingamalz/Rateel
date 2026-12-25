@@ -2,6 +2,100 @@
  "title": "Lezione 9: le tue scelte",
  "rounds": [
   {
+   "id": "r3",
+   "name": "Copertina e uscita",
+   "intro": "Il video è confermato. Adesso scegliamo la copertina, il nome dell'unità e il giorno. Il mio consiglio è già indicato.",
+   "q": [
+    {
+     "id": "scena",
+     "t": "Quale copertina?",
+     "p": [
+      [
+       "cover-a.jpg",
+       "A: la roccia con cinque sorgenti"
+      ],
+      [
+       "cover-b.jpg",
+       "B: la mappa della bocca, con i cinque luoghi accesi"
+      ],
+      [
+       "cover-c.jpg",
+       "C: la brocca con cinque getti d'acqua"
+      ]
+     ],
+     "c": "Stesso stile delle altre: stemma, titolo in oro, isola a destra. Nessuna di queste scene è già stata usata.",
+     "w": "Consiglio la A: è la valle del video, le cinque sorgenti si contano subito, anche in piccolo. La B spiega di più, ma somiglia alla copertina della lezione 7, dove c'è già la testa.",
+     "o": [
+      "A, le cinque sorgenti",
+      "B, la mappa",
+      "C, la brocca",
+      "Nessuna: scrivo che cosa cambiare"
+     ],
+     "r": 0
+    },
+    {
+     "id": "unita",
+     "t": "Mettiamo il nome dell'unità sulla copertina?",
+     "p": [
+      [
+       "cover-a-unit.jpg",
+       "A con l'unità"
+      ],
+      [
+       "cover-b-unit.jpg",
+       "B con l'unità"
+      ],
+      [
+       "cover-c-unit.jpg",
+       "C con l'unità"
+      ]
+     ],
+     "c": "Sotto il titolo c'è una riga piccola: «Unità 2: مخارج الحروف».",
+     "w": "Consiglio di metterlo: chi vede più video insieme capisce che fanno parte dello stesso gruppo. Il titolo resta grande uguale. Sul telefono, in piccolo, questa riga si legge poco.",
+     "o": [
+      "Sì, con il nome dell'unità",
+      "No, come le altre"
+     ],
+     "r": 0
+    },
+    {
+     "id": "sempre",
+     "t": "E nelle altre lezioni?",
+     "p": [],
+     "c": "Se dici sì, la riga dell'unità c'è in tutte le copertine da adesso in poi.",
+     "w": "Le otto copertine già fatte possono restare così. Se vuoi le aggiorno in un altro momento: su YouTube la copertina si può cambiare senza ricaricare il video.",
+     "o": [
+      "Sì, da adesso in poi",
+      "Sì, e aggiorna anche le otto già fatte",
+      "No, solo in questa"
+     ],
+     "r": 0
+    },
+    {
+     "id": "giorno",
+     "t": "Quando deve uscire?",
+     "p": [],
+     "c": "Propongo lunedì 4 gennaio 2027 alle 17:00, ora italiana.",
+     "w": "La 7 esce lunedì 28 e la 8 giovedì 31 alla stessa ora: così il ritmo resta lunedì e giovedì.",
+     "o": [
+      "Lunedì 4 gennaio alle 17:00",
+      "Domenica 3 gennaio alle 17:00",
+      "Un altro giorno: lo scrivo nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "ok3",
+     "t": "Carico su Drive e su YouTube, privato e programmato?",
+     "end": true,
+     "o": [
+      "Sì, carica e programma",
+      "No, prima correggi (scrivi cosa)"
+     ]
+    }
+   ]
+  },
+  {
    "id": "r2",
    "name": "Il video intero",
    "intro": "Guarda prima il video che ti ho mandato in chat (5 minuti e 37). Poi tocca una risposta per ogni domanda. Il mio consiglio è già indicato.",

@@ -38,7 +38,7 @@ Stati: ⬜ da fare · 🖼️ immagini da approvare · 🎬 in lavorazione · �
 | 07 | U1.L2 | أَعْضَاءُ النُّطْقِ | ✅ fatto (5:42) | ✅ 25 dicembre 2026 | [Drive](https://drive.google.com/drive/folders/1IijWiPiOVFjB6HhlcFGPtFPvXLm8RY5Y) |
 | 08 | U1.L3 | كَيْفِيَّةُ حُدُوثِ الصَّوْتِ وَالْحَرْفِ | ✅ fatto (5:35) | ✅ 25 dicembre 2026 | [Drive](https://drive.google.com/drive/folders/1uKYh52YhGfSI43wXnja97YYHlGggy3K4) |
 | | **U2** | **مَخَارِجُ الْحُرُوفِ** | ⬜ ingresso con le isolette |  | |
-| 09 | U2.L1 | الْمَخَارِجُ الْعَامَّةُ الْخَمْسَةُ | ⬜ da fare |  | |
+| 09 | U2.L1 | الْمَخَارِجُ الْعَامَّةُ الْخَمْسَةُ | 👍 confermato, da caricare (5:37) | ✅ 25 dicembre 2026 | |
 | 10 | U2.L2 | مَخْرَجُ الْجَوْفِ | ⬜ da fare |  | |
 | 11 | U2.L3 | مَخَارِجُ الْحَلْقِ | ⬜ da fare |  | |
 | 12 | U2.L4 | مَخَارِجُ اللِّسَانِ | ⬜ da fare |  | |
