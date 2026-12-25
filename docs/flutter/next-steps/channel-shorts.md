@@ -68,7 +68,18 @@ Principle: test the viewer on something they recite every day, close with a ques
 - Never the wrong recitation, never «90% get it wrong». A teacher must confirm: meaning and count of the shaddas (A), tongue (B).
 - Most viewed Shorts looked at: known verse and a doubt on the first frame, 6-40 s. ChatGPT: `chatgpt-storyboard.md`.
 
+## Round 3 answers (2026-12-25, db `answers/r3`)
+Stories A, B, C all yes, made together (then in chat: «procedi con il video della Fatiha», so A goes first); channel = سراج الأحاديث
+as the house, رَتِّلْ its project; a short touch of sound when something lights, never on the Qur'an; same videos on TikTok.
+
+## Story A as video: `docs/design-assets/channel-shorts/fatiha/` (27 s, sent in chat, waiting for the owner)
+`node text.js $LES`, then `LES=<lessons> python fatiha.py film` (about a minute). One picture without cuts: rug island → camera left →
+tablet → back to the rug, so the end joins the beginning. 17 beads (2 4 4 3 4, the five prayers) light while the number is said.
+Words of al-Husary 1:5 timed from quran.com (recitation 6) and seen on the spectrogram. No bed; -15 LUFS. The gate that cleans the pauses must stay
+soft on Orus (it cut the last ه of «مَرَّة» once).
+A teacher must confirm before publishing: «this sign keeps the meaning», and the count of the shaddas for the next Short.
+
 ## Next
-- [ ] Owner's answers of round 3; then one video of story A, clean sound; then the others.
-- [ ] After the yes: upload private and scheduled, related video by hand in Studio, description, banner; the picture by hand.
+- [ ] Owner's yes on A; then B (tongue) and C (at-Tawba) with the same engine; then the answer to «how many shaddas».
+- [ ] After the yes: upload private and scheduled, related video by hand in Studio, description, banner; the picture by hand. TikTok: the owner uploads.
 - [ ] Rights on the recordings of al-Husary: not checked, for the lessons too.
