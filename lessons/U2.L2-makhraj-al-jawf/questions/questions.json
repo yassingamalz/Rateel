@@ -1,0 +1,188 @@
+{
+ "title": "Lezione 10: le tue scelte",
+ "rounds": [
+  {
+   "id": "r1",
+   "name": "Storia, luogo e movimento",
+   "intro": "Guarda prima i due video che ti ho mandato in chat: l'ingresso (32 secondi) e la prova della bocca (18 secondi). Poi tocca una risposta per ogni domanda. Il mio consiglio è già indicato.",
+   "q": [
+    {
+     "id": "storia",
+     "t": "Il canale con la pietra: si capisce l'idea?",
+     "p": [
+      [
+       "story/2-canale-alif.jpg",
+       "ا: la pietra sta giù, la strada è tutta aperta"
+      ],
+      [
+       "story/3-canale-ya.jpg",
+       "ي: la pietra si alza al centro"
+      ],
+      [
+       "story/4-canale-waw.jpg",
+       "و: la pietra si alza in fondo, e all'uscita due pietre si avvicinano"
+      ]
+     ],
+     "c": "L'acqua è il suono, la pietra è la lingua, le due pietre a sinistra sono le labbra. La stessa acqua cambia forma e non si ferma mai.",
+     "w": "È l'idea della lezione: una strada sola, tre forme. La voce dice subito che l'acqua è il suono e la pietra è la lingua.",
+     "o": [
+      "Sì, mi piace",
+      "Da cambiare (scrivi cosa)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "accanto",
+     "t": "Va bene il piccolo canale accanto alla testa?",
+     "p": [
+      [
+       "story/5-testa-ya.jpg",
+       "إِي: la lingua e la pietra si alzano nello stesso punto"
+      ],
+      [
+       "story/4b-testa-waw.jpg",
+       "أُو: la parte in fondo della lingua, e le labbra"
+      ]
+     ],
+     "c": "Mentre la bocca si muove, il canale piccolo fa lo stesso movimento.",
+     "w": "Si vede subito quale parte della pietra è quale parte della lingua.",
+     "o": [
+      "Sì, tienilo",
+      "No, solo la testa",
+      "Da cambiare (scrivi cosa)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "largo",
+     "t": "La differenza tra strada larga e stretta è chiara?",
+     "p": [
+      [
+       "story/6-largo-stretto.jpg",
+       "A destra il madd, a sinistra senza madd"
+      ],
+      [
+       "story/tavola-bocca.jpg",
+       "Le stesse posizioni nella bocca"
+      ]
+     ],
+     "c": "Senza madd la pietra sale di più e l'acqua corre più veloce, ma passa sempre.",
+     "w": "Il libro dice solo «più stretto» e «meno stretto»: i millimetri li ho scelti io, abbastanza grandi da vedersi. Nessun insegnante ha ancora visto queste posizioni.",
+     "o": [
+      "Sì, è chiara",
+      "La differenza è ancora poca",
+      "La differenza è troppa"
+     ],
+     "r": 0
+    },
+    {
+     "id": "luogo",
+     "t": "Ti piace la valle di sera?",
+     "p": [
+      [
+       "story/1-valle.jpg",
+       "La stessa valle della lezione 9, al tramonto"
+      ],
+      [
+       "story/7-husary.jpg",
+       "al-Husary sotto la pergola, con le prime stelle"
+      ],
+      [
+       "story/8-quiz.jpg",
+       "La vasca delle domande"
+      ]
+     ],
+     "c": "Nella lezione 9 era l'alba e diventava giorno. Qui è il tramonto e arrivano le stelle.",
+     "w": "Il luogo continua, ma non sembra lo stesso video. Le parole in alto restano sempre sul cielo scuro.",
+     "o": [
+      "Sì",
+      "Da cambiare (scrivi cosa)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "camera",
+     "t": "La camera va abbastanza piano?",
+     "p": [],
+     "c": "Guarda la discesa dalla valle al canale nel primo video: dura 3 secondi e mezzo. Nella lezione 9 erano 2 secondi.",
+     "w": "Le pause della voce saranno più lunghe, per lasciare il tempo a questi passaggi.",
+     "o": [
+      "Sì, così va bene",
+      "Ancora più piano",
+      "Un po' più veloce"
+     ],
+     "r": 0
+    },
+    {
+     "id": "bocca",
+     "t": "Il movimento della bocca va bene?",
+     "p": [],
+     "c": "È il secondo video: آ، إِي، أُو, poi وَ e يَ. Il naso resta spento e la bocca si muove insieme alla voce.",
+     "w": "È il movimento che userò in tutto il video.",
+     "o": [
+      "Sì",
+      "Troppo veloce",
+      "Da cambiare (scrivi cosa)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "alif",
+     "t": "Usiamo la fonte per «l'alif è sempre sakin»?",
+     "p": [],
+     "c": "La voce dice che Ibn al-Jazari lo ha scritto, nel libro «Tamhid».",
+     "w": "L'ho letto in una copia sul web, non nel libro stampato. Non scrive un «perché», quindi la voce non lo dice.",
+     "o": [
+      "Sì, con il nome di Ibn al-Jazari",
+      "Sì, ma senza il nome",
+      "No, togli questa frase"
+     ],
+     "r": 0
+    },
+    {
+     "id": "quiz",
+     "t": "Vanno bene i due quiz?",
+     "p": [
+      [
+       "story/8-quiz.jpg",
+       "Il secondo quiz"
+      ]
+     ],
+     "c": "Primo: in «دِينِ», quale parte della lingua si alza? Secondo: in quale parola la و è di madd: خَوْفٌ، وَلَدٌ، سُوقٌ?",
+     "w": "Sono parole nuove, mai chieste prima, e arrivano lontano dalla loro spiegazione.",
+     "o": [
+      "Sì",
+      "Da cambiare (scrivi cosa)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "prova",
+     "t": "Alla fine prova chi guarda: va bene?",
+     "p": [
+      [
+       "story/9-tocca-a-te.jpg",
+       "Una bocca senza voce: chi guarda dice la lettera"
+      ]
+     ],
+     "c": "La bocca si mette in posizione, c'è una pausa, poi si sente la risposta.",
+     "w": "Nella lezione 9 si indicava il luogo. Qui si riconosce la forma e si parla.",
+     "o": [
+      "Sì",
+      "Da cambiare (scrivi cosa)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "ok1",
+     "t": "Posso fare il video intero?",
+     "end": true,
+     "o": [
+      "Sì, fai il video",
+      "No, prima correggi (scrivi cosa)"
+     ]
+    }
+   ]
+  }
+ ]
+}

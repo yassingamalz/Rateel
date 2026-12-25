@@ -37,3 +37,11 @@ Source: the book, chapter 6 pp. 94-96, 103-105, 120; chapter 5 pp. 86-91; chapte
 
 ## Difficult words explained by the voice
 أَقْصَى اللِّسَانِ · مِنْ جِنْسِهَا · مَخْرَجٌ مُحَقَّقٌ · مَخْرَجٌ مُقَدَّرٌ · ابن الجزري (who he is).
+
+## Places and pictures (2026-12-25, waiting for the owner's answers, round r1)
+- Painted with ChatGPT: `tools/u2l2bg.list` (sky, bank, hollow, arbour, basin), `tools/u2l2.list` (covered channel = roof and bed, stone, two lips, trays). First channel (one wall only) and first sky (no evening in it) were painted again: the way needs a roof, because the way of the voice has the palate over it.
+- `scenes.py`: `duct(o, t, shape)` draws the channel; `SHAPES` = alif, yaa, waa, yal, wawl; two shapes mix with `mixs`. The same water passes everywhere, so it runs faster where the way is narrow. Never closed.
+- `lesson.py` holds only the entrance, the name and the three shapes for now; `ingresso.py` joins them with the sounds (`out/ingresso.mp4`, 32.5 s). `art.py` makes the real frames in `story/`.
+- Camera from the valley to the channel `DV = 3.4` s (U2.L1: 2.2).
+- Page of the questions: https://claude.ai/artifact/9uyAw5kvKCtmohhtRg2eje (slug 482e66ee-dab3-4bd5-8924-fde873ee7d35), answers in `answers/r1`.
+- Text of the voice read again by ChatGPT; taken: water = sound and stone = tongue said at once; «لَا يَعْتَمِدُ» in place of «لَا يَلْمِسُ» (as Ibn al-Jazari writes); «سَكَنَتَا وَقَبْلَهُمَا فَتْحَةْ». To say in the film: small front lips are not needed, the head shows them.
