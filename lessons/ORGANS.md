@@ -1,0 +1,35 @@
+# The organs of speech: how they must look and move
+Owner, 2026-12-25: the organs (الأعضاء) are animated **in a natural and fully correct way**, because the movement is the explanation. For U1.L2, U1.L3, units 2 to 7 and every lesson that shows a mouth. The movement table was written by Claude from the book (`curriculum/sources/05`, `06`, `07`, `12`) and from general phonetics: what is not in the book is marked (g) and is checked with a source before it is used; the source goes in the `NOTES.md` of the lesson.
+
+## One head for the whole course
+- One side section, always looking the same way as `engine/profile.py` (left), with the same colours for the same organ in every lesson. `profile.py` has only the closed mouth of the noon: start from its anatomy, compare it with the figures described in the book, then have the parts painted.
+- Painted in **separate pieces, from one sheet with the same outline and scale**: head, upper jaw with teeth and hard palate, soft palate with uvula, tongue, lower jaw with teeth, two lips, epiglottis, back wall of the throat, vocal folds. Behind every piece that moves the picture is painted too, so that no hole opens.
+- What the side section cannot show has its own view: **vocal folds from above**, **teeth from the front and the whole arch from below or above**, **edge of the tongue from above**. The eye is taken from one view to the other by a camera move or a light on the same organ, never by a cut without explanation.
+- The section is an open drawing, not a person: no eyes, nothing that disgusts (no blood, no wet flesh).
+
+## What moves, and what never moves
+| Organ | Movement |
+|---|---|
+| Upper teeth, gum, hard palate, back of the head | **Never move** (g) |
+| Lower jaw | Turns round its joint in front of the ear, it does not slide down like a drawer; lower teeth, lower lip and tongue go with it (g) |
+| Tongue | One soft muscle that keeps its volume: when a part rises another goes down or forward. It bends, it is never stretched like rubber, never cut, never passes through teeth or palate; the root stays attached (g) |
+| Lips | They close on each other (م), round and come forward (و), open (ا); corners and skin around follow (g) |
+| Soft palate and uvula | **Up**, against the back wall, when the sound goes out of the mouth; **down** when it goes through the nose (م، ن، الغنة) and in quiet breathing through the nose (g) |
+| Epiglottis | Follows the root of the tongue. It closes on the windpipe only in swallowing: never flapping while one speaks (g) |
+| Vocal folds | Open like a V when one breathes; close together and **trembling** for the voice. Really over a hundred times a second: shown in slow motion, and the voice or a small word says so (g) |
+| Air and voice | They start from below, pass the folds, go up the throat and leave by the mouth, by the nose, or both, according to the soft palate. Never through a closed place, never backwards |
+
+Vowels and madd (book, ch. 05 p. 87-91): sakin = the two parts meet; with a vowel = they part. ا mouth open, tongue at rest · و lips round, back of the tongue up · ي lower jaw down a little, middle of the tongue up.
+
+## Natural
+- Nothing starts or stops at once; the parts do not move all together: the jaw starts, tongue and lips follow by a few frames, they settle softly. At rest there is a very slow breath, never a frozen picture and never a dance.
+- **Movement and voice at the same instant**: the parts touch on the frame where the letter is heard (word times of the recorded voice). If a letter is only named, the mouth shows the letter, not its name.
+- An organ moves only when it is explained or when the sound asks for it. While one is explained, the others are quieter, not gone.
+- Real proportions: the tongue fills most of the closed mouth; the uvula hangs from the soft palate; the folds are at the height of the Adam's apple.
+
+## Checks, before the owner sees anything
+1. **Still sheet**: rest, breath, ا و ي, م, ن, each beside the text of the book: which parts touch, where the soft palate is, where the sound goes out.
+2. **Movement test** of a few seconds, alone, before the whole video: rest → ا → م → ن → rest, looked at frame by frame (no hole, no part through another, no jump, the still parts still to the pixel).
+3. Names on the right organ: every line ends **on** the organ, not near it.
+4. Compare with real films of the mouth in motion (real-time MRI of speech, university sites): **only to look**, never copied into the repository or the video; write in `NOTES.md` which one.
+5. Whatever is not sure is told to the owner, not decided alone. Best of all: a teacher of tajwid sees the still sheet.
