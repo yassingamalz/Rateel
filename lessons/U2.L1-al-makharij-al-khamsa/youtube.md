@@ -1,5 +1,5 @@
 # U2.L1: YouTube sheet
-Cover: three scenes, each with and without the name of the unit (`cover-a.jpg` spring, `cover-b.jpg` map, `cover-c.jpg` jug; `-unit` = with the name); `cover.jpg` = the one the owner chooses. Video confirmed by the owner on 2026-12-25. Times from the final video (5:37). Copy the blocks as they are.
+Cover: `cover.jpg` = A with the name of the unit (`cover-a-unit.jpg`, rock with five springs), chosen by the owner on 2026-12-25; B (map) and C (jug) = the alternatives. Video confirmed by the owner on 2026-12-25. Times from the final video (5:37). Copy the blocks as they are.
 
 ## Title
 ```
