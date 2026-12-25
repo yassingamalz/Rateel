@@ -2,6 +2,75 @@
  "title": "Lezione 4: le tue scelte",
  "rounds": [
   {
+   "id": "video",
+   "name": "Il video intero",
+   "intro": "Il video è nella chat (4 minuti e 47 secondi). Guardalo una volta tutto, con l'audio, poi rispondi qui. Le risposte si salvano da sole. Tocca una foto per vederla grande.",
+   "q": [
+    {
+     "id": "sound",
+     "t": "La voce si sente sempre bene sopra i sottofondi?",
+     "c": "Ogni luogo ha il suo suono: fuori vento ed erba, nel cortile i grilli, nel padiglione solo un po' d'aria, nel giardino uccelli lontani, poi il mare, e all'alba mare e uccelli.",
+     "w": "Ho misurato la distanza fra voce e sottofondo in tutta la lezione, ma l'orecchio che decide è il tuo.",
+     "o": [
+      "Sì, voce chiara e suoni giusti",
+      "I sottofondi sono ancora troppo forti",
+      "I sottofondi sono troppo deboli"
+     ],
+     "r": 0
+    },
+    {
+     "id": "husary",
+     "t": "La recitazione di al-Husary è tagliata bene?",
+     "p": [
+      [
+       "stills/025.00.jpg",
+       "Al secondo 0:22: l'isti'adha"
+      ],
+      [
+       "stills/121.00.jpg",
+       "Da 2:02: isti'adha, basmala e Al-Fatiha, una dopo l'altra"
+      ]
+     ],
+     "c": "Ci sono cinque ascolti: 0:22, 0:39 e tre di fila da 2:02. Ascolta l'inizio e la fine di ognuno.",
+     "o": [
+      "Sì, inizio e fine sono giusti",
+      "Qualcosa è tagliato male (scrivi il minuto nella nota)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "bridges",
+     "t": "I quattro modi si capiscono con i ponti?",
+     "p": [
+      [
+       "stills/207.50.jpg",
+       "La mim prende la kasra quando si unisce"
+      ],
+      [
+       "stills/219.60.jpg",
+       "L'alif di ٱقۡرَأۡ che cade"
+      ]
+     ],
+     "c": "Ponte alzato = قطع, ponte abbassato = وصل. La parte va da 1:28 a 3:40.",
+     "o": [
+      "Sì, si capiscono",
+      "Qualcosa non è chiaro (scrivi il minuto nella nota)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "go",
+     "end": true,
+     "t": "Il video è confermato? Poi preparo tre idee di copertina e il testo per YouTube.",
+     "o": [
+      "Sì, vai con le copertine",
+      "No, prima cambia quello che ho scritto"
+     ],
+     "r": 0
+    }
+   ]
+  },
+  {
    "id": "newvoice",
    "name": "Voce nuova e disegni veri",
    "intro": "La storia è confermata, grazie. Qui ci sono due cose: la lezione 4 intera con la voce nuova (circa 3 minuti, senza la recitazione) e i disegni veri, arrivati oggi. Le risposte si salvano da sole. Tocca una foto per vederla grande.",
