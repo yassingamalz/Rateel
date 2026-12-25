@@ -2,6 +2,114 @@
  "title": "Lezione 6: le tue scelte",
  "rounds": [
   {
+   "id": "video",
+   "name": "Il video intero",
+   "intro": "Il video è nella chat (4 minuti e 59 secondi). Guardalo una volta tutto, con l'audio, poi rispondi qui. Le risposte si salvano da sole. Tocca una foto per vederla grande.",
+   "q": [
+    {
+     "id": "why",
+     "t": "La frase sul perché di 29 e 28 va bene?",
+     "p": [
+      [
+       "questions/pic/v-numeri.jpg",
+       "Al secondo 0:27: hamza e alif sotto i due numeri"
+      ]
+     ],
+     "c": "Hai scelto di aggiungerla. La voce dice: «فَالْهَمْزَةُ وَالأَلِفُ حَرْفَانِ فِي النُّطْقْ، وَحَرْفٌ وَاحِدٌ فِي الْكِتَابَةْ». Cioè: hamza e alif sono due lettere quando si parla e una sola quando si scrive.",
+     "w": "È l'unica frase del video che non viene dal capitolo.",
+     "o": [
+      "Sì, va bene",
+      "Da cambiare: scrivo la frase nella nota",
+      "Meglio toglierla"
+     ],
+     "r": 0
+    },
+    {
+     "id": "voice",
+     "t": "La voce si sente sempre bene sopra i sottofondi?",
+     "c": "Ogni luogo ha il suo suono: acqua al fiume, grilli nella bottega, quasi silenzio sul foglio e da al-Husary, acqua alla vasca, notte sulla strada, uccelli all'alba.",
+     "w": "Ho misurato la distanza fra voce e sottofondo in tutta la lezione, ma l'orecchio che decide è il tuo.",
+     "o": [
+      "Sì, voce chiara e suoni giusti",
+      "I sottofondi sono troppo forti",
+      "I sottofondi sono troppo deboli"
+     ],
+     "r": 0
+    },
+    {
+     "id": "abjadvoice",
+     "t": "Le parole dell'abjad sono pronunciate bene?",
+     "p": [
+      [
+       "questions/pic/v-strada.jpg",
+       "Da 2:49 a 3:01: Oriente sopra, Occidente sotto"
+      ]
+     ],
+     "c": "Ascolta con attenzione da 2:38 a 3:01, soprattutto «سَعْفَصْ» con la sin (Oriente) e «صَعْفَضْ» con la sad (Occidente).",
+     "w": "Alla prima registrazione la voce diceva «صعفص», quindi sbagliava. Ho rifatto quel pezzo e l'ho misurato. Restano da giudicare a orecchio «ضَظَغْ» e «ظَغَشْ»: il programma che trascrive non distingue bene la dad dalla dha.",
+     "o": [
+      "Sì, sono giuste",
+      "Una parola è sbagliata: la scrivo nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "husary",
+     "t": "La recitazione di al-Husary è tagliata bene?",
+     "p": [
+      [
+       "questions/pic/v-nas.jpg",
+       "A 2:01: an-Nas 1, con hamza, بّ, نّ e alif accese"
+      ],
+      [
+       "questions/pic/v-ikhlas.jpg",
+       "A 3:46 si ascolta al-Ikhlas 1, qui la risposta"
+      ]
+     ],
+     "c": "Ci sono due ascolti: 2:01 e 3:46. Ascolta l'inizio e la fine di tutti e due.",
+     "o": [
+      "Sì, inizio e fine sono giusti",
+      "Qualcosa è tagliato male (scrivi il minuto nella nota)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "clear",
+     "t": "La lezione si capisce, anche senza audio?",
+     "p": [
+      [
+       "questions/pic/v-punti.jpg",
+       "0:43: la goccia mette i punti"
+      ],
+      [
+       "questions/pic/v-alif.jpg",
+       "1:14: solo l'alif in oro"
+      ],
+      [
+       "questions/pic/v-stati.jpg",
+       "1:33: acqua ferma e acqua che si muove"
+      ]
+     ],
+     "c": "Prova a guardare una parte senza audio, per esempio da 0:33 a 1:45.",
+     "o": [
+      "Sì, si capisce",
+      "Qualcosa non è chiaro (scrivi il minuto nella nota)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "go",
+     "end": true,
+     "t": "Il video è confermato? Poi preparo tre copertine e il testo per YouTube.",
+     "o": [
+      "Sì, vai con le copertine",
+      "No, prima cambia quello che ho scritto"
+     ],
+     "r": 0
+    }
+   ]
+  },
+  {
    "id": "story",
    "name": "Storia e luoghi",
    "intro": "Tutti i luoghi e gli oggetti qui sotto sono dipinti da ChatGPT per questa lezione. Il codice ha messo solo scritte, luci, linee, luna e stelle; lo shaykh è quello di sempre. Tocca una risposta per ogni domanda: si salva da sola. Tocca una foto per vederla grande.",

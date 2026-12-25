@@ -59,12 +59,12 @@ def setup(E):
     def GO(t, T, d, html, size, x, y, col=None, gone=0.):
         """a title that goes away when the camera leaves at T"""
         M.append((t, d, pl(Ride(tx(html, size, x, y, GOLD if col is None else col), k=lambda t: 1 - ez((t - T + .15) / .5)))))
-    def BORN(t, html, size, x, y, d=1.2):
+    def BORN(t, html, size, x, y, d=1.2, gone=1e9, dy=lambda t: 0.):
         """a title born from three sparks where it will stand, when the camera has arrived"""
-        p = pl(L.stars([(x + i * 120, y, 8) for i in (1, 0, -1)])); M.append((t, d, pl(tx(html, size, x, y, GOLD)), types.SimpleNamespace(snap=lambda t: p.draw(t), rel=lambda t: p.rel)))
+        p = pl(L.stars([(x + i * 120, y, 8) for i in (1, 0, -1)])); M.append((t, d, pl(Ride(tx(html, size, x, y, GOLD), dy, lambda t: 1 - ez((t - gone + .15) / .5))), types.SimpleNamespace(snap=lambda t: p.draw(t), rel=lambda t: p.rel)))
     M.append((0, 0, pl(L.moon(960, 250, 100)))); HD(at_("s01", "الْحُرُوف", nth=2) - .4, "الْحُرُوفُ الْعَرَبِيَّةُ", 180, 930, 270); GO(S["s02"] + .1, T1, 1., "الْحُرُوفُ الْعَرَبِيَّةُ", 96, 930, 100, CREAM)
-    BORN(T1 + D1 - 1.0, "نَصْرُ بْنُ عَاصِمٍ اللَّيْثِيُّ", 72, 1198, 80, 1.1); HD(T3 + .15, "نَصْرُ بْنُ عَاصِمٍ اللَّيْثِيُّ", 120, 960, 840, GOLD, 2.1); M.append((T4 + .2, 1.9, pl(Ride(tx("الْحُرُوفُ الْهِجَائِيَّةُ", 72, 1198, 80, GOLD), lambda t: -1080 * ez((t - T5) / D5))))); spk = pl(L.stars([(x, 168, 8) for x in (1080, 960, 840)])); M.append((T5 + D5 - .3, 1.2, pl(tx("أَلِفَانِ مُخْتَلِفَتَانِ", 92, 960, 168, CREAM)), types.SimpleNamespace(snap=lambda t: spk.draw(t), rel=lambda t: spk.rel))); HD(S["s06"] + .1, "الأَلِفُ الْمَدِّيَّةُ", 100, 960, 168, GOLD, 1.)
-    HD(T8 + .7, "حَالَاتُ الْحَرْفِ", 104, 960, 112, GOLD, 2.6); HD(S["s09"] + .1, "الْحَرْفُ الْمُشَدَّدُ", 104, 960, 112, GOLD, 1.1); HD(T10 + .5, "سُورَةُ النَّاسِ", 92, 600, 118, GOLD, 2.2); GO(S["q1"] + .3, T12, 1.3, SAW(Q1["question"]), 72, 600, 128)
+    BORN(T1 + D1 - 1.0, "نَصْرُ بْنُ عَاصِمٍ اللَّيْثِيُّ", 72, 1198, 80, 1.1, T3); BORN(T3 + 1.2, "نَصْرُ بْنُ عَاصِمٍ اللَّيْثِيُّ", 120, 960, 840, 1.2, T4); BORN(T4 + 1.5, "الْحُرُوفُ الْهِجَائِيَّةُ", 72, 1198, 80, 1.2, 1e9, lambda t: -1080 * ez((t - T5) / D5)); spk = pl(L.stars([(x, 168, 8) for x in (1080, 960, 840)])); M.append((T5 + D5 - .3, 1.2, pl(tx("أَلِفَانِ مُخْتَلِفَتَانِ", 92, 960, 168, CREAM)), types.SimpleNamespace(snap=lambda t: spk.draw(t), rel=lambda t: spk.rel))); HD(S["s06"] + .1, "الأَلِفُ الْمَدِّيَّةُ", 100, 960, 168, GOLD, 1.)
+    HD(T8 + .7, "حَالَاتُ الْحَرْفِ", 104, 960, 112, GOLD, 2.6); GO(S["s09"] + .1, T10, 1.1, "الْحَرْفُ الْمُشَدَّدُ", 104, 960, 112); BORN(T10 + D10 - .7, "سُورَةُ النَّاسِ", 92, 600, 118); GO(S["q1"] + .3, T12, 1.3, SAW(Q1["question"]), 72, 600, 128)
     BORN(T12 + D12 - .9, "الْحُرُوفُ الأَبْجَدِيَّةُ", 110, 960, 140); GO(TF + .1, TQ, 2.3, "الْحُرُوفُ الأَبْجَدِيَّةُ", 92, 1480, 150); BORN(TQ + DQ - .9, SAW(Q2["question"]), 72, 600, 128); HD(S["q3"] + .2, SAW(Q3["question"]), 72, 600, 128, GOLD, 1.4); HD(n0["q3x"] - .9, "قُلۡ هُوَ ٱللَّهُ أَحَدٌ", 96, 600, 122, CREAM, 1.1)
     HD(T15 + .4, "مُرَاجَعَةُ الدَّرْسِ", 130, 960, 250, GOLD, 2.7)
     w1, w2 = "قُلۡ أَعُوذُ".split(), "بِرَبِّ ٱلنَّاسِ".split(); va = L.verse(w1, 165, 600, 332, r1, NAS[1], [(.44, .96), (.97, 2.49)], [("<w><i>قُلۡ</i></w> <w>أَ<i>عُوذُ</i></w>", .97, 1.40)], until=S["q1"] + .1)
@@ -245,7 +245,7 @@ def setup(E):
         for i, x in enumerate(MXS): W_(f"m{i}", x, 480, mt[i], z, GOLD if i else CREAM, .6); W_(f"l{i}", x, 716, mt[i] + .1, z, CREAM, .8, .92)
         W_("mut", 790, 290, tm, z, GOLD); u = cl((t - tm - .3) / .9); g = win(t, tm + .2, z, .4, .4); w = 370 * u; g > .01 and w > 2 and cv2.line(fg, (int(790 - w), 350), (int(790 + w), 350), tuple(float(v) * g for v in GOLD) + (g,), 5, cv2.LINE_AA)
         z = T10 - .2; e = ez((t - t2) / .9) * (1 - ez((t - tj) / .8)); two = e > .02 or t2 < t < tj + .8
-        if at_("s09", "الْمُشَدَّد") - .2 < t < t2 + .5: say(fg, "bb", 960, 470, win(t, at_("s09", "الْمُشَدَّد") - .2, t2, .4, .4), GOLD)
+        if at_("s09", "الْمُشَدَّد") - .2 < t < t2 + .5: say(fg, "bb", 960, 470, win(t, at_("s09", "الْمُشَدَّد") - .2, t2, .4, .15), GOLD)
         if t2 < t < tj + 1.: k = win(t, t2, tj + .45, .35, .35); s = 260 * e; say(fg, "b0", 960 + s, 470, k, CREAM); say(fg, "b1", 960 - s, 470, k, GOLD)
         t > tj + .4 and say(fg, "bb", 960, 470, win(t, tj + .45, z, .4, .4), GOLD); W_("l0", 1220, 716, ta, tj - .1); W_("mut", 700, 716, tb, tj - .1, GOLD)
         for i, (k, _, y, w) in enumerate(PRE): q = at_("s10", w) - .05; q - .1 < t < r1 and say(fg, k, 600, y, win(t, q, (at_("s10", PRE[i + 1][3]) - .25) if i < 3 else end("s10") + .5, .3, .3), MINT)
@@ -263,8 +263,8 @@ def setup(E):
     L.over.append(over); [L.answers(st, AN[st]) for st in AN]
     # ---- 11. the sounds of things, softly; every place its own surroundings
     sf = lambda q, n, v, tr=None: L.AU.append((q, f"audio/sfx/{n}.wav", str(v), tr))
-    [sf(q + .2, "air", v) for q, v in ((T1, .5), (T5, .4), (T8, .4), (T10, .35), (T12, .5), (TF, .3), (TQ, .45), (T15, .45))]; sf(tp + .3, "leaves", .30); [sf(q + .5, "drop", .28) for q in (td, at_("s01", "فَكَم") - .3)]; [(sf(q + .3, "drop", .30), sf(q, "quill", .16, (0, .5))) for q in DOT]
-    [sf(T4 + 1.9 + .5 * i, "stone", .07) for i in range(5)]; sf(T5 + 1.6, "page", .34); sf(t6("سَاكِنَة") - .3, "quill", .30, (0, .9)); [sf(q, "drop", .24) for q in (*mt[1:], tb)]; sf(tj + .45, "drop", .34); [sf(q - .05, "flame", .20) for q in (*TC, *TE, *TW_)]; [sf(TF + .3 + .5 * i, f"step{i % 4 + 1}", .14) for i in range(4)]
+    [sf(q + .2, "air", v) for q, v in ((T1, .5), (T5, .4), (T8, .4), (T10, .35), (T12, .5), (TF, .18), (TQ, .45), (T15, .45))]; sf(tp + .3, "leaves", .30); [sf(q + .5, "drop", .28) for q in (td, at_("s01", "فَكَم") - .3)]; [(sf(q + .3, "drop", .30), sf(q, "quill", .16, (0, .5))) for q in DOT]
+    [sf(T4 + 1.9 + .5 * i, "stone", .07) for i in range(5)]; sf(T5 + 1.6, "page", .34); sf(t6("سَاكِنَة") - .3, "quill", .30, (0, .9)); [sf(q, "drop", .24) for q in (*mt[1:], tb)]; sf(tj + .45, "drop", .34); [sf(q - .05, "flame", .20) for q in (*TC, *TE, *TW_)]; [sf(TF + .3 + .5 * i, f"step{i % 4 + 1}", .10) for i in range(4)]
     def bed(f, v, a, b, fr=0., ln=45.):
         while a < b - .5: d = min(ln - fr - 1., b - a); L.AU.append((a, f"audio/{f}.wav", str(v), (fr, min(fr + d + .12, ln)))); a += d
     bed("water", .65, D - .3, T1 + 1.7); bed("night", .75, T1 + 1.5, T5 + 1.6, 5.); bed("wind", .16, T5 + 1.4, T8 + 1.7, 6.); bed("water", .34, T8 + 1.5, T10 + 1.5, 9.); bed("night", .35, T8 + 1.5, T10 + 1.5, 20.); bed("wind", .13, T10 + 1.4, T12 + 2.2, 3.)
