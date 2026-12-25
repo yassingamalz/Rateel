@@ -169,3 +169,7 @@ The owner approved the story on 2026-12-23. The owner's answers, passed on by th
 ## 2026-12-24: map of the islands and sounds of things, ready in the code, not rendered
 - `opening(L, E, 5, d=3.7, moon=(960, 330))`: called after `L.world = V` (it lies over this valley), the voice starts at 4.2 s. The lesson becomes 266.2 s; everything after the start moves by 2.6 s, so the whole video has to be rendered again, together with the owner's corrections.
 - Real water drops (`sfx/drop`) in place of my made one (`audio/drop.wav`, taken out); `sfx/stone` when each stone comes (s11); `sfx/page` when the light reaches the Mushaf (s07, s13). All .2-.6, no bell added.
+
+## 2026-12-25: paused; voice to be made again later
+- Paused since 2026-12-24 (owner, through the coordinator): lessons go one by one, with new painted assets confirmed first. No render.
+- Reported by the session of U0.L4, at the owner's request: the voice of all the lessons becomes Orus on `gemini-3.8-flash-tts`, style in its own field (`LEARNED.md` section 3, `tts_whole.py`, commit 3ff18b45 on `claude/exciting-volta-84src1`, not yet in `lessons`). This lesson is recorded again **only after the owner's yes to U0.L4**; then `align.json`, movements and checks again. The 4:24 video has the old voice (2.5 pro).
