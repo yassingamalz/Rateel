@@ -18,7 +18,7 @@ U1.L2 (N. 07) **programmato**: privato su YouTube, diventa pubblico da solo lune
 
 U1.L3 (N. 08) **programmato**: privato su YouTube, diventa pubblico da solo giovedì 31 dicembre 2026 alle 17:00 (ora italiana): https://youtu.be/FCGZ_EKQ8aA. Copertina B e giorno confermati dal proprietario il 25 dicembre 2026. Dopo l'uscita: primo commento con `youtube.py comment U1.L3-huduth-as-sawt`, da fissare a mano.
 
-U2.L1 (N. 09): su Drive, **non ancora su YouTube**. Copertina A confermata dal proprietario il 25 dicembre 2026; manca il suo ok su giorno e ora (proposta: lunedì 4 gennaio 2027, 17:00 ora italiana = 16:00 UTC).
+U2.L1 (N. 09) **programmato**: privato su YouTube, diventa pubblico da solo lunedì 4 gennaio 2027 alle 17:00 (ora italiana): https://youtu.be/xgOt3RjwW1k. Copertina A con il nome dell'unità, giorno e ora confermati dal proprietario il 25 dicembre 2026. Dopo l'uscita: primo commento con `youtube.py comment U2.L1-al-makharij-al-khamsa`, da fissare a mano.
 
 Ordine di lavoro: lezioni 01-05, poi l'unità 5 (26-37), poi 06 e tutte le altre. Su YouTube la playlist segue sempre la colonna N. Canale: [سراج الأحاديث](https://www.youtube.com/@siraajalahadith).
 

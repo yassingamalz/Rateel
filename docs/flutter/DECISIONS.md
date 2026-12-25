@@ -763,4 +763,4 @@ Newest entries at the bottom. Status: ✅ decided by the owner · 🟡 proposed,
 | 2026-12-25 | **U2.L1: story, small islands, five doves, movement test**: accepted; no answer was saved on the questions page, so the advised answers were followed. Whole video (5:37) made and sent for the second stop | ✅ (owner: «Procedi»; whole video: «Confermato») |
 | 2026-12-25 | **Lesson videos: the camera goes slower from one place to the next** (in U2.L1 the passage between the springs was a little too fast; that video stays as it is, the rule is for the next ones) | ✅ (owner) |
 | 2026-12-25 | **Covers: name of the unit on the cover**, to be tried on U2.L1 beside the usual ones | 🟡 (owner is thinking about it) |
-| 2026-12-25 | **U2.L1, cover A** (rock with five springs), used with the name of the unit under the title | ✅ cover A (owner: «Numero A») · 🟡 name of the unit on the next covers; day and hour of release |
+| 2026-12-25 | **U2.L1, cover A** (rock with five springs), used with the name of the unit under the title | ✅ cover A (owner: «Numero A») · ✅ release Mon 2027-01-04, 17:00 Italian time (owner: «Okay») · 🟡 name of the unit on the next covers |

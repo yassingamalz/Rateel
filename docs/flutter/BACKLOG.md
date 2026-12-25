@@ -508,5 +508,7 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] YouTube, U0.L5: the owner pins the first comment by hand.
 - [x] **Scheduling on YouTube** (owner, 2026-12-25): from N. 07 on; `youtube.py schedule` made and used the same day.
 - [ ] YouTube: the owner chooses the rhythm (days and hour); N. 07 is on Monday 2026-12-28 17:00 Italian time, chosen by the session.
+- [ ] YouTube, U2.L1: after 2027-01-04 17:00 (Italian time) write the first comment (`youtube.py comment U2.L1-al-makharij-al-khamsa`); the owner pins it by hand.
+- [ ] U2.L1, positions of the mouth for ع, ق and the quick letters of the recitation: to be seen by a teacher of tajwid, better before 2027-01-04.
 - [ ] YouTube, U1.L2: after 2026-12-28 17:00 write the first comment (`youtube.py comment U1.L2-ada-an-nutq`); the owner pins it by hand.
 - [ ] **U1.L2, doubts for a teacher of tajwid** (`lessons/U1.L2-ada-an-nutq/NOTES.md`): the still sheet of the mouth, the three parts of الحافة.
