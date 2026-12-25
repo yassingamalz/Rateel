@@ -87,11 +87,11 @@ def setup(E):
             if 0 < u < 1: r = 60 + R * u; I.ring(o, x, y, r, r * .62, GOLD, .50 * (1 - u) ** 1.5 * k, 3)
     def start(o, t, z=1.):
         court(o, t, (z, 960, 540 + 160 * min(1., z - 1))); f = at(*cam(z, 960, 540 + 160 * min(1., z - 1))); x, y = f(BX, FLOOR); s = .012 * math.exp(-2.2 * max(0., t - hit1)) * math.sin(38 * (t - hit1)) * (t > hit1)
-        bowl(o, x, y, BW * z * (1 + s)); g = ez((t - mal + .3) / 1.1); g > .003 and strike(o, t, [hit1], BX + BW * .42, RIM + 8, 900, gone=g); ripple(o, BX, RIM + 90, t, hit1); u = t - hit1; 0 < u < 1 and I.glow(o, BX + BW * .42, RIM + 8, 170, GOLD, .5 * (1 - u))
+        bowl(o, x, y, BW * z * (1 + s)); g = ez((t - mal + .3) / 1.1); g > .003 and strike(o, t, [hit1], BX + BW * .42, RIM + 8, 900, down=-15., up=5., gone=g); ripple(o, BX, RIM + 90, t, hit1); u = t - hit1; 0 < u < 1 and I.glow(o, BX + BW * .42, RIM + 8, 170, GOLD, .5 * (1 - u))
     ea = n("s02", 7.9); DE = 1500 - 400 - 70; v_ = DE / (ea - hit2 - .15)   # the trembling reaches the ear when the voice says «أذنك»
     def dust(o, t):
         bench(o); bowl(o, 400, TOP + 6, 430); I.glow(o, 1040, 540, 620, GOLD, .10); lt = ez((t - ea) / .5); ear(o, 1545, TOP + 6, 400, lt * (.75 + .25 * math.sin(t * 5)))
-        strike(o, t, [hit2], 400 + 175, TOP + 6 - 430 * 369 / 571 + 6, 560, gone=ez((t - T2 - 1.1) / .8) * (1 - ez((t - hit2 - .7) / .9))); fr = v_ * max(0., t - hit2 - .15); grains(o, t, 400, 600, fr, 640, 1400, 340, 772); ripple(o, 400, 590, t, hit2, .8, 300)
+        strike(o, t, [hit2], 400 + 175, TOP + 6 - 430 * 369 / 571 + 6, 560, down=-16., up=8., gone=ez((t - T2 - 1.1) / .8) * (1 - ez((t - hit2 - .7) / .9))); fr = v_ * max(0., t - hit2 - .15); grains(o, t, 400, 600, fr, 610, 1430, 310, 780); ripple(o, 400, 590, t, hit2, .8, 300)
     # one grain, very near: from the right to the left and back
     go_, ba_, zz = tw("s03", "ذَهَابٍ"), tw("s03", "وَرُجُوعٍ"), tw("s03", "ذَبْذَبَةْ"); num = n("s03", 5.95)
     def grain(o, t):
@@ -104,10 +104,10 @@ def setup(E):
             I.glow(o, x, 560, 190, GOLD, .45 * k); I.put_e(o, x, 560, 44, 44, GOLD, k); I.put_e(o, x - 12, 547, 15, 13, CREAM, .7 * k)
         g = win(t, num - .1, T4 + 9, .5)
         if g > .01:   # slow at the right (20), quick at the left (20000): one line of trembling
-            u = np.linspace(0, 1, 1500); e = ez((t - num) / 2.0); ph = 2 * np.pi * (1.5 * u + 27 * u ** 3); xx = 1500 - 1080 * u; m = u <= e; am_ = 74 * np.clip(u * 14, 0, 1) * np.clip((1 - u) * 14, 0, 1); m.sum() > 2 and I.line_(o, F(np.stack([xx[m], 560 + am_[m] * np.sin(ph[m] - t * 5)], 1)), GOLD, 5, .95 * g)
+            u = np.linspace(0, 1, 1500); e = ez((t - num) / 2.0); ph = 2 * np.pi * (1.5 * u + 27 * u ** 3); xx = 1500 - 1080 * u; m = u <= e; am_ = 74 * np.sin(np.pi / 2 * np.clip(u * 7, 0, 1)) ** 2 * np.sin(np.pi / 2 * np.clip((1 - u) * 9, 0, 1)) ** 2; m.sum() > 2 and I.line_(o, F(np.stack([xx[m], 560 + am_[m] * np.sin(ph[m] - t * 5)], 1)), GOLD, 5, .95 * g)
     tK, tS, tC, tF = [tw("s04", w) for w in ("يَتَصَادَمَانْ", "تُشَقّْ", "يَهْتَزّْ", "يَحْتَكُّ")]; h4 = n("s04", 4.95); X4 = (1580, 1150, 720, 280)
     def ways(o, t):
-        bench(o); q = lambda a: ez((t - a) / .7); bowl(o, X4[0], TOP + 6, 300); strike(o, t, [h4], X4[0] - 60, TOP + 6 - 300 * 369 / 571 + 4, 330, down=-14., up=14.); ripple(o, X4[0], 640, t, h4, .7, 230)
+        bench(o); q = lambda a: ez((t - a) / .7); bowl(o, X4[0], TOP + 6, 300); strike(o, t, [h4], X4[0] - 60, TOP + 6 - 300 * 369 / 571 + 4, 330, down=-14., up=8.); ripple(o, X4[0], 640, t, h4, .7, 230)
         paper(o, X4[1], 625, 270, 66 * ez((t - tS - .15) / .55)); cord(o, X4[2], TOP + 6, 300, t * 2.2, 18 * ez((t - tC) / .12) * math.exp(-max(0., t - tC) * .28), 250); sl = ez((t - tF + .3) / .4) * (1 - ez((t - tF - 2.6) / .5)); file(o, X4[3], TOP + 6, 340, -34 * math.sin((t - tF) * 5.7) * sl)
     def quizbench(o, t): bench(o); answers(o, t)
     # the two niches: what stands in the small one
@@ -152,7 +152,7 @@ def setup(E):
             if b != T14 and t < b + DV: return dive(o, t, b, (now(arcade), 4., 560, 420), (now(niches), 7., 930, 880), True)
         if t < T14 + DV: return dive(o, t, T14, (now(arcade), 6., 1560, 420), (now(night), 3., 1000, 330))
         night(o, t)
-    L.pose_ = pose; L.HEARD_ = HEARD; V.scene = scene
+    L.pose_ = pose; L.G_ = (am, g6, ma, mu, mi, g2); L.HEARD_ = HEARD; V.scene = scene
     # ---- 6. the titles and the questions
     Q = {k: L.steps[k] for k in ("q1", "q2", "q3")}; UP = lambda t, z, d=.5: 1 - ez((t - z + .15) / d)
     def SEED(x, y): p = pl(L.stars([(x + i * 110, y, 8) for i in (1, 0, -1)])); return types.SimpleNamespace(snap=lambda t: p.draw(t), rel=lambda t: p.rel)   # three stars: letters are born from them and go back into them
@@ -165,7 +165,7 @@ def setup(E):
     vd = L.verse(["ءَاتُونِي", "زُبَرَ", "ٱلۡحَدِيدِۖ"], 116, 620, 470, r3, .28, [(.32, 1.56), (1.58, 2.14), (2.16, 4.25)], [("<w><i>ءَ</i>ا<i>تُونِي</i></w> <w><i>زُبَرَ</i></w> <w><i>ٱلۡحَدِيدِۖ</i></w>", .36, .70), ("<w><i>ءَاتُ</i>و<i>نِي</i></w> <w><i>زُبَرَ</i></w> <w><i>ٱلۡحَدِيدِۖ</i></w>", .82, 1.10), ("<w><i>ءَاتُونِ</i>ي</w> <w><i>زُبَرَ</i></w> <w><i>ٱلۡحَدِيدِۖ</i></w>", 1.16, 1.54)], until=S["q3"] + .1)
     L.B += [(T7 + DV - .2, 1.2, pl(va, vb), SEED(620, 480)), (T8 + .1, .8, None, SEED(620, 480)), (T9 + DV - .2, 1.2, pl(vc), SEED(620, 480)), (T10 + .1, .8, None, SEED(620, 480)), (T11 + DV - .2, 1.2, pl(vd), SEED(620, 470)), (S["q3"] + .1, .9, None, SEED(620, 120))]
     AN = dict(q1=[(900 + (1 - i) * 540, 560, 250, 77) for i in range(3)], q2=[(SM, 420 + 200 * i, 230, 70) for i in range(3)], q3=[(620, 380 + 185 * i, 270, 83) for i in range(3)]); EN = dict(q1=T6 + .1, q2=T11 + .1, q3=T14 + .1); L.QUIZ_IN = (.04, .12, .04, .12)
-    for st, z in (("q1", 96), ("q2", 104), ("q3", 96)): [lab(st + o["id"], SAW(o["text"]), z) for o in Q[st]["options"]]
+    for st, z in (("q1", 96), ("q2", 170), ("q3", 96)): [lab(st + o["id"], SAW(o["text"]), z) for o in Q[st]["options"]]
     def inkoff(key): A = E.tp(L.LAB[key])[0]; ys, xs = np.where(A > .3); return (xs.min() + xs.max() - A.shape[1]) / 4, (ys.min() + ys.max() - A.shape[0]) / 4, (ys.max() - ys.min()) / 2, (xs.max() - xs.min()) / 2
     def answers(o, t):
         for st in AN:
@@ -175,10 +175,10 @@ def setup(E):
                 k = win(t, n0[st] - .1 + .2 * i, EN[st], .6, .45)
                 if k < .01: continue
                 hot = ez((t - b) / .5); dy = 30 * (1 - k); tray(o, x, y + dy, 2 * rx, 0, k); hot > .004 and tray(o, x, y + dy, 2 * rx, 1 if i == ri else 2, k * hot); hot > 0 and i == ri and I.glow(o, x, y, 330, GOLD, .12 * hot * k)
-                m = st + "abc"[i]; s = min([1.] + [1.16 * ry / inkoff(st + c)[2] for c in "abc"] + [1.60 * rx / inkoff(st + c)[3] for c in "abc"]); ox, oy, _, _ = inkoff(m); say(o, m, x - ox * s, y - oy * s + dy, k * (1 - .5 * hot * (i != ri)), CREAM, s)
+                m = st + "abc"[i]; s = min([1.] + [1.06 * ry / inkoff(st + c)[2] for c in "abc"] + [1.60 * rx / inkoff(st + c)[3] for c in "abc"]); ox, oy, _, _ = inkoff(m); say(o, m, x - ox * s, y - oy * s + dy, k * (1 - .5 * hot * (i != ri)), CREAM, s)
     # ---- 7. the words beside
     for k, h, s in (("tkh", "تَخَلْخُلُ طَبَقَاتِ الْهَوَاءِ", 118), ("ihz", "اهْتِزَازُهَا", 100), ("sw", "الصَّوْتُ", 110), ("dhb", "ذَبْذَبَةٌ", 150), ("n20", "<q>٢٠</q>", 150), ("n20k", "<q>٢٠٠٠٠</q>", 150), ("sec", "ذَبْذَبَةٌ فِي الثَّانِيَةِ تَقْرِيبًا", 100), ("w1", "تَصَادُمٌ", 100), ("w2", "تَبَاعُدٌ", 100), ("w3", "اهْتِزَازٌ", 100), ("w4", "احْتِكَاكٌ", 100), ("ask", "أَيْنَ هٰذِهِ الأَدَوَاتُ فِي فَمِكَ<q>؟</q>", 92),
-                    ("harf", "الْحَرْفُ", 120), ("har2", "صَوْتٌ يَعْتَمِدُ<br>عَلَى مَخْرَجٍ", 90), ("mhq", "مُحَقَّقٌ", 124), ("mhq2", "مَوْضِعٌ مُعَيَّنٌ", 92), ("mqd", "مُقَدَّرٌ", 124), ("mqd2", "نُقَدِّرُهُ تَقْدِيرًا", 92), ("Ld", "د", 330), ("La", "ا", 330), ("sak", "الْحَرْفُ السَّاكِنُ", 104), ("mut", "الْحَرْفُ الْمُتَحَرِّكُ", 100), ("m0", "مۡ", 220), ("ma", "مَ", 220), ("mu", "مُ", 220), ("mi", "مِ", 220), ("watar", "الْوَتَرَانِ<br>الصَّوْتِيَّانِ", 90), ("madd", "حُرُوفُ الْمَدِّ", 104), ("A", "ا", 230), ("U", "و", 220), ("I", "ي", 220), ("end", "أَتْمَمْتَ<br>الْوَحْدَةَ الأُولَى", 104)): lab(k, h, s)
+                    ("harf", "الْحَرْفُ", 120), ("har2", "صَوْتٌ يَعْتَمِدُ<br>عَلَى مَخْرَجٍ", 90), ("mhq", "مُحَقَّقٌ", 124), ("mhq2", "مَوْضِعٌ مُعَيَّنٌ", 92), ("mqd", "مُقَدَّرٌ", 124), ("mqd2", "نُقَدِّرُهُ تَقْدِيرًا", 92), ("Ld", "د", 330), ("La", "ا", 330), ("sak", "الْحَرْفُ السَّاكِنُ", 104), ("mut", "الْحَرْفُ الْمُتَحَرِّكُ", 100), ("m0", "مۡ", 190), ("ma", "مَ", 190), ("mu", "مُ", 190), ("mi", "مِ", 190), ("watar", "الْوَتَرَانِ<br>الصَّوْتِيَّانِ", 90), ("madd", "حُرُوفُ الْمَدِّ", 104), ("A", "ا", 230), ("U", "و", 220), ("I", "<q>ي</q>", 210), ("end", "أَتْمَمْتَ<br>الْوَحْدَةَ الأُولَى", 104)): lab(k, h, s)
     def dots(fg, a, b, u, k):
         """points of light from the thing to its place in the mouth"""
         m = 15
@@ -190,14 +190,14 @@ def setup(E):
         def mid(k, x, y, a, b, c=GOLD, d=.15): a - .1 < t < b + .6 and say(fg, k, x - inkoff(k)[0], y - inkoff(k)[1], win(t, a, b, d, .4), c)
         W_("tkh", 1010, 135, tw("s02", "تَخَلْخُلُ") - .1, T3 - .05, GOLD, 1.5); W_("ihz", 1010, 262, tw("s02", "اهْتِزَازُهَا") - .1, T3 - .05); W_("sw", 1010, 190, tw("s02", "فَالصَّوْتُ") - .1, tw("s02", "تَخَلْخُلُ") - .5, GOLD, .6, 1., .3)
         W_("dhb", 960, 330, zz - .1, num - .5, GOLD); mid("n20", 1500, 380, tw("s03", "عِشْرِينَ") - .1, T4 - .05); mid("n20k", 420, 380, tw("s03", "عِشْرِينَ", 2) - .1, T4 - .05); W_("sec", 960, 760, tw("s03", "ذَبْذَبَةٍ", 2) - .1, T4 - .05, CREAM, 1.2)
-        for k, x, a in zip(("w1", "w2", "w3", "w4"), X4, (tK, tw("s04", "يَتَبَاعَدَانْ"), tC, tF)): W_(k, x, 365, a - .1, T5 - .05, GOLD)
+        for k, x, a in zip(("w1", "w2", "w3", "w4"), X4, (tK, tw("s04", "يَتَبَاعَدَانْ"), tC, tF)): W_(k, x, 318, a - .1, T5 - .05, GOLD)
         W_("ask", 900, 150, tw("s04", "فَأَيْنَ") - .1, T5 - .05, CREAM, 1.4)
         s5, s6, s8, s10 = [(lambda st: lambda x: n(st, x))(k) for k in ("s05", "s06", "s08", "s10")]
         W_("harf", SM, 130, s5(0) - .1, s5(6.4), GOLD); W_("har2", SM, 320, s5(1.7), s5(6.4), CREAM, 1.2)
         W_("mhq", SM, 170, s5(9.1), s5(14.3), GOLD); W_("mhq2", SM, 330, s5(7.3), s5(14.3)); W_("mqd", SM, 170, s5(17.45), TQ1 - .05, GOLD); W_("mqd2", SM, 330, s5(18.65), TQ1 - .05)
         k = win(t, s5(11.0), s5(14.3), .3, .4); k > .01 and dots(fg, (SM + 95, 740), DP, cl((t - s5(11.0)) / .7), k)
-        W_("sak", SM, 170, s6(4.0), s6(9.6), GOLD); W_("w1", SM, 350, s6(5.75), T7 - .05); mid("m0", SM, 160, s6(9.95), T7 - .05, GOLD, .4)
-        W_("mut", SM, 170, s8(0) - .05, s8(9.0), GOLD); W_("w2", SM, 350, s8(2.2), T9 - .05); mid("ma", SM, 150, ma - .02, s8(12.3)); mid("mu", SM, 150, mu - .02, s8(15.6)); mid("mi", SM, 150, mi - .02, T9 - .05)
+        W_("sak", SM, 170, s6(4.0), s6(9.6), GOLD); W_("w1", SM, 350, s6(5.75), T7 - .05); mid("m0", SM, 178, s6(9.95), T7 - .05, GOLD, .4)
+        W_("mut", SM, 170, s8(0) - .05, s8(9.0), GOLD); W_("w2", SM, 350, s8(2.2), T9 - .05); mid("ma", SM, 178, ma - .02, s8(12.3)); mid("mu", SM, 178, mu - .02, s8(15.6)); mid("mi", SM, 178, mi - .02, T9 - .05)
         W_("w3", SM, 350, s10(.9), gC - .2); W_("watar", SM, 350, s10(3.4), s10(7.6)); W_("madd", SM, 170, s10(8.2), s10(12.7), GOLD); W_("w3", SM, 380, s10(7.8), S["q2"] + .1); mid("A", SM, 165, a10 - .02, s10(17.5)); mid("U", SM, 165, u10 - .02, s10(22.6)); mid("I", SM, 165, i10 - .02, S["q2"] + .1)
         k = win(t, s10(3.7), S["q2"], .3, .4)
         if k > .01: f = P.at("folds", O.pose("rest"), HX, HY, HS); dots(fg, (SM + 170, 765), (f[0] - 60, f[1]), cl((t - s10(3.7)) / .8), k)
@@ -209,7 +209,7 @@ def setup(E):
     L.over.append(over); [L.answers(st, AN[st]) for st in AN]
     # ---- 8. the sounds of things, softly
     AU = L.AU; sf = lambda q, f, v, tr=None: AU.append((q, f"audio/sfx/{f}.wav", str(v), tr)); nw = lambda st: f"audio/{L.voice}-{L.steps[st]['id']}-n.wav"; AU += [(g6 - .06, nw("s06"), "voice", (12.90, 13.38)), (g2 - .20, nw("s08"), "voice", (14.70, 15.10))]
-    sf(hit1, "copper", 1.5); sf(hit2, "copper", .9); sf(h4, "copper", .55); sf(tS + .15, "tear", .5); sf(tC, "cord", .55); sf(tF - .1, "rasp", .35); sf(tF + 1.0, "rasp", .35); sf(n("s06", 6.55), "copper", .30); sf(am + .45, "copper", .22); sf(g6 + .45, "copper", .22); sf(tear[0], "tear", .30); sf(n("s10", .9), "cord", .40)
+    sf(hit1, "copper", 1.5); sf(hit2, "copper", .66); sf(h4, "copper", .55); sf(tS + .15, "tear", .36); sf(tC, "cord", .55); sf(tF - .1, "rasp", .35); sf(tF + 1.0, "rasp", .35); sf(n("s06", 6.55), "copper", .30); sf(am + .45, "copper", .22); sf(g6 + .45, "copper", .22); sf(tear[0], "tear", .30); sf(n("s10", .9), "cord", .40)
     [sf(q + .2, "air", .42) for q in (T2, T3, T4, T5, TQ1, T6, T7, T8, T9, T10, T11, T14)]; sf(n("s05", 11.35), "drop", .16); [sf(n0[st] - .05 + .2 * i, "stone", .08) for st in AN for i in range(3)]
     def bed(f, v, a, b, fr=0., ln=45.):
         while a < b - .5: d = min(ln - fr - 1., b - a); AU.append((a, f"audio/{f}.wav", str(v), (fr, min(fr + d + .12, ln)))); a += d
@@ -230,7 +230,7 @@ def setup(E):
     voice_ = lambda p, t: (lambda v, x, y, s: [O.stream(v, l, x, y, s, t, grow=1.06, voice=1., k=k, fold=P.FOLD, amp=.5, wide=.8) for l, k in P.way(p) if k > .02])
     def two(c, d, t, u): r = 178; p = dict(O.pose("alif"), voice=1., folds=1.); s = 4.2; clip(c, d, MX + 220 - 190 * s / 5.5, MY - 20, s, p, t, r, MX + 220, MY, voice_(p, t)); q = O.mix(O.pose("rest"), O.pose("dal"), ez((u - .6) / .9)); clip(c, d, MX - 220 - 110, MY + 20, 5.5, q, t, r, MX - 220, MY, lambda v, x, y, s: I.glow(v, x + 38, y - 24, 70, GOLD, .6 * ez((u - 1.4) / .4)))
     ta, tb = tw("s14", "بِالتَّصَادُمْ"), tw("s14", "بِالتَّبَاعُدْ")
-    def pair(c, d, t, u): r = 178; x = MX + 220; stamp(c, piece("l8bowl", BOWL, 300), x, MY + 80 + d); strike(c, t, [ta + .5], x + 90, MY - 14 + d, 300, down=-14., up=14.); paper(c, MX - 230, MY + d, 330, 80 * ez((t - tb - .5) / .5))
+    def pair(c, d, t, u): r = 178; x = MX + 170; stamp(c, piece("l8bowl", BOWL, 300), x, MY + 80 + d); strike(c, t, [ta + .5], x + 90, MY - 14 + d, 260, down=-14., up=6.); paper(c, MX - 230, MY + d, 330, 80 * ez((t - tb - .5) / .5))
     def folds_(c, d, t, u): p = dict(O.pose("rest"), voice=1., folds=1.); P.folds_top(c, MX, MY + d, 195, p, t); I.ring(c, MX, MY + d, 204, 204, GOLD, 1., 9)
     bk = tw("s14", "بَارَكَ") - .3; closing(L, "s14", [(SAW(q), x) for q, x in zip(L.steps["s14"]["points"], OQ)], [show(bowl_), show(two), show(pair), show(folds_)], bk, tw("s14", "أَحْسَنْتَ"), size=62)
     # ---- 10. the unit is finished: up to the map (owner, 2026-12-25)

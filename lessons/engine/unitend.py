@@ -40,7 +40,7 @@ def leave(L, E, island, objects, t0, up=2.6, over=None):
         x, y, k = I.POS[island + 1]; X, Y = W / 2 + (x - c[0]) * c[2], H / 2 + (y - c[1]) * c[2]; u = (t - wake) / 1.1
         if 0 < u < 1: I.glow(a, X, Y - 100 * k * c[2], 700 * c[2], WD.GOLD, .5 * math.sin(math.pi * u ** .6)); I.ring(a, X, Y + 20 * c[2], 420 * k * c[2] * (.5 + 1.1 * u), 236 * k * c[2] * (.5 + 1.1 * u), WD.GOLD, .7 * (1 - u), 3)
         if s > 0:   # entry.py the other way round: the place goes out above us, the sea comes from below, nearer at first
-            z = 1 + .55 * s; a = cv2.warpAffine(a, F([[z, 0, 960 * (1 - z)], [0, z, 1000 * s + 560 * s ** 3 + 540 * (1 - z)]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); dy = -1080 * (1 - s); b = cv2.warpAffine(out[..., :3], F([[1, 0, 0], [0, 1, dy]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            z = 1 + .55 * s; a = cv2.warpAffine(a, F([[z, 0, 960 * (1 - z)], [0, z, -594 * s + 1500 * s * s]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); dy = -1080 * (1 - s); b = cv2.warpAffine(out[..., :3], F([[1, 0, 0], [0, 1, dy]]), (W, H), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
             m = np.clip((H + dy - np.arange(H, dtype=F)) / max(1., 330 * min(1., (1 - s) * 3)), 0, 1); m = (m * m * (3 - 2 * m))[:, None, None]; a = a * (1 - m) + b * m if s < .999 else b
         out[..., :3] = a; over and over(out, t)
     front = L.world.front; L.world.front = lambda out, t: draw(out, t) if t > t0 else front(out, t)

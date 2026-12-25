@@ -38,6 +38,7 @@ def mallet(o, x, y, w, deg, k=1.):
     turn(o, "l8bowl", MALLET, w, .057, 1., x, y, deg, k)
 def strike(o, t, hits, x, y, w, down=-20., up=16., gone=1.):
     """the mallet turns round the hand at the end of its handle (it may be outside the picture) and strikes x, y exactly at the seconds `hits`; gone 0..1 = it is there"""
+    if gone < .004: return
     k = max([(cl_((t - h + .30) / .30) ** 2 if t <= h else 1 - ez((t - h) / .42)) for h in hits if t > h - .4] + [0.]); a = up + (down - up) * k; h = MALLET[3] / MALLET[2] * w; v = np.array([-.943 * w, .5 * h]); R = lambda d: (lambda c, s: np.array([[c, -s], [s, c]]))(math.cos(math.radians(d)), math.sin(math.radians(d))); hand = np.array([x, y]) - R(down) @ v; q = hand + R(a) @ v; mallet(o, q[0] + 700 * (1 - gone), q[1] - 260 * (1 - gone), w, a, 1.)
 cl_ = lambda x: min(1., max(0., x))
 def ear(o, x, y, h, lit=0., k=1.):
@@ -60,6 +61,6 @@ def file(o, x, y, w, slide, k=1.):
 def head(o, p, t, lit={}, x=HX, y=HY, s=HS): P.head(o, x, y, s, p, t, lit=lit)
 def grains(o, t, sx, sy, front, x0, x1, y0, y1, amp=34., lam=300., k=1.):
     """grains of dust in the light: each one only goes and comes back; what travels is the wave (front = how far it has come, px)"""
-    r = np.random.default_rng(4); n = int((x1 - x0) * (y1 - y0) / 420); p = np.stack([r.uniform(x0, x1, n), r.uniform(y0, y1, n)], 1); d = p - (sx, sy); D = np.hypot(*d.T); u = d / D[:, None]; ph = 2 * np.pi * (D - front) / lam; e = np.clip((front - D) / 120, 0, 1); q = p + u * (np.sin(ph) * amp * e)[:, None]; den = .5 + .5 * np.cos(ph) * e
+    r = np.random.default_rng(4); n = int((x1 - x0) * (y1 - y0) / 420); p = np.stack([r.uniform(x0, x1, n), r.uniform(y0, y1, n)], 1); d = p - (sx, sy); D = np.hypot(*d.T); u = d / D[:, None]; ph = 2 * np.pi * (D - front) / lam; e = np.clip((front - D) / 120, 0, 1); q = p + u * (np.sin(ph) * amp * e)[:, None]; den = .5 - .5 * np.cos(ph) * e   # crowded where they move towards each other
     ed = np.clip(np.minimum.reduce([(p[:, 0] - x0) / 120, (x1 - p[:, 0]) / 120, (p[:, 1] - y0) / 90, (y1 - p[:, 1]) / 90]), 0, 1)
-    for (a, b), v, z, f in zip(q, den, r.random(n), ed): WO.disc(o, a, b, 1.3 + 1.5 * z, GOLD if v > .62 else CREAM, k * f * (.10 + .80 * v ** 2))
+    for (a, b), v, z, f in zip(q, den, r.random(n), ed): WO.disc(o, a, b, 1.6 + 1.9 * z, GOLD if v > .62 else CREAM, k * f * (.10 + .80 * v ** 2))
