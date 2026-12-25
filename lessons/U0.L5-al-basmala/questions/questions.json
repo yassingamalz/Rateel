@@ -4,7 +4,7 @@
   {
    "id": "finale",
    "name": "Copertina e quiz",
-   "intro": "Il video è già su YouTube, privato, e su Drive. Restano queste tre scelte. Le risposte si salvano da sole.",
+   "intro": "Le scritte dei quiz sono corrette e il video privato è sostituito. Restano due scelte. Le risposte si salvano da sole.",
    "q": [
     {
      "id": "cover",
@@ -29,27 +29,6 @@
       "Va bene la C",
       "Metti la A",
       "Metti la B"
-     ],
-     "r": 0
-    },
-    {
-     "id": "quizfit",
-     "t": "Correggo le scritte nei quiz?",
-     "p": [
-      [
-       "story/c-quiz3.jpg",
-       "Terzo quiz, 4:36: le code delle lettere toccano il bordo in basso"
-      ],
-      [
-       "story/c-quiz1.jpg",
-       "Primo quiz, 1:12: dentro, ma vicine al bordo"
-      ]
-     ],
-     "c": "La tua regola nuova dice che le parole non toccano mai il contenitore. È arrivata dalla lezione 4 mentre questa era in lavorazione.",
-     "w": "Va rigenerata solo la parte dei quiz. Poi carico il video nuovo al posto di quello privato, che va cancellato da YouTube.",
-     "o": [
-      "Sì, correggi e sostituisci il video privato",
-      "No, per questa lezione lascia così"
      ],
      "r": 0
     },

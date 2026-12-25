@@ -168,6 +168,8 @@ Asked by the owner against copies («piuttosto di avere la luna alla fine, avere
 - **A small emblem at half strength at the top left** (84 px, from the end of the opening to the closing), burned in when the final file is made: `U0.L1-al-quran/mark.sh <from s> <to s>`, after `assemble`. No word and no object may stand in that corner (x < 140, y < 130): check a frame every 2 s.
 - A copy cannot be prevented, only made of little use: publish first, keep the sources; YouTube finds copies by itself after the first removal request that it accepts.
 - **`youtube.py upload` counts only the lessons in `youtube.json`**: two lessons made in two sessions end in the wrong order in the playlist (U0.L5 went before U0.L4). Before the upload take `youtube.json` from `lessons`; after it look at the order.
+- **A small fault in a finished video** does not need a whole render: find the clips with `E.cuts(32)`, `run.py render <i> 32` for those only, `assemble`, `mark.sh`; then compare the old and the new file, 5 frames a second (U0.L5: 10 clips of 32). YouTube cannot change the file of a video: take the lesson out of `youtube.json`, upload, then delete the old one, only with the owner's yes, and its empty place in the playlist.
+- **`quizfit.py` belongs to the stills, before the first render** (U0.L5 found it after the upload).
 - Last steps of a lesson: `assemble` → `mark.sh` → checks → the owner confirms → Drive (video, cover, texts; same size in bytes) → `STATUS.md`, `START.md` → merge into `lessons`.
 
 ## Backgrounds: painted, from lesson 2 on (owner's remark 2026-12-24; way of doing it proposed by Claude, to confirm on the lesson 2 sheet)
