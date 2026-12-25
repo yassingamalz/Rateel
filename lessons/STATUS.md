@@ -21,7 +21,7 @@ Stati: ⬜ da fare · 🖼️ immagini da approvare · 🎬 in lavorazione · �
 | 01 | U0.L1 | الْقُرْآنُ الْكَرِيمُ | ✅ fatto (5:57) | [video](https://drive.google.com/file/d/1buXXdS6sGArvFKFyGTal-kCpZqSKDBY5/view) |
 | 02 | U0.L2 | مَا هُوَ عِلْمُ التَّجْوِيدِ؟ | ✅ fatto (4:39) | [video](https://drive.google.com/file/d/13IcL5798xCPvH7xm1xH_zXL6FTYhJ8Gu/view) |
 | 03 | U0.L3 | حُكْمُ التَّجْوِيدِ | ✅ fatto (5:14) | [video](https://drive.google.com/file/d/1zb2GbGwRGtKDMU3awCE7Gg6YQdfqWtk5/view) |
-| 04 | U0.L4 | التَّعَوُّذُ | 🎬 video intero (4:47) da confermare; voce nuova confermata | |
+| 04 | U0.L4 | التَّعَوُّذُ | 🎬 video confermato (4:47) e su Drive; copertina da scegliere | [video](https://drive.google.com/file/d/1JSUsTJGuvTQeGWLzhwicpRsFEeWHViRk/view) |
 | 05 | U0.L5 | الْبَسْمَلَةُ وَأَحْكَامُهَا بَيْنَ السُّورَتَيْنِ | ⬜ da fare | |
 | | **U1** | **الْحُرُوفُ وَجِهَازُ النُّطْقِ** | ⬜ ingresso con le isolette | |
 | 06 | U1.L1 | الْحُرُوفُ الْعَرَبِيَّةُ | ⬜ da fare | |
