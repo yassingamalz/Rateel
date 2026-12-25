@@ -1,9 +1,9 @@
 # U1.L1: YouTube sheet
-Cover: `cover.jpg` (`tools/cover.py`), `cover-scene-b.jpg` with `.80 big`, chosen by the owner; `cover-alt.jpg` = the alternative (Drive only). Times from the clock of the final video (5:03). Copy the blocks as they are.
+Cover: `cover.jpg` (`tools/cover.py`), `cover-scene-b.jpg` with `.80 big`, chosen by the owner; `cover-alt.jpg` = the alternative (Drive only). Times from the clock of the final video (5:04). Copy the blocks as they are.
 
 ## Title
 ```
-الحروف العربية: كم عددها؟ والفرق بين الهمزة والألف | رَتِّلْ، الدرس 6
+الدرس 6: الحروف العربية، كم عددها؟ والفرق بين الهمزة والألف | رَتِّلْ
 ```
 
 ## Description
@@ -22,13 +22,13 @@ Cover: `cover.jpg` (`tools/cover.py`), `cover-scene-b.jpg` with `.80 big`, chose
 0:37 ترتيب الحروف الهجائية ونقطها
 1:00 الهمزة والألف المدية
 1:24 الحرف الساكن والحرف المتحرك
-1:40 الحرف المشدد
-1:51 نستمع: أول سورة الناس
-2:14 سؤال: كم عدد الحروف الهجائية؟
-2:33 الحروف الأبجدية وترتيبها
-3:15 سؤال: أين الألف المدية؟
+1:41 الحرف المشدد
+1:52 نستمع: أول سورة الناس
+2:15 سؤال: كم عدد الحروف الهجائية؟
+2:34 الحروف الأبجدية وترتيبها
+3:16 سؤال: أين الألف المدية؟
 3:41 سؤال: أي حرف مشدد؟
-4:10 ماذا تعلّمنا اليوم؟
+4:11 ماذا تعلّمنا اليوم؟
 
 الدرس التالي: أعضاء النطق
 اشترك في القناة لتصلك الدروس بالترتيب.
