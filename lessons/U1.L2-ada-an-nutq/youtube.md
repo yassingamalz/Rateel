@@ -1,5 +1,5 @@
 # U1.L2: YouTube sheet
-Cover: `cover.jpg` = `cover-scene-a.jpg` (`cover-head.py a`, then `tools/cover.py … .80 big`); `cover-scene-b.jpg`, `cover-scene-c.jpg` = the alternatives. Chosen by the session (owner: «procedi»), can be changed at any time. Times from the final video (5:42). Copy the blocks as they are.
+Cover: `cover.jpg` = `cover-scene-a.jpg` (`cover-head.py a`, then `tools/cover.py … .80 big`); `cover-scene-b.jpg`, `cover-scene-c.jpg` = the alternatives. Cover A confirmed by the owner on 2026-12-25 («Cover va bene»). Times from the final video (5:42). Copy the blocks as they are.
 
 ## Title
 ```

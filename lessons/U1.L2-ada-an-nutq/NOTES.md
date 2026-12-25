@@ -76,4 +76,4 @@ Sounds: every place its own (night, wind, water, night, wind, water, birds, wind
 To hear: «فيخرج» at 97.9 s (before «من الخيشوم») is «فيهرج» for one of two models; the narrator's pitch rises from about 133 to 156 Hz between the first and the last third.
 
 ## Done (2026-12-25)
-Approved by the owner («Fantastico. Approvato»). Cover A (mirror with the head), B and C kept as alternatives (`cover-src/`, `cover-head.py`). Drive: https://drive.google.com/drive/folders/1IijWiPiOVFjB6HhlcFGPtFPvXLm8RY5Y (video 48443159 bytes, same as here). YouTube: https://youtu.be/bBF-wg-2SmY, private until 2026-12-28 16:00 UTC, position 8, order of the playlist read again. Still to do: first comment after that time.
+Approved by the owner («Fantastico. Approvato»). Cover A (mirror with the head), confirmed by the owner («Cover va bene»), B and C kept as alternatives (`cover-src/`, `cover-head.py`). Drive: https://drive.google.com/drive/folders/1IijWiPiOVFjB6HhlcFGPtFPvXLm8RY5Y (video 48443159 bytes, same as here). YouTube: https://youtu.be/bBF-wg-2SmY, private until 2026-12-28 16:00 UTC, position 8, order of the playlist read again. Still to do: first comment after that time.
