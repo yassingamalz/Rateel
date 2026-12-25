@@ -150,4 +150,6 @@ None: wall, gates and street are drawn in `gate.py`; domes, palms, lanterns and 
 20. **Map of the islands** at the beginning (`opening(L, E, 5, moon=(960, 170))`), voice from 4.2 s. **Doors**: `sfx/door.wav` starts 1.08 s before the closing, so that its knock falls on it; when a gate opens only the creak (0-.9 s); no creak at the small gates beside the shaykh.
 21. **Whole render**: 257.8 s, 6445 frames at 25/s, 1920x1080, no jump of a single frame, no silence, peak -1.8 dB; one frame a second looked at (`review/seconds-0.jpg`, `seconds-1.jpg`). Sent to the owner in the chat of this session.
 
+22. **Paused** (coordinator, 2026-12-24): lessons go one by one, with new painted assets confirmed first; the finished video was not sent to the owner. **Voice** (reported by the U0.L4 session, 2026-12-25; not yet in the branch `lessons`): all lessons go to Orus on gemini-3.8-flash-tts (branch `claude/exciting-volta-84src1`, 3ff18b45, LEARNED.md section 3). To be recorded again only after the owner's yes to U0.L4 and the coordinator's go; then real times, movements and checks again.
+
 **Next:** the owner's judgement (voice, 18:2, sounds of the doors, map). Render again: `bash ../tools/render.sh ~/lessons-venv/bin/python ../engine/run.py` in the background (about 50 minutes); only sounds changed: `assemble`.
