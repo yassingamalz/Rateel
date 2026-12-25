@@ -13,7 +13,7 @@ coordinator a message; what holds for more than one lesson comes here. Story rul
 | Lessons | never the same as each other: the same colours, signs, moon and shaykh, a different action, object and way | 22 Dec |
 | Letters and writing | always flat, never 3D, in the colours of the place | 23 Dec |
 | Faces, organs | must be right, not only pretty (the head of U5.L1 was drawn again) | 23 Dec |
-| Map of islands | the units are islands; camera from above, about 60 degrees; 3-4 s of map at the start of **every** lesson, the light arrives on the island of its unit | 23 Dec |
+| Map of islands | the units are islands; camera from above, about 60 degrees; at the start of **every** lesson the light arrives on the island of its unit, then its small islands, and one goes in: about 8 s, `engine/entry.py` (25 Dec; before: 3-4 s of map) | 23 and 25 Dec |
 | Fish, clouds | in the view from above fish jump out of the water; the clouds of an island let go gently when it opens | 24 Dec, intro |
 | Something alive | on every island a small movement, on the word that is said | 24 Dec, intro |
 | Logo | the real one of the app (`app_flutter/assets/ui/splash/emblem.webp`) | 24 Dec, intro |
@@ -149,11 +149,12 @@ The owner uploads the videos to YouTube. **With every video, the intro included,
 - **Channel (owner, 2026-12-24): سراج الأحاديث, https://www.youtube.com/@siraajalahadith.** Channel and app keep their names: the channel publishes, «رَتِّلْ» is its tajweed course, with its own playlist and covers. Upload (owner's request, 2026-12-24): `tools/youtube.py` (`check`, `plan`, `upload` as private with cover and playlist, `publish`), only after the owner's yes. The first comment can be written with the same key (`youtube.py comment`, after `publish`); only pinning is by hand. It needs the variable `YOUTUBE_REFRESH_TOKEN_SIRAAJ` in the environment "plainsight" (there since 2026-12-24, used for the intro): the other two YouTube keys there open only the Plainsight channels. How the owner makes the key: `docs/SETUP-YOUTUBE-UPLOAD.md` of the `plainsight` repository, point 5, choosing سراج الأحاديث.
 - **Every description says that the course is «برواية حفص عن عاصم»** (owner, 2026-12-24), the playlist's too; `youtube.py` refuses a sheet without it.
 - **Order:** the playlist «رَتِّلْ» follows the order of the book, whatever the day of the upload (a lesson made earlier is put in its place). Suggested: a second playlist with the short path of the app.
-- **Cover: THE STANDARD, chosen by the owner on 2026-12-24 («fantastica… mettere come uno standard, non dimenticarlo»): `U0.L0-intro/cover.jpg`.** Every cover follows it; only the scene and the words change.
+- **Cover: THE STANDARD, chosen by the owner on 2026-12-24 («fantastica… mettere come uno standard, non dimenticarlo»): `U0.L0-intro/cover.jpg`.** **Since 2026-12-25 the model is `U1.L1-al-huruf-al-arabiyya/cover.jpg`** (owner): same style, but larger words and emblem (`cover.py scene out l1 l2 .80 big`; the island starts after x 1240 of 1920). Every cover follows it; only the scene and the words change.
   1. `tools/cover.sh scene.png "scene in English"`: ChatGPT (Codex) paints the scene, with the fixed prompt `tools/cover-prompt.txt` and two frames of the film as model; three ideas in parallel, the owner chooses. One large object of that lesson, at the right; never the same picture twice.
   2. `tools/cover.py scene.png cover.jpg "first line" "second line"`: puts the emblem and the words: first line ivory and smaller, second line gold and larger with the 1-3 most important words, round letters (`fonts/cover.woff2`), soft warm light.
   - The scene looks like another frame of the film: matte, flat, the same teal sea. Refused by the owner: shiny pictures, rays, almost black backgrounds («troppo luminosi, devono matchare l'ambiente») and any dark outline or shadow round the words.
   - An inviting sentence, not a dry title, when the lesson allows it (intro: «أَبْحِرْ مَعَنَا إِلَى جُزُرِ التَّجْوِيدِ»); correct Arabic with all its signs; ask ChatGPT for ideas too.
+  - **The object on the island is large, light (cream) and understood at once** (owner, 2026-12-25, on U1.L1: «le asset più chiare sull'isoletta»): one island at the right with a big cream thing on it, not a dark or a lone object. Letters on it: painted empty, then written with the real font (`U1.L1.../cover-letters.py`).
   - Look: marks from near (none may touch another or a dot), words not over the island, everything at 246 px wide, no letters or signs copied badly from the model.
 - **`youtube.md`**, ready to copy, in Arabic: title (**starts with the number of the lesson**, column N. of `STATUS.md`: «الدرس 3: … | رَتِّلْ», owner, 2026-12-25; then the words people search; under 100 letters, few vowel signs), description (first two lines say what one learns; then chapters, next lesson, credits), tags (under 500 letters), first comment to pin (a question on the lesson), settings.
 - **Chapters**: first 0:00, at least three, each at least 10 s (YouTube Help); times taken from the final video, one frame looked at for each.
@@ -222,3 +223,20 @@ The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked:
 - The owner's ChatGPT account has a usage limit: on 2026-12-24 every image of U0.L4 was refused («try again at Dec 26th, 11:23 PM» UTC); an hour later it answered again. Try **one** image before a whole batch, and leave some use for the covers.
 - While waiting, the story can already be judged: sketches made with pieces painted for other lessons (`U0.L4-at-taawwudh/story.py`), clearly called sketches on the page. The real frames are still shown before the video.
 - al-Husary saying «أعوذ بالله من الشيطان الرجيم»: everyayah.com, `Husary_128kbps/audhubillah.mp3`.
+
+## Words that only one letter separates, titles and camera moves (U1.L1, 2026-12-25)
+- When one letter IS the lesson (سعفص East / صعفض West), a voice that matches the text at 84% is not enough: the first take said «صعفص». Check such words apart: `doubts.py` asks two recognisers which spelling is more likely, `vowel.py` measures the vowel after the hiss (second formant about 1600 Hz after seen, 1100 after sad). Then only that piece is asked again (`take2.py`, `put.py`): same voice, same cleaning, level and pitch within the spread of the others.
+- The recogniser writes numbers as digits and gives wrong seconds near them: for those words read the pauses of the sound.
+- A title must not form while the camera still moves: lamps and boards pass under it. In `lesson.py`: `GO` (it leaves with the place) and `BORN` (it is born from three sparks once the camera has arrived).
+- Everything drawn with the scene (glows, answers) must be gone a moment BEFORE the move begins, because the moving view does not draw it: `tr.py` shows it as a jump at the first frame.
+- `recap.closing` uses the label keys `p0`..`p3` and `bk`: a lesson that uses the same key draws the closing's sentence in the middle of the film. `check_gaps.py` found it.
+- A thread along a painted road: measure the middle of the road on the picture (`mid()`), never by eye.
+
+## Entrance of a lesson and names (owner, 2026-12-25, on U1.L1; rules in `STORY-RULES.md` 4)
+- `engine/entry.py` takes the place of `opening.py` in all the new lessons (**confirmed by the owner on 2026-12-25**, about 8 s): sea, island, its small islands, down to the water, into the first place. The lesson gives `arrive(o, t, u)` (its first place, the near things a little closer when u < 1) and `near(o, t, v)` (plants, arches, that pass at the sides).
+- `style=` stones, moon, clouds, boat: one for each unit (owner, 2026-12-25). The length changes a little: choose it before the render, everything after it moves.
+- From the view from above to the horizon: what is under us goes out below faster than the new place comes from above, and the soft edge between them closes to nothing at the end; a soft edge that stays 330 px wide until the last frame makes the water change tone in one frame. The island must be out of the frame before the head rises, else its edge is stretched.
+- A painted plant that is cut at the edge of its sheet keeps that edge outside the screen all the time.
+- Words on a map: never over coasts and rivers; the map goes into a calm dark part where the words stand (`calm` in `U1.L1.../story2.py`), town names on the side of plain land.
+- What is said about the whole Qur'an text can be counted on the text of quran.com (one request, 6236 ayat) before it is said.
+- A short sample of one movement, with its sound: `run.py part <name> <from> <to>`, then `tools/clip.py` (it also lists the jumps).

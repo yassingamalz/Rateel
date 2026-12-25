@@ -79,6 +79,27 @@ def moon(cx, cy, R):
     m = e(R - np.hypot(xx - c, yy - c)) * (1 - e(R * .86 - np.hypot(xx - c - R * .30, yy - c + R * .34)))
     st = np.zeros((n, n), F); th = np.arctan2(yy - c + R * .30, xx - c - R * .34); r = np.hypot(yy - c + R * .30, xx - c - R * .34); st = e(R * .15 * (1 + .45 * np.cos(5 * (th + math.pi / 2))) / 1.2 - r)
     m = np.maximum(m, st); return lambda t: (m, (cx - c, cy - c))
+def droplet(cx, cy, R):
+    """a drop of ink (sign of unit 1): R = radius of its round part; a gleam is cut out at the left"""
+    k = 3; n = int(R * 4); c = n / 2; u = np.linspace(0, 2 * math.pi, 400); f = lambda P: [np.round(P * k * 16).astype(np.int32)]
+    P = np.stack([c + R * 1.30 * np.sin(u) * np.abs(np.sin(u / 2)) ** 1.6, c - R * 1.38 * np.cos(u)], 1); m = np.zeros((n * k, n * k), np.uint8); cv2.fillPoly(m, f(P), 255, cv2.LINE_AA, 4)
+    a = np.radians(np.linspace(105, 185, 60)); r = R * .66; w = R * .075 * np.sin(np.linspace(.12, math.pi - .12, 60)) ** .7; ln = lambda q: np.stack([c + q * np.cos(a), c + R * .48 + q * np.sin(a)], 1); g = np.zeros_like(m); cv2.fillPoly(g, f(np.concatenate([ln(r + w), ln(r - w)[::-1]])), 255, cv2.LINE_AA, 4)
+    m = cv2.resize(np.minimum(m, 255 - g), (n, n), interpolation=cv2.INTER_AREA).astype(F) / 255; return lambda t: (m, (cx - c, cy - c))
+def constellation(P, ways, t0, step=.09):
+    """small stars joined by thin lines: P = [(x, y, r)] on the screen, ways = [[0, 1, 2], ...]; they light up one after the other from t0"""
+    def f(t):
+        m = np.zeros((H, W), F); on = lambda i: ez((t - t0 - step * i) / .5)
+        for w in ways:
+            for a, b in zip(w, w[1:]):
+                k = on(max(a, b)); p, q = F(P[a][:2]), F(P[b][:2])
+                if k > .02: q = p + (q - p) * k; l = np.zeros((H, W), np.uint8); cv2.line(l, tuple(int(v * 16) for v in p), tuple(int(v * 16) for v in q), 255, 6, cv2.LINE_AA, 4); m = np.maximum(m, l.astype(F) / 255 * .62)
+        for i, (x, y, r) in enumerate(P):
+            k = on(i) * (1 + .10 * math.sin(t * 3 + i * 1.7))
+            if k < .05: continue
+            n = int(r * 1.6) + 3; x0, y0 = int(x), int(y); yy, xx = np.mgrid[-n:n + 1, -n:n + 1].astype(F); th = np.arctan2(yy, xx); d = np.hypot(xx, yy); a = np.clip(r * k * (.74 + .26 * np.cos(8 * th)) - d + .5, 0, 1)   # eight points, as the stars of the review; never four: they look like crosses
+            m[y0 - n:y0 + n + 1, x0 - n:x0 + n + 1] = np.maximum(m[y0 - n:y0 + n + 1, x0 - n:x0 + n + 1], a)
+        return m, (0, 0)
+    return f
 def bars(x1, y, ws, gap, h, t0s, lit=None, tl=0):
     def f(t):
         m = np.zeros((int(gap * len(ws)), int(max(ws)) + 8), F)

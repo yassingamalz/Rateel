@@ -1,0 +1,708 @@
+{
+ "title": "Lezione 6: le tue scelte",
+ "rounds": [
+  {
+   "id": "copertina",
+   "name": "Video finito",
+   "intro": "Copertina scelta: la grande tavoletta con le parole grandi (G1). La versione su due righe (G2) va su Drive come alternativa. Il video intero è nella chat.",
+   "q": [
+    {
+     "id": "ingresso",
+     "t": "L'ingresso con la luna nell'acqua va bene?",
+     "p": [
+      [
+       "questions/pic/s-moon.jpg",
+       "Una goccia muove la luna; poi si vedono l'isola e tutte le isolette"
+      ]
+     ],
+     "c": "È l'ingresso dell'unità 1. Le prossime unità useranno gli altri.",
+     "o": [
+      "Sì, così",
+      "Preferisco il primo che avevo confermato",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "carica",
+     "t": "Carico il video?",
+     "c": "Cartella «Rateel 06 - الحروف العربية» su Drive, con video, copertina e testi; poi su YouTube come PRIVATO. Lo vedi solo tu, finché non dici di pubblicarlo.",
+     "o": [
+      "Sì, Drive e YouTube privato",
+      "Solo Drive",
+      "Aspetta: ho una correzione, la scrivo nella nota"
+     ],
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "nomi",
+   "name": "Ingresso e nomi spiegati",
+   "intro": "Ho raccolto le tue correzioni. Il filmato di prova dell'ingresso (12 secondi) è nella chat: guardalo prima di rispondere. Le frasi nuove NON sono nel capitolo del libro: per questo te le mostro prima di registrarle.",
+   "q": [
+    {
+     "id": "entra",
+     "t": "Il nuovo ingresso va bene?",
+     "p": [
+      [
+       "questions/pic/w-in-3.8.jpg",
+       "Davanti all'isola delle lettere escono dalla nebbia tre isolette, una per lezione"
+      ],
+      [
+       "questions/pic/w-in-5.6.jpg",
+       "La luce arriva sull'isoletta di questa lezione"
+      ],
+      [
+       "questions/pic/w-in-6.7.jpg",
+       "Si alza lo sguardo e si entra tra le canne"
+      ]
+     ],
+     "c": "Un solo volo, senza stacchi: mare, isola, isolette, poi si scende sull'acqua e si entra nel fiume dove comincia la lezione. L'arrivo della luce sull'isola, che ti piace, è rimasto. Dura circa 8 secondi.",
+     "w": "Prima la mappa durava 3-4 secondi: per entrare davvero ne servono circa 8.",
+     "o": [
+      "Sì, così, circa 8 secondi in ogni lezione",
+      "Sì, ma più corto",
+      "Sì, ma più lungo e più lento",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "oggetti",
+     "t": "Gli oggetti delle tre isolette vanno bene?",
+     "p": [
+      [
+       "questions/pic/w-oggetti.jpg",
+       "Da destra: lezione 1, 2 e 3"
+      ]
+     ],
+     "c": "Lezione 1, le lettere arabe: calamaio, calamo e canne. Lezione 2, gli organi della pronuncia: lo specchio, perché ci si guarda la bocca mentre si pronuncia. Lezione 3, come nasce il suono: il martelletto e la ciotola di rame, perché il suono nasce da un urto.",
+     "o": [
+      "Sì, tutti e tre",
+      "Uno è da cambiare: scrivo quale nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "popoli",
+     "t": "Va bene spiegare così المشارقة e المغاربة?",
+     "p": [
+      [
+       "questions/pic/w-1-mashriq-maghrib.jpg",
+       "Carta vera: Oriente e Occidente hanno la stessa luce, nessuno dei due ordini è sbagliato"
+      ]
+     ],
+     "c": "Voce: «وَلِلأَبْجَدِيَّةِ تَرْتِيبَانْ: تَرْتِيبُ الْمَشَارِقَةْ، وَهُمْ أَهْلُ الْمَشْرِقِ كَالشَّامِ وَالْعِرَاقْ، وَتَرْتِيبُ الْمَغَارِبَةْ، وَهُمْ أَهْلُ الْمَغْرِبِ وَالأَنْدَلُسْ». Poi vengono le parole dei due ordini, come adesso.",
+     "o": [
+      "Sì, va bene",
+      "Da cambiare: scrivo nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "abjad",
+     "t": "Spieghiamo anche che cos'è l'abjad?",
+     "c": "Prima di «أبجد، هوز…» la voce dice: «وَهِيَ حُرُوفٌ جُمِعَتْ فِي كَلِمَاتٍ لِيَسْهُلَ حِفْظُهَا، أَوَّلُهَا أَبْجَدْ، وَمِنْهَا جَاءَ اسْمُهَا». Cioè: lettere raccolte in parole per ricordarle meglio; la prima è أبجد, e da lì viene il nome.",
+     "o": [
+      "Sì",
+      "No, basta com'è adesso"
+     ],
+     "r": 0
+    },
+    {
+     "id": "shatibi",
+     "t": "Va bene presentare così l'imam al-Shatibi?",
+     "p": [
+      [
+       "questions/pic/w-2-shatibi.jpg",
+       "La sua città, Shatiba, e il suo libro. Nessuna persona è disegnata"
+      ]
+     ],
+     "c": "Voce: «الإِمَامُ الشَّاطِبِيّْ: مِنْ أَئِمَّةِ الْقِرَاءَاتْ، وُلِدَ فِي مَدِينَةِ شَاطِبَةَ بِالأَنْدَلُسْ، وَنَظَمَ حِرْزَ الأَمَانِي، وَهِيَ قَصِيدَةٌ فِي الْقِرَاءَاتِ السَّبْعْ، وَجَعَلَ حُرُوفَ أَبْجَدَ فِيهَا رُمُوزًا لِلْقُرَّاءْ، بِتَرْتِيبِ الْمَغَارِبَةْ».",
+     "w": "Così i ragazzi capiscono anche a che cosa serve l'ordine dell'abjad: al-Shatibi usa quelle lettere come sigle dei lettori.",
+     "o": [
+      "Sì, va bene",
+      "Più corto",
+      "Da cambiare: scrivo nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "jazari",
+     "t": "Va bene presentare così l'imam Ibn al-Jazari?",
+     "p": [
+      [
+       "questions/pic/w-3-jazari.jpg",
+       "Damasco e il suo libro"
+      ]
+     ],
+     "c": "Voce: «وَتَبِعَهُ الإِمَامُ ابْنُ الْجَزَرِيّْ، مِنْ دِمَشْقْ، شَيْخُ الإِقْرَاءِ فِي زَمَانِهْ، فِي مَنْظُومَتِهِ طَيِّبَةِ النَّشْرْ، فِي الْقِرَاءَاتِ الْعَشْرْ».",
+     "o": [
+      "Sì, va bene",
+      "Più corto",
+      "Da cambiare: scrivo nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "hafs",
+     "t": "Aggiungiamo che cosa c'entra tutto questo con chi impara?",
+     "p": [
+      [
+       "questions/pic/w-4-hafs.jpg",
+       "Dal libro di al-Shatibi al Mushaf di chi legge"
+      ]
+     ],
+     "c": "Voce: «وَالْقِرَاءَاتْ: وُجُوهٌ صَحِيحَةٌ لِقِرَاءَةِ الْقُرْآنْ، نَقَلَهَا الأَئِمَّةْ. وَنَحْنُ نَتَعَلَّمُ رِوَايَةَ حَفْصٍ عَنْ عَاصِمْ، مِنْ طَرِيقِ الشَّاطِبِيَّةْ».",
+     "w": "Spiega la parola «القراءات», che altrimenti resta senza contenuto, e dà il motivo per cui quel nome li riguarda. La lezione si allunga in tutto di circa 45 secondi.",
+     "o": [
+      "Sì, aggiungiamola",
+      "No, troppo per la prima lezione di lettere"
+     ],
+     "r": 0
+    },
+    {
+     "id": "nasr",
+     "t": "Una parola in più anche su نصر بن عاصم e sull'alif «مدية»?",
+     "c": "Stessa regola: ogni nome ha il suo contenuto. Per Nasr: «وَهُوَ مِنْ عُلَمَاءِ الْبَصْرَةِ فِي الْعِرَاقْ». Per l'alif: «أَمَّا الأَلِفُ الْمَدِّيَّةْ، وَهِيَ الَّتِي نَمُدُّ بِهَا الصَّوْتْ، فَهِيَ الْحَرْفُ قَبْلَ الأَخِيرْ».",
+     "o": [
+      "Sì, tutte e due",
+      "Solo Nasr",
+      "Solo l'alif",
+      "Nessuna"
+     ],
+     "r": 0
+    },
+    {
+     "id": "alif",
+     "t": "L'alif sempre sakina e preceduta da fatha: confermi?",
+     "p": [
+      [
+       "questions/pic/v-alif.jpg",
+       "Come si vede nel video"
+      ]
+     ],
+     "c": "L'ho verificato in due modi. Il libro lo dice due volte (pagine 66 e 67). E ho contato tutte le alif del testo di quran.com: 21.449 si leggono e vengono tutte dopo una fatha (o un tanwin fath); nessuna ha una vocale propria. Restano fuori le 3.722 alif che si scrivono ma non si leggono, e 13 nelle lettere iniziali come «الٓمٓ», dove si legge il nome della lettera.",
+     "o": [
+      "Sì, resta com'è",
+      "Da spiegare meglio: scrivo nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "resto",
+     "t": "Il resto del video è confermato?",
+     "c": "Tutto quello che non è scritto qui sopra resta uguale: bottega, foglio, vasca, al-Husary, quiz, chiusura.",
+     "o": [
+      "Sì, procedi con le correzioni",
+      "C'è altro: lo scrivo nella nota"
+     ],
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "video",
+   "name": "Il video intero",
+   "intro": "Il video è nella chat (4 minuti e 59 secondi). Guardalo una volta tutto, con l'audio, poi rispondi qui. Le risposte si salvano da sole. Tocca una foto per vederla grande.",
+   "q": [
+    {
+     "id": "why",
+     "t": "La frase sul perché di 29 e 28 va bene?",
+     "p": [
+      [
+       "questions/pic/v-numeri.jpg",
+       "Al secondo 0:27: hamza e alif sotto i due numeri"
+      ]
+     ],
+     "c": "Hai scelto di aggiungerla. La voce dice: «فَالْهَمْزَةُ وَالأَلِفُ حَرْفَانِ فِي النُّطْقْ، وَحَرْفٌ وَاحِدٌ فِي الْكِتَابَةْ». Cioè: hamza e alif sono due lettere quando si parla e una sola quando si scrive.",
+     "w": "È l'unica frase del video che non viene dal capitolo.",
+     "o": [
+      "Sì, va bene",
+      "Da cambiare: scrivo la frase nella nota",
+      "Meglio toglierla"
+     ],
+     "r": 0
+    },
+    {
+     "id": "voice",
+     "t": "La voce si sente sempre bene sopra i sottofondi?",
+     "c": "Ogni luogo ha il suo suono: acqua al fiume, grilli nella bottega, quasi silenzio sul foglio e da al-Husary, acqua alla vasca, notte sulla strada, uccelli all'alba.",
+     "w": "Ho misurato la distanza fra voce e sottofondo in tutta la lezione, ma l'orecchio che decide è il tuo.",
+     "o": [
+      "Sì, voce chiara e suoni giusti",
+      "I sottofondi sono troppo forti",
+      "I sottofondi sono troppo deboli"
+     ],
+     "r": 0
+    },
+    {
+     "id": "abjadvoice",
+     "t": "Le parole dell'abjad sono pronunciate bene?",
+     "p": [
+      [
+       "questions/pic/v-strada.jpg",
+       "Da 2:49 a 3:01: Oriente sopra, Occidente sotto"
+      ]
+     ],
+     "c": "Ascolta con attenzione da 2:38 a 3:01, soprattutto «سَعْفَصْ» con la sin (Oriente) e «صَعْفَضْ» con la sad (Occidente).",
+     "w": "Alla prima registrazione la voce diceva «صعفص», quindi sbagliava. Ho rifatto quel pezzo e l'ho misurato. Restano da giudicare a orecchio «ضَظَغْ» e «ظَغَشْ»: il programma che trascrive non distingue bene la dad dalla dha.",
+     "o": [
+      "Sì, sono giuste",
+      "Una parola è sbagliata: la scrivo nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "husary",
+     "t": "La recitazione di al-Husary è tagliata bene?",
+     "p": [
+      [
+       "questions/pic/v-nas.jpg",
+       "A 2:01: an-Nas 1, con hamza, بّ, نّ e alif accese"
+      ],
+      [
+       "questions/pic/v-ikhlas.jpg",
+       "A 3:46 si ascolta al-Ikhlas 1, qui la risposta"
+      ]
+     ],
+     "c": "Ci sono due ascolti: 2:01 e 3:46. Ascolta l'inizio e la fine di tutti e due.",
+     "o": [
+      "Sì, inizio e fine sono giusti",
+      "Qualcosa è tagliato male (scrivi il minuto nella nota)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "clear",
+     "t": "La lezione si capisce, anche senza audio?",
+     "p": [
+      [
+       "questions/pic/v-punti.jpg",
+       "0:43: la goccia mette i punti"
+      ],
+      [
+       "questions/pic/v-alif.jpg",
+       "1:14: solo l'alif in oro"
+      ],
+      [
+       "questions/pic/v-stati.jpg",
+       "1:33: acqua ferma e acqua che si muove"
+      ]
+     ],
+     "c": "Prova a guardare una parte senza audio, per esempio da 0:33 a 1:45.",
+     "o": [
+      "Sì, si capisce",
+      "Qualcosa non è chiaro (scrivi il minuto nella nota)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "go",
+     "end": true,
+     "t": "Il video è confermato? Poi preparo tre copertine e il testo per YouTube.",
+     "o": [
+      "Sì, vai con le copertine",
+      "No, prima cambia quello che ho scritto"
+     ],
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "story",
+   "name": "Storia e luoghi",
+   "intro": "Tutti i luoghi e gli oggetti qui sotto sono dipinti da ChatGPT per questa lezione. Il codice ha messo solo scritte, luci, linee, luna e stelle; lo shaykh è quello di sempre. Tocca una risposta per ogni domanda: si salva da sola. Tocca una foto per vederla grande.",
+   "q": [
+    {
+     "id": "storia",
+     "t": "Ti piace la storia della penna e della goccia d'oro?",
+     "p": [
+      [
+       "story/tutto.jpg",
+       "La storia intera, gli elementi e un fotogramma dell'intro (primo riquadro)"
+      ]
+     ],
+     "c": "Una canna del fiume diventa penna. La sua goccia d'oro dà i punti alle lettere. Poi si va nella bottega, sul foglio, alla vasca, da al-Husary, sulla strada che si divide, e si torna al fiume all'alba.",
+     "w": "Chi guarda senza audio deve capire la regola. L'immagine da ricordare è lo scaffale con le 29 lettere: la hamza è la prima, «لا» è la penultima.",
+     "o": [
+      "Sì, va bene così",
+      "Sì, ma con le modifiche che scrivo nella nota",
+      "No, cerchiamo un'altra storia"
+     ],
+     "r": 0
+    },
+    {
+     "id": "punti",
+     "t": "I punti delle lettere si capiscono così?",
+     "p": [
+      [
+       "story/3-goccia.jpg",
+       "La goccia cade sulla lettera ancora senza punti"
+      ],
+      [
+       "story/4-scaffale.jpg",
+       "Le 29 lettere al loro posto"
+      ]
+     ],
+     "c": "All'inizio tre forme sono uguali. La goccia mette un punto sotto (ب), due sopra (ت), tre sopra (ث). Poi tutte le lettere vanno sullo scaffale, con le famiglie simili vicine.",
+     "w": "Il libro dice che l'imam Nasr ibn Asim le ha ordinate per somiglianza e ha messo i punti per distinguerle. Lui non viene disegnato: si vedono solo la penna e il suo nome.",
+     "o": [
+      "Sì, chiaro",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "numeri",
+     "t": "Il libro dice 29 lettere pronunciate e 28 scritte. Spieghiamo il perché?",
+     "p": [
+      [
+       "story/2-due-numeri.jpg",
+       "I due conteggi"
+      ],
+      [
+       "story/5-due-alif.jpg",
+       "La hamza e l'alif"
+      ]
+     ],
+     "c": "Il libro dà i due numeri ma non dice il motivo. Di solito si spiega così: nella scrittura la hamza e l'alif contano come una lettera sola.",
+     "w": "Se lo diciamo, aggiungiamo una cosa che nel capitolo non c'è. Il video fa comunque vedere subito dopo che hamza e alif sono due lettere diverse.",
+     "o": [
+      "No, restiamo al libro",
+      "Sì, aggiungiamo una frase breve"
+     ],
+     "r": 0
+    },
+    {
+     "id": "alif",
+     "t": "L'alif si capisce così?",
+     "p": [
+      [
+       "story/5-due-alif.jpg",
+       "Prima: due lettere diverse"
+      ],
+      [
+       "story/6-alif-ferma.jpg",
+       "Poi: la ب con la fatha, e solo dopo nasce l'alif"
+      ]
+     ],
+     "c": "«لا» è il nome con cui il libro indica l'alif. Per non far credere che l'alif sia «لا» intera, subito dopo la mostro accanto a un'altra lettera: بَ, poi بَا, con solo l'alif in oro.",
+     "w": "È il punto dove è più facile capire male. Me lo ha segnalato anche ChatGPT.",
+     "o": [
+      "Sì, con tutti e due i passaggi",
+      "Solo «لا», come nel libro"
+     ],
+     "r": 0
+    },
+    {
+     "id": "stati",
+     "t": "La vasca per lettera ferma, con vocale e con shadda va bene?",
+     "p": [
+      [
+       "story/7-stati.jpg",
+       "Acqua ferma = lettera ferma; acqua che si muove = vocale"
+      ],
+      [
+       "story/8-shadda.jpg",
+       "Due ب, la prima ferma e la seconda con vocale, diventano una"
+      ]
+     ],
+     "c": "Sotto la lettera ferma l'acqua è immobile. Sotto le lettere con vocale si muove. Per la shadda le due lettere si uniscono davvero in una.",
+     "w": "Le lettere non affondano e non saltano: così nessuna vocale sembra un errore.",
+     "o": [
+      "Sì, va bene",
+      "Preferisco un'altra immagine: la scrivo nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "abjad",
+     "t": "Quanto spazio diamo all'ordine abjad?",
+     "p": [
+      [
+       "story/10-strada-comune.jpg",
+       "Le quattro parole comuni"
+      ],
+      [
+       "story/11-bivio.jpg",
+       "Poi l'ordine d'Oriente e quello d'Occidente"
+      ]
+     ],
+     "c": "Dodici parole: quattro comuni, poi quattro per l'Oriente e quattro per l'Occidente. Le due strade hanno la stessa luce, perché nessuna è sbagliata. I nomi di al-Shatibi e Ibn al-Jazari arrivano sulla strada d'Occidente.",
+     "w": "È nel libro, ma è la parte più lunga da ascoltare per chi comincia.",
+     "o": [
+      "Tutto, come nel libro",
+      "Più breve: le quattro parole comuni e solo i nomi dei due ordini"
+     ],
+     "r": 0
+    },
+    {
+     "id": "quiz",
+     "t": "I quiz vanno bene, in questi posti?",
+     "p": [
+      [
+       "story/12-quiz-1.jpg",
+       "Quiz 1, dopo hamza, vocali, shadda e recitazione"
+      ],
+      [
+       "story/13-quiz-2.jpg",
+       "Quiz 2, dopo tutta la strada dell'abjad"
+      ],
+      [
+       "story/14-quiz-3.jpg",
+       "Quiz 3, subito dopo il quiz 2"
+      ]
+     ],
+     "c": "All'inizio c'è una domanda aperta, senza risposta: «Quante sono?». Quiz 1, sulla regola: quante sono le lettere pronunciate? Quiz 2, da guardare: in quale di tre parole nuove c'è l'alif? Quiz 3, da ascoltare: al-Husary recita il primo versetto di al-Ikhlas, quale lettera hai sentito doppia?",
+     "w": "Nessuna domanda arriva subito dopo la sua spiegazione. Una è sulla regola, due su casi nuovi. La risposta giusta sta ogni volta in un posto diverso.",
+     "o": [
+      "Sì, tutti e tre così",
+      "Solo due: tolgo il quiz 1",
+      "Da cambiare: scrivo nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "husary",
+     "t": "Va bene an-Nas 1 come esempio recitato?",
+     "p": [
+      [
+       "story/9-husary.jpg",
+       "قُلۡ أَعُوذُ بِرَبِّ ٱلنَّاسِ"
+      ]
+     ],
+     "c": "Al-Husary recita il versetto intero. Mentre recita si accendono la hamza, le due lettere con shadda (ب e ن) e l'alif.",
+     "w": "È un versetto breve e contiene tutta la lezione: lettera ferma, le tre vocali, la hamza, la shadda e l'alif.",
+     "o": [
+      "Sì",
+      "Ne preferisco un altro: lo scrivo nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "luoghi",
+     "t": "I luoghi dipinti sono giusti accanto all'intro?",
+     "p": [
+      [
+       "story/1-fiume.jpg",
+       "Fiume di notte"
+      ],
+      [
+       "story/4-scaffale.jpg",
+       "Bottega del calligrafo"
+      ],
+      [
+       "story/15-alba.jpg",
+       "Fiume all'alba"
+      ]
+     ],
+     "c": "Otto sfondi nuovi: fiume, canne, bottega, foglio, vasca, veranda, strada, alba.",
+     "w": "Se un luogo non ti convince, lo rifaccio adesso, prima del video.",
+     "o": [
+      "Sì, tutti",
+      "Da rifare quello che scrivo nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "ok",
+     "end": true,
+     "t": "La storia è confermata? Posso registrare la voce e fare il video intero?",
+     "o": [
+      "Sì, procedi",
+      "No, prima cambia quello che ho scritto"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "asma",
+   "name": "Il video dei nomi e dei luoghi (rimandato: è nel backlog)",
+   "intro": "Rimandato su tua richiesta: non serve rispondere ora. Resta qui per quando lo faremo.",
+   "q": [
+    {
+     "id": "stili",
+     "t": "Ingressi: usiamo quattro stili a rotazione?",
+     "p": [
+      [
+       "questions/pic/s-boat.jpg",
+       "La barca con la lanterna"
+      ],
+      [
+       "questions/pic/s-clouds.jpg",
+       "La discesa tra le nuvole"
+      ],
+      [
+       "questions/pic/s-moon.jpg",
+       "La luna riflessa, una goccia la muove"
+      ]
+     ],
+     "c": "I filmati di prova sono nella chat. Il quarto stile è quello che hai già confermato (la luce sulle pietre). Lo scheletro non cambia: mare, isola, isolette, si entra. Vanno in ordine fisso, così due lezioni di fila non iniziano mai allo stesso modo.",
+     "o": [
+      "Sì, tutti e quattro a rotazione",
+      "Tolgo uno stile: scrivo quale nella nota",
+      "Solo quello già confermato"
+     ],
+     "r": 0
+    },
+    {
+     "id": "titolo",
+     "t": "Il video dei nomi: titolo e inizio",
+     "p": [
+      [
+       "../U0.N-asma-wa-amakin/story/1-apertura.jpg",
+       "Una strada di luce unisce le città"
+      ]
+     ],
+     "c": "Titolo: «أَسْمَاءٌ وَأَمَاكِنُ», nomi e luoghi. Voce: «أَهْلًا بِكْ. فِي دُرُوسِ التَّجْوِيدِ سَتَسْمَعُ أَسْمَاءَ رِجَالٍ وَأَمَاكِنْ. مَنْ هُمْ؟ وَأَيْنَ عَاشُوا؟ تَعَالَ نُسَافِرْ إِلَيْهِمْ.»",
+     "w": "Tutto il video è un solo viaggio sulla carta vera: la luce va di città in città. Durata circa 2 minuti e 20, senza quiz.",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "terre",
+     "t": "La carta dei luoghi",
+     "p": [
+      [
+       "../U0.N-asma-wa-amakin/story/2-oriente-occidente.jpg",
+       "L'immagine che hai già confermato, più l'Egitto"
+      ]
+     ],
+     "c": "Voce: «هُنَا الْمَشْرِقْ، كَالشَّامِ وَالْعِرَاقْ، وَأَهْلُهُ الْمَشَارِقَةْ. وَهُنَا الْمَغْرِبُ وَالأَنْدَلُسْ، وَأَهْلُهُمَا الْمَغَارِبَةْ.»",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "basra",
+     "t": "Bassora: Nasr ibn Asim",
+     "p": [
+      [
+       "../U0.N-asma-wa-amakin/story/3-basra.jpg",
+       "I punti cadono sulle tre lettere uguali"
+      ]
+     ],
+     "c": "Voce: «فِي الْبَصْرَةِ بِالْعِرَاقْ، نَصْرُ بْنُ عَاصِمٍ اللَّيْثِيّْ: نَقَطَ الْحُرُوفَ الْمُتَشَابِهَةْ، فَصِرْنَا نُفَرِّقُ بَيْنَ الْبَاءِ وَالتَّاءِ وَالثَّاءْ.»",
+     "w": "È nel libro (capitoli 4 e 20); la città viene da un'altra fonte.",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "kufa",
+     "t": "NUOVO. Kufa: Asim, Hafs e che cosa sono le القراءات",
+     "p": [
+      [
+       "../U0.N-asma-wa-amakin/story/4-kufa.jpg",
+       "Una lampada accende l'altra: il maestro e l'allievo. Nessuna persona disegnata"
+      ]
+     ],
+     "c": "Voce: «وَفِي الْكُوفَةِ الإِمَامُ عَاصِمٌ وَتِلْمِيذُهُ حَفْصْ. أَخَذَ حَفْصٌ الْقُرْآنَ عَنْ عَاصِمْ، وَبِرِوَايَتِهِ نَقْرَأُ الْيَوْمْ. وَالْقِرَاءَاتْ: وُجُوهٌ صَحِيحَةٌ لِقِرَاءَةِ الْقُرْآنْ، نَقَلَهَا الأَئِمَّةُ شَيْخًا عَنْ شَيْخْ.»",
+     "w": "«حفص عن عاصم» torna in moltissime lezioni.",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "shatiba",
+     "t": "Shatiba: l'imam al-Shatibi",
+     "p": [
+      [
+       "../U0.N-asma-wa-amakin/story/5-shatiba.jpg",
+       "L'immagine che hai già confermato; ora il libro porta il nome che si usa nelle lezioni"
+      ]
+     ],
+     "c": "Voce: «وَفِي شَاطِبَةَ بِالأَنْدَلُسْ وُلِدَ الإِمَامُ الشَّاطِبِيّْ. نَظَمَ حِرْزَ الأَمَانِي، قَصِيدَةً فِي الْقِرَاءَاتِ السَّبْعْ، نُسَمِّيهَا الشَّاطِبِيَّةْ. وَمِنْ طَرِيقِهَا نَتَعَلَّمُ رِوَايَةَ حَفْصْ.»",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "dimashq",
+     "t": "Damasco: l'imam Ibn al-Jazari",
+     "p": [
+      [
+       "../U0.N-asma-wa-amakin/story/6-dimashq.jpg",
+       "L'immagine che hai già confermato"
+      ]
+     ],
+     "c": "Voce: «وَمِنْ دِمَشْقَ الإِمَامُ ابْنُ الْجَزَرِيّْ، شَيْخُ الإِقْرَاءِ فِي زَمَانِهْ. نَظَمَ طَيِّبَةَ النَّشْرِ فِي الْقِرَاءَاتِ الْعَشْرْ، وَالْمُقَدِّمَةَ فِي التَّجْوِيدْ.» Di nuovo c'è solo la المقدمة.",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "tanta",
+     "t": "NUOVO. Tanta: al-Jamzuri",
+     "p": [
+      [
+       "../U0.N-asma-wa-amakin/story/7-tanta.jpg",
+       "Il libretto rosso, in versi, per i piccoli"
+      ]
+     ],
+     "c": "Voce: «وَفِي طَنْطَا بِمِصْرْ، سُلَيْمَانُ الْجَمْزُورِيّْ: نَظَمَ تُحْفَةَ الأَطْفَالْ، أَبْيَاتًا لِلصِّغَارِ فِي أَحْكَامِ التَّجْوِيدْ.»",
+     "w": "Il libro lo cita nelle lezioni sulla لام التعريف e sull'إخفاء. Nascita a Tanta e titolo del poema vengono da altre fonti.",
+     "o": [
+      "Sì, mettiamolo",
+      "No, togliamolo",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "fine",
+     "t": "La fine del viaggio",
+     "p": [
+      [
+       "../U0.N-asma-wa-amakin/story/8-fine.jpg",
+       "Tutte le città unite; la strada arriva al Mushaf"
+      ]
+     ],
+     "c": "Voce: «مِنْ مَدِينَةٍ إِلَى مَدِينَةْ، وَمِنْ شَيْخٍ إِلَى تِلْمِيذْ، حَتَّى وَصَلَ الْعِلْمُ إِلَيْكْ. فَإِذَا سَمِعْتَ اسْمًا فِي الدُّرُوسْ، فَارْجِعْ إِلَى هٰذِهِ الْخَرِيطَةْ.»",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "lezione6",
+     "t": "Nella lezione 6 basta dire questo?",
+     "c": "«فَعِنْدَ الْمَشَارِقَةْ، أَهْلِ الْمَشْرِقْ: ...» «وَعِنْدَ الْمَغَارِبَةْ، أَهْلِ الْمَغْرِبِ وَالأَنْدَلُسْ: ...» «وَعَلَى تَرْتِيبِ الْمَغَارِبَةِ مَشَى الشَّاطِبِيُّ وَابْنُ الْجَزَرِيّْ، وَهُمَا مِنْ أَئِمَّةِ الْقِرَاءَاتْ. مَنْ هُمَا؟ شَاهِدْ: أَسْمَاءٌ وَأَمَاكِنْ.» Mentre la voce rimanda al video, appare per un attimo la carta con il titolo.",
+     "w": "Circa 10 secondi in più: la lezione resta poco sopra i 5 minuti. Le frasi su Nasr di Bassora e sull'alif che allunga la voce, già confermate, restano.",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "posto",
+     "t": "Dove va il video dei nomi?",
+     "c": "Accanto all'introduzione, prima della lezione 1, senza numero: così le 66 lezioni non cambiano numero. Su Drive la cartella sarebbe «Rateel 00b - أسماء وأماكن».",
+     "o": [
+      "Sì, accanto all'introduzione, senza numero",
+      "Subito prima della lezione 6",
+      "Alla fine del corso, come approfondimento"
+     ],
+     "r": 0
+    }
+   ]
+  }
+ ]
+}
