@@ -22,7 +22,7 @@ Stati: ⬜ da fare · 🖼️ immagini da approvare · 🎬 in lavorazione · �
 | 02 | U0.L2 | مَا هُوَ عِلْمُ التَّجْوِيدِ؟ | ✅ fatto (4:39) | [video](https://drive.google.com/file/d/13IcL5798xCPvH7xm1xH_zXL6FTYhJ8Gu/view) |
 | 03 | U0.L3 | حُكْمُ التَّجْوِيدِ | ✅ fatto (5:14) | [video](https://drive.google.com/file/d/1zb2GbGwRGtKDMU3awCE7Gg6YQdfqWtk5/view) |
 | 04 | U0.L4 | التَّعَوُّذُ | ⬜ da fare | |
-| 05 | U0.L5 | الْبَسْمَلَةُ وَأَحْكَامُهَا بَيْنَ السُّورَتَيْنِ | ⬜ da fare | |
+| 05 | U0.L5 | الْبَسْمَلَةُ وَأَحْكَامُهَا بَيْنَ السُّورَتَيْنِ | 🖼️ storia e immagini da approvare | |
 | | **U1** | **الْحُرُوفُ وَجِهَازُ النُّطْقِ** | ⬜ ingresso con le isolette | |
 | 06 | U1.L1 | الْحُرُوفُ الْعَرَبِيَّةُ | ⬜ da fare | |
 | 07 | U1.L2 | أَعْضَاءُ النُّطْقِ | ⬜ da fare | |

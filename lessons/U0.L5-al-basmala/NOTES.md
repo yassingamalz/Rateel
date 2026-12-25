@@ -1,8 +1,8 @@
-# U0.L5 «الْبَسْمَلَةُ وَأَحْكَامُهَا بَيْنَ السُّورَتَيْنِ»: story (first draft 2026-12-25, not yet seen by the owner)
+# U0.L5 «الْبَسْمَلَةُ وَأَحْكَامُهَا بَيْنَ السُّورَتَيْنِ»: story (first proposal 2026-12-25, waits for the owner)
 Source: the book, chapter 3, pp. 55-56, 59-61 (`curriculum/sources/03-al-taawwudh-wal-basmala.md`); steps: `curriculum/content/U0.L5.json`; words of the voice: `mkscript.py`.
 
 **In one sentence:** the basmala belongs to the surah that comes: it opens every surah but at-Tawba, and between two surahs it must never seem to be the end of the one before.
-**As one physical action:** a boat with a lantern brings the reader to the landing of each surah. Where the boat is tied, there it belongs.
+**As one physical action:** a boat with a lantern brings the reader to the landing of each surah; between two surahs a plank down = the voice goes on, up = it stops.
 **Picture to remember:** the boat between two quays: tied only to the quay of the surah that is over, it looks as if it were part of it.
 **Object of the lesson:** the boat with the lantern and the plain sail (the small green boat of the intro comes back, now with a task). **Place:** the lagoon of the garden islands.
 
@@ -25,7 +25,16 @@ Source: the book, chapter 3, pp. 55-56, 59-61 (`curriculum/sources/03-al-taawwud
 | s13 | | boat, two ways, two quays, plank → sentences; emblem; dawn |
 
 False meanings to avoid: the basmala is not only a means; at-Tawba lacks nothing (same light, no broken landing); the boat's staying away in s06 is «الأولى», not forbidden: no coral; coral only in b4.
-Signs: plank up / down = stop / join, a new light = a new breath: the bridge of U0.L4, brought back smaller, with the light that goes on. **New sign proposed:** the thing to which the boat is tied = the surah to which the basmala belongs.
+Signs: plank up / down = stop / join, a new light = a new breath: the bridge of U0.L4, brought back smaller, with the light that goes on. The planks say only stop / join, never to whom the basmala belongs; **new sign proposed** for b4 alone: a coral bracket that puts basmala and finished surah together = the false impression.
 Not in the book's chapter: WHY a pronoun wants the basmala (after the isti'adha it could be taken to go back to the shaytan). Asked to the owner before it is said (`mkscript.py`, `WITH_REASON`).
 Recitation: al-Husary Muallim (everyayah.com), files whole, silence round each: 9:1 (1.20-16.75), 41:47 words 1-4 (.30-3.45, then 3.6 s of silence: a true pause), 112:4 (.10-5.00), 1:1 (.05-4.25), 113:1 (.15-4.45); word times from quran.com (recitation 12), each heard alone by whisper: right (`cuts.py`). He is recorded with pauses only: b2 and b3 are shown, not recited.
 Painted: `tools/u0l5bg.list`, `tools/u0l5.list`. Voice: the rule of 2026-12-25 (`tools/tts_whole.py`), after the owner's yes to the story.
+
+## Asked to ChatGPT (2026-12-25), taken into the story
+- Being tied is not belonging in general: with both planks up the basmala would belong to nobody, with both down to two surahs. The false impression is shown only in b4 (bracket).
+- Every island equally bright, at-Tawba too; «إِلَّا التَّوْبَةَ» also beside the beginning in s05; in s06 the boat stays in sight and «الأَوْلَى» is written (not forbidden); in s07 «قَدْ تَتَعَيَّنُ» is written; «قطع / وصل» at each joint.
+- Voice: the categories of p. 56 in the book's own words; the question of s08 is «ما الذي قد يتعيّن», not «ما المختار».
+- To do in the video: a sign for the isti'adha before both ways of s05.
+
+## State
+- **2026-12-25:** 6 places and 5 sheets painted at the first try (`engine/img/l5*`); `scenes.py`, `story.py` (real frames), `sheet.py` (`story/tutto.jpg`). Questions page, round `story`: https://claude.ai/artifact/GKjRXps3C6MbRETgWuheye (slug 7c169ca1-423a-4f6e-8698-93e0f5e89d69). **STOP: waits for the owner.** Then voice, `lesson.py`, 25 fps.
