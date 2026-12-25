@@ -220,7 +220,7 @@ def setup(E):
             w = 700; q = w / 1360; y = MY + 8 + d; stamp(c, ob("l2_case", (20, 45, 1360, 702), w, .82, .86), MX, y); h = win(u, 1.7, 2.9, .4, .4)
             for i, (b, a0, a1) in enumerate(((377, 200, 1160), (448, 180, 1180), (523, 160, 1200))): strand(c, y + (b - 351) * q, MX + (a0 - 680) * q, MX + (a1 - 680) * q, NB, beads(t, i, IN[3] + .3, h), 58 * q, (STOP,))
         fade(out, k, f, 24.)
-    IN = [q - .15 for q in O]; closing(L, "s15", [(p.replace("،", "<q>،</q>"), q) for p, q in zip(st["points"], O)], [polished, spoken, speeds, cased], at("s15", "بَارَكَ") - .3, at("s15", "أَحْسَنْتَ")); return _quieter(L)
+    IN = [q - .15 for q in O]; closing(L, "s15", [(p.replace("،", "<q>،</q>"), q) for p, q in zip(st["points"], O)], [polished, spoken, speeds, cased], at("s15", "بَارَكَ") - .3, at("s15", "أَحْسَنْتَ")); E.DUCK = 6.; return _quieter(L)
 def lapis(w):
     """the bar of the madd, painted rose, in lapis blue: rose is near the coral of the mistakes"""
     if ("lapis", w) not in _c:

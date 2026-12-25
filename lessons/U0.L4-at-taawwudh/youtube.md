@@ -3,7 +3,7 @@ Cover: `cover.jpg` (`tools/cover.py`), B: the three towers, chosen by the owner.
 
 ## Title
 ```
-التعوذ قبل القراءة: حكمه وأوجهه الأربعة مع البسملة | رَتِّلْ، الدرس 4
+الدرس 4: التعوذ قبل القراءة: حكمه وأوجهه الأربعة مع البسملة | رَتِّلْ
 ```
 
 ## Description

@@ -261,11 +261,28 @@ def load():
     g = globals(); L = importlib.import_module("lesson").setup(sys.modules[__name__]); g["STAGE"] = L
     g["TR"], g["FXB"], g["FXS"], g["CAM"], g["TOTAL"], g["AU"], g["JOBS"], g["BGF"], g["FRONTF"] = L.finish(); return L
 def cuts(n): return [round(TOTAL * FPS * i / n) for i in range(n + 1)]
+DUCK = 0.   # dB: how much the surroundings go down, softly, while somebody speaks or recites (rule of the owner, 2026-12-25: the narrator is never lost). A lesson sets E.DUCK; measure with tools/under.py
+def under_voice(n, sr):
+    """the volume of everything that is not voice, for n samples: 1 in the pauses, DUCK dB lower under the voice; down in .5 s before it, up again in .9 s; pauses under 1.8 s stay low (no pumping)"""
+    if not DUCK: return np.ones(n)
+    sp = []
+    for t, a, g, tr in sorted(AU, key=lambda q: q[0]):
+        if g != "voice": continue
+        d = tr[1] - tr[0] if tr else float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path(a)], capture_output=True, text=True, check=True).stdout)
+        if sp and t - sp[-1][1] < 1.8: sp[-1][1] = max(sp[-1][1], t + d)
+        else: sp.append([t, t + d])
+    T = np.arange(n) / sr; k = np.zeros(n)
+    for a, b in sp: k = np.maximum(k, nez((T - a + .55) / .5) * (1 - nez((T - b - .05) / .9)))
+    return 10 ** (-DUCK * k / 20)
 def assemble(n):
     open("clips/l.txt", "w").write("".join(f"file 'c{i}.mp4'\n" for i in range(n))); ins, fl = [], []
     for i, (t, a, g, tr) in enumerate(AU):
         ins += ["-i", path(a)]; v = "loudnorm=I=-17:TP=-2:LRA=9,aresample=48000," if g == "voice" else f"volume={g},"; at_ = f"atrim={tr[0]:.3f}:{tr[1]:.3f},asetpts=PTS-STARTPTS,afade=t=in:d=0.04,afade=t=out:st={tr[1]-tr[0]-(.24 if 'husary' in a else .12):.3f}:d={.24 if 'husary' in a else .12}," if tr else ""
         fl.append(f"[{i}:a]aresample=48000,aformat=channel_layouts=stereo,{at_}{v}adelay={int(t*1000)}:all=1[a{i}]")
-    fl.append("".join(f"[a{i}]" for i in range(len(AU))) + f"amix=inputs={len(AU)}:normalize=0:duration=longest,alimiter=limit=0.8:level=false[o]")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + ins + ["-filter_complex", ";".join(fl), "-map", "[o]", "-t", f"{TOTAL:.3f}", "out/a.wav"], check=True)
+    bus = {q: [i for i, c in enumerate(AU) if (c[2] == "voice") == q] for q in (True, False)}; N_ = int(TOTAL * 48000); w = {}   # the voice and the rest apart, so that the rest can go down under the voice
+    for q, m in bus.items(): fl.append("".join(f"[a{i}]" for i in m) + f"amix=inputs={len(m)}:normalize=0:duration=longest,apad[b{int(q)}]")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error"] + ins + ["-filter_complex", ";".join(fl)] + [x for q in bus for x in ("-map", f"[b{int(q)}]", "-t", f"{TOTAL + 1:.3f}", "-c:a", "pcm_f32le", "-f", "f32le", f"out/b{int(q)}.f32")], check=True)
+    for q in bus: w[q] = np.fromfile(f"out/b{int(q)}.f32", np.float32).reshape(-1, 2)[:N_]; os.remove(f"out/b{int(q)}.f32")
+    mix = w[True] + w[False] * under_voice(len(w[False]), 48000)[:, None].astype(np.float32)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", "48000", "-ac", "2", "-i", "-", "-af", "alimiter=limit=0.8:level=false", "-t", f"{TOTAL:.3f}", "out/a.wav"], input=mix.tobytes(), check=True)
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", "clips/l.txt", "-i", "out/a.wav", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "out/full.mp4"], check=True); print("total", TOTAL)

@@ -1,9 +1,12 @@
 {
  "U0.L0-intro": {
-  "video": "21TSRR0CUjQ",
+  "video": "7ppYjIcO1HI",
   "cover": true,
   "playlist": "PLG4WgSg4-qLo",
-  "comment": true
+  "comment": "UgzQZs7vn3AO9KvftiR4AaABAg",
+  "deleted": [
+   "21TSRR0CUjQ"
+  ]
  },
  "U0.L1-al-quran": {
   "video": "yTarQ09wE0E",
@@ -12,15 +15,22 @@
   "comment": "UgwqfKFKd3EUPtdlSLR4AaABAg"
  },
  "U0.L2-ma-huwa-at-tajwid": {
-  "video": "3HEC2ATDF0k",
+  "video": "cM8k_A0juBA",
   "cover": true,
   "playlist": "PLG4WgSg4-qLo",
-  "comment": "UgzZKWC55OAkN5OcYZR4AaABAg"
+  "comment": "Ugydx7tLVo6TDglNfth4AaABAg",
+  "deleted": [
+   "3HEC2ATDF0k"
+  ]
  },
  "U0.L3-hukm-at-tajwid": {
-  "video": "bAHujsZN0Us",
+  "video": "7ECdAH3BjUI",
   "cover": true,
-  "playlist": "PLG4WgSg4-qLo"
+  "playlist": "PLG4WgSg4-qLo",
+  "comment": "UgzKXs2qNV4hhL04Lsx4AaABAg",
+  "deleted": [
+   "bAHujsZN0Us"
+  ]
  },
  "U0.L4-at-taawwudh": {
   "video": "Y3ofxomPsKg",

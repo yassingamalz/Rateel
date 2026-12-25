@@ -4,7 +4,9 @@
   python -I lessons/tools/youtube.py check                          # which channel the key opens (reads only)
   python -I lessons/tools/youtube.py plan   U0.L0-intro VIDEO.mp4   # texts, cover, playlist, limits (no network)
   python -I lessons/tools/youtube.py upload U0.L0-intro VIDEO.mp4   # private video + cover + playlist
+  python -I lessons/tools/youtube.py renew  U0.L3-... VIDEO.mp4     # a new version of a PRIVATE video: new link, takes its place in the playlist; the old one is kept, private
   python -I lessons/tools/youtube.py publish U0.L0-intro            # makes the uploaded video public
+  python -I lessons/tools/youtube.py title   U0.L3-...              # puts the title of the sheet on the video already uploaded, nothing else
   python -I lessons/tools/youtube.py comment U0.L0-intro            # first comment of the sheet, once the video is public
 
 Texts from <lesson>/youtube.md, cover from <lesson>/cover.jpg. Every write first checks that the key is for CHANNEL.
@@ -137,7 +139,7 @@ def main():
     if a == ["check"]:
         login()
         return
-    if len(a) == 3 and a[0] in ("plan", "upload"):
+    if len(a) == 3 and a[0] in ("plan", "upload", "renew"):
         cmd, lesson, f = a[0], a[1].strip("/"), Path(a[2])
         s = sheet(lesson)
         if not f.is_file():
@@ -148,6 +150,12 @@ def main():
             return
         h, st = login(), load()
         e = st.setdefault(lesson, {})
+        if cmd == "renew" and "video" in e and not e.get("renewing"):
+            v = ok(requests.get(f"{API}/videos", params={"part": "status", "id": e["video"]}, headers=h, timeout=30), "old video").json()["items"]
+            if v and v[0]["status"]["privacyStatus"] != "private":
+                sys.exit("the video on YouTube is not private: the owner decides first")
+            st[lesson] = e = {"old": e.get("old", []) + [e["video"]], "renewing": True}  # upload goes on as for a new one
+            save(st)
         if "video" not in e:
             e["video"] = send(h, s, f)
             save(st)
@@ -164,6 +172,14 @@ def main():
                 "playlistId": pid, "position": before,
                 "resourceId": {"kind": "youtube#video", "videoId": e["video"]}}}), "playlist item")
             e["playlist"] = pid
+            save(st)
+        if e.get("renewing"):
+            for old in e["old"]:   # only its place in the playlist: the old video itself is not deleted
+                q = ok(requests.get(f"{API}/playlistItems", headers=h, timeout=30, params={
+                    "part": "id", "playlistId": e["playlist"], "videoId": old}), "old item").json().get("items", [])
+                for i in q:
+                    ok(requests.delete(f"{API}/playlistItems", params={"id": i["id"]}, headers=h, timeout=30), "old item out")
+            del e["renewing"]
             save(st)
         print(f"private: https://youtu.be/{e['video']}")
     elif len(a) == 2 and a[0] == "publish":
@@ -194,6 +210,18 @@ def main():
         e["comment"] = r.json()["id"]
         save(st)
         print("comment written:", m.group(1).strip())
+    elif len(a) == 2 and a[0] == "title":
+        st, lesson = load(), a[1].strip("/")
+        if "video" not in st.get(lesson, {}):
+            sys.exit(f"{lesson}: not uploaded")
+        s, h, v = sheet(lesson), login(), st[lesson]["video"]
+        old = ok(requests.get(f"{API}/videos", params={"part": "snippet", "id": v}, headers=h, timeout=30), "video").json()["items"][0]["snippet"]
+        # an update resets what it leaves out: everything else goes back as it was
+        keep = {k: old[k] for k in ("description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage") if k in old}
+        now = ok(requests.put(f"{API}/videos", params={"part": "snippet"}, headers=h, timeout=30,
+                              json={"id": v, "snippet": {**keep, "title": s["title"]}}), "title").json()["snippet"]
+        lost = [k for k in keep if (sorted(now.get(k, [])) != sorted(keep[k]) if k == "tags" else now.get(k) != keep[k])]
+        print(old["title"], "->", now["title"], "| CHANGED TOO: " + ", ".join(lost) if lost else "| the rest as before")
     else:
         sys.exit(__doc__)
 

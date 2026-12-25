@@ -52,7 +52,7 @@ def setup(E):
         ("e1", "ٱلرَّحۡمَٰنُ", 100), ("e2", "عَسَىٰ", 100), ("e3", "ٱلطَّلَٰقُ", 100), ("e4", "ٱلتَّلَاقِ", 100), ("f1", "الإِخْلَالُ بِهَا لَحْنٌ خَفِيٌّ", 92), ("f2", "كَتَرْقِيقِ الرَّاءِ الْمَفْتُوحَةِ وَالْمَضْمُومَةِ", 84), ("f3", "وَعَدَمِ تَبْيِينِ الْهَمْسِ وَالتَّفَشِّي", 84),
         ("g1", "فِي التَّلَقِّي", 88), ("g2", "فِي التِّلَاوَةِ الْمُعْتَادَةِ", 88), ("g3", "كَذِبٌ فِي الرِّوَايَةِ", 64), ("g4", "مِنَ الْمُتْقِنِ الْعَالِمِ", 64), ("g5", "مِنْ عَامَّةِ الْمُسْلِمِينَ", 64), ("k1", "حَرَامٌ", 84), ("k2", "مَعِيبٌ", 84), ("k3", "تَرَكَ الأَكْمَلَ", 56), ("k4", "وَلَا شَيْءَ عَلَيْهِ", 56),
         ("m1", "مِنْ حَرْفٍ إِلَى حَرْفٍ: لَا مَانِعَ", 76), ("m2", "ضِمْنَ الْحَرْفِ: طَبَقَةٌ وَاحِدَةٌ", 76), ("m3", "تَغْيِيرُهَا يُقَطِّعُ الْحَرْفَ", 80), ("m4", "لِلْمُدُودِ وَالْغُنَّاتِ", 84), ("m5", "مَنْ قَدَّمَ الْحُكْمَ الْمُوسِيقِيَّ أَثِمَ", 72), ("z1", "الْقِرَاءَةُ بِالطَّبْعِ وَالسَّلِيقَةِ", 104)): lab(k, h, s)
-    for st, q, z in (("s07", Q7, 88), ("s12", Q12, 62)): [lab(st + o["id"], SAW(o["text"]), z) for o in q["options"]]
+    for st, q, z in (("s07", Q7, 55), ("s12", Q12, 47)): [lab(st + o["id"], SAW(o["text"]), z) for o in q["options"]]
     J = {k: L.job(h, 330) for k, h in dict(tha="ث", sin="س", hha="ح", kha="خ", sad="ص", taa="ط", ta="ت").items()}
     # ---- 3. what the balance weighs: right = the letter as it is, left = the letter as it is read
     fall = at("s03", "سِينًا") - .1; back = S["s04"] - 1.1; h1 = at("s08", "فَمَخَارِجُ") - .1; h2 = at("s08", "وَالصِّفَاتُ") - .2; wj = at("s08", "وَاجِبٌ") - .9; hr = at("s08", "حَرَامٌ") - .3; ta1 = at("s09", "حَتَّى") - .3; tb = at("s09", "تَفْخِيمُ") + .25; t9 = at("s09", "أَوْ") + .35; ta2 = at("s09", "طَاءً") - .3; end9 = S["s10"] - 1.2; hot7 = L.quizzes["s07"][1]
@@ -188,7 +188,7 @@ def setup(E):
         e = ez((t - T15) / D15)
         if e <= 0: sky(o, t, 1690, 150, 54); lay(o, "l3b_sea", 1., dy=40); steps(o, t); return
         sky(o, t, 1690 + 400 * e, 150 + 300 * e, 54, e); lay(o, "l3b_sea", 1., dy=40 + 20 * e + 50 * math.sin(math.pi * e), tone=1 + .08 * e); e < 1 and steps(o, t, 1920 * e, 684 * e); wall(o, t, -1920 * (1 - e), -684 * (1 - e))
-    EN = dict(s07=S["s08"] - .2, s12=T13 - .3); AN = dict(s07=(1262, 470, 132, (350, 510, 670)), s12=(594, 620, 140, (592, 747, 902)))
+    EN = dict(s07=S["s08"] - .2, s12=T13 - .3); AN = dict(s07=(1262, 476, 178, (346, 527, 708)), s12=(594, 616, 178, (604, 784, 964)))   # words inside the plate, with room (owner, 2026-12-25)
     def answers(o, t):
         for st, q in (("s07", Q7), ("s12", Q12)):
             x, w, h, ys = AN[st]; a, b = L.quizzes[st]; ri = "abc".index(q["correctId"])
@@ -197,7 +197,7 @@ def setup(E):
                 k = win(t, n0[st] - .3 + .22 * i, EN[st], .6, .45)
                 if k < .01: continue
                 hot = ez((t - b) / .5); dy = 30 * (1 - k); sign(o, x, y + dy, w, h, 0, k); hot > .004 and sign(o, x, y + dy, w, h, 1 if i == ri else 2, k * hot); hot > 0 and i == ri and I.glow(o, x, y, 420, GOLD, .14 * hot * k)
-                L.say(o, st + "abc"[i], x, y + 14 + dy, k * (1 - .55 * hot * (i != ri)), CREAM)
+                L.say(o, st + "abc"[i], x, y + (17 if st == "s07" else 20) + dy, k * (1 - .55 * hot * (i != ri)), CREAM)
     V.scene = scene
     # ---- 9. the words that uncover from the right
     def over(fg, t):
@@ -216,7 +216,7 @@ def setup(E):
         W_("m1", 1290, 300, vo + .2, one - .2, d=1.6); W_("m2", 1290, 300, at("s13", "ضِمْنَ") - .1, brk - .2, d=1.5); W_("m3", 1290, 300, brk + .5, mz - .1, CORAL, 1.2); W_("m4", 1290, 300, mz + .9, mus - .1, d=1.); W_("m5", 1290, 300, mus + .3, T15 - .1, CORAL, 1.6)
         W_("z1", 960, 420, at("s15", "الْقِرَاءَةُ") - .2, S["s16"] - .1, CREAM, 1.6)
         L.think(fg, "s07", 222, t, 900); L.think(fg, "s12", 188, t, 960)
-    L.over.append(over); [L.answers(st, [(AN[st][0], y, AN[st][1] // 2, 73) for y in AN[st][3]]) for st in AN]
+    L.QUIZ_IN = (.08, .30, .08, .07); L.over.append(over); [L.answers(st, [(AN[st][0], y, AN[st][1] // 2, AN[st][2] // 2) for y in AN[st][3]]) for st in AN]
     # ---- 10. the sounds of things, softly
     sf = lambda q, n, v, tr=None: L.AU.append((q, f"audio/sfx/{n}.wav", str(v), tr))
     [sf(T2 + .3 + .5 * i, f"step{i % 4 + 1}", .22) for i in range(5)]; [sf(q, "air", v) for q, v in ((Z0, .4), (Z1, .35), (T10 + .3, .5), (T13 + .3, .5), (T15 + .3, .5))]; [sf(a + .35, "stone", .22) for a, *_ in TURN]; [sf(b + .2, "latch", .12) for _, b, *_ in TURN]; sf(m_on + .2, "stone", .26); sf(m_off + .9, "stone", .20)
@@ -237,7 +237,7 @@ def setup(E):
         def f(c, d):
             v = ez((u - .6) / 1.8); x1, xm = MX + 330, MX - 330; y = MY + d; I.glow(c, MX, y, 330, GOLD, .25 * v); v > .02 and I.line_(c, F(np.stack([np.linspace(x1, x1 + (xm - x1) * v, 60), np.full(60, y)], 1)), GOLD, 15, .95); [I.line_(c, F([[x, y - 42], [x, y + 42]]), GOLD, 7, .95) for x in (x1 + 14, xm - 14)]
         fade(out, k, f, 24.)
-    closing(L, "s16", [(p.replace("،", CM), q) for p, q in zip(L.steps["s16"]["points"], O)], [fell, level, three, measure], at("s16", "بَارَكَ") - .3, at("s16", "أَحْسَنْتَ"), size=62); return _quieter(L)
+    closing(L, "s16", [(p.replace("،", CM), q) for p, q in zip(L.steps["s16"]["points"], O)], [fell, level, three, measure], at("s16", "بَارَكَ") - .3, at("s16", "أَحْسَنْتَ"), size=62); E.DUCK = 8.; return _quieter(L)
 def clear(fn):
     """what fn paints, with its holes: painted once on black and once on white"""
     a, b = np.zeros((H, W, 3), F), np.ones((H, W, 3), F); fn(a); fn(b); return np.dstack([a, np.clip(1 - (b - a).mean(2), 0, 1)]).astype(F)
