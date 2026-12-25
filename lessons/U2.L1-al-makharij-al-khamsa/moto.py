@@ -29,8 +29,8 @@ win = lambda t, a, b, d0=.12, d1=.3: ez((t - a) / d0) * (1 - ez((t - b) / d1))
 def frame(t):
     o = bg(); p = pose(t); no = O.way(p)[0][1] * p["voice"]; P.head(o, X, Y, S, p, t, lit=dict(nose=.85 * no)); air(o, p, t)
     q = P.place(p); k_ = S / P.S0; T = lambda v: (X + (v[0] - P.TOOTH[0]) * k_, Y + (v[1] - P.TOOTH[1]) * k_)   # a light on the place that works
-    spark(o, *T((1290, 640)), 95, win(t, T0 + 2.0, AYN + .1)); spark(o, *T((1238, 392)), 95, win(t, T0 + 4.0, QAF)); spark(o, *P.at("lips", p, X, Y, S), 90, win(t, T0 + 5.95, BA)); spark(o, *T((846, 398)), 80, win(t, NUN, T0 + 9.1))
-    for n, a, b, w in LET: k = ez((t - a + .04) / .12) * (1 - ez((t - b) / .4)); k > .01 and (glyph(o, n, 330, 380, k, .62), glyph(o, w, 330, 690, k, .62, CREAM))
+    spark(o, *T((1284, 640)), 130, win(t, T0 + 2.0, AYN + .1)); spark(o, *T((1238, 392)), 120, win(t, T0 + 4.0, QAF)); spark(o, *P.at("lips", p, X, Y, S), 90, win(t, T0 + 5.95, BA)); spark(o, *T((846, 398)), 80, win(t, NUN, T0 + 9.1))
+    for n, a, b, w in LET: k = ez((t - a + .04) / .12) * (1 - ez((t - b) / .4)); k > .01 and (glyph(o, n, 330, 330, k, .62), glyph(o, w, 330, 740, k, .62, CREAM))
     return np.uint8(o.clip(0, 1) * 255)
 def lips(p): q = P.place(p); return (q["s1"][len(P.FLOORP) + 1][1] - q["u1"][1][1] - 1) / P.S0
 G = O.curve(np.array([(836, 411), (850, 404), (866, 396), (890, 366), (922, 345), (978, 337), (1040, 337), (1098, 344)], float), n=20); wall = lambda y: np.interp(y, (300, 425, 507, 617, 727, 800), (1318, 1324, 1306, 1290, 1282, 1281))
