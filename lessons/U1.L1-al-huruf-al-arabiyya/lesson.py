@@ -1,6 +1,6 @@
 """U1.L1 «الْحُرُوفُ الْعَرَبِيَّةُ». Story in NOTES.md: a reed of the river becomes a pen; its golden drop gives the letters their dots.
 One way, no cut: river at night -> back through the window of the workshop, the 29 tablets -> down on the desk, the sheet -> into its green, up from the water of the basin -> into the wall, the porch of al-Husary -> out over the land, the road that divides -> the porch at dawn -> out to the river at dawn."""
-import json, math, types, cv2, numpy as np, world as WD
+import json, math, os, types, cv2, numpy as np, world as WD
 from kit import Stage, ez
 from scenes import *
 from scenes import F, _q
@@ -48,7 +48,7 @@ def setup(E):
     # ---- 1. the clock (al-Husary read on the spectrogram: cuts.py; the numbers and the abjad on the pauses of the voice: put.py)
     NAS, IKH = ("114001", .39, 7.30), ("112001", .74, 5.30)
     UNIT = [("u1pen", (128, 13, 855, 595), 330), ("u1mirror", (198, 9, 695, 600), 300), ("u1anvil", (169, 19, 749, 582), 300)]
-    D = entry(L, E, 1, 0, UNIT, lambda o, t, u: bank(o, t, 0, -.55 * (1 - ez(u / .98)) ** 2), moon=(960, 250), near=lambda o, t, v: passing(o, t, v)); L.nar("s01", D + .5, .9); L.nar("s02", .5, 1.9); L.nar("s03", 3.7, 1.0); L.nar("s04", 2.0, 1.1); L.nar("s05", 3.5, 1.2); L.nar("s06", 1.4, 2.6)
+    D = entry(L, E, 1, 0, UNIT, lambda o, t, u: bank(o, t, 0, -.55 * (1 - ez(u / .98)) ** 2), moon=(960, 250), near=lambda o, t, v: passing(o, t, v), style=os.environ.get("ENTRY", "stones")); L.nar("s01", D + .5, .9); L.nar("s02", .5, 1.9); L.nar("s03", 3.7, 1.0); L.nar("s04", 2.0, 1.1); L.nar("s05", 3.5, 1.2); L.nar("s06", 1.4, 2.6)
     L.nar("s08", 3.2, 1.6); L.nar("s09", 1.3, 3.2); L.nar("s10", 3.0, 2.2); r1 = L.recite("s10", *NAS, 1.6); L.quiz("q1", 1.7); L.nar("s12", 4.0, 1.0); L.nar("s13", .4, 2.0); L.quiz("q2", 4.0)
     L.nar("q3", 1.7, 1.3); r2 = L.recite("q3", *IKH, .4); a = L.t; L.t += L.THINK; b = L.t; L.t += 1.5; n0["q3x"] = L.t; L.AU += [(L.t, "audio/orus-q3-shadda-x.wav", "voice", None), (b + .05, "audio/chime.wav", "0.7", None)]; L.t += L.dur("q3", "x") + .9; L.quizzes["q3"] = (a, b)
     L.nar("s15", 3.6, 4.2); end = lambda st, k="n": n0[st if k == "n" else st + "x"] + L.dur(st, k)
