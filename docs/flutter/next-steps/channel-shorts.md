@@ -41,9 +41,19 @@ https://claude.ai/artifact/S7tPri1Hz9YQ3DpnNwe6c9, 12 questions, answers in db `
 banner) in `docs/design-assets/channel-shorts/`, sources in `src/` (`comp.js` composes them, paths of the session).
 Backgrounds painted by Codex. Handles without a channel on 2026-12-25: @rateel_tajweed, @rattil_tajweed, @siraajalquran.
 
+## Owner's answers, round 1 (2026-12-25, db `answers/r1`)
+- One sample for each series ✅; Orus asks, al-Husary recites ✅; picture A, the Rateel emblem ✅; new banner ✅; the sentence
+  on the sadaqa jariya stays ✅; 3 Shorts a week ✅; old recitations stay and new ones may come now and then ✅.
+- Look: «Il primo no» → sample 1 made again from zero (boat, basmala).
+- Name: none chosen; «Si può fare come canale base e progetti?» → asked again: channel = house, رَتِّلْ = its first project.
+- TikTok: «Abbiamo già tiktok» → which account, asked again.
+- Teacher: «Tanto il Husary fa bene»: no teacher for the recitation; the drawing of the mouth is not covered by that.
+
+## Samples
+Three videos sent in chat on 2026-12-25; sources and how to make them again: `docs/design-assets/channel-shorts/video/README.md`.
+
 ## Next
-- [x] ChatGPT's criticism.
-- [x] Questions page with samples.
-- [ ] The owner's answers (all 🟡 until then).
-- [ ] 3 sample Shorts as video, sent in chat; then the owner's yes before any batch.
-- [ ] Channel changes only after a separate yes.
+- [x] ChatGPT's criticism, questions page, 3 sample Shorts.
+- [ ] Round 2 on the same page (`answers/r2`): the three videos, name, TikTok, dates, upload and channel.
+- [ ] After the yes: upload private and scheduled, related video by hand in Studio, description and banner; the picture by hand.
+- [ ] Rights on the recordings of al-Husary: not checked, for the lessons too.

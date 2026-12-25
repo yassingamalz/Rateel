@@ -1,13 +1,272 @@
-{"title":"Shorts e canale: le tue scelte","rounds":[{"id":"r1","name":"Prime scelte","intro":"139 video verticali hanno fatto il 99% delle visualizzazioni del canale. Ho studiato i numeri e ho fatto criticare la mia proposta a ChatGPT. Qui scegli tu: niente cambia sul canale senza il tuo sì.","q":[
-{"id":"serie","t":"Da quale serie partiamo?","c":"1) Ascolta e osserva: una recitazione corretta, con la regola che si illumina. 2) Prima di leggere: una domanda pratica su isti'adha, basmala o tajwid. 3) Come si pronuncia: la bocca vista da dentro.","w":"Io volevo partire dalla pronuncia, che sugli altri canali fa milioni. ChatGPT obietta: chi ti segue ama ascoltare, e le lezioni sulle singole lettere non ci sono ancora. Ha ragione. Un video per serie ci dice che cosa funziona davvero da noi.","o":["Tutte e tre, un campione ciascuna","Solo Ascolta e osserva","Solo Come si pronuncia"],"r":0},
-{"id":"stile","t":"Lo stile dei tre campioni va bene?","p":[["shorts.jpg","Primo fotogramma dei tre campioni. Tocca per ingrandire"]],"c":"Da sinistra: che cosa dici prima di leggere (porta alla lezione 4), dov'è il madd (lezione 2), come il respiro diventa lettera (lezione 7, dal 28 dicembre). Durano 12-16 secondi e sono fatti apposta in verticale.","w":"Sono fotogrammi, non ancora video. Stesse isole, stesso verde e stesso carattere delle lezioni: chi arriva da uno Short riconosce il corso.","o":["Sì, così","Da cambiare: scrivo come nella nota"],"r":0},
-{"id":"voce","t":"Che voce si sente negli Shorts?","c":"Il Corano resta sempre una recitazione vera, mai la voce artificiale. Orus, la voce delle lezioni, può fare la domanda e la spiegazione.","w":"Chi scorre spesso guarda senza audio: la domanda è comunque scritta sullo schermo. I diritti sulle registrazioni di al-Husary sono da verificare, anche per le lezioni.","o":["Orus per la domanda, al-Husary per il Corano","Solo recitazione e testo scritto"],"r":0},
-{"id":"nome","t":"Come si chiama il canale?","p":[["ch-now.jpg","Oggi"],["ch-a.jpg","Proposta A, simulazione"],["ch-b.jpg","Proposta B, simulazione"]],"c":"Cambiano il nome mostrato e, se vuoi, l'indirizzo con la @. Iscritti e video restano. Oggi risultano senza canale @rateel_tajweed, @rattil_tajweed e @siraajalquran; @rattil e @rateel sono occupati. La conferma vera la dà YouTube Studio.","w":"«الأحاديث» promette hadith, ma ora insegniamo tajwid. ChatGPT e io scegliamo A: si capisce subito. B conserva «سراج» per chi ti conosce già.","o":["A: رَتِّلْ | تعلّم التجويد","B: رَتِّلْ | سراج القرآن","رَتِّلْ | سراج الأحاديث","Resta سراج الأحاديث"],"r":0},
-{"id":"foto","t":"Quale immagine del canale?","p":[["av.jpg","A: simbolo di Rateel. B: lampada sul libro"]],"c":"Sul telefono è un cerchio piccolissimo. Il simbolo è già su tutte le copertine; la lampada richiama «سراج».","w":"Quella di oggi è bianca, con una scritta che in piccolo non si legge.","o":["A: il simbolo","B: la lampada"],"r":0},
-{"id":"banner","t":"Il banner nuovo va bene?","p":[["banner-new.jpg","Immagine intera: il telefono mostra solo la fascia centrale"]],"c":"Dice «Impara il tajwid da zero» e sotto «Ascolta, osserva, applica». Metto anche una descrizione nuova e il corso in cima alla pagina.","o":["Sì, così","Da cambiare: scrivo come nella nota"],"r":0},
-{"id":"sadaqa","t":"La descrizione di oggi dice che il canale è una sadaqa jariya","c":"Dice anche che i guadagni della pubblicità sono donati. Posso tenere quella frase sotto la nuova descrizione del corso.","w":"È una promessa tua a chi ti segue: non la tolgo senza chiedere.","o":["Tienila","Toglila"],"r":0},
-{"id":"vecchi","t":"Che cosa facciamo con le vecchie recitazioni?","c":"Restano pubbliche e raccolte in una playlist, più in basso nella pagina. In cima va il corso.","w":"Hanno portato quasi tutti gli iscritti. Cancellarle farebbe perdere visualizzazioni e non aiuterebbe il corso.","o":["Restano, sotto il corso","Restano, e ogni tanto ne pubblico altre"],"r":0},
-{"id":"ritmo","t":"Quanti Shorts a settimana?","c":"Per quattro settimane, uno per serie: 12 in tutto. Poi guardiamo quale serie porta più persone alle lezioni e teniamo quella.","w":"Meglio un ritmo che regge accanto alle lezioni lunghe.","o":["3 a settimana","5 a settimana","2 a settimana"],"r":0},
-{"id":"social","t":"Instagram e TikTok?","c":"Gli stessi video verticali vanno bene anche lì. Gli account li apri tu.","w":"Prima vediamo se i tre campioni funzionano; però conviene prendere subito lo stesso nome, prima che lo usi qualcun altro.","o":["Prendo ora i nomi, pubblichiamo dopo","Pubblichiamo subito anche lì","Per ora solo YouTube"],"r":0},
-{"id":"maestro","t":"Chi controlla la pronuncia?","c":"Gli Shorts con la bocca o con una regola li vede un insegnante di tajwid prima dell'uscita. I campioni li vedi prima tu.","w":"Un errore in uno Short gira molto più che in una lezione, e resta legato al nome del corso.","o":["Ho un insegnante: li faccio vedere io","Non ce l'ho: partiamo dagli Shorts senza regole di pronuncia"],"r":0},
-{"id":"fine","end":true,"t":"Faccio i tre campioni in video?","c":"Li ricevi in chat. Nome, immagine e banner li preparo pronti; cambio il canale solo dopo un altro tuo sì.","o":["Sì, procedi","Aspetta: scrivo nella nota"],"r":0}]}]}
+{
+ "title": "Shorts e canale: le tue scelte",
+ "rounds": [
+  {
+   "id": "r2",
+   "name": "I tre video",
+   "intro": "I tre campioni sono in chat, come video. Ho seguito le tue risposte del primo giro, che trovi in fondo. Restano da decidere questi, il nome e TikTok.",
+   "q": [
+    {
+     "id": "v1",
+     "t": "Short 1, la basmala: va bene?",
+     "c": "Rifatto da capo, perché il primo fotogramma non ti piaceva: ora una barca naviga al tramonto. Domanda, basmala di al-Husary con le parole che si accendono, risposta: in ogni sura, tranne at-Tawba. Porta alla lezione 5. Dura 15 secondi.",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo che cosa nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "v2",
+     "t": "Short 2, il madd: va bene?",
+     "c": "Prima si ascolta e basta, poi si accendono la piccola alif e la ya. Il fiume si illumina nell'istante in cui al-Husary allunga il suono. Porta alla lezione 2. Dura 18 secondi.",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo che cosa nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "v3",
+     "t": "Short 3, dal respiro alla mim: va bene?",
+     "c": "Il respiro, le corde vocali da vicino, poi le labbra che si chiudono: أَمْ. La testa è quella che hai approvato nella lezione 7. Dura 16 secondi.",
+     "w": "Al-Husary garantisce la recitazione, ma non il disegno della bocca: qui resta utile l'occhio di un insegnante.",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo che cosa nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "nome2",
+     "t": "Canale base e progetti: quale nome tiene insieme tutto?",
+     "p": [
+      [
+       "ch-now.jpg",
+       "Oggi"
+      ],
+      [
+       "ch-a.jpg",
+       "Simulazione con il simbolo di Rateel"
+      ]
+     ],
+     "c": "Sì, si può fare. Il canale resta la casa di tutti i progetti e رَتِّلْ è il primo, con la sua playlist e i suoi Shorts. Un domani si aggiungono hadith o altro.",
+     "w": "Se il canale è la casa, il suo nome deve essere più largo di Rateel. «سراج» resta, così chi ti segue ti riconosce. Hai scelto il simbolo di Rateel come immagine: va bene finché Rateel è il progetto principale.",
+     "o": [
+      "سراج الأحاديث resta, رَتِّلْ è un progetto",
+      "سراج القرآن, رَتِّلْ è un progetto",
+      "رَتِّلْ | تعلّم التجويد, solo tajwid"
+     ],
+     "r": 0
+    },
+    {
+     "id": "tiktok",
+     "t": "Il vostro TikTok: usiamo quello?",
+     "c": "Scrivi nella nota il nome dell'account. Da qui non posso pubblicarci: ti mando i file e li carichi tu.",
+     "o": [
+      "Sì, gli stessi video anche lì",
+      "No, per ora solo YouTube"
+     ],
+     "r": 0
+    },
+    {
+     "id": "uscita",
+     "t": "Quando escono i primi tre?",
+     "c": "Il terzo parla della lezione 7, che diventa pubblica il 28 dicembre alle 17:00: deve uscire dopo.",
+     "o": [
+      "Martedì 29, giovedì 31, sabato 2 gennaio, ore 18",
+      "Li programmo io"
+     ],
+     "r": 0
+    },
+    {
+     "id": "fine2",
+     "end": true,
+     "t": "Carico i tre Shorts e aggiorno il canale?",
+     "c": "Carico i video come privati e programmati. Sul canale cambio la descrizione, tenendo la frase della sadaqa, e il banner. L'immagine del canale va cambiata a mano in Studio: ti mando il file.",
+     "o": [
+      "Sì, video e canale",
+      "Solo i video, il canale dopo",
+      "Aspetta: scrivo nella nota"
+     ],
+     "r": 0
+    }
+   ]
+  },
+  {
+   "id": "r1",
+   "name": "Primo giro: risposte date",
+   "intro": "139 video verticali hanno fatto il 99% delle visualizzazioni del canale. Ho studiato i numeri e ho fatto criticare la mia proposta a ChatGPT. Qui scegli tu: niente cambia sul canale senza il tuo sì.",
+   "q": [
+    {
+     "id": "serie",
+     "t": "Da quale serie partiamo?",
+     "c": "1) Ascolta e osserva: una recitazione corretta, con la regola che si illumina. 2) Prima di leggere: una domanda pratica su isti'adha, basmala o tajwid. 3) Come si pronuncia: la bocca vista da dentro.",
+     "w": "Io volevo partire dalla pronuncia, che sugli altri canali fa milioni. ChatGPT obietta: chi ti segue ama ascoltare, e le lezioni sulle singole lettere non ci sono ancora. Ha ragione. Un video per serie ci dice che cosa funziona davvero da noi.",
+     "o": [
+      "Tutte e tre, un campione ciascuna",
+      "Solo Ascolta e osserva",
+      "Solo Come si pronuncia"
+     ],
+     "r": 0
+    },
+    {
+     "id": "stile",
+     "t": "Lo stile dei tre campioni va bene?",
+     "p": [
+      [
+       "shorts.jpg",
+       "Primo fotogramma dei tre campioni. Tocca per ingrandire"
+      ]
+     ],
+     "c": "Da sinistra: che cosa dici prima di leggere (porta alla lezione 4), dov'è il madd (lezione 2), come il respiro diventa lettera (lezione 7, dal 28 dicembre). Durano 12-16 secondi e sono fatti apposta in verticale.",
+     "w": "Sono fotogrammi, non ancora video. Stesse isole, stesso verde e stesso carattere delle lezioni: chi arriva da uno Short riconosce il corso.",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "voce",
+     "t": "Che voce si sente negli Shorts?",
+     "c": "Il Corano resta sempre una recitazione vera, mai la voce artificiale. Orus, la voce delle lezioni, può fare la domanda e la spiegazione.",
+     "w": "Chi scorre spesso guarda senza audio: la domanda è comunque scritta sullo schermo. I diritti sulle registrazioni di al-Husary sono da verificare, anche per le lezioni.",
+     "o": [
+      "Orus per la domanda, al-Husary per il Corano",
+      "Solo recitazione e testo scritto"
+     ],
+     "r": 0
+    },
+    {
+     "id": "nome",
+     "t": "Come si chiama il canale?",
+     "p": [
+      [
+       "ch-now.jpg",
+       "Oggi"
+      ],
+      [
+       "ch-a.jpg",
+       "Proposta A, simulazione"
+      ],
+      [
+       "ch-b.jpg",
+       "Proposta B, simulazione"
+      ]
+     ],
+     "c": "Cambiano il nome mostrato e, se vuoi, l'indirizzo con la @. Iscritti e video restano. Oggi risultano senza canale @rateel_tajweed, @rattil_tajweed e @siraajalquran; @rattil e @rateel sono occupati. La conferma vera la dà YouTube Studio.",
+     "w": "«الأحاديث» promette hadith, ma ora insegniamo tajwid. ChatGPT e io scegliamo A: si capisce subito. B conserva «سراج» per chi ti conosce già.",
+     "o": [
+      "A: رَتِّلْ | تعلّم التجويد",
+      "B: رَتِّلْ | سراج القرآن",
+      "رَتِّلْ | سراج الأحاديث",
+      "Resta سراج الأحاديث"
+     ],
+     "r": 0
+    },
+    {
+     "id": "foto",
+     "t": "Quale immagine del canale?",
+     "p": [
+      [
+       "av.jpg",
+       "A: simbolo di Rateel. B: lampada sul libro"
+      ]
+     ],
+     "c": "Sul telefono è un cerchio piccolissimo. Il simbolo è già su tutte le copertine; la lampada richiama «سراج».",
+     "w": "Quella di oggi è bianca, con una scritta che in piccolo non si legge.",
+     "o": [
+      "A: il simbolo",
+      "B: la lampada"
+     ],
+     "r": 0
+    },
+    {
+     "id": "banner",
+     "t": "Il banner nuovo va bene?",
+     "p": [
+      [
+       "banner-new.jpg",
+       "Immagine intera: il telefono mostra solo la fascia centrale"
+      ]
+     ],
+     "c": "Dice «Impara il tajwid da zero» e sotto «Ascolta, osserva, applica». Metto anche una descrizione nuova e il corso in cima alla pagina.",
+     "o": [
+      "Sì, così",
+      "Da cambiare: scrivo come nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "sadaqa",
+     "t": "La descrizione di oggi dice che il canale è una sadaqa jariya",
+     "c": "Dice anche che i guadagni della pubblicità sono donati. Posso tenere quella frase sotto la nuova descrizione del corso.",
+     "w": "È una promessa tua a chi ti segue: non la tolgo senza chiedere.",
+     "o": [
+      "Tienila",
+      "Toglila"
+     ],
+     "r": 0
+    },
+    {
+     "id": "vecchi",
+     "t": "Che cosa facciamo con le vecchie recitazioni?",
+     "c": "Restano pubbliche e raccolte in una playlist, più in basso nella pagina. In cima va il corso.",
+     "w": "Hanno portato quasi tutti gli iscritti. Cancellarle farebbe perdere visualizzazioni e non aiuterebbe il corso.",
+     "o": [
+      "Restano, sotto il corso",
+      "Restano, e ogni tanto ne pubblico altre"
+     ],
+     "r": 0
+    },
+    {
+     "id": "ritmo",
+     "t": "Quanti Shorts a settimana?",
+     "c": "Per quattro settimane, uno per serie: 12 in tutto. Poi guardiamo quale serie porta più persone alle lezioni e teniamo quella.",
+     "w": "Meglio un ritmo che regge accanto alle lezioni lunghe.",
+     "o": [
+      "3 a settimana",
+      "5 a settimana",
+      "2 a settimana"
+     ],
+     "r": 0
+    },
+    {
+     "id": "social",
+     "t": "Instagram e TikTok?",
+     "c": "Gli stessi video verticali vanno bene anche lì. Gli account li apri tu.",
+     "w": "Prima vediamo se i tre campioni funzionano; però conviene prendere subito lo stesso nome, prima che lo usi qualcun altro.",
+     "o": [
+      "Prendo ora i nomi, pubblichiamo dopo",
+      "Pubblichiamo subito anche lì",
+      "Per ora solo YouTube"
+     ],
+     "r": 0
+    },
+    {
+     "id": "maestro",
+     "t": "Chi controlla la pronuncia?",
+     "c": "Gli Shorts con la bocca o con una regola li vede un insegnante di tajwid prima dell'uscita. I campioni li vedi prima tu.",
+     "w": "Un errore in uno Short gira molto più che in una lezione, e resta legato al nome del corso.",
+     "o": [
+      "Ho un insegnante: li faccio vedere io",
+      "Non ce l'ho: partiamo dagli Shorts senza regole di pronuncia"
+     ],
+     "r": 0
+    },
+    {
+     "id": "fine",
+     "end": true,
+     "t": "Faccio i tre campioni in video?",
+     "c": "Li ricevi in chat. Nome, immagine e banner li preparo pronti; cambio il canale solo dopo un altro tuo sì.",
+     "o": [
+      "Sì, procedi",
+      "Aspetta: scrivo nella nota"
+     ],
+     "r": 0
+    }
+   ]
+  }
+ ]
+}
