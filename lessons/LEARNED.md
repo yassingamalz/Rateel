@@ -291,3 +291,6 @@ The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked:
 - Objects of the closing over a painted place: a soft dark patch behind them, or the same objects of the place are seen twice.
 - Times of a recitation: draw the spectrum; the double ب and نّ, and the س at the stop, are seen at once.
 - While a render runs, never edit `lesson.py` or the engine: every piece loads them again when it starts.
+- **Flashes**: `U2.L1-al-makharij-al-khamsa/salti.py` compares every frame of the finished film with the one before. One frame a second does not show a flash of two frames (here 41.08-41.16 s: two layers changed over at different times); real openings of the mouth are peaks up to about 4 times their neighbours, a flash was 14.
+- A written letter that takes its vowel begins to change about 0.4 s before the sound; if it starts with the sound it is seen late.
+- While the voice only explains an exercise, one short line of text keeps the picture from being empty.
