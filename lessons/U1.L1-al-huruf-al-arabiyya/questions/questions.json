@@ -8,29 +8,24 @@
    "q": [
     {
      "id": "cover",
-     "t": "Quale copertina?",
+     "t": "La grande tavoletta: quale delle due?",
      "p": [
       [
-       "questions/pic/cover-a.jpg",
-       "A: tre tavolette, una lettera su ognuna"
+       "questions/pic/cover-b1.jpg",
+       "B1: la stessa frase, circa un quarto più grande"
       ],
       [
-       "questions/pic/cover-b.jpg",
-       "B: una grande tavoletta con le tre lettere"
-      ],
-      [
-       "questions/pic/cover-c.jpg",
-       "C: la pergamena aperta"
+       "questions/pic/cover-b2.jpg",
+       "B2: solo il titolo, su due righe"
       ]
      ],
-     "c": "Le parole sono le stesse in tutte: «مِنْ هُنَا نَبْدَأُ» e «الْحُرُوفُ الْعَرَبِيَّةُ».",
-     "w": "Stesso stile, ma con oggetti color crema, grandi e chiari. La B si legge meglio anche piccola sul telefono: la tavoletta è alta quasi quanto l'immagine.",
+     "c": "Hai scelto la grande tavoletta. Emblema e parole sono più grandi in tutte e due.",
+     "w": "La B1 si può usare per ogni lezione, anche con titoli lunghi. La B2 è più forte, ma va bene solo quando il titolo ha due parole corte.",
      "o": [
-      "A: le tre tavolette",
-      "B: la grande tavoletta",
-      "C: la pergamena"
+      "B1: frase e titolo",
+      "B2: solo il titolo, enorme"
      ],
-     "r": 1
+     "r": 0
     },
     {
      "id": "ingresso",
