@@ -1,4 +1,4 @@
-# U0.L5 «الْبَسْمَلَةُ وَأَحْكَامُهَا بَيْنَ السُّورَتَيْنِ»: story (first proposal 2026-12-25, waits for the owner)
+# U0.L5 «الْبَسْمَلَةُ وَأَحْكَامُهَا بَيْنَ السُّورَتَيْنِ»: story (confirmed by the owner 2026-12-25)
 Source: the book, chapter 3, pp. 55-56, 59-61 (`curriculum/sources/03-al-taawwudh-wal-basmala.md`); steps: `curriculum/content/U0.L5.json`; words of the voice: `mkscript.py`.
 
 **In one sentence:** the basmala belongs to the surah that comes: it opens every surah but at-Tawba, and between two surahs it must never seem to be the end of the one before.
@@ -37,4 +37,23 @@ Painted: `tools/u0l5bg.list`, `tools/u0l5.list`. Voice: the rule of 2026-12-25 (
 - To do in the video: a sign for the isti'adha before both ways of s05.
 
 ## State
-- **2026-12-25:** 6 places and 5 sheets painted at the first try (`engine/img/l5*`); `scenes.py`, `story.py` (real frames), `sheet.py` (`story/tutto.jpg`). Questions page, round `story`: https://claude.ai/artifact/GKjRXps3C6MbRETgWuheye (slug 7c169ca1-423a-4f6e-8698-93e0f5e89d69). **STOP: waits for the owner.** Then voice, `lesson.py`, 25 fps.
+- **2026-12-25:** 6 places and 5 sheets painted at the first try (`engine/img/l5*`); `scenes.py`, `story.py` (real frames), `sheet.py` (`story/tutto.jpg`). Questions page, round `story`: https://claude.ai/artifact/GKjRXps3C6MbRETgWuheye (slug 7c169ca1-423a-4f6e-8698-93e0f5e89d69). **Confirmed the same day**, every advised answer (pronoun: only what the book says).
+- **2026-12-25, voice:** Orus, `gemini-3.8-flash-tts`, 1 request, 228 s, 18 pieces cut right, 91-100% the same as the text; those under 95% heard again alone: right (whisper writes «المقضية» for «المنقضية» and does not write «سؤال», «أما» on the whole take). `voicecheck.py`: level -19 to -23 dB, pitch 116-163 Hz (s06 to b0 lower, the summary higher). `stops.py`: one LOOK, «خَطَأً», said as in waqf («khata'aa»): right.
+- **2026-12-25, video:** `lesson.py`, 5:39. One way without cuts: shore, islands, at-Tawba on foot, through its door into the pavilion, open sea, the long island (seen far away, it comes near), open sea, dawn with the quays, the boat goes towards the light. `tr.py`: no jump in the 8 camera moves. `under.py`: ok, worst 20.5 dB. `check_gaps.py`: only titles 10-12 px from its margin of 16 px and the box of the quay that also holds the cypress.
+
+## Difficult words explained (rule of the owner, 2026-12-25, first lesson with it)
+Heard right after the sentence, and written small (word in gold, meaning in cream). The meanings are plain language, not from the chapter: **to be seen by a teacher.**
+| Word | Meaning said | Step |
+|---|---|---|
+| البسملة | its words, recited by al-Husary | s01 |
+| مخيّر | لك أن تقولها، ولك أن تتركها | s05 |
+| التعوّذ | طلب الحماية من الله | s05 |
+| الأَولى | الأفضل | s06 |
+| المنافق | من يظهر الإيمان ويخفي الكفر | s06 |
+| تتعيّن | تصير لازمة | s07 |
+| الضمير | ما ينوب عن الاسم، كالهاء في «إليه» | s07 |
+| الأوجه | الطرق | b0 |
+| القطع | أن تقف بعد كل واحدة | b1 |
+| المنقضية | التي انتهت | b2 |
+| الوصل | أن تتابع القراءة بلا وقف | b2 |
+| يوهم | يجعل السامع يظن ذلك خطأ | b4 |

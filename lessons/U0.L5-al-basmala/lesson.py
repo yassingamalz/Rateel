@@ -45,7 +45,7 @@ def setup(E):
     D = opening(L, E, 0, moon=(960, 190)); L.nar("s01", D + .5, 1.4); r0 = L.recite("s01", *BSM, 1.3); L.nar("s02", 2.7, 1.5); L.nar("s03", .9, 1.5); r1 = L.recite("s03", *TWB, 1.4); L.quiz("s04", 2.7)
     L.nar("s05", 3., 1.2); L.nar("s06", .8, 1.6); L.nar("s07", 1., 1.4); r2 = L.recite("s07", *FUS, 1.6); L.quiz("s08", 2.6)
     L.nar("b0", 3.3, 1.2); L.nar("b1", .7, 1.3); ra = L.recite("b1", *IKH, 1.); rb = L.recite("b1", *BSM, 1.); rc = L.recite("b1", *FLQ, 1.4); L.nar("b2", .7, 3.4); L.nar("b3", .8, 3.6); L.nar("b4", .9, 2.2); L.quiz("s12", 1.9); L.nar("s13", 3.4, 4.2)
-    T1, T2, T3, T4, T5, T8, TB, T13 = S["s02"] - .1, at_("s02", "إِلَّا") - .7, S["s03"] + .5, S["s04"] - .3, S["s05"] - .2, S["s08"] - .2, S["b0"] - .2, S["s13"] - .2; D1, D2, D3, D4, D5, D8, DB, D13 = 2.7, 2.5, 4.2, 2.5, 2.8, 2.4, 3.2, 3.2
+    T1, T2, T3, T4, T5, T8, TB, T13 = S["s02"] - .1, at_("s02", "إِلَّا") - .35, S["s03"] + .5, S["s04"] - .3, S["s05"] - .2, S["s08"] - .2, S["b0"] - .2, S["s13"] - .2; D1, D2, D3, D4, D5, D8, DB, D13 = 2.7, 2.5, 4.2, 2.5, 2.8, 2.4, 3.2, 3.2
     for q in ((T1, D1, "isles"), (T2, D2, "tawba"), (T3, D3, "pavilion"), (T4, D4, "sea1"), (T5, D5, "long"), (T8, D8, "sea2"), (TB, DB, "quays"), (T13, D13, "dawn")): V.move(*q)
     L.PLACES = [("shore", D), ("islands", T1 + 1.4), ("at-Tawba", T2 + 1.3), ("pavilion", T3 + 2.8), ("open sea", T4 + 1.4), ("long island", T5 + 1.6), ("open sea 2", T8 + 1.4), ("quays", TB + 1.8), ("dawn", T13 + 1.8)]
     end = lambda st: n0[st] + L.dur(st); Q4, Q8, Q12 = L.steps["s04"], L.steps["s08"], L.steps["s12"]
@@ -54,7 +54,7 @@ def setup(E):
     BA = "بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ".split(); SB = [(.05, .82), (.83, 1.52), (1.53, 2.79), (2.80, 4.24)]
     M.append((0, 0, pl(L.moon(960, 190, 100)))); HD(at_("s01", "الْبَسْمَلَة") - .3, "الْبَسْمَلَةُ وَأَحْكَامُهَا", 156, 960, 146)
     v0 = L.verse(BA, 130, 960, 330, r0, BSM[1], SB, until=T1 + .3); L.B += [(r0 - 1.3, 1.1, pl(v0), L.MM), (T1 + .3, .9, None, L.MM)]
-    HD(T1 + .5, "فِي ابْتِدَاءِ كُلِّ سُورَةٍ", 130, 960, 118, GOLD, 1.7); HD(at_("s02", "إِلَّا") - .2, "إِلَّا سُورَةَ التَّوْبَةِ", 140, 960, 190); HD(T3 + 1., "أَوَّلُ سُورَةِ التَّوْبَةِ", 104, 640, 150, GOLD, 2.)
+    HD(T1 + .5, "فِي ابْتِدَاءِ كُلِّ سُورَةٍ", 124, 960, 106, GOLD, 1.7); HD(at_("s02", "إِلَّا") - .2, "إِلَّا سُورَةَ التَّوْبَةِ", 140, 960, 190); HD(T3 + 1., "أَوَّلُ سُورَةِ التَّوْبَةِ", 104, 640, 150, GOLD, 2.)
     ST = [(1.25, 4.83), (4.84, 5.22), (5.23, 6.49), (6.50, 9.83), (9.84, 10.29), (10.30, 11.71), (11.72, 14.01), (14.02, 14.41), (14.42, 16.60)]; a1, a2 = "بَرَآءَةٞ مِّنَ ٱللَّهِ وَرَسُولِهِۦٓ إِلَى".split(), "ٱلَّذِينَ عَٰهَدتُّم مِّنَ ٱلۡمُشۡرِكِينَ".split()
     va = L.verse(a1, 128, 630, 390, r1, TWB[1], ST[:5], until=T4 + .3); vb = L.verse(a2, 128, 630, 635, r1, TWB[1], ST[5:], until=T4 + .3); L.B += [(r1 - 1.2, 1.1, pl(va, vb), L.MM), (T4 + .3, .9, None, L.MM)]
     HD(S["s04"] + .4, SAW(Q4["question"]), 92, 900, 135, GOLD, 1.7); HD(T5 + .6, "أَوَّلُ السُّورَةِ وَوَسَطُهَا", 110, 960, 110, GOLD, 2.); HD(at_("s06", "الأَوْلَى") - .3, "الأَوْلَى أَلَّا تُبَسْمِلَ", 110, 960, 110); HD(at_("s07", "تَتَعَيَّن") - .1, "قَدْ تَتَعَيَّنُ الْبَسْمَلَةُ", 110, 960, 110)
@@ -80,15 +80,15 @@ def setup(E):
     OT = dict(s04=88, s08=88, s12=70); QQ = dict(s04=Q4, s08=Q8, s12=Q12)
     for st, q in QQ.items(): [lab(st + o["id"], SAW(o["text"]), OT[st]) for o in q["options"]]
     # ---- 3. the boat along the whole lesson: x, waterline, width
-    ar = at_("s01", "الْبَسْمَلَة") - 2.6; go1, go2 = at_("s02", "ابْتِدَاء") - .3, at_("s02", "مِن") - .1; mid_ = at_("s05", "وَإِن") - .1; far = at_("s06", "الأَوْلَى") - .1; near_ = at_("s07", "تَتَعَيَّن"); joinb = at_("b4", "تَصِل") - .2
-    KB = [(0, (2500, 905, 780)), (ar, (960, 905, 780), 2.9), (T1, (1540, 965, 470), D1), (go1, (930, 965, 470), 1.35), (go2, (330, 965, 470), 1.6), (T2, (2250, 965, 470), D2), (T4 - .01, (1570, 900, 420), 0), (T5, (1560, 860, 400), D5), (mid_, (1450, 872, 430), 1.7), (far, (1700, 848, 370), 1.9), (near_, (1450, 880, 470), 2.),
+    ar = at_("s01", "الْبَسْمَلَة") - 2.6; go1 = at_("s02", "ابْتِدَاء") - .3; go2 = go1 + 1.3; mid_ = at_("s05", "وَإِن") - .1; far = at_("s06", "الأَوْلَى") - .1; near_ = at_("s07", "تَتَعَيَّن"); joinb = at_("b4", "تَصِل") - .2
+    KB = [(0, (2500, 905, 780)), (ar, (960, 905, 780), 2.9), (T1, (1540, 965, 470), D1), (go1, (930, 965, 470), 1.35), (go2, (330, 965, 470), 1.45), (T2, (2250, 965, 470), D2), (T4 - .01, (1570, 900, 420), 0), (T5, (1560, 860, 400), D5), (mid_, (1450, 872, 430), 1.7), (far, (1700, 848, 370), 1.9), (near_, (1450, 880, 470), 2.),
           (T8 + .5, (330, 900, 420), D8 + .3), (TB, (960, 912, 640), DB), (joinb, (984, 912, 640), 1.4), (S["s12"], (960, 912, 640), 1.2), (T13, (1130, 626, 60), D13)]
     def ship(o, t, still=False, k=1.):
         x, y, w = smooth(t, KB); k *= 1 - ez((t - T13 - D13 * .62) / (D13 * .3))   # at the end it goes towards the light
         if -w < x < W + w: boat(o, x, y, w, t, L.LAB["bas"], k, still=still); g = win(t, r0, r0 + 4.4, .5, .8); g > .01 and I.glow(o, x, y - .30 * w, 330, GOLD, .35 * g * (1 + .12 * math.sin(t * 2.4)))
         return x, y, w
     # ---- 4. shore, islands, at-Tawba
-    IX = (1600, 960, 330); LIT = (at_("s02", "لَا") - .1, go1 + 1.1, go2 + 1.3); fade_ends = np.clip(np.minimum(np.arange(W), W - 1 - np.arange(W)) / 150., 0, 1).astype(F)
+    IX = (1600, 960, 330); LIT = (at_("s02", "لَا") - .1, go1 + 1.1, go2 + .95); fade_ends = np.clip(np.minimum(np.arange(W), W - 1 - np.arange(W)) / 150., 0, 1).astype(F)
     def tawba_layer():
         if "taw" not in _c: a = img("l5b_tawba").copy(); g = np.clip((np.arange(H, dtype=F) - 752) / 26, 0, 1)[:, None]; a *= (1 - g * (1 - fade_ends[None]))[..., None]; _c["taw"] = a
         return _c["taw"]
@@ -136,7 +136,7 @@ def setup(E):
         return _c[k]
     def quays(o, t, dx, a, b, bad, boat_=True, tt=None):
         """dx = how far they still are; a, b = plank at the right, at the left (0 lies, 1 is up)"""
-        for sd, key, col, sx in ((1, "ikh", CREAM * (1 - bad) + CORAL * bad, W - 392.5 * .8), (-1, "fal", CREAM, 392.5 * .8)): d = dx * sd; q = quay_layer(sd); over_(o, shifted(q, d) if dx else q); say(o, key, sx + d, 912 - 108 - 529 * .8 + 426 * .8 + 6, 1., col, .82)
+        for sd, key, col, sx in ((1, "ikh", CREAM * (1 - bad) + CORAL * bad, W - 392.5 * .8), (-1, "fal", CREAM, 392.5 * .8)): d = dx * sd; q = quay_layer(sd); over_(o, shifted(q, d) if dx else q); say(o, key, sx + d, 912 - 108 - 529 * .8 + 426 * .8 + 6, 1., col, .75)
         if boat_: ship(o, t, True)
         plank(o, HR + dx, YP, XR + dx, a, 1); plank(o, HL - dx, YP, XL - dx, b, -1)
     R2, R3 = end("b2") + .5, end("b3") + .4; wb = at_("b2", "وَوَصْل") + .7
@@ -217,7 +217,7 @@ def setup(E):
     cat = [at_("s06", w) - .2 for w in ("بِالْكُفَّار", "الْمُنَافِقِين", "النَّار", "الشَّيْطَان")]
     def over(fg, t):
         W_ = lambda k, x, y, a, b, c=CREAM, d=1., o=.4, sc=1.: say(fg, k, x, y, win(t, a, b, .4, o), c, sc, wipe=cl((t - a) / d))
-        for i in range(3): W_(f"n{i}", (1590, 960, 330)[i], 300, LIT[i], T2 + .1)
+        for i in range(3): W_(f"n{i}", (1590, 960, 330)[i], 258, LIT[i], T2 + .25)
         e5 = S["s06"] - .1; W_("aw", 1655, 270, at_("s05", "أَوَّل") - .2, e5, GOLD); W_("aw2", 1655, 385, at_("s05", "فَلَا") - .1, tw - .2, CREAM, 1.4); W_("wa", 960, 270, at_("s05", "وَسَطِهَا") - .2, e5, GOLD); W_("wa2", 960, 393, at_("s05", "فَأَنْت") - .1, tw - .2)
         for x in (1655, 960): W_("ta", x, 385, tw + .2, e5)
         for i, x in enumerate((1600, 1170, 740, 330)): W_(f"k{i}", x, 250, cat[i], S["s07"] - .2, CREAM, .8)
@@ -262,7 +262,7 @@ def setup(E):
     def small(out, k, a, b, bad, light, extra=None):
         """the two quays and the boat, small, in the middle"""
         def p(c):
-            [over_(c, quay_layer(sd)) for sd in (1, -1)]; [say(c, n, x, 912 - 108 - 529 * .8 + 426 * .8 + 6, 1., cc, .82) for n, x, cc in (("ikh", W - 314, CREAM * (1 - bad) + CORAL * bad), ("fal", 314, CREAM))]
+            [over_(c, quay_layer(sd)) for sd in (1, -1)]; [say(c, n, x, 912 - 108 - 529 * .8 + 426 * .8 + 6, 1., cc, .75) for n, x, cc in (("ikh", W - 314, CREAM * (1 - bad) + CORAL * bad), ("fal", 314, CREAM))]
             boat(c, 960, 912, 640, 0., L.LAB["bas"], still=True); plank(c, HR, YP, XR, a, 1); plank(c, HL, YP, XL, b, -1); light(c)
         def f(c, d): s = .56; q = clear(p); over_(c, cv2.warpAffine(q, F([[s, 0, MX - 960 * s], [0, s, 668 - 690 * s + d]]), (W, H), flags=cv2.INTER_AREA))
         fade(out, k, f, 24.)
