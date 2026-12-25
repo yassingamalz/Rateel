@@ -3,7 +3,7 @@ Asked by the owner on 2026-12-25: show a maths teacher (YouTube, preparatory yea
 telling a lesson (one continuous story, shapes that become other shapes, on the word that is heard) could explain **his** lesson with **his own voice**.
 Not the Rateel colours. Private demo: nothing is published, and his recording and film stay out of git (this repository is public).
 
-State: voice cut (4:33). **The visual plan waits for the owner's yes.** Then painted samples (Codex), stills, video.
+State: voice cut (4:33). Plan with the kites confirmed by the owner on 2026-12-25. Three painted samples (Codex: city, kites, boy) and one scene (`sample-scene.jpg`) wait for the owner. Then stills, video.
 
 ## Voice (`cut.py`)
 Source 1:46-9:35 and 10:47-12:03. Only his words, in their order; the pauses while he draws, asides and some false starts are taken out.
