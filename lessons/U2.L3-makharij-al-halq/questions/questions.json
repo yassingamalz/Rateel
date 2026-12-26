@@ -1,0 +1,191 @@
+{
+ "title": "Lezione 11: le tue scelte",
+ "rounds": [
+  {
+   "id": "r1",
+   "name": "Storia, luogo e movimento",
+   "intro": "Prima di fare il video intero. I due filmati (l'ingresso con la discesa, e la prova della bocca) te li ho mandati in chat. Il mio consiglio è già indicato.",
+   "q": [
+    {
+     "id": "storia",
+     "t": "Il pozzo con tre piani: si capisce l'idea?",
+     "p": [
+      [
+       "story/2-pozzo.jpg",
+       "Il pozzo intero: tre piani, due lettere per piano"
+      ],
+      [
+       "story/3-aqsa.jpg",
+       "In fondo: ء e هـ, con le corde vocali viste dall'alto"
+      ]
+     ],
+     "c": "La gola è un pozzo. Il secchio scende fino in fondo, poi risale un piano alla volta: ء هـ, poi ع ح, poi غ خ. In fondo c'è l'acqua: niente è più profondo.",
+     "w": "Chi guarda deve ricordare una sola immagine: tre piani, due lettere per piano, e quale piano è più lontano dalla bocca.",
+     "o": [
+      "Sì, va bene così",
+      "Va bene, ma cambia qualcosa (scrivo cosa)",
+      "No, cerchiamo un'altra idea"
+     ],
+     "r": 0
+    },
+    {
+     "id": "lampade",
+     "t": "La lampada accesa e quella che soffia: si capisce la differenza?",
+     "p": [
+      [
+       "story/5-wasat.jpg",
+       "A destra ع: fiamma, le corde tremano. A sinistra ح: solo un filo di fiato"
+      ]
+     ],
+     "c": "Stesso posto, due lettere. Accesa = c'è voce, le corde tremano. Con il filo chiaro = passa solo il fiato. La voce lo spiega mentre si vede. In fondo al pozzo le lampade non ci sono, perché la ء non è né l'una né l'altra: si vedono le corde.",
+     "w": "È il perché della lezione. Un rischio: qualcuno può leggere il filo chiaro come una lampada spenta. La voce e la testa lo chiariscono.",
+     "o": [
+      "Sì, tieni le lampade",
+      "Tieni solo la fiamma, e per il fiato un filo chiaro senza lampada",
+      "Togli le lampade, basta la testa"
+     ],
+     "r": 0
+    },
+    {
+     "id": "accanto",
+     "t": "Va bene il pozzo piccolo accanto alla testa?",
+     "p": [
+      [
+       "story/6-testa-ayn.jpg",
+       "أَعْ: corde vicine che tremano, filo d'oro"
+      ],
+      [
+       "story/8-testa-kha.jpg",
+       "أَخْ: corde aperte, filo chiaro"
+      ],
+      [
+       "story/4-testa-hamza.jpg",
+       "بَأْ: corde unite, il suono si ferma"
+      ]
+     ],
+     "c": "Il piano della lettera è acceso, gli altri sono più scuri. Le corde vocali restano sempre in fondo, al loro posto.",
+     "w": "Così pozzo e gola si leggono insieme, alla stessa altezza.",
+     "o": [
+      "Sì, va bene",
+      "Il pozzo è troppo piccolo o pieno",
+      "Solo la testa"
+     ],
+     "r": 0
+    },
+    {
+     "id": "luogo",
+     "t": "Ti piace il pozzo all'alba?",
+     "p": [
+      [
+       "story/1-valle.jpg",
+       "Di nuovo nella valle: la carrucola, il secchio, il melograno"
+      ],
+      [
+       "story/9-husary.jpg",
+       "Il posto della recitazione: la panca sotto il melograno"
+      ]
+     ],
+     "c": "La lezione 10 finiva di notte, questa comincia all'alba. È la stessa valle, vista vicino al pozzo.",
+     "w": "Ogni lezione ha il suo momento e qualcosa di nuovo, ma il viaggio continua.",
+     "o": [
+      "Sì",
+      "Più chiaro, più mattina",
+      "Meglio di sera"
+     ],
+     "r": 0
+    },
+    {
+     "id": "camera",
+     "t": "La discesa va alla velocità giusta?",
+     "p": [],
+     "c": "Guarda il filmato «ingresso»: 3,6 secondi tra un posto e l'altro, come avevi chiesto.",
+     "w": "Nelle ultime lezioni la camera ti sembrava veloce.",
+     "o": [
+      "Sì",
+      "Ancora più lenta",
+      "Un po' più veloce"
+     ],
+     "r": 0
+    },
+    {
+     "id": "bocca",
+     "t": "Il movimento della gola va bene?",
+     "p": [
+      [
+       "story/tavola-bocca.jpg",
+       "Le sette posizioni della prova"
+      ]
+     ],
+     "c": "Le ho controllate sulle pagine 98-100 del libro. Il naso non si accende mai. Il libro disegna ح e خ un po' più in alto di ع e غ: da noi sono quasi nello stesso punto, e la voce dice solo «poi».",
+     "w": "Nessun insegnante ha ancora visto queste posizioni.",
+     "o": [
+      "Sì, va bene",
+      "Va bene, ma prima di pubblicare le faccio vedere a un insegnante",
+      "C'è qualcosa da correggere (scrivo cosa)"
+     ],
+     "r": 1
+    },
+    {
+     "id": "voce",
+     "t": "Le lettere si sentono bene?",
+     "p": [],
+     "c": "Ascolta: بَأْ · أَ · أَهْ · أَعْ · أَحْ · أَغْ · أَخْ.",
+     "w": "Il controllo automatico riconosce la ع e la ح solo a volte. Qui decide il tuo orecchio.",
+     "o": [
+      "Sì, tutte",
+      "La ع no",
+      "La ح no",
+      "Altro (scrivo quale)"
+     ],
+     "r": 0,
+     "s": "audio/prova.mp3"
+    },
+    {
+     "id": "quiz",
+     "t": "Vanno bene l'ayah e i quiz?",
+     "p": [
+      [
+       "story/10-quiz.jpg",
+       "Secondo quiz: due lettere dello stesso piano"
+      ]
+     ],
+     "c": "Ayah 87:5 «فَجَعَلَهُۥ غُثَآءً أَحۡوَىٰ»: tre parole con cinque delle sei lettere, chi guarda cerca quella che manca (خ). La trova in 79:29, insieme alla غ. Primo quiz: da quale piano esce la هـ di «نَهْر»? Secondo: in quale parola due lettere vengono dallo stesso piano?",
+     "w": "Sono casi nuovi, e nessuna domanda arriva subito dopo la sua spiegazione. Nelle due ayat ci sono anche regole che vengono più avanti (il madd più lungo, la ط pesante): la voce non le nomina.",
+     "o": [
+      "Sì, vanno bene",
+      "Cambia l'ayah",
+      "Cambia i quiz"
+     ],
+     "r": 0
+    },
+    {
+     "id": "prova",
+     "t": "Alla fine prova chi guarda: va bene così?",
+     "p": [
+      [
+       "story/7-adna.jpg",
+       "Il secchio si ferma a ogni piano"
+      ]
+     ],
+     "c": "Il secchio risale e si ferma a ogni piano. Chi guarda dice أَهْ, أَحْ, أَخْ e sente la lettera salire nella gola. Poi arriva la voce.",
+     "w": "È diverso dalla lezione 10, e insegna il metodo di Ibn al-Jazari: una hamza, poi la lettera con il sukun.",
+     "o": [
+      "Sì",
+      "Fai dire tutte e sei le lettere",
+      "Preferisco un'altra prova"
+     ],
+     "r": 0
+    },
+    {
+     "id": "ok1",
+     "t": "Posso fare il video intero?",
+     "end": true,
+     "o": [
+      "Sì, fai il video",
+      "No, prima correggi (scrivi cosa)"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -44,7 +44,7 @@ Stati: ⬜ da fare · 🖼️ immagini da approvare · 🎬 in lavorazione · �
 | | **U2** | **مَخَارِجُ الْحُرُوفِ** | ⬜ ingresso con le isolette |  | |
 | 09 | U2.L1 | الْمَخَارِجُ الْعَامَّةُ الْخَمْسَةُ | ✅ fatto (5:39) | ✅ 25 dicembre 2026, correzioni ✅ 26 dicembre 2026 | [Drive](https://drive.google.com/drive/folders/1xVD5BQfYGs0n1Af-mslxUADWsdcgOlZB) |
 | 10 | U2.L2 | مَخْرَجُ الْجَوْفِ | ✅ fatto (5:56) | ✅ 26 dicembre 2026 | [Drive](https://drive.google.com/drive/folders/1pc6oBulLlTDVzzEQYzWywUsQZ2jvZmft) |
-| 11 | U2.L3 | مَخَارِجُ الْحَلْقِ | ⬜ da fare |  | |
+| 11 | U2.L3 | مَخَارِجُ الْحَلْقِ | 🟡 storia, luoghi e prova del movimento pronti: aspetta il sì (pagina r1) |  | |
 | 12 | U2.L4 | مَخَارِجُ اللِّسَانِ | ⬜ da fare |  | |
 | 13 | U2.L5 | مَخْرَجُ الشَّفَتَيْنِ | ⬜ da fare |  | |
 | 14 | U2.L6 | مَخْرَجُ الْخَيْشُومِ | ⬜ da fare |  | |

@@ -313,3 +313,11 @@ The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked:
 - `youtube.py renew` takes the hour of release off the old video (otherwise both come out); then `schedule` the new one.
 - **After every `render` count the frames** (`ffprobe … nb_frames` against `E.cuts(32)`): a clip stopped by a time limit is still a good file, only shorter, and `assemble` does not say it: 24 frames were missing in U2.L2 and the picture would have run one second before the voice. Seen only from the length of the finished file.
 - Drive connector: an image needs `disableConversionToGoogleType` too, or it becomes an empty Google document.
+
+## U2.L3, first stop (2026-12-26)
+- **Look at the drawings of the book, not only at our transcription**: the place of غ was seen only there.
+- **Ask ChatGPT to read the finished script too**, with the painted frames, after the story: it found a wrong number of words in an ayah (three, not four). Every remark is checked against the book before it is taken: one was refused.
+- **A place taller than the screen** (`bg.sh`, kind `tall`) comes out only about 890 px wide: good as a model, too coarse for near views. Then paint one floor in landscape with the tall one attached as the look, and stack it (`shaft()` in `U2.L3.../scenes.py`): the camera goes down at full sharpness.
+- **A sample for the voice**: some takes end with a burst of noise; a last word («نَعَمْ») after the letters keeps it away from them, and is cut off.
+- `run.py text` goes AFTER `art.py text`: both write the same file of sizes (KeyError 'j0').
+- A title under a floor must fade when the camera leaves, or the bucket passes over it.

@@ -2,7 +2,7 @@
 Source: the book, chapter 6 pp. 97-100 (the pages themselves were looked at, not only the transcription); chapter 7 pp. 131-132. Voice: `mkscript.py` -> `script.json`.
 
 **In one sentence:** the throat is one well with three floors, and on every floor live two letters.
-**As one physical action:** the bucket goes down to the bottom and comes up again, floor by floor; at every floor two lamps: the lit one = the folds tremble (voice), the one that only breathes = breath.
+**As one physical action:** the bucket goes down to the bottom and comes up again, floor by floor; at the two upper floors two lamps: the lit one = the folds tremble (voice), the one that only breathes = breath. At the bottom NO lamps: there the folds themselves are seen (shut, apart, a little apart), so nobody thinks that ء is «voice».
 **Picture to remember:** the well cut open, three floors, two letters on each, beside the head with three lights at the same heights.
 **Place:** the same valley just after sunrise (U2.L2 ended under the stars). New: wooden frame with pulley, bucket, pomegranate tree, the inside of the well.
 
@@ -15,7 +15,7 @@ Source: the book, chapter 6 pp. 97-100 (the pages themselves were looked at, not
 | adna | the back of the tongue comes near, does not shut | bucket goes up; end of the soft palate lit |
 | ikhtibar | how to find the place by yourself | hamza, then the letter, the light stops at its floor |
 | q1 نَهْر | ه was four subjects before | |
-| 87:5 | five of the six letters in four words: which is missing? | |
+| 87:5 | five of the six letters in three words: which is missing? | |
 | 79:29 | the missing خ, and غ, both sakin after a hamza | |
 | q2 أَهْل | new case | |
 | anta | the viewer says ه ح خ and feels them rise | the bucket stops, time, then the voice |
@@ -23,7 +23,7 @@ Source: the book, chapter 6 pp. 97-100 (the pages themselves were looked at, not
 ## Reasons said
 - ء cuts the sound because the two folds are together; ه lets the breath pass because they are a little apart: book p. 98.
 - Same place, two letters (ع ح, غ خ): the folds tremble or not: book pp. 131-132. The names جهر، همس are not said (unit 3).
-- The way to find the place: Ibn al-Jazari, شرح طيبة النشر p. 28 (Dar al-Kutub al-Ilmiyya, 1420): «واختبار مخرج الحرف بحقه هو أن يلفظ بهمزة الوصل ويأتي بالحرف بعدها ساكنا أو مشددا»; read at usul.ai/fr/t/sharh-tayyibat-nashr/22. «حيث يقف الصوت» is our own simple wording.
+- The way to find the place: Ibn al-Jazari, شرح طيبة النشر p. 28 (Dar al-Kutub al-Ilmiyya, 1420): «واختبار مخرج الحرف بحقه هو أن يلفظ بهمزة الوصل ويأتي بالحرف بعدها ساكنا أو مشددا»; read at usul.ai/fr/t/sharh-tayyibat-nashr/22. «حيث تحس بالحرف» is our own simple wording (not «يقف الصوت»: in ه ح خ غ the sound goes on).
 - NOT said: al-Khalil tasted the letters in the same way but found the ع the deepest: against the book, it would confuse.
 
 ## Movement test (`moto.py`), 2026-12-26
@@ -39,5 +39,13 @@ Source: the book, chapter 6 pp. 97-100 (the pages themselves were looked at, not
 ## Difficult words explained by the voice
 أَقْصَى · أَدْنَى · يَنْطَبِقُ · جُزْئِيًّا · الْحَنَكُ اللَّحْمِيُّ.
 
-## Still to do before the first STOP
-Pictures (`tools/u2l3bg.list`, `u2l3.list`) and ChatGPT's reading of the story: they wait for the owner's ChatGPT login.
+## What ChatGPT's reading changed (2026-12-26)
+- 87:5 has THREE words, not four (checked on quran.com's text): our mistake, corrected.
+- Moving ء: the folds first shut and then part (the book, p. 98, says only «بتباعدهما»); before, one could think that ء is made with open folds. The picture shows both moments.
+- No lamps at the bottom; the folds stay seen at the bottom while the bucket goes up; the light marks the narrow place, the thread goes on through it.
+- Last exercise: the viewer says أَهْ أَحْ أَخْ, not the names of the letters.
+- The lowest floor stands just over the water: nothing is deeper than أقصى الحلق.
+- Verse 87:5: each new letter lights once on a board, the خ stays dark.
+- NOT taken: «أقصى اللسان» instead of «جَذْر اللسان»: the book (p. 100) writes جَذْر, with fatha.
+
+Questions for the owner, round r1: https://claude.ai/artifact/LK3z5NXgjBPhpgvAQ79tqW (slug 9c62dc84-1d02-4ce8-a071-4b4fd7019be9, answers in `answers/r1`; source `questions/questions.json`).
