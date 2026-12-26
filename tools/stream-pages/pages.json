@@ -6,6 +6,11 @@
    "https://claude.ai/artifact/XBENwKmvJ8eZai8vFHo9fD"
   ],
   [
+   "learning",
+   "Percorso di apprendimento",
+   "https://claude.ai/artifact/T697J1n4dcdnkPh8ASSBAN"
+  ],
+  [
    "screens",
    "Schermate",
    "https://claude.ai/artifact/H2CX31GUyV2RbLTw4gvoyJ"
@@ -847,6 +852,338 @@
      [
       "all",
       "Solo quando il corso è tutto approvato"
+     ]
+    ]
+   }
+  ]
+ },
+ "learning": {
+  "title": "Rateel percorso di apprendimento",
+  "h1": "percorso di apprendimento",
+  "doc": "answers/r1",
+  "md": "docs/flutter/next-steps/learning.md",
+  "intro": [
+   "Come le lezioni nuove entrano nell'app. La mia proposta: <b>prima colleghiamo i video già pronti</b>, tu fai il giro sul telefono come un vero studente, e <b>subito dopo apriamo il percorso breve</b>. Le schermate segnate «anteprima» sono una prova: nell'app non è ancora cambiato niente."
+  ],
+  "stats": [
+   [
+    "7",
+    "video pubblici su YouTube (intro + lezioni 1–6)"
+   ],
+   [
+    "3",
+    "già programmati: 28 e 31 dicembre, 4 gennaio"
+   ],
+   [
+    "66 / 66",
+    "lezioni con lettura e domande già nell'app (testi in bozza)"
+   ],
+   [
+    "0 / 13",
+    "video confermati per il percorso breve"
+   ]
+  ],
+  "tasks": [
+   [
+    "1. Collegare i video",
+    [
+     [
+      "y",
+      "Togliere i video vecchi dalla prima unità",
+      "domanda 1"
+     ],
+     [
+      "y",
+      "Intro + lezioni 1–6 dentro l'app, con i capitoli veri",
+      "domanda 2"
+     ],
+     [
+      "y",
+      "Le lezioni programmate si accendono da sole il giorno di uscita",
+      "domanda 5"
+     ],
+     [
+      "y",
+      "APK di prova",
+      ""
+     ]
+    ]
+   ],
+   [
+    "2. Il tuo giro",
+    [
+     [
+      "w",
+      "Fai le lezioni 1–6 sul telefono: video, lettura, domande",
+      ""
+     ],
+     [
+      "w",
+      "Mi mandi le note",
+      ""
+     ],
+     [
+      "y",
+      "Correggo e ti rimando l'APK",
+      ""
+     ]
+    ]
+   ],
+   [
+    "3. Percorso breve",
+    [
+     [
+      "y",
+      "Scelta all'inizio: breve o completo",
+      "domanda 3"
+     ],
+     [
+      "y",
+      "13 lezioni aperte con lettura e domande",
+      "domanda 4"
+     ],
+     [
+      "l",
+      "I video dell'unità 5 entrano man mano",
+      "domanda 4"
+     ]
+    ]
+   ],
+   [
+    "4. Prima della pubblicazione",
+    [
+     [
+      "l",
+      "Pulsanti accanto al video, non sopra",
+      "domanda 6"
+     ],
+     [
+      "l",
+      "Domande dentro il video da toccare",
+      "dopo il primo giro"
+     ],
+     [
+      "w",
+      "Revisione dell'insegnante su testi e domande",
+      ""
+     ]
+    ]
+   ]
+  ],
+  "qs": [
+   {
+    "id": "old",
+    "sec": "Subito",
+    "t": "Tolgo i video vecchi dalla prima unità?",
+    "shots": [
+     {
+      "src": "img/lessonsold.jpg",
+      "cap": "Oggi: la prima unità, con 3 video vecchi",
+      "box": [
+       [
+        2,
+        32,
+        86,
+        46
+       ]
+      ]
+     },
+     {
+      "src": "img/dead.jpg",
+      "cap": "Quello che si vede aprendo un video che non esiste più"
+     }
+    ],
+    "cosa": "Chi apre l'app per la prima volta trova 3 video vecchi. Il primo, «مقدمة في علم التجويد», in realtà è una lezione sull'iqlab di un altro insegnante. Il secondo e il terzo non esistono più su YouTube. Le tue lezioni nuove arrivano solo dopo le unità vecchie.",
+    "perche": "È la prima cosa che vede un utente, e oggi non funziona.",
+    "o": [
+     [
+      "replace",
+      "Sì: al loro posto la tua intro, poi subito le lezioni 1–5",
+      "Le altre unità vecchie (letture, pratica) vanno in fondo al corso, non si perdono",
+      1
+     ],
+     [
+      "remove_all",
+      "Sì, e togli anche tutte le altre unità vecchie di questo corso"
+     ],
+     [
+      "keep",
+      "Lasciali per ora"
+     ]
+    ]
+   },
+   {
+    "id": "form",
+    "t": "Com'è fatta una lezione?",
+    "shots": [
+     {
+      "src": "img/lessonsnew.jpg",
+      "cap": "Anteprima: lezione 5, con il video come primo passo",
+      "box": [
+       [
+        58,
+        32,
+        31,
+        45
+       ]
+      ]
+     },
+     {
+      "src": "img/newvideo.jpg",
+      "cap": "Anteprima: il video aperto nell'app (qui c'è la copertina)"
+     }
+    ],
+    "cosa": "Ogni lezione oggi ha due passi: lettura e domande. Il video diventa il primo dei tre, diviso nei suoi capitoli.",
+    "perche": "Video, lettura e domande insieme sono circa 18 minuti. Chi ha poco tempo deve poter andare avanti lo stesso.",
+    "o": [
+     [
+      "optional",
+      "Video → lettura facoltativa → domande",
+      "Per finire la lezione bastano video e domande",
+      1
+     ],
+     [
+      "all",
+      "Video → lettura → domande, tutte obbligatorie"
+     ],
+     [
+      "noread",
+      "Solo video e domande dove il video c'è"
+     ]
+    ]
+   },
+   {
+    "id": "paths",
+    "sec": "Il giro più veloce",
+    "t": "Come si sceglie il percorso breve?",
+    "shots": [
+     {
+      "src": "img/paths.jpg",
+      "cap": "Anteprima: la scelta al primo avvio, al posto dei tre livelli",
+      "box": [
+       [
+        28,
+        41,
+        43,
+        38
+       ]
+      ]
+     },
+     {
+      "src": "img/courses.jpg",
+      "cap": "Oggi: i corsi, uno dopo l'altro e chiusi col lucchetto"
+     }
+    ],
+    "cosa": "Breve = 13 lezioni: nun sakina e tanwin (6), ghunna e nun/mim doppie (2), mim sakina (4), madd naturale (1). Completo = le 66 lezioni nell'ordine del libro, come su YouTube. I progressi sono gli stessi e si può cambiare percorso quando si vuole.",
+    "perche": "Oggi chi parte da zero deve finire quattro corsi prima del nun sakina, fra cui i makharij con 18 lezioni. L'ordine dell'app non è né quello breve né quello del libro.",
+    "o": [
+     [
+      "choose",
+      "Si sceglie al primo avvio, il breve è già selezionato",
+      "Il test di livello resta per chi sa già qualcosa",
+      1
+     ],
+     [
+      "short_default",
+      "Tutti partono dal breve, il completo si trova nei corsi"
+     ],
+     [
+      "full_only",
+      "Solo il completo per ora"
+     ]
+    ]
+   },
+   {
+    "id": "shortvideo",
+    "t": "I video del percorso breve non sono pronti: come facciamo?",
+    "cosa": "Delle 13 lezioni nessuna ha un video confermato. L'iqlab è pronto da rivedere e altre 6 dell'unità 5 sono in pausa, in attesa dei disegni. Lettura e domande invece ci sono già per tutte.",
+    "perche": "Avevi già deciso di fare l'unità 5 subito dopo l'introduzione, ma il lavoro è andato avanti con le unità 1 e 2.",
+    "o": [
+     [
+      "open_u5",
+      "Apriamo il breve con lettura e domande, e dopo la lezione 10 i video passano all'unità 5",
+      "Ogni video entra nell'app appena è pubblico",
+      1
+     ],
+     [
+      "open_order",
+      "Apriamo il breve, ma i video continuano nell'ordine del libro"
+     ],
+     [
+      "wait",
+      "Il breve si apre solo quando ha i suoi video"
+     ]
+    ]
+   },
+   {
+    "id": "sched",
+    "sec": "Dettagli del giro",
+    "t": "E le lezioni 7, 8 e 9, già programmate?",
+    "cosa": "Fino al giorno di uscita su YouTube sono private, quindi l'app non può mostrarle.",
+    "perche": "Senza una regola, chi arriva lì vede «video non disponibile».",
+    "o": [
+     [
+      "auto",
+      "Prima dell'uscita lettura e domande, poi il video compare da solo",
+      "Senza aggiornare l'app",
+      1
+     ],
+     [
+      "soon",
+      "La lezione mostra «presto» con la data"
+     ],
+     [
+      "publish",
+      "Le pubblico prima"
+     ]
+    ]
+   },
+   {
+    "id": "player",
+    "t": "I pulsanti sopra il video di YouTube",
+    "shots": [
+     {
+      "src": "img/newvideo.jpg",
+      "cap": "I pulsanti dell'app coprono in parte il video",
+      "box": [
+       [
+        1,
+        3,
+        23,
+        13
+       ],
+       [
+        90,
+        1,
+        10,
+        20
+       ],
+       [
+        2,
+        74,
+        26,
+        18
+       ]
+      ]
+     }
+    ],
+    "cosa": "YouTube vieta di mettere elementi sopra il suo lettore, e la nostra schermata lo fa: capsula, pausa, «تخطي».",
+    "perche": "Per la prova sul telefono non cambia nulla. Per la pubblicazione sullo store è un rischio.",
+    "o": [
+     [
+      "before_release",
+      "Fai il giro così, e lo sistemo prima della pubblicazione",
+      "Ti preparo due disegni con i pulsanti di lato",
+      1
+     ],
+     [
+      "now",
+      "Sistemalo prima del giro"
+     ],
+     [
+      "host",
+      "Valutiamo di ospitare noi i video",
+      "Costo a parte, e le visualizzazioni non contano su YouTube"
      ]
     ]
    }

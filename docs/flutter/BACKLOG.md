@@ -15,6 +15,7 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       (owner 2026-11-28, `flutter/24-29-fixes`).
 
 ## App-wide
+- [ ] **First unit of the app shows dead / wrong videos** (Claude, 2026-12-26): two of the three no longer exist, the first is an iqlab lesson by another teacher; replace with the new lessons (`next-steps/learning.md`, waiting for the owner).
 - [ ] **Stale items found at the app review of 2026-12-19**: some items are done in the code but were still open here
       (reminders 2026-11-30, points of most lessons). Before planning, check an item against the code.
 - [ ] **Owner's phone check of APK 1.0.903 (2026-12-02)**, to fix:

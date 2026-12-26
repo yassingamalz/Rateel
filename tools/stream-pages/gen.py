@@ -67,6 +67,8 @@ $("save").addEventListener("click",async()=>{
  catch(err){$("status").textContent="Non salvato: "+(err&&err.code||"errore");}
  $("save").disabled=false;});
 document.querySelectorAll(".cp").forEach(b=>b.addEventListener("click",async()=>{const t=document.getElementById(b.dataset.p).textContent;try{await navigator.clipboard.writeText(t);b.textContent="Copiato";}catch(_){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.p));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);b.textContent="Selezionato: copia";}setTimeout(()=>b.textContent="Copia",2000);}));
+window.claude?.hot?.snapshot?.(()=>dirty?st:null);
+window.claude?.hot?.ready?.(d=>{if(d&&d.answers){st=d;render();mark();}});
 render();
 const timer=setTimeout(()=>{if(!ref)$("status").textContent="Salvataggio non disponibile";},10000);
 (async()=>{let db=null;try{db=await window.claude?.use?.("db");}catch(_){db=null}
@@ -104,12 +106,15 @@ for slug, p in PAGES.items():
             + f'</div><pre id="pr-{i}">{html.escape(x["text"])}</pre></div>' for i, x in enumerate(p['prompts']))
         prm = f'<section class="wrap prsec"><h2>{html.escape(p.get("promptsTitle", "Prompt per ChatGPT"))}</h2><p class="lead">{p.get("promptsLead", "")}</p>{items}</section>'
     data = json.dumps({'tasks': p['tasks'], 'qs': p['qs'], 'doc': p['doc']}, ensure_ascii=False)
-    page = f"""<meta charset="utf-8">
+    page = f"""<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8">
 <title>{html.escape(p['title'])}</title>
+<meta name="claude:search" content="{html.escape('Pagina di lavoro di Rateel, filone «' + p['h1'] + '»: stato, attività, domande con schermate, consigli e risposte salvate.')}">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap" rel="stylesheet">
-<style>{CSS}{EXTRA}</style>
+<style>{CSS}{EXTRA}</style></head><body>
 <header class="top"><div class="in">
   <div><h1>Rateel<span>{html.escape(p['h1'])}</span></h1>{intro}<nav class="links" aria-label="Pagine dei filoni">{links}</nav></div>
   <div class="savebox"><button class="btn" id="save" type="button">Salva</button><span id="status" aria-live="polite">Caricamento…</span></div>
@@ -129,7 +134,7 @@ for slug, p in PAGES.items():
   <div class="general"><h2>Note per Claude</h2><textarea id="general" rows="3" placeholder="Altro da dire su questo filone (facoltativo)"></textarea></div>
   <p class="mdfile">Documento nel repository: <code>{html.escape(p['md'])}</code>. Le risposte si salvano in questa pagina (<code>{html.escape(p['doc'])}</code>).</p>
 </main>
-<script>{SCRIPT.replace('__DATA__', data)}</script>
+<script>{SCRIPT.replace('__DATA__', data)}</script></body></html>
 """
     os.makedirs(os.path.join(OUT, slug), exist_ok=True)
     open(os.path.join(OUT, slug, 'index.html'), 'w').write(page)
