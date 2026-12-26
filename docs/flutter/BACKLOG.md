@@ -441,9 +441,16 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 
 ## Published lesson videos (owner, 2026-12-26)
 The owner watched all the lessons public on YouTube today (N. 00-06) and finds them very good. **Nothing is to be touched now.**
-- [ ] **Lessons 2 and 3 (U0.L2 «مَا هُوَ عِلْمُ التَّجْوِيدِ؟», U0.L3 «حُكْمُ التَّجْوِيدِ»): think about whether to make them again, simpler.**
-      The owner finds some concepts and names a bit difficult. Only to think about: no work without his word.
-      - The names he gave were dictated and came out as «Taraid, Sotranin»: not identified, to be asked. Difficult terms in the
-        scripts (Claude's reading): U0.L2 التحقيق، التدوير، الحدر، الصفات الذاتية والعرضية، المتماثلان والمتجانسان; U0.L3 اللحن الجلي والخفي.
-      - He thought lesson 2 was not made with ChatGPT (Codex). The files on branch `lessons` say it was: places and objects painted by
-        ChatGPT (`lessons/tools/u0l2bg.list`, `u0l2.list`), like lesson 3. If its look still seems different to him, ask what he sees.
+- [ ] **Lessons 1, 2 and 3 (U0.L1 «الْقُرْآنُ الْكَرِيمُ», U0.L2 «مَا هُوَ عِلْمُ التَّجْوِيدِ؟», U0.L3 «حُكْمُ التَّجْوِيدِ»): think about whether to make them
+      again.** The owner finds them a bit different from the others and some concepts and names difficult. Only to think about: no
+      work without his word. Checked by Claude on 2026-12-26 (sources and story sheets on branch `lessons`, not the final videos):
+      - **Pictures. Lesson 1 is the different one:** its objects are painted with ChatGPT (`tools/u0l1.list`), but its places are not:
+        it uses the older flat city / garden / hall (`engine/places.py`: ChatGPT elements turned into flat silhouettes) and a map drawn
+        by code. It is the only one of lessons 1-6 without its own painted places (no `u0l1bg.list`). Lessons 2 and 3 have painted
+        places and objects (`u0l2bg`, `u0l2`, `u0l3bg`, `u0l3`), like 4, 5 and 6.
+      - **Words.** The rule «every difficult word is explained by the voice» is of 2026-12-25 and starts from U0.L5: lessons 1-4 were
+        written before it. Left without a simple explanation (Claude's reading):
+        U0.L1 المعجز، المتعبَّد بتلاوته، المتحدَّى به، المستفيض، يحيل العقل، الإسناد، رسم المصاحف, and many names in one lesson;
+        U0.L2 ترعيد، تطنين، تمضيغ، تقعير (s08, probably the owner's dictated «Taraid, Sotranin»), الصفات الذاتية والعرضية،
+        المتماثلان والمتجانسان، تمطيط; U0.L3 (the hardest) حيّز، الإعراب، التزيينية، الهمس، التفشي، التلقي والمشافهة، السليقة.
+      - Claude's advice, not decided: U0.L3 and U0.L2 new words and voice, keeping the pictures; U0.L1 painted places and simpler words.
