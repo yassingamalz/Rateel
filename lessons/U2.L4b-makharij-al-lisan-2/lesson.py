@@ -186,7 +186,7 @@ def setup(E):
                 k = win(t, n0[st] - .1 + .2 * i, EN[st], .6, .45)
                 if k < .01: continue
                 hot = ez((t - b) / .5); dy = 30 * (1 - k); tablet(o, x, y + dy, TW, 0, k); hot > .004 and tablet(o, x, y + dy, TW, 1 if i == ri else 2, k * hot); hot > 0 and i == ri and I.glow(o, x, y, 300, GOLD, .12 * hot * k)
-                s = min([1.] + [78 / ink_(st + c)[2] for c in "abc"] + [400 / ink_(st + c)[3] for c in "abc"]); ink(o, st + "abc"[i], x, y + dy, k * (1 - .5 * hot * (i != ri)), CREAM, s)
+                s = min([1.] + [70 / ink_(st + c)[2] for c in "abc"] + [400 / ink_(st + c)[3] for c in "abc"]); ink(o, st + "abc"[i], x, y + dy, k * (1 - .5 * hot * (i != ri)), CREAM, s)
         x0 = n0["q1x"]; k = win(t, n0["q1"] + .6, EN["q1"], .5); k > .01 and (ink(o, "zayt", 960, 520, k, CREAM), ink(o, "zayt1", 960, 520, k * ez((t - x0 + .1) / .4), GOLD, like="zayt"))
         k = win(t, n0["q2"] + .3, EN["q2"], .5, .45)
         if k > .01: x1 = n0["q2x"]; u = ez((t - x1 + .1) / .5); top_view(o, "none", 960, 530, 400, k * (1 - u)); face(o, "lith", 960, 530, 380, k * u)
