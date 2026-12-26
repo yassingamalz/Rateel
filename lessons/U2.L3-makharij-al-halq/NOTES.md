@@ -58,3 +58,5 @@ Questions for the owner, round r1: https://claude.ai/artifact/LK3z5NXgjBPhpgvAQ7
 - al-Husary, seconds of the file (spectrogram): 87:5 ع 1.04, ه 1.68, غ 2.62, ء 4.66, ح 5.72; 79:29 غ .56-1.02, خ 4.36-4.64.
 - Closing: the sunrise goes to one quiet green, or the dark round the words looks dirty on the pink sky.
 - Middle band y 130-950 kept (tools/safe.py) by moving words, no scene made smaller.
+
+Finished file: 9348 frames of 9348; the picture moves within 2 frames of every letter; no rustle; loudness -17.1 LUFS; the largest changes are the folds opening at ء and the tongue at غ خ (3-4 frames each), as in the test. Questions round r2 on the same page.
