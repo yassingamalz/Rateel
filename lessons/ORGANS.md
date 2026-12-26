@@ -60,3 +60,4 @@ Vowels and madd (book, ch. 05 p. 87-91): sakin = the two parts meet; with a vowe
 - A closed letter (ق ك ج ط د ت): the thread of sound comes as far as the contact and waits, then the place opens a little (30% of the way to the vowel, only the tongue) while the jaw stays still. ل ض ر: the thread is paler where it passes at the sides or through the gap.
 - `act`: the ن after a vowel must not carry its own `vel` times (error).
 - The synthetic voice may end the ض with a burst (a mistake the book names, p. 219). `ascolta.py` draws the spectrogram of every sound and lets Gemini guess it blind.
+- **Added in U2.L4 part 2**: the gap of the ر is opened by code (`ra_gap` in `U2.L4b.../lesson.py`), because in the painting it is only a dot; it shuts to show the mistake. The four ثنايا are lit on the mouth `asal` (`teeth`). Rows ط د ت, ظ ذ ث, ص س ز measured with `check.py`: contact 0.0-0.2 mm for ط د ت, upper teeth 2.1-2.3 mm for ظ ذ ث, lower teeth 1.8-2.1 mm for ص س ز.

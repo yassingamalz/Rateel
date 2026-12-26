@@ -338,3 +338,12 @@ The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked:
 - **The end leads to the next lesson** (owner's rule, 2026-12-26, `STORY-RULES.md` section 3). Check before sending: is the last sentence about the lesson that comes next in `STATUS.md`, does the picture point to the same place, does the opening of this lesson pick up what the one before promised?
 - **Cover**: the springs were painted empty and the letters written by code, small enough (48 px, height x .85) not to touch the rim. A letter over a painted hole must be looked at at full size.
 - The approved sounds of a movement test go into git (`audio/prova-2.clean.wav`, `prova-4.clean.wav`): `whole/` is ignored and is lost with the container.
+
+## U2.L4 part 2, whole video (2026-12-26)
+- `tts_whole.py`: a pause used for the end of one piece is never used again for the next (a one-word piece came out empty).
+- A function taken from the lesson before may hold the name of ITS last step (`s14`): read what you import.
+- **A mark in the colour of the thing under it is not seen** (coral ring on a red tongue). Look at the detail large, not only at the sheet.
+- **A line that joins two far things looks like a cable** and crosses words. Better: a small copy of the sign goes to stand beside the letter.
+- A sign that points to the next lesson comes out only at the end: seen from the beginning it is a thing nobody explains.
+- `dive`: the point of the zoom must be at least 960/zoom from the edge of the picture, or the edge is smeared.
+- `gaps.py` of this folder measures all words against each other in one minute (spawn, one load for each worker). The engine's `check_gaps.py` also sees the words of the closing one over the other: it reads the drawings prepared in advance, on the screen they are not there.
