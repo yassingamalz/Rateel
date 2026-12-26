@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../courses/course_data.dart';
-import '../lessons/lesson_data.dart' show hasOwnLessons;
+import '../lessons/lesson_data.dart' show hasOwnLessons, introUnit, lessonsOf, setLessonsDone;
 
 part 'unit_data_book.dart';
 part 'unit_data_gen.dart';
@@ -24,7 +24,9 @@ class Unit {
 /// The book lessons (owner, 2026-12-02, `docs/content/CURRICULUM-MAP.md`):
 /// the Angular units that have lessons come first, then one unit per book
 /// topic of the course, then the course test (the Angular test unit, or a new
-/// one for courses that had none). Empty Angular units («قريبًا») are dropped.
+/// one for courses that had none). In the first course the introduction and the
+/// book units come first, the Angular ones after them, without the old videos
+/// (owner, 2026-12-26). Empty Angular units («قريبًا») are dropped.
 List<Unit> unitsOf(int course) {
   if (course < 0 || course >= courses.length) return const [];
   final data = courses[course].data;
@@ -32,6 +34,25 @@ List<Unit> unitsOf(int course) {
 }
 
 final _unitsCache = <int, List<Unit>>{};
+
+/// The old videos of the first unit: two no longer exist on YouTube, one is
+/// about something else.
+const _removedUnits = {'intro-tajweed'};
+
+/// Units of the first course before 2026-12-26, for progress saved without
+/// the unit ids.
+const _firstCourseBefore = [
+  'intro-tajweed',
+  'quran-recitation-basics',
+  'pronunciation-practice',
+  'tajweed-rules-overview',
+  'book-U0.L1',
+  'book-U0.L2',
+  'book-U0.L3',
+  'book-U0.L4',
+  'book-U0.L5',
+  'assessment-fundamentals',
+];
 
 List<Unit> _merge(int data) {
   final angular = _unitsByCourse[data] ?? const <Unit>[];
@@ -41,10 +62,22 @@ List<Unit> _merge(int data) {
     for (final u in angular)
       if (u.type == UnitType.test) u,
   ];
-  return List.unmodifiable([
+  final own = [
     for (final u in angular)
-      if (u.type != UnitType.test && hasOwnLessons(u.id)) u,
-    ...book,
+      if (u.type != UnitType.test &&
+          hasOwnLessons(u.id) &&
+          !_removedUnits.contains(u.id))
+        u,
+  ];
+  return List.unmodifiable([
+    if (data == 0) ...[
+      const Unit(id: introUnit, title: 'مقدمة الدورة', type: UnitType.video),
+      ...book,
+      ...own,
+    ] else ...[
+      ...own,
+      ...book,
+    ],
     if (tests.isEmpty)
       Unit(
         id: '$bookTestUnitPrefix$data',
@@ -79,26 +112,50 @@ void resetUnitsProgress() => _progressByCourse.clear();
 /// {current, progress}.
 Map<String, Object> unitsProgressToJson() => {
   for (final e in _progressByCourse.entries)
-    '${e.key}': {'current': e.value.current, 'progress': e.value.progress},
+    '${e.key}': {
+      'current': e.value.current,
+      'progress': e.value.progress,
+      'ids': [for (final u in unitsOf(e.key)) u.id],
+    },
 };
 
-/// Restores [unitsProgressToJson], fitted to the units in the data today.
+/// Restores [unitsProgressToJson], fitted to the units in the data today: the
+/// progress follows the units by id; a course that was complete stays complete.
+/// Call it after the lessons are restored (the lessons of a completed unit are
+/// marked done, so that the path passes it by itself).
 void unitsProgressFromJson(Map<String, dynamic> json) {
   _progressByCourse.clear();
   json.forEach((key, value) {
     final course = int.tryParse(key);
     if (course == null || value is! Map) return;
-    final n = unitsOf(course).length;
+    final units = unitsOf(course);
+    final n = units.length;
     if (n == 0) return;
     final st = CourseUnitsProgress(n);
-    final current = value['current'];
-    if (current is num) st.current = current.toInt().clamp(0, n);
+    final saved = value['ids'];
+    final old = saved is List
+        ? saved
+        : courses[course].data == 0
+        ? _firstCourseBefore
+        : [for (final u in units) u.id];
+    final c = value['current'];
+    final passed = c is num ? c.toInt().clamp(0, old.length) : 0;
     final progress = value['progress'];
-    if (progress is List) {
-      for (var i = 0; i < n && i < progress.length; i++) {
-        final v = progress[i];
-        if (v is num) st.progress[i] = v.toDouble().clamp(0.0, 1.0);
+    for (var i = 0; i < n; i++) {
+      final j = old.indexOf(units[i].id);
+      if (j < 0) continue;
+      if (j < passed) {
+        setLessonsDone(units[i].id, lessonsOf(units[i].id).length);
       }
+      final v = progress is List && j < progress.length ? progress[j] : null;
+      if (v is num) st.progress[i] = v.toDouble().clamp(0.0, 1.0);
+    }
+    if (passed > 0 && passed == old.length) {
+      st.current = n;
+    } else {
+      final done = old.take(passed).toSet();
+      final first = units.indexWhere((u) => !done.contains(u.id));
+      st.current = first < 0 ? n : first;
     }
     _progressByCourse[course] = st;
   });

@@ -17,7 +17,7 @@ void main() {
     final l = lessonsOf('noon-meem-assessment');
     expect(l.single.id, '${bankLessonPrefix}1');
     expect(l.single.type, LessonType.test);
-    expect(lessonsOf('intro-tajweed').any((e) => e.id.startsWith(bankLessonPrefix)), isFalse);
+    expect(lessonsOf(introUnit).any((e) => e.id.startsWith(bankLessonPrefix)), isFalse);
   });
 
   test('a bank test: 10 drafts, new ones on the next attempt', () async {

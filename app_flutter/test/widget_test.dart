@@ -1,3 +1,5 @@
+import 'package:rateel/lessons/lessons_screen.dart';
+import 'package:rateel/lessons/lesson_card.dart';
 import 'package:rateel/gamification/level_up.dart';
 import 'package:rateel/core/review.dart';
 import 'package:rateel/core/user_profile.dart';
@@ -127,9 +129,9 @@ void main() {
     await tester.tap(find.text('أساسيات التجويد'));
     await settle(tester);
     expect(find.text('وحدات المقرر'), findsWidgets);
-    expect(find.text('مقدمة في التجويد'), findsOneWidget);
+    expect(find.text('مقدمة الدورة'), findsOneWidget);
     // Unit 2 is locked.
-    await tester.tap(find.text('أساسيات التلاوة'));
+    await tester.tap(find.text('القرآن الكريم'));
     await settle(tester);
     expect(find.textContaining('أولًا'), findsOneWidget);
     await tester.pump(const Duration(seconds: 3));
@@ -139,8 +141,8 @@ void main() {
     for (var i = 0; i < 10; i++) {
       await settle(tester);
     }
-    expect(find.text('آداب تلاوة القرآن الكريم'), findsOneWidget);
-    Navigator.of(tester.element(find.text('آداب تلاوة القرآن الكريم'))).pop();
+    expect(find.text('قراءة: القرآن الكريم'), findsOneWidget);
+    Navigator.of(tester.element(find.text('قراءة: القرآن الكريم'))).pop();
     for (var i = 0; i < 3; i++) {
       await settle(tester);
     }
@@ -151,21 +153,20 @@ void main() {
       await settle(tester);
     }
     expect(find.text('وحدات المقرر'), findsNothing);
-    // Shared progress: 1 of 10 units done (4 Angular units with lessons, 5
-    // book units, the test) → the course bar shows 10%.
+    // Shared progress: 1 of 10 units done (the introduction, 5 book units, 3
+    // Angular units with lessons, the test) → the course bar shows 10%.
     expect(find.text('10%'), findsOneWidget);
   });
 
-  testWidgets('lessons: finishing every lesson completes the unit', (
+  testWidgets('lessons: video, then the questions without the reading', (
     tester,
   ) async {
     // Progress is kept for the session: start course 1 from zero again.
     final st = unitsProgressOf(0);
-    st.current = 0;
+    st.current = 1;
     st.progress.fillRange(0, st.progress.length, 0);
-    setLessonsDone('intro-tajweed', 0);
-    // Unit 1 has video lessons (screen 07): no platform view in the test,
-    // the "not available" state with «تخطي».
+    setLessonsDone('book-U0.L1', 0);
+    // No platform view in the test: the "not available" state with «تخطي».
     videoMode = 'none';
     addTearDown(() => videoMode = null);
     tester.view.physicalSize = const Size(1844, 853);
@@ -174,38 +175,44 @@ void main() {
     await openApp(tester);
     await tester.tap(find.text('أساسيات التجويد'));
     await settle(tester);
-    await tester.tap(find.text('مقدمة في التجويد'));
+    await tester.tap(find.text('القرآن الكريم'));
     for (var i = 0; i < 3; i++) {
       await settle(tester);
     }
-    expect(find.text('مقدمة في علم التجويد'), findsOneWidget);
-    // Lesson 2 is locked.
-    await tester.tap(find.text('أهمية إتقان التجويد'));
+    final quiz = find.text('أسئلة: القرآن الكريم');
+    // The questions wait for the video, not for the optional reading.
+    await tester.tap(quiz);
     await settle(tester);
-    expect(find.textContaining('أولًا'), findsOneWidget);
+    expect(find.text('أكمل «القرآن الكريم» أولًا'), findsOneWidget);
     await tester.pump(const Duration(seconds: 3));
-    // Lesson 1 → video lesson (07, not available) → «تخطي»: the completion
-    // plays and the next lesson opens by itself; three times.
-    await tester.tap(find.text('مقدمة في علم التجويد'));
-    for (var k = 0; k < 3; k++) {
-      for (var i = 0; i < 3; i++) {
-        await settle(tester);
-      }
-      expect(find.text('الفيديو غير متاح'), findsOneWidget);
-      await tester.tap(find.text('تخطي'));
-      // No end card (24) after an explanation (owner, 2026-11-28).
-      for (var i = 0; i < 11; i++) {
-        await settle(tester);
-      }
-    }
-    // Last lesson → back to the units, unit 1 completed, unit 2's lessons
-    // open by themselves.
-    for (var i = 0; i < 10; i++) {
+    await tester.tap(find.byKey(const ValueKey('lesson-0')));
+    for (var i = 0; i < 3; i++) {
       await settle(tester);
     }
-    expect(find.text('آداب تلاوة القرآن الكريم'), findsOneWidget);
-    expect(lessonsDone('intro-tajweed'), 3);
-    expect(unitsProgressOf(0).current, 1);
+    expect(find.text('الفيديو غير متاح'), findsOneWidget);
+    await tester.tap(find.text('تخطي'));
+    for (var i = 0; i < 14; i++) {
+      await settle(tester);
+    }
+    // Back on the lessons: nothing opens by itself, reading and questions are
+    // both open.
+    expect(lessonsDone('book-U0.L1'), 1);
+    expect(find.byType(LessonsScreen), findsOneWidget);
+    LessonCard card(int i) =>
+        tester.widget<LessonCard>(find.byKey(ValueKey('lesson-$i')));
+    expect([card(1).unlock, card(2).unlock], [1, 1]);
+    // The questions finished: the unit is complete.
+    card(2).onTap();
+    for (var i = 0; i < 3; i++) {
+      await settle(tester);
+    }
+    final page = find.byType(TestLessonPage);
+    expect(page, findsOneWidget);
+    Navigator.of(tester.element(page)).pop(true);
+    for (var i = 0; i < 12; i++) {
+      await settle(tester);
+    }
+    expect(lessonsDone('book-U0.L1'), 3);
   });
 
   testWidgets('lesson top bar: pause menu, restart, back (screen 02)', (

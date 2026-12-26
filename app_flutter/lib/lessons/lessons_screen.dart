@@ -67,6 +67,19 @@ class _LessonsScreenState extends State<LessonsScreen>
   /// The lesson in progress (none when all are done).
   int get _current => _done;
 
+  /// Lesson [i] can be opened: done, in progress, or right after an optional
+  /// lesson in progress (the questions after the optional reading).
+  bool _isOpen(int i) => i <= _current || _isAhead(i);
+
+  bool _isAhead(int i) =>
+      i == _current + 1 && i < _lessons.length && _lessons[_current].optional;
+
+  /// Lesson that opens together with [i] when lesson [i] - 1 is completed.
+  bool _unlocksWith(int i) =>
+      _completing != null &&
+      (i == _completing! + 1 ||
+          (i == _completing! + 2 && _lessons[_completing! + 1].optional));
+
   late final AnimationController _entry = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1200),
@@ -202,7 +215,8 @@ class _LessonsScreenState extends State<LessonsScreen>
   /// Last lesson of the unit: back to screen 05, which plays the unit
   /// completion.
   Future<void> _complete(int k) async {
-    if (k != _current || k >= _lessons.length || _completing != null) return;
+    if (k >= _lessons.length || _completing != null) return;
+    if (k != _current && !_isAhead(k)) return;
     setState(() => _completing = k);
     if (_entry.isAnimating) await _entry.forward();
     if ((_scroll.value - _pageFor(k)).abs() > 0.01) await _glideTo(k, 500);
@@ -234,13 +248,17 @@ class _LessonsScreenState extends State<LessonsScreen>
     await _unlock.forward(from: 0);
     setState(() => _completing = null);
     _reset();
-    await _glideTo(k + 1, 750);
+    // Optional reading: both choices in sight, the learner picks (no
+    // automatic opening).
+    final choice = _lessons[k + 1].optional && k + 2 < _lessons.length;
+    await _glideTo(choice ? k + 2 : k + 1, 750);
     Haptics.success();
     // Level-up celebration first (owner r4), then the next lesson.
     if (LevelUpStore.pending) {
       if (mounted) await showLevelUpIfAny(context);
       return;
     }
+    if (choice) return;
     // Angular: the next lesson opens by itself after 0.8 s.
     await Future<void>.delayed(const Duration(milliseconds: 800));
     if (mounted) _openLesson(k + 1);
@@ -283,7 +301,7 @@ class _LessonsScreenState extends State<LessonsScreen>
     // repeated lesson (owner 2026-11-30).
     if (finished == true) lessonFinished(_lessons[k], repeated: repeated);
     if (!mounted) return;
-    if (finished == true && k == _current) {
+    if (finished == true && (k == _current || _isAhead(k))) {
       await _complete(k);
     } else {
       await showLevelUpIfAny(context);
@@ -299,11 +317,13 @@ class _LessonsScreenState extends State<LessonsScreen>
 
   void _tapLesson(int k) {
     if (_completing != null) return;
-    if (k > _current) {
+    if (!_isOpen(k)) {
       Haptics.denied();
       setState(() => _shaking = k);
       _shake.forward(from: 0);
-      _showToast('أكمل «${_lessons[k - 1].title}» أولًا');
+      // The optional reading is never what is missing.
+      final need = _lessons[k - 1].optional && k > 1 ? k - 2 : k - 1;
+      _showToast('أكمل «${_lessons[need].title}» أولًا');
     } else {
       _openLesson(k);
     }
@@ -449,8 +469,10 @@ class _LessonsScreenState extends State<LessonsScreen>
     final shake = _shaking == i
         ? math.sin(_shake.value * math.pi * 5) * (1 - _shake.value)
         : 0.0;
-    double unlock = i <= _current ? 1 : 0;
-    if (_completing != null && i == _completing! + 1) unlock = _unlock.value;
+    double unlock = _isOpen(i) ? 1 : 0;
+    if (_unlocksWith(i) && i > _current && !_isAhead(i)) {
+      unlock = _unlock.value;
+    }
     double done = i < _done ? 1 : 0;
     if (i == _completing) done = _flash.value;
     final cx = _centerX(g, page, i);
@@ -478,8 +500,7 @@ class _LessonsScreenState extends State<LessonsScreen>
               unlock: unlock,
               done: done,
               active:
-                  i == _current ||
-                  (_completing != null && i == _completing! + 1),
+                  i == _current || _isAhead(i) || _unlocksWith(i),
               border: i == _completing ? _border.value : 0,
               flash: i == _completing ? _flash.value : 0,
               ambient: _ambient,

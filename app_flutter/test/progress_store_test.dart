@@ -21,7 +21,7 @@ void main() {
   });
 
   test('progress survives a save and a restore (JSON)', () {
-    final unit0 = unitsOf(0)[0].id;
+    final unit0 = unitsOf(0)[1].id;
     coursesProgress.current = 1;
     coursesProgress.bars[0] = 1;
     coursesProgress.bars[1] = 0.25;

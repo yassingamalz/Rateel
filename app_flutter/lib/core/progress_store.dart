@@ -77,6 +77,7 @@ class ProgressStore {
     'bars': coursesProgress.bars,
     'units': unitsProgressToJson(),
     'lessons': lessonsDoneToJson(),
+    'lessonIds': lessonIdsToJson(),
     'points': userPoints.value,
     'ledger': [for (final a in pointsLedger.value) a.toJson()],
     'pointLessons': pointsLessons.toList(),
@@ -115,6 +116,12 @@ class ProgressStore {
       }
     }
     coursesProgress = cp;
+    // Lessons first: the units mark the lessons of a completed unit done.
+    final lessons = json['lessons'];
+    lessonsDoneFromJson(
+      lessons is Map<String, dynamic> ? lessons : const {},
+      json['lessonIds'],
+    );
     final units = json['units'];
     unitsProgressFromJson(
       units is Map<String, dynamic>
@@ -124,8 +131,6 @@ class ProgressStore {
             }
           : const {},
     );
-    final lessons = json['lessons'];
-    lessonsDoneFromJson(lessons is Map<String, dynamic> ? lessons : const {});
     final points = json['points'];
     userPoints.value = points is num ? points.toInt().clamp(0, 1 << 30) : 0;
     final ledger = json['ledger'];

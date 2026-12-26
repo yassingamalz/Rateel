@@ -1,7 +1,8 @@
 # Next steps: learning path (videos in the app, short path)
 
-Page for the owner: https://claude.ai/artifact/T697J1n4dcdnkPh8ASSBAN (answers in its db, `answers/r1`). State 2026-12-26: **proposal, waiting for the owner's answers**;
-nothing changed in the app. The previews on the page came from a scratch copy of the app, not kept.
+Page for the owner: https://claude.ai/artifact/T697J1n4dcdnkPh8ASSBAN (answers in its db, `answers/r1`). State 2026-12-26: **answered; steps 1, 2 and 6 built**, test APK
+to the owner, who does the round on the phone. Owner's change to the proposal: the short path (4, 5) opens **only when its
+13 lessons have their videos**; note on 7: the video must be seen whole.
 
 ## Found on 2026-12-26
 - First unit `intro-tajweed`: `BqFxf-WspTc` is an iqlab lesson by another teacher; `c9N4j8IF8mM` and `_nMiT7QFpIc` no longer
@@ -12,14 +13,14 @@ nothing changed in the app. The previews on the page came from a scratch copy of
 - Every one of the 66 topics already has a reading and a question lesson in the app (drafts).
 - App order today: basics, lam, doubled noon / meem, makharij (18 topics), noon sakina: neither the book nor the short path.
 
-## Proposal (🟡)
+## Plan (owner's answers in `DECISIONS.md`, 2026-12-26)
 1. Old videos out; intro + U0.L1-L5 first; the other old units at the end of the course.
 2. Lesson = video (real chapters as `sections`) -> optional reading -> questions.
 3. Test APK; the owner does lessons 1-6 as a learner and sends notes.
 4. Two paths chosen at the first start, short one preselected, shared progress. Short = U5.L2-L7, U3.L10, U5.L1, U5.L8-L11,
    U6.L1 (13 topics); complete = book order (66).
-5. Short path opens with reading + questions; videos join when public; video work goes to U5 after U2.L2.
+5. Short path opens when its 13 videos are public.
 6. Scheduled videos appear by themselves on their date.
 7. Before release: controls beside the YouTube player, not over it. Taps on the quizzes inside the video: after the first round.
 
-Mind when building: progress is saved by unit / lesson **position** (`ProgressStore`), so new or moved units and lessons need a migration.
+Saved progress follows unit and lesson ids since 2026-12-26 (`ProgressStore`): units and lessons can be moved or added.

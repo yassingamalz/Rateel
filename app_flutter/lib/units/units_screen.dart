@@ -259,6 +259,12 @@ class _UnitsScreenState extends State<UnitsScreen>
     _resetSequence();
     await _glideTo(i + 1, 750);
     Haptics.success();
+    // Lessons already done before the units moved (2026-12-26): the unit
+    // completes by itself.
+    if (unitShareFromLessons(_units[i + 1].id) >= 1) {
+      unitCompleted.value = i + 1;
+      return;
+    }
     // Owner (2026-11-22): the next unit's lessons open by themselves.
     await Future<void>.delayed(const Duration(milliseconds: 800));
     if (mounted) _openLessons(i + 1);

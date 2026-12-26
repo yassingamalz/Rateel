@@ -888,17 +888,17 @@
     "1. Collegare i video",
     [
      [
-      "y",
+      "d",
       "Togliere i video vecchi dalla prima unità",
       "domanda 1"
      ],
      [
-      "y",
+      "d",
       "Intro + lezioni 1–6 dentro l'app, con i capitoli veri",
       "domanda 2"
      ],
      [
-      "y",
+      "d",
       "Le lezioni programmate si accendono da sole il giorno di uscita",
       "domanda 5"
      ],
@@ -933,19 +933,14 @@
     "3. Percorso breve",
     [
      [
-      "y",
+      "l",
       "Scelta all'inizio: breve o completo",
-      "domanda 3"
-     ],
-     [
-      "y",
-      "13 lezioni aperte con lettura e domande",
-      "domanda 4"
+      "quando i 13 video sono pronti"
      ],
      [
       "l",
-      "I video dell'unità 5 entrano man mano",
-      "domanda 4"
+      "I 13 video del percorso breve",
+      "0 / 13"
      ]
     ]
    ],

@@ -344,15 +344,17 @@ class _VideoLessonPageState extends State<VideoLessonPage>
   List<double>? get _marks {
     final m = widget.lesson.sections;
     if (m == null || m.isEmpty || _dur <= 0) return null;
+    // One part only ([0], the course introduction): no stop.
     final inside = [
       0.0,
       for (final x in m)
         if (x > 0.5 && x < _dur - 0.5) x,
     ];
-    return inside.length > 1 ? inside : null;
+    return inside;
   }
 
-  int get _sections => _marks?.length ?? videoSectionCount;
+  int get _sections =>
+      _marks?.length ?? widget.lesson.sections?.length ?? videoSectionCount;
   double _start(int k) => _marks?[k] ?? _dur * k / _sections;
   double _end(int k) {
     final m = _marks;

@@ -16,7 +16,11 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
 
 ## App-wide
 - [ ] Stream pages: the pages made before 2026-12-26 (screens, release, tablets, videos, bank) lose the answers given after a first save (frozen db data); the generator is fixed, publish each one again before the owner uses it.
-- [ ] **First unit of the app shows dead / wrong videos** (Claude, 2026-12-26): two of the three no longer exist, the first is an iqlab lesson by another teacher; replace with the new lessons (`next-steps/learning.md`, waiting for the owner).
+- [ ] **After every published or scheduled lesson video**: `git fetch origin lessons && python3 tools/content/build_videos.py`, then a new APK (a scheduled video already in the data appears by itself).
+- [ ] **Short path** (owner, 2026-12-26): choice at the first start, short preselected; build it when its 13 lessons have their videos (`next-steps/learning.md`).
+- [ ] **Screen 07, before the release** (owner, 2026-12-26: «Il video si deve vedere per intero»): controls beside the YouTube player, nothing over it; two layouts to the owner first.
+- [ ] Lesson 6 (U1.L1) is in «مخارج الحروف», the 4th course, after two courses without videos: ask the owner whether that course moves to second place.
+- [ ] `intro-noon-meem` (course 1) still shows a video of another teacher (`XfDdA9UgOVQ`): replace it when U5.L1 has its video.
 - [ ] **Stale items found at the app review of 2026-12-19**: some items are done in the code but were still open here
       (reminders 2026-11-30, points of most lessons). Before planning, check an item against the code.
 - [ ] **Owner's phone check of APK 1.0.903 (2026-12-02)**, to fix:
