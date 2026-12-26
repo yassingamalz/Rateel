@@ -24,8 +24,12 @@ class CourseCard extends StatefulWidget {
     this.number = 1,
     this.widthU = 72.4,
     this.heightU = 50,
-    this.pill = 'مستوى مبتدئ',
+    this.pill = 'مبتدئ',
+    this.subtitle,
   });
+
+  /// Text under the title (null: the description of the course).
+  final String? subtitle;
 
   /// Text of the level pill: «مقترح لك» on the course suggested by the
   /// level of the first start (owner, decision page r3).
@@ -340,7 +344,7 @@ class _CourseCardState extends State<CourseCard> {
               ),
             ),
             LinesKeptText(
-              c.description,
+              widget.subtitle ?? c.description,
               maxLines: 2,
               style: readex(
                 u * 3.0,

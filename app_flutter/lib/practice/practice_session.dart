@@ -68,8 +68,10 @@ typedef _Found = (Lesson lesson, bool done);
 
 List<_Found> _lessons(LessonType type) {
   final out = <_Found>[];
+  final seen = <String>{}; // a unit can be on both paths
   for (var c = 0; c < courses.length; c++) {
     for (final unit in unitsOf(c)) {
+      if (!seen.add(unit.id)) continue;
       final list = lessonsOf(unit.id);
       final done = lessonsDone(unit.id);
       for (var i = 0; i < list.length; i++) {

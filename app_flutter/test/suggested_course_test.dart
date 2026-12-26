@@ -9,7 +9,7 @@ void main() {
     expect(courses[nunSakina].title, 'النون الساكنة والتنوين');
     expect(suggestedCourseFor(1), nunSakina);
     expect(suggestedCourseFor(2), advancedCourse);
-    expect(courses[advancedCourse].title, 'تجويد متقدم');
+    expect(courses[advancedCourse].title, 'الحركات والساكنان');
     resetCoursesProgress();
     coursesProgress.suggested = nunSakina;
     expect(coursesProgress.isOpen(0), isTrue);

@@ -42,7 +42,7 @@ class _Cert {
 
   bool get earned => date != null;
   String get art =>
-      'assets/ui/course_art/emblem/course_${(course.data + 1).toString().padLeft(2, '0')}.webp';
+      'assets/ui/course_art/emblem/course_${course.art.toString().padLeft(2, '0')}.webp';
 }
 
 class _CertificatesScreenState extends State<CertificatesScreen>

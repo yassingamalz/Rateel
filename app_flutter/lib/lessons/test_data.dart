@@ -8,6 +8,7 @@ import 'package:flutter/services.dart' show rootBundle;
 
 import '../core/review.dart';
 import '../courses/course_data.dart';
+import '../units/unit_data.dart' show bankFilesOf;
 import 'answer_rules.dart';
 import 'lesson_data.dart' show bankLessonPrefix, bookQuizPrefix;
 import 'question_bank.dart';
@@ -102,19 +103,27 @@ class TestContent {
   /// A test of course [course] from the content bank (owner r3 C4: 10
   /// questions, 70 %): new questions each attempt (`pickQuestions`), drafts
   /// only in review builds. Null when the bank has nothing to show.
-  /// [course] is the data index (`Course.data`, file `course-<n>.json`).
+  /// [course] is the key of the course (`Course.data`); its questions are the
+  /// ones on its topics, from the bank files of before the map.
   static Future<TestContent?> loadBank(int course, {int count = 10}) async {
     final at = courseAt(course);
     if (at < 0) return null;
     try {
-      final raw = await rootBundle.loadString(
-        'assets/data/bank/course-$course.json',
-      );
-      final j = jsonDecode(raw) as Map<String, dynamic>;
-      final bank = [
-        for (final q in (j['questions'] as List? ?? const []))
-          BankItem.fromJson(q as Map<String, dynamic>),
-      ];
+      final topics = courses[at].topics;
+      final bank = <BankItem>[];
+      for (final file in bankFilesOf(topics)) {
+        final raw = await rootBundle.loadString(
+          'assets/data/bank/course-$file.json',
+        );
+        final j = jsonDecode(raw) as Map<String, dynamic>;
+        for (final q in (j['questions'] as List? ?? const [])) {
+          final id = '${(q as Map<String, dynamic>)['topicId']}';
+          // `U3.L4.RA` belongs to `U3.L4`.
+          if (topics.any((t) => id == t || id.startsWith('$t.'))) {
+            bank.add(BankItem.fromJson(q));
+          }
+        }
+      }
       final picked = pickQuestions(
         bank,
         count: count,

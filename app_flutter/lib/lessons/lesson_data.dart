@@ -3,6 +3,7 @@ import '../units/unit_data.dart';
 
 part 'lesson_data_book.dart';
 part 'lesson_data_gen.dart';
+part 'lesson_data_video.dart';
 
 /// Lesson types in the data (`src/assets/data/lessons/*/*.json`);
 /// `assessment` is read as [test].
@@ -17,6 +18,7 @@ class Lesson {
     required this.minutes,
     this.videoUrl,
     this.sections,
+    this.optional = false,
   });
 
   final String id;
@@ -34,6 +36,105 @@ class Lesson {
   /// lesson data `sections: [{start, end}]`; null: [videoSectionCount] equal
   /// parts (MOCK until the real videos have their section times).
   final List<double>? sections;
+
+  /// The path goes on without it (owner, 2026-12-26: the reading of a lesson
+  /// that has a video): the lesson after it opens together with it.
+  final bool optional;
+}
+
+/// A lesson video of our YouTube channel.
+class LessonVideo {
+  const LessonVideo(
+    this.id,
+    this.seconds,
+    this.parts,
+    this.publishAt, {
+    this.crop = 2.5,
+  });
+
+  final String id;
+  final int seconds;
+
+  /// Starts of the parts, in seconds (the app stops at the end of each).
+  final List<double> parts;
+
+  /// Publication time (UTC) of a scheduled video; null: already public.
+  final String? publishAt;
+
+  /// Percent of the height the app may cut above and below to fill a wide
+  /// phone without touching a text (`tools/content/video_crop.json`).
+  final double crop;
+}
+
+/// The video with YouTube id [id] in the book lessons (null: an old one).
+LessonVideo? lessonVideoById(String? id) {
+  for (final v in _videos.values) {
+    if (v.id == id) return v;
+  }
+  return null;
+}
+
+/// The moment the lessons are made for, fixed when the app starts so that the
+/// lists do not change under an open screen: a scheduled video appears by
+/// itself at the first start after its publication (owner, 2026-12-26).
+DateTime contentNow = DateTime.now();
+
+/// Unit and lesson with the introduction of the course (first of course 0).
+const introUnit = 'course-intro';
+
+/// Topics of the short path (owner, 2026-12-02; the basics are common).
+const shortPathTopics = [
+  'U3.L10', 'U5.L1', // the ghunna
+  'U5.L2', 'U5.L3', 'U5.L4', 'U5.L5', 'U5.L6', 'U5.L7',
+  'U5.L8', 'U5.L9', 'U5.L10', 'U5.L11',
+  'U6.L1',
+];
+
+/// The short path opens by itself when all its videos are public (owner,
+/// 2026-12-26).
+bool shortPathHasVideos() =>
+    shortPathTopics.every((t) => _videoLesson(t, '', '') != null);
+
+Lesson? _videoLesson(String topic, String title, String description) {
+  final v = _videos[topic];
+  if (v == null) return null;
+  final at = v.publishAt;
+  if (at != null && contentNow.isBefore(DateTime.parse(at))) return null;
+  return Lesson(
+    id: 'video-$topic',
+    title: title,
+    description: description,
+    type: LessonType.video,
+    minutes: (v.seconds / 60).ceil(),
+    videoUrl: 'https://www.youtube.com/watch?v=${v.id}',
+    sections: v.parts,
+  );
+}
+
+/// Lessons of a book unit: reading and questions; with a public video, video →
+/// optional reading → questions (owner, 2026-12-26).
+List<Lesson>? _bookLessons(String unitId) {
+  final base = _bookLessonsByUnit[unitId];
+  if (base == null) return null;
+  final read = base.first;
+  final video = _videoLesson(
+    unitId.substring('book-'.length),
+    read.title,
+    read.description,
+  );
+  if (video == null) return base;
+  return [
+    video,
+    Lesson(
+      id: read.id,
+      title: 'قراءة: ${read.title}',
+      description: 'اختيارية، لمن أراد المراجعة',
+      type: read.type,
+      minutes: read.minutes,
+      optional: true,
+    ),
+    ...base.skip(1),
+  ];
 }
 
 /// Lessons of the unit with id [unitId]. Empty for units that have no lessons
@@ -42,8 +143,16 @@ List<Lesson> lessonsOf(String unitId) {
   final base =
       _lessonsByUnit[unitId] ??
       _mockLessons[unitId] ??
-      _bookLessonsByUnit[unitId] ??
-      const [];
+      _bookLessons(unitId) ??
+      (unitId == introUnit
+          ? [
+              ?_videoLesson(
+                'U0.L0',
+                'مقدمة الدورة',
+                'ماذا ستتعلم في رتّل، وكيف تسير الدروس',
+              ),
+            ]
+          : const []);
   final bank = bankTestLesson(unitId);
   return bank == null ? base : [...base, bank];
 }
@@ -56,6 +165,10 @@ bool hasOwnLessons(String unitId) =>
 
 /// Id of the unit that holds the lesson [lessonId] (null when none does).
 String? unitOfLesson(String lessonId) {
+  if (lessonId.startsWith('video-U')) {
+    final topic = lessonId.substring('video-'.length);
+    return topic == 'U0.L0' ? introUnit : 'book-$topic';
+  }
   for (final m in [_lessonsByUnit, _mockLessons, _bookLessonsByUnit]) {
     for (final e in m.entries) {
       if (e.value.any((l) => l.id == lessonId)) return e.key;
@@ -134,14 +247,37 @@ void resetLessonsDone() => _doneByUnit.clear();
 /// Saved form (`ProgressStore`): unit id → lessons done.
 Map<String, int> lessonsDoneToJson() => Map.of(_doneByUnit);
 
+/// Ids of the lessons of every unit with progress, saved beside the counts: a
+/// lesson added later (a video now public) moves the count
+/// ([lessonsDoneFromJson]).
+Map<String, List<String>> lessonIdsToJson() => {
+  for (final unit in _doneByUnit.keys)
+    unit: [for (final l in lessonsOf(unit)) l.id],
+};
+
 /// Restores [lessonsDoneToJson], fitted to the lessons in the data today.
-void lessonsDoneFromJson(Map<String, dynamic> json) {
+/// [ids]: the lists of that time ([lessonIdsToJson]); without them, the lists
+/// before the videos. A unit that was complete stays complete; otherwise the
+/// count goes up to the first lesson not done.
+void lessonsDoneFromJson(Map<String, dynamic> json, [Object? ids]) {
   _doneByUnit.clear();
   json.forEach((unitId, value) {
     if (value is! num) return;
-    final n = lessonsOf(unitId).length;
+    final list = lessonsOf(unitId);
+    final n = list.length;
     if (n == 0) return;
-    _doneByUnit[unitId] = value.toInt().clamp(0, n);
+    final saved = ids is Map ? ids[unitId] : null;
+    final old = saved is List
+        ? saved
+        : [for (final l in _bookLessonsByUnit[unitId] ?? list) l.id];
+    final count = value.toInt().clamp(0, old.length);
+    if (count > 0 && count == old.length) {
+      _doneByUnit[unitId] = n;
+      return;
+    }
+    final done = old.take(count).toSet();
+    final first = list.indexWhere((l) => !done.contains(l.id));
+    _doneByUnit[unitId] = first < 0 ? n : first;
   });
 }
 

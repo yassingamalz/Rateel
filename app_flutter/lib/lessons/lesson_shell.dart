@@ -36,6 +36,7 @@ class LessonShell extends StatefulWidget {
     required this.child,
     this.onPausedChanged,
     this.controlsVisible = true,
+    this.quiet = false,
     this.waiting = false,
     this.onPlay,
     this.light = 0,
@@ -81,6 +82,10 @@ class LessonShell extends StatefulWidget {
 
   /// Hides bar and button (Angular `hideControls`, e.g. a test in review).
   final bool controlsVisible;
+
+  /// The bar rests while a video plays (07): hidden, but the back gesture
+  /// still opens the pause menu.
+  final bool quiet;
 
   /// The lesson content.
   final Widget child;
@@ -434,10 +439,10 @@ class LessonShellState extends State<LessonShell>
               ),
               AnimatedOpacity(
                 key: const ValueKey('bar'),
-                opacity: widget.controlsVisible ? 1 : 0,
+                opacity: widget.controlsVisible && !widget.quiet ? 1 : 0,
                 duration: const Duration(milliseconds: 250),
                 child: IgnorePointer(
-                  ignoring: !widget.controlsVisible || _locked,
+                  ignoring: !widget.controlsVisible || widget.quiet || _locked,
                   child: LessonTopBar(
                     u: u,
                     // The end card (24) shows the lesson complete.

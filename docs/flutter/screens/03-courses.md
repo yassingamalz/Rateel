@@ -1,6 +1,8 @@
 # Screen 03: courses / learning paths (المسارات التعليمية)
 
 Status: ✅ approved by the owner on 2026-11-24 (APK 1.0.301). History: `03-courses/HISTORY.md`.
+**From 2026-12-26 the screen is the map of the two paths** (`DECISIONS.md`, `next-steps/learning.md`; geometry in
+`app_flutter/lib/courses/course_map.dart`); header, track and course list below are the earlier version.
 Branch: `flutter/03-courses` (contains the approved side navigation)
 Reference: `docs/flutter/screens/03-courses/reference.webp` (1847×851, glassy gamified, dark)
 Code: `app_flutter/lib/courses/` (`courses_screen.dart`, `course_card.dart`, `course_data.dart`)

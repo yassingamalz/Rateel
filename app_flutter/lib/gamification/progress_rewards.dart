@@ -30,9 +30,10 @@ import '../practice/practice_store.dart';
 import '../units/unit_data.dart';
 
 /// Lessons done in [course]; [type] counts only that kind of lesson.
-int lessonsDoneIn(int course, {LessonType? type}) {
+int lessonsDoneIn(int course, {LessonType? type, Set<String>? seen}) {
   var n = 0;
   for (final u in unitsOf(course)) {
+    if (seen != null && !seen.add(u.id)) continue;
     final list = lessonsOf(u.id);
     final done = math.min(lessonsDone(u.id), list.length);
     for (var i = 0; i < done; i++) {
@@ -47,23 +48,26 @@ int allLessonsDone() => _allLessonsDone();
 
 int _allLessonsDone({LessonType? type}) {
   var n = 0;
+  // A unit can be in two courses (short and complete path): counted once.
+  final seen = <String>{};
   for (var c = 0; c < courses.length; c++) {
-    n += lessonsDoneIn(c, type: type);
+    n += lessonsDoneIn(c, type: type, seen: seen);
   }
   return n;
 }
 
 bool courseDone(int course) =>
+    coursesProgress.isDone(course) ||
     coursesProgress.bars[course] >= 1 ||
     (unitsOf(course).isNotEmpty && courseProgressFromUnits(course) >= 1);
 
 int _unitsDone() {
-  var n = 0;
+  final ids = <String>{};
   for (var c = 0; c < courses.length; c++) {
     if (unitsOf(c).isEmpty) continue;
-    n += unitsProgressOf(c).current;
+    ids.addAll(unitsOf(c).take(unitsProgressOf(c).current).map((u) => u.id));
   }
-  return n;
+  return ids.length;
 }
 
 void _up(int id, int value) {
@@ -87,7 +91,12 @@ void updateRewardsFromProgress() {
   _up(4, coursesDone.contains(courseAt(2)) ? 1 : 0);
   _up(5, lessonsDoneIn(0));
   _up(6, PracticeStore.streak);
-  _up(8, coursesDone.contains(courseAt(1)) ? 1 : 0);
+  // On the short path the doubled noon and meem are a course; on the complete
+  // one they are two lessons of «بقية الصفات والغنة».
+  final ghunna = ['book-U3.L10', 'book-U5.L1'].every(
+    (id) => lessonsDone(id) > 0 && lessonsDone(id) >= lessonsOf(id).length,
+  );
+  _up(8, ghunna || coursesDone.contains(courseAt(1)) ? 1 : 0);
   _up(12, coursesDone.length);
   // Certificates (2026-12-02): the date of each completed course.
   for (final c in coursesDone) {

@@ -15,6 +15,16 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       (owner 2026-11-28, `flutter/24-29-fixes`).
 
 ## App-wide
+- [ ] Stream pages: the pages made before 2026-12-26 (screens, release, tablets, videos, bank) lose the answers given after a first save (frozen db data); the generator is fixed, publish each one again before the owner uses it.
+- [ ] **After every published or scheduled lesson video**: `git fetch origin lessons && python3 tools/content/build_videos.py`, then a new APK (a scheduled video already in the data appears by itself).
+- [ ] **Short path** (owner, 2026-12-26): choice at the first start, short preselected; build it when its 13 lessons have their videos (`next-steps/learning.md`).
+- [ ] **Screen 07, before the release** (owner, 2026-12-26: «Il video si deve vedere per intero»): controls beside the YouTube player, nothing over it; two layouts to the owner first.
+- [ ] **Blocks the path (release)**: «لام التعريف» (2nd course) has no units, so a learner cannot complete it and every course after it stays locked; only the long press of review builds passes it. Proposed 2026-12-26: the complete path in the order of the book, this course out of it until it has lessons (owner to answer).
+- [ ] Screen 07 (owner, 2026-12-26): the 16:9 video leaves dark bands at the sides of a wider phone screen (≈ 9% each at 2.16:1). Owner 2026-12-26: the video must fill the screen; details in `next-steps/learning.md`, round 3.
+- [ ] Course cards: every open card says «مستوى مبتدئ», also the advanced course (goes with the levels, round 3).
+- [ ] Lesson videos: keep all text inside the middle 82% of the height (the app fills wide phones); add it to the rules on branch `lessons`.
+- [ ] Lesson 6 (U1.L1) is in «مخارج الحروف», the 4th course, after two courses without videos: ask the owner whether that course moves to second place.
+- [ ] `intro-noon-meem` (course 1) still shows a video of another teacher (`XfDdA9UgOVQ`): replace it when U5.L1 has its video.
 - [ ] **Stale items found at the app review of 2026-12-19**: some items are done in the code but were still open here
       (reminders 2026-11-30, points of most lessons). Before planning, check an item against the code.
 - [ ] **Owner's phone check of APK 1.0.903 (2026-12-02)**, to fix:
@@ -418,3 +428,5 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] The video lessons (07) of each book topic, when the videos are hosted: add `book-video-<topic>` first in each unit.
 - [ ] Course 0 «أساسيات التجويد» keeps its 4 Angular units (mock content) before the 5 book units: the owner decides whether they go.
 - [ ] Courses «لام التعريف» (data 12) has no book topic: stays «قريبًا».
+- [ ] **Learning map** (2026-12-26): critic, proposal for the card drawings: list in
+      `next-steps/learning.md`.

@@ -114,8 +114,9 @@ void applyPlacement(PlacementResult r) {
   Placement.applied = true;
   UserProfile.level.value = r.level;
   UserProfile.save();
-  if (r.known > coursesProgress.current) {
-    coursesProgress.current = r.known.clamp(0, courses.length - 1);
+  for (var i = 0; i < r.known && i < courses.length; i++) {
+    coursesProgress.complete(i);
+    coursesProgress.bars[i] = 1;
   }
   coursesProgress.suggested = null;
   ProgressStore.save();
