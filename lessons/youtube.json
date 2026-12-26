@@ -83,11 +83,13 @@
  "U2.L3-makharij-al-halq": {
   "video": "U93G3FaMvFU",
   "cover": true,
-  "playlist": "PLG4WgSg4-qLo"
+  "playlist": "PLG4WgSg4-qLo",
+  "scheduled": "2027-01-11T16:00:00Z"
  },
  "U2.L4-makharij-al-lisan": {
   "video": "_W-Z1d6LAZc",
   "cover": true,
-  "playlist": "PLG4WgSg4-qLo"
+  "playlist": "PLG4WgSg4-qLo",
+  "scheduled": "2027-01-14T16:00:00Z"
  }
 }
