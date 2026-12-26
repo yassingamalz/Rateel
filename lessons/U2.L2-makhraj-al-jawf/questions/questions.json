@@ -2,6 +2,95 @@
  "title": "Lezione 10: le tue scelte",
  "rounds": [
   {
+   "id": "r2",
+   "name": "Il video intero",
+   "intro": "Guarda prima il video che ti ho mandato in chat (5 minuti e 56). Poi tocca una risposta per ogni domanda. Il mio consiglio è già indicato.",
+   "q": [
+    {
+     "id": "camera",
+     "t": "La camera ora va alla velocità giusta?",
+     "p": [],
+     "c": "Il passaggio da un posto all'altro dura 3,4 secondi. Nella lezione 9 ne durava 2,2.",
+     "w": "Mi avevi chiesto di rallentarla. Se va bene, resta così anche nelle prossime lezioni.",
+     "o": [
+      "Sì, tienila così",
+      "Ancora più lenta",
+      "Un po' più veloce"
+     ],
+     "r": 0
+    },
+    {
+     "id": "segni",
+     "t": "I tre segni che arrivano sulla ا e cadono: si capisce?",
+     "p": [
+      [
+       "story/v-segni.jpg",
+       "La fatha, la damma e la kasra non trovano posto sulla ا"
+      ]
+     ],
+     "c": "La voce dice che, secondo Ibn al-Jazari, la ا non accetta mai una vocale. Intanto i segni arrivano e scivolano via.",
+     "w": "È un'idea nuova di questa lezione, non detta nella 9.",
+     "o": [
+      "Sì, si capisce",
+      "Da cambiare (scrivi cosa)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "prova",
+     "t": "«Ora tocca a te»: tre secondi per rispondere bastano?",
+     "p": [
+      [
+       "story/v-tocca.jpg",
+       "La bocca è ferma, senza voce: quale lettera è?"
+      ]
+     ],
+     "c": "La bocca prende la forma senza voce, chi guarda dice la lettera, poi si sente quella giusta.",
+     "w": "Troppo poco tempo non fa provare, troppo tempo annoia.",
+     "o": [
+      "Sì, tre secondi",
+      "Di più: cinque secondi",
+      "Di meno"
+     ],
+     "r": 0
+    },
+    {
+     "id": "maestro",
+     "t": "Facciamo vedere le bocche di ي e و a un insegnante prima di pubblicare?",
+     "p": [
+      [
+       "story/v-ya.jpg",
+       "إِي, strada aperta"
+      ],
+      [
+       "story/v-ya2.jpg",
+       "يَ, strada stretta"
+      ]
+     ],
+     "c": "Ho seguito il libro e misurato ogni posizione, ma nessun insegnante le ha ancora viste.",
+     "w": "Queste forme torneranno in altre lezioni: un errore adesso si ripeterebbe.",
+     "o": [
+      "Sì, chiedo io a un insegnante",
+      "No, vanno bene così"
+     ],
+     "r": 0
+    },
+    {
+     "id": "ok2",
+     "t": "Approvi il video?",
+     "p": [],
+     "c": "Se dici sì, preparo tre copertine e i testi, e mi fermo di nuovo.",
+     "w": "Dopo il tuo sì il video non cambia più.",
+     "o": [
+      "Sì, passa alle copertine",
+      "No, prima correggi (scrivi cosa)"
+     ],
+     "r": 0,
+     "end": true
+    }
+   ]
+  },
+  {
    "id": "r1",
    "name": "Storia, luogo e movimento",
    "intro": "Guarda prima i due video che ti ho mandato in chat: l'ingresso (32 secondi) e la prova della bocca (18 secondi). Poi tocca una risposta per ogni domanda. Il mio consiglio è già indicato.",
