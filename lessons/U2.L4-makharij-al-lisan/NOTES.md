@@ -13,3 +13,7 @@ Advised: two parts under the same number 12 (part 1: أقصى، وسط، حاف�
 - p. 112: the ن is a little below the place of the ل.
 
 Questions page: https://claude.ai/artifact/2mkLqXzf4o4iXC8ScGSai8 (slug 0e589333-8763-4b46-9951-9a1ce16aba6d; answers in `answers/r1`).
+
+## New painted views (2026-12-26, `viste.sh`, ChatGPT) -> `engine/img/head/lingua.png`, `palato.png`, `bocca.png`
+Tongue from above, roof of the mouth with the 16 upper teeth from below, open mouth from the front with the small gap of the ر. First try good; teeth counted: 8 a side (3 front, 5 back). Shown to the owner, no yes yet.
+Round r1: the owner wrote «Fatto» on 2026-12-26 but nothing was saved on the page; asked again.
