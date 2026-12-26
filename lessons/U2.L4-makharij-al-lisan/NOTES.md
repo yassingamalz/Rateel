@@ -1,5 +1,5 @@
 # U2.L4 «مَخَارِجُ اللِّسَانِ» (N. 12): notes
-State (2026-12-26): **TWO parts** under the number 12 (owner: «Vai con tutti i consigli»); story of both, places, table and movement test ready, waiting for the owner's ok (page, round r2). Then part 1 whole -> ok -> part 2.
+State (2026-12-26): **TWO parts** under the number 12. Story, places and movement test accepted by the owner («Vai con tutti i consigli», nothing saved on the page in r2). This folder = PART 1; its whole video is made and waits for the owner (round r3). Then part 2 in its own folder.
 
 ## How long
 U2.L3: six letters in 110 s (18 s each), the rest 264 s. Eighteen letters at that pace: about 10 minutes; in 7-8 minutes about 11 s each.
@@ -59,3 +59,12 @@ Take 2, with ض and ظ of take 4: in take 2 the ض ended with a burst (the mista
 
 ## Movement test (`moto.py`)
 Sound within .07 s of the plan; the nose lights only with ن (0.000 elsewhere); contacts as in the table; tongue at most 1.2 mm into the palate (hidden by the front layer). Beside the book (`tavola.py <pages>` -> `out/tavola-insegnante.jpg`, not in git: it holds drawings of the book): ض middle lowered, ج ش contact brought forward. **Known differences**: for ل ن ر the book draws the middle of the tongue lower than ours. No teacher has seen the table yet; the owner will show it.
+
+## Part 1, the whole video (2026-12-26), 6:52
+- `mkscript.py` -> `script.json`; `voce.py` puts the letters of the approved test in the voice and gives time to travel; `voce.json` carries every second of the original pieces to the new ones; `lesson.py` uses `c("s03")(x)` = second x of the original piece.
+- Read by ChatGPT: «وماذا يقابله» instead of «وبماذا يلتقي», «الياء غير المدية», «الحنك اللحمي وحده» taken; «one or both edges» for the ض not taken (it is not in the text of our book).
+- The sentence with the two questions in s14 is the one of s02 (the voice said «أيَّ» in s14).
+- Beside the head: the letter (above), the same place from above (middle), the name of the part (below).
+- Difficult words, explained and shown the first time: الحنك (roof of the mouth), اللحمي / العظمي (soft / hard), الأضراس (we grind food with them), اللثة. The ثنايا come in part 2.
+- al-Husary, seconds of the file: 84:1 ش 5.61, ق 6.10 (opens 6.62); 93:7 ج .80, ك 1.52, ض 1.95, ل 5.05.
+- The isolated ي: the Qur'an font draws it without dots; tag `<y>ى</y>` of `tools/text6.js` adds them.

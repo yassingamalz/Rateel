@@ -2,6 +2,69 @@
  "title": "Lezione 12: le tue scelte",
  "rounds": [
   {
+   "id": "r3",
+   "name": "Video intero, parte 1",
+   "intro": "Il video della parte 1 te l'ho mandato in chat. Guardalo tutto, poi rispondi qui. Il mio consiglio è già indicato.",
+   "q": [
+    {
+     "id": "tutto",
+     "t": "Il video intero della parte 1 va bene?",
+     "p": [
+      [
+       "story/v-lingua.jpg",
+       "Le quattro parti della lingua"
+      ],
+      [
+       "story/v-finestre.jpg",
+       "Tre lettere da un luogo solo"
+      ],
+      [
+       "story/v-dad.jpg",
+       "ض: il bordo della lingua sui molari"
+      ]
+     ],
+     "c": "Dura 6 minuti e 52 secondi. Segue la storia che hai approvato.",
+     "w": "Dopo il tuo sì comincio la parte 2. Le copertine arrivano alla fine, per tutte e due.",
+     "o": [
+      "Sì, va bene",
+      "Va bene, ma cambia qualcosa (scrivo cosa)",
+      "No, è da rifare"
+     ],
+     "r": 0
+    },
+    {
+     "id": "dad",
+     "t": "Il suono della ض ti convince?",
+     "c": "Si sente al minuto 3:42 (spiegazione) e al minuto 6:01 (prova di chi guarda).",
+     "w": "È la lettera più difficile per una voce sintetica. Nei controlli è risultata giusta, ma il tuo orecchio conta di più.",
+     "o": [
+      "Sì, va bene",
+      "No, cambiala",
+      "La faccio sentire all'insegnante"
+     ],
+     "r": 0
+    },
+    {
+     "id": "prova",
+     "t": "Alla fine chi guarda prova da solo: ha abbastanza tempo?",
+     "p": [
+      [
+       "story/v-prova.jpg",
+       "Il filo si accorcia, poi la sorgente si accende con la lettera"
+      ]
+     ],
+     "c": "Si descrive il luogo, poi c'è silenzio per circa 3 secondi. Dopo si sente la lettera.",
+     "w": "Nelle lezioni 10 e 11 la prova era diversa. Qui si parte dal luogo e si trova la lettera.",
+     "o": [
+      "Sì, basta",
+      "Serve più tempo",
+      "Serve meno tempo"
+     ],
+     "r": 0
+    }
+   ]
+  },
+  {
    "id": "r2",
    "name": "Storia, luoghi e movimento",
    "intro": "Le due parti hanno la stessa idea. Il filmato con le 18 lettere e la tavola per l'insegnante te li ho mandati in chat. Il mio consiglio è già indicato.",

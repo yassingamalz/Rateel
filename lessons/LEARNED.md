@@ -332,3 +332,9 @@ Today's phones are longer than 16:9. When YouTube is widened to the whole screen
 - `inkoff` gives the FULL height and width of the ink in pixels of the film, not half.
 - A pink or bright sky under the dark of the closing turns brown: bring the place to one colour first (`land` in U2.L3).
 - **Cover of U2.L3**: at the first try the painter makes the object thin and tall under a high frame. Say how much of the island it fills («its wall as wide as 80% of the island», «low frame») and that a path stops outside the rim.
+
+## U2.L4 part 1, whole video (2026-12-26)
+- Before a dive the words of the place must fade in the first second, or they stay large over the next place.
+- Part of a word in another colour (`<i>` transparent letters): centre it with the whole word (`ink(..., like=...)`), or it moves away from it.
+- A label on a lit part of a picture is not read: draw all labels after all lights, with a thin dark shade.
+- A check that loads the lesson must load it once for each worker, not once for each frame (170 s and more -> 50 s).

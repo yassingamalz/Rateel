@@ -1,8 +1,10 @@
 """the mouth of the lesson in numbers, frame by frame on the painted head (moto.py check is the test): check.py. Jumps, parts through each other, distances at every letter, voice in the nose; the large head and the three windows"""
 import sys, os; sys.path[:0] = [os.getcwd(), "../engine"]
 import cv2, numpy as np, organs as O, headpaint as P, moto as M, core as E; from multiprocessing import get_context
+_L = []
 def row(a):
-    cv2.setNumThreads(1); w, i = a; L = E.load(); t = i / 25; p = L.pose_(t) if w == "head" else L.posew_(w, t); q = P.place(p); T = O.curve(q["T"], True, 8); a = T[(T[:, 0] > 836) & (T[:, 0] < 1098)]; m = len(P.VTOP); v = np.vstack([q["v1"][:m], q["v1"][m:][::-1]]).astype(np.float32)
+    if not _L: cv2.setNumThreads(1); _L.append(E.load())
+    w, i = a; L = _L[0]; t = i / 25; p = L.pose_(t) if w == "head" else L.posew_(w, t); q = P.place(p); T = O.curve(q["T"], True, 8); a = T[(T[:, 0] > 836) & (T[:, 0] < 1098)]; m = len(P.VTOP); v = np.vstack([q["v1"][:m], q["v1"][m:][::-1]]).astype(np.float32)
     return t, (np.interp(a[:, 0], M.G[:, 0], M.G[:, 1]) - a[:, 1]).max() / 5.5, (T[:, 0] - M.wall(T[:, 1])).max() / 5.5, max(cv2.pointPolygonTest(v, (float(x), float(y)), True) for x, y in T[::4]) / 5.5, O.way(p)[0][1] * p["voice"], np.vstack([q["T"], q["v1"], q["s1"], q["e1"], q["u1"]])
 if __name__ == "__main__":
     L = E.load(); J = [("head", i) for a, b in L.HEAD_ for i in range(int(a * 25), int(b * 25) + 1)] + [(w, i) for w in ("jim", "shin", "yal") for i in range(int(L.WIN_[0] * 25), int(L.WIN_[1] * 25) + 1)]
