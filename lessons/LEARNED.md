@@ -335,3 +335,6 @@ The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked:
 - Part of a word in another colour (`<i>` transparent letters): centre it with the whole word (`ink(..., like=...)`), or it moves away from it.
 - A label on a lit part of a picture is not read: draw all labels after all lights, with a thin dark shade.
 - A check that loads the lesson must load it once for each worker, not once for each frame (170 s and more -> 50 s).
+- **The end leads to the next lesson** (owner's rule, 2026-12-26, `STORY-RULES.md` section 3). Check before sending: is the last sentence about the lesson that comes next in `STATUS.md`, does the picture point to the same place, does the opening of this lesson pick up what the one before promised?
+- **Cover**: the springs were painted empty and the letters written by code, small enough (48 px, height x .85) not to touch the rim. A letter over a painted hole must be looked at at full size.
+- The approved sounds of a movement test go into git (`audio/prova-2.clean.wav`, `prova-4.clean.wav`): `whole/` is ignored and is lost with the container.

@@ -26,7 +26,8 @@ Testo coranico solo da quran.com. Niente critic e niente pull request senza il m
 - **U2.L1** (N. 09) done: video 5:39 confirmed by the owner on 2026-12-25, corrected and confirmed again on 2026-12-26 (**model of unit 2**); cover A (without the name of the unit); on Drive; on YouTube private and **scheduled** for 2027-01-04 16:00 UTC (https://youtu.be/F873JKeeMzQ); after that write its first comment.
 - **U2.L2** (N. 10): done: video 5:56 approved by the owner on 2026-12-26 (**newest model of unit 2**); on Drive; on YouTube private and **scheduled** for 2027-01-07 16:00 UTC (https://youtu.be/14lvqjs-tvc); after that write its first comment.
 - **U2.L3** (N. 11) done: video 6:14 and cover A approved by the owner on 2026-12-26 (**newest model of unit 2**); on Drive; on YouTube private, **not scheduled yet** (https://youtu.be/U93G3FaMvFU; proposed 2027-01-11 16:00 UTC).
-- **Next: the channel stop, then U2.L4** (N. 12), prompt in `U2.L4-makharij-al-lisan/PROMPT.md`. The CHANNEL STOP (`CHANNEL-STOP-PROMPT.md`) was put off a little by the owner on 2026-12-26: remind them at the start and at the end of lesson 11.
+- **U2.L4 part 1** (N. 12) done: video 6:52 and cover A approved by the owner on 2026-12-26 (**newest model of unit 2**); on Drive; on YouTube private, **not scheduled yet** (https://youtu.be/_W-Z1d6LAZc; proposed 2027-01-14 16:00 UTC).
+- **Next: U2.L4 part 2**, prompt in `U2.L4b-makharij-al-lisan-2/PROMPT.md`. The CHANNEL STOP (`CHANNEL-STOP-PROMPT.md`) is still to be done: remind the owner at the start.
 - **U5.L1 to U5.L5, U5.L7** paused (sessions in `AGENTS-PLAN.md`): they use objects drawn by code; list in the `NOTES.md` of each.
 
 ## To do before the next video is rendered

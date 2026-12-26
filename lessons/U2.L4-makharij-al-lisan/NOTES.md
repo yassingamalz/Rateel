@@ -1,5 +1,5 @@
 # U2.L4 «مَخَارِجُ اللِّسَانِ» (N. 12): notes
-State (2026-12-26): **TWO parts** under the number 12. Story, places and movement test accepted by the owner («Vai con tutti i consigli», nothing saved on the page in r2). This folder = PART 1; its whole video is made and waits for the owner (round r3). Then part 2 in its own folder.
+State (2026-12-26): **PART 1 done**: whole video confirmed by the owner, cover A, Drive, YouTube private (https://youtu.be/_W-Z1d6LAZc). Story, places and movement test of BOTH parts accepted by the owner. Part 2: `../U2.L4b-makharij-al-lisan-2/PROMPT.md`.
 
 ## How long
 U2.L3: six letters in 110 s (18 s each), the rest 264 s. Eighteen letters at that pace: about 10 minutes; in 7-8 minutes about 11 s each.
@@ -55,7 +55,7 @@ Left out: the saying of Ibn al-Jazari on the ض (النشر): only second-hand p
 84:1 has a ن hidden before ش: never point at that ن.
 
 ## The eighteen sounds (`prova_voce.py`, `ascolta.py`)
-Take 2, with ض and ظ of take 4: in take 2 the ض ended with a burst (the mistake of p. 219). Gemini listened blind to every piece: 18 of 18 right. For the film: ask the ض twice and look at the end of its spectrogram.
+Saved in git: `audio/prova-2.clean.wav`, `audio/prova-4.clean.wav` (cuts: `C` in `moto.py`; `voce.py` reads them from `whole/`). Take 2, with ض and ظ of take 4: in take 2 the ض ended with a burst (the mistake of p. 219). Gemini listened blind to every piece: 18 of 18 right. For the film: ask the ض twice and look at the end of its spectrogram.
 
 ## Movement test (`moto.py`)
 Sound within .07 s of the plan; the nose lights only with ن (0.000 elsewhere); contacts as in the table; tongue at most 1.2 mm into the palate (hidden by the front layer). Beside the book (`tavola.py <pages>` -> `out/tavola-insegnante.jpg`, not in git: it holds drawings of the book): ض middle lowered, ج ش contact brought forward. **Known differences**: for ل ن ر the book draws the middle of the tongue lower than ours. No teacher has seen the table yet; the owner will show it.
