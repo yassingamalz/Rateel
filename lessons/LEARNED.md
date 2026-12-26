@@ -322,9 +322,6 @@ The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked:
 - `run.py text` goes AFTER `art.py text`: both write the same file of sizes (KeyError 'j0').
 - A title under a floor must fade when the camera leaves, or the bucket passes over it.
 
-## The middle band (owner, 2026-12-26: rule for the whole app and every video)
-Today's phones are longer than 16:9. When YouTube is widened to the whole screen, a strip is cut above and below: 97 px of 1080 at 19.5:9, 108 at 20:9, 129 at 21:9. **Everything that must be read or seen stays between y 130 and y 950**: titles, vowel signs, letters, answers, the lips, tongue and folds; only sky, ground and walls go to the edges. **A preference, not a limit** (owner, same day): move a text or make it a little smaller, but never lose a scene, an object or much room for it; then the picture wins. The small emblem stands at y 132 (`tools/mark.sh`). `../tools/safe.py` measures every text of the lesson; look also at the frames cut to 21:9.
-
 ## U2.L3, whole video (2026-12-26)
 - A tool that loads the lesson and then opens a `Pool` can stay locked for ever (fork after OpenCV has worked): use `get_context("spawn")`. Sign: the load of the machine is 0.
 - Two pictures of the same thing at two sizes make the best passage: give `dive` the same object at the same size on both sides (zoom A / zoom B = size B / size A).
