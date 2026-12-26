@@ -1,0 +1,5 @@
+"""The sounds of the movement test, by the voice of the channel: prova_voce.py <n> -> whole/prova-<n>.clean.wav. the six letters of the throat, sakin after a hamza (the classical way to find a makhraj); hamza sakina and with fatha"""
+import subprocess, sys; n = sys.argv[1]; sys.argv = ["x", "/dev/stdin"]; import io; sys.stdin = io.StringIO('{"steps": []}'); sys.path.insert(0, "../tools"); import builtins; o_ = builtins.open; builtins.open = lambda f, *a, **k: sys.stdin if f == "/dev/stdin" else o_(f, *a, **k); import tts_whole as T; builtins.open = o_
+WORDS = ["أَقْ.", "أَكْ.", "أَجْ.", "أَشْ.", "أَيْ.", "أَضْ.", "أَلْ.", "أَنْ.", "أَرْ.", "أَطْ.", "أَدْ.", "أَتْ.", "أَصْ.", "أَسْ.", "أَزْ.", "أَظْ.", "أَذْ.", "أَثْ.", "نَعَمْ."]
+p = T.speak(WORDS); f = f"whole/prova-{n}.wav"; subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", "pipe:0", f], input=p, check=True) if False else open(f[:-4] + ".raw", "wb").write(p)
+subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", f[:-4] + ".raw", f], check=True); print(T.clean(f), len(p) / 48000)

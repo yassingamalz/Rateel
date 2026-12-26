@@ -1,5 +1,5 @@
 # U2.L4 «مَخَارِجُ اللِّسَانِ» (N. 12): notes
-State (2026-12-26): waiting for the owner's choice, ONE video or TWO (page, round r1). The story comes after it.
+State (2026-12-26): **TWO parts** under the number 12 (owner: «Vai con tutti i consigli»); story of both, places, table and movement test ready, waiting for the owner's ok (page, round r2). Then part 1 whole -> ok -> part 2.
 
 ## How long
 U2.L3: six letters in 110 s (18 s each), the rest 264 s. Eighteen letters at that pace: about 10 minutes; in 7-8 minutes about 11 s each.
@@ -17,3 +17,45 @@ Questions page: https://claude.ai/artifact/2mkLqXzf4o4iXC8ScGSai8 (slug 0e589333
 ## New painted views (2026-12-26, `viste.sh`, ChatGPT) -> `engine/img/head/lingua.png`, `palato.png`, `bocca.png`
 Tongue from above, roof of the mouth with the 16 upper teeth from below, open mouth from the front with the small gap of the ر. First try good; teeth counted: 8 a side (3 front, 5 back). Shown to the owner, no yes yet.
 Round r1: the owner wrote «Fatto» on 2026-12-26 but nothing was saved on the page; asked again.
+
+## Story of both parts (2026-12-26, round r2; read by ChatGPT for false meanings)
+**The rule in one sentence**: every letter of the tongue = which PART of the tongue + WHAT it touches or comes near to. **One action**: say a hamza, then the letter with sukun, and feel where the tongue stops. **Picture to remember**: one rock, ten springs; seen from above the rock has the shape of the tongue, its tip at the left like the head.
+The water is the SOUND (breath too), never «the voice»: some letters are only breath. The light walks on the rock to explore it; the tongue does NOT walk through ten places to say a letter (say it once). Ten springs, eighteen letters: say it.
+| Part 1 | on the screen | heard |
+|---|---|---|
+| entry | sea, the fourth small island, down to the rock after the rain, the five doves | «we said: see you at the rock» |
+| rock from above | the camera goes up; the outline becomes the tongue; its four names أقصى، وسط، حافة، طرف | ten springs, eighteen letters; today five springs, seven letters |
+| ق | back of the tongue + soft palate (الحنك اللحمي, shown the first time) | أَقْ |
+| ك | a little in front, soft and hard palate together | أَكْ |
+| ج ش ي | one spring, three windows: shut / narrow, the breath spreads up to the teeth / the voice runs | why three letters from one place |
+| recitation 84:1 | the shaykh under the olive tree | the viewer looks for ش and ق |
+| ض | from above: edge of the tongue on the upper molars (الأضراس), light touch in front without pressure | right, left or both |
+| ل | nearer part of the edge up to the end of the tip, on the gum (اللثة); the sound passes at the two sides | |
+| quiz 1 | شَجَرَة: which two letters from one place? (ش ج) | asked after ض and ل, not after the explanation |
+| recitation 93:7 | وَجَدَكَ ضَآلّٗا: ج ك ض ل light up in their springs | |
+| quiz 2 | which word begins at the back and ends at the edge? قُلْ · جَبَلٌ · شَكٌّ (قُلْ) | |
+| the viewer alone | the RECIPE is given (part + what it touches), he says the letter in 3 s, then the spring fills with light | the contrary of lesson 10 |
+| end | the light stops before the tip: water falls there | «the tip has eleven letters» |
+
+| Part 2 | on the screen | heard |
+|---|---|---|
+| entry | the light is already on the rock's island, late afternoon | |
+| four steps | the water falls from the tip of the rock: gum, roots, edges of the upper ثنايا, behind the lower ones. A memory aid: the tip goes down AND forward | the ثنايا are shown |
+| ن then ر | nose lit only for ن; ر from the front with its small gap (p. 114: without it the place would shut and the ر would repeat) | |
+| ط د ت | roots | |
+| ظ ذ ث | edges | |
+| ص س ز | tip behind the lower ones, the sound passes between upper and lower: that is why it whistles | |
+| the key | table 3 x 3: only breath ت ث س · the folds tremble د ذ ز · the back of the tongue rises too ط ظ ص. Never say that the three columns exclude each other: ص has only breath AND a raised back | |
+| recitations | 1:6 (seven of these letters: د ن ص ر ط س ت), 99:1 (ز ل ذ ر ت) | |
+| quizzes | زَيْتُون: which letter behind the lower teeth? (ز) · سَلَام، ظِلّ، طِين: in which word does the tip meet the edges of the upper ones? (ظِلّ) | |
+| the viewer alone | a MIRROR: أَثْ the tip is seen, أَسْ it is not («look for it», not a test that decides) | |
+
+Sources: التجويد المصور pp. 101-118; why ج stops p. 135, ش spreads p. 201, ل at the two sides p. 141 and 195, gap of the ر p. 114 and 142, ض no burst p. 219. The names of the صفات are never said.
+Left out: the saying of Ibn al-Jazari on the ض (النشر): only second-hand pages found, not the book itself.
+84:1 has a ن hidden before ش: never point at that ن.
+
+## The eighteen sounds (`prova_voce.py`, `ascolta.py`)
+Take 2, with ض and ظ of take 4: in take 2 the ض ended with a burst (the mistake of p. 219). Gemini listened blind to every piece: 18 of 18 right. For the film: ask the ض twice and look at the end of its spectrogram.
+
+## Movement test (`moto.py`)
+Sound within .07 s of the plan; the nose lights only with ن (0.000 elsewhere); contacts as in the table; tongue at most 1.2 mm into the palate (hidden by the front layer). Beside the book (`tavola.py <pages>` -> `out/tavola-insegnante.jpg`, not in git: it holds drawings of the book): ض middle lowered, ج ش contact brought forward. **Known differences**: for ل ن ر the book draws the middle of the tongue lower than ours. No teacher has seen the table yet; the owner will show it.

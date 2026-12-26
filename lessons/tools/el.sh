@@ -1,7 +1,7 @@
 #!/bin/bash
 # From a work folder holding scene.jpg (a frame of an approved lesson) and, when redrawing, base/<sheet>.png; results go to el/.
 # el.sh <out> <base sheet or -> "<what>"  -- the elements of video B redrawn less abstract (owner 2026-12-23), same layout as the old sheet
-id=$1; mkdir -p w/e-$id el; cp scene.jpg w/e-$id/scene.jpg; R="-i scene.jpg"; K=""
+id=$1; mkdir -p w/e-$id el; cp scene.jpg w/e-$id/scene.jpg; R="-i scene.jpg"; K=""; [ -f w/e-$id/guide.png ] && R="$R -i guide.png"
 [ "$2" != - ] && { cp base/$2.png w/e-$id/base.png; R="$R -i base.png"; K="base.png is the current sheet: redraw EXACTLY the same elements, same number, same order, same position and about the same size, well separated from each other, none touching another."; }
 cd w/e-$id
 STY="STYLE: the same clean flat 2D anime-like illustration of scene.jpg (a frame of our lesson), but LESS ABSTRACT: every element is immediately recognisable and more natural, with true proportions and well-observed shapes, irregular organic silhouettes, some characteristic details (leaf clusters, bark lines, stone courses, tile bands, ribs, folds), 4 to 6 clear tones, crisp light side and shadow side, light from the upper left with a thin golden edge. Still stylised and simple: not realistic, no photographic texture, no 3D render, no black outlines. PALETTE: deep dark emerald greens, cream #F6EBCB, touches of warm gold #FFC65C, a little soft rose; windows and lanterns warm gold. Calm, reverent, Islamic world. ABSOLUTELY NO text, letters, calligraphy, numbers, logos."

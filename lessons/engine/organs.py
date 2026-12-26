@@ -106,10 +106,10 @@ GAP.update(ghayn=1.2, khaa=1.6, haa=2.); MASS.update(ghayn=.95, khaa=.95, haa=.9
 POSES.update({k: dict(zip(_n, v)) for k, v in dict(ghayn=(4., "ghayn", 1., "open", "open", 10., 1., 1.), khaa=(4., "khaa", 1., "open", "open", 10., 0., 0.), haa=(5., "ayn", 1., "open", "open", 10., 0., 0.)).items()})
 # ---- added in U2.L4: the eighteen letters of the tongue, one by one beside the drawings of the book (pp. 101-118). Draft: no teacher has seen them yet
 # ج ش: the middle of the tongue on, or near, the middle of the palate, the tip low behind the lower teeth (pp. 103-104; the older `jeem` had the tip up)
-T_["jim"] = [(16, -27), (26, -13.6), (18.4, -7.4), (9.6, -5.4), (11.6, 1.6), (17, 9.4), (24.4, 16.4), (34, 19.6), (43.6, 17.4), (51.4, 11), (57, 2.4), (60, -8), (61, -20), (60.4, -33), (58, -44), (49.8, -49), (34.4, -45), (18, -37.6)]
+T_["jim"] = [(16, -27), (26, -13.6), (18.4, -7.4), (9.6, -5.4), (11.2, 3.2), (16, 11.2), (23, 17.4), (32, 20), (42, 17.8), (50.8, 11), (57, 2.4), (60, -8), (61, -20), (60.4, -33), (58, -44), (49.8, -49), (34.4, -45), (18, -37.6)]
 T_["shin"] = [(x, y - d) for (x, y), d in zip(T_["jim"], (0, 0, 0, 0, .3, .8, 1.4, 1.8, 1.6, .8, .3, 0, 0, 0, 0, 0, 0, 0))]
 # ض: the whole tongue stands high, its two edges lean on the upper molars (not seen from the side), the tip only touches the gum, the middle a little hollow, the back raised (pp. 107-108)
-T_["dad"] = [(15.4, -26.6), (25.2, -11.6), (18.2, 1.6), (9.8, 9.2), (15, 12.4), (21.6, 13.2), (29, 12.8), (37.4, 12.4), (46.6, 13.6), (55.6, 13.4), (63, 8), (67.2, -3), (67.8, -17), (65.4, -33), (60.2, -45.4), (50.4, -49.6), (34.4, -44.6), (17.6, -37)]
+T_["dad"] = [(15.4, -26.6), (25.2, -11.6), (18.2, 1.6), (9.8, 9.2), (15, 12.2), (21.6, 11.2), (29, 8.8), (37.4, 8.4), (46.6, 11.4), (55.6, 13), (63, 8), (67.2, -3), (67.8, -17), (65.4, -33), (60.2, -45.4), (50.4, -49.6), (34.4, -44.6), (17.6, -37)]
 # ل: the tip a little higher on the gum than the ن (p. 112: the ن is «a little below the place of the ل»)
 T_["lami"] = [(15.4, -26.6), (25.6, -11.4), (20, 2.2), (12.4, 11.2), (17, 12.6), (22, 10.8), (28.4, 9), *T_["noon"][7:]]
 # ط ظ: as د and ذ with the back raised and the middle hollow (pp. 116, 118)
