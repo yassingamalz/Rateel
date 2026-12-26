@@ -22,7 +22,7 @@ void main() {
 
   test('progress survives a save and a restore (JSON)', () {
     final unit0 = unitsOf(0)[1].id;
-    coursesProgress.current = 1;
+    coursesProgress.complete(0);
     coursesProgress.bars[0] = 1;
     coursesProgress.bars[1] = 0.25;
     unitsProgressOf(2).current = 1;
@@ -43,39 +43,31 @@ void main() {
     expect(lessonsDone(unit0), 2);
   });
 
-  test(
-    'progress saved before «لام التعريف» moved second follows its course',
-    () {
-      ProgressStore.restore({
-        'course': 1, // «النون والميم المشددتان» in the old order
-        'suggested': 3,
-        'bars': [1, 0.5, 0, 0.25],
-        'units': {
-          '1': {
-            'current': 1,
-            'progress': [1, 0.5],
-          },
+  test('progress saved when the courses were one line follows its lessons', () {
+    ProgressStore.restore({
+      'course': 1, // «النون والميم المشددتان» in the old order
+      'suggested': 3,
+      'bars': [1, 0.5, 0, 0.25],
+      'units': {
+        '1': {
+          'current': 1,
+          'progress': [1, 0.5],
         },
-      });
-      expect(courses[coursesProgress.current].title, 'النون والميم المشددتان');
-      expect(
-        courses[coursesProgress.suggested!].title,
-        'النون الساكنة والتنوين',
-      );
-      expect(coursesProgress.bars[0], 1);
-      expect(coursesProgress.bars[2], 0.5);
-      expect(coursesProgress.bars[4], 0.25);
-      expect(unitsProgressOf(2).current, 1);
-      expect(unitsProgressOf(2).progress[1], 0.5);
-      expect(ProgressStore.snapshot()['order'], courseOrderVersion);
-    },
-  );
+      },
+    });
+    expect(coursesProgress.isDone(0), isTrue);
+    expect(courses[coursesProgress.suggested!].title, 'النون الساكنة والتنوين');
+    expect(coursesProgress.bars[0], 1);
+    expect(lessonsDone('intro-noon-meem'), 1);
+    expect(ProgressStore.snapshot()['order'], courseOrderVersion);
+  });
 
   test('saved values that no longer fit the data are dropped or clamped', () {
     final unit0 = unitsOf(0)[0].id;
     ProgressStore.restore({
-      'course': 99,
-      'bars': [2, -1, 'x'],
+      'order': courseOrderVersion,
+      'done': [14, 99, 'x'],
+      'bars': {'0': 2, '15': -1, '2': 'x', '77': 1},
       'units': {
         '0': {
           'current': 99,
@@ -85,7 +77,8 @@ void main() {
       },
       'lessons': {unit0: 99, 'no-such-unit': 3},
     });
-    expect(coursesProgress.current, courses.length - 1);
+    expect(coursesProgress.done, containsAll([0, 14]));
+    expect(coursesProgress.done, isNot(contains(99)));
     expect(coursesProgress.bars[0], 1);
     expect(coursesProgress.bars[1], 0);
     expect(unitsProgressOf(0).current, unitsOf(0).length);
@@ -106,7 +99,10 @@ void main() {
 
   test('reset clears the saved progress too', () async {
     SharedPreferences.setMockInitialValues({
-      'progress.v1': jsonEncode({'order': courseOrderVersion, 'course': 1}),
+      'progress.v1': jsonEncode({
+        'order': courseOrderVersion,
+        'done': [0],
+      }),
     });
     await ProgressStore.load();
     expect(coursesProgress.current, 1);

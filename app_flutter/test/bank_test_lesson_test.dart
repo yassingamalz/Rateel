@@ -17,7 +17,10 @@ void main() {
     final l = lessonsOf('noon-meem-assessment');
     expect(l.single.id, '${bankLessonPrefix}1');
     expect(l.single.type, LessonType.test);
-    expect(lessonsOf(introUnit).any((e) => e.id.startsWith(bankLessonPrefix)), isFalse);
+    expect(
+      lessonsOf(introUnit).any((e) => e.id.startsWith(bankLessonPrefix)),
+      isFalse,
+    );
   });
 
   test('a bank test: 10 drafts, new ones on the next attempt', () async {
@@ -29,7 +32,10 @@ void main() {
     expect(a.passingScore, 70);
     final b = (await TestContent.load('${bankLessonPrefix}3'))!;
     expect(
-      a.questions.map((q) => q.id).toSet().intersection(b.questions.map((q) => q.id).toSet()),
+      a.questions
+          .map((q) => q.id)
+          .toSet()
+          .intersection(b.questions.map((q) => q.id).toSet()),
       isEmpty,
     );
     reviewBuild = false;
@@ -40,11 +46,11 @@ void main() {
 
   test('book units: every course with book topics, two lessons each', () async {
     reviewBuild = false;
-    final ids = [
+    final ids = {
       for (var c = 0; c < courses.length; c++)
         for (final u in unitsOf(c))
           if (u.id.startsWith('book-U')) u.id,
-    ];
+    };
     expect(ids.length, 66);
     final l = lessonsOf('book-U5.L7');
     expect(l.map((e) => e.type), [LessonType.read, LessonType.test]);
@@ -57,6 +63,9 @@ void main() {
     // A course that had no units gets the book units and a test unit last.
     final makharij = courseAt(2);
     expect(unitsOf(makharij).last.type, UnitType.test);
-    expect(lessonsOf(unitsOf(makharij).last.id).single.id, '${bankLessonPrefix}2');
+    expect(
+      lessonsOf(unitsOf(makharij).last.id).single.id,
+      '${bankLessonPrefix}2',
+    );
   });
 }

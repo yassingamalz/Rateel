@@ -1,7 +1,8 @@
 import 'package:flutter/foundation.dart';
 
 import '../courses/course_data.dart';
-import '../lessons/lesson_data.dart' show hasOwnLessons, introUnit, lessonsOf, setLessonsDone;
+import '../lessons/lesson_data.dart'
+    show hasOwnLessons, introUnit, lessonsOf, setLessonsDone;
 
 part 'unit_data_book.dart';
 part 'unit_data_gen.dart';
@@ -17,20 +18,13 @@ class Unit {
   final UnitType type;
 }
 
-/// Units of course [course] (position in `courses`; the data is keyed by
-/// `Course.data`). Empty for courses that have no units file yet: the screen
-/// shows «قريبًا».
-///
-/// The book lessons (owner, 2026-12-02, `docs/content/CURRICULUM-MAP.md`):
-/// the Angular units that have lessons come first, then one unit per book
-/// topic of the course, then the course test (the Angular test unit, or a new
-/// one for courses that had none). In the first course the introduction and the
-/// book units come first, the Angular ones after them, without the old videos
-/// (owner, 2026-12-26). Empty Angular units («قريبًا») are dropped.
+/// Units of course [course] (position in `courses`): one per topic of the
+/// book, then the Angular units that have lessons, then the course test (the
+/// Angular test unit, or a new one). The first course opens with the
+/// introduction (owner, 2026-12-26).
 List<Unit> unitsOf(int course) {
   if (course < 0 || course >= courses.length) return const [];
-  final data = courses[course].data;
-  return _unitsCache[data] ??= _merge(data);
+  return _unitsCache[courses[course].data] ??= _merge(courses[course]);
 }
 
 final _unitsCache = <int, List<Unit>>{};
@@ -54,30 +48,63 @@ const _firstCourseBefore = [
   'assessment-fundamentals',
 ];
 
-List<Unit> _merge(int data) {
-  final angular = _unitsByCourse[data] ?? const <Unit>[];
-  final book = _bookUnitsByCourse[data];
-  if (book == null) return angular;
+/// Units of the book by id.
+final _bookUnits = {
+  for (final list in _bookUnitsByCourse.values)
+    for (final u in list) u.id: u,
+};
+
+/// Bank files (`assets/data/bank/course-<n>.json`) with the questions of
+/// [topics]: the files keep the courses of before the map.
+Set<int> bankFilesOf(List<String> topics) => {
+  for (final e in _bookUnitsByCourse.entries)
+    if (e.value.any((u) => topics.contains(u.id.substring('book-'.length))))
+      e.key,
+};
+
+/// Angular units with lessons of their own, without the test and the old
+/// videos.
+List<Unit> _ownUnits(int data) => [
+  for (final u in _unitsByCourse[data] ?? const <Unit>[])
+    if (u.type != UnitType.test &&
+        hasOwnLessons(u.id) &&
+        !_removedUnits.contains(u.id))
+      u,
+];
+
+/// Units already in an earlier course (two Angular courses had them).
+const _repeatedUnits = {2: 'pronunciation-practice'};
+
+/// Unit ids of the old course [data] in the order before the map, for
+/// progress saved without them.
+List<String> oldUnitIds(int data) => data == 0
+    ? _firstCourseBefore
+    : [
+        for (final u in _ownUnits(data)) u.id,
+        for (final u in _bookUnitsByCourse[data] ?? const <Unit>[]) u.id,
+        ..._testIds(data),
+      ];
+
+List<String> _testIds(int data) {
+  final ids = [
+    for (final u in _unitsByCourse[data] ?? const <Unit>[])
+      if (u.type == UnitType.test) u.id,
+  ];
+  return ids.isEmpty ? ['$bookTestUnitPrefix$data'] : ids;
+}
+
+List<Unit> _merge(Course course) {
+  final data = course.data;
   final tests = [
-    for (final u in angular)
+    for (final u in _unitsByCourse[data] ?? const <Unit>[])
       if (u.type == UnitType.test) u,
   ];
-  final own = [
-    for (final u in angular)
-      if (u.type != UnitType.test &&
-          hasOwnLessons(u.id) &&
-          !_removedUnits.contains(u.id))
-        u,
-  ];
   return List.unmodifiable([
-    if (data == 0) ...[
+    if (data == 0)
       const Unit(id: introUnit, title: 'مقدمة الدورة', type: UnitType.video),
-      ...book,
-      ...own,
-    ] else ...[
-      ...own,
-      ...book,
-    ],
+    for (final t in course.topics) _bookUnits['book-$t']!,
+    for (final u in _ownUnits(data))
+      if (_repeatedUnits[data] != u.id) u,
     if (tests.isEmpty)
       Unit(
         id: '$bookTestUnitPrefix$data',
@@ -108,11 +135,11 @@ final _progressByCourse = <int, CourseUnitsProgress>{};
 /// Settings «إعادة ضبط التقدم»: every course back to its first unit at 0.
 void resetUnitsProgress() => _progressByCourse.clear();
 
-/// Saved form of the units progress (`ProgressStore`): course index →
-/// {current, progress}.
+/// Saved form of the units progress (`ProgressStore`): course key →
+/// {current, progress, unit ids}.
 Map<String, Object> unitsProgressToJson() => {
   for (final e in _progressByCourse.entries)
-    '${e.key}': {
+    '${courses[e.key].data}': {
       'current': e.value.current,
       'progress': e.value.progress,
       'ids': [for (final u in unitsOf(e.key)) u.id],
@@ -126,18 +153,14 @@ Map<String, Object> unitsProgressToJson() => {
 void unitsProgressFromJson(Map<String, dynamic> json) {
   _progressByCourse.clear();
   json.forEach((key, value) {
-    final course = int.tryParse(key);
-    if (course == null || value is! Map) return;
+    final course = courseAt(int.tryParse(key) ?? -1);
+    if (course < 0 || value is! Map) return;
     final units = unitsOf(course);
     final n = units.length;
     if (n == 0) return;
     final st = CourseUnitsProgress(n);
     final saved = value['ids'];
-    final old = saved is List
-        ? saved
-        : courses[course].data == 0
-        ? _firstCourseBefore
-        : [for (final u in units) u.id];
+    final old = saved is List ? saved : [for (final u in units) u.id];
     final c = value['current'];
     final passed = c is num ? c.toInt().clamp(0, old.length) : 0;
     final progress = value['progress'];
@@ -159,6 +182,23 @@ void unitsProgressFromJson(Map<String, dynamic> json) {
     }
     _progressByCourse[course] = st;
   });
+}
+
+/// Progress of a course saved before the map (its units may now be in several
+/// courses): the lessons of the units passed are marked done; the units and
+/// the courses follow their lessons. True when the whole course was done.
+bool oldUnitsPassed(int key, Map<Object?, Object?> value) {
+  final saved = value['ids'];
+  final ids = saved is List ? saved : oldUnitIds(key);
+  final c = value['current'];
+  final passed = c is num ? c.toInt().clamp(0, ids.length) : 0;
+  for (final id in ids.take(passed)) {
+    if (id is String) setLessonsDone(id, lessonsOf(id).length);
+  }
+  final all = passed > 0 && passed == ids.length;
+  // The introduction came later: a finished course does not ask for it.
+  if (all && key == 0) setLessonsDone(introUnit, lessonsOf(introUnit).length);
+  return all;
 }
 
 CourseUnitsProgress unitsProgressOf(int course) => _progressByCourse

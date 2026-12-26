@@ -4,6 +4,7 @@ import '../help/help_host.dart';
 import '../help/lesson_help_pages.dart';
 
 import 'dart:math' as math;
+import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:material_ui/material_ui.dart';
@@ -166,6 +167,37 @@ class _VideoLessonPageState extends State<VideoLessonPage>
 
   bool get _demoMode => videoMode == 'demo';
 
+  /// The controls show for 3 s at the start and after a tap, and whenever the
+  /// video is stopped (owner, 2026-12-26: nothing over the video).
+  bool _awake = true;
+  Timer? _sleep;
+
+  bool get _quiet =>
+      !_awake &&
+      _started &&
+      _playing &&
+      !_paused &&
+      !_finishing &&
+      !_sectionEnd &&
+      !_unavailable;
+
+  void _wake() {
+    _sleep?.cancel();
+    if (!_awake) setState(() => _awake = true);
+    _sleep = Timer(const Duration(seconds: 3), () {
+      if (mounted) setState(() => _awake = false);
+    });
+  }
+
+  Widget _resting(Widget child) => IgnorePointer(
+    ignoring: _quiet,
+    child: AnimatedOpacity(
+      opacity: _quiet ? 0 : 1,
+      duration: const Duration(milliseconds: 300),
+      child: child,
+    ),
+  );
+
   @override
   void initState() {
     super.initState();
@@ -188,6 +220,7 @@ class _VideoLessonPageState extends State<VideoLessonPage>
       _reached = _section;
       _started = true;
       _playing = true;
+      _wake();
       _demo = Timer.periodic(const Duration(milliseconds: 250), (_) {
         if (!_playing || _paused || _finishing || _sectionEnd) return;
         setState(() => _pos = (_pos + 0.25).clamp(0, _dur));
@@ -255,7 +288,10 @@ class _VideoLessonPageState extends State<VideoLessonPage>
           _timeout?.cancel();
           _started = true;
         }
-        if (playing != _playing) setState(() => _playing = playing);
+        if (playing != _playing) {
+          setState(() => _playing = playing);
+          if (playing) _wake();
+        }
         if (v.playerState == PlayerState.ended) _endSection();
       }),
     );
@@ -328,6 +364,7 @@ class _VideoLessonPageState extends State<VideoLessonPage>
 
   @override
   void dispose() {
+    _sleep?.cancel();
     for (final s in _subs) {
       s.cancel();
     }
@@ -408,6 +445,7 @@ class _VideoLessonPageState extends State<VideoLessonPage>
       _pos = t;
       _playing = true;
     });
+    _wake();
     if (!_demoMode) {
       _yt?.seekTo(seconds: t, allowSeekAhead: true);
       _yt?.playVideo();
@@ -447,6 +485,9 @@ class _VideoLessonPageState extends State<VideoLessonPage>
 
   void _togglePlay() {
     if (_unavailable || _finishing || _sectionEnd) return;
+    // Controls at rest: the first tap only brings them back.
+    if (_quiet) return _wake();
+    _wake();
     Haptics.tap();
     if (_demoMode) {
       setState(() => _playing = !_playing);
@@ -465,6 +506,7 @@ class _VideoLessonPageState extends State<VideoLessonPage>
       _resumeAfterMenu = _playing;
       if (!_demoMode) _yt?.pauseVideo();
     } else if (_resumeAfterMenu && !_finishing && !_sectionEnd) {
+      _wake();
       if (!_demoMode) _yt?.playVideo();
     }
   }
@@ -509,6 +551,7 @@ class _VideoLessonPageState extends State<VideoLessonPage>
       // The YouTube WebView cannot be captured: keep the live blur.
       stillBlur: false,
       waiting: _sectionEnd && !_finishing,
+      quiet: _quiet,
       onPlay: () => _playFrom(_section + 1),
       onBack: () => _leave(false),
       onRestart: _restart,
@@ -742,14 +785,16 @@ class _VideoLessonPageState extends State<VideoLessonPage>
                 top: u * SkipMetrics.top,
                 width: u * SkipMetrics.width,
                 height: u * SkipMetrics.height,
-                child: _enter(
-                  4,
-                  SkipButton(
-                    u: u,
-                    completed: widget.completed,
-                    light: appPal(context).t,
-                    cream: true,
-                    onTap: _finish,
+                child: _resting(
+                  _enter(
+                    4,
+                    SkipButton(
+                      u: u,
+                      completed: widget.completed,
+                      light: appPal(context).t,
+                      cream: true,
+                      onTap: _finish,
+                    ),
                   ),
                 ),
               ),
@@ -951,8 +996,8 @@ class _VideoLessonPageState extends State<VideoLessonPage>
   }
 
   /// Playing (owner, 2026-11-24, «as Simply Piano»): the video fills the
-  /// screen, whole (16:9 at the full height, dark bands at the sides), no
-  /// time line; controls always visible on soft dark gradients: the 02 bar,
+  /// screen, no time line; controls on soft dark gradients, at rest while it
+  /// plays (2026-12-26): the 02 bar,
   /// the lesson title, «تخطي» and the small ‹ (restart the section / go back).
   List<Widget> _playingLayer(double u, double cx) {
     return [
@@ -960,19 +1005,21 @@ class _VideoLessonPageState extends State<VideoLessonPage>
       // Legibility of the controls on any video frame.
       Positioned.fill(
         key: const ValueKey('shade'),
-        child: const IgnorePointer(
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                stops: [0, 0.26, 0.66, 1],
-                colors: [
-                  Color(0xC7000000),
-                  Color(0x00000000),
-                  Color(0x00000000),
-                  Color(0x8C000000),
-                ],
+        child: _resting(
+          const IgnorePointer(
+            child: DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  stops: [0, 0.26, 0.66, 1],
+                  colors: [
+                    Color(0xC7000000),
+                    Color(0x00000000),
+                    Color(0x00000000),
+                    Color(0x8C000000),
+                  ],
+                ),
               ),
             ),
           ),
@@ -983,22 +1030,24 @@ class _VideoLessonPageState extends State<VideoLessonPage>
         left: u * (LessonBarMetrics.margin + LessonBarMetrics.capsuleW + 3),
         right: u * (LessonBarMetrics.margin + LessonBarMetrics.button + 3),
         top: u * (VideoMetrics.barCentre - VideoMetrics.playTitleSize * 0.66),
-        child: _enter(
-          1,
-          IgnorePointer(
-            child: Text(
-              widget.lesson.title,
-              textAlign: TextAlign.center,
-              textDirection: TextDirection.rtl,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: readex(
-                u * VideoMetrics.playTitleSize,
-                weight: 560,
-                // Over the video in both themes: cream with its shadow
-                // (owner, decision page r5, 2026-12-01).
-                color: titleCream,
-              ).copyWith(shadows: titleShadows(u)),
+        child: _resting(
+          _enter(
+            1,
+            IgnorePointer(
+              child: Text(
+                widget.lesson.title,
+                textAlign: TextAlign.center,
+                textDirection: TextDirection.rtl,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: readex(
+                  u * VideoMetrics.playTitleSize,
+                  weight: 560,
+                  // Over the video in both themes: cream with its shadow
+                  // (owner, decision page r5, 2026-12-01).
+                  color: titleCream,
+                ).copyWith(shadows: titleShadows(u)),
+              ),
             ),
           ),
         ),
@@ -1009,23 +1058,26 @@ class _VideoLessonPageState extends State<VideoLessonPage>
         top: u * SkipMetrics.top,
         width: u * SkipMetrics.height,
         height: u * SkipMetrics.height,
-        child: _enter(
-          3,
-          LessonRoundButton(
-            u: u,
-            label: 'أعد القسم',
-            glyph: PillGlyph.previous,
-            light: appPal(context).t,
-            cream: true,
-            onTap: _back,
+        child: _resting(
+          _enter(
+            3,
+            LessonRoundButton(
+              u: u,
+              label: 'أعد القسم',
+              glyph: PillGlyph.previous,
+              light: appPal(context).t,
+              cream: true,
+              onTap: _back,
+            ),
           ),
         ),
       ),
     ];
   }
 
-  /// The whole video, 16:9 at the full screen height, centred on dark
-  /// bands. The poster stays on top until the video plays and while the pause
+  /// The video grows to fill the screen, as far as no text of the lesson
+  /// leaves it ([LessonVideo.crop], owner 2026-12-26); what is left at the
+  /// sides takes the colours of the video, never black. The poster stays on top until the video plays and while the pause
   /// menu is open (the platform view cannot be blurred by the 02 veil).
   Widget _player(double u) {
     final id = _videoId;
@@ -1056,42 +1108,91 @@ class _VideoLessonPageState extends State<VideoLessonPage>
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: _togglePlay,
-      child: ColoredBox(
-        color: Colors.black,
-        child: Center(
-          child: AspectRatio(
-            aspectRatio: 16 / 9,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                if (_yt != null && !_unavailable)
-                  IgnorePointer(child: _InlineYoutube(controller: _yt!)),
-                AnimatedOpacity(
-                  opacity: showPoster ? 1 : 0,
-                  duration: const Duration(milliseconds: 250),
-                  child: poster,
-                ),
-                // Paused by a tap on the video: a play disc.
-                AnimatedOpacity(
-                  opacity: !_playing && !_paused && !_finishing && !_sectionEnd
-                      ? 1
-                      : 0,
-                  duration: const Duration(milliseconds: 200),
-                  child: Center(
-                    child: SizedBox(
-                      width: u * 13,
-                      height: u * 13,
-                      child: const CustomPaint(painter: _PlayDiscPainter()),
-                    ),
-                  ),
-                ),
-              ],
+      child: _VideoFill(
+        crop: lessonVideoById(id)?.crop ?? 0,
+        around: poster,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            if (_yt != null && !_unavailable)
+              IgnorePointer(child: _InlineYoutube(controller: _yt!)),
+            AnimatedOpacity(
+              opacity: showPoster ? 1 : 0,
+              duration: const Duration(milliseconds: 250),
+              child: poster,
             ),
-          ),
+            // Paused by a tap on the video: a play disc.
+            AnimatedOpacity(
+              opacity: !_playing && !_paused && !_finishing && !_sectionEnd
+                  ? 1
+                  : 0,
+              duration: const Duration(milliseconds: 200),
+              child: Center(
+                child: SizedBox(
+                  width: u * 13,
+                  height: u * 13,
+                  child: const CustomPaint(painter: _PlayDiscPainter()),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
   }
+}
+
+/// Lays the 16:9 [child] over the whole screen, cutting at most [crop] % of
+/// its height above and below; [around], blurred, colours the sides.
+class _VideoFill extends StatelessWidget {
+  const _VideoFill({
+    required this.crop,
+    required this.around,
+    required this.child,
+  });
+
+  final double crop;
+  final Widget around;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, box) {
+      final w = box.maxWidth;
+      final h = box.maxHeight;
+      final need = math.max(1.0, w / (h * 16 / 9));
+      final scale = math.min(need, 1 / (1 - 2 * crop / 100));
+      // Narrower than 16:9 (rare: the tablets have the 16:9 frame): whole.
+      final vw = math.min(w, h * 16 / 9 * scale);
+      return ClipRect(
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            const ColoredBox(color: RateelColors.bgBottom),
+            if (vw < w - 0.5) ...[
+              RepaintBoundary(
+                child: ImageFiltered(
+                  imageFilter: ImageFilter.blur(
+                    sigmaX: h * .07,
+                    sigmaY: h * .07,
+                  ),
+                  child: Transform.scale(scale: 1.25, child: around),
+                ),
+              ),
+              const ColoredBox(color: Color(0x59001A14)),
+            ],
+            OverflowBox(
+              minWidth: vw,
+              maxWidth: vw,
+              minHeight: vw * 9 / 16,
+              maxHeight: vw * 9 / 16,
+              child: child,
+            ),
+          ],
+        ),
+      );
+    },
+  );
 }
 
 /// Background of the lesson screens: radial, lighter in the centre (ref 07).

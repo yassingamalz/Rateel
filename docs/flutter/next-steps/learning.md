@@ -38,3 +38,15 @@ progress; maybe split units; the video must **fill the container** (no bands). Q
   back to the whole video in those scenes (time ranges per video). New videos: text inside the middle 82% of the height.
   YouTube does not allow its player to be covered or cut: decide before the store (or host the videos).
 Prototype and captures: `docs/flutter/proposals/course-map/`. «لام التعريف» out of the map until it has lessons; progress by id.
+
+## Built on 2026-12-26 (map of the paths, video fill)
+- [x] Map with fork, meeting point, levels, flags, skipped lessons, scenery; 17 courses; migration of the saved progress.
+- [x] Video: zoom per lesson, coloured sides, controls at rest after 3 s.
+- [ ] New background for the map with Codex (dark + light; 2-3 samples first). It must leave cards and names free.
+- [ ] Card drawings: الحروف والصوت, الصفات ذات الضد, بقية الصفات, الحركات والساكنان, الوقف والابتداء, الألفات والهمزات reuse
+      existing emblems now.
+- [ ] Rule «texts 110 px from the top and bottom» on the branch `lessons` (needs the owner's yes: other branch).
+- [ ] After each new video: `git fetch origin lessons && python3 tools/content/build_videos.py`; add the lesson to
+      `tools/content/video_crop.json` only if a text is closer than 10% to the edge.
+- [ ] Owner's round on the phone; critic on the new map (ask first).
+- Review links: `?coursesDone=0,15` (course keys), `?short=1` (short path without its videos).

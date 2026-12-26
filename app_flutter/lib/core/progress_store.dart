@@ -37,6 +37,7 @@ class ProgressStore {
 
   static const _reviewKeys = {
     'complete',
+    'coursesDone',
     'units',
     'unit',
     'completeUnit',
@@ -72,9 +73,17 @@ class ProgressStore {
   /// The progress as saved (also used by the tests).
   static Map<String, Object> snapshot() => {
     'order': courseOrderVersion,
-    'course': coursesProgress.current,
-    'suggested': ?coursesProgress.suggested,
-    'bars': coursesProgress.bars,
+    'done': coursesProgress.done.toList(),
+    'last': ?coursesProgress.last,
+    'suggested': ?switch (coursesProgress.suggested) {
+      final i? => courses[i].data,
+      null => null,
+    },
+    'bars': {
+      for (var i = 0; i < courses.length; i++)
+        if (coursesProgress.bars[i] > 0)
+          '${courses[i].data}': coursesProgress.bars[i],
+    },
     'units': unitsProgressToJson(),
     'lessons': lessonsDoneToJson(),
     'lessonIds': lessonIdsToJson(),
@@ -92,28 +101,31 @@ class ProgressStore {
   /// data today; values that do not fit are dropped.
   static void restore(Map<String, dynamic> json) {
     final cp = CoursesProgress();
-    // Progress saved before «لام التعريف» moved second (owner r5): course
-    // positions are moved to today's order (a course now placed before the
-    // saved one counts as passed, as on the path).
     final order = json['order'];
     final version = order is num ? order.toInt() : 1;
-    int at(int i) => migrateCourseIndex(i, version);
-    final course = json['course'];
-    if (course is num) {
-      cp.current = at(course.toInt()).clamp(0, courses.length - 1);
-    }
-    final sg = json['suggested'];
-    if (sg is num) {
-      final v = at(sg.toInt());
-      if (v > cp.current && v < courses.length) cp.suggested = v;
-    }
-    final bars = json['bars'];
-    if (bars is List) {
-      for (var i = 0; i < cp.bars.length && i < bars.length; i++) {
-        final v = bars[i];
-        final j = at(i);
-        if (v is num && j >= 0) cp.bars[j] = v.toDouble().clamp(0.0, 1.0);
+    if (version >= courseOrderVersion) {
+      final done = json['done'];
+      if (done is List) {
+        cp.done.addAll(done.whereType<int>().where((d) => courseAt(d) >= 0));
       }
+      final last = json['last'];
+      if (last is int && courseAt(last) >= 0) cp.last = last;
+      final sg = json['suggested'];
+      if (sg is int && courseAt(sg) >= 0 && !cp.done.contains(sg)) {
+        cp.suggested = courseAt(sg);
+      }
+      final bars = json['bars'];
+      if (bars is Map) {
+        bars.forEach((k, v) {
+          final i = courseAt(int.tryParse('$k') ?? -1);
+          if (i >= 0 && v is num) cp.bars[i] = v.toDouble().clamp(0.0, 1.0);
+        });
+      }
+    } else {
+      _restoreOldCourses(cp, json, version);
+    }
+    for (var i = 0; i < courses.length; i++) {
+      if (cp.isDone(i)) cp.bars[i] = 1;
     }
     coursesProgress = cp;
     // Lessons first: the units mark the lessons of a completed unit done.
@@ -123,14 +135,22 @@ class ProgressStore {
       json['lessonIds'],
     );
     final units = json['units'];
-    unitsProgressFromJson(
-      units is Map<String, dynamic>
-          ? {
-              for (final e in units.entries)
-                '${at(int.tryParse(e.key) ?? -1)}': e.value,
+    if (version >= courseOrderVersion) {
+      unitsProgressFromJson(units is Map<String, dynamic> ? units : const {});
+    } else {
+      unitsProgressFromJson(const {});
+      if (units is Map) {
+        units.forEach((k, v) {
+          final key = oldCourseKey(int.tryParse('$k') ?? -1, version);
+          if (key != null && v is Map && oldUnitsPassed(key, v)) {
+            for (final c in coursesOfOldKey(key)) {
+              cp.done.add(c);
+              cp.bars[courseAt(c)] = 1;
             }
-          : const {},
-    );
+          }
+        });
+      }
+    }
     final points = json['points'];
     userPoints.value = points is num ? points.toInt().clamp(0, 1 << 30) : 0;
     final ledger = json['ledger'];
@@ -155,6 +175,35 @@ class ProgressStore {
     final ch = json['challenges'];
     challengesFromJson(ch is Map<String, dynamic> ? ch : const {});
     _finishInterrupted();
+  }
+
+  /// Progress saved before the map of two paths (2026-12-26), when the
+  /// courses were one line: the ones before the saved course were done. The
+  /// bars follow the units again, since the long courses were split.
+  static void _restoreOldCourses(
+    CoursesProgress cp,
+    Map<String, dynamic> json,
+    int version,
+  ) {
+    final course = json['course'];
+    if (course is num) {
+      for (var i = 0; i < course.toInt(); i++) {
+        final key = oldCourseKey(i, version);
+        if (key == null) break;
+        cp.done.addAll(coursesOfOldKey(key));
+      }
+      // The learner goes on from the course they were in.
+      final here = oldCourseKey(course.toInt(), version);
+      if (here != null) cp.last = coursesOfOldKey(here).firstOrNull;
+    }
+    final sg = json['suggested'];
+    if (sg is num) {
+      final key = oldCourseKey(sg.toInt(), version);
+      final now = key == null ? const <int>[] : coursesOfOldKey(key);
+      if (now.isNotEmpty && !cp.done.contains(now.first)) {
+        cp.suggested = courseAt(now.first);
+      }
+    }
   }
 
   /// Ids of the lessons done in every unit of the data.
@@ -186,14 +235,23 @@ class ProgressStore {
         st.progress[st.current] = 1;
         st.current++;
       }
+      if (st.current < list.length) {
+        final share = unitShareFromLessons(list[st.current].id);
+        if (share > st.progress[st.current]) st.progress[st.current] = share;
+      }
     }
-    final i = coursesProgress.current;
-    if (unitsOf(i).isEmpty || courseProgressFromUnits(i) < 1) return;
-    if (coursesProgress.bars[i] < 1) {
-      courseCompleted.value = i;
-    } else if (i < courses.length - 1) {
-      // Closed while the light ran to the next course.
-      coursesProgress.current = i + 1;
+    final now = coursesProgress.current;
+    for (var i = 0; i < courses.length; i++) {
+      if (coursesProgress.isDone(i)) continue;
+      final share = courseProgressFromUnits(i);
+      if (share < 1) {
+        if (share > coursesProgress.bars[i]) coursesProgress.bars[i] = share;
+      } else if (i == now && coursesProgress.bars[i] < 1) {
+        courseCompleted.value = i;
+      } else {
+        coursesProgress.bars[i] = 1;
+        coursesProgress.complete(i);
+      }
     }
   }
 

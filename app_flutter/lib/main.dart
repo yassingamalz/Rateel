@@ -28,7 +28,6 @@ import 'onboarding/onboarding_screen.dart';
 import 'onboarding/placement.dart';
 import 'courses/course_card.dart' show courseLockLight;
 import 'courses/course_data.dart';
-import 'courses/courses_screen.dart';
 import 'core/learn_flow.dart';
 import 'nav/nav_items.dart';
 import 'nav/side_nav.dart';
@@ -72,6 +71,17 @@ Future<void> main() async {
     reviewParams['complete'] ?? '',
   );
   // Review aid: `?cards=classic|green|gold|abstract|emblem` switches the card style.
+  shortPathReady = () => shortPathHasVideos() || reviewParams['short'] == '1';
+  // Review aids (map 03): `?coursesDone=0,15` marks courses done by their
+  // keys, `?short=1` opens the short path without its videos.
+  for (final k in (reviewParams['coursesDone'] ?? '').split(',')) {
+    final i = courseAt(int.tryParse(k) ?? -1);
+    if (i >= 0) {
+      coursesProgress
+        ..complete(i)
+        ..bars[i] = 1;
+    }
+  }
   final cards = reviewParams['cards'];
   if (cards != null) cardArtSet = cards == 'classic' ? null : cards;
   // Review aids (screen 05): `?units=0` opens the units of course 0,
@@ -165,7 +175,6 @@ Future<void> main() async {
   // Review aids (screen 12): `?challenges=1` opens the daily challenges,
   // `?chalDone=3` marks 3 challenges done, `?streak=4` sets the streak.
   LearnFlow.startChallenges = q['challenges'] == '1';
-  streakChipVariant = q['chip'] ?? streakChipVariant;
   challengesDone.value = int.tryParse(q['chalDone'] ?? '') ?? 0;
   dailyStreak.value = int.tryParse(q['streak'] ?? '') ?? 0;
   // Review aid (screen 11): `?section=3` opens the leaderboard on start.
@@ -370,7 +379,7 @@ class _RootState extends State<_Root> {
     final s = Placement.applied
         ? null // the placement test already opened the known courses
         : suggestedCourseFor(UserProfile.level.value);
-    if (s != null && s > coursesProgress.current) {
+    if (s != null && !coursesProgress.isDone(s)) {
       coursesProgress.suggested = s;
       ProgressStore.save();
     }

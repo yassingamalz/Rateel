@@ -906,7 +906,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                 glyph: Opacity(
                   opacity: i < res.known || i == start ? 1 : 0.45,
                   child: Image.asset(
-                    'assets/ui/course_art/emblem/course_${(courses[i].data + 1).toString().padLeft(2, '0')}.webp',
+                    'assets/ui/course_art/emblem/course_${courses[i].art.toString().padLeft(2, '0')}.webp',
                   ),
                 ),
                 glyphCy: OnbMetrics.goalGlyphCy,

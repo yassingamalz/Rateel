@@ -92,11 +92,18 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
     await openApp(tester);
-    expect(find.text('المسارات التعليمية'), findsWidgets);
+    expect(find.text('المسار الكامل'), findsOneWidget);
     expect(find.text('أساسيات التجويد'), findsOneWidget);
-    await tester.tap(find.text('النون والميم المشددتان'));
+    await tester.tap(find.text('الحروف والصوت'));
     await settle(tester);
-    expect(find.textContaining('أولًا'), findsOneWidget);
+    expect(find.textContaining('أولًا لفتح'), findsOneWidget);
+    await tester.pump(const Duration(seconds: 3));
+    // The levels: a tap goes to the start of the advanced one.
+    await tester.tap(find.text('متقدم').first);
+    await settle(tester);
+    await settle(tester);
+    expect(find.text('الحركات والساكنان'), findsOneWidget);
+    expect(find.text('أساسيات التجويد'), findsNothing);
     await tester.pump(const Duration(seconds: 3));
   });
 
@@ -109,9 +116,9 @@ void main() {
     for (var i = 0; i < 10; i++) {
       await settle(tester);
     }
-    // Course 2 («لام التعريف», owner r5) is now in progress: tapping it no
-    // longer asks to finish course 1.
-    await tester.tap(find.text('لام التعريف'));
+    // The complete path is open: tapping its first course no longer asks to
+    // finish the basics.
+    await tester.tap(find.text('الحروف والصوت'));
     await settle(tester);
     expect(find.textContaining('أولًا'), findsNothing);
     // It opens the units screen (05).

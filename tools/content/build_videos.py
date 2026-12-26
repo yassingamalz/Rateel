@@ -17,6 +17,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 REF = sys.argv[1] if len(sys.argv) > 1 else 'origin/lessons'
 OUT = os.path.join(ROOT, 'app_flutter', 'lib', 'lessons', 'lesson_data_video.dart')
 MIN_PART = 55  # seconds
+CROP = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'video_crop.json'), encoding='utf-8'))
 
 
 def show(path):
@@ -49,7 +50,7 @@ def main():
         assert chapters and chapters[0] == 0 and chapters == sorted(chapters) and chapters[-1] < length, name
         topic = re.match(r'U\d+\.L\d+', name).group(0)
         at = f"'{v['scheduled']}'" if v.get('scheduled') else 'null'
-        rows.append(f"  '{topic}': LessonVideo('{v['video']}', {length}, {parts(chapters, length)}, {at}),")
+        rows.append(f"  '{topic}': LessonVideo('{v['video']}', {length}, {parts(chapters, length)}, {at}, crop: {CROP.get(topic, 10)}),")
         print(topic, length, parts(chapters, length), at)
     with open(OUT, 'w', encoding='utf-8') as fh:
         fh.write('// Generated from the branch `lessons` (lessons/youtube.json, youtube.md).\n'

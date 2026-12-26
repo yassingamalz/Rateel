@@ -44,7 +44,13 @@ class Lesson {
 
 /// A lesson video of our YouTube channel.
 class LessonVideo {
-  const LessonVideo(this.id, this.seconds, this.parts, this.publishAt);
+  const LessonVideo(
+    this.id,
+    this.seconds,
+    this.parts,
+    this.publishAt, {
+    this.crop = 10,
+  });
 
   final String id;
   final int seconds;
@@ -54,6 +60,18 @@ class LessonVideo {
 
   /// Publication time (UTC) of a scheduled video; null: already public.
   final String? publishAt;
+
+  /// Percent of the height the app may cut above and below to fill a wide
+  /// phone without touching a text (`tools/content/video_crop.json`).
+  final double crop;
+}
+
+/// The video with YouTube id [id] in the book lessons (null: an old one).
+LessonVideo? lessonVideoById(String? id) {
+  for (final v in _videos.values) {
+    if (v.id == id) return v;
+  }
+  return null;
 }
 
 /// The moment the lessons are made for, fixed when the app starts so that the
@@ -63,6 +81,19 @@ DateTime contentNow = DateTime.now();
 
 /// Unit and lesson with the introduction of the course (first of course 0).
 const introUnit = 'course-intro';
+
+/// Topics of the short path (owner, 2026-12-02; the basics are common).
+const shortPathTopics = [
+  'U3.L10', 'U5.L1', // the ghunna
+  'U5.L2', 'U5.L3', 'U5.L4', 'U5.L5', 'U5.L6', 'U5.L7',
+  'U5.L8', 'U5.L9', 'U5.L10', 'U5.L11',
+  'U6.L1',
+];
+
+/// The short path opens by itself when all its videos are public (owner,
+/// 2026-12-26).
+bool shortPathHasVideos() =>
+    shortPathTopics.every((t) => _videoLesson(t, '', '') != null);
 
 Lesson? _videoLesson(String topic, String title, String description) {
   final v = _videos[topic];
