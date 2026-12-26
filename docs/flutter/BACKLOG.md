@@ -438,3 +438,4 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
       6. `critic` on the new map: after his notes from the phone / now / no.
 - [ ] Owner's round on the phone with APK 1.0.909 (map, cards, selector, lessons 1–6).
 - [ ] Teacher: confirm the three levels, the texts and the questions.
+- [ ] Branch `lessons`: apply `docs/patches/lessons-book-credit.patch` (`git am`) once the owner says yes to the push, then delete the patch. Until then the sheets there lack the line about the book, which is already on YouTube.

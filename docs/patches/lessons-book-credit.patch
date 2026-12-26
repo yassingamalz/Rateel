@@ -1,0 +1,251 @@
+From 12d0093cb2727e0190ec94ea0a82f24a42c9048f Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Sat, 26 Dec 2026 13:04:06 +0000
+Subject: [PATCH] lessons: every YouTube description names the book of Dr Ayman
+ Rushdi Suwayd, checked by youtube.py
+
+Co-Authored-By: Claude Opus 5.6 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_017kS8iYTcGinH3tYS1zKp7g
+---
+ lessons/README.md                              |  2 ++
+ lessons/U0.L0-intro/youtube.md                 |  2 ++
+ lessons/U0.L1-al-quran/youtube.md              |  2 ++
+ lessons/U0.L2-ma-huwa-at-tajwid/youtube.md     |  2 ++
+ lessons/U0.L3-hukm-at-tajwid/youtube.md        |  2 ++
+ lessons/U0.L4-at-taawwudh/youtube.md           |  2 ++
+ lessons/U0.L5-al-basmala/youtube.md            |  2 ++
+ lessons/U1.L1-al-huruf-al-arabiyya/youtube.md  |  2 ++
+ lessons/U1.L2-ada-an-nutq/youtube.md           |  2 ++
+ lessons/U1.L3-huduth-as-sawt/youtube.md        |  2 ++
+ lessons/U2.L1-al-makharij-al-khamsa/youtube.md |  2 ++
+ lessons/U2.L2-makhraj-al-jawf/youtube.md       |  2 ++
+ lessons/U2.L3-makharij-al-halq/youtube.md      |  2 ++
+ lessons/tools/youtube.py                       | 14 ++++++++++----
+ 14 files changed, 36 insertions(+), 4 deletions(-)
+
+diff --git a/lessons/README.md b/lessons/README.md
+index ce5cd797..5a4f6c13 100644
+--- a/lessons/README.md
++++ b/lessons/README.md
+@@ -98,6 +98,8 @@ They are the session's advice, kept at the owner's wish; the owner can still cha
+ - **Against repetition: each unit has its own main place**, always with the same colours and the same line (examples: the sea for the rules of the noon, the desert or the mountain for the mudud). Draft list: `lessons/PLACES.md`, waiting for the owner.
+ - **Where the painted look A is still useful:** YouTube covers, the trailer, perhaps the opening of each unit: strong at first sight, little to read.
+ 
++**Every description names the book** (owner, 2026-12-26, rule for every رَتِّل video): «اعتمدنا في إعداد هذا الدرس على كتاب «التجويد المصوّر» للدكتور أيمن رشدي سويد.», a paragraph of its own just before «التلاوة:». `youtube.py` refuses a sheet without it; `youtube.py text <lesson>` puts a corrected description on a video already uploaded. The 12 videos online were corrected the same day.
++
+ **Cover and texts for YouTube go with every video** (owner, 2026-12-24): `cover.jpg` + `youtube.md`, see the last section of `LEARNED.md`, sample `U0.L0-intro/`.
+ 
+ ## Checks before the owner sees a video
+diff --git a/lessons/U0.L0-intro/youtube.md b/lessons/U0.L0-intro/youtube.md
+index 5c765464..a7aa2d14 100644
+--- a/lessons/U0.L0-intro/youtube.md
++++ b/lessons/U0.L0-intro/youtube.md
+@@ -29,6 +29,8 @@ Cover: `cover.jpg`, confirmed by the owner = `cover-scene-b.jpg` + words (`tools
+ الدرس التالي: القرآن الكريم
+ اشترك في القناة لتصلك الدروس بالترتيب.
+ 
++اعتمدنا في إعداد هذه الدورة على كتاب «التجويد المصوّر» للدكتور أيمن رشدي سويد.
++
+ التلاوة: الشيخ محمود خليل الحصري، سورة المزمل، الآية 4.
+ التعليق الصوتي مولَّد بالذكاء الاصطناعي، أما التلاوة فتسجيل حقيقي للشيخ.
+ أصوات الطيور: National Park Service (public domain).
+diff --git a/lessons/U0.L1-al-quran/youtube.md b/lessons/U0.L1-al-quran/youtube.md
+index 652f0e7a..b418feb5 100644
+--- a/lessons/U0.L1-al-quran/youtube.md
++++ b/lessons/U0.L1-al-quran/youtube.md
+@@ -29,6 +29,8 @@ Cover: `cover.jpg`, chosen by the owner (2026-12-24) = `cover-scene-c.jpg` + wor
+ الدرس التالي: ما هو علم التجويد؟
+ اشترك في القناة لتصلك الدروس بالترتيب.
+ 
++اعتمدنا في إعداد هذا الدرس على كتاب «التجويد المصوّر» للدكتور أيمن رشدي سويد.
++
+ التلاوة: الشيخ محمود خليل الحصري، سورة فاطر، من الآية 32.
+ التعليق الصوتي مولَّد بالذكاء الاصطناعي، أما التلاوة فتسجيل حقيقي للشيخ.
+ أصوات الطيور: National Park Service (public domain).
+diff --git a/lessons/U0.L2-ma-huwa-at-tajwid/youtube.md b/lessons/U0.L2-ma-huwa-at-tajwid/youtube.md
+index b363f925..2dbd15da 100644
+--- a/lessons/U0.L2-ma-huwa-at-tajwid/youtube.md
++++ b/lessons/U0.L2-ma-huwa-at-tajwid/youtube.md
+@@ -33,6 +33,8 @@ Cover: `cover.jpg`, chosen by the owner (2026-12-24) = `cover-scene-a.jpg` + wor
+ الدرس التالي: ما حكم التجويد؟
+ اشترك في القناة لتصلك الدروس بالترتيب.
+ 
++اعتمدنا في إعداد هذا الدرس على كتاب «التجويد المصوّر» للدكتور أيمن رشدي سويد.
++
+ التلاوة: الشيخ محمود خليل الحصري، سورة الفاتحة، الآية 2.
+ التعليق الصوتي مولَّد بالذكاء الاصطناعي، أما التلاوة فتسجيل حقيقي للشيخ.
+ أصوات الطيور: National Park Service (public domain).
+diff --git a/lessons/U0.L3-hukm-at-tajwid/youtube.md b/lessons/U0.L3-hukm-at-tajwid/youtube.md
+index e05e2b91..0af3f2ab 100644
+--- a/lessons/U0.L3-hukm-at-tajwid/youtube.md
++++ b/lessons/U0.L3-hukm-at-tajwid/youtube.md
+@@ -35,6 +35,8 @@ Cover: `cover.jpg` (`tools/cover.py`). Times checked on the final video (5:15, n
+ الدرس التالي: التعوّذ
+ اشترك في القناة لتصلك الدروس بالترتيب.
+ 
++اعتمدنا في إعداد هذا الدرس على كتاب «التجويد المصوّر» للدكتور أيمن رشدي سويد.
++
+ التلاوة: الشيخ محمود خليل الحصري، سورة البقرة، من الآيتين 49 و54.
+ التعليق الصوتي مولَّد بالذكاء الاصطناعي، أما التلاوة فتسجيل حقيقي للشيخ.
+ أصوات الطيور: National Park Service (public domain).
+diff --git a/lessons/U0.L4-at-taawwudh/youtube.md b/lessons/U0.L4-at-taawwudh/youtube.md
+index 46b48d18..89be5a73 100644
+--- a/lessons/U0.L4-at-taawwudh/youtube.md
++++ b/lessons/U0.L4-at-taawwudh/youtube.md
+@@ -34,6 +34,8 @@ Cover: `cover.jpg` (`tools/cover.py`), B: the three towers, chosen by the owner.
+ الدرس التالي: البسملة وأحكامها بين السورتين
+ اشترك في القناة لتصلك الدروس بالترتيب.
+ 
++اعتمدنا في إعداد هذا الدرس على كتاب «التجويد المصوّر» للدكتور أيمن رشدي سويد.
++
+ التلاوة: الشيخ محمود خليل الحصري، سورة النحل، الآية 98، وأول سورة الفاتحة.
+ التعليق الصوتي مولَّد بالذكاء الاصطناعي، أما التلاوة فتسجيل حقيقي للشيخ.
+ أصوات الطيور: National Park Service (public domain).
+diff --git a/lessons/U0.L5-al-basmala/youtube.md b/lessons/U0.L5-al-basmala/youtube.md
+index ed4b8078..9b7f67fa 100644
+--- a/lessons/U0.L5-al-basmala/youtube.md
++++ b/lessons/U0.L5-al-basmala/youtube.md
+@@ -35,6 +35,8 @@ Cover: `cover.jpg` (`tools/cover.py`). Times checked on the final video (5:40).
+ الدرس التالي: الحروف العربية
+ اشترك في القناة لتصلك الدروس بالترتيب.
+ 
++اعتمدنا في إعداد هذا الدرس على كتاب «التجويد المصوّر» للدكتور أيمن رشدي سويد.
++
+ التلاوة: الشيخ محمود خليل الحصري، من سور الفاتحة والتوبة وفصلت والإخلاص والفلق.
+ التعليق الصوتي مولَّد بالذكاء الاصطناعي، أما التلاوة فتسجيل حقيقي للشيخ.
+ أصوات الطيور: National Park Service (public domain).
+diff --git a/lessons/U1.L1-al-huruf-al-arabiyya/youtube.md b/lessons/U1.L1-al-huruf-al-arabiyya/youtube.md
+index c2755fa8..0a32f43f 100644
+--- a/lessons/U1.L1-al-huruf-al-arabiyya/youtube.md
++++ b/lessons/U1.L1-al-huruf-al-arabiyya/youtube.md
+@@ -35,6 +35,8 @@ Cover: `cover.jpg` (`tools/cover.py`), `cover-scene-b.jpg` with `.80 big`, chose
+ الدرس التالي: أعضاء النطق
+ اشترك في القناة لتصلك الدروس بالترتيب.
+ 
++اعتمدنا في إعداد هذا الدرس على كتاب «التجويد المصوّر» للدكتور أيمن رشدي سويد.
++
+ التلاوة: الشيخ محمود خليل الحصري، أول سورة الناس وأول سورة الإخلاص.
+ التعليق الصوتي مولَّد بالذكاء الاصطناعي، أما التلاوة فتسجيل حقيقي للشيخ.
+ أصوات الطيور: National Park Service (public domain).
+diff --git a/lessons/U1.L2-ada-an-nutq/youtube.md b/lessons/U1.L2-ada-an-nutq/youtube.md
+index 56ad9db5..f3746590 100644
+--- a/lessons/U1.L2-ada-an-nutq/youtube.md
++++ b/lessons/U1.L2-ada-an-nutq/youtube.md
+@@ -36,6 +36,8 @@ Cover: `cover.jpg` = `cover-scene-a.jpg` (`cover-head.py a`, then `tools/cover.p
+ الدرس التالي: كيف يحدث الصوت والحرف
+ اشترك في القناة لتصلك الدروس بالترتيب.
+ 
++اعتمدنا في إعداد هذا الدرس على كتاب «التجويد المصوّر» للدكتور أيمن رشدي سويد.
++
+ التلاوة: الشيخ محمود خليل الحصري، سورة البلد، الآيتان 8 و9.
+ التعليق الصوتي مولَّد بالذكاء الاصطناعي، أما التلاوة فتسجيل حقيقي للشيخ.
+ أصوات الطيور: National Park Service (public domain).
+diff --git a/lessons/U1.L3-huduth-as-sawt/youtube.md b/lessons/U1.L3-huduth-as-sawt/youtube.md
+index 6674e816..ffd21553 100644
+--- a/lessons/U1.L3-huduth-as-sawt/youtube.md
++++ b/lessons/U1.L3-huduth-as-sawt/youtube.md
+@@ -37,6 +37,8 @@ Cover: `cover.jpg` = B (`cover-scene-b.jpg`, mallet and copper bowl), chosen by
+ بهذا الدرس تنتهي الوحدة الأولى. في الوحدة القادمة نعرف مخرج كل حرف بإذن الله.
+ اشترك في القناة لتصلك الدروس بالترتيب.
+ 
++اعتمدنا في إعداد هذا الدرس على كتاب «التجويد المصوّر» للدكتور أيمن رشدي سويد.
++
+ التلاوة: الشيخ محمود خليل الحصري، سورة الفاتحة، الآيتان 2 و3، ومن سورة الكهف، الآية 96.
+ التعليق الصوتي مولَّد بالذكاء الاصطناعي، أما التلاوة فتسجيل حقيقي للشيخ.
+ أصوات الطيور: National Park Service (public domain).
+diff --git a/lessons/U2.L1-al-makharij-al-khamsa/youtube.md b/lessons/U2.L1-al-makharij-al-khamsa/youtube.md
+index 8b451d4a..f244a7af 100644
+--- a/lessons/U2.L1-al-makharij-al-khamsa/youtube.md
++++ b/lessons/U2.L1-al-makharij-al-khamsa/youtube.md
+@@ -34,6 +34,8 @@ Cover: `cover.jpg` = A (`cover-a.jpg`, rock with five springs), without the name
+ الدرس القادم: مخرج الجوف، بإذن الله.
+ اشترك في القناة لتصلك الدروس بالترتيب.
+ 
++اعتمدنا في إعداد هذا الدرس على كتاب «التجويد المصوّر» للدكتور أيمن رشدي سويد.
++
+ التلاوة: الشيخ محمود خليل الحصري، سورة الناس، الآية 1.
+ التعليق الصوتي مولَّد بالذكاء الاصطناعي، أما التلاوة فتسجيل حقيقي للشيخ.
+ أصوات الطيور: National Park Service (public domain).
+diff --git a/lessons/U2.L2-makhraj-al-jawf/youtube.md b/lessons/U2.L2-makhraj-al-jawf/youtube.md
+index 3a3b57d3..15f1024e 100644
+--- a/lessons/U2.L2-makhraj-al-jawf/youtube.md
++++ b/lessons/U2.L2-makhraj-al-jawf/youtube.md
+@@ -34,6 +34,8 @@ Cover: `cover.jpg` = `cover-a.jpg` with the grey rock, chosen by the owner on 20
+ الدرس القادم: مخارج الحلق، بإذن الله.
+ اشترك في القناة لتصلك الدروس بالترتيب.
+ 
++اعتمدنا في إعداد هذا الدرس على كتاب «التجويد المصوّر» للدكتور أيمن رشدي سويد.
++
+ التلاوة: الشيخ محمود خليل الحصري، سورة الفاتحة، الآية 5، وسورة الناس، الآية 5.
+ التعليق الصوتي مولَّد بالذكاء الاصطناعي، أما التلاوة فتسجيل حقيقي للشيخ.
+ أصوات الطيور: National Park Service (public domain).
+diff --git a/lessons/U2.L3-makharij-al-halq/youtube.md b/lessons/U2.L3-makharij-al-halq/youtube.md
+index 7cc8ec58..29a75efc 100644
+--- a/lessons/U2.L3-makharij-al-halq/youtube.md
++++ b/lessons/U2.L3-makharij-al-halq/youtube.md
+@@ -34,6 +34,8 @@ Cover: `cover.jpg` = `cover-a.jpg`, chosen by the owner on 2026-12-26 («Vai con
+ الدرس القادم: مخارج اللسان، بإذن الله.
+ اشترك في القناة لتصلك الدروس بالترتيب.
+ 
++اعتمدنا في إعداد هذا الدرس على كتاب «التجويد المصوّر» للدكتور أيمن رشدي سويد.
++
+ التلاوة: الشيخ محمود خليل الحصري، سورة الأعلى، الآية 5، وسورة النازعات، الآية 29.
+ التعليق الصوتي مولَّد بالذكاء الاصطناعي، أما التلاوة فتسجيل حقيقي للشيخ.
+ أصوات الطيور: National Park Service (public domain).
+diff --git a/lessons/tools/youtube.py b/lessons/tools/youtube.py
+index e9cf00fa..2c89f5c2 100644
+--- a/lessons/tools/youtube.py
++++ b/lessons/tools/youtube.py
+@@ -8,6 +8,7 @@
+   python -I lessons/tools/youtube.py publish U0.L0-intro            # makes the uploaded video public
+   python -I lessons/tools/youtube.py schedule U1.L2-... 2026-12-28T16:00:00Z   # YouTube itself makes the uploaded private video public at that time (UTC); run again to move it
+   python -I lessons/tools/youtube.py title   U0.L3-...              # puts the title of the sheet on the video already uploaded, nothing else
++  python -I lessons/tools/youtube.py text    U0.L3-...              # puts the description of the sheet on the video already uploaded, nothing else
+   python -I lessons/tools/youtube.py comment U0.L0-intro            # first comment of the sheet, once the video is public
+ 
+ Texts from <lesson>/youtube.md, cover from <lesson>/cover.jpg. Every write first checks that the key is for CHANNEL.
+@@ -26,6 +27,7 @@ CHANNEL = "UCTeqEQcoghYTQMYG3J5s0hQ"
+ API = "https://www.googleapis.com/youtube/v3"
+ UP = "https://www.googleapis.com/upload/youtube/v3"
+ CHUNK = 8 << 20
++BOOK = "كتاب «التجويد المصوّر» للدكتور أيمن رشدي سويد"
+ PLAYLIST_TEXT = ("دورة «رَتِّلْ» لتعلّم التجويد من الصفر، خطوة بخطوة وبالترتيب.\n"
+                  "جميع الدروس برواية حفص عن عاصم.")
+ 
+@@ -70,6 +72,7 @@ def sheet(lesson):
+     if sum(len(x) + 2 * (" " in x) for x in s["tags"]) + len(s["tags"]) - 1 > 500: bad.append("tags over 500 letters")
+     if re.search(r"[<>]", s["title"] + s["description"]): bad.append("< or > in the texts")
+     if "حفص عن عاصم" not in s["description"]: bad.append("the description does not say «حفص عن عاصم» (owner, 2026-12-24)")
++    if BOOK not in s["description"]: bad.append(f"the description does not name the book: «{BOOK}» (owner, 2026-12-26)")
+     if not (ROOT / lesson / "cover.jpg").is_file(): bad.append("no cover.jpg")
+     if bad:
+         sys.exit(f"{lesson}: " + "; ".join(bad))
+@@ -236,18 +239,21 @@ def main():
+         e["comment"] = r.json()["id"]
+         save(st)
+         print("comment written:", m.group(1).strip())
+-    elif len(a) == 2 and a[0] == "title":
++    elif len(a) == 2 and a[0] in ("title", "text"):
++        field = "title" if a[0] == "title" else "description"
+         st, lesson = load(), a[1].strip("/")
+         if "video" not in st.get(lesson, {}):
+             sys.exit(f"{lesson}: not uploaded")
+         s, h, v = sheet(lesson), login(), st[lesson]["video"]
+         old = ok(requests.get(f"{API}/videos", params={"part": "snippet", "id": v}, headers=h, timeout=30), "video").json()["items"][0]["snippet"]
+         # an update resets what it leaves out: everything else goes back as it was
+-        keep = {k: old[k] for k in ("description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage") if k in old}
++        keep = {k: old[k] for k in ("title", "description", "tags", "categoryId", "defaultLanguage", "defaultAudioLanguage") if k in old and k != field}
+         now = ok(requests.put(f"{API}/videos", params={"part": "snippet"}, headers=h, timeout=30,
+-                              json={"id": v, "snippet": {**keep, "title": s["title"]}}), "title").json()["snippet"]
++                              json={"id": v, "snippet": {**keep, field: s[field]}}), a[0]).json()["snippet"]
+         lost = [k for k in keep if (sorted(now.get(k, [])) != sorted(keep[k]) if k == "tags" else now.get(k) != keep[k])]
+-        print(old["title"], "->", now["title"], "| CHANGED TOO: " + ", ".join(lost) if lost else "| the rest as before")
++        if now[field] != s[field]:
++            sys.exit(f"YouTube did not keep the {field}: look in Studio")
++        print(old["title"], "->", now["title"], "| description", len(old["description"]), "->", len(now["description"]), "| CHANGED TOO: " + ", ".join(lost) if lost else "| the rest as before")
+     else:
+         sys.exit(__doc__)
+ 
+-- 
+2.43.0
+
