@@ -35,7 +35,7 @@ def setup(E):
     s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s12, s13, s15, s16 = map(c, "s01 s02 s03 s04 s05 s06 s07 s08 s09 s10 s12 s13 s15 s16".split()); w20 = lambda w, nth=1: L.at("s20", w, nth=nth)
     T2, T3, T5, T6, T7, T8, T9, T10, T11, T12, TQ1, T13, TQ2, T16, T20 = [S[k] - .1 for k in "s02 s03 s05 s06 s07 s08 s09 s10 s11 s12 q1 s13 q2 s16 s20".split()]
     for q, m in zip((T2, T3, T5, T6, T7, T8, T9, T10, T11, T12, TQ1, T13, TQ2, T16, T20), "steps head steps head steps head steps head pool key ground pool ground mirror valley".split()): V.move(q, DV, m)
-    L.PLACES = [("valley", 1.), ("steps", T2 + 3), ("head, gum", T3 + 3), ("steps 2", T5 + 3), ("head, roots", T6 + 3), ("steps 3", T7 + 3), ("head, edges", T8 + 3), ("steps 4", T9 + 3), ("head, behind", T10 + 3), ("pool", T11 + 3), ("key", T12 + 3), ("first quiz", TQ1 + 3), ("pool 2", T13 + 3), ("second quiz", TQ2 + 3), ("mirror", T16 + 3), ("valley again", T20 + 3)]
+    L.PLACES = [("valley", 1.), ("steps", T2 + 1.5), ("head, gum", T3 + 1.5), ("steps 2", T5 + 1.5), ("head, roots", T6 + 1.5), ("steps 3", T7 + 1.5), ("head, edges", T8 + 1.5), ("steps 4", T9 + 1.5), ("head, behind", T10 + 1.5), ("pool", T11 + 1.5), ("key", T12 + 1.5), ("first quiz", TQ1 + 1.5), ("pool 2", T13 + 1.5), ("second quiz", TQ2 + 1.5), ("mirror", T16 + 1.5), ("valley again", T20 + 1.5)]
     # ---- 2. the mouth. Z[letter] = sound, end of the vowel, opening of the closed place, end
     Z = {}
     for k, pre in (("s03", ""), ("s04", ""), ("s06", ""), ("s08", ""), ("s10", ""), ("s12", "k_"), ("s16", "a_")): Z.update({pre + q: tuple(v and n0[k] + v for v in x) for q, x in VO[k]["letters"].items()})
@@ -106,6 +106,11 @@ def setup(E):
             nx_ = (Z[f[i + 1]][0] - (1.35 if l != "noon" else 0) if i + 1 < len(f) else e) if l != "noon" else e; nx_ = T5 if l == "ra" else nx_; GL += [("l_" + l, Z[l][0] - (1.25 if l not in ("noon", "ra") else 1.0), Z[l][0] - .45), ("s_" + l, Z[l][0] - .40, nx_)]
     TT = [(OF[l], Z[l][0] - .3 if i else Z[l][0] - 2.4, Z[l][3] + HOLD) for f in FAM for i, l in enumerate(f)] + [("noon", s3(9.3), s3(13.2)), ("nit", s6(10.3), T7), ("asal", s10(12.4), s10(15.4))]
     B0, B1 = s4(3.6), s4(16.9); SHUT, BAD = s4(9.7), s4(12.9)   # ر from the front, large; what happens without the gap
+    def ra_gap(o, x, y, q, k, op, t, snd):
+        """the little opening between the tip and the gum, always seen; the sound comes out of it towards us"""
+        y += 8 * q
+        if op * k > .02: m = np.zeros((H, W), np.uint8); cv2.ellipse(m, (int(x * 16), int(y * 16)), (int(38 * q * 16), max(1, int(12 * q * op * 16))), 0, 0, 360, 255, -1, cv2.LINE_AA, 4); m = cv2.GaussianBlur(m, (0, 0), 1.6 * q + .5).astype(F)[..., None] / 255 * k; o += (F((.03, .03, .16)) - o) * m
+        for j in range(3): u = (t * .9 + j / 3) % 1; snd > .01 and I.ring(o, x, y, 40 + 150 * u, 16 + 95 * u, GOLD, snd * (1 - u) * min(1, 5 * u), 4)
     def side(o, t):
         A = ez((t - B0) / 1.1) * (1 - ez((t - B1) / 1.1)); hollow10(o); p = pose(t)
         if A < 1:
@@ -120,17 +125,17 @@ def setup(E):
             if k < .01: continue
             if g == "ra":
                 w = round(285 + 275 * A); bad = win(t, SHUT + .3, B1 - .2, .5, .5); face(o, "ra", x_, y_, w, k, 1 - bad); gx, gy = x_ + (548 - 245 - 303.5) * w / 607, y_ + (300 - 149 - 394) * w / 607
-                pas = win(t, s4(6.9), s4(9.1), .4, .4); q = np.array([(gx + 3 * math.sin(v * .9 - t * 12), gy + 8 + v * 9) for v in range(int(24 * ez((t - s4(6.9)) / 1.2)))]); pas > .01 and len(q) > 2 and (I.line_(o, q, F((.10, .35, .55)), 12, .5 * pas), I.line_(o, q, GOLD, 6, pas))
-                bad > .01 and (I.glow(o, gx, gy, 90, CORAL, .85 * bad), I.ring(o, gx, gy, 46, 30, CORAL, bad, 6))
+                ra_gap(o, gx, gy, w / 607, k, 1 - ez((t - SHUT) / .5) * (t < B1 - .2), t, win(t, s4(6.9), SHUT, .4, .3)); see = win(t, s4(5.0), SHUT, .4, .4) * A; see > .01 and I.ring(o, gx, gy + 6, 62, 34, GOLD, see, 5)
+                bad > .01 and I.ring(o, gx, gy + 6, 62, 34, F((.62, .80, 1.)), bad, 6)
             elif g in FACE: face(o, g, LX, 585, 430, k)
-            else: top_view(o, "arch", LX, 585, 410, k); top_view(o, g, LX, 585, 410, k * ez((t - u - .9) / .6))
-        for n, u, v in NM: ink(o, n, LX, 895, win(t, u, v, .4, .4) * (1 - A), CREAM, .92)
+            else: top_view(o, "arch", LX, 570, 400, k); top_view(o, g, LX, 570, 400, k * ez((t - u - .9) / .6))
+        for n, u, v in NM: ink(o, n, LX, 922 if n in ("n1", "n2") else 895, win(t, u, v, .4, .4) * (1 - A), CREAM, .92)
         for n, u, v in GL: ink(o, n, LX, LY - 25 * (n[:2] == "s_"), win(t, u, v, .2, .22) * (1 - A), GOLD)
         for n, u, v in ALL: ink(o, n, LX - 20, LY, win(t, u, v, .3, .4), GOLD)
         ink(o, "qm", 610, LY, win(t, s6(13.5), T7, .3, .4), CREAM, .62)
-        ink(o, "sharp", LX, 90, win(t, s10(13.9), T11, .4, .4), CREAM)
+        ink(o, "sharp", LX, 395, win(t, s10(13.9), T11, .4, .4), CREAM)
         ink(o, "gap", 1530, 330, win(t, s4(5.5), SHUT, .4, .4) * A, CREAM); k = win(t, BAD, B1, .3, .4) * A
-        for i in range(4): ink(o, "l_ra", 1640 - 120 * i, 330, k * ez((t - BAD - .25 - .42 * i) / .2), CORAL, .75)
+        for i in range(4): ink(o, "l_ra", 1690 - 120 * i, 330, k * ez((t - BAD - .25 - .42 * i) / .2), CORAL, .75)
         ink(o, "wrong", 1460, 600, win(t, s4(16.2), B1, .3, .4) * A, CORAL)
     # ---- 5. by the pool: al-Husary, and the four steps small in front of him
     RA = lambda q, x: q + x - .10; RD = lambda q, x: q + x - .30; VX, VY = 640, 335; SB = [(1090, 600), (850, 668), (610, 736), (370, 804)]
@@ -145,8 +150,8 @@ def setup(E):
         for i, (x, y) in enumerate(SB):
             hot = max([win(t, R_(q, a), R_(q, b), .10, .6) for q in passes for l, a, b in ev if l in FAM[i]] + [0.]); hot > .01 and (basin12(o, x, y, 128, 2, hot), I.glow(o, x, y, 150, GOLD, .55 * hot))
             mine = [(l, max(ez((t - R_(q, a)) / .15) * (1 - (len(passes) > 1 and q == passes[0]) * ez((t - passes[-1] + .8) / .4)) for q in passes), max(win(t, R_(q, a), R_(q, b), .10, .6) for q in passes)) for l, a, b in ev if l in FAM[i]]
-            for m, (l, on, h_) in enumerate(mine): ink(o, "l_" + l, x + (len(mine) - 1) * 36 - 72 * m, y - 108, on, mix3(CREAM, GOLD, h_), .40 + .05 * h_)
-        if two: ink(o, "how", 370, 925, win(t, s13(3.0), r4 - .2, .4, .4), CREAM); ink(o, "arb", 370, 925, win(t, RD(r4, 5.6), TQ2, .4, .4), GOLD)
+            for m, (l, on, h_) in enumerate(mine): ink(o, "l_" + l, x + (len(mine) - 1) * 41 - 82 * m, y - 108, on, mix3(CREAM, GOLD, h_), .40 + .05 * h_)
+        if two: ink(o, "how", 690, 930, win(t, s13(3.0), r4 - .2, .4, .4), CREAM); ink(o, "arb", 690, 930, win(t, RD(r4, 5.6), TQ2, .4, .4), GOLD)
     # ---- 6. the key: three places, three things that change
     KX = dict(taa=1330, daal=870, tah=410); COL = [("taa", "tha", "seen"), ("daal", "thal", "zay"), ("tah", "zah", "sad")]; CX_ = (1330, 870, 410); KY = (500, 680, 860); TC = [s12(9.25), s12(16.85), s12(23.9)]; TH = [s12(11.6), s12(19.5), s12(26.5)]
     SAYL = dict(taa=9.3, tha=9.78, seen=10.44, daal=16.98, thal=17.46, zay=18.20, tah=24.02, zah=24.56, sad=25.24)
@@ -165,10 +170,10 @@ def setup(E):
                 if t > end: sp = win(t, s12(33.0), s12(35.9), .3, .4) if l == "sad" else win(t, s12(36.0) + .5 * (l == "zah"), T20, .3, .4) if l in ("tah", "zah") else 0.
                 if l in ("seen", "zay"): z = Z["k_" + l]; sp = max(sp, win(t, z[0] - .15, z[3] + .1, .15, .3))
                 u = max(g, sp); (u > .01) and I.glow(o, x, KY[j], 120, GOLD, .30 * u); ink(o, "l_" + l, x, KY[j], b * (.45 + .55 * max(done * .75, u)), mix3(CREAM, GOLD, done), .80 + .10 * u)
-        # one letter, two columns: a fine thread from its second sign to it
-        for l, a, b, i in (("sad", s12(33.9), s12(35.7), 0), ("tah", s12(37.7), TQ1, 1), ("zah", s12(37.9), TQ1, 1)):
-            k = win(t, a, b, .4, .4)
-            if k > .01: j = {"sad": 2, "tah": 0, "zah": 1}[l]; x0, x1 = CX_[i], CX_[2] + 110; yy = KY[j]; m = 8 if i else 6; q = O.curve(np.array([(x0 - 112, 225), (x0 - 215, 330), (x0 - 225, yy - 95), (x1 + 30 + 0 * m, yy - 78), (x1 - 40, yy - 40)], float), n=20); n = max(3, int(len(q) * ez((t - a) / 1.))); I.line_(o, q[:n], GOLD if i else F((.95, .92, .80)), 5, .75 * k)
+        # one letter, two signs: a small copy of the second one comes down beside it and stays
+        for l, a, i in (("sad", s12(33.9), 0), ("tah", s12(37.7), 1), ("zah", s12(37.9), 1)):
+            u = ez((t - a) / 1.1); j = {"sad": 2, "tah": 0, "zah": 1}[l]
+            if u > .005: x = CX_[i] + (CX_[2] + 165 - CX_[i]) * u; y = 200 + (KY[j] - 200) * u; q = 95 + (50 - 95) * u; e = min(1., 5 * u); P.folds_top(o, x, y, q, folds_at_rest((.15, 1.)[i], t, (0., 1.)[i] * (.4 + .6 * trem)), t, e); I.ring(o, x, y, q + 2, q + 2, GOLD, .9 * e, 4)
     # ---- 7. the ground: two questions
     Q = {k: L.steps[k] for k in ("q1", "q2")}; TW = 520; TH_ = TW * 229 / 853; AN = {st: [(960 + (1 - i) * 560, 795, TW / 2, TH_ / 2) for i in range(3)] for st in ("q1", "q2")}; EN = dict(q1=T13 + .1, q2=T16 + .1); L.QUIZ_IN = (.07, .13, .07, .13)
     for st in AN: [lab(st + o["id"], SAW(o["text"]), 120) for o in Q[st]["options"]]
@@ -181,31 +186,32 @@ def setup(E):
                 k = win(t, n0[st] - .1 + .2 * i, EN[st], .6, .45)
                 if k < .01: continue
                 hot = ez((t - b) / .5); dy = 30 * (1 - k); tablet(o, x, y + dy, TW, 0, k); hot > .004 and tablet(o, x, y + dy, TW, 1 if i == ri else 2, k * hot); hot > 0 and i == ri and I.glow(o, x, y, 300, GOLD, .12 * hot * k)
-                s = min([1.] + [74 / ink_(st + c)[2] for c in "abc"] + [380 / ink_(st + c)[3] for c in "abc"]); ink(o, st + "abc"[i], x, y + dy, k * (1 - .5 * hot * (i != ri)), CREAM, s)
+                s = min([1.] + [78 / ink_(st + c)[2] for c in "abc"] + [400 / ink_(st + c)[3] for c in "abc"]); ink(o, st + "abc"[i], x, y + dy, k * (1 - .5 * hot * (i != ri)), CREAM, s)
         x0 = n0["q1x"]; k = win(t, n0["q1"] + .6, EN["q1"], .5); k > .01 and (ink(o, "zayt", 960, 520, k, CREAM), ink(o, "zayt1", 960, 520, k * ez((t - x0 + .1) / .4), GOLD, like="zayt"))
         k = win(t, n0["q2"] + .3, EN["q2"], .5, .45)
         if k > .01: x1 = n0["q2x"]; u = ez((t - x1 + .1) / .5); top_view(o, "none", 960, 530, 400, k * (1 - u)); face(o, "lith", 960, 530, 380, k * u)
     # ---- 8. the mirror
-    MR = [("lith", "a_tha", "s_tha", "see", 1360, s16(1.85), s16(7.05)), ("asal", "a_seen", "s_seen", "nosee", 520, s16(8.3), s16(10.95))]
+    MR = [("lith", "a_tha", "s_tha", "see", 1290, s16(1.85), s16(7.05)), ("asal", "a_seen", "s_seen", "nosee", 440, s16(8.3), s16(10.95))]
     def glass(o, t):
         hollow10(o); ink(o, "dawr", 960, 480, win(t, s16(.2), s16(1.6), .4, .3), GOLD)
         for g, l, s_, w_, x, a, b in MR:
             k = win(t, a, T20, .5, .4)
             if k < .01: continue
-            X_, Y_ = mirror12(o, x, 590, 470, k); u = ez((t - b) / .5); ink(o, "qm", X_, Y_, k * (1 - u), CREAM, .95); face(o, g, X_, Y_ + 4, 310, k * u); u > .01 and g == "lith" and I.glow(o, X_, Y_ - 2, 46, GOLD, .55 * u * k); ink(o, s_, x + 330, 300, k * ez((t - Z[l][0] + .35) / .3), GOLD, .85); ink(o, w_, x + 345, 505, k * u, CREAM)
+            X_, Y_ = mirror12(o, x, 590, 470, k); u = ez((t - b) / .5); ink(o, "qm", X_, Y_, k * (1 - u), CREAM, .95); face(o, g, X_, Y_ + 4, 310, k * u); u > .01 and g == "lith" and I.glow(o, X_, Y_ - 2, 46, GOLD, .55 * u * k); ink(o, s_, x + 340, 350, k * ez((t - Z[l][0] + .35) / .3), GOLD, .85); ink(o, w_, x + 345, 560, k * u, CREAM)
     # ---- 9. the valley: the beginning and the end
     GATE = (262, 742, 330); DUSK = F((.86, .97, 1.12))
     def land(o, t):
-        kept(o, "land", lambda c: (arrive12(c, (1., 960, 540)), np.multiply(c, DUSK, out=c))); stamp(o, piece("l9gate", UNIT[4][1], GATE[2]) * F((.60, .72, .74, 1)), GATE[0], GATE[1])
+        kept(o, "land", lambda c: (arrive12(c, (1., 960, 540)), np.multiply(c, DUSK, out=c)))
         if t < T3:
             up = ez((t - .9) / 1.6); x, y = TIP[0] + (HEART[0] - TIP[0]) * up, TIP[1] + (HEART[1] - TIP[1]) * up; k = min(1., t / .5) * (1 - ez((t - T0 - .1) / .3)); k > .01 and (lamp(o, x, y, 70 - 20 * up, k), I.glow(o, x, y, 190, GOLD, .5 * k)); u = t - T0; 0 < u < .9 and I.glow(o, *HEART, 200 + 260 * u, GOLD, .55 * (1 - u / .9)); doves(o, t, T0, T0 + 3.4); k = ez((t - s1(5.9)) / 1.); k > .01 and lamp(o, *TIP, 74 * (1 + .06 * math.sin(t * 2.4)), .8 * k)
         else:
             b_ = w20("بَارَكَ"); k = ez((t - s20t - .2) / 2.5); k > 0 and np.add(o, (o.mean(2, keepdims=True) * F((.50, .60, .12)) - o) * (.82 * k * (1 - .75 * ez((t - b_ + 2.) / 2.))), out=o)
             a = w20("وَنَلْتَقِي") - .5; z = w20("الْبَوَّابَةْ") + .35; e = ez((t - a) / (z - a)); q = O.curve(np.array([TIP, (430, 925), (330, 885), (268, 838)], float), n=20); v = e * (len(q) - 1); i = int(min(v, len(q) - 2)); x, y = q[i] + (q[i + 1] - q[i]) * (v - i); k = ez((t - b_ + 1.4) / .8)
+            gk = ez((t - b_ - .3) / 1.6); gk > .01 and stamp(o, piece("l9gate", UNIT[4][1], GATE[2]) * F((.56, .68, .70, 1)), GATE[0], GATE[1], gk)
             if k > .01: n = i + 2; e > .01 and I.line_(o, q[:n], GOLD, 7, .35 * k); lamp(o, x, y, 66 * (1 + .06 * math.sin(t * 2.4)), k); g = ez((t - z + .3) / .6); I.glow(o, GATE[0], GATE[1] + 20, 230, GOLD, .55 * g)
     s20t = n0["s20"] + 3.4
     bz = lambda i: BASIN[i]
-    IN = dict(land=(land, 4., *TIP), st1=(stairs, 2.6, 1610, 500), side0=(side, 3., *px_(AT12["noon"][:2])), stone=(soil, 4., 960, 1000), soil=(soil, 2.4, 960, 560), pool=(pool, 3., 300, 960), key=(key, 2.4, 870, 560), glass=(glass, 2.4, 960, 560), last=(stairs, 3., 200, 930))
+    IN = dict(land=(land, 4., *TIP), st1=(stairs, 2.8, 1530, 520), side0=(side, 3., *px_(AT12["noon"][:2])), stone=(soil, 4., 960, 1000), soil=(soil, 2.4, 960, 560), pool=(pool, 3., 300, 960), key=(key, 2.4, 870, 560), glass=(glass, 2.4, 960, 560), last=(stairs, 3., 200, 930))
     for i in range(1, 4): IN[f"st{i + 1}"] = (stairs, 2.8, *BASIN[i])
     for i in range(4): IN[f"b{i + 1}"] = (stairs, 3.4, *BASIN[i]); IN[f"m{i + 1}"] = (side, 3., *px_(AT12[("noon", "nit", "lith", "asal")[i]][:2]))
     TRIP = [(T2, "land", "st1", land), (T3, "b1", "m1", stairs), (T5, "m1", "st2", side), (T6, "b2", "m2", stairs), (T7, "m2", "st3", side), (T8, "b3", "m3", stairs), (T9, "m3", "st4", side), (T10, "b4", "m4", stairs), (T11, "m4", "pool", side), (T12, "pool", "key", pool), (TQ1, "key", "soil", key), (T13, "stone", "pool", soil), (TQ2, "pool", "soil", pool), (T16, "stone", "glass", soil), (T20, "glass", "land", glass)]
@@ -234,7 +240,7 @@ def setup(E):
     def thread(fg, x, y, w, k): L.probe("time thread", box=(x - w - 9, y - 9, x + w + 9, y + 9)); c = tuple(float(v) * k for v in GOLD) + (k,); cv2.line(fg, (int((x - w) * 8), y * 8), (int((x + w) * 8), y * 8), c, 6, cv2.LINE_AA, 3); [cv2.circle(fg, (int(x + d * w), y), 9, c, -1, cv2.LINE_AA) for d in (-1, 1)]
     def over(fg, t):
         ink(fg, "five", 1240, 500, win(t, s1(9.3), T2 + .1, .5, .4), CREAM); ink(fg, "eleven", 680, 500, win(t, s1(10.85), T2 + .1, .5, .4), CREAM)
-        for g, l, s_, w_, x, a, b in MR: a_ = Z[l][3] + .4; k = win(t, a_, b - .1, .3, .2); w = 110 * (1 - cl((t - a_ - .1) / (b - a_ - .3))); k > .01 and w > 2 and thread(fg, x + 345, 505, w, k)
+        for g, l, s_, w_, x, a, b in MR: a_ = Z[l][3] + .4; k = win(t, a_, b - .1, .3, .2); w = 110 * (1 - cl((t - a_ - .1) / (b - a_ - .3))); k > .01 and w > 2 and thread(fg, x + 345, 560, w, k)
         for st in AN: a, b = L.quizzes[st]; k = ez((t - a + .5) / .5) * (1 - ez((t - b) / .3)); w = 430 * (1 - cl((t - a) / (b - a))); k > .01 and w > 2 and thread(fg, 960, 345, w, k)
     L.over.append(over); [L.answers(st, AN[st]) for st in AN]
     # ---- 12. the sounds of things, softly; every place its own surroundings
