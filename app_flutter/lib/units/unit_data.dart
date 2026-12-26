@@ -72,7 +72,7 @@ List<Unit> _ownUnits(int data) => [
       u,
 ];
 
-/// Units already in an earlier course (two Angular courses had them).
+/// Units not repeated in the map (they were also in the first course).
 const _repeatedUnits = {2: 'pronunciation-practice'};
 
 /// Unit ids of the old course [data] in the order before the map, for
@@ -103,8 +103,11 @@ List<Unit> _merge(Course course) {
     if (data == 0)
       const Unit(id: introUnit, title: 'مقدمة الدورة', type: UnitType.video),
     for (final t in course.topics) _bookUnits['book-$t']!,
-    for (final u in _ownUnits(data))
-      if (_repeatedUnits[data] != u.id) u,
+    // The first course has only the introduction, the lessons of the book and
+    // the test: its three old Angular units are out (owner, 2026-12-26).
+    if (data != 0)
+      for (final u in _ownUnits(data))
+        if (_repeatedUnits[data] != u.id) u,
     if (tests.isEmpty)
       Unit(
         id: '$bookTestUnitPrefix$data',

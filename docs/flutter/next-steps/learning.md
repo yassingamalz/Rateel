@@ -49,4 +49,6 @@ Prototype and captures: `docs/flutter/proposals/course-map/`. «لام التع�
       `tools/content/video_crop.json` (without a value it is zoomed very little, 2.5%).
 - [ ] Owner's round on the phone; critic on the new map (ask first).
 - Review links: `?coursesDone=0,15` (course keys), `?short=1` (short path without its videos).
-- [ ] Six open questions on the page (`answers/r5`), listed in `BACKLOG.md`.
+- [x] Round 5 answered (`answers/r5`): book order for the next videos; skipped lessons after 60 as built; old units of course 0 out;
+      certificates keep the filled emblems; critic after the phone notes.
+- [ ] Round 6 (`answers/r6`): video for the store (two examples shown), final test of course 0.

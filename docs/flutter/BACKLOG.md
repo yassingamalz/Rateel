@@ -428,14 +428,12 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] The video lessons (07) of each book topic, when the videos are hosted: add `book-video-<topic>` first in each unit.
 - [ ] Course 0 «أساسيات التجويد» keeps its 4 Angular units (mock content) before the 5 book units: the owner decides whether they go.
 - [ ] Courses «لام التعريف» (data 12) has no book topic: stays «قريبًا».
-- [ ] **Learning map, open questions for the owner** (2026-12-26; asked on the learning page, `answers/r5`; captures in
-      `proposals/course-map/round5/`; the first option is the advice). Nothing changes until he answers:
-      1. `order`: next videos in the order of the book / first the 13 of the short path (24, 26–36, 38) / alternated.
-      2. `skipped`: skipped lessons after lesson 60 and needed for 61–66 (as built) / not blocking / after 66.
-      3. `oldunits`: the three old Angular units of course 0 (mock content): remove / optional / keep.
-      4. `video`: before the store, videos hosted by us (bring real costs of 2–3 services first) / YouTube with controls beside it.
-      5. `emblems`: the glowing line drawings also in the certificates and the first start / keep the filled ones / leave.
-      6. `critic` on the new map: after his notes from the phone / now / no.
-- [ ] Owner's round on the phone with APK 1.0.909 (map, cards, selector, lessons 1–6).
+- [x] Learning map, answers of the owner (`answers/r5`, 2026-12-26): see `DECISIONS.md`.
+- [ ] **Learning map, open** (`answers/r6`): 1. video for the store, hosted by us or YouTube with the controls beside it (examples in
+      `proposals/course-map/round6/`); 2. final test of course 0: the old Angular test asks qalqala, ikhfa, idgham, madd, which lessons
+      1–5 do not teach; proposed: a test from the bank questions of U0.L1–L5.
+- [ ] Critic on the new map: yes, after the owner's notes from the phone.
+- [ ] JSON files of the three old units of course 0 are still in the assets (not shown): remove them when the Angular data goes.
+- [ ] Owner's round on the phone with APK 1.0.910 (map, cards, selector, lessons 1–6).
 - [ ] Teacher: confirm the three levels, the texts and the questions.
 - [ ] Branch `lessons`: apply `docs/patches/lessons-book-credit.patch` (`git am`) once the owner says yes to the push, then delete the patch. Until then the sheets there lack the line about the book, which is already on YouTube.

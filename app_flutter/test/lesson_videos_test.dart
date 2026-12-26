@@ -20,13 +20,11 @@ void main() {
 
   test('the first course starts with the introduction and the new lessons', () {
     final ids = [for (final u in unitsOf(0)) u.id];
-    expect(ids.take(6), [
+    expect(ids, [
       introUnit,
       for (var k = 1; k <= 5; k++) 'book-U0.L$k',
+      'assessment-fundamentals',
     ]);
-    expect(ids, isNot(contains('intro-tajweed')));
-    expect(ids, contains('quran-recitation-basics'));
-    expect(ids.last, 'assessment-fundamentals');
     expect(lessonsOf(introUnit).single.sections, [0]);
     for (var k = 1; k <= 5; k++) {
       expect(_types('book-U0.L$k'), full);
@@ -67,7 +65,25 @@ void main() {
     });
     final st = unitsProgressOf(0);
     expect(unitsOf(0)[st.current].id, introUnit);
-    expect(unitShareFromLessons('quran-recitation-basics'), 1);
+    // Inside one of the old units taken out: on to the test.
+    ProgressStore.restore({
+      'units': {
+        '0': {
+          'current': 7,
+          'progress': <double>[],
+          'ids': [
+            introUnit,
+            for (var k = 1; k <= 5; k++) 'book-U0.L$k',
+            'quran-recitation-basics',
+            'pronunciation-practice',
+            'tajweed-rules-overview',
+            'assessment-fundamentals',
+          ],
+        },
+      },
+    });
+    final after = unitsProgressOf(0);
+    expect(unitsOf(0)[after.current].id, 'assessment-fundamentals');
     // A course that was complete stays complete.
     ProgressStore.restore({
       'units': {
