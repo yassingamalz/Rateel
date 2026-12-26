@@ -91,4 +91,4 @@ suggestion, owner to confirm); 29 / 30 / 31 / 13 keep their reference values (LT
 | Count bubbles | unchanged (amber) | 🟡 |
 
 ## Safe middle band (owner, 2026-12-26, whole app and all videos)
-Phones are longer than 16:9: a picture or video that fills the screen is cut above and below. In every full-screen 16:9 picture, scene or video nothing important (words, vowel signs, buttons, letters, faces, organs) stands in the upper or lower 12 % (1920x1080: only y 130-950 is safe). Native screens: check them also at 20:9 and 21:9.
+Phones are longer than 16:9: a picture or video that fills the screen is cut above and below. In every full-screen 16:9 picture, scene or video nothing important (words, vowel signs, buttons, letters, faces, organs) stands in the upper or lower 12 % (1920x1080: only y 130-950 is safe). Native screens: check them also at 20:9 and 21:9. A preference, not a limit: if it costs much room or a better picture, the picture wins (owner, same day).

@@ -1,4 +1,4 @@
-# U2.L3 «مَخَارِجُ الْحَلْقِ» (N. 11): story and mouth (first proposal 2026-12-26, waits for the owner)
+# U2.L3 «مَخَارِجُ الْحَلْقِ» (N. 11): story and mouth (approved 2026-12-26; whole video made the same day)
 Source: the book, chapter 6 pp. 97-100 (the pages themselves were looked at, not only the transcription); chapter 7 pp. 131-132. Voice: `mkscript.py` -> `script.json`.
 
 **In one sentence:** the throat is one well with three floors, and on every floor live two letters.
@@ -49,3 +49,12 @@ Source: the book, chapter 6 pp. 97-100 (the pages themselves were looked at, not
 - NOT taken: «أقصى اللسان» instead of «جَذْر اللسان»: the book (p. 100) writes جَذْر, with fatha.
 
 Questions for the owner, round r1: https://claude.ai/artifact/LK3z5NXgjBPhpgvAQ79tqW (slug 9c62dc84-1d02-4ce8-a071-4b4fd7019be9, answers in `answers/r1`; source `questions/questions.json`).
+
+## The whole video (2026-12-26), 6:14
+- `lesson.py`; voice: `voce.py` puts the letters of the approved test in place of the short ones and gives time to travel and to try; `voce.json`, `align.json`.
+- Passages: the folds in the arch of the well become the large folds beside the head (ء ه); the well itself becomes the small one beside the head (ع ح, غ خ). Lamps are seen only AFTER the reason was told, when one passes that floor again.
+- For ء and ه the folds are drawn large (the test's size) in place of the small well: they are the subject there; on the other floors the small well comes back, with the folds seen at its bottom.
+- 87:5 is heard twice: first with the six letters grey (time to look for the missing one), then every letter lights at its second; the خ stays grey and lights in the next sentence.
+- al-Husary, seconds of the file (spectrogram): 87:5 ع 1.04, ه 1.68, غ 2.62, ء 4.66, ح 5.72; 79:29 غ .56-1.02, خ 4.36-4.64.
+- Closing: the sunrise goes to one quiet green, or the dark round the words looks dirty on the pink sky.
+- Middle band y 130-950 kept (tools/safe.py) by moving words, no scene made smaller.

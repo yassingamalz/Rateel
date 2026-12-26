@@ -2,6 +2,100 @@
  "title": "Lezione 11: le tue scelte",
  "rounds": [
   {
+   "id": "r2",
+   "name": "Il video intero",
+   "intro": "Il video intero te l'ho mandato in chat. Guardalo con l'audio, poi tocca le risposte. Il mio consiglio è già indicato.",
+   "q": [
+    {
+     "id": "tutto",
+     "t": "Il video nel complesso va bene?",
+     "p": [
+      [
+       "story/v2-due-lettere.jpg",
+       "Il pozzo piccolo accanto alla testa: il piano di cui si parla è acceso"
+      ]
+     ],
+     "c": "Dura 6 minuti e 14 secondi. La storia è quella che hai approvato: si scende nel pozzo e si risale un piano alla volta.",
+     "w": "Con il tuo sì passo alle tre copertine e ai testi per YouTube.",
+     "o": [
+      "Sì, va bene così",
+      "Va bene, ma cambia qualcosa (scrivo cosa)",
+      "No, rivediamo una parte (scrivo quale)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "corde",
+     "t": "Per ء e هـ le corde vocali sono grandi: ti piace?",
+     "p": [
+      [
+       "story/v1-corde.jpg",
+       "Qui l'argomento sono proprio le corde: chiuse, aperte, aperte poco"
+      ]
+     ],
+     "c": "Nel disegno che avevi visto, al loro posto c'era il pozzo piccolo. Le ho ingrandite perché su un telefono si vedevano poco. Il pozzo piccolo torna subito dopo, con ع e ح.",
+     "w": "È l'unica cosa cambiata rispetto alle immagini approvate.",
+     "o": [
+      "Sì, grandi così",
+      "No, rimetti il pozzo piccolo"
+     ],
+     "r": 0
+    },
+    {
+     "id": "versetto",
+     "t": "Al-Husary si sente due volte: va bene?",
+     "p": [
+      [
+       "story/v3-versetto.jpg",
+       "La seconda volta ogni lettera si accende quando la dice; la خ resta spenta"
+      ]
+     ],
+     "c": "La prima volta chi guarda cerca da solo la lettera che manca. La seconda volta le lettere si accendono una per una.",
+     "w": "Così la domanda ha un vero tempo per pensare. Costa 9 secondi in più.",
+     "o": [
+      "Sì, due volte",
+      "Basta una volta"
+     ],
+     "r": 0
+    },
+    {
+     "id": "prova",
+     "t": "La prova finale: il tempo basta?",
+     "p": [
+      [
+       "story/v4-tocca-a-te.jpg",
+       "A ogni piano: la lettera, il filo del tempo, poi la voce"
+      ]
+     ],
+     "c": "A ogni piano ci sono circa 3 secondi per dire أَهْ، أَحْ، أَخْ, poi si sente la voce.",
+     "w": "Provalo ad alta voce mentre guardi: è il modo migliore per giudicare.",
+     "o": [
+      "Sì, basta",
+      "Serve più tempo",
+      "È troppo lungo"
+     ],
+     "r": 0
+    },
+    {
+     "id": "maestro",
+     "t": "La fai vedere a un insegnante di Tajweed prima dell'uscita?",
+     "p": [
+      [
+       "story/tavola-bocca.jpg",
+       "Le posizioni della bocca e della gola"
+      ]
+     ],
+     "c": "Le posizioni seguono il libro (pagine 98-100) e i miei controlli. Una persona esperta però non le ha ancora guardate. Una differenza la so già: nel libro ح e خ sono disegnate un poco più in alto che da noi.",
+     "w": "Dopo l'uscita correggere è difficile: YouTube non permette di cambiare un video già pubblicato.",
+     "o": [
+      "Sì, aspettiamo il suo parere",
+      "No, va bene così"
+     ],
+     "r": 0
+    }
+   ]
+  },
+  {
    "id": "r1",
    "name": "Storia, luogo e movimento",
    "intro": "Prima di fare il video intero. I due filmati (l'ingresso con la discesa, e la prova della bocca) te li ho mandati in chat. Il mio consiglio è già indicato.",
