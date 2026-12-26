@@ -331,3 +331,4 @@ Today's phones are longer than 16:9. When YouTube is widened to the whole screen
 - `folds_top` cannot be drawn wholly outside the picture: skip it.
 - `inkoff` gives the FULL height and width of the ink in pixels of the film, not half.
 - A pink or bright sky under the dark of the closing turns brown: bring the place to one colour first (`land` in U2.L3).
+- **Cover of U2.L3**: at the first try the painter makes the object thin and tall under a high frame. Say how much of the island it fills («its wall as wide as 80% of the island», «low frame») and that a path stops outside the rim.

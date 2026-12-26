@@ -60,3 +60,8 @@ Questions for the owner, round r1: https://claude.ai/artifact/LK3z5NXgjBPhpgvAQ7
 - Middle band y 130-950 kept (tools/safe.py) by moving words, no scene made smaller.
 
 Finished file: 9348 frames of 9348; the picture moves within 2 frames of every letter; no rustle; loudness -17.1 LUFS; the largest changes are the folds opening at ء and the tongue at غ خ (3-4 frames each), as in the test. Questions round r2 on the same page.
+
+Whole video confirmed by the owner on 2026-12-26 («Confermato»; nothing was saved on the page in r2).
+
+## Cover
+Three scenes (`cover-src/`, `cover-scenes.py`): A well with a full bucket · B tower of three floors with the six letters (real font, deepest place at the bottom) · C the well from above with three ledges. Advised: A, the clearest at 246 px. Choice in round r3.

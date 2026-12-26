@@ -2,6 +2,62 @@
  "title": "Lezione 11: le tue scelte",
  "rounds": [
   {
+   "id": "r3",
+   "name": "Copertina e uscita",
+   "intro": "Il video è confermato. Scegli la copertina e il giorno, poi lo carico su Drive e su YouTube come privato. Il mio consiglio è già indicato.",
+   "q": [
+    {
+     "id": "cover",
+     "t": "Quale copertina?",
+     "p": [
+      [
+       "cover-a.jpg",
+       "A: il pozzo con il secchio pieno"
+      ],
+      [
+       "cover-b.jpg",
+       "B: la torre a tre piani con le sei lettere"
+      ],
+      [
+       "cover-c.jpg",
+       "C: il pozzo visto dall'alto, con i tre piani e le lampade"
+      ]
+     ],
+     "c": "Le parole sono le stesse in tutte: «Quale lettera è la più profonda? · I luoghi della gola».",
+     "w": "Consiglio la A: è la più chiara anche piccola, sul telefono. La C racconta meglio i tre piani, ma in piccolo è più scura. La B mostra le lettere, ma sembra una torre e non un pozzo.",
+     "o": [
+      "A: il pozzo con il secchio",
+      "B: la torre con le lettere",
+      "C: il pozzo dall'alto"
+     ],
+     "r": 0
+    },
+    {
+     "id": "testi",
+     "t": "Il titolo su YouTube va bene?",
+     "c": "«الدرس 11: مخارج الحلق: من أين تخرج الهمزة والهاء والعين؟ | رَتِّلْ». Vuol dire: «Lezione 11: i luoghi della gola: da dove escono la hamza, la ha e la ayn?». Sotto ci sono la descrizione con 13 capitoli, i crediti e il primo commento.",
+     "w": "Contiene le parole che la gente cerca: مخارج الحلق.",
+     "o": [
+      "Sì, va bene",
+      "Cambia qualcosa (scrivo cosa)"
+     ],
+     "r": 0
+    },
+    {
+     "id": "uscita",
+     "t": "Quando esce?",
+     "c": "Resta privato e diventa pubblico da solo al giorno e all'ora che scegli.",
+     "w": "Le lezioni 9 e 10 escono lunedì 4 e giovedì 7 gennaio alle 17:00: si continua con lo stesso ritmo.",
+     "o": [
+      "Lunedì 11 gennaio 2027, ore 17:00",
+      "Solo privato: aspetto il parere di un insegnante",
+      "Un altro giorno (scrivo quale)"
+     ],
+     "r": 0
+    }
+   ]
+  },
+  {
    "id": "r2",
    "name": "Il video intero",
    "intro": "Il video intero te l'ho mandato in chat. Guardalo con l'audio, poi tocca le risposte. Il mio consiglio è già indicato.",
