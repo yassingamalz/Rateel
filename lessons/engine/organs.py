@@ -98,6 +98,18 @@ T_["kaf"] = [(16.6, -28), (28, -15.5), (22, -9.6), (13.6, -8.6), (18, -4.6), (24
 T_["sad"] = [(15.4, -27), (24, -15.4), (15, -9), (6.6, -6.4), (8.4, -.8), (12.6, 5.4), (20, 9.4), (30, 9.4), (43, 9.6), (54, 12), (62.6, 8), (67.4, -4), (68, -18), (65.4, -33), (60.2, -45.4), (50.4, -49.6), (34.4, -44.6), (17.6, -37)]
 GAP.update(kaf=0., sad=1.)
 POSES.update({k: dict(zip(_n, v)) for k, v in dict(kaf=(3.6, "kaf", 1., "open", "open", 10., .6, 0.), sad=(1.8, "sad", 1., "open", "open", 9., 0., 0.)).items()})
+# ---- added in U2.L3: the three places of the throat (book pp. 98-100, figures looked at). ء ه: only the folds work (together · a little apart), the tongue rests as in a short َ; ح beside ع: the same place (epiglottis, back wall), breath without voice;
+# غ خ: the back of the tongue comes near the end of the soft palate and does NOT shut the way (ق does); خ a little nearer to the mouth, as the book draws it
+T_["ghayn"] = [(16.6, -28), (28, -16.4), (22, -11.4), (13.6, -11), (18, -8), (24.6, -6.4), (33, -4.4), (42, -.4), (51.4, 5.4), (60.4, 11.2), (68.4, 10.2), (72.7, 1.2), (72.2, -10.6), (68, -25), (60.2, -44), (50.4, -49.6), (34.5, -46), (18, -38.6)]
+T_["khaa"] = [(16.6, -28), (28, -16.4), (22, -11.2), (13.6, -10.8), (18, -7.6), (24.6, -5.8), (33, -3.4), (42, 1.2), (51, 7.4), (59.8, 12.4), (68, 11.4), (72.4, 2.2), (72, -10), (67.8, -25), (60.2, -44), (50.4, -49.6), (34.5, -46), (18, -38.6)]
+GAP.update(ghayn=1.2, khaa=1.6, haa=2.); MASS.update(ghayn=.95, khaa=.95, haa=.95)
+POSES.update({k: dict(zip(_n, v)) for k, v in dict(ghayn=(4., "ghayn", 1., "open", "open", 10., 1., 1.), khaa=(4., "khaa", 1., "open", "open", 10., 0., 0.), haa=(5., "ayn", 1., "open", "open", 10., 0., 0.)).items()})
+def folds_at(p, t, W):
+    """the folds when it is they who make the letter: W = [(from, to, how closed, voice)]: ء (1, 0) together and silent · ه (.55, 0) a little apart, only breath"""
+    for a, b, f, v in W:
+        k = ez((t - a + .06) / .08) * (1 - ez((t - b + .02) / .10))
+        if k > 0: p = dict(p, folds=p["folds"] * (1 - k) + f * k, voice=p["voice"] * (1 - k) + v * k)
+    return p
 # ---------------------------------------------------------------- positions as numbers
 def velum(v):
     """the soft palate: v 0 down .. 1 up: a flap that turns on the edge of the bone, thicker in the middle, and the uvula at its end"""
