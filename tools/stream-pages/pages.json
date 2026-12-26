@@ -860,52 +860,57 @@
  "learning": {
   "title": "Rateel percorso di apprendimento",
   "h1": "percorso di apprendimento",
-  "doc": "answers/r3",
+  "doc": "answers/r4",
   "md": "docs/flutter/next-steps/learning.md",
   "intro": [
-   "<b>Mappa con i livelli, unità più corte e video a tutto schermo.</b> Le immagini sono una prova fatta con le card dell'app e con fotogrammi veri delle tue lezioni: nell'app non è ancora cambiato niente."
+   "<b>La mappa nuova è nell'app, con l'oasi e i medaglioni dei livelli.</b> È unita al ramo principale. Provala con l'APK 1.0.908, che hai in chat. Qui resta una scelta sola: i disegni sulle schede dei corsi."
   ],
   "stats": [
    [
     "3",
-    "livelli: principiante, intermedio, avanzato"
+    "livelli lungo il percorso"
    ],
    [
     "17",
-    "unità corte, da 1 a 6 lezioni"
+    "corsi, da 1 a 6 lezioni"
    ],
    [
-    "1–66",
-    "ordine del libro (deciso)"
+    "1.0.908",
+    "APK da provare"
    ],
    [
-    "100%",
-    "dello schermo riempito dal video"
+    "1",
+    "scelta da fare"
    ]
   ],
   "tasks": [
    [
-    "1. Collegare i video",
+    "1. Fatto",
     [
      [
       "d",
-      "Video vecchi tolti, intro e lezioni 1–5 all'inizio",
+      "Mappa con due percorsi e livelli",
       ""
      ],
      [
       "d",
-      "Capitoli veri, lettura facoltativa",
+      "Sfondo oasi e medaglioni",
+      "fatti con Codex"
+     ],
+     [
+      "d",
+      "Selettore dei livelli sistemato",
       ""
      ],
      [
       "d",
-      "Le lezioni programmate si accendono da sole",
+      "Video a schermo pieno",
       ""
      ],
      [
       "d",
-      "APK di prova 1.0.906",
-      "mandato in chat"
+      "Pull request 121 unita",
+      ""
      ]
     ]
    ],
@@ -914,8 +919,8 @@
     [
      [
       "w",
-      "Provi le lezioni 1–6 sul telefono",
-      ""
+      "Provi l'APK 1.0.908",
+      "mappa, selettore, lezioni 1–6"
      ],
      [
       "w",
@@ -925,56 +930,36 @@
     ]
    ],
    [
-    "3. Mappa dei percorsi",
+    "3. Schede dei corsi",
     [
      [
-      "d",
-      "Ordine del libro per il percorso completo",
-      "deciso"
-     ],
-     [
-      "d",
-      "Due percorsi che si incontrano",
-      "l'idea va bene"
-     ],
-     [
       "w",
-      "Livelli e unità",
-      "domande 1, 2 e 3"
+      "Scegli lo stile dei disegni",
+      "la domanda qui sotto"
      ],
      [
       "y",
-      "La costruisco nell'app",
+      "Faccio con Codex i disegni che mancano",
       ""
-     ],
-     [
-      "l",
-      "Il percorso breve si apre",
-      "quando ha i suoi video"
      ]
     ]
    ],
    [
-    "4. Video",
+    "4. Più avanti",
     [
      [
-      "d",
-      "Il video deve riempire lo schermo",
-      "deciso"
+      "l",
+      "Il percorso breve si apre",
+      "quando ha i suoi video"
      ],
      [
       "w",
-      "Scene con scritte vicino al bordo",
-      "domanda 4"
-     ],
-     [
-      "y",
-      "Lo costruisco nell'app",
+      "L'insegnante conferma livelli, testi e domande",
       ""
      ],
      [
       "w",
-      "Revisione dell'insegnante su testi e domande",
+      "Prima dello store: lettore di YouTube o video nostri",
       ""
      ]
     ]
@@ -982,169 +967,47 @@
   ],
   "qs": [
    {
-    "id": "levels",
-    "sec": "La mappa",
-    "t": "I tre livelli vanno bene così?",
+    "id": "cards",
+    "sec": "Le schede dei corsi",
+    "t": "Quale stile per i disegni sulle schede?",
     "shots": [
      {
-      "src": "img/lv-1.jpg",
-      "cap": "Prima parte della mappa, da destra a sinistra. Tocca per ingrandire."
+      "src": "img/ic-now.jpg",
+      "cap": "Oggi: il disegno è grande, sbiadito e passa dietro al nome"
      },
      {
-      "src": "img/lv-2.jpg",
-      "cap": "Seconda parte, fino alla lezione 66"
+      "src": "img/ic-a.jpg",
+      "cap": "A. Icone d'oro intere e a colori pieni, accanto al nome"
      },
      {
-      "src": "img/lv-mid.jpg",
-      "cap": "Sul telefono: i due percorsi si uniscono e si entra nell'intermedio"
+      "src": "img/ic-a-light.jpg",
+      "cap": "A, tema chiaro"
      },
      {
-      "src": "img/lv-adv.jpg",
-      "cap": "L'ingresso nell'avanzato, ancora chiuso"
+      "src": "img/ic-b.jpg",
+      "cap": "B. Un medaglione a stella per ogni corso"
      },
      {
-      "src": "img/lv-fork.jpg",
-      "cap": "L'inizio, con il bivio"
-     },
-     {
-      "src": "img/lv-light.jpg",
-      "cap": "Tema chiaro"
+      "src": "img/ic-b-light.jpg",
+      "cap": "B, tema chiaro"
      }
     ],
-    "cosa": "Principiante: lezioni 1–26 (basi, lettere, makharij, sifat). Intermedio: 27–46 (nun e mim sakina, tutti i madd). Avanzato: 47–66 (casi speciali di Hafs, waqf, hamza, rasm, memorizzazione). In alto si vede sempre in che livello sei, e toccando un livello la mappa ci arriva. Fra un livello e l'altro c'è una porta.",
-    "perche": "Oggi ogni card aperta dice «مستوى مبتدئ», anche nel corso avanzato. Così invece si capisce che si sta salendo. Chi fa il breve arriva a metà dell'intermedio.",
+    "cosa": "Con A le icone che hai già diventano nitide e più piccole, così il nome resta libero. Rifaccio con Codex solo le 6 che oggi sono prese da altri corsi: lettere e suono, sifat con opposto, altre sifat, vocali e sukun, waqf, alif e hamza. Con B ogni corso ha un medaglione come quello dei livelli, quindi sono 17 disegni nuovi.",
+    "perche": "L'oasi è nitida e luminosa, mentre i disegni di oggi sembrano spenti. Con B però corsi e livelli si somigliano, e il cambio di livello si nota meno. Ho provato anche piccole scene di oasi dentro la scheda: finivano sotto i nomi, quindi le ho scartate.",
     "o": [
      [
-      "yes",
-      "Sì, così",
-      "Prima dell'uscita lo faccio confermare anche dall'insegnante",
+      "a",
+      "A. Icone d'oro intere",
+      "Le più leggere, e i livelli restano speciali",
       1
      ],
      [
-      "sifat",
-      "Sì, ma le sifat (15–26) passano nell'intermedio"
+      "b",
+      "B. Medaglioni a stella"
      ],
      [
-      "change",
-      "Diverso: lo scrivo nella nota"
-     ]
-    ]
-   },
-   {
-    "id": "units",
-    "t": "Dividiamo i corsi lunghi in unità più corte?",
-    "shots": [
-     {
-      "src": "img/lv-1.jpg",
-      "cap": "Makharij e sifat: da un corso di 18 lezioni a quattro unità",
-      "box": [
-       [
-        36,
-        11,
-        41,
-        36
-       ]
-      ]
-     }
-    ],
-    "cosa": "Makharij oggi è un corso solo con 18 lezioni: diventa lettere (6–8), makharij (9–14), sifat con opposto (15–20), altre sifat e ghunna (21–26). L'avanzato, 14 lezioni, diventa vocali e sukun (47–49), casi di Hafs (50–53), waqf (54–57), alif e hamza (58–60). I madd si raccolgono in tre unità.",
-    "perche": "Un'unità corta si finisce in pochi giorni, e ogni volta c'è un traguardo. I progressi già salvati restano. Servono 4 o 5 disegni nuovi per le card: te ne mostro prima 2 o 3 di prova.",
-    "o": [
-     [
-      "split",
-      "Sì, unità da 1 a 6 lezioni",
-      "",
-      1
-     ],
-     [
-      "keep",
-      "No, tieni i corsi di oggi"
-     ]
-    ]
-   },
-   {
-    "id": "base",
-    "t": "Le lezioni 1–5 valgono per tutti e due i percorsi?",
-    "shots": [
-     {
-      "src": "img/lv-fork.jpg",
-      "cap": "La scelta arriva qui, al bivio",
-      "box": [
-       [
-        57,
-        44,
-        13,
-        16
-       ]
-      ]
-     }
-    ],
-    "cosa": "Nel primo giro avevi scelto di decidere il percorso al primo avvio. Con la mappa la scelta può stare al bivio, dopo le basi: si tocca una strada o l'altra.",
-    "perche": "Le lezioni 1–5 hanno già il video. Il breve passa da 13 a 18 lezioni.",
-    "o": [
-     [
-      "common",
-      "Sì: basi per tutti, poi si sceglie al bivio",
-      "Niente domanda in più al primo avvio",
-      1
-     ],
-     [
-      "start",
-      "No: si sceglie al primo avvio, e il breve salta le basi"
-     ]
-    ]
-   },
-   {
-    "id": "video",
-    "sec": "Il video",
-    "t": "Video a tutto schermo: cosa facciamo con le scritte vicino al bordo?",
-    "shots": [
-     {
-      "src": "img/vf-now.jpg",
-      "cap": "Oggi: bande nere e pulsanti sempre sopra"
-     },
-     {
-      "src": "img/vf-fill.jpg",
-      "cap": "Nuovo: il video riempie tutto lo schermo"
-     },
-     {
-      "src": "img/vf-ctl.jpg",
-      "cap": "I pulsanti compaiono con un tocco e spariscono dopo 3 secondi"
-     },
-     {
-      "src": "img/vf-cut.jpg",
-      "cap": "Il caso difficile, lezione 3: il titolo in alto viene tagliato",
-      "box": [
-       [
-        14,
-        0,
-        54,
-        8
-       ]
-      ]
-     },
-     {
-      "src": "img/vf-whole.jpg",
-      "cap": "In quella scena l'app torna al video intero, poi riempie di nuovo"
-     }
-    ],
-    "cosa": "Il video si ingrandisce fino ai lati e perde una striscia sopra e una sotto, circa il 9% ciascuna. Ho guardato 75 immagini delle lezioni 2–6: quasi sempre lì c'è solo sfondo. In almeno 6 invece c'è una scritta, soprattutto nelle lezioni 3 e 5.",
-    "perche": "Nei video nuovi basta tenere le scritte lontane dal bordo, e resta tutto 16:9 per YouTube. Da sapere: YouTube non vuole che il suo lettore sia coperto, nemmeno in parte. Per la prova va bene; prima dello store decidiamo se tenerlo o ospitare noi i video nell'app.",
-    "o": [
-     [
-      "auto",
-      "Riempi sempre, e nelle scene con scritte al bordo torna intero da solo",
-      "Segno io i momenti, lezione per lezione",
-      1
-     ],
-     [
-      "always",
-      "Riempi sempre, anche se qualche scritta si taglia"
-     ],
-     [
-      "remake",
-      "Riempi sempre, e rifacciamo le scene con le scritte al bordo",
-      "Bisogna ricaricare i video su YouTube, con un link nuovo"
+      "now",
+      "Lascia come oggi, faccio solo le 6 che mancano"
      ]
     ]
    }
