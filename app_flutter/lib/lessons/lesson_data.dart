@@ -49,7 +49,7 @@ class LessonVideo {
     this.seconds,
     this.parts,
     this.publishAt, {
-    this.crop = 10,
+    this.crop = 2.5,
   });
 
   final String id;
