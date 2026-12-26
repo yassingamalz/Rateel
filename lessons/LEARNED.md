@@ -321,3 +321,6 @@ The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked:
 - **A sample for the voice**: some takes end with a burst of noise; a last word («نَعَمْ») after the letters keeps it away from them, and is cut off.
 - `run.py text` goes AFTER `art.py text`: both write the same file of sizes (KeyError 'j0').
 - A title under a floor must fade when the camera leaves, or the bucket passes over it.
+
+## The middle band (owner, 2026-12-26: rule for the whole app and every video)
+Today's phones are longer than 16:9. When YouTube is widened to the whole screen, a strip is cut above and below: 97 px of 1080 at 19.5:9, 108 at 20:9, 129 at 21:9. **Everything that must be read or seen stays between y 130 and y 950**: titles, vowel signs, letters, answers, the lips, tongue and folds; only sky, ground and walls go to the edges. The small emblem stands at y 132 (`tools/mark.sh`). `../tools/safe.py` measures every text of the lesson; look also at the frames cut to 21:9.

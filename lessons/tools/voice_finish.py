@@ -35,8 +35,8 @@ for s in D["steps"]:
                 if w[1] < b - .04 and w[2] > b + .05 and i: w[1] = b; W[i - 1][2] = min(W[i - 1][2], a); break
         if CLOSE and s["id"].split("-")[0] == CLOSE:
             cuts = []; e = np.sqrt(np.convolve(x ** 2, np.ones(1200) / 1200, "same"))
-            for w, d in (("اولا", .5), ("ثانيا", .9), ("ثالثا", .9), ("رابعا", .9), ("وتذكر", .9), ("بارك", 3.)):
-                if w in ("رابعا", "وتذكر") and w not in [bare(v[0]) for v in W]: continue   # the last point begins with one or the other
+            for w, d in (("اولا", .5), ("ثانيا", .9), ("ثالثا", .9), ("رابعا", .9), ("وتذكر", .9), ("ولتعرف", .9), ("بارك", 3.)):
+                if w in ("رابعا", "وتذكر", "ولتعرف") and w not in [bare(v[0]) for v in W]: continue   # the last point begins with one or the other
                 i = [j for j, v in enumerate(W) if bare(v[0]) == w][0]; a, b = max((p for p in PS if abs((p[0] + p[1]) / 2 - W[i][1]) < .9), key=lambda p: p[1] - p[0]); assert b - a >= .25, (w, a, b); c = int((a + b) / 2 * SR); W[i][1] = b; W[i - 1][2] = min(W[i - 1][2], a); cuts.append((c, d, i)); print("   breath before", w, "in the silence", a, b)
             m = min(((e[i:i + 4800].max(), i) for i in range(0, len(x) - 4800, 480)))[1]; room = x[m:m + 4800]; room = np.concatenate([room, room[::-1]]); out, p = [], 0
             for c, d, i in cuts:

@@ -89,3 +89,6 @@ suggestion, owner to confirm); 29 / 30 / 31 / 13 keep their reference values (LT
 | Rail active disc | radial #FEDE8C → #F6C962, rim #EDC241, gold glow 45 % | 🟡 |
 | Open menu selected row | fill #FBE7B5, rim #D9A441 + inner #FFF3D2 | 🟡 (no reference) |
 | Count bubbles | unchanged (amber) | 🟡 |
+
+## Safe middle band (owner, 2026-12-26, whole app and all videos)
+Phones are longer than 16:9: a picture or video that fills the screen is cut above and below. In every full-screen 16:9 picture, scene or video nothing important (words, vowel signs, buttons, letters, faces, organs) stands in the upper or lower 12 % (1920x1080: only y 130-950 is safe). Native screens: check them also at 20:9 and 21:9.

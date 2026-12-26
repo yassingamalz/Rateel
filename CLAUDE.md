@@ -35,6 +35,8 @@ natively in Flutter, one screen per branch.
   ChatGPT prompts, one copyable code block each, with the reference images to attach.
 - **One style for the whole app** (`docs/flutter/DESIGN-SYSTEM.md`): if a reference conflicts with a confirmed
   token, tell the owner and let them decide.
+- **Safe middle band, whole app and all videos** (owner, 2026-12-26): phones are longer than 16:9, a full-screen picture or video is cut above and
+  below. Nothing important in the upper or lower 12 % (1920x1080: words, letters, answers, faces, organs only in y 130-950).
 - Dark theme first, light/dark toggle always present; landscape; RTL Arabic.
 - Talk to the owner in **Italian**; write docs in English.
 
