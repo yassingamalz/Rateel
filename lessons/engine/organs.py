@@ -93,6 +93,11 @@ T_["waa"] = [(17, -28.4), (29, -15.6), (26.6, -9.4), (21.6, -7.4), (26, -3.8), (
 UL["ring"], LL["ring"] = UL["round"], [(x, y - (1.6 if i in (2, 3) else .8)) for i, (x, y) in enumerate(LL["round"])]; LAB["ring"] = (-40, 6, -44, -4)   # lips rounded and forward, the ring open
 GAP.update(yaa=4.8, waa=4.4); MASS.update(yaa=.94, waa=.93)
 POSES.update({k: dict(zip(_n, v)) for k, v in dict(yaa=(3.4, "yaa", 1., "spread", "spread", 12., 1., 1.), waa=(3.6, "waa", 1., "ring", "ring", -4., 1., 1.)).items()})
+# the other letters of 1:5 and 114:5. ك: the back of the tongue on the palate, in front of the place of ق (book p. 102); ت as د without voice; ص: the tip as in س, the back raised (heavy letter)
+T_["kaf"] = [(16.6, -28), (28, -15.5), (22, -9.6), (13.6, -8.6), (18, -4.6), (24.6, -1.6), (33, 3), (41, 10.4), (48.4, 17.4), (56.4, 19.6), (64, 14.6), (68.4, 4), (69, -9), (66, -25), (60.2, -44), (50.4, -49.6), (34.5, -46), (18, -38.6)]
+T_["sad"] = [(15.4, -27), (24, -15.4), (15, -9), (6.6, -6.4), (8.4, -.8), (12.6, 5.4), (20, 9.4), (30, 9.4), (43, 9.6), (54, 12), (62.6, 8), (67.4, -4), (68, -18), (65.4, -33), (60.2, -45.4), (50.4, -49.6), (34.4, -44.6), (17.6, -37)]
+GAP.update(kaf=0., sad=1.)
+POSES.update({k: dict(zip(_n, v)) for k, v in dict(kaf=(3.6, "kaf", 1., "open", "open", 10., .6, 0.), sad=(1.8, "sad", 1., "open", "open", 9., 0., 0.)).items()})
 # ---------------------------------------------------------------- positions as numbers
 def velum(v):
     """the soft palate: v 0 down .. 1 up: a flap that turns on the edge of the bone, thicker in the middle, and the uvula at its end"""

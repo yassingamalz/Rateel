@@ -298,3 +298,6 @@ The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked:
 - **Cover with the name of the unit** (owner's idea, 2026-12-25): `tools/cover.py scene out "l1" "l2" .80 big "name of the unit"` puts a small ivory line under the title. Ask the painter for a group that «fills 85% of the height»: with a wide low object the island comes out small.
 - **The place must already be there before the entrance ends** (U2.L2, 2026-12-25): `entry` hands over in the last half second, so `scene()` may return nothing only before `D - .7`. With `D` the film went black for half a second. `salti.py` finds it.
 - **A film draws slowly when a picture is drawn over the whole frame every time**: keep still backgrounds (`kept` in U2.L2 `scenes.py`) and work only on the rows that move: 2.4 s a frame became .25 s.
+- **After a new label, `run.py text` before any still**: the files are numbered, and an old numbering shows another word («ما هذا» in the place of «دورك», U2.L2).
+- **A camera that dives into plain water or grass shows an empty screen for a second**: aim at something that is there (leaves on the water, flowers in the grass) (U2.L2).
+- **Short vowels in a recitation**: between two consonants the mouth opens only a little (`fathas`), and every movement needs at least .15 s, or the tongue jumps (U2.L2).

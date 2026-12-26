@@ -38,10 +38,19 @@ Source: the book, chapter 6 pp. 94-96, 103-105, 120; chapter 5 pp. 86-91; chapte
 ## Difficult words explained by the voice
 أَقْصَى اللِّسَانِ · مِنْ جِنْسِهَا · مَخْرَجٌ مُحَقَّقٌ · مَخْرَجٌ مُقَدَّرٌ · ابن الجزري (who he is).
 
-## Places and pictures (2026-12-25, waiting for the owner's answers, round r1)
+## Places and pictures (2026-12-25, approved by the owner on 2026-12-26: «Procedi con i consigli», all the advised answers of round r1)
 - Painted with ChatGPT: `tools/u2l2bg.list` (sky, bank, hollow, arbour, basin), `tools/u2l2.list` (covered channel = roof and bed, stone, two lips, trays). First channel (one wall only) and first sky (no evening in it) were painted again: the way needs a roof, because the way of the voice has the palate over it.
 - `scenes.py`: `duct(o, t, shape)` draws the channel; `SHAPES` = alif, yaa, waa, yal, wawl; two shapes mix with `mixs`. The same water passes everywhere, so it runs faster where the way is narrow. Never closed.
 - `lesson.py` holds only the entrance, the name and the three shapes for now; `ingresso.py` joins them with the sounds (`out/ingresso.mp4`, 32.5 s). `art.py` makes the real frames in `story/`.
 - Camera from the valley to the channel `DV = 3.4` s (U2.L1: 2.2).
 - Page of the questions: https://claude.ai/artifact/9uyAw5kvKCtmohhtRg2eje (slug 482e66ee-dab3-4bd5-8924-fde873ee7d35), answers in `answers/r1`.
 - Text of the voice read again by ChatGPT; taken: water = sound and stone = tongue said at once; «لَا يَعْتَمِدُ» in place of «لَا يَلْمِسُ» (as Ibn al-Jazari writes); «سَكَنَتَا وَقَبْلَهُمَا فَتْحَةْ». To say in the film: small front lips are not needed, the head shows them.
+
+## The whole lesson (2026-12-26), 5:56
+- **Voice**: one take of Orus (`whole/`, not in git), cut in 16 pieces; `voce.py` puts in the letters آ إِي أُو يَ وَ of the approved movement test, lengthens the pauses for the camera and for the answers of the viewer, and writes `voce.json` (seconds of the letters). «سَتَرَى فَمًا» was heard wrongly: now «سَتَرَى الْفَمَ بِلَا صَوْتْ», said again.
+- **Places**: valley -> channel -> head with the small channel -> bank (نُوحِيهَا, three small channels) -> head (د has a point, ا has none) -> channel (the way gets narrow) -> head (إِي/يَ, أُو/وَ) -> basin (question 1) -> arbour (1:5 once, 114:5 twice) -> basin (question 2) -> head (your turn) -> valley under the stars.
+- The small channel follows the mouth: `like(p)` reads the position of the tongue as a mixture of the five shapes.
+- In question «your turn» the channel is hidden until the answer: it would tell it.
+- New positions `kaf`, `sad` in `engine/organs.py` (only for the recitation). In quick words the short َ is `fathas` (small opening): with the full `fatha` the tongue ran 18 mm a frame, now 8.6 at most.
+- The three signs that come to the ا and fall: Ibn al-Jazari's «لَا تَقْبَلُ حَرَكَةً أَبَدًا». His name is written, he is not drawn.
+- Checks: `check.py`, `sync.py`, `salti.py`, `../tools/quizfit.py`, `../engine/check_gaps.py`, `../tools/under.py`.

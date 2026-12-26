@@ -40,6 +40,8 @@ Vowels and madd (book, ch. 05 p. 87-91): sakin = the two parts meet; with a vowe
 - Signs: breath = pale thread; voice = golden trembling thread, born only at the folds; lit nose = the voice passes there.
 - `organs.py` is the moving head; the older `profile.py` stays for the lessons that already use it.
 
+- Positions added in U2.L2 (2026-12-26, no teacher has seen them yet): `yaa`, `waa` (madd: way open), `yal`, `wawl` for ي و that are not madd (way narrow), `kaf` (back of the tongue a little in front of ق), `sad` (as س, with the back raised). In a quick word a short َ is `fathas`.
+
 ## The painted head: `engine/headpaint.py` (style 2, chosen by the owner on 2026-12-25)
 - Use this one in the lessons: `P.head`, `P.way`, `P.at` (where a name's line ends), `P.folds_top`; poses and timing stay in `organs.py`. Pictures: `engine/img/head/` (`head.png` the painting, `vuota.png` the same without the moving parts, `folds.png` the folds from above).
 - The model in millimetres is carried onto the painting by landmarks (teeth, palate, wall, jaw, soft palate): a contact in the model is a contact in the painting. `moto.py paint` measures it.
