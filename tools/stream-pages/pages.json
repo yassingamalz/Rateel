@@ -860,27 +860,27 @@
  "learning": {
   "title": "Rateel percorso di apprendimento",
   "h1": "percorso di apprendimento",
-  "doc": "answers/r2",
+  "doc": "answers/r3",
   "md": "docs/flutter/next-steps/learning.md",
   "intro": [
-   "<b>Nuovo giro: la mappa con i due percorsi, e il video.</b> Le immagini sono una prova fatta con le card vere dell'app: nell'app non è ancora cambiato niente. Le tue risposte del primo giro restano salvate."
+   "<b>Mappa con i livelli, unità più corte e video a tutto schermo.</b> Le immagini sono una prova fatta con le card dell'app e con fotogrammi veri delle tue lezioni: nell'app non è ancora cambiato niente."
   ],
   "stats": [
    [
+    "3",
+    "livelli: principiante, intermedio, avanzato"
+   ],
+   [
+    "17",
+    "unità corte, da 1 a 6 lezioni"
+   ],
+   [
     "1–66",
-    "il percorso completo, nell'ordine del libro (deciso)"
+    "ordine del libro (deciso)"
    ],
    [
-    "2",
-    "percorsi che si dividono e si ricongiungono"
-   ],
-   [
-    "0 / 13",
-    "video confermati per il percorso breve"
-   ],
-   [
-    "9% + 9%",
-    "schermo che oggi resta nero ai lati del video"
+    "100%",
+    "dello schermo riempito dal video"
    ]
   ],
   "tasks": [
@@ -933,9 +933,14 @@
       "deciso"
      ],
      [
+      "d",
+      "Due percorsi che si incontrano",
+      "l'idea va bene"
+     ],
+     [
       "w",
-      "Approvi il disegno della mappa",
-      "domande 1 e 2"
+      "Livelli e unità",
+      "domande 1, 2 e 3"
      ],
      [
       "y",
@@ -945,7 +950,7 @@
      [
       "l",
       "Il percorso breve si apre",
-      "quando ha i suoi 13 video"
+      "quando ha i suoi video"
      ]
     ]
    ],
@@ -953,13 +958,18 @@
     "4. Video",
     [
      [
+      "d",
+      "Il video deve riempire lo schermo",
+      "deciso"
+     ],
+     [
       "w",
-      "Scegli come riempire i lati",
-      "domanda 3"
+      "Scene con scritte vicino al bordo",
+      "domanda 4"
      ],
      [
       "y",
-      "Pulsanti fuori dal video",
+      "Lo costruisco nell'app",
       ""
      ],
      [
@@ -972,44 +982,83 @@
   ],
   "qs": [
    {
-    "id": "map",
+    "id": "levels",
     "sec": "La mappa",
-    "t": "Ti piace la mappa con i due percorsi?",
+    "t": "I tre livelli vanno bene così?",
     "shots": [
      {
-      "src": "img/map-full.jpg",
-      "cap": "Tutta la mappa insieme, da destra a sinistra. Sul telefono si scorre. Tocca per ingrandire."
+      "src": "img/lv-1.jpg",
+      "cap": "Prima parte della mappa, da destra a sinistra. Tocca per ingrandire."
      },
      {
-      "src": "img/map-fork.jpg",
-      "cap": "Sul telefono: finite le basi, la strada si divide"
+      "src": "img/lv-2.jpg",
+      "cap": "Seconda parte, fino alla lezione 66"
      },
      {
-      "src": "img/map-meet.jpg",
-      "cap": "Dove i due percorsi si incontrano"
+      "src": "img/lv-mid.jpg",
+      "cap": "Sul telefono: i due percorsi si uniscono e si entra nell'intermedio"
      },
      {
-      "src": "img/map-light.jpg",
+      "src": "img/lv-adv.jpg",
+      "cap": "L'ingresso nell'avanzato, ancora chiuso"
+     },
+     {
+      "src": "img/lv-fork.jpg",
+      "cap": "L'inizio, con il bivio"
+     },
+     {
+      "src": "img/lv-light.jpg",
       "cap": "Tema chiaro"
      }
     ],
-    "cosa": "Si parte tutti dalle basi (1–5). Sopra, il completo passa da lettere, makharij e sifat (6–26). Sotto, il breve va subito a nun e mim doppie (24 e 26). Si incontrano al nun sakina e proseguono insieme: 27–32, 33–37, 38. Lì una bandierina segna la fine del breve, poi si continua fino alla 66.",
-    "perche": "Chi fa il breve non perde niente: le lezioni già fatte valgono anche nel completo, e può tornare alla strada di sopra quando vuole. Il titolo grande «المسارات التعليمية» lascia il posto alle due righe. Il corso vuoto «لام التعريف» esce dalla mappa finché non ha lezioni, perché oggi blocca tutto quello che viene dopo.",
+    "cosa": "Principiante: lezioni 1–26 (basi, lettere, makharij, sifat). Intermedio: 27–46 (nun e mim sakina, tutti i madd). Avanzato: 47–66 (casi speciali di Hafs, waqf, hamza, rasm, memorizzazione). In alto si vede sempre in che livello sei, e toccando un livello la mappa ci arriva. Fra un livello e l'altro c'è una porta.",
+    "perche": "Oggi ogni card aperta dice «مستوى مبتدئ», anche nel corso avanzato. Così invece si capisce che si sta salendo. Chi fa il breve arriva a metà dell'intermedio.",
     "o": [
      [
       "yes",
-      "Sì, costruiscila così",
-      "Finché mancano i video, la strada breve si vede chiusa con «قريبًا»",
+      "Sì, così",
+      "Prima dell'uscita lo faccio confermare anche dall'insegnante",
       1
      ],
      [
-      "title",
-      "Sì, ma tieni il titolo grande in alto",
-      "Le card diventano più piccole"
+      "sifat",
+      "Sì, ma le sifat (15–26) passano nell'intermedio"
      ],
      [
       "change",
-      "Da cambiare: lo scrivo nella nota"
+      "Diverso: lo scrivo nella nota"
+     ]
+    ]
+   },
+   {
+    "id": "units",
+    "t": "Dividiamo i corsi lunghi in unità più corte?",
+    "shots": [
+     {
+      "src": "img/lv-1.jpg",
+      "cap": "Makharij e sifat: da un corso di 18 lezioni a quattro unità",
+      "box": [
+       [
+        36,
+        11,
+        41,
+        36
+       ]
+      ]
+     }
+    ],
+    "cosa": "Makharij oggi è un corso solo con 18 lezioni: diventa lettere (6–8), makharij (9–14), sifat con opposto (15–20), altre sifat e ghunna (21–26). L'avanzato, 14 lezioni, diventa vocali e sukun (47–49), casi di Hafs (50–53), waqf (54–57), alif e hamza (58–60). I madd si raccolgono in tre unità.",
+    "perche": "Un'unità corta si finisce in pochi giorni, e ogni volta c'è un traguardo. I progressi già salvati restano. Servono 4 o 5 disegni nuovi per le card: te ne mostro prima 2 o 3 di prova.",
+    "o": [
+     [
+      "split",
+      "Sì, unità da 1 a 6 lezioni",
+      "",
+      1
+     ],
+     [
+      "keep",
+      "No, tieni i corsi di oggi"
      ]
     ]
    },
@@ -1018,20 +1067,20 @@
     "t": "Le lezioni 1–5 valgono per tutti e due i percorsi?",
     "shots": [
      {
-      "src": "img/map-fork.jpg",
+      "src": "img/lv-fork.jpg",
       "cap": "La scelta arriva qui, al bivio",
       "box": [
        [
         57,
-        42,
+        44,
         13,
         16
        ]
       ]
      }
     ],
-    "cosa": "Nel primo giro avevi scelto di decidere il percorso al primo avvio. Con questa mappa la scelta può stare al bivio, dopo le basi: si tocca una strada o l'altra.",
-    "perche": "Le lezioni 1–5 hanno già il video e si guardano in poco tempo. Il breve passa da 13 a 18 lezioni.",
+    "cosa": "Nel primo giro avevi scelto di decidere il percorso al primo avvio. Con la mappa la scelta può stare al bivio, dopo le basi: si tocca una strada o l'altra.",
+    "perche": "Le lezioni 1–5 hanno già il video. Il breve passa da 13 a 18 lezioni.",
     "o": [
      [
       "common",
@@ -1041,63 +1090,61 @@
      ],
      [
       "start",
-      "No: si sceglie al primo avvio, e il breve salta le basi",
-      "Resta di 13 lezioni"
+      "No: si sceglie al primo avvio, e il breve salta le basi"
      ]
     ]
    },
    {
     "id": "video",
     "sec": "Il video",
-    "t": "Perché il video non riempie tutto lo schermo, e cosa facciamo?",
+    "t": "Video a tutto schermo: cosa facciamo con le scritte vicino al bordo?",
     "shots": [
      {
-      "src": "img/video-now.jpg",
-      "cap": "Oggi: video intero, due bande nere, pulsanti sopra le scritte",
+      "src": "img/vf-now.jpg",
+      "cap": "Oggi: bande nere e pulsanti sempre sopra"
+     },
+     {
+      "src": "img/vf-fill.jpg",
+      "cap": "Nuovo: il video riempie tutto lo schermo"
+     },
+     {
+      "src": "img/vf-ctl.jpg",
+      "cap": "I pulsanti compaiono con un tocco e spariscono dopo 3 secondi"
+     },
+     {
+      "src": "img/vf-cut.jpg",
+      "cap": "Il caso difficile, lezione 3: il titolo in alto viene tagliato",
       "box": [
        [
+        14,
         0,
-        0,
-        8.8,
-        100
-       ],
-       [
-        91.2,
-        0,
-        8.8,
-        100
+        54,
+        8
        ]
       ]
      },
      {
-      "src": "img/video-bands.jpg",
-      "cap": "Proposta: video intero, pulsanti nelle bande, bande con i colori della copertina"
-     },
-     {
-      "src": "img/video-crop.jpg",
-      "cap": "Ingrandito fino ai bordi: si perde quasi un quinto dell'altezza"
-     },
-     {
-      "src": "img/video-tablet.jpg",
-      "cap": "Tablet: il video tocca i lati, ma avanza spazio sopra e sotto"
+      "src": "img/vf-whole.jpg",
+      "cap": "In quella scena l'app torna al video intero, poi riempie di nuovo"
      }
     ],
-    "cosa": "È una questione di forme, non un errore. I video sono 16:9, lo schermo del telefono è più lungo e stretto (circa 19,5:9). A tutta altezza il video non arriva ai lati. Il tablet è più quadrato, quindi lo spazio avanza sopra e sotto.",
-    "perche": "Avevi scritto che il video si deve vedere per intero. Senza tagliarlo, l'unico modo per far sparire il nero è usare bene i lati. In più, YouTube vieta di mettere pulsanti sopra il suo lettore.",
+    "cosa": "Il video si ingrandisce fino ai lati e perde una striscia sopra e una sotto, circa il 9% ciascuna. Ho guardato 75 immagini delle lezioni 2–6: quasi sempre lì c'è solo sfondo. In almeno 6 invece c'è una scritta, soprattutto nelle lezioni 3 e 5.",
+    "perche": "Nei video nuovi basta tenere le scritte lontane dal bordo, e resta tutto 16:9 per YouTube. Da sapere: YouTube non vuole che il suo lettore sia coperto, nemmeno in parte. Per la prova va bene; prima dello store decidiamo se tenerlo o ospitare noi i video nell'app.",
     "o": [
      [
-      "bands",
-      "Pulsanti nelle bande, colorate come il video",
-      "Sui telefoni senza bande e sui tablet i pulsanti vanno nello spazio sopra e sotto, o in una colonna stretta",
+      "auto",
+      "Riempi sempre, e nelle scene con scritte al bordo torna intero da solo",
+      "Segno io i momenti, lezione per lezione",
       1
      ],
      [
-      "crop",
-      "Ingrandisci fino ai bordi, anche se taglia sopra e sotto"
+      "always",
+      "Riempi sempre, anche se qualche scritta si taglia"
      ],
      [
-      "black",
-      "Bande nere, ma pulsanti fuori dal video"
+      "remake",
+      "Riempi sempre, e rifacciamo le scene con le scritte al bordo",
+      "Bisogna ricaricare i video su YouTube, con un link nuovo"
      ]
     ]
    }

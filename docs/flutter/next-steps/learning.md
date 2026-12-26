@@ -25,8 +25,16 @@ to the owner, who does the round on the phone. Owner's change to the proposal: t
 
 Saved progress follows unit and lesson ids since 2026-12-26 (`ProgressStore`): units and lessons can be moved or added.
 
-## Round 2 (2026-12-26): map of the two paths and the video bands
-Asked on the page, answers in `answers/r2`: `map` (drawing), `base` (lessons 1–5 common, choice at the fork; replaces the
-choice at the first start of r1 if the owner says yes), `video` (bands / crop / black). Nothing is built before his answers.
-Prototype: `docs/flutter/proposals/course-map/` (`map_proto.dart.txt` = the map, `video_bands.diff` = the player).
-To build: courses regrouped in the book's order, «لام التعريف» out until it has lessons, progress stays by unit / lesson id.
+## Rounds 2 and 3 (2026-12-26): map of the paths, levels, full-screen video
+Owner in chat: the two paths that meet are fine; show **levels** (beginner / intermediate / advanced) so the path has a sense of
+progress; maybe split units; the video must **fill the container** (no bands). Questions on the page, answers in `answers/r3`
+(`answers/r2` was never answered). Nothing is built before his answers.
+- `levels`: beginner 1–26, intermediate 27–46, advanced 47–66; a level bar on top (tap = jump), a gate between levels, the level in
+  the card's pill (today every open card says «مستوى مبتدئ»). Teacher to confirm the division.
+- `units`: 17 units of 1–6 lessons in the order of the book (list in `map_proto.dart.txt`); 4–5 new emblems with Codex (samples first).
+- `base`: lessons 1–5 common, choice at the fork (would replace the choice at the first start of r1).
+- `video`: 16:9 scaled to the full width, ≈ 9% cut above and below at 2.16:1. Checked on 75 stills of lessons 2–6: only
+  background there, except at least 6 with text (U0.L3 three arches ×2, U0.L5 captions at the bottom ×3, U1.L1 fork). Proposed: the app eases
+  back to the whole video in those scenes (time ranges per video). New videos: text inside the middle 82% of the height.
+  YouTube does not allow its player to be covered or cut: decide before the store (or host the videos).
+Prototype and captures: `docs/flutter/proposals/course-map/`. «لام التعريف» out of the map until it has lessons; progress by id.

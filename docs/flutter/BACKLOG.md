@@ -20,7 +20,9 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
 - [ ] **Short path** (owner, 2026-12-26): choice at the first start, short preselected; build it when its 13 lessons have their videos (`next-steps/learning.md`).
 - [ ] **Screen 07, before the release** (owner, 2026-12-26: «Il video si deve vedere per intero»): controls beside the YouTube player, nothing over it; two layouts to the owner first.
 - [ ] **Blocks the path (release)**: «لام التعريف» (2nd course) has no units, so a learner cannot complete it and every course after it stays locked; only the long press of review builds passes it. Proposed 2026-12-26: the complete path in the order of the book, this course out of it until it has lessons (owner to answer).
-- [ ] Screen 07 (owner, 2026-12-26): the 16:9 video leaves dark bands at the sides of a wider phone screen (≈ 9% each at 2.16:1). Proposed: controls inside the bands, bands in the colours of the video; no crop, it would cut the words (owner to answer).
+- [ ] Screen 07 (owner, 2026-12-26): the 16:9 video leaves dark bands at the sides of a wider phone screen (≈ 9% each at 2.16:1). Owner 2026-12-26: the video must fill the screen; details in `next-steps/learning.md`, round 3.
+- [ ] Course cards: every open card says «مستوى مبتدئ», also the advanced course (goes with the levels, round 3).
+- [ ] Lesson videos: keep all text inside the middle 82% of the height (the app fills wide phones); add it to the rules on branch `lessons`.
 - [ ] Lesson 6 (U1.L1) is in «مخارج الحروف», the 4th course, after two courses without videos: ask the owner whether that course moves to second place.
 - [ ] `intro-noon-meem` (course 1) still shows a video of another teacher (`XfDdA9UgOVQ`): replace it when U5.L1 has its video.
 - [ ] **Stale items found at the app review of 2026-12-19**: some items are done in the code but were still open here

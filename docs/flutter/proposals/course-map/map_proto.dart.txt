@@ -15,7 +15,7 @@ class _C {
 /// x = u from the right edge of the map (RTL).
 class MapProto extends StatelessWidget {
   const MapProto({super.key});
-  static const hi = 26.5, lo = 73.5;
+  static const hi = 29.0, lo = 76.0, mid = 52.5;
 
   @override
   Widget build(BuildContext context) => LayoutBuilder(builder: (context, b) {
@@ -25,16 +25,25 @@ class MapProto extends StatelessWidget {
     final pan = double.tryParse(q['pan'] ?? '') ?? 0;
     final f = stage >= 2, m = stage >= 3;
     final cs = [
-      _C(30, 50, 'أساسيات التجويد', 'الدروس 1–5', 1, f ? 2 : 1, 'البداية', f ? 1 : .4),
-      _C(142, hi, 'الحروف العربية', 'الدروس 6–8', 14, f ? 1 : 0, 'المسار الكامل'),
-      const _C(200, hi, 'مخارج الحروف', 'الدروس 9–14', 3, 0, ''),
-      const _C(258, hi, 'صفات الحروف', 'الدروس 15–26', 11, 0, ''),
-      _C(200, lo, 'النون والميم المشددتان', 'الدرسان 24 و26', 2, m ? 2 : (f ? 1 : 0), 'المسار المختصر', m ? 1 : 0),
-      _C(334, 50, 'النون الساكنة والتنوين', 'الدروس 27–32', 4, m ? 1 : 0, 'ملتقى المسارين', 0),
-      const _C(392, 50, 'الميم الساكنة', 'الدروس 33–37', 5, 0, ''),
-      const _C(450, 50, 'المد الطبيعي', 'الدرس 38', 6, 0, ''),
-      const _C(530, 50, 'بقية المدود', 'الدروس 39–46', 7, 0, ''),
+      _C(30, mid, 'أساسيات التجويد', 'الدروس 1–5', 1, f ? 2 : 1, 'مبتدئ', f ? 1 : .4),
+      _C(142, hi, 'الحروف والصوت', 'الدروس 6–8', 14, f ? 1 : 0, 'مبتدئ'),
+      const _C(200, hi, 'مخارج الحروف', 'الدروس 9–14', 3, 0, 'مبتدئ'),
+      const _C(258, hi, 'الصفات ذات الضد', 'الدروس 15–20', 11, 0, 'مبتدئ'),
+      const _C(316, hi, 'بقية الصفات والغنة', 'الدروس 21–26', 13, 0, 'مبتدئ'),
+      _C(229, lo, 'النون والميم المشددتان', 'الدرسان 24 و26', 2, m ? 2 : (f ? 1 : 0), 'مبتدئ', m ? 1 : 0),
+      _C(412, mid, 'النون الساكنة والتنوين', 'الدروس 27–32', 4, m ? 1 : 0, 'متوسط', 0),
+      const _C(470, mid, 'الميم الساكنة', 'الدروس 33–37', 5, 0, 'متوسط'),
+      const _C(528, mid, 'المد الطبيعي', 'الدرس 38', 6, 0, 'متوسط'),
+      const _C(608, mid, 'المد الفرعي', 'الدروس 39–42', 7, 0, 'متوسط'),
+      const _C(666, mid, 'مدود أخرى', 'الدروس 43–46', 8, 0, 'متوسط'),
+      const _C(748, mid, 'الحركات والساكنان', 'الدروس 47–49', 9, 0, 'متقدم'),
+      const _C(806, mid, 'أحكام خاصة برواية حفص', 'الدروس 50–53', 12, 0, 'متقدم'),
+      const _C(864, mid, 'الوقف والابتداء', 'الدروس 54–57', 10, 0, 'متقدم'),
+      const _C(922, mid, 'الألفات والهمزات', 'الدروس 58–60', 14, 0, 'متقدم'),
+      const _C(980, mid, 'رسم المصحف', 'الدرسان 61–62', 14, 0, 'متقدم'),
+      const _C(1038, mid, 'حفظ القرآن الكريم', 'الدروس 63–66', 15, 0, 'متقدم'),
     ];
+    final lvl = pan + 90 > 707 ? 2 : (pan + 90 > 374 ? 1 : 0);
     double sx(double x) => w - (x - pan) * u;
     final pal = appPal(context);
     Widget title(double y, String t, String d, Color c) => Positioned(
@@ -49,7 +58,31 @@ class MapProto extends StatelessWidget {
       Positioned.fill(child: CustomPaint(painter: _Lines(u, w, pan, f, m, pal.t))),
       title(hi, 'المسار الكامل', 'الحروف ومخارجها\nوصفاتها أولًا', pal.c(titleCream, RateelLight.ink)),
       title(lo, 'المسار المختصر', 'إلى الأحكام مباشرة', pal.c(RateelColors.goldHighlight, RateelLight.copper)),
-      Positioned(left: sx(490 + 16), width: 32 * u, top: 32 * u, height: 14 * u, child: Column(mainAxisAlignment: MainAxisAlignment.end, children: [
+      Positioned(
+        top: 1.6 * u, height: 6.8 * u, left: 0, right: 0,
+        child: Center(child: Container(
+          decoration: BoxDecoration(
+            color: pal.c(RateelColors.cardMid.withValues(alpha: .92), RateelLight.cardMid),
+            borderRadius: BorderRadius.circular(u * 3.4),
+            border: Border.all(color: pal.c(RateelColors.cardRim, RateelLight.cardRim), width: u * .22)),
+          padding: EdgeInsets.all(u * .6),
+          child: Row(textDirection: TextDirection.rtl, mainAxisSize: MainAxisSize.min, children: [
+            for (final (i, l) in ['مبتدئ', 'متوسط', 'متقدم'].indexed)
+              Container(
+                width: u * 25, alignment: Alignment.center,
+                decoration: BoxDecoration(borderRadius: BorderRadius.circular(u * 2.8), color: i == lvl ? RateelColors.gold : null),
+                child: Text(l, style: readex(u * 3, weight: i == lvl ? 600 : 420, color: i == lvl ? const Color(0xFF14261C) : pal.c(RateelColors.cream, RateelLight.inkSoft)).copyWith(height: 1.2))),
+          ])))),
+      for (final (gx, l, on) in [(374.0, 'متوسط', m), (707.0, 'متقدم', false)])
+        Positioned(left: sx(gx + 13), width: 26 * u, top: (mid - 21) * u, height: 27 * u, child: Column(mainAxisAlignment: MainAxisAlignment.end, children: [
+          Text('المستوى', style: readex(u * 2.6, weight: 380, color: pal.c(RateelColors.cream, RateelLight.inkSoft))),
+          Text(l, style: readex(u * 4.2, weight: 600, color: on ? pal.c(RateelColors.goldHighlight, RateelLight.copper) : pal.c(titleCream, RateelLight.ink)).copyWith(height: 1.2)),
+          SizedBox(height: u * 1.2),
+          Container(width: u * 11, height: u * 11, alignment: Alignment.center,
+            decoration: BoxDecoration(shape: BoxShape.circle, color: pal.c(RateelColors.cardMid, RateelLight.cardTop), border: Border.all(color: on ? RateelColors.gold : pal.c(RateelColors.cardRim, RateelLight.cardRim), width: u * .45)),
+            child: Icon(on ? Icons.auto_stories_rounded : Icons.lock_rounded, size: u * 5.4, color: on ? RateelColors.goldHighlight : pal.c(RateelColors.cream, RateelLight.copper))),
+        ])),
+      Positioned(left: sx(568 + 16), width: 32 * u, top: 34.5 * u, height: 14 * u, child: Column(mainAxisAlignment: MainAxisAlignment.end, children: [
         Icon(Icons.flag_rounded, size: u * 6, color: pal.c(RateelColors.goldHighlight, RateelLight.copper)),
         Text('ختام المسار المختصر', textDirection: TextDirection.rtl, style: readex(u * 2.9, weight: 480, color: pal.c(RateelColors.goldHighlight, RateelLight.copper))),
       ])),
@@ -90,21 +123,18 @@ class _Lines extends CustomPainter {
       if (lit) c.drawCircle(Offset(x(nx), ny * u), u * 2.8, Paint()..color = RateelColors.gold.withValues(alpha: .35)..maskFilter = MaskFilter.blur(BlurStyle.normal, u * 1.2));
       c.drawCircle(Offset(x(nx), ny * u), u * r, Paint()..color = lit ? RateelColors.pathNode : track);
     }
-    const hi = MapProto.hi, lo = MapProto.lo;
-    // The lanes run under their titles and enter the first card.
-    path(bend(60, 50, 76, hi + 12), f);
-    path(line(76, 120, hi + 12), f);
-    path(line(166, 176, hi), false); node(171, hi, false, 1.1);
-    path(line(224, 234, hi), false); node(229, hi, false, 1.1);
-    path(bend(282, hi, 300, 50), false);
-    path(bend(60, 50, 76, lo + 9), f);
-    path(line(76, 178, lo + 9), f);
-    path(line(224, 270, lo), m);
-    path(bend(270, lo, 300, 50), m);
-    path(line(54, 60, 50), f); node(60, 50, f, 2);
-    path(line(300, 311, 50), m); node(300, 50, m, 2);
-    for (final a in [358.0, 416.0]) { path(line(a, a + 10, 50), false); node(a + 5, 50, false, 1.1); }
-    path(line(474, 506, 50), false); node(490, 50, false, 2);
+    const hi = MapProto.hi, lo = MapProto.lo, md = MapProto.mid;
+    void link(double a, double b, double y) { path(line(a, b, y), false); node((a + b) / 2, y, false, 1.1); }
+    path(bend(60, md, 76, hi + 12), f); path(line(76, 120, hi + 12), f);
+    for (final v in [166.0, 224.0, 282.0]) { link(v, v + 10, hi); }
+    path(bend(340, hi, 356, md), false);
+    path(bend(60, md, 76, lo + 9), f); path(line(76, 206, lo + 9), f);
+    path(line(253, 336, lo), m); path(bend(336, lo, 356, md), m);
+    path(line(54, 60, md), f); node(60, md, f, 2);
+    path(line(356, 388, md), m); node(356, md, m, 2);
+    for (final v in [436.0, 494.0, 632.0, 772.0, 830.0, 888.0, 946.0, 1004.0]) { link(v, v + 10, md); }
+    path(line(552, 584, md), false); node(568, md, false, 2);
+    path(line(690, 724, md), false);
   }
   @override
   bool shouldRepaint(_Lines o) => true;
