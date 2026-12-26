@@ -23,7 +23,7 @@ Segui i passi e le regole di LESSON-PROMPT.md, con tutti i suoi STOP. In più:
 5. GLI ORGANI. Di lato non si vedono il bordo della lingua (ض, ل) e i denti: servono due viste nuove, la lingua dall'alto e l'arco dei denti, che nella testa dipinta non ci sono ancora. Prima la tavola ferma delle diciotto lettere accanto al libro, poi la prova del movimento. ص س ز: il libro dice la punta contro gli incisivi inferiori. Il naso si accende solo con la ن. Se resta un dubbio dimmelo, non inventare: meglio se la tavola la vede un insegnante di Tajweed.
 6. CAMERA: ogni passaggio da un luogo all'altro 3,6 secondi.
 7. RECITAZIONE e quiz con casi nuovi, mai la domanda subito dopo la sua spiegazione. Alla fine chi guarda prova da solo, in un modo diverso dalle lezioni 10 e 11.
-8. FASCIA SICURA: se si può, scritte, lettere, risposte e organi tra y 130 e y 950 (controllo: lessons/tools/safe.py). È una preferenza: se costa spazio o una scena più bella, vince la scena.
+8. (Fascia sicura: regola tolta dal proprietario il 26 dicembre 2026.)
 
 ORDINE E STOP: uno o due video, storia, elementi, sfondi e prova del movimento, STOP → video intero e tutti i controlli, STOP → tre copertine e testi con giorno e ora proposti (giovedì 14 gennaio 2027, ore 17:00 italiane, se la 11 esce lunedì 11), STOP → Drive nella cartella «Rateel 12 - مخارج اللسان», YouTube privato (position 13) e programmato solo dopo il mio ok → STATUS.md. Alla fine dammi il prompt della lezione successiva.
 
