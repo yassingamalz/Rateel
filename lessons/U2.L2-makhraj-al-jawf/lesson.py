@@ -56,7 +56,7 @@ def setup(E):
     L = Stage(E, drift=0.); tx, pl, S, M, lab, n0, say = L.tx, L.pl, L.S, L.M, L.label, L.n0, L.say; V = L.world = Way(E, L); SAW = lambda s: s.replace("،", "<q>،</q>").replace("؟", "<q>؟</q>")
     VO = {k.split("-")[0]: {n: (a, b) for n, a, b in v["letters"]} for k, v in json.load(open("voce.json")).items()}; SX = 350; DUY = 850
     # ---- 1. the clock
-    D = entry(L, E, 2, 1, UNIT, lambda o, t, u: valley10(o, t, (1 + .5 * (1 - ez(u / .98)) ** 2, 960, 540)), moon=HEART, style="map", heart=20)
+    D = entry(L, E, 2, 1, UNIT, lambda o, t, u: valley10(o, t, (1 + .5 * (1 - ez(u / .98)) ** 2, 960, 540)), moon=HEART, style="map", heart=20, spaced=True)
     L.nar("s01", D + .5, .9); L.nar("s02", 3.0, 1.0); L.nar("s03", 3.0, .7); L.nar("s04", .5, .7); L.nar("s05", .5, 1.2); L.nar("s06", 3.0, 1.0); L.nar("s07", 3.0, 1.0); L.nar("s08", 3.0, 1.3); L.quiz("q1", 3.2)
     L.nar("s09", 3.2, .8); r1 = L.recite("s09", "001005", .34, 6.30, 1.2); L.nar("s10", .4, .8); r2 = L.recite("s10", "114005", .58, 9.80, 1.4); r3 = L.recite("s10", "114005", .58, 9.80, 1.3); L.quiz("q2", 3.2); L.nar("s11", 3.0, .6); L.nar("s14", 3.6, 3.4)
     T0 = V.t0 = D - .45; T2, T3, T4, T5, T6, T7, T8, TQ1, T9, TQ2, T11, T14 = [S[k] - .1 for k in ("s02", "s03", "s04", "s05", "s06", "s07", "s08", "q1", "s09", "q2", "s11", "s14")]; T10 = S["s10"] - .1

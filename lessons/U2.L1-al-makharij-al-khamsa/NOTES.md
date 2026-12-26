@@ -48,3 +48,6 @@ To be seen by a teacher: ع and ق on the still sheet `story/tavola-bocca.jpg`.
 - Measures (`check.py`): contacts on the frame of the letter; tongue inside the palate 0.7 mm at most (contact); the voice passes in the nose only during إِنّْ (twice) and the نّ of the verse.
 - Every place its own surroundings, 29-34 dB under the voice (`tools/under.py`).
 - **For a teacher**: ع, ق and the quick letters of the recitation.
+
+## Corrections, 2026-12-26 (owner), before its release of 4 January
+Paths between the small islands seen; little clouds hide the islands and open one after the other (rule for the first lesson of a unit); camera between the springs 3.6 s in place of 2.9, with 0.7 s more before the voice (s04, s05, s06, s08): the film is 5:39. Everything else as approved on 2026-12-25.

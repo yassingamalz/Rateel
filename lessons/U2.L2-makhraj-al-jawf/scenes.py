@@ -39,17 +39,21 @@ _dk = {}
 def _stone(): im = img("l10stone")[STONE[1]:STONE[1] + STONE[3], STONE[0]:STONE[0] + STONE[2]].astype(F); return im, np.array([(im[:, j, 3] > .5).sum() for j in range(im.shape[1])], float)
 def duct(o, t, s, k=1.):
     """the channel in the shape s (SHAPES, or two of them mixed) at the time t"""
-    up, lo = _bounds(s); y = np.arange(Y0D, Y1D, dtype=F)[:, None]; uf, lf = F(up), F(lo); d = np.maximum(lf - uf, 6.); m = np.clip(y - uf + .5, 0, 1) * np.clip(lf - y + .5, 0, 1) * F(np.clip((XS - 10) / 330., 0, 1) ** 1.3); v = np.clip((y - uf) / d, 0, 1)
+    up, lo = _bounds(s); y = np.arange(Y0D, Y1D, dtype=F)[:, None]
+    g = np.clip((XS - 150) / 130., 0, 1); g = g * g * (3 - 2 * g); up = up * g + (RT + 34 + 2.5 * np.sin(XS / 34 - t * 2.2)) * (1 - g); lo = lo * g + BB * (1 - g)   # outside the lips the channel goes on under the open sky, full to the edge
+    uf, lf = F(up), F(lo); d = np.maximum(lf - uf, 6.); m = np.clip(y - uf + .5, 0, 1) * np.clip(lf - y + .5, 0, 1); v = np.clip((y - uf) / d, 0, 1)
     w = F((.30, .33, .06)) * (1 - v[..., None] * .45) + F((.12, .14, .05)); fi = np.cumsum(d[::-1])[::-1] / 300.   # the same water passes everywhere: where the way is narrow it runs faster
     z = np.zeros_like(m)
     for i, f in enumerate(np.linspace(.09, .91, 8)):
-        L_ = 330. + 47 * (i % 3); ph = ((fi + 300. * t + i * 137) % L_) / L_; q = np.clip(np.sin(math.pi * np.clip((ph - .12) / .62, 0, 1)), 0, 1) ** .8; yy = uf + d * f + 3 * np.sin(XS / 90 + t * 1.6 + i); a_, b_ = max(0, int(yy.min()) - Y0D - 14), min(len(y), int(yy.max()) - Y0D + 15); z[a_:b_] = np.maximum(z[a_:b_], F(np.exp(-((y[a_:b_] - F(yy)) / F(1.6 + d / 190)) ** 2) * F(q) * (.50 - .12 * (i % 2))))
+        L_ = 330. + 47 * (i % 3); ph = ((fi - 300. * t + i * 137) % L_) / L_; q = np.clip(np.sin(math.pi * np.clip((ph - .12) / .62, 0, 1)), 0, 1) ** .8; yy = uf + d * f + 3 * np.sin(XS / 90 + t * 1.6 + i); a_, b_ = max(0, int(yy.min()) - Y0D - 14), min(len(y), int(yy.max()) - Y0D + 15); z[a_:b_] = np.maximum(z[a_:b_], F(np.exp(-((y[a_:b_] - F(yy)) / F(1.6 + d / 190)) ** 2) * F(q) * (.50 - .12 * (i % 2))))
     w += (F(CREAM) * .92 - w) * z[..., None]; a = np.dstack([w * m[..., None], m]).astype(F)
     if "st" not in _dk: _dk["st"] = _stone()
     im, hs = _dk["st"]; pk = int(hs.argmax()); H_ = _hump(s); xl, xr = 432., 1858.; c_ = min(max(s[1], xl + 80), xr - 80); u = np.where(XS < c_, pk * (XS - xl) / (c_ - xl), pk + (len(hs) - 1 - pk) * (XS - c_) / (xr - c_)); ok = H_ > 1.5; hu = np.maximum(np.interp(u, np.arange(len(hs)), hs), 8.)
     st = cv2.remap(im, np.repeat(np.where(ok, u, -9)[None], len(y), 0).astype(F), (STONE[3] - (BB - y) * F(hu / np.maximum(H_, 4.))).astype(F), cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT); a = a * (1 - st[..., 3:]) + st * F((.93, .93, .96, 1))
     q = o[Y0D:Y1D]; q *= 1 - a[..., 3:] * k; q += a[..., :3] * k
     r = piece("l10canal", ROOF, W - 300); stamp(o, r, 300 + r.shape[1] / 2, RT - r.shape[0] / 2 + 4, k); b = piece("l10canal", BED, W - 300); stamp(o, b, 300 + b.shape[1] / 2, BB + b.shape[0] / 2 - 5, k)
+    top = F(np.exp(-((y - uf - 2) / 2.2) ** 2) * (1 - g)[None])[..., None] * .55 * k; q += (F(CREAM) - q) * top   # the light on the open water
+    b2 = b[:, :int(b.shape[1] * 2 / 9)]; stamp(o, b2, 302 - b2.shape[1] / 2, BB + b.shape[0] / 2 - 5, k)
     lu, ll = piece("l10lips", LIPS10[0], 230), piece("l10lips", LIPS10[1], 230); e = s[3]; h0 = lu.shape[0]; lu, ll = [cv2.resize(p_, (p_.shape[1], max(8, int(h0 + 46 + e))), interpolation=cv2.INTER_CUBIC) for p_ in (lu, ll)]; stamp(o, lu, EXIT - 14 - .3 * e, RT + e + 5 - lu.shape[0] / 2, k); stamp(o, ll, EXIT - 14 - .3 * e, BB - e - 5 + ll.shape[0] / 2, k)   # they stay fastened to roof and bed, come near and forward
 def new4(): return np.zeros((H, W, 4), F)
 def over4(a, p, x, y):

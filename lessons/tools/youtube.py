@@ -4,7 +4,7 @@
   python -I lessons/tools/youtube.py check                          # which channel the key opens (reads only)
   python -I lessons/tools/youtube.py plan   U0.L0-intro VIDEO.mp4   # texts, cover, playlist, limits (no network)
   python -I lessons/tools/youtube.py upload U0.L0-intro VIDEO.mp4   # private video + cover + playlist
-  python -I lessons/tools/youtube.py renew  U0.L3-... VIDEO.mp4     # a new version of a PRIVATE video: new link, takes its place in the playlist; the old one is kept, private
+  python -I lessons/tools/youtube.py renew  U0.L3-... VIDEO.mp4     # a new version of a PRIVATE video: new link, takes its place in the playlist; the old one is kept, private, without its hour of release; then `schedule` again
   python -I lessons/tools/youtube.py publish U0.L0-intro            # makes the uploaded video public
   python -I lessons/tools/youtube.py schedule U1.L2-... 2026-12-28T16:00:00Z   # YouTube itself makes the uploaded private video public at that time (UTC); run again to move it
   python -I lessons/tools/youtube.py title   U0.L3-...              # puts the title of the sheet on the video already uploaded, nothing else
@@ -176,6 +176,12 @@ def main():
             save(st)
         if e.get("renewing"):
             for old in e["old"]:   # only its place in the playlist: the old video itself is not deleted
+                w = ok(requests.get(f"{API}/videos", params={"part": "status", "id": old}, headers=h, timeout=30), "old status").json()["items"]
+                if w and w[0]["status"].get("publishAt"):   # or it would come out too, at its old time
+                    now = ok(requests.put(f"{API}/videos", params={"part": "status"}, headers=h, timeout=30, json={
+                        "id": old, "status": {"privacyStatus": "private", "selfDeclaredMadeForKids": False, "containsSyntheticMedia": False,
+                                              "embeddable": True, "publicStatsViewable": True}}), "old time off").json()["status"]
+                    print("old video", old, now["privacyStatus"], "time:", now.get("publishAt", "none"))
                 q = ok(requests.get(f"{API}/playlistItems", headers=h, timeout=30, params={
                     "part": "id", "playlistId": e["playlist"], "videoId": old}), "old item").json().get("items", [])
                 for i in q:

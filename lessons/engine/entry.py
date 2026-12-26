@@ -14,6 +14,7 @@ def entry(L, E, island, lesson, objects, arrive, moon=(960, 330), t0=.35, fall=1
     ids = {k: L.job(h, 300) for k, h in LETTERS.items()}; C, box = {}, []; step = .95; dn = 2.6
     hit = dict(stones=t0 + fall, map=t0 + fall, boat=1.5, clouds=2.0, moon=2.3, ink=1.9)[style]; tm = hit + dict(stones=1.5, map=1.35, boat=.3, clouds=1.0, moon=1.0, ink=.8)[style]; ts = tm + (1.5 if style in ("ink", "map") else .9); tg = ts + step * (lesson + 1) + .5; tb = 4.3 + .8 * lesson   # hit = the island wakes, tm = the mist opens, ts = the light goes on, tg = down, tb = the boat arrives
     if style == "boat": tg = tb + .35
+    to = hit + 1.7   # the little clouds open
     cont = style == "map" and lesson > 0; tc = ts   # a unit already begun (owner, 2026-12-25): its island and the small islands already seen are lit from the first second; the light waits on the last of them and goes on the stones to the next. Same length for every lesson
     if cont: ts, step = tm + 1.5 + .6, 1.3; tg = ts + step + .5
     d = tg + dn
@@ -64,9 +65,10 @@ def entry(L, E, island, lesson, objects, arrive, moon=(960, 330), t0=.35, fall=1
                 nm, bx, w = objects[j]; ob = np.zeros((N, N, 4), F); UN.shade(ob, 0, 40, 190, 34); a = UN.pic(E, nm, bx, w); UN.at(ob, a, UN.CX - w / 2, UN.CY + 72 - a.shape[0]); g_ = ob[..., :3] @ F((.2, .6, .2)); f = np.stack([g_ * .50, g_ * .60, g_ * .42], 2) + F((.13, .16, .05)) * ob[..., 3:]; ob = np.dstack([ob[..., :3] * on + f * (1 - on), ob[..., 3]]); im = U.base[j][0] * (1 - on) + U.base[j][1] * on; C[key] = (im * (1 - ob[..., 3:]) + ob).astype(F)
             im = C[key]; hop = 1 + .045 * math.sin(math.pi * cl((g - j - .86) / .5)) * ((lesson if cont else 0) <= j <= lesson); im = cv2.resize(im, None, fx=q, fy=q * hop, interpolation=cv2.INTER_AREA if q < 1 else cv2.INTER_CUBIC) * show; WD.put(o, im.astype(F), X_ - UN.CX * q, Y_ - UN.CY * q * hop)
             if cont and j < lesson: continue   # no mist on what has been learned
-            m = t - tm - .22 * j
-            for c_, dx, dy, sc in ((0, -110, 26, .72), (1, 120, -50, .66)):
-                e = cl((m - .2 * c_) / 1.6); e = e * e * (3 - 2 * e); a = .84 * show * (1 - ez((e - .3) / .7))
+            # the first lesson of a unit (owner, 2026-12-26: a rule): little clouds hide every small island, wait until the camera has arrived, then go apart one island after the other
+            m = t - to - .15 * j if spaced else t - tm - .22 * j
+            for c_, dx, dy, sc in ((0, -92, 30, .98), (1, 104, -34, .94), (0, 8, 74, .84), (1, -30, -88, .74)) if spaced else ((0, -110, 26, .72), (1, 120, -50, .66)):
+                e = cl((m - .2 * c_) / 1.6); e = e * e * (3 - 2 * e); a = (.97 if spaced else .84) * show * (1 - ez((e - .3) / .7))
                 if a > .01: g__ = M.cl[(c_ + j) % 3]; h = sc * q * (1 + .2 * e); g__ = cv2.resize(g__, None, fx=h, fy=h, interpolation=cv2.INTER_AREA) * a; WD.put(o, g__.astype(F), X_ + (dx + (-300, 310)[c_] * e) * q - g__.shape[1] / 2, Y_ + (dy + (20, -70)[c_] * e) * q - g__.shape[0] / 2)
         return light
     def draw(o, t):
@@ -141,4 +143,4 @@ def entry(L, E, island, lesson, objects, arrive, moon=(960, 330), t0=.35, fall=1
     if style == "clouds": S_(0., "wind", "0.35"); S_(.5, "air", "0.40"); S_(1.2, "wings", "0.30")
     if style in ("moon", "ink"): S_(.70 if style == "moon" else .52, "drop", "0.60")
     if style == "boat": S_(tb - .1, "stone", "0.25")
-    L.AU += [(hit, "audio/sfx/air.wav", "0.40", None), (hit + .15, "audio/sfx/leaves.wav", "0.22", None), (tm, "audio/sfx/air.wav", "0.30", None), (tg + .2, "audio/sfx/air.wav", "0.45", None), (tg + .9, "audio/sfx/leaves.wav", "0.35", None)]; return d
+    L.AU += [(hit, "audio/sfx/air.wav", "0.40", None), (hit + .15, "audio/sfx/leaves.wav", "0.22", None), (to if spaced and not cont else tm, "audio/sfx/air.wav", "0.30", None), (tg + .2, "audio/sfx/air.wav", "0.45", None), (tg + .9, "audio/sfx/leaves.wav", "0.35", None)]; return d

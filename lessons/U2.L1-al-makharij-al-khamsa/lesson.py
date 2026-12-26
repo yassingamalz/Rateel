@@ -26,10 +26,10 @@ AT = dict(SPOTS, jawf=(1080, 665)); BY = dict(jawf=(1240, 575), halq=(1570, 705)
 def setup(E):
     L = Stage(E, drift=0.); at_, tx, pl, S, M, lab, n0 = L.at, L.tx, L.pl, L.S, L.M, L.label, L.n0; V = L.world = Way(E, L); SAW = lambda s: s.replace("،", "<q>،</q>").replace("؟", "<q>؟</q>"); say = L.say
     # ---- 1. the clock
-    D = entry(L, E, 2, 0, UNIT, lambda o, t, u: valley(o, t, (1 + .5 * (1 - ez(u / .98)) ** 2, 960, 540)), moon=HEART, style="map", heart=20)
-    L.nar("s01", D + .4, .9); L.nar("s02", .8, 1.3); L.nar("s03", 3.1, 1.0); L.nar("s04", 3.2, 1.5); L.nar("s05", 3.2, 1.4); L.nar("s06", 3.2, 1.3); L.nar("s07", .9, 1.2); L.quiz("q1", 2.9)
-    L.nar("s08", 3.4, 1.5); L.nar("s09", 2.9, .6); NAS = ("114001", .39, 7.30); r1 = L.recite("s09", *NAS, 1.3); r2 = L.recite("s09", *NAS, 1.3); L.quiz("q2", 3.0); L.nar("s10", 2.9, 4.6); L.nar("s14", 3.4, 3.4)
-    n = lambda st, x: n0[st] + x; tw = lambda st, w, nth=1, k="n": at_(st, w, k, nth); DV, HOP = 2.2, 2.9; T0 = V.t0 = D - .45   # the light opens while the entrance hands over
+    D = entry(L, E, 2, 0, UNIT, lambda o, t, u: valley(o, t, (1 + .5 * (1 - ez(u / .98)) ** 2, 960, 540)), moon=HEART, style="map", heart=20, spaced=True)
+    L.nar("s01", D + .4, .9); L.nar("s02", .8, 1.3); L.nar("s03", 3.1, 1.0); L.nar("s04", 3.9, 1.5); L.nar("s05", 3.9, 1.4); L.nar("s06", 3.9, 1.3); L.nar("s07", .9, 1.2); L.quiz("q1", 2.9)
+    L.nar("s08", 4.1, 1.5); L.nar("s09", 2.9, .6); NAS = ("114001", .39, 7.30); r1 = L.recite("s09", *NAS, 1.3); r2 = L.recite("s09", *NAS, 1.3); L.quiz("q2", 3.0); L.nar("s10", 2.9, 4.6); L.nar("s14", 3.4, 3.4)
+    n = lambda st, x: n0[st] + x; tw = lambda st, w, nth=1, k="n": at_(st, w, k, nth); DV, HOP = 2.2, 3.6; T0 = V.t0 = D - .45   # the light opens while the entrance hands over
     T3, T4, T5, T6, T7, TQ1, T8, T9, TQ2, T10, T14 = [S[k] - .1 for k in ("s03", "s04", "s05", "s06", "s07", "q1", "s08", "s09", "q2", "s10", "s14")]
     for q, d, m in ((T3, DV, "slope"), (T4, HOP, "slope"), (T5, HOP, "slope"), (T6, HOP, "slope"), (TQ1, DV, "pool"), (T8, HOP, "slope"), (T9, DV, "tree"), (TQ2, DV, "pool"), (T10, DV, "slope"), (T14, DV, "valley")): V.move(q, d, m)
     L.PLACES = [("valley", D + 4), ("head jawf", T3 + 2.5), ("halq", T4 + 3), ("lisan", T5 + 3), ("shafatan", T6 + 3), ("first quiz", TQ1 + 1.6), ("khayshum", T8 + 3), ("tree", T9 + 1.6), ("second quiz", TQ2 + 1.6), ("your turn", T10 + 1.6), ("valley by day", T14 + 1.6)]
@@ -94,7 +94,7 @@ def setup(E):
         q0, q1 = ez((p - .08) / .16), ez((p - .76) / .16); q0 < 1 and zoomed(o, now(A, t), (p / .24) ** 2, 1.5, SX if i else 960, 850); q0 > 0 and q1 < 1 and over_(o, lambda v: land(v, t, c), q0); over_(o, lambda v: zoomed(v, now(side, t), ((1 - p) / .24) ** 2, 1.5, SX, 850), q1)
     now = lambda f, t: (lambda c: f(c, t))
     # ---- 4. the places
-    WORDS = [tw("s02", w) for w in ("الْجَوْفْ،", "وَالْحَلْقْ،", "وَاللِّسَانْ،", "وَالشَّفَتَانْ،", "وَالْخَيْشُومْ.")]; ALL5 = tw("s01", "خَمْسُ"); LIT = dict(zip(FIVE_, (T3, T4 + 1.5, T5 + 1.5, T6 + 1.5, T8 + 1.5)))   # when each light comes for good
+    WORDS = [tw("s02", w) for w in ("الْجَوْفْ،", "وَالْحَلْقْ،", "وَاللِّسَانْ،", "وَالشَّفَتَانْ،", "وَالْخَيْشُومْ.")]; ALL5 = tw("s01", "خَمْسُ"); LIT = dict(zip(FIVE_, (T3, T4 + 1.9, T5 + 1.9, T6 + 1.9, T8 + 1.9)))   # when each light comes for good
     def light_of(name, t):
         i = FIVE_.index(name)
         if t < T3 + DV: return max(.34 * win(t, ALL5 + .15 * i, S["s02"] + 5.5, .6, .8), win(t, WORDS[i] - .05, 1e6, .5))

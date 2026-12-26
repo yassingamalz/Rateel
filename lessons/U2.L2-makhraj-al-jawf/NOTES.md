@@ -58,3 +58,6 @@ Source: the book, chapter 6 pp. 94-96, 103-105, 120; chapter 5 pp. 86-91; chapte
 ## Video approved, 2026-12-26
 The owner, in chat: «Fantastico. Fai la copertina» (round r2 on the page not filled in: advised answers kept, camera 3.4 s). His question: why no path is seen between the small islands, though steps are heard. Answer: six in a row touch and hide the stones; not a decision. `entry(spaced=True)` made; offered for this video too (round r3).
 Covers: `cover-scenes.py` from `cover-src/` (a = round opening with the stone, b = three tablets with ا ي و, c = tunnel with three falls).
+
+## Corrections, 2026-12-26 (owner)
+Paths between the small islands seen (`spaced=True`); channel full to the left edge (outside the lips it goes on under the open sky) and the water now runs right to left like the voice (it ran the other way: `duct`, sign of the time); 21 clips of 32 made again. Cover: A, the stone repainted as a grey rock.

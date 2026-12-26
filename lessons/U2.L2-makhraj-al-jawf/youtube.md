@@ -1,5 +1,5 @@
 # U2.L2: YouTube sheet
-Cover: `cover-a.jpg`, `cover-b.jpg`, `cover-c.jpg`, to be chosen by the owner (`cover-scenes.py`, then `../tools/cover.py … .80 big`). Video confirmed by the owner on 2026-12-26. Times from the final video (5:56). Copy the blocks as they are.
+Cover: `cover.jpg` = `cover-a.jpg` with the grey rock, chosen by the owner on 2026-12-26 («mi piace, vai con questa») (`cover-scenes.py`, then `../tools/cover.py … .80 big`). Video confirmed by the owner on 2026-12-26. Times from the final video (5:56). Copy the blocks as they are.
 
 ## Title
 ```
