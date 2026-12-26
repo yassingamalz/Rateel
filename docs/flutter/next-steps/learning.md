@@ -24,3 +24,9 @@ to the owner, who does the round on the phone. Owner's change to the proposal: t
 7. Before release: controls beside the YouTube player, not over it. Taps on the quizzes inside the video: after the first round.
 
 Saved progress follows unit and lesson ids since 2026-12-26 (`ProgressStore`): units and lessons can be moved or added.
+
+## Round 2 (2026-12-26): map of the two paths and the video bands
+Asked on the page, answers in `answers/r2`: `map` (drawing), `base` (lessons 1–5 common, choice at the fork; replaces the
+choice at the first start of r1 if the owner says yes), `video` (bands / crop / black). Nothing is built before his answers.
+Prototype: `docs/flutter/proposals/course-map/` (`map_proto.dart.txt` = the map, `video_bands.diff` = the player).
+To build: courses regrouped in the book's order, «لام التعريف» out until it has lessons, progress stays by unit / lesson id.

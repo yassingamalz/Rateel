@@ -1,0 +1,92 @@
+--- /home/user/Rateel/app_flutter/lib/lessons/video_lesson_page.dart	2026-12-26 01:27:50.036674505 +0000
++++ lib/lessons/video_lesson_page.dart	2026-12-26 10:24:19.557084661 +0000
+@@ -4,6 +4,7 @@
+ import '../help/lesson_help_pages.dart';
+ 
+ import 'dart:math' as math;
++import 'dart:ui' show ImageFilter;
+ 
+ import 'package:flutter/foundation.dart' show kIsWeb;
+ import 'package:material_ui/material_ui.dart';
+@@ -12,6 +13,7 @@
+ 
+ import '../core/haptics.dart';
+ import '../core/network.dart';
++import '../core/review.dart';
+ import '../core/screen_decor.dart';
+ import '../theme/rateel_theme.dart';
+ import 'lesson_data.dart';
+@@ -736,7 +738,7 @@
+               ..._fade(false, _unavailableLayer(u, cx)),
+               // Playing.
+               ..._fade(true, _playingLayer(u, cx)),
+-              Positioned(
++              if (reviewParams['bands'] == null) Positioned(
+                 key: const ValueKey('skip'),
+                 left: u * SkipMetrics.side,
+                 top: u * SkipMetrics.top,
+@@ -955,6 +957,7 @@
+   /// time line; controls always visible on soft dark gradients: the 02 bar,
+   /// the lesson title, «تخطي» and the small ‹ (restart the section / go back).
+   List<Widget> _playingLayer(double u, double cx) {
++    if (reviewParams['bands'] != null) return _bandLayer(u);
+     return [
+       Positioned.fill(key: const ValueKey('video'), child: _player(u)),
+       // Legibility of the controls on any video frame.
+@@ -1024,6 +1027,47 @@
+     ];
+   }
+ 
++  List<Widget> _bandLayer(double u) {
++    final w = MediaQuery.of(context).size.width / u;
++    final band = (w - 100 * 16 / 9) / 2;
++    const d = 13.0;
++    final side = (band - d) / 2;
++    Widget btn(String l, PillGlyph g, VoidCallback f, {Widget? child}) => SizedBox(
++      width: u * d, height: u * d,
++      child: LessonRoundButton(u: u, label: l, glyph: g, light: 0, cream: true, onTap: f, child: child));
++    final n = _bandParts;
++    return [
++      Positioned.fill(
++        key: const ValueKey('ambient'),
++        child: ClipRect(child: ImageFiltered(
++          imageFilter: ImageFilter.blur(sigmaX: u * 7, sigmaY: u * 7),
++          child: Transform.scale(scale: 1.25, child: Image.network(
++            YoutubePlayerController.getThumbnail(videoId: _videoId ?? '', quality: ThumbnailQuality.max, format: ThumbnailFormat.jpeg),
++            fit: BoxFit.cover, errorBuilder: (_, _, _) => const ColoredBox(color: RateelColors.bgBottom))),
++        )),
++      ),
++      const Positioned.fill(key: ValueKey('ambientShade'), child: ColoredBox(color: Color(0x59001A14))),
++      Positioned.fill(key: const ValueKey('video'), child: _player(u)),
++      Positioned(key: const ValueKey('bPause'), right: u * side, top: u * 4,
++        child: btn('إيقاف مؤقت', PillGlyph.play, _togglePlay,
++          child: Center(child: Row(mainAxisSize: MainAxisSize.min, children: [
++            for (var i = 0; i < 2; i++) Container(width: u * 1.3, height: u * 4.6, margin: EdgeInsets.symmetric(horizontal: u * .55), decoration: BoxDecoration(color: RateelColors.label, borderRadius: BorderRadius.circular(u * .6))),
++          ])))),
++      Positioned(key: const ValueKey('back'), right: u * side, bottom: u * 4, child: btn('أعد القسم', PillGlyph.previous, _back)),
++      Positioned(key: const ValueKey('bSkip'), left: u * side, bottom: u * 4, child: btn('تخطي', PillGlyph.forward, _finish)),
++      Positioned(key: const ValueKey('bSteps'), left: 0, width: u * band, top: u * 6,
++        child: IgnorePointer(child: Column(children: [
++          for (var i = 0; i < n.$2; i++) Container(
++            width: u * 2.2, height: u * (i == n.$1 ? 9 : 5), margin: EdgeInsets.only(bottom: u * 1.6),
++            decoration: BoxDecoration(borderRadius: BorderRadius.circular(u * 1.1),
++              color: i <= n.$1 ? RateelColors.gold : RateelColors.progressTrack,
++              border: Border.all(color: RateelColors.gold.withValues(alpha: .5), width: u * .2))),
++        ]))),
++    ];
++  }
++
++  (int, int) get _bandParts => (1, 5);
++
+   /// The whole video, 16:9 at the full screen height, centred on dark
+   /// bands. The poster stays on top until the video plays and while the pause
+   /// menu is open (the platform view cannot be blurred by the 02 veil).
+@@ -1057,7 +1101,7 @@
+       behavior: HitTestBehavior.opaque,
+       onTap: _togglePlay,
+       child: ColoredBox(
+-        color: Colors.black,
++        color: reviewParams['bands'] == null ? Colors.black : Colors.transparent,
+         child: Center(
+           child: AspectRatio(
+             aspectRatio: 16 / 9,

@@ -860,27 +860,27 @@
  "learning": {
   "title": "Rateel percorso di apprendimento",
   "h1": "percorso di apprendimento",
-  "doc": "answers/r1",
+  "doc": "answers/r2",
   "md": "docs/flutter/next-steps/learning.md",
   "intro": [
-   "Come le lezioni nuove entrano nell'app. La mia proposta: <b>prima colleghiamo i video già pronti</b>, tu fai il giro sul telefono come un vero studente, e <b>subito dopo apriamo il percorso breve</b>. Le schermate segnate «anteprima» sono una prova: nell'app non è ancora cambiato niente."
+   "<b>Nuovo giro: la mappa con i due percorsi, e il video.</b> Le immagini sono una prova fatta con le card vere dell'app: nell'app non è ancora cambiato niente. Le tue risposte del primo giro restano salvate."
   ],
   "stats": [
    [
-    "7",
-    "video pubblici su YouTube (intro + lezioni 1–6)"
+    "1–66",
+    "il percorso completo, nell'ordine del libro (deciso)"
    ],
    [
-    "3",
-    "già programmati: 28 e 31 dicembre, 4 gennaio"
-   ],
-   [
-    "66 / 66",
-    "lezioni con lettura e domande già nell'app (testi in bozza)"
+    "2",
+    "percorsi che si dividono e si ricongiungono"
    ],
    [
     "0 / 13",
     "video confermati per il percorso breve"
+   ],
+   [
+    "9% + 9%",
+    "schermo che oggi resta nero ai lati del video"
    ]
   ],
   "tasks": [
@@ -889,23 +889,23 @@
     [
      [
       "d",
-      "Togliere i video vecchi dalla prima unità",
-      "domanda 1"
-     ],
-     [
-      "d",
-      "Intro + lezioni 1–6 dentro l'app, con i capitoli veri",
-      "domanda 2"
-     ],
-     [
-      "d",
-      "Le lezioni programmate si accendono da sole il giorno di uscita",
-      "domanda 5"
-     ],
-     [
-      "y",
-      "APK di prova",
+      "Video vecchi tolti, intro e lezioni 1–5 all'inizio",
       ""
+     ],
+     [
+      "d",
+      "Capitoli veri, lettura facoltativa",
+      ""
+     ],
+     [
+      "d",
+      "Le lezioni programmate si accendono da sole",
+      ""
+     ],
+     [
+      "d",
+      "APK di prova 1.0.906",
+      "mandato in chat"
      ]
     ]
    ],
@@ -914,48 +914,53 @@
     [
      [
       "w",
-      "Fai le lezioni 1–6 sul telefono: video, lettura, domande",
+      "Provi le lezioni 1–6 sul telefono",
       ""
      ],
      [
       "w",
       "Mi mandi le note",
       ""
+     ]
+    ]
+   ],
+   [
+    "3. Mappa dei percorsi",
+    [
+     [
+      "d",
+      "Ordine del libro per il percorso completo",
+      "deciso"
+     ],
+     [
+      "w",
+      "Approvi il disegno della mappa",
+      "domande 1 e 2"
      ],
      [
       "y",
-      "Correggo e ti rimando l'APK",
+      "La costruisco nell'app",
       ""
+     ],
+     [
+      "l",
+      "Il percorso breve si apre",
+      "quando ha i suoi 13 video"
      ]
     ]
    ],
    [
-    "3. Percorso breve",
+    "4. Video",
     [
      [
-      "l",
-      "Scelta all'inizio: breve o completo",
-      "quando i 13 video sono pronti"
+      "w",
+      "Scegli come riempire i lati",
+      "domanda 3"
      ],
      [
-      "l",
-      "I 13 video del percorso breve",
-      "0 / 13"
-     ]
-    ]
-   ],
-   [
-    "4. Prima della pubblicazione",
-    [
-     [
-      "l",
-      "Pulsanti accanto al video, non sopra",
-      "domanda 6"
-     ],
-     [
-      "l",
-      "Domande dentro il video da toccare",
-      "dopo il primo giro"
+      "y",
+      "Pulsanti fuori dal video",
+      ""
      ],
      [
       "w",
@@ -967,218 +972,132 @@
   ],
   "qs": [
    {
-    "id": "old",
-    "sec": "Subito",
-    "t": "Tolgo i video vecchi dalla prima unità?",
+    "id": "map",
+    "sec": "La mappa",
+    "t": "Ti piace la mappa con i due percorsi?",
     "shots": [
      {
-      "src": "img/lessonsold.jpg",
-      "cap": "Oggi: la prima unità, con 3 video vecchi",
-      "box": [
-       [
-        2,
-        32,
-        86,
-        46
-       ]
-      ]
+      "src": "img/map-full.jpg",
+      "cap": "Tutta la mappa insieme, da destra a sinistra. Sul telefono si scorre. Tocca per ingrandire."
      },
      {
-      "src": "img/dead.jpg",
-      "cap": "Quello che si vede aprendo un video che non esiste più"
-     }
-    ],
-    "cosa": "Chi apre l'app per la prima volta trova 3 video vecchi. Il primo, «مقدمة في علم التجويد», in realtà è una lezione sull'iqlab di un altro insegnante. Il secondo e il terzo non esistono più su YouTube. Le tue lezioni nuove arrivano solo dopo le unità vecchie.",
-    "perche": "È la prima cosa che vede un utente, e oggi non funziona.",
-    "o": [
-     [
-      "replace",
-      "Sì: al loro posto la tua intro, poi subito le lezioni 1–5",
-      "Le altre unità vecchie (letture, pratica) vanno in fondo al corso, non si perdono",
-      1
-     ],
-     [
-      "remove_all",
-      "Sì, e togli anche tutte le altre unità vecchie di questo corso"
-     ],
-     [
-      "keep",
-      "Lasciali per ora"
-     ]
-    ]
-   },
-   {
-    "id": "form",
-    "t": "Com'è fatta una lezione?",
-    "shots": [
-     {
-      "src": "img/lessonsnew.jpg",
-      "cap": "Anteprima: lezione 5, con il video come primo passo",
-      "box": [
-       [
-        58,
-        32,
-        31,
-        45
-       ]
-      ]
+      "src": "img/map-fork.jpg",
+      "cap": "Sul telefono: finite le basi, la strada si divide"
      },
      {
-      "src": "img/newvideo.jpg",
-      "cap": "Anteprima: il video aperto nell'app (qui c'è la copertina)"
-     }
-    ],
-    "cosa": "Ogni lezione oggi ha due passi: lettura e domande. Il video diventa il primo dei tre, diviso nei suoi capitoli.",
-    "perche": "Video, lettura e domande insieme sono circa 18 minuti. Chi ha poco tempo deve poter andare avanti lo stesso.",
-    "o": [
-     [
-      "optional",
-      "Video → lettura facoltativa → domande",
-      "Per finire la lezione bastano video e domande",
-      1
-     ],
-     [
-      "all",
-      "Video → lettura → domande, tutte obbligatorie"
-     ],
-     [
-      "noread",
-      "Solo video e domande dove il video c'è"
-     ]
-    ]
-   },
-   {
-    "id": "paths",
-    "sec": "Il giro più veloce",
-    "t": "Come si sceglie il percorso breve?",
-    "shots": [
-     {
-      "src": "img/paths.jpg",
-      "cap": "Anteprima: la scelta al primo avvio, al posto dei tre livelli",
-      "box": [
-       [
-        28,
-        41,
-        43,
-        38
-       ]
-      ]
+      "src": "img/map-meet.jpg",
+      "cap": "Dove i due percorsi si incontrano"
      },
      {
-      "src": "img/courses.jpg",
-      "cap": "Oggi: i corsi, uno dopo l'altro e chiusi col lucchetto"
+      "src": "img/map-light.jpg",
+      "cap": "Tema chiaro"
      }
     ],
-    "cosa": "Breve = 13 lezioni: nun sakina e tanwin (6), ghunna e nun/mim doppie (2), mim sakina (4), madd naturale (1). Completo = le 66 lezioni nell'ordine del libro, come su YouTube. I progressi sono gli stessi e si può cambiare percorso quando si vuole.",
-    "perche": "Oggi chi parte da zero deve finire quattro corsi prima del nun sakina, fra cui i makharij con 18 lezioni. L'ordine dell'app non è né quello breve né quello del libro.",
+    "cosa": "Si parte tutti dalle basi (1–5). Sopra, il completo passa da lettere, makharij e sifat (6–26). Sotto, il breve va subito a nun e mim doppie (24 e 26). Si incontrano al nun sakina e proseguono insieme: 27–32, 33–37, 38. Lì una bandierina segna la fine del breve, poi si continua fino alla 66.",
+    "perche": "Chi fa il breve non perde niente: le lezioni già fatte valgono anche nel completo, e può tornare alla strada di sopra quando vuole. Il titolo grande «المسارات التعليمية» lascia il posto alle due righe. Il corso vuoto «لام التعريف» esce dalla mappa finché non ha lezioni, perché oggi blocca tutto quello che viene dopo.",
     "o": [
      [
-      "choose",
-      "Si sceglie al primo avvio, il breve è già selezionato",
-      "Il test di livello resta per chi sa già qualcosa",
+      "yes",
+      "Sì, costruiscila così",
+      "Finché mancano i video, la strada breve si vede chiusa con «قريبًا»",
       1
      ],
      [
-      "short_default",
-      "Tutti partono dal breve, il completo si trova nei corsi"
+      "title",
+      "Sì, ma tieni il titolo grande in alto",
+      "Le card diventano più piccole"
      ],
      [
-      "full_only",
-      "Solo il completo per ora"
+      "change",
+      "Da cambiare: lo scrivo nella nota"
      ]
     ]
    },
    {
-    "id": "shortvideo",
-    "t": "I video del percorso breve non sono pronti: come facciamo?",
-    "cosa": "Delle 13 lezioni nessuna ha un video confermato. L'iqlab è pronto da rivedere e altre 6 dell'unità 5 sono in pausa, in attesa dei disegni. Lettura e domande invece ci sono già per tutte.",
-    "perche": "Avevi già deciso di fare l'unità 5 subito dopo l'introduzione, ma il lavoro è andato avanti con le unità 1 e 2.",
-    "o": [
-     [
-      "open_u5",
-      "Apriamo il breve con lettura e domande, e dopo la lezione 10 i video passano all'unità 5",
-      "Ogni video entra nell'app appena è pubblico",
-      1
-     ],
-     [
-      "open_order",
-      "Apriamo il breve, ma i video continuano nell'ordine del libro"
-     ],
-     [
-      "wait",
-      "Il breve si apre solo quando ha i suoi video"
-     ]
-    ]
-   },
-   {
-    "id": "sched",
-    "sec": "Dettagli del giro",
-    "t": "E le lezioni 7, 8 e 9, già programmate?",
-    "cosa": "Fino al giorno di uscita su YouTube sono private, quindi l'app non può mostrarle.",
-    "perche": "Senza una regola, chi arriva lì vede «video non disponibile».",
-    "o": [
-     [
-      "auto",
-      "Prima dell'uscita lettura e domande, poi il video compare da solo",
-      "Senza aggiornare l'app",
-      1
-     ],
-     [
-      "soon",
-      "La lezione mostra «presto» con la data"
-     ],
-     [
-      "publish",
-      "Le pubblico prima"
-     ]
-    ]
-   },
-   {
-    "id": "player",
-    "t": "I pulsanti sopra il video di YouTube",
+    "id": "base",
+    "t": "Le lezioni 1–5 valgono per tutti e due i percorsi?",
     "shots": [
      {
-      "src": "img/newvideo.jpg",
-      "cap": "I pulsanti dell'app coprono in parte il video",
+      "src": "img/map-fork.jpg",
+      "cap": "La scelta arriva qui, al bivio",
       "box": [
        [
-        1,
-        3,
-        23,
-        13
+        57,
+        42,
+        13,
+        16
+       ]
+      ]
+     }
+    ],
+    "cosa": "Nel primo giro avevi scelto di decidere il percorso al primo avvio. Con questa mappa la scelta può stare al bivio, dopo le basi: si tocca una strada o l'altra.",
+    "perche": "Le lezioni 1–5 hanno già il video e si guardano in poco tempo. Il breve passa da 13 a 18 lezioni.",
+    "o": [
+     [
+      "common",
+      "Sì: basi per tutti, poi si sceglie al bivio",
+      "Niente domanda in più al primo avvio",
+      1
+     ],
+     [
+      "start",
+      "No: si sceglie al primo avvio, e il breve salta le basi",
+      "Resta di 13 lezioni"
+     ]
+    ]
+   },
+   {
+    "id": "video",
+    "sec": "Il video",
+    "t": "Perché il video non riempie tutto lo schermo, e cosa facciamo?",
+    "shots": [
+     {
+      "src": "img/video-now.jpg",
+      "cap": "Oggi: video intero, due bande nere, pulsanti sopra le scritte",
+      "box": [
+       [
+        0,
+        0,
+        8.8,
+        100
        ],
        [
-        90,
-        1,
-        10,
-        20
-       ],
-       [
-        2,
-        74,
-        26,
-        18
+        91.2,
+        0,
+        8.8,
+        100
        ]
       ]
+     },
+     {
+      "src": "img/video-bands.jpg",
+      "cap": "Proposta: video intero, pulsanti nelle bande, bande con i colori della copertina"
+     },
+     {
+      "src": "img/video-crop.jpg",
+      "cap": "Ingrandito fino ai bordi: si perde quasi un quinto dell'altezza"
+     },
+     {
+      "src": "img/video-tablet.jpg",
+      "cap": "Tablet: il video tocca i lati, ma avanza spazio sopra e sotto"
      }
     ],
-    "cosa": "YouTube vieta di mettere elementi sopra il suo lettore, e la nostra schermata lo fa: capsula, pausa, «تخطي».",
-    "perche": "Per la prova sul telefono non cambia nulla. Per la pubblicazione sullo store è un rischio.",
+    "cosa": "È una questione di forme, non un errore. I video sono 16:9, lo schermo del telefono è più lungo e stretto (circa 19,5:9). A tutta altezza il video non arriva ai lati. Il tablet è più quadrato, quindi lo spazio avanza sopra e sotto.",
+    "perche": "Avevi scritto che il video si deve vedere per intero. Senza tagliarlo, l'unico modo per far sparire il nero è usare bene i lati. In più, YouTube vieta di mettere pulsanti sopra il suo lettore.",
     "o": [
      [
-      "before_release",
-      "Fai il giro così, e lo sistemo prima della pubblicazione",
-      "Ti preparo due disegni con i pulsanti di lato",
+      "bands",
+      "Pulsanti nelle bande, colorate come il video",
+      "Sui telefoni senza bande e sui tablet i pulsanti vanno nello spazio sopra e sotto, o in una colonna stretta",
       1
      ],
      [
-      "now",
-      "Sistemalo prima del giro"
+      "crop",
+      "Ingrandisci fino ai bordi, anche se taglia sopra e sotto"
      ],
      [
-      "host",
-      "Valutiamo di ospitare noi i video",
-      "Costo a parte, e le visualizzazioni non contano su YouTube"
+      "black",
+      "Bande nere, ma pulsanti fuori dal video"
      ]
     ]
    }
