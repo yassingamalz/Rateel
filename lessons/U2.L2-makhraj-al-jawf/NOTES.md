@@ -61,3 +61,4 @@ Covers: `cover-scenes.py` from `cover-src/` (a = round opening with the stone, b
 
 ## Corrections, 2026-12-26 (owner)
 Paths between the small islands seen (`spaced=True`); channel full to the left edge (outside the lips it goes on under the open sky) and the water now runs right to left like the voice (it ran the other way: `duct`, sign of the time); 22 clips of 32 made again. Cover: A, the stone repainted as a grey rock.
+The owner's yes to film, cover, day and hour: 2026-12-26. On Drive and YouTube (14lvqjs-tvc), scheduled for 2027-01-07 17:00 Italian time.

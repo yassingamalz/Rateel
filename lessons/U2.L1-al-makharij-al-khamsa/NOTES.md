@@ -51,3 +51,4 @@ To be seen by a teacher: ع and ق on the still sheet `story/tavola-bocca.jpg`.
 
 ## Corrections, 2026-12-26 (owner), before its release of 4 January
 Paths between the small islands seen; little clouds hide the islands and open one after the other (rule for the first lesson of a unit); camera between the springs 3.6 s in place of 2.9, with 0.7 s more before the voice (s04, s05, s06, s08): the film is 5:39. Everything else as approved on 2026-12-25.
+The owner's yes to the corrected film: 2026-12-26. Uploaded again (F873JKeeMzQ), same day and hour; the old one (xgOt3RjwW1k) is private without an hour.

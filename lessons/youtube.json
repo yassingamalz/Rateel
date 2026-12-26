@@ -66,9 +66,18 @@
   "scheduled": "2026-12-31T16:00:00Z"
  },
  "U2.L1-al-makharij-al-khamsa": {
-  "video": "xgOt3RjwW1k",
+  "old": [
+   "xgOt3RjwW1k"
+  ],
+  "video": "F873JKeeMzQ",
   "cover": true,
   "playlist": "PLG4WgSg4-qLo",
   "scheduled": "2027-01-04T16:00:00Z"
+ },
+ "U2.L2-makhraj-al-jawf": {
+  "video": "14lvqjs-tvc",
+  "cover": true,
+  "playlist": "PLG4WgSg4-qLo",
+  "scheduled": "2027-01-07T16:00:00Z"
  }
 }

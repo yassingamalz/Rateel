@@ -12,8 +12,8 @@ PRIMA leggi: lessons/START.md, lessons/LESSON-PROMPT.md, lessons/ORGANS.md, less
 
 Segui i passi e le regole di LESSON-PROMPT.md, con tutti i suoi STOP. In più:
 
-1. L'UNITÀ CONTINUA. Due isolette già accese, la luce va alla terza, quella del pozzo. Usa entry(…, spaced=True): isolette più piccole e distanti, così le pietre della stradina si VEDONO mentre si sentono i passi. Stesse cinque colombe, stessa testa, stessa voce, stesso shaykh. La lezione 10 finisce dicendo «ci vediamo al pozzo»: si riparte da lì, con qualcosa di nuovo nella valle.
-2. CAMERA come nella lezione 10 (3,4 secondi), se nelle risposte non ho chiesto altro (NOTES.md della lezione 10).
+1. L'UNITÀ CONTINUA. Due isolette già accese, la luce va alla terza, quella del pozzo. Usa entry(…, spaced=True): isolette più piccole e distanti, così le pietre della stradina si VEDONO mentre si sentono i passi; niente nuvolette, che ci sono solo nella prima lezione di un'unità. Stesse cinque colombe, stessa testa, stessa voce, stesso shaykh. La lezione 10 finisce dicendo «ci vediamo al pozzo»: si riparte da lì, con qualcosa di nuovo nella valle.
+2. CAMERA: ogni passaggio da un luogo all'altro 3,6 secondi, come nella lezione 9 corretta.
 3. NON RIPETERE le lezioni 9 e 10. Il cuore: tre piani dello stesso pozzo, due lettere per piano (ء ه, ع ح, غ خ). Il testo in U2.L3.json è vecchio: riscrivilo. La ع e la ح si sono già sentite nella 9.
 4. DI' PERCHÉ, con la fonte. Le parole difficili si spiegano la prima volta. Non parlare di اظهار, arriva nell'unità 5.
 5. GLI ORGANI. Le posizioni della gola (corde vocali, epiglottide, fondo della lingua) sono quelle che si vedono meno: guardale sul libro, pp. 98-100, con una prova del movimento prima del video. Il naso non si accende. Se resta un dubbio dimmelo, non inventare.

@@ -312,3 +312,4 @@ The owner saw that the backgrounds of U0.L1 were not made with ChatGPT. Checked:
 - **A stone on a cover** is grey, with facets and cracks: rose and smooth is not read as a stone.
 - `youtube.py renew` takes the hour of release off the old video (otherwise both come out); then `schedule` the new one.
 - **After every `render` count the frames** (`ffprobe … nb_frames` against `E.cuts(32)`): a clip stopped by a time limit is still a good file, only shorter, and `assemble` does not say it: 24 frames were missing in U2.L2 and the picture would have run one second before the voice. Seen only from the length of the finished file.
+- Drive connector: an image needs `disableConversionToGoogleType` too, or it becomes an empty Google document.

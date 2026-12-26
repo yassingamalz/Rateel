@@ -10,7 +10,7 @@ PRIMA leggi: lessons/START.md, lessons/LEARNED.md, lessons/STATUS.md, docs/flutt
 
 All'inizio:
 - dammi subito il link e il codice per ChatGPT (docs/CODEX.md);
-- se le lezioni 7 (dal 28 dicembre 2026), 8 (dal 31 dicembre 2026), 9 (dal 4 gennaio 2027) e 10 (data in lessons/STATUS.md), tutte dalle 17:00 ora italiana, sono già pubbliche e senza primo commento, mettilo con lessons/tools/youtube.py comment. Io lo fisso a mano.
+- se le lezioni 7 (dal 28 dicembre 2026), 8 (dal 31 dicembre 2026), 9 (dal 4 gennaio 2027) e 10 (dal 7 gennaio 2027), tutte dalle 17:00 ora italiana, sono già pubbliche e senza primo commento, mettilo con lessons/tools/youtube.py comment. Io lo fisso a mano.
 
 POI, in quest'ordine:
 1. IL CANALE. Guarda com'è adesso سراج الأحاديث (@siraajalahadith): circa 3.290 iscritti e 145 video, quasi tutti recitazioni. Proponimi nome, handle, immagine, banner, descrizione, sezioni della pagina, playlist «رَتِّلْ» in alto, nello stile di Rateel. Per il nome dimmi che cosa si guadagna e che cosa si rischia con chi è già iscritto. Dimmi anche se mettere il numero della lezione sulle copertine. Prima 2-3 campioni di immagine e banner. STOP: scelgo io. Dimmi che cosa puoi fare tu con la chiave e che cosa devo fare io a mano, passo per passo.
