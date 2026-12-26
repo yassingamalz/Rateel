@@ -514,3 +514,26 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] U2.L1, positions of the mouth for ع, ق and the quick letters of the recitation: to be seen by a teacher of tajwid, better before 2027-01-04.
 - [ ] YouTube, U1.L2: after 2026-12-28 17:00 write the first comment (`youtube.py comment U1.L2-ada-an-nutq`); the owner pins it by hand.
 - [ ] **U1.L2, doubts for a teacher of tajwid** (`lessons/U1.L2-ada-an-nutq/NOTES.md`): the still sheet of the mouth, the three parts of الحافة.
+
+## Published lessons: reach on YouTube, and lessons 1-3 (owner, 2026-12-26)
+The owner watched all the lessons public on YouTube (N. 00-06) and finds them very good. **Nothing is to be touched now.**
+- [ ] **Study: why the published lessons seem to reach nobody** (owner, 2026-12-26: a next session studies only this; prompt:
+      `lessons/YOUTUBE-REACH-PROMPT.md`). His doubt, not verified: YouTube may have limited them because public videos were deleted
+      and published again, or because all came out one after the other. Facts: N. 00, 01, 02 public on 2026-12-24, deleted and
+      published again with new links on 2026-12-25, the day N. 03-06 came out too. The owner remembers about 8 views and 17 people
+      reached on one of the deleted videos; `DECISIONS.md` has 4, 4 and 5 views for the three. On 2026-12-26 the new ones are
+      one day old. Until the study is done, no public video is deleted or replaced; the scheduled ones stay as they are.
+- The next item waits for that study: is it worth replacing videos that are already public?
+- [ ] **Lessons 1, 2 and 3 (U0.L1 «الْقُرْآنُ الْكَرِيمُ», U0.L2 «مَا هُوَ عِلْمُ التَّجْوِيدِ؟», U0.L3 «حُكْمُ التَّجْوِيدِ»): think about whether to make them
+      again.** The owner finds them a bit different from the others and some concepts and names difficult. Only to think about: no
+      work without his word. Checked by Claude on 2026-12-26 (sources and story sheets on branch `lessons`, not the final videos):
+      - **Pictures. Lesson 1 is the different one:** its objects are painted with ChatGPT (`tools/u0l1.list`), but its places are not:
+        it uses the older flat city / garden / hall (`engine/places.py`: ChatGPT elements turned into flat silhouettes) and a map drawn
+        by code. It is the only one of lessons 1-6 without its own painted places (no `u0l1bg.list`). Lessons 2 and 3 have painted
+        places and objects (`u0l2bg`, `u0l2`, `u0l3bg`, `u0l3`), like 4, 5 and 6.
+      - **Words.** The rule «every difficult word is explained by the voice» is of 2026-12-25 and starts from U0.L5: lessons 1-4 were
+        written before it. Left without a simple explanation (Claude's reading):
+        U0.L1 المعجز، المتعبَّد بتلاوته، المتحدَّى به، المستفيض، يحيل العقل، الإسناد، رسم المصاحف, and many names in one lesson;
+        U0.L2 ترعيد، تطنين، تمضيغ، تقعير (s08, probably the owner's dictated «Taraid, Sotranin»), الصفات الذاتية والعرضية،
+        المتماثلان والمتجانسان، تمطيط; U0.L3 (the hardest) حيّز، الإعراب، التزيينية، الهمس، التفشي، التلقي والمشافهة، السليقة.
+      - Claude's advice, not decided: U0.L3 and U0.L2 new words and voice, keeping the pictures; U0.L1 painted places and simpler words.
