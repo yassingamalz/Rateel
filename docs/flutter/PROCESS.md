@@ -50,6 +50,8 @@ tools/flutter-review/build-apk.sh
   `org.gradle.workers.max=1`); parallel downloads hit the proxy's rate limits. If a download still fails (429,
   timeout), re-run the script: Gradle resumes from its cache. Java/Gradle already trust the proxy CA through
   `JAVA_TOOL_OPTIONS`; never disable TLS checks.
+- `Could not find … repo.maven.apache.org` (2026-12-26: Maven Central fails through the proxy): in the container only,
+  `mkdir -p ~/.gradle/init.d && cp tools/flutter-review/central-mirror.gradle ~/.gradle/init.d/`, then run the script again.
 - The APK is sent in the chat or published as a GitHub release asset, never committed.
 
 ### Version and signing
