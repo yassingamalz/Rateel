@@ -8,7 +8,7 @@ The rest is as in opening.py (light, moon, sounds)."""
 import cv2, math, numpy as np, world as WD
 F = np.float32; W, H = WD.W, WD.H; ez = WD.ez; cl = lambda x: min(1., max(0., x))
 from opening import LETTERS
-def entry(L, E, island, lesson, objects, arrive, moon=(960, 330), t0=.35, fall=1.0, near=None, style="stones", heart=56):
+def entry(L, E, island, lesson, objects, arrive, moon=(960, 330), t0=.35, fall=1.0, near=None, style="stones", heart=56, spaced=False):
     """near(o, t, v) = things that pass very near while we go down, v 0..1; heart = radius of the light at the end: as large as the heart of the shape it becomes, or two shapes are seen one over the other (owner, 2026-12-25)"""
     if style == "map": t0, fall = .95, 1.1   # all the big islands are seen first (owner, 2026-12-25): the light goes from the island before to the island of the unit
     ids = {k: L.job(h, 300) for k, h in LETTERS.items()}; C, box = {}, []; step = .95; dn = 2.6
@@ -17,7 +17,7 @@ def entry(L, E, island, lesson, objects, arrive, moon=(960, 330), t0=.35, fall=1
     cont = style == "map" and lesson > 0; tc = ts   # a unit already begun (owner, 2026-12-25): its island and the small islands already seen are lit from the first second; the light waits on the last of them and goes on the stones to the next. Same length for every lesson
     if cont: ts, step = tm + 1.5 + .6, 1.3; tg = ts + step + .5
     d = tg + dn
-    n = len(objects); K = .62 if n <= 3 else .5
+    n = len(objects); K = .62 if n <= 3 else .40 if spaced else .5; SP = 1760. if spaced else 1040.   # spaced (owner, 2026-12-26): smaller islands, farther apart, so that the stones between them are SEEN; with six in 1040 they touch and hide the stones, while the steps are heard
     def T(k, h=None):
         if (k, h) not in C:
             a = E.tp(ids[k])[0]; ys, xs = np.where(a > .2); a = a[ys.min():ys.max() + 1, xs.min():xs.max() + 1]; q = h / a.shape[0] if h else .5; a = cv2.resize(a, None, fx=q, fy=q, interpolation=cv2.INTER_AREA); C[k, h] = np.dstack([a[..., None] * E.CREAM, a]).astype(F)
@@ -25,7 +25,7 @@ def entry(L, E, island, lesson, objects, arrive, moon=(960, 330), t0=.35, fall=1
     def start():
         import islands as I, unit as UN; from painted import Painted
         M = Painted(E, T); U = UN.Unit.__new__(UN.Unit); U.M, U.T, U.E, U.n, U.k = M, T, E, n, K; ix, iy, k = I.POS[island]
-        A = np.linspace(0, 1, n) if n > 1 else [0.]; U.pos = [(ix + 520 - 1040 * a, iy + 715 + 95 * math.sin(math.pi * a)) for a in A]; U.base = [[U.islet(j, q) for q in (0, 1)] for j in range(n)]
+        A = np.linspace(0, 1, n) if n > 1 else [0.]; U.pos = [(ix + 520 + (SP - 1040) * .1 - SP * a, iy + 715 + 95 * math.sin(math.pi * a)) for a in A]; U.base = [[U.islet(j, q) for q in (0, 1)] for j in range(n)]
         def way(a, b, bend, ra, rb): a, b = F(a), F(b); v = b - a; e = lambda q: 1 / math.hypot(q[0] / (UN.rx * K), q[1] / (UN.ry * K)); v = v / np.hypot(*v); p = a + v * ((e(v) if ra else 0) + 26) + (0, 16); q = b - v * (e(v) + 26) + (0, 16); l = np.hypot(*(q - p)); m = max(2, int(l / 62)); u = ((np.arange(m) + .5) / m)[:, None]; return p + (q - p) * u + F(bend) * np.sin(np.pi * u)
         front = (ix + 250 * k, iy + (I.RY * .82 + I.DEEP) * k); U.roads = [way(front, U.pos[0], (34, 0), 0, 1)] + [way(U.pos[j], U.pos[j + 1], (0, 30), 1, 1) for j in range(n - 1)]; box.append((I, UN, M, U)); return box[0]
     def boat(t, I, U):

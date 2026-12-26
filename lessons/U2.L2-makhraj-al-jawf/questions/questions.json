@@ -2,6 +2,87 @@
  "title": "Lezione 10: le tue scelte",
  "rounds": [
   {
+   "id": "r3",
+   "name": "Copertina, stradine e uscita",
+   "intro": "Il video è approvato. Adesso scegliamo la copertina, le stradine e il giorno. Il mio consiglio è già indicato.",
+   "q": [
+    {
+     "id": "scena",
+     "t": "Quale copertina?",
+     "p": [
+      [
+       "cover-a.jpg",
+       "A: l'apertura rotonda con la pietra"
+      ],
+      [
+       "cover-b.jpg",
+       "B: le tre lettere, una sola sorgente"
+      ],
+      [
+       "cover-c.jpg",
+       "C: il tunnel con tre cascate"
+      ]
+     ],
+     "c": "Stesso stile delle altre: stemma, titolo in oro, isola a destra. Il titolo dice: «Come escono le lettere del madd? Makhraj al-Jawf».",
+     "w": "Consiglio la B: si leggono subito le tre lettere, e l'acqua che esce da una sola sorgente è l'idea della lezione. La A è bella e ricorda una bocca aperta, ma chi non ha visto il video non sa che cos'è la pietra.",
+     "o": [
+      "A, l'apertura rotonda",
+      "B, le tre lettere",
+      "C, il tunnel",
+      "Nessuna: scrivo che cosa cambiare"
+     ],
+     "r": 1
+    },
+    {
+     "id": "stradine",
+     "t": "Facciamo vedere le stradine tra le isolette già in questo video?",
+     "p": [
+      [
+       "story/stradine-ora.jpg",
+       "Adesso: le isolette si toccano e coprono le pietre"
+      ],
+      [
+       "story/stradine.jpg",
+       "Prova: isolette più piccole e distanti, le pietre si vedono"
+      ]
+     ],
+     "c": "Cambiano solo i primi 10 secondi circa. Il resto del video resta identico.",
+     "w": "Hai ragione tu: i passi si sentono, quindi la stradina si deve vedere. Dalla prossima lezione sarà comunque così.",
+     "o": [
+      "Sì, anche in questo video",
+      "No, solo dalla prossima lezione"
+     ],
+     "r": 0
+    },
+    {
+     "id": "giorno",
+     "t": "Quando deve uscire?",
+     "p": [],
+     "c": "Esce da solo, all'ora scelta (ora italiana).",
+     "w": "Le lezioni 7, 8 e 9 escono lunedì 28 dicembre, giovedì 31 dicembre e lunedì 4 gennaio. Così resta lo stesso ritmo.",
+     "o": [
+      "Giovedì 7 gennaio alle 17:00",
+      "Lunedì 11 gennaio alle 17:00",
+      "Un altro giorno: lo scrivo nella nota"
+     ],
+     "r": 0
+    },
+    {
+     "id": "ok3",
+     "t": "Carico su Drive e su YouTube, privato e programmato?",
+     "p": [],
+     "c": "Se dici sì, carico tutto con la copertina e il giorno scelti qui sopra.",
+     "w": "Fino all'ora di uscita il video resta privato.",
+     "o": [
+      "Sì, carica e programma",
+      "No, prima correggi (scrivi cosa)"
+     ],
+     "r": 0,
+     "end": true
+    }
+   ]
+  },
+  {
    "id": "r2",
    "name": "Il video intero",
    "intro": "Guarda prima il video che ti ho mandato in chat (5 minuti e 56). Poi tocca una risposta per ogni domanda. Il mio consiglio è già indicato.",

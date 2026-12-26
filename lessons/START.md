@@ -24,7 +24,8 @@ Testo coranico solo da quran.com. Niente critic e niente pull request senza il m
 - **U1.L2** (N. 07) done (2026-12-25, approved by the owner; **second model of unit 1**): 5:42, first lesson with the moving painted head (`engine/organs.py`, `headpaint.py`, rules in `ORGANS.md`); entrance that goes on from the small islands already done (`entry.py`); on Drive; on YouTube private and **scheduled** for 2026-12-28 16:00 UTC (https://youtu.be/bBF-wg-2SmY); after that write its first comment.
 - **U1.L3** (N. 08) done (2026-12-25, approved by the owner, «mi piace un sacco anche la chiusura»; **third model, and the model for the end of a unit**: `engine/unitend.py`): 5:35; cover B; on Drive; on YouTube private and **scheduled** for 2026-12-31 16:00 UTC (https://youtu.be/FCGZ_EKQ8aA); after that write its first comment. Unit 1 is finished.
 - **U2.L1** (N. 09) done: video 5:37 confirmed by the owner on 2026-12-25 (**model of unit 2**); cover A (without the name of the unit); on Drive; on YouTube private and **scheduled** for 2027-01-04 16:00 UTC (https://youtu.be/xgOt3RjwW1k); after that write its first comment.
-- **Next: U2.L2** (N. 10), prompt ready in `U2.L2-makhraj-al-jawf/PROMPT.md`; after it the CHANNEL STOP.
+- **U2.L2** (N. 10): video 5:56 approved by the owner on 2026-12-26 (**newest model of unit 2**); cover, day of release: waiting for his choice (round r3).
+- **Next: the CHANNEL STOP**, prompt in `CHANNEL-STOP-PROMPT.md`. Then U2.L3 (N. 11), prompt in `U2.L3-makharij-al-halq/PROMPT.md`.
 - **U5.L1 to U5.L5, U5.L7** paused (sessions in `AGENTS-PLAN.md`): they use objects drawn by code; list in the `NOTES.md` of each.
 
 ## To do before the next video is rendered

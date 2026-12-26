@@ -54,3 +54,7 @@ Source: the book, chapter 6 pp. 94-96, 103-105, 120; chapter 5 pp. 86-91; chapte
 - New positions `kaf`, `sad` in `engine/organs.py` (only for the recitation). In quick words the short َ is `fathas` (small opening): with the full `fatha` the tongue ran 18 mm a frame, now 8.6 at most.
 - The three signs that come to the ا and fall: Ibn al-Jazari's «لَا تَقْبَلُ حَرَكَةً أَبَدًا». His name is written, he is not drawn.
 - Checks: `check.py`, `sync.py`, `salti.py`, `../tools/quizfit.py`, `../engine/check_gaps.py`, `../tools/under.py`.
+
+## Video approved, 2026-12-26
+The owner, in chat: «Fantastico. Fai la copertina» (round r2 on the page not filled in: advised answers kept, camera 3.4 s). His question: why no path is seen between the small islands, though steps are heard. Answer: six in a row touch and hide the stones; not a decision. `entry(spaced=True)` made; offered for this video too (round r3).
+Covers: `cover-scenes.py` from `cover-src/` (a = round opening with the stone, b = three tablets with ا ي و, c = tunnel with three falls).
