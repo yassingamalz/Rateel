@@ -18,5 +18,5 @@ POI, in quest'ordine:
 3. INSTAGRAM E TIKTOK. Dimmi quale aprire per primo, o tutti e due, e perché. Gli account li apro io; gli stessi video verticali servono per tutti.
 
 REGOLE: niente cambi sul canale, niente caricamenti e niente pubblicazioni senza il mio ok su quella cosa precisa. Testo coranico solo da quran.com. Nessuna persona santa disegnata. Nessuna scritta dentro le immagini generate. Niente video dentro git. Niente critic e niente pull request senza il mio ok. Le domande in una pagina con risposte da toccare e il tuo consiglio.
-Fai push spesso sul branch canale/stop-canale; dopo ogni mio ok unisci in lessons: ti autorizzo a fare push su questi due branch. Alla fine ricordami che la prossima lezione è la 11: il prompt è in lessons/U2.L3-makharij-al-halq/PROMPT.md.
+Fai push spesso sul branch canale/stop-canale; dopo ogni mio ok unisci in lessons: ti autorizzo a fare push su questi due branch. Alla fine dimmi qual è la prossima lezione (lessons/START.md).
 ```
