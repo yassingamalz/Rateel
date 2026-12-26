@@ -438,3 +438,12 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
       6. `critic` on the new map: after his notes from the phone / now / no.
 - [ ] Owner's round on the phone with APK 1.0.909 (map, cards, selector, lessons 1–6).
 - [ ] Teacher: confirm the three levels, the texts and the questions.
+
+## Published lesson videos (owner, 2026-12-26)
+The owner watched all the lessons public on YouTube today (N. 00-06) and finds them very good. **Nothing is to be touched now.**
+- [ ] **Lessons 2 and 3 (U0.L2 «مَا هُوَ عِلْمُ التَّجْوِيدِ؟», U0.L3 «حُكْمُ التَّجْوِيدِ»): think about whether to make them again, simpler.**
+      The owner finds some concepts and names a bit difficult. Only to think about: no work without his word.
+      - The names he gave were dictated and came out as «Taraid, Sotranin»: not identified, to be asked. Difficult terms in the
+        scripts (Claude's reading): U0.L2 التحقيق، التدوير، الحدر، الصفات الذاتية والعرضية، المتماثلان والمتجانسان; U0.L3 اللحن الجلي والخفي.
+      - He thought lesson 2 was not made with ChatGPT (Codex). The files on branch `lessons` say it was: places and objects painted by
+        ChatGPT (`lessons/tools/u0l2bg.list`, `u0l2.list`), like lesson 3. If its look still seems different to him, ask what he sees.

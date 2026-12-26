@@ -606,3 +606,4 @@ Newest entries at the bottom. Status: ✅ decided by the owner · 🟡 proposed,
 | 2026-12-26 | **Course cards: glowing gold line drawings** (owner chose the line style of the mouth-and-throat sample, for all, in the earlier layout: large on the left, softly blurred, fading towards the name). 17 drawings with Codex (`docs/design-assets/course-glow/`), copper gold on the light theme; replaces proposals A and B. | ✅ style / 🟡 single drawings |
 | 2026-12-26 | **APK 1.0.909** (review build): glowing line drawings on the course cards, on top of 1.0.908. | 🟡 |
 | 2026-12-26 | Owner: everything on `master`; open questions on the learning page (`answers/r5`) and in `BACKLOG.md`. | ✅ |
+| 2026-12-26 | **Lesson videos public on YouTube** (N. 00-06) watched by the owner: very good, left as they are. Lessons 2 and 3 have some difficult concepts and names: whether to make them again is only in `BACKLOG.md`, to think about, not now. | ✅ (owner) |
