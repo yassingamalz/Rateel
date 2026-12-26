@@ -863,7 +863,7 @@
   "doc": "answers/r4",
   "md": "docs/flutter/next-steps/learning.md",
   "intro": [
-   "<b>La mappa nuova è nell'app, con l'oasi e i medaglioni dei livelli.</b> È unita al ramo principale. Provala con l'APK 1.0.908, che hai in chat. Qui resta una scelta sola: i disegni sulle schede dei corsi."
+   "<b>I disegni delle schede sono decisi: linee d'oro luminose, grandi a sinistra e sfumate verso il nome.</b> Sono nell'app per tutti i 17 corsi. Adesso non ci sono domande aperte: prova l'ultimo APK che hai in chat e scrivimi cosa non va."
   ],
   "stats": [
    [
@@ -872,15 +872,11 @@
    ],
    [
     "17",
-    "corsi, da 1 a 6 lezioni"
+    "corsi, ognuno con il suo disegno"
    ],
    [
-    "1.0.908",
-    "APK da provare"
-   ],
-   [
-    "1",
-    "scelta da fare"
+    "0",
+    "domande aperte"
    ]
   ],
   "tasks": [
@@ -919,8 +915,8 @@
     [
      [
       "w",
-      "Provi l'APK 1.0.908",
-      "mappa, selettore, lezioni 1–6"
+      "Provi l'ultimo APK",
+      "mappa, schede, lezioni 1–6"
      ],
      [
       "w",
@@ -933,14 +929,14 @@
     "3. Schede dei corsi",
     [
      [
-      "w",
-      "Scegli lo stile dei disegni",
-      "la domanda qui sotto"
+      "d",
+      "Stile dei disegni",
+      "scelto in chat"
      ],
      [
-      "y",
-      "Faccio con Codex i disegni che mancano",
-      ""
+      "d",
+      "17 disegni nuovi",
+      "fatti con Codex"
      ]
     ]
    ],
@@ -965,52 +961,6 @@
     ]
    ]
   ],
-  "qs": [
-   {
-    "id": "cards",
-    "sec": "Le schede dei corsi",
-    "t": "Quale stile per i disegni sulle schede?",
-    "shots": [
-     {
-      "src": "img/ic-now.jpg",
-      "cap": "Oggi: il disegno è grande, sbiadito e passa dietro al nome"
-     },
-     {
-      "src": "img/ic-a.jpg",
-      "cap": "A. Icone d'oro intere e a colori pieni, accanto al nome"
-     },
-     {
-      "src": "img/ic-a-light.jpg",
-      "cap": "A, tema chiaro"
-     },
-     {
-      "src": "img/ic-b.jpg",
-      "cap": "B. Un medaglione a stella per ogni corso"
-     },
-     {
-      "src": "img/ic-b-light.jpg",
-      "cap": "B, tema chiaro"
-     }
-    ],
-    "cosa": "Con A le icone che hai già diventano nitide e più piccole, così il nome resta libero. Rifaccio con Codex solo le 6 che oggi sono prese da altri corsi: lettere e suono, sifat con opposto, altre sifat, vocali e sukun, waqf, alif e hamza. Con B ogni corso ha un medaglione come quello dei livelli, quindi sono 17 disegni nuovi.",
-    "perche": "L'oasi è nitida e luminosa, mentre i disegni di oggi sembrano spenti. Con B però corsi e livelli si somigliano, e il cambio di livello si nota meno. Ho provato anche piccole scene di oasi dentro la scheda: finivano sotto i nomi, quindi le ho scartate.",
-    "o": [
-     [
-      "a",
-      "A. Icone d'oro intere",
-      "Le più leggere, e i livelli restano speciali",
-      1
-     ],
-     [
-      "b",
-      "B. Medaglioni a stella"
-     ],
-     [
-      "now",
-      "Lascia come oggi, faccio solo le 6 che mancano"
-     ]
-    ]
-   }
-  ]
+  "qs": []
  }
 }

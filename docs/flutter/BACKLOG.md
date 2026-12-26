@@ -428,5 +428,5 @@ Built in session https://claude.ai/code/session_017kS8iV5j47ogdjc7VLvvLQ on bran
 - [ ] The video lessons (07) of each book topic, when the videos are hosted: add `book-video-<topic>` first in each unit.
 - [ ] Course 0 «أساسيات التجويد» keeps its 4 Angular units (mock content) before the 5 book units: the owner decides whether they go.
 - [ ] Courses «لام التعريف» (data 12) has no book topic: stays «قريبًا».
-- [ ] **Learning map** (2026-12-26): critic, proposal for the card drawings: list in
+- [ ] **Learning map** (2026-12-26): critic: list in
       `next-steps/learning.md`.

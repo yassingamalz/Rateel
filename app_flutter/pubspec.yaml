@@ -109,6 +109,7 @@ flutter:
     - assets/ui/course_art/gold/
     - assets/ui/course_art/abstract/
     - assets/ui/course_art/emblem/
+    - assets/ui/course_art/glow/
     - assets/sounds/
   fonts:
     - family: ReadexPro
