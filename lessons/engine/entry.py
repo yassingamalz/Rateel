@@ -64,7 +64,7 @@ def entry(L, E, island, lesson, objects, arrive, moon=(960, 330), t0=.35, fall=1
             if key not in C or 0 < on < 1:   # the picture of the small island: grey-green in the mist, full of colour with the light
                 nm, bx, w = objects[j]; ob = np.zeros((N, N, 4), F); UN.shade(ob, 0, 40, 190, 34); a = UN.pic(E, nm, bx, w); UN.at(ob, a, UN.CX - w / 2, UN.CY + 72 - a.shape[0]); g_ = ob[..., :3] @ F((.2, .6, .2)); f = np.stack([g_ * .50, g_ * .60, g_ * .42], 2) + F((.13, .16, .05)) * ob[..., 3:]; ob = np.dstack([ob[..., :3] * on + f * (1 - on), ob[..., 3]]); im = U.base[j][0] * (1 - on) + U.base[j][1] * on; C[key] = (im * (1 - ob[..., 3:]) + ob).astype(F)
             im = C[key]; hop = 1 + .045 * math.sin(math.pi * cl((g - j - .86) / .5)) * ((lesson if cont else 0) <= j <= lesson); im = cv2.resize(im, None, fx=q, fy=q * hop, interpolation=cv2.INTER_AREA if q < 1 else cv2.INTER_CUBIC) * show; WD.put(o, im.astype(F), X_ - UN.CX * q, Y_ - UN.CY * q * hop)
-            if cont and j < lesson: continue   # no mist on what has been learned
+            if cont: continue   # clouds only in the first lesson of a unit (owner, 2026-12-26)
             # the first lesson of a unit (owner, 2026-12-26: a rule): little clouds hide every small island, wait until the camera has arrived, then go apart one island after the other
             m = t - to - .15 * j if spaced else t - tm - .22 * j
             for c_, dx, dy, sc in ((0, -92, 30, .98), (1, 104, -34, .94), (0, 8, 74, .84), (1, -30, -88, .74)) if spaced else ((0, -110, 26, .72), (1, 120, -50, .66)):
