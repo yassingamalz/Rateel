@@ -2,7 +2,7 @@
 
 Aggiornata il 25 dicembre 2026. Una riga per ogni video, nell'ordine del corso. **✅ fatto** = confermato e caricato su Drive, con il link.
 
-Ogni video ha anche copertina e testi per YouTube (`cover.jpg` e `youtube.md` nella sua cartella, copia su Drive). Pronti: da U0.L0 a U0.L5, da U1.L1 a U1.L3, U2.L1, U2.L2.
+Ogni video ha anche copertina e testi per YouTube (`cover.jpg` e `youtube.md` nella sua cartella, copia su Drive). Pronti: da U0.L0 a U0.L5, da U1.L1 a U1.L3, U2.L1, U2.L2, U2.L3.
 
 **Su YouTube:** U0.L0 **pubblico** con la voce nuova dal 25 dicembre 2026: https://youtu.be/7ppYjIcO1HI (quello del 24 dicembre è stato cancellato su richiesta del proprietario), primo commento inserito, da fissare a mano (playlist pubblica «رَتِّلْ: تعلّم التجويد من الصفر»: https://www.youtube.com/playlist?list=PLG4WgSg4-qLo). Passi fatti: `youtube.json`.
 
@@ -21,6 +21,8 @@ U1.L3 (N. 08) **programmato**: privato su YouTube, diventa pubblico da solo giov
 U2.L1 (N. 09) **programmato**: privato su YouTube, diventa pubblico da solo lunedì 4 gennaio 2027 alle 17:00 (ora italiana): https://youtu.be/F873JKeeMzQ (versione corretta del 26 dicembre 2026: stradine, nuvolette, camera più lenta; la vecchia, xgOt3RjwW1k, resta privata e senza orario). Copertina A (senza il nome dell'unità), giorno e ora confermati dal proprietario il 25 dicembre 2026. Dopo l'uscita: primo commento con `youtube.py comment U2.L1-al-makharij-al-khamsa`, da fissare a mano.
 
 U2.L2 (N. 10) **programmato**: privato su YouTube, diventa pubblico da solo giovedì 7 gennaio 2027 alle 17:00 (ora italiana): https://youtu.be/14lvqjs-tvc. Copertina con la roccia grigia, giorno e ora confermati dal proprietario il 26 dicembre 2026. Dopo l'uscita: primo commento con `youtube.py comment U2.L2-makhraj-al-jawf`, da fissare a mano.
+
+U2.L3 (N. 11) **privato, non ancora programmato**: https://youtu.be/U93G3FaMvFU. Copertina A scelta dal proprietario il 26 dicembre 2026. Proposta di uscita: lunedì 11 gennaio 2027 alle 17:00 (ora italiana), aspetta il suo ok: `youtube.py schedule U2.L3-makharij-al-halq 2027-01-11T16:00:00Z`. Consigliato prima: il parere di un insegnante sulle posizioni della gola.
 
 Ordine di lavoro: lezioni 01-05, poi l'unità 5 (26-37), poi 06 e tutte le altre. Su YouTube la playlist segue sempre la colonna N. Canale: [سراج الأحاديث](https://www.youtube.com/@siraajalahadith).
 
@@ -44,7 +46,7 @@ Stati: ⬜ da fare · 🖼️ immagini da approvare · 🎬 in lavorazione · �
 | | **U2** | **مَخَارِجُ الْحُرُوفِ** | ⬜ ingresso con le isolette |  | |
 | 09 | U2.L1 | الْمَخَارِجُ الْعَامَّةُ الْخَمْسَةُ | ✅ fatto (5:39) | ✅ 25 dicembre 2026, correzioni ✅ 26 dicembre 2026 | [Drive](https://drive.google.com/drive/folders/1xVD5BQfYGs0n1Af-mslxUADWsdcgOlZB) |
 | 10 | U2.L2 | مَخْرَجُ الْجَوْفِ | ✅ fatto (5:56) | ✅ 26 dicembre 2026 | [Drive](https://drive.google.com/drive/folders/1pc6oBulLlTDVzzEQYzWywUsQZ2jvZmft) |
-| 11 | U2.L3 | مَخَارِجُ الْحَلْقِ | 🟡 video (6:14) confermato; tre copertine e testi pronti: aspetta la scelta (pagina r3), poi Drive e YouTube privato | video ✅ 26 dicembre 2026 | |
+| 11 | U2.L3 | مَخَارِجُ الْحَلْقِ | ✅ fatto (6:14) | ✅ 26 dicembre 2026 | [Drive](https://drive.google.com/drive/folders/14Qc0HEgQWTFbWnF-tjpVVZSBHd6F1xmd) |
 | 12 | U2.L4 | مَخَارِجُ اللِّسَانِ | ⬜ da fare |  | |
 | 13 | U2.L5 | مَخْرَجُ الشَّفَتَيْنِ | ⬜ da fare |  | |
 | 14 | U2.L6 | مَخْرَجُ الْخَيْشُومِ | ⬜ da fare |  | |

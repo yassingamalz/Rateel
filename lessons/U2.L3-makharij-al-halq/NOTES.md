@@ -64,4 +64,4 @@ Finished file: 9348 frames of 9348; the picture moves within 2 frames of every l
 Whole video confirmed by the owner on 2026-12-26 («Confermato»; nothing was saved on the page in r2).
 
 ## Cover
-Three scenes (`cover-src/`, `cover-scenes.py`): A well with a full bucket · B tower of three floors with the six letters (real font, deepest place at the bottom) · C the well from above with three ledges. Advised: A, the clearest at 246 px. Choice in round r3.
+Three scenes (`cover-src/`, `cover-scenes.py`): A well with a full bucket · B tower of three floors with the six letters (real font, deepest place at the bottom) · C the well from above with three ledges. Advised: A, the clearest at 246 px. Chosen by the owner: A («Vai con A», 2026-12-26). On YouTube, private: https://youtu.be/U93G3FaMvFU; the hour of release waits for the owner.

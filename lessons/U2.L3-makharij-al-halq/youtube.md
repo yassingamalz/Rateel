@@ -1,5 +1,5 @@
 # U2.L3: YouTube sheet
-Cover: `cover.jpg` = one of `cover-a/b/c.jpg` (`cover-scenes.py`, then `../tools/cover.py … .80 big`): the owner chooses on the questions page, round r3. Video confirmed by the owner on 2026-12-26. Times from the final video (6:14). Copy the blocks as they are.
+Cover: `cover.jpg` = `cover-a.jpg`, chosen by the owner on 2026-12-26 («Vai con A») (`cover-scenes.py`, then `../tools/cover.py … .80 big`). Video confirmed by the owner on 2026-12-26. Times from the final video (6:14). Copy the blocks as they are.
 
 ## Title
 ```
