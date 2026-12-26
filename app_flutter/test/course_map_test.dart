@@ -172,7 +172,10 @@ void main() {
   });
 
   test('the decorations touch no card and no name', () {
-    for (final r in [...CourseMap.mosques, ...CourseMap.crescents]) {
+    for (final t in CourseMap.titles) {
+      expect(t.bottom < CourseMap.sceneryTop, isTrue);
+    }
+    for (final r in CourseMap.crescents) {
       for (var i = 0; i < courses.length; i++) {
         final card = Rect.fromCenter(
           center: Offset(CourseMap.xOf(i), CourseMap.yOf(i)),
@@ -191,7 +194,7 @@ void main() {
         CourseMap.shortEnd,
         CourseMap.tajweedEnd,
       ]) {
-        final sign = Rect.fromLTRB(x - 16, 31, x + 16, 58);
+        final sign = Rect.fromLTRB(x - 16, 31, x + 16, 60);
         expect(r.overlaps(sign), isFalse, reason: '$r');
       }
     }

@@ -6,3 +6,6 @@
 - Prompt: app screenshot attached; «the whole scenery sits ONLY in the lowest 22 percent of the picture … everything above
   is a smooth empty gradient»; colours #001f18–#0b3a2c, layers up to #2f6a4c, lights #f3c25a; no text, no people.
   A first round without the strict layout was too dim, and arches went behind the names: discarded.
+
+**Chosen: 2, oasis** (2026-12-26), repainted with a kiosk, a star-lattice wall and lanterns. Icons between the courses: one icon per
+picture on flat magenta #FF00FF, style sheet = the `course_art/emblem` set, magenta removed and edges un-mixed, 256 px webp.

@@ -65,23 +65,12 @@ class CourseMap {
     CourseLane.short => low,
   };
 
-  /// Decorations: mosques on the ground and crescents above, only where the
-  /// map has no card and no text (owner, 2026-12-26: they never go under a
-  /// name). Rects with `left` = distance from the right edge.
-  static final mosques = [
-    for (final (x, w) in const [
-      (5.0, 50.0),
-      (124.0, 74.0),
-      (258.0, 74.0),
-      (400.0, 50.0),
-      (520.0, 50.0),
-      (640.0, 50.0),
-      (760.0, 50.0),
-      (880.0, 50.0),
-      (1000.0, 50.0),
-    ])
-      Rect.fromLTWH(x, (w > 60 ? 59 : 70.5), w, w * 542 / 900),
-  ];
+  /// Top of the oasis along the bottom (picture `oasis_*.webp`): it stays
+  /// under every name (owner, 2026-12-26).
+  static const sceneryTop = 80.5;
+
+  /// Crescents in the sky, where the map has no card and no text. Rects with
+  /// `left` = distance from the right edge.
   static final crescents = [
     for (final x in const [42.0, 500.0, 860.0])
       Rect.fromLTWH(x, 13, 10.65, 9.75),
@@ -168,7 +157,7 @@ class CourseMapPainter extends CustomPainter {
     if (from == 0) {
       // The way runs under the title of its lane into the first card.
       final y = laneTo == CourseLane.short
-          ? CourseMap.low + 9
+          ? CourseMap.low + 5
           : CourseMap.high + 12;
       line(CourseMap.fork, m);
       bend(CourseMap.fork, m, CourseMap.fork + 16, y);

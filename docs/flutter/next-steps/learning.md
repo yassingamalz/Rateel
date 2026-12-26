@@ -42,9 +42,8 @@ Prototype and captures: `docs/flutter/proposals/course-map/`. «لام التع�
 ## Built on 2026-12-26 (map of the paths, video fill)
 - [x] Map with fork, meeting point, levels, flags, skipped lessons, scenery; 17 courses; migration of the saved progress.
 - [x] Video: zoom per lesson, coloured sides, controls at rest after 3 s.
-- [ ] New background for the map with Codex (dark + light; 2-3 samples first). It must leave cards and names free.
-- [ ] Card drawings: الحروف والصوت, الصفات ذات الضد, بقية الصفات, الحركات والساكنان, الوقف والابتداء, الألفات والهمزات reuse
-      existing emblems now.
+- [x] Background «oasis» (owner's choice) dark + light, level medallions, flags: Codex, `assets/ui/course_map/`.
+- Card drawings stay as they are (owner, 2026-12-26: the icon to remake was the one between the levels, not the cards').
 - [ ] Rule «texts 110 px from the top and bottom» on the branch `lessons` (needs the owner's yes: other branch).
 - [ ] After each new video: `git fetch origin lessons && python3 tools/content/build_videos.py`; add the lesson to
       `tools/content/video_crop.json` only if a text is closer than 10% to the edge.

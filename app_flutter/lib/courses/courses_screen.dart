@@ -334,6 +334,7 @@ class _CoursesScreenState extends State<CoursesScreen>
           clipBehavior: Clip.none,
           children: [
             const _Background(),
+            _oasis(u, appPal(context).light),
             _corners(u),
             Positioned.fill(
               // The map starts at the right in any app language.
@@ -407,18 +408,6 @@ class _CoursesScreenState extends State<CoursesScreen>
     return Stack(
       clipBehavior: Clip.none,
       children: [
-        for (final r in CourseMap.mosques)
-          if (_near(r.left, r.right))
-            _ornament(
-              u,
-              r,
-              0.6,
-              Image.asset(
-                'assets/ui/decor/mosque.webp',
-                color: p.light ? RateelLight.mosque : null,
-                colorBlendMode: p.light ? BlendMode.srcIn : null,
-              ),
-            ),
         for (final r in CourseMap.crescents)
           if (_near(r.left, r.right))
             _ornament(
@@ -462,7 +451,7 @@ class _CoursesScreenState extends State<CoursesScreen>
         ])
           if (_near(x - 13, x + 13)) _gate(u, p, x, level),
         if (_near(CourseMap.shortEnd - 16, CourseMap.shortEnd + 16))
-          _flag(u, p, CourseMap.shortEnd, 'ختام المسار المختصر', null),
+          _flag(u, p, CourseMap.shortEnd, 'ختام المسار المختصر', 'flag', null),
         if (_near(CourseMap.tajweedEnd - 16, CourseMap.tajweedEnd + 16))
           _tajweedEnd(u, p),
         for (var i = 0; i < courses.length; i++)
@@ -615,7 +604,7 @@ class _CoursesScreenState extends State<CoursesScreen>
       right: (x - 13) * u,
       width: 26 * u,
       top: (CourseMap.mid - 21) * u,
-      height: 26.5 * u,
+      height: 28.5 * u,
       child: Opacity(
         opacity: _settle,
         child: Column(
@@ -639,27 +628,15 @@ class _CoursesScreenState extends State<CoursesScreen>
                     : p.c(titleCream, RateelLight.ink),
               ).copyWith(height: 1.25),
             ),
-            SizedBox(height: u * 1.2),
-            Container(
-              width: u * 11,
-              height: u * 11,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(
-                shape: BoxShape.circle,
-                color: p.c(RateelColors.cardMid, RateelLight.cardTop),
-                border: Border.all(
-                  color: open
-                      ? RateelColors.gold
-                      : p.c(RateelColors.cardRim, RateelLight.cardRim),
-                  width: u * 0.45,
-                ),
-              ),
-              child: Icon(
-                open ? Icons.auto_stories_rounded : Icons.lock_rounded,
-                size: u * 5.4,
-                color: open
-                    ? p.c(RateelColors.goldHighlight, RateelLight.titleDeep)
-                    : p.c(RateelColors.cream, RateelLight.copper),
+            SizedBox(height: u * 0.4),
+            Opacity(
+              opacity: open ? 1 : 0.7,
+              child: Image.asset(
+                'assets/ui/course_map/level_'
+                '${open ? level.index + 1 : 'closed'}.webp',
+                width: u * 15,
+                height: u * 15,
+                gaplessPlayback: true,
               ),
             ),
           ],
@@ -669,7 +646,14 @@ class _CoursesScreenState extends State<CoursesScreen>
   }
 
   /// A small flag above the way: the end of a stretch.
-  Widget _flag(double u, AppPal p, double x, String text, VoidCallback? onTap) {
+  Widget _flag(
+    double u,
+    AppPal p,
+    double x,
+    String text,
+    String art,
+    VoidCallback? onTap,
+  ) {
     final color = p.c(RateelColors.goldHighlight, RateelLight.titleDeep);
     return Positioned(
       right: (x - 16) * u,
@@ -684,10 +668,10 @@ class _CoursesScreenState extends State<CoursesScreen>
           child: Column(
             mainAxisAlignment: MainAxisAlignment.end,
             children: [
-              Icon(
-                onTap == null ? Icons.flag_rounded : Icons.replay_rounded,
-                size: u * 5.6,
-                color: color,
+              Image.asset(
+                'assets/ui/course_map/$art.webp',
+                width: u * 8,
+                height: u * 8,
               ),
               Text(
                 text,
@@ -718,12 +702,62 @@ class _CoursesScreenState extends State<CoursesScreen>
             if (coursesProgress.isDone(i)) i,
         ].isNotEmpty;
     if (!passed) {
-      return _flag(u, p, CourseMap.tajweedEnd, 'ختام أحكام التجويد', null);
+      return _flag(
+        u,
+        p,
+        CourseMap.tajweedEnd,
+        'ختام أحكام التجويد',
+        'tajweed_end',
+        null,
+      );
     }
-    return _flag(u, p, CourseMap.tajweedEnd, 'ما تخطيته\nمن الدروس', () {
-      Haptics.tap();
-      _glideTo(_offsetOf(skipped.first), 1400);
-    });
+    return _flag(
+      u,
+      p,
+      CourseMap.tajweedEnd,
+      'ما تخطيته\nمن الدروس',
+      'skipped',
+      () {
+        Haptics.tap();
+        _glideTo(_offsetOf(skipped.first), 1400);
+      },
+    );
+  }
+
+  /// The oasis (Codex, owner's choice 2026-12-26), one picture for each screen
+  /// height, every second one mirrored; it passes more slowly than the cards.
+  Widget _oasis(double u, bool light) {
+    const slow = 0.25;
+    final width = _viewW + math.max(0.0, CourseMap.width * u - _viewW) * slow;
+    final picture = Image.asset(
+      'assets/ui/course_map/oasis_${light ? 'light' : 'dark'}.webp',
+      fit: BoxFit.fill,
+      gaplessPlayback: true,
+    );
+    return AnimatedBuilder(
+      animation: _scroll,
+      builder: (context, child) => Positioned(
+        right: -(_scroll.hasClients ? math.max(0, _scroll.offset) : 0) * slow,
+        top: 0,
+        bottom: 0,
+        width: width,
+        child: child!,
+      ),
+      child: RepaintBoundary(
+        child: Stack(
+          children: [
+            for (var i = 0; i * 149.8 * u < width; i++)
+              Positioned(
+                right: i * 149.8 * u,
+                top: 0,
+                width: 150 * u,
+                height: 100 * u,
+                child: Transform.flip(flipX: i.isOdd, child: picture),
+              ),
+          ],
+        ),
+      ),
+    );
   }
 
   /// The lattice corners stay still behind the map.
@@ -764,79 +798,116 @@ class _CoursesScreenState extends State<CoursesScreen>
     );
   }
 
-  /// The three levels, always in sight: the one on screen is gold; a tap goes
-  /// to its start.
+  /// Level the map is gliding to after a tap: the levels in between do not
+  /// light up on the way.
+  CourseLevel? _levelTo;
+
+  Future<void> _goToLevel(CourseLevel l) async {
+    if (_completing != null) return;
+    Haptics.tap();
+    setState(() => _levelTo = l);
+    await _glideTo(_offsetAt(CourseMap.levelStart(l)), 900);
+    if (mounted && _levelTo == l) setState(() => _levelTo = null);
+  }
+
+  /// The three levels, always in sight: one gold pill slides under the level
+  /// on screen; a tap goes to its start. The names keep clear of the edges at
+  /// every text size (owner, 2026-12-26).
   Widget _levels(double u) {
     final p = appPal(context);
+    const slide = Duration(milliseconds: 260);
+    const w = 25.0;
+    const h = 7.0;
     return Positioned(
-      top: 1.6 * u,
-      height: 6.8 * u,
+      top: 1.1 * u,
       left: 0,
       right: 0,
       child: Center(
-        child: AnimatedBuilder(
-          animation: _scroll,
-          builder: (context, _) {
-            final offset = _scroll.hasClients ? _scroll.offset : 0.0;
-            final here = CourseMap.levelAt((offset + _viewW * 0.45) / u);
-            return Container(
-              decoration: BoxDecoration(
-                color: p.c(
-                  RateelColors.cardMid.withValues(alpha: 0.94),
-                  RateelLight.cardMid,
-                ),
-                borderRadius: BorderRadius.circular(u * 3.4),
-                border: Border.all(
-                  color: p.c(RateelColors.cardRim, RateelLight.cardRim),
-                  width: u * 0.22,
-                ),
-              ),
-              padding: EdgeInsets.all(u * 0.6),
-              child: Row(
-                textDirection: TextDirection.rtl,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  for (final l in CourseLevel.values)
-                    Semantics(
-                      button: true,
-                      selected: l == here,
-                      child: GestureDetector(
-                        behavior: HitTestBehavior.opaque,
-                        onTap: () {
-                          if (_completing != null) return;
-                          Haptics.tap();
-                          _glideTo(_offsetAt(CourseMap.levelStart(l)), 900);
-                        },
-                        child: AnimatedContainer(
-                          duration: const Duration(milliseconds: 220),
-                          width: u * 25,
-                          alignment: Alignment.center,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(u * 2.8),
-                            color: l == here
-                                ? RateelColors.gold
-                                : RateelColors.gold.withValues(alpha: 0),
-                          ),
-                          child: Text(
-                            l.label,
-                            style: readex(
-                              u * 3,
-                              weight: l == here ? 600 : 420,
-                              color: l == here
-                                  ? RateelColors.badgeText
-                                  : p.c(
-                                      RateelColors.cream,
-                                      RateelLight.inkSoft,
-                                    ),
-                            ).copyWith(height: 1.2),
-                          ),
+        child: Container(
+          decoration: BoxDecoration(
+            color: p.c(
+              RateelColors.cardMid.withValues(alpha: 0.94),
+              RateelLight.cardMid,
+            ),
+            borderRadius: BorderRadius.circular(u * 4.4),
+            border: Border.all(
+              color: p.c(RateelColors.cardRim, RateelLight.cardRim),
+              width: u * 0.22,
+            ),
+          ),
+          padding: EdgeInsets.all(u * 0.6),
+          child: SizedBox(
+            width: w * 3 * u,
+            height: h * u,
+            child: AnimatedBuilder(
+              animation: _scroll,
+              builder: (context, _) {
+                final offset = _scroll.hasClients ? _scroll.offset : 0.0;
+                final here =
+                    _levelTo ?? CourseMap.levelAt((offset + _viewW * 0.45) / u);
+                return Stack(
+                  children: [
+                    AnimatedPositioned(
+                      duration: slide,
+                      curve: Curves.easeOutCubic,
+                      right: here.index * w * u,
+                      top: 0,
+                      bottom: 0,
+                      width: w * u,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(u * h / 2),
+                          color: RateelColors.gold,
                         ),
                       ),
                     ),
-                ],
-              ),
-            );
-          },
+                    for (final l in CourseLevel.values)
+                      Positioned(
+                        right: l.index * w * u,
+                        top: 0,
+                        bottom: 0,
+                        width: w * u,
+                        child: Semantics(
+                          button: true,
+                          selected: l == here,
+                          child: GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTap: () => _goToLevel(l),
+                            child: Padding(
+                              // The tails of the letters go below the line:
+                              // a little more room there.
+                              padding: EdgeInsets.fromLTRB(
+                                u * 2.5,
+                                u * 0.35,
+                                u * 2.5,
+                                u * 1.65,
+                              ),
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: AnimatedDefaultTextStyle(
+                                  duration: slide,
+                                  style: readex(
+                                    u * 3.1,
+                                    weight: 540,
+                                    color: l == here
+                                        ? RateelColors.badgeText
+                                        : p.c(
+                                            RateelColors.cream,
+                                            RateelLight.inkSoft,
+                                          ),
+                                  ).copyWith(height: 1.5),
+                                  child: Text(l.label, maxLines: 1),
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      ),
+                  ],
+                );
+              },
+            ),
+          ),
         ),
       ),
     );
