@@ -104,6 +104,20 @@ T_["ghayn"] = [(16.6, -28), (28, -16.4), (22, -11.4), (13.6, -11), (18, -8), (24
 T_["khaa"] = [(16.6, -28), (28, -16.4), (22, -11.2), (13.6, -10.8), (18, -7.6), (24.6, -5.8), (33, -3.4), (42, 1.2), (51, 7.4), (59.8, 12.4), (68, 11.4), (72.4, 2.2), (72, -10), (67.8, -25), (60.2, -44), (50.4, -49.6), (34.5, -46), (18, -38.6)]
 GAP.update(ghayn=1.2, khaa=1.6, haa=2.); MASS.update(ghayn=.95, khaa=.95, haa=.95)
 POSES.update({k: dict(zip(_n, v)) for k, v in dict(ghayn=(4., "ghayn", 1., "open", "open", 10., 1., 1.), khaa=(4., "khaa", 1., "open", "open", 10., 0., 0.), haa=(5., "ayn", 1., "open", "open", 10., 0., 0.)).items()})
+# ---- added in U2.L4: the eighteen letters of the tongue, one by one beside the drawings of the book (pp. 101-118). Draft: no teacher has seen them yet
+# ج ش: the middle of the tongue on, or near, the middle of the palate, the tip low behind the lower teeth (pp. 103-104; the older `jeem` had the tip up)
+T_["jim"] = [(16, -27), (26, -13.6), (18.4, -7.4), (9.6, -5.4), (11.6, 1.6), (17, 9.4), (24.4, 16.4), (34, 19.6), (43.6, 17.4), (51.4, 11), (57, 2.4), (60, -8), (61, -20), (60.4, -33), (58, -44), (49.8, -49), (34.4, -45), (18, -37.6)]
+T_["shin"] = [(x, y - d) for (x, y), d in zip(T_["jim"], (0, 0, 0, 0, .3, .8, 1.4, 1.8, 1.6, .8, .3, 0, 0, 0, 0, 0, 0, 0))]
+# ض: the whole tongue stands high, its two edges lean on the upper molars (not seen from the side), the tip only touches the gum, the middle a little hollow, the back raised (pp. 107-108)
+T_["dad"] = [(15.4, -26.6), (25.2, -11.6), (18.2, 1.6), (9.8, 9.2), (15, 12.4), (21.6, 13.2), (29, 12.8), (37.4, 12.4), (46.6, 13.6), (55.6, 13.4), (63, 8), (67.2, -3), (67.8, -17), (65.4, -33), (60.2, -45.4), (50.4, -49.6), (34.4, -44.6), (17.6, -37)]
+# ل: the tip a little higher on the gum than the ن (p. 112: the ن is «a little below the place of the ل»)
+T_["lami"] = [(15.4, -26.6), (25.6, -11.4), (20, 2.2), (12.4, 11.2), (17, 12.6), (22, 10.8), (28.4, 9), *T_["noon"][7:]]
+# ط ظ: as د and ذ with the back raised and the middle hollow (pp. 116, 118)
+T_["tah"] = [*T_["dal"][:5], (18.8, 9.8), (26.4, 7.6), (35, 7.4), (45, 10.4), (55, 12.6), (62.8, 8), (67.4, -4), (68, -18), *T_["dal"][13:]]
+T_["zah"] = [*T_["tha"][:5], (12.2, 3.6), (20.6, 5.8), (31, 6.2), (43.6, 9.6), (54.6, 12.2), (62.8, 8), (67.4, -4), (68, -18), *T_["tha"][13:]]
+GAP.update(jim=0., shin=1.6, dad=.1, lami=.1, taa=.1, daal=.1, tah=.1, zah=1.2, zay=1.)
+POSES.update({k: dict(zip(_n, v)) for k, v in dict(jim=(2.4, "jim", 1., "open", "open", 11., 1., 1.), shin=(2.4, "shin", 1., "open", "open", 11., 0., 0.), dad=(3., "dad", 1., "open", "open", 9., 1., 1.), lami=(3., "lami", 1., "open", "open", 9., 1., 1.), taa=(2.4, "dal", 1., "open", "open", 9., 0., 0.), daal=(2.4, "dal", 1., "open", "open", 9., 1., 1.),
+ tah=(2.6, "tah", 1., "open", "open", 9., .6, 0.), zah=(3.6, "zah", 1., "open", "open", 10., 1., 1.), zay=(1.4, "seen", 1., "spread", "spread", 12., 1., 1.)).items()})
 def folds_at(p, t, W):
     """the folds when it is they who make the letter: W = [(from, to, how closed, voice)]: ء (1, 0) together and silent · ه (.55, 0) a little apart, only breath"""
     for a, b, f, v in W:

@@ -1,0 +1,45 @@
+{
+ "title": "Lezione 12: le tue scelte",
+ "rounds": [
+  {
+   "id": "r1",
+   "name": "Un video o due?",
+   "intro": "È la lezione più piena del corso: dieci luoghi e diciotto lettere. Prima di scrivere la storia mi serve questa scelta. Il mio consiglio è già indicato.",
+   "q": [
+    {
+     "id": "quanti",
+     "t": "Un video solo o due?",
+     "p": [["story/r1-due.jpg", "Due video: cinque luoghi in ognuno. Prima il fondo, il centro e il bordo della lingua, poi la punta"], ["story/r1-uno.jpg", "Un video solo: tutto insieme"]],
+     "c": "Nella lezione 11 ogni lettera ha avuto circa 18 secondi. Con lo stesso passo, un video solo dura circa 10 minuti. Per stare in 7-8 minuti ogni lettera avrebbe circa 11 secondi. In due video sono circa 6 minuti e mezzo più circa 7. Sono stime: la durata vera si sa dopo la voce.",
+     "w": "Consiglio due video. La lingua si divide bene a metà, e ض e ل hanno bisogno di due viste nuove: la lingua dall'alto e i denti. In un video solo diventerebbe un elenco. Lo svantaggio: il lavoro è circa il doppio e la lezione 13 esce qualche giorno dopo.",
+     "o": ["Due video", "Un video solo, più svelto (circa 7-8 minuti)", "Un video solo, con calma (circa 10 minuti)"],
+     "r": 0
+    },
+    {
+     "id": "numeri",
+     "t": "Se sono due, come li numeriamo?",
+     "c": "Con «12, parte 1» e «12, parte 2» nessun'altra lezione cambia numero e nell'app resta una lezione sola. Con 12 e 13, invece, tutte le lezioni dopo salgono di uno: la lezione delle labbra diventa la 14 e l'ultima del corso la 67.",
+     "w": "Consiglio le due parti: i numeri già scritti restano giusti. In tutti e due i casi, nella playlist di YouTube i video successivi scendono di un posto: ci penso io.",
+     "o": ["Lezione 12, parte 1 e parte 2", "Lezione 12 e lezione 13: le altre salgono di uno", "Ho scelto un video solo"],
+     "r": 0
+    },
+    {
+     "id": "ordine",
+     "t": "Se sono due, come te li mostro?",
+     "c": "Prima ti porto la storia di tutte e due le parti, così vedi il disegno intero. Poi faccio il video della parte 1 e aspetto il tuo sì prima di fare la parte 2.",
+     "w": "Se nella parte 1 vuoi cambiare qualcosa, la parte 2 nasce già corretta.",
+     "o": ["Sì: storia insieme, video uno alla volta", "Tutti e due i video insieme", "Ho scelto un video solo"],
+     "r": 0
+    },
+    {
+     "id": "insegnante",
+     "t": "Un insegnante di Tajweed può guardare la tavola delle 18 lettere?",
+     "c": "La tavola mostra la bocca ferma per ogni lettera, accanto al disegno del libro. Ne ho già una prima bozza: te la mando con la storia.",
+     "w": "Io confronto ogni lettera con il libro, ma nessun insegnante ha ancora visto queste posizioni. Meglio correggere un disegno fermo che un video finito.",
+     "o": ["Sì, la faccio vedere io a un insegnante", "No, va bene il confronto con il libro"],
+     "r": 0
+    }
+   ]
+  }
+ ]
+}
