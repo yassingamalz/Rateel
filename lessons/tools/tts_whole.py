@@ -49,7 +49,8 @@ def cut(ps, f, R, m):
     for i in range(1, len(ps)):   # the longest silence between the last word of a piece and the first of the next
         l = [j for j, v in enumerate(own) if v is not None and v < i]; r = [j for j, v in enumerate(own) if v is not None and v >= i]
         if not l or not r: sys.exit(f"piece {ps[i][0]} not found in the voice: listen to {f}")
-        x0, x1 = int(max(0, H[l[-1]][1] * 100)), int(min(len(q) - 1, H[r[0]][2] * 100 + 40)); e = x0 + int(np.argmax(Z[x0:x1 + 1])); B.append((e - Z[e] / 2) / 100)
+        x0, x1 = int(max(0, H[l[-1]][1] * 100)), int(min(len(q) - 1, H[r[0]][2] * 100 + 40)); e = x0 + int(np.argmax([z if j - z > B[-1] * 100 else 0 for j, z in enumerate(Z[x0:x1 + 1], x0)]))   # never the pause already used for the piece before (a piece of one word)
+        B.append((e - Z[e] / 2) / 100)
     B.append(len(a) / 16000)
     for i, (k, text) in enumerate(ps):
         c, d = int(B[i] * 100), int(B[i + 1] * 100); on = np.where(q[c:d])[0]
