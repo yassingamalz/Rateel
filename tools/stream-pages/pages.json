@@ -860,22 +860,22 @@
  "learning": {
   "title": "Rateel percorso di apprendimento",
   "h1": "percorso di apprendimento",
-  "doc": "answers/r4",
+  "doc": "answers/r5",
   "md": "docs/flutter/next-steps/learning.md",
   "intro": [
-   "<b>I disegni delle schede sono decisi: linee d'oro luminose, grandi a sinistra e sfumate verso il nome.</b> Sono nell'app per tutti i 17 corsi. Adesso non ci sono domande aperte: prova l'ultimo APK che hai in chat e scrivimi cosa non va."
+   "<b>Tutto il lavoro è sul ramo principale.</b> Restano sei scelte tue. Nessuna blocca la prova dell'APK 1.0.909. Ogni domanda ha la mia proposta segnata «consiglio», e sono tutte scritte anche nel backlog: puoi rispondere quando vuoi."
   ],
   "stats": [
    [
-    "3",
-    "livelli lungo il percorso"
+    "1.0.909",
+    "APK da provare"
    ],
    [
     "17",
     "corsi, ognuno con il suo disegno"
    ],
    [
-    "0",
+    "6",
     "domande aperte"
    ]
   ],
@@ -961,6 +961,182 @@
     ]
    ]
   ],
-  "qs": []
+  "qs": [
+   {
+    "id": "order",
+    "sec": "Il percorso",
+    "t": "In che ordine facciamo i prossimi video?",
+    "shots": [
+     {
+      "src": "img/r5-map.jpg",
+      "cap": "Oggi il percorso breve è chiuso, con scritto «قريبًا»"
+     }
+    ],
+    "cosa": "Il percorso breve si apre da solo quando hanno il video le lezioni 24, 26–36 e 38: sono 13. Nell'ordine del libro ci arrivi dopo la lezione 38. Se invece passi prima a quelle 13, il breve si apre molto prima, ma il percorso completo si ferma alle lezioni che hai già fatto.",
+    "perche": "Decide chi può usare l'app per primo: chi parte da zero e segue tutto, o chi vuole andare subito alle regole.",
+    "o": [
+     [
+      "book",
+      "Ordine del libro",
+      "Il completo cresce senza buchi, come su YouTube",
+      1
+     ],
+     [
+      "short",
+      "Prima le 13 del percorso breve"
+     ],
+     [
+      "mix",
+      "Alternati: una del libro e una del breve"
+     ]
+    ]
+   },
+   {
+    "id": "skipped",
+    "t": "Le lezioni saltate tornano dopo la lezione 60: va bene?",
+    "shots": [
+     {
+      "src": "img/r5-skipped.jpg",
+      "cap": "Dopo la lezione 60 il segno dice «quello che hai saltato»"
+     },
+     {
+      "src": "img/r5-back.jpg",
+      "cap": "Finita la 60, la mappa torna al primo corso saltato"
+     }
+    ],
+    "cosa": "Chi fa il breve, o parte da un livello più alto, finisce le regole di Tajweed. Poi la mappa lo riporta alle lezioni saltate. Scrittura del Mushaf e memorizzazione (61–66) si aprono solo dopo averle recuperate.",
+    "perche": "Mi hai chiesto di riproporle alla fine del Tajweed. Il punto esatto, e il fatto che siano obbligatorie prima della 61, li ho scelti io.",
+    "o": [
+     [
+      "yes",
+      "Sì, così",
+      "",
+      1
+     ],
+     [
+      "free",
+      "Riproponile, ma senza bloccare le lezioni 61–66"
+     ],
+     [
+      "end",
+      "Riproponile dopo la 66, alla fine di tutto"
+     ]
+    ]
+   },
+   {
+    "id": "oldunits",
+    "t": "Teniamo le tre unità vecchie nel primo corso?",
+    "shots": [
+     {
+      "src": "img/r5-units.jpg",
+      "cap": "Il primo corso: introduzione, lezioni 1–5, poi le tre unità vecchie e il test"
+     }
+    ],
+    "cosa": "Dopo le lezioni 1–5 restano tre unità della vecchia app: basi della lettura, esercizi di pronuncia, panoramica delle regole. Hanno contenuti di prova, non del tuo libro.",
+    "perche": "Chi inizia le trova prima del bivio e deve finirle per andare avanti.",
+    "o": [
+     [
+      "remove",
+      "Toglile",
+      "Il corso resta con le tue 5 lezioni e il test",
+      1
+     ],
+     [
+      "optional",
+      "Tienile, ma facoltative"
+     ],
+     [
+      "keep",
+      "Lasciale come sono"
+     ]
+    ]
+   },
+   {
+    "id": "video",
+    "sec": "I video",
+    "t": "Prima dello store: lettore di YouTube o video dentro l'app?",
+    "shots": [
+     {
+      "src": "img/r5-video.jpg",
+      "cap": "Oggi il video è ingrandito, con i lati colorati"
+     },
+     {
+      "src": "img/r5-controls.jpg",
+      "cap": "Con un tocco compaiono i nostri pulsanti sopra il video"
+     }
+    ],
+    "cosa": "YouTube non permette di coprire o tagliare il suo lettore, e noi facciamo tutte e due le cose. Con i video ospitati da noi il pieno schermo e i pulsanti restano come adesso, e non c'è pubblicità. Però c'è un costo mensile, che dipende da quanti li guardano. Restando su YouTube i pulsanti vanno accanto al video, e il video torna intero.",
+    "perche": "Per la prova sul telefono va bene com'è. Per lo store è un rischio: YouTube potrebbe bloccare i video nell'app. Il canale YouTube resta in ogni caso.",
+    "o": [
+     [
+      "host",
+      "Video ospitati da noi nell'app",
+      "Prima ti porto i costi veri di due o tre servizi",
+      1
+     ],
+     [
+      "youtube",
+      "Resta YouTube, con i pulsanti accanto"
+     ],
+     [
+      "later",
+      "Decido più avanti, prima dello store"
+     ]
+    ]
+   },
+   {
+    "id": "emblems",
+    "sec": "Lo stile",
+    "t": "Le linee d'oro anche nei certificati e al primo avvio?",
+    "shots": [
+     {
+      "src": "img/r5-cert.jpg",
+      "cap": "I certificati usano ancora i disegni vecchi, e alcuni corsi hanno quello di un altro"
+     }
+    ],
+    "cosa": "Metto gli stessi 17 disegni nelle caselle dei certificati e nel risultato del test iniziale. Sono già pronti, quindi non serve Codex.",
+    "perche": "Adesso lo stesso corso ha due disegni diversi, a seconda della schermata.",
+    "o": [
+     [
+      "yes",
+      "Sì, gli stessi disegni ovunque",
+      "",
+      1
+     ],
+     [
+      "cert",
+      "Nei certificati tieni l'oro pieno",
+      "Rifaccio solo le 6 icone prese da altri corsi"
+     ],
+     [
+      "no",
+      "Lascia così"
+     ]
+    ]
+   },
+   {
+    "id": "critic",
+    "t": "Faccio controllare la mappa nuova dal revisore?",
+    "shots": [],
+    "cosa": "Un secondo Claude confronta la mappa con quello che hai chiesto e cerca difetti: allineamenti, contrasto, testo ingrandito, tablet. Poi li correggo.",
+    "perche": "Consuma parecchio, quindi non parte mai senza il tuo sì. Conviene farlo dopo le tue note dal telefono, per non pagarlo due volte.",
+    "o": [
+     [
+      "after",
+      "Sì, dopo le mie note dal telefono",
+      "",
+      1
+     ],
+     [
+      "now",
+      "Sì, subito"
+     ],
+     [
+      "no",
+      "No"
+     ]
+    ]
+   }
+  ]
  }
 }
