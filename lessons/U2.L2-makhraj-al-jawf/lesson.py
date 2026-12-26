@@ -104,7 +104,7 @@ def setup(E):
         k = win(t, s1(9.5), T2 + 9, 1.2); t < T14 and k > .01 and spring_light(o, "jawf", k)
         k = win(t, s14(6.0), s14(31.) - .5, 1., 1.)
         if k > .01: o *= 1 - .45 * k * np.exp(-((WO.X[None] - 960) / 620) ** 4 - ((WO.Y - 680) / 260) ** 4)[..., None]
-    CS = [(0, "alif", 1), (s2(8.1), "yaa", 1.7), (s2(10.9), "waa", 1.9), (s2(14.6), "yaa", 1.8), (s2(17.6), "waa", 1.5), (s2(19.8), "alif", 1.8)]; CS2 = [(0, "alif", 1), (s8(6.4), "yaa", 2.2), (s8(9.9), "yal", 1.4)]
+    CS = [(0, "alif", 1), (s2(8.1), "yaa", 1.7), (s2(10.9), "waa", 1.9), (s2(14.6), "yaa", 1.8), (s2(18.7), "waa", 1.5), (s2(20.7), "alif", 1.6)]; CS2 = [(0, "alif", 1), (s8(6.4), "yaa", 2.2), (s8(9.9), "yal", 1.4)]
     def canal(o, t):
         first = t < T6; bank(o, t, NG["canal" if first else "canal2"])
         if first: 0 < t - T2 - 1.6 < 9 and [dove(o, 2060 + 118 * i - 330 * (t - T2 - 1.6), 150 + (46, 14, 0, 26, 60)[i] - 6 * math.cos(2 * math.pi * ((t / .66) + i * .29)), 92, t / .66 + i * .29) for i in range(5)]   # the five doves come down along the channel
@@ -144,7 +144,7 @@ def setup(E):
     BORN(TQ1 + 2.2, SAW(Q["q1"]["question"]), 88, 960, 150, 1.2, T9 + .1); BORN(T9 + DV - .7, "سُورَةُ الْفَاتِحَةِ", 84, 640, 105, 1.2, T10 + .3); BORN(T10 + .9, "سُورَةُ النَّاسِ", 84, 640, 105, 1.2, TQ2 + .1); BORN(TQ2 + 2.2, SAW(Q["q2"]["question"]), 88, 960, 150, 1.2, T11 + .1); BORN(T14 + DV - .9, "مُرَاجَعَةُ الدَّرْسِ", 130, 960, 170, 1.3)
     AY = {z: " ".join(l.split("\t")[1] for l in subprocess.run(["python3", "../curriculum/tools/quran.py", "screen", z], capture_output=True, text=True).stdout.strip().splitlines()).split() for z in ("1:5", "114:5")}; assert [len(v) for v in AY.values()] == [4, 5], AY
     def foc(ws, i, j): c = clusters(ws[i]); return " ".join(f"<w>{''.join(x if q == j % len(c) else f'<i>{x}</i>' for q, x in enumerate(c))}</w>" if m == i else f"<w><i>{w}</i></w>" for m, w in enumerate(ws))
-    a5, n5 = AY["1:5"], AY["114:5"]; SG1 = [(.34, 1.42), (1.44, 2.14), (2.16, 3.48), (3.50, 6.2)]; SG2 = [(.58, 2.36), (2.38, 4.34), (4.36, 5.16), (5.18, 6.70), (6.72, 9.8)]
+    a5, n5 = AY["1:5"], AY["114:5"]; SG1 = [(.34, 1.33), (1.35, 2.14), (2.16, 3.48), (3.50, 6.2)]; SG2 = [(.58, 2.36), (2.38, 4.34), (4.36, 5.16), (5.18, 6.70), (6.72, 9.8)]
     va = L.verse(a5, 124, 640, 290, r1, .31, SG1, [(foc(a5, 0, 1), .50, .80), (foc(a5, 3, -2), 4.34, 5.8)], until=T10 + .3); FO2 = [(foc(n5, 0, -1), 1.68, 2.36), (foc(n5, 2, -1), 4.46, 5.14), (foc(n5, 3, 2), 5.66, 6.4), (foc(n5, 4, -2), 7.76, 9.44)]
     vb = L.verse(n5, 116, 640, 290, r2, .55, SG2, (), until=r3 - .9); vc = L.verse(n5, 116, 640, 290, r3, .55, SG2, FO2, until=TQ2 + .1)
     L.B += [(T9 + DV - .2, 1.2, pl(va), SEED(640, 290)), (T10 + .3, .8, None, SEED(640, 290)), (T10 + 1.6, 1.2, pl(vb), SEED(640, 290)), (r3 - .9, .4, pl(vc), None), (TQ2 + .1, .8, None, SEED(640, 290))]
@@ -168,7 +168,7 @@ def setup(E):
         W_ = lambda k, x, y, a, b, c=CREAM, d=.8, sc=1., o=.4: a - .1 < t < b + .6 and say(fg, k, x, y, win(t, a, b, .35, o), c, sc, wipe=cl((t - a) / d))
         def mid(k, x, y, a, b, c=GOLD, d=.22, sc=1.): a - .1 < t < b + .6 and say(fg, k, x - inkoff(k)[0] * sc, y - inkoff(k)[1] * sc, win(t, a, b, d, .3), c, sc)
         [mid(k, x, 850, s1(a), T2 + .1, d=.4) for k, x, a in (("mA", 1260, 12.3), ("mI", 980, 12.6), ("mU", 700, 12.9))]; mid("q", 440, 850, s1(17.4), T2 + .1, CREAM)
-        W_("sawt", 1420, 590, s2(13.2), s2(15.9)); W_("lisan", 985, 728, s2(15.0), s2(15.95), F((.13, .20, .36)), .4, o=.2)
+        W_("sawt", 1420, 590, s2(13.2), s2(17.0)); W_("lisan", 985, 728, s2(14.9), s2(17.0), F((.13, .20, .36)), .4, o=.2)
         LY, TY = 270, 575
         mid("mA", SX, LY, s3(1.2), AA - .55); mid("AA", SX, LY, AA - .42, T4 + .1); W_("rah", SX, TY, s3(4.1), T4 + .1)
         mid("mI", SX, LY, s4(1.1), II - .55); mid("II", SX, LY, II - .42, T5 + .2); W_("was", SX, TY, s4(5.3), T5 + .2)
@@ -179,9 +179,9 @@ def setup(E):
         mid("D", SX, LY, s7(.9), s7(12.2)); W_("muh", SX, TY, s7(7.7), s7(12.2)); mid("mA", SX, LY, s7(13.3), T8 + .1); W_("muq", SX, TY, s7(18.9), s7(24.9)); W_("jaz", SX, TY, s7(25.7), s7(31.6)); W_("sak", SX, TY, s7(32.2), T8 + .1, GOLD)
         for i, (k, x0) in enumerate((("hF", 90), ("hD", 610), ("hK", 90))):   # the three signs come to the alif, find no place and fall
             u = t - s7(28.9) - .75 * i
-            if 0 < u < 2.6: e = ez(u / 1.); d = max(0., u - 1.05); x1 = SX + (-1 if x0 < SX else 1) * 95; say(fg, k, x0 + (x1 - x0) * e + (x0 - x1) * .35 * min(1., d), 235 + 40 * i + 260 * d * d, ez(u / .4) * (1 - ez((d - .55) / .6)), CREAM)
+            if 0 < u < 2.6: e = ez(u / 1.); d = max(0., u - 1.05); x1 = SX + (-1 if x0 < SX else 1) * 95; say(fg, k, x0 + (x1 - x0) * e + (x0 - x1) * .35 * min(1., d), 235 + 40 * i + 200 * d * d, ez(u / .4) * (1 - ez((d - .3) / .45)), CREAM)
         mid("vow", 960, 190, s8(2.4), s8(3.6)); mid("fth", 960, 190, s8(3.85), s8(6.3)); W_("non", 960, 190, s8(6.5), s8(8.5)); W_("tight2", 960, 190, s8(8.75), T8B + .3)
-        mid("II", SX, LY, I8 - .42, Y8 - .55); W_("open", SX, TY, I8, s8(17.4)); W_("tight", SX, TY, s8(18.6), YO + .02, o=.25); mid("Ya", SX, LY, Y8 - .42, U8 - .6); mid("UU", SX, LY, U8 - .42, W8 - .55); W_("open", SX, TY, U8, s8(24.1)); W_("tight", SX, TY, s8(24.9), WO_ + .02, o=.25); mid("Wa", SX, LY, W8 - .42, TQ1 + .1)
+        mid("II", SX, LY, I8 - .42, Y8 - .55); W_("open", SX, TY, I8, s8(17.4)); W_("tight", SX, TY, s8(18.6), YO + .02, o=.25); mid("Ya", SX, LY, Y8 - .42, s8(20.75)); mid("UU", SX, LY, U8 - .42, W8 - .55); W_("open", SX, TY, U8, s8(24.1)); W_("tight", SX, TY, s8(24.9), WO_ + .02, o=.25); mid("Wa", SX, LY, W8 - .42, TQ1 + .1)
         mid("din", 960, 372, n0["q1"] + 1.6, T9 - .05, GOLD, .3, .82); W_("kas", 960, 610, n0["q1x"] + 2.8, T9 - .05); mid("suq", 960, 372, n0["q2x"] - .1, T11 - .05, GOLD, .3, .82); W_("dam", 960, 610, n0["q2x"] + 2.6, T11 - .05)
         W_("yn", 960, 640, RA(.45), RA(2.4), GOLD, .3); W_("ym", 960, 640, RA(4.3), T10 + .3, GOLD, .5)
         k = win(t, r3 - .9, TQ2, .5, .4)
