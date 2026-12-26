@@ -39,8 +39,8 @@ def clusters(w):
         if o and (U.combining(c) or c in "ـٰۡ"): o[-1] += c
         else: o.append(c)
     return o
-WX = dict(jim=1540, shin=960, yal=380); WY, WR, HX2, HY2, HS2 = 530, 226, 775, 515, 4.1   # the three windows; the small head drawn in each
-RX_, RY_, RW = 960, 562, 1080   # the rock from above = the tongue from above
+WX = dict(jim=1540, shin=960, yal=380); WY, WR, HX2, HY2, HS2 = 535, 250, 760, 520, 4.4   # the three windows; the small head drawn in each
+RX_, RY_, RW = 960, 560, 1180   # the rock from above = the tongue from above
 LX, LY = 350, 225   # beside the head: the letter; under it the same place from above, and its name
 def setup(E):
     L = Stage(E, drift=0.); tx, pl, S, M, lab, n0, say = L.tx, L.pl, L.S, L.M, L.label, L.n0, L.say; V = L.world = Way(E, L); SAW = lambda s: s.replace("،", "<q>،</q>").replace("؟", "<q>؟</q>")
@@ -92,7 +92,7 @@ def setup(E):
     now = lambda f, t: (lambda c: f(c, t))
     # ---- 3. the rock from above, that becomes the tongue
     spot = [on_rock(g, RX_, RY_, RW) for g in SPR] + [(RX_ - RW / 2 + u * RW, RY_ + v * RW * .235) for u, v in TIPS]; TURN = s2(3.7)
-    ZN = [("z_aqsa", "back", 1345, 562, s2(13.55)), ("z_wasat", "wasat", 985, 562, s2(19.14)), ("z_hafa", "edge", 985, 906, s2(20.57)), ("z_taraf", "tip", 607, 562, s2(26.02))]
+    ZN = [("z_aqsa", "back", 1381, 560, s2(13.55)), ("z_wasat", "wasat", 987, 560, s2(19.14)), ("z_hafa", "edge", 987, 945, s2(20.57)), ("z_taraf", "tip", 574, 560, s2(26.02))]
     def above(o, t):
         ground(o); u = ez((t - TURN) / 1.6); u < 1 and rock(o, RX_, RY_, RW)
         for i, (x, y) in enumerate(spot):
@@ -101,8 +101,8 @@ def setup(E):
         if u > .01:
             top_view(o, "none", RX_, RY_, RW, u); [I.glow(o, x, y, 62, GOLD, .75 * u * (1 - ez((t - s2(11.8)) / .7)) * (.6 + .4 * ez((t - s2(6.9) - .11 * i) / .25))) for i, (x, y) in enumerate(spot)]
             for i, (n, kd, x, y, a) in enumerate(ZN * 2): j, i = i, i % 4; b = ZN[i + 1][4] - .1 if i < 3 else s2(28.4); on = win(t, a - .15, b, .5, .5); j < 4 and top_view(o, kd, RX_, RY_, RW, on * (.62 if i != 2 else 1.)); k = ez((t - a + .1) / .5) * (j > 3) * (1 - ez((t - T3) / .9)); ink(o, n, x + 4, y + 5, .8 * k * (i != 2), F((.08, .06, .30))); ink(o, n, x, y, k, CREAM)
-            k = ez((t - s2(13.4)) / .8); [I.line_(o, np.array([(x, RY_ - 262), (x, RY_ + 262)]), CREAM, 3, .35 * k) for x in (RX_ - RW / 2 + q * RW for q in (.33, .66)) if k > .01]
-        ink(o, "ask1", 1300, 204, ez((t - s2(30.7)) / .4), GOLD); ink(o, "ask2", 610, 204, ez((t - s2(32.5)) / .4), GOLD)
+            k = ez((t - s2(13.4)) / .8); [I.line_(o, np.array([(x, RY_ - 286), (x, RY_ + 286)]), CREAM, 3, .35 * k) for x in (RX_ - RW / 2 + q * RW for q in (.33, .66)) if k > .01]
+        ink(o, "ask1", 1300, 128, ez((t - s2(30.7)) / .4), GOLD); ink(o, "ask2", 610, 128, ez((t - s2(32.5)) / .4), GOLD)
     # ---- 4. the head, and beside it the same place from above
     PIC = [("qaf", s3(14.4), s4(3.7)), ("kaf", s4(3.7), S["s05"] + .5), ("wasat", s5(.9), T6), ("dad", T8, s9(2.6)), ("lami", s9(2.9), T10)]; NM = [("p_qaf", s3(14.4), S["s05"] + .5), ("p_wasat", s5(.9), T6), ("p_edge", T8, T10)]
     GL = [("l_qaf", s3(18.4), Z["qaf"][0] - .45), ("s_qaf", Z["qaf"][0] - .40, s4(1.2)), ("l_kaf", s4(10.3), Z["kaf"][0] - .45), ("s_kaf", Z["kaf"][0] - .40, s4(12.9)), ("two", s4(13.1), S["s05"] + .5), ("l_dad", s8(20.7), Z["dad"][0] - .45), ("s_dad", Z["dad"][0] - .40, s9(2.4)), ("gum", s9(10.5), s9(13.3)), ("l_lami", s9(14.2), Z["lami"][0] - .45), ("s_lami", Z["lami"][0] - .40, T10)]
@@ -138,17 +138,17 @@ def setup(E):
             elif g == "lami": top_view(o, "arch", LX, 585, 410, k); top_view(o, "lami", LX, 585, 410, k * ez((t - s9(5.7)) / .6)); threads(o, ez((t - s9(19.2)) / .8) * k, t, LX, 585, 410)
             else: top_view(o, g, LX, 585, 480, k)
         for n, u, v in NM: ink(o, n, LX, 885, win(t, u, v, .4, .4) * (1 - A), CREAM)
-        for n, u, v in GL: ink(o, n, LX, LY + 18 * (n[:2] == "s_"), win(t, u, v, .2, .25) * (1 - A), CREAM if n == "gum" else GOLD, .79 if n[:2] == "s_" else 1.)
+        for n, u, v in GL: ink(o, n, LX, LY - 25 * (n[:2] == "s_"), win(t, u, v, .2, .25) * (1 - A), CREAM if n == "gum" else GOLD, 1.)
         for n, x, y, u, v, col in (("adras", 1500, 400, s8(6.9), PRESS + .1, GOLD), ("grind", 1500, 525, s8(9.8), PRESS + .1, CREAM), ("press", 1390, 270, PRESS + .4, B1, GOLD), ("press", 1390, 815, PRESS + .4, B1, GOLD), ("light", 330, 540, FRONT_ + .3, B1, CREAM)): ink(o, n, x, y, win(t, u, v, .4, .35) * A, col)
     # ---- 5. three windows, one place
     TELL = dict(jim=(s5(20.4), s5(23.9)), shin=(s5(24.2), s5(31.5)), yal=(s5(31.8), T6 + 9)); NAMED = dict(jim=s5(10.45), shin=s5(11.57), yal=s5(12.73)); HOW = dict(jim=("shut", s5(21.3)), shin=("narrow", s5(25.3)), yal=("wider", s5(32.9))); GRID = np.mgrid[-WR:WR, -WR:WR]; DISC = np.clip(WR - 2 - np.hypot(*GRID), 0, 1).astype(F)[..., None]
     def windows(o, t):
-        hollow10(o); ink(o, "one", 900, 195, win(t, T5, s5(19.9), .5, .4), CREAM)
+        hollow10(o); ink(o, "one", 900, 150, win(t, T5, s5(19.9), .5, .4), CREAM)
         for l, x in WX.items():
             p = posew(l, t); key = tuple(np.round(np.concatenate([np.ravel(v) for v in (p[k] for k in sorted(p))]), 2)); q = _bk.get(("w", l))
             if q is None or q[0] != key: a = new(); hollow10(a); P.head(a, HX2, HY2, HS2, p, t); q = _bk[("w", l)] = (key, a)
             a = q[1].copy(); flow(a, p, t, (l,), HX2, HY2, HS2); near = win(t, *TELL[l], .4, .4); on = near if s5(20.4) < t < Z["yal"][3] + 1.3 else 1.; touch(a, "wasat", (.35 + .4 * on) * ez((t - T5 - 2.) / .8), t, HX2, HY2, HS2); v = a[500 - WR:500 + WR, 880 - WR:880 + WR] * (.62 + .38 * on); near > .01 and I.glow(o, x, WY, 330, GOLD, .30 * near); stamp(o, np.dstack([v * DISC, DISC]).astype(F), x, WY); I.ring(o, x, WY, WR, WR, GOLD, .55 + .4 * on, 5)
-            sk = win(t, Z[l][0] - .42, Z[l][3] + 1.2, .2, .25); by = win(t, s5(14.6), s5(16.4), .3, .3) if l == "yal" else 0.; ink(o, "l_" + l, x, 880, ez((t - NAMED[l] + .1) / .4) * (1 - sk) * (1 - by), GOLD, .84); ink(o, "s_" + l, x, 856, sk, GOLD, .58); ink(o, "bayt", x, 880, by, CREAM, .8); ink(o, "bayt1", x, 880, by, GOLD, .8, "bayt"); ink(o, HOW[l][0], x - 50 * (l == "jim"), 222, ez((t - HOW[l][1]) / .4), CREAM)
+            sk = win(t, Z[l][0] - .42, Z[l][3] + 1.2, .2, .25); by = win(t, s5(14.6), s5(16.4), .3, .3) if l == "yal" else 0.; ink(o, "l_" + l, x, 905, ez((t - NAMED[l] + .1) / .4) * (1 - sk) * (1 - by), GOLD, .95); ink(o, "s_" + l, x, 912, sk, GOLD, .68); ink(o, "bayt", x, 905, by, CREAM, .9); ink(o, "bayt1", x, 905, by, GOLD, .9, "bayt"); ink(o, HOW[l][0], x - 50 * (l == "jim"), 190, ez((t - HOW[l][1]) / .4), CREAM)
     # ---- 6. the olive tree
     RA = lambda x: r2 + x - .45; RD = lambda q, x: q + x - .10; MET = (("jim", "wasat", .80, 1.2), ("kaf", "kaf", 1.52, 1.95), ("dad", "dad", 1.95, 3.0), ("lami", "lami", 5.05, 5.66)); VX = 640; RK_ = (640, 655, 780)
     def under(o, t):
@@ -194,7 +194,7 @@ def setup(E):
         arrive12(o, (1., 960, 540)); u = t - T0; 0 < u < .9 and I.glow(o, *HEART, 200 + 260 * u, GOLD, .55 * (1 - u / .9)); u < 60 and doves(o, t, T0, T0 + 3.4); k = win(t, s1(10.5), T2 + 9, 1.); k > .01 and t < T14 and I.glow(o, 940, 890, 230, GOLD, .30 * k)
         k = ez((t - s14(3.0)) / 2.5)   # the lesson is told again in a quiet light of one colour
         if k > 0: o += (o.mean(2, keepdims=True) * F((.50, .60, .12)) - o) * (.82 * k * (1 - .45 * ez((t - w14("بَارَكَ") + 2.) / 2.)))
-    IN = dict(land=(land, 3.2, 940, 880), above=(above, 1.9, 960, 562), back=(above, 5., 1345, 562), hqaf=(side, 3., *px_(AT12["qaf"][:2])), hwas=(side, 3.4, *px_(AT12["wasat"][:2])), win=(windows, 2.1, 960, WY), tree=(under, 4., 330, 990), tr2=(under, 3., 960, 1000), hd=(side, 2.4, *px_(AT12["dad"][:2])), soil=(soil, 2.4, 960, 560), stone=(soil, 4., 960, 1000))
+    IN = dict(land=(land, 3.2, 940, 880), above=(above, 1.9, 960, 560), back=(above, 5., 1381, 560), hqaf=(side, 3., *px_(AT12["qaf"][:2])), hwas=(side, 3.4, *px_(AT12["wasat"][:2])), win=(windows, 2.1, 960, WY), tree=(under, 4., 330, 990), tr2=(under, 3., 960, 1000), hd=(side, 2.4, *px_(AT12["dad"][:2])), soil=(soil, 2.4, 960, 560), stone=(soil, 4., 960, 1000))
     TRIP = [(T2, "land", "above", land), (T3, "back", "hqaf", above), (T5, "hwas", "win", side), (T6, "win", "tree", windows), (T8, "tr2", "hd", under), (TQ1, "hd", "soil", side), (T10, "stone", "tree", soil), (TQ2, "tr2", "soil", under), (T14, "stone", "land", soil)]
     def scene(o, t):
         if t < D - .7: return   # the entrance hands over in the last .5 s: the place must already be there
