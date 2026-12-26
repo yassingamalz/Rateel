@@ -523,6 +523,8 @@ The owner watched all the lessons public on YouTube (N. 00-06) and finds them ve
       published again with new links on 2026-12-25, the day N. 03-06 came out too. The owner remembers about 8 views and 17 people
       reached on one of the deleted videos; `DECISIONS.md` has 4, 4 and 5 views for the three. On 2026-12-26 the new ones are
       one day old. Until the study is done, no public video is deleted or replaced; the scheduled ones stay as they are.
+      Started 2026-12-26 on branch `canale/studio-portata`: public data read, waiting for the owner's Studio screenshots
+      (`docs/flutter/YOUTUBE-REACH-STUDY.md`).
 - The next item waits for that study: is it worth replacing videos that are already public?
 - [ ] **Lessons 1, 2 and 3 (U0.L1 «الْقُرْآنُ الْكَرِيمُ», U0.L2 «مَا هُوَ عِلْمُ التَّجْوِيدِ؟», U0.L3 «حُكْمُ التَّجْوِيدِ»): think about whether to make them
       again.** The owner finds them a bit different from the others and some concepts and names difficult. Only to think about: no
