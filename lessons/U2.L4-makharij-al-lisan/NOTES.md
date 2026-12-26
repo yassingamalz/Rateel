@@ -11,3 +11,5 @@ Advised: two parts under the same number 12 (part 1: أقصى، وسط، حاف�
 - Not visible from the side: the edge of the tongue (ض ل) and the gap of the ر (p. 114, drawn from the front). To be painted: tongue from above, arch of the upper teeth (p. 108, p. 110).
 - p. 107-108, ض: pressure on both edges along the molars, contact WITHOUT pressure at the front.
 - p. 112: the ن is a little below the place of the ل.
+
+Questions page: https://claude.ai/artifact/2mkLqXzf4o4iXC8ScGSai8 (slug 0e589333-8763-4b46-9951-9a1ce16aba6d; answers in `answers/r1`).
