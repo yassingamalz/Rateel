@@ -43,9 +43,10 @@ Prototype and captures: `docs/flutter/proposals/course-map/`. «لام التع�
 - [x] Map with fork, meeting point, levels, flags, skipped lessons, scenery; 17 courses; migration of the saved progress.
 - [x] Video: zoom per lesson, coloured sides, controls at rest after 3 s.
 - [x] Background «oasis» (owner's choice) dark + light, level medallions, flags: Codex, `assets/ui/course_map/`.
-- Card drawings stay as they are (owner, 2026-12-26: the icon to remake was the one between the levels, not the cards').
+- [x] Card drawings: glowing gold lines for the 17 courses, large on the left, fading before the name (owner, 2026-12-26).
 - No margin rule for the lesson videos (owner, 2026-12-26: not if it costs room for the picture).
 - [ ] After each new video: `git fetch origin lessons && python3 tools/content/build_videos.py`; measure its stills and add it to
       `tools/content/video_crop.json` (without a value it is zoomed very little, 2.5%).
 - [ ] Owner's round on the phone; critic on the new map (ask first).
 - Review links: `?coursesDone=0,15` (course keys), `?short=1` (short path without its videos).
+- [ ] Six open questions on the page (`answers/r5`), listed in `BACKLOG.md`.

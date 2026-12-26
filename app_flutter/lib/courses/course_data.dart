@@ -8,7 +8,7 @@ final courseCompleted = ValueNotifier<int?>(null);
 /// Course card style (owner, 2026-11-21): illustrated card with the `emblem`
 /// art as a translucent background (default). Review aid: `?cards=gold|green|
 /// abstract|emblem`, `?cards=classic` = the reference-03 card.
-String? cardArtSet = 'emblem';
+String? cardArtSet;
 
 /// Levels of the path (owner, 2026-12-26): the map shows where each begins.
 enum CourseLevel {

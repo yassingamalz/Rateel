@@ -524,9 +524,10 @@ class _CoursesScreenState extends State<CoursesScreen>
                   : i == coursesProgress.suggested
                   ? 'مقترح لك'
                   : course.level.label,
-              artSet: cardArtSet ?? 'emblem',
+              artSet: cardArtSet ?? 'glow',
               subtitle: course.lessons,
-              number: course.art,
+              // The glow set is named by the key of the course.
+              number: cardArtSet == null ? course.data : course.art,
               widthU: CourseMap.cardW / CourseMap.cardScale,
               heightU: CourseMap.cardH / CourseMap.cardScale,
               // Review aid (E3): a long press plays the completion.

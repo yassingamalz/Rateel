@@ -270,24 +270,34 @@ class _CourseCardState extends State<CourseCard> {
     // fades out towards the text. No gold arc.
     // Box scaled with the card height (46u on a 50u card).
     final h = widget.heightU;
+    // The glowing gold lines of the map (owner, 2026-12-26): same place and
+    // fade, brighter than the filled emblems; copper on the light cards.
+    final glow = set == 'glow';
     return Positioned(
-      left: -u * h * 0.12,
-      top: -u * h * 0.04,
-      width: u * h * 0.92,
-      height: u * h * 0.92,
+      left: -u * h * (glow ? 0.07 : 0.12),
+      top: u * h * (glow ? 0.05 : -0.04),
+      width: u * h * (glow ? 0.8 : 0.92),
+      height: u * h * (glow ? 0.8 : 0.92),
       child: IgnorePointer(
         child: Opacity(
-          opacity: 0.45,
+          opacity: glow ? 0.95 : 0.45,
           child: ShaderMask(
             blendMode: BlendMode.dstIn,
-            shaderCallback: (r) => const LinearGradient(
-              stops: [0, 0.45, 0.92],
-              colors: [Color(0xFF000000), Color(0xFF000000), Color(0x00000000)],
+            shaderCallback: (r) => LinearGradient(
+              // The lines are gone before the longest names begin.
+              stops: [0, 0.45, glow ? 0.86 : 0.92],
+              colors: const [
+                Color(0xFF000000),
+                Color(0xFF000000),
+                Color(0x00000000),
+              ],
             ).createShader(r),
             // New courses (13–15) have no art yet: nothing.
             child: Image.asset(
               file,
               fit: BoxFit.contain,
+              color: glow && _p.light ? RateelLight.ringEdge : null,
+              colorBlendMode: BlendMode.srcIn,
               errorBuilder: (_, _, _) => const SizedBox.shrink(),
             ),
           ),
