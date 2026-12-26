@@ -15,6 +15,7 @@ something is postponed; remove it (and log it in `DECISIONS.md`) when it is done
       (owner 2026-11-28, `flutter/24-29-fixes`).
 
 ## App-wide
+- [ ] Stream pages: the pages made before 2026-12-26 (screens, release, tablets, videos, bank) lose the answers given after a first save (frozen db data); the generator is fixed, publish each one again before the owner uses it.
 - [ ] **First unit of the app shows dead / wrong videos** (Claude, 2026-12-26): two of the three no longer exist, the first is an iqlab lesson by another teacher; replace with the new lessons (`next-steps/learning.md`, waiting for the owner).
 - [ ] **Stale items found at the app review of 2026-12-19**: some items are done in the code but were still open here
       (reminders 2026-11-30, points of most lessons). Before planning, check an item against the code.
